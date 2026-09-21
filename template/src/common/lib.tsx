@@ -3,8 +3,10 @@ import {AbsoluteFill, continueRender, delayRender, staticFile} from 'remotion';
 import {VIDEO} from '../config';
 
 
-export const W = 1280;
-export const H = 720;
+export const W = 1920;
+export const H = 1080;
+export const DESIGN_W = 1280;
+export const DESIGN_H = 720;
 export const FPS = 30;
 
 export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));

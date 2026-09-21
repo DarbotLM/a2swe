@@ -24,7 +24,7 @@ def cfg_bg():
         return 'stars'
 BG = cfg_bg() if a.bg == 'auto' else a.bg
 
-def dot_mask(W=1280, H=720, r=5):
+def dot_mask(W=1920, H=1080, r=8):
     """See reference/production-rules.md for the pipeline contract."""
     m = np.zeros((H, W), bool)
     if BG != 'dots':
@@ -65,7 +65,8 @@ def frame_path(i):
     p = os.path.join(a.frames, f'f_{i:04d}.jpg')
     return p if os.path.exists(p) else os.path.join(a.frames, f'frame_{i:04d}.jpg')
 
-Z = slice(a.rail_top, 621)
+scale_y = DOT_MASK.shape[0] / 720
+Z = slice(round(a.rail_top * scale_y), round(621 * scale_y))
 
 def analyze(i):
     im = Image.open(frame_path(i)).convert('RGB'); arr = np.asarray(im).astype(np.int32)
