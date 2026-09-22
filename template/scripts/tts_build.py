@@ -5,6 +5,7 @@ from functools import lru_cache
 from importlib.metadata import PackageNotFoundError, distribution
 from pathlib import Path
 import numpy as np
+from speech_runtime import caption_starts, fork_provenance, read_timing, sha256, write_json_atomic
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REM = ROOT
@@ -12,13 +13,27 @@ _cfg = Path(f'{ROOT}/src/config.ts').read_text(encoding='utf-8')
 SLUG = re.search(r"slug:\s*'([^']+)'", _cfg).group(1)
 FPS = 30
 SR = 48000
-ENGINE = os.environ.get('TTS_ENGINE', 'auto')
+PROFILE_PATH = Path(ROOT) / 'script/speech.json'
+PROFILE = json.loads(PROFILE_PATH.read_text(encoding='utf-8')) if PROFILE_PATH.exists() else {}
+PROFILE_KEYS = {'TTS_ENGINE', 'KOKORO_VOICE', 'KOKORO_SPEED', 'LEAD', 'GAP', 'CHAPTER_GAP', 'TAIL'}
+if not isinstance(PROFILE, dict) or PROFILE.keys() - PROFILE_KEYS:
+    raise SystemExit('Invalid script/speech.json settings')
+
+
+def setting(name, default):
+    return os.environ.get(name, PROFILE.get(name, default))
+
+
+ENGINE = setting('TTS_ENGINE', 'auto')
 VOICE = os.environ.get('VOICE', 'en-US-AndrewNeural')
 RATE = os.environ.get('RATE', '+0%')
-KOKORO_VOICE = os.environ.get('KOKORO_VOICE', 'am_liam')
+KOKORO_VOICE = setting('KOKORO_VOICE', 'am_liam')
 KOKORO_LANG = os.environ.get('KOKORO_LANG', 'a')       # a=American English, b=British
-KOKORO_SPEED = float(os.environ.get('KOKORO_SPEED', 1.0))
+KOKORO_SPEED = float(setting('KOKORO_SPEED', 1.0))
 KOKORO_SR = 24000
+KOKORO_REPO = 'hexgrad/Kokoro-82M'
+KOKORO_REVISION = 'f3ff3571791e39611d31c381e3a41a3af07b4987'
+MODELS = {}
 
 PIPER_MODEL = os.environ.get('PIPER_MODEL', '')
 PIPER_VOICE_NAME = os.path.basename(PIPER_MODEL).replace('.onnx', '') if PIPER_MODEL else 'piper'
@@ -28,6 +43,17 @@ KOKORO_ONNX_VOICES = os.environ.get('KOKORO_ONNX_VOICES', '')
 KOKORO_ONNX_VOICE = os.environ.get('KOKORO_ONNX_VOICE', 'am_michael')
 KOKORO_ONNX_LANG = os.environ.get('KOKORO_ONNX_LANG', 'en-us')
 CHUNK_PAD = float(os.environ.get('CHUNK_PAD', 0.06))  
+REQUIRED_PYTHON = (3, 14)
+
+
+def require_python314():
+    version = sys.version_info
+    if version[:2] != REQUIRED_PYTHON:
+        actual = f'{version[0]}.{version[1]}.{version[2]}'
+        raise SystemExit(
+            f'Python {REQUIRED_PYTHON[0]}.{REQUIRED_PYTHON[1]} is required for the Kokoro speech stack; '
+            f'got {actual}. Use the repository .venv or uv-managed CPython 3.14.7.'
+        )
 
 
 def _file_fp(path):
@@ -36,21 +62,19 @@ def _file_fp(path):
         return 'none'
     rp = os.path.realpath(path)
     try:
-        st = os.stat(rp)
-        with open(rp, 'rb') as f:
-            head = f.read(1 << 20)
+        digest = sha256(rp)
     except OSError:
         return f'missing:{rp}'
-    return hashlib.sha1(f'{rp}|{st.st_size}|{st.st_mtime_ns}|'.encode() + head).hexdigest()[:12]
+    return f'{rp}:{digest}'
 
 
 PIPER_FP = _file_fp(PIPER_MODEL)
 KOKORO_ONNX_FP = f'{_file_fp(KOKORO_ONNX_MODEL)}+{_file_fp(KOKORO_ONNX_VOICES)}'
 EDGE_TRIES = int(os.environ.get('EDGE_TRIES', 4))     
-GAP = int(os.environ.get('GAP', 10))          
-CHAPTER_GAP = int(os.environ.get('CHAPTER_GAP', 45))  
-LEAD = int(os.environ.get('LEAD', 40))        
-TAIL = int(os.environ.get('TAIL', 90))        
+GAP = int(setting('GAP', 10))
+CHAPTER_GAP = int(setting('CHAPTER_GAP', 45))
+LEAD = int(setting('LEAD', 40))
+TAIL = int(setting('TAIL', 90))
 CACHE = f'{ROOT}/audio/cache'
 os.makedirs(CACHE, exist_ok=True)
 if ENGINE not in ('auto', 'edge', 'kokoro', 'piper', 'kokoro_onnx'):
@@ -103,6 +127,8 @@ def runtime_fingerprint(engine):
                 'source': package.read_text('direct_url.json'),
             }
     identity['pipeline'] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    identity['speech_runtime'] = sha256(Path(__file__).with_name('speech_runtime.py'))
+    identity['models'] = MODELS
     return hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
 
 
@@ -219,27 +245,44 @@ def synth_kokoro(text):
     global _kokoro
     text = apply_pronounce(text)
     au = cache_path(text, '.wav')
-    if os.path.exists(au):
+    timing = Path(au).with_suffix('.timing.json')
+    if os.path.exists(au) and timing.exists():
+        read_timing(au)
         return au
     if _kokoro is None:
         try:
-            from kokoro import KPipeline
+            from kokoro import KModel, KPipeline
         except ImportError:
             raise SystemExit('TTS_ENGINE=kokoro requires the pinned Python 3.14 fork releases. '
                              'Install requirements.lock.txt; see reference/speech-stack.md.')
-        _kokoro = KPipeline(lang_code=KOKORO_LANG)
-    parts = []
-    for r in _kokoro(text, voice=KOKORO_VOICE, speed=KOKORO_SPEED):
-        a = getattr(r, 'audio', None)
-        if a is None:
-            a = r[2]                                    
-        if hasattr(a, 'detach'):
-            a = a.detach().cpu().numpy()                # torch tensor
-        parts.append(np.asarray(a, dtype=np.float32).reshape(-1))
+        files = kokoro_files()
+        model = KModel(repo_id=KOKORO_REPO, config=files['config'], model=files['weights']).eval()
+        _kokoro = KPipeline(lang_code=KOKORO_LANG, repo_id=KOKORO_REPO, model=model)
+    parts = []; words = []; offset = 0.0
+    for r in _kokoro(text, voice=kokoro_files()['voice'], speed=KOKORO_SPEED):
+        if r.audio is None or not r.tokens:
+            raise ValueError('Kokoro must return audio and English token timestamps')
+        audio = r.audio.detach().cpu().numpy().reshape(-1)
+        for token in r.tokens:
+            if token.start_ts is None or token.end_ts is None:
+                raise ValueError(f'Missing Kokoro timestamp: {token.text!r}')
+            words.append({'text': token.text, 't': offset + token.start_ts,
+                          'd': token.end_ts - token.start_ts})
+        parts.append(audio)
+        offset += len(audio) / KOKORO_SR
     if not parts:
         raise SystemExit(f'kokoro produced no audio: {text[:24]}…')
     write_wav(au, np.concatenate(parts), KOKORO_SR)
+    write_json_atomic(timing, {'schema': 1, 'audio_sha256': sha256(au), 'words': words})
     return au
+
+
+@lru_cache(maxsize=1)
+def kokoro_files():
+    from huggingface_hub import hf_hub_download
+    names = {'config': 'config.json', 'weights': 'kokoro-v1_0.pth', 'voice': f'voices/{KOKORO_VOICE}.pt'}
+    return {key: hf_hub_download(KOKORO_REPO, name, revision=KOKORO_REVISION)
+            for key, name in names.items()}
 
 
 _piper = None
@@ -351,6 +394,12 @@ def chunk_starts(tts_text, chunks, words, lead_cut, dur, sep=' '):
 async def synth_sentence(chunks, sep=' '):
     """See reference/production-rules.md for the pipeline contract."""
     text = sep.join(chunks)
+    if ENGINE == 'kokoro':
+        au = synth_kokoro(text)
+        words = read_timing(au)
+        x, lead_cut = trim_edges(decode(au))
+        dur = len(x) / SR
+        return x, caption_starts(text, chunks, words, lead_cut, dur), dur
     if ENGINE == 'edge':
         au, words = await synth_edge(text)
         x, lead_cut = trim_edges(decode(au))
@@ -377,10 +426,24 @@ def resolve_engine(engine):
 
 async def main(narr):
     global ENGINE
+    require_python314()
     items = parse(narr)
     if not any(item['type'] == 'sent' and item['raw'].replace('|', '').strip() for item in items):
         raise SystemExit('Narration must contain at least one English sentence')
     ENGINE = resolve_engine(ENGINE)
+    if not np.isfinite(KOKORO_SPEED) or KOKORO_SPEED <= 0 or min(LEAD, GAP, CHAPTER_GAP, TAIL) < 0:
+        raise SystemExit('Speech speed must be positive and timing gaps must be nonnegative')
+    forks = fork_provenance(ROOT, ENGINE)
+    MODELS.clear()
+    if ENGINE == 'kokoro':
+        MODELS.update({name: {'path': path, 'sha256': sha256(path)}
+                       for name, path in kokoro_files().items()})
+    elif ENGINE == 'kokoro_onnx':
+        if not (KOKORO_ONNX_MODEL and KOKORO_ONNX_VOICES):
+            raise SystemExit('Set KOKORO_ONNX_MODEL and KOKORO_ONNX_VOICES before synthesis')
+        MODELS.update({name: {'path': str(Path(path).resolve()), 'sha256': sha256(path)}
+                       for name, path in {'weights': KOKORO_ONNX_MODEL, 'voices': KOKORO_ONNX_VOICES}.items()})
+    runtime_fingerprint.cache_clear()
     if ENGINE == 'edge' and not VOICE.lower().startswith('en-'):
         raise SystemExit('An English Edge voice is required')
     lang = 'en'
@@ -446,6 +509,8 @@ async def main(narr):
     
     tl = {'fps': FPS, 'total_frames': total, 'engine': ENGINE,
           'runtime_fingerprint': runtime_fingerprint(ENGINE),
+          'models': dict(MODELS), 'forks': forks,
+          'caption_timing': 'model-token-timestamps' if ENGINE == 'kokoro' else 'engine-chunks',
           'voice': {'edge': VOICE, 'piper': PIPER_VOICE_NAME, 'kokoro_onnx': KOKORO_ONNX_VOICE}.get(ENGINE, KOKORO_VOICE),
           'rate': RATE if ENGINE == 'edge' else KOKORO_SPEED,
           'gap': GAP, 'chapter_gap': CHAPTER_GAP, 'lead': LEAD, 'tail': TAIL,
@@ -493,6 +558,20 @@ async def main(narr):
           f'rate={cnt/max(1e-6,speech_sec):.2f} {unit}/s')
     for c in chapters:
         print(f"  chapter {c['n']} {c['title']} from f{c['from']}")
+    metadata = {key: tl[key] for key in ('engine', 'voice', 'rate', 'runtime_fingerprint', 'models', 'forks', 'caption_timing')}
+    metadata.update({
+        'python': sys.version.split()[0], 'interpreter': sys.executable,
+        'language': lang, 'sample_rate': SR, 'channels': 2, 'duration_seconds': total / FPS,
+        'audio_file': str(Path(wav).relative_to(ROOT)), 'audio_sha256': sha256(wav),
+        'narration_sha256': sha256(narr), 'timeline_sha256': sha256(Path(ROOT) / 'script/timeline.json'),
+        'profile_sha256': sha256(PROFILE_PATH) if PROFILE_PATH.exists() else None,
+        'generated_files': {name: sha256(Path(ROOT) / name) for name in
+                            ('src/common/timeline.ts', 'src/common/subs.ts')},
+        'producer_files': {name: sha256(Path(ROOT) / name) for name in
+                           ('scripts/tts_build.py', 'scripts/speech_runtime.py')},
+        'human_listening_review': 'pending',
+    })
+    write_json_atomic(Path(ROOT, 'audio/narration-metadata.json'), metadata)
 
 if __name__ == '__main__':
     asyncio.run(main(sys.argv[1] if len(sys.argv) > 1 else f'{ROOT}/script/narration.txt'))

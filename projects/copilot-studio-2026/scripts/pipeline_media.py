@@ -8,7 +8,7 @@ import math
 import os
 import re
 import subprocess
-import tempfile
+import wave
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -92,12 +92,16 @@ def stream_duration(stream: dict[str, Any], container: dict[str, Any]) -> float:
 
 def read_audio_mono(path: Path):
     import numpy as np
-    import soundfile as sf
 
     require_file(path, 'audio')
-    audio, sample_rate = sf.read(path, dtype='float32', always_2d=True)
-    if sample_rate <= 0:
-        fail(f'Invalid sample rate in {path}: {sample_rate}')
+    with wave.open(str(path), 'rb') as source:
+        sample_rate = source.getframerate()
+        channels = source.getnchannels()
+        sample_width = source.getsampwidth()
+        frames = source.readframes(source.getnframes())
+    if sample_rate <= 0 or channels not in (1, 2) or sample_width != 2:
+        fail(f'Expected 16-bit mono/stereo PCM audio in {path}')
+    audio = np.frombuffer(frames, dtype='<i2').astype(np.float32).reshape(-1, channels) / 32768.0
     if audio.size == 0:
         fail(f'Audio is empty: {path}')
     if not np.isfinite(audio).all():
@@ -110,10 +114,13 @@ def read_audio_mono(path: Path):
 
 def decode_movie_audio(ffmpeg: str | Path, movie: Path):
     import numpy as np
-    import soundfile as sf
 
-    with tempfile.TemporaryDirectory(prefix='a2swe-audio-') as directory:
-        decoded_path = Path(directory) / 'decoded.wav'
+    scratch = movie.resolve().parent.parent / 'qc'
+    scratch.mkdir(parents=True, exist_ok=True)
+    decoded_path = scratch / f'.decoded-{hashlib.sha256(str(movie.resolve()).encode()).hexdigest()[:12]}.wav'
+    if decoded_path.exists():
+        decoded_path.unlink()
+    try:
         run([
             ffmpeg,
             '-v', 'error',
@@ -122,13 +129,15 @@ def decode_movie_audio(ffmpeg: str | Path, movie: Path):
             '-c:a', 'pcm_s16le',
             decoded_path,
         ], 'ffmpeg audio decode')
-        decoded, rate = sf.read(decoded_path, dtype='float32', always_2d=True)
+        decoded, rate = read_audio_mono(decoded_path)
+    finally:
+        decoded_path.unlink(missing_ok=True)
     if decoded.size == 0 or not np.isfinite(decoded).all():
         fail(f'Decoded movie audio is invalid: {movie}')
     peak = float(np.abs(decoded).max())
     if peak == 0:
         fail(f'Decoded movie audio is silent: {movie}')
-    return np.asarray(decoded.mean(axis=1), dtype=np.float32), rate, peak
+    return np.asarray(decoded, dtype=np.float32), rate, peak
 
 
 def audio_alignment(actual, reference) -> dict[str, float | int]:
