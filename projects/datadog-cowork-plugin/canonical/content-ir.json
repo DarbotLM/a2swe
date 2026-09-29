@@ -188,7 +188,12 @@
         "c1"
       ],
       "assetIds": [],
-      "speakerNotes": "Explain that the plugin is a bridge to Datadog data for MCP agents."
+      "speakerNotes": "Explain that the plugin is a bridge to Datadog data for MCP agents.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  data[\"Datadog data<br/>logs, metrics, traces,<br/>dashboards, monitors\"] --> server[\"Datadog MCP Server\"]\n  server --> agent[\"MCP-capable AI agent\"]\n  agent -->|\"natural-language questions\"| server",
+        "caption": "Datadog data reaches an MCP-capable agent through the Datadog MCP Server."
+      }
     },
     {
       "sectionId": "where-it-runs",
@@ -212,7 +217,12 @@
         "c7"
       ],
       "assetIds": [],
-      "speakerNotes": "Walk through the guided setup and the conflict warning."
+      "speakerNotes": "Walk through the guided setup and the conflict warning.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  old[\"Remove older manual server<br/>or custom connector\"] --> install[\"Install connector<br/>or plugin\"]\n  install --> site[\"Select your<br/>Datadog site\"]\n  site --> oauth[\"Sign in<br/>with OAuth\"]",
+        "caption": "Setup order: clear conflicts, install, choose a site, sign in."
+      }
     },
     {
       "sectionId": "access",
@@ -222,7 +232,12 @@
         "c4"
       ],
       "assetIds": [],
-      "speakerNotes": "Stress that the plugin does not widen access."
+      "speakerNotes": "Stress that the plugin does not widen access.",
+      "visual": {
+        "kind": "excalidraw",
+        "caption": "Your Datadog permissions apply; no Datadog credentials go to the model provider.",
+        "source": "[{\"type\":\"rectangle\",\"id\":\"perm\",\"x\":0,\"y\":40,\"width\":300,\"height\":130,\"strokeColor\":\"#c9b3ff\",\"backgroundColor\":\"#2a1f4d\",\"fillStyle\":\"solid\",\"roughness\":2,\"strokeWidth\":3,\"label\":{\"text\":\"Your Datadog\\npermissions\",\"fontSize\":28,\"strokeColor\":\"#f4f5ff\"}},{\"type\":\"rectangle\",\"id\":\"srv\",\"x\":420,\"y\":40,\"width\":300,\"height\":130,\"strokeColor\":\"#c9b3ff\",\"backgroundColor\":\"#2a1f4d\",\"fillStyle\":\"solid\",\"roughness\":2,\"strokeWidth\":3,\"label\":{\"text\":\"Datadog\\nMCP Server\",\"fontSize\":28,\"strokeColor\":\"#f4f5ff\"}},{\"type\":\"rectangle\",\"id\":\"agent\",\"x\":840,\"y\":40,\"width\":300,\"height\":130,\"strokeColor\":\"#c9b3ff\",\"backgroundColor\":\"#2a1f4d\",\"fillStyle\":\"solid\",\"roughness\":2,\"strokeWidth\":3,\"label\":{\"text\":\"AI agent\",\"fontSize\":28,\"strokeColor\":\"#f4f5ff\"}},{\"type\":\"arrow\",\"x\":300,\"y\":105,\"width\":120,\"height\":0,\"start\":{\"id\":\"perm\"},\"end\":{\"id\":\"srv\"},\"strokeColor\":\"#9d6cff\",\"strokeWidth\":4,\"roughness\":2},{\"type\":\"arrow\",\"x\":720,\"y\":105,\"width\":120,\"height\":0,\"start\":{\"id\":\"srv\"},\"end\":{\"id\":\"agent\"},\"strokeColor\":\"#9d6cff\",\"strokeWidth\":4,\"roughness\":2},{\"type\":\"text\",\"x\":300,\"y\":250,\"text\":\"No Datadog credentials are sent\\nto the AI model provider\",\"fontSize\":30,\"strokeColor\":\"#c9b3ff\",\"textAlign\":\"center\"}]"
+      }
     },
     {
       "sectionId": "control",
@@ -243,7 +258,12 @@
         "c6"
       ],
       "assetIds": [],
-      "speakerNotes": "Close with the pilot recommendation and the preview caveat."
+      "speakerNotes": "Close with the pilot recommendation and the preview caveat.",
+      "visual": {
+        "kind": "marp",
+        "caption": "Rollout checklist: Preview status, compliance ownership and supported sites.",
+        "source": "# Rollout checklist\n\n| Check | State |\n|---|---|\n| Plugin and marketplace listing | **Preview** |\n| Datadog MCP Server | HIPAA-eligible; you own tool compliance |\n| Datadog government sites | **Not supported** |"
+      }
     }
   ],
   "voice": {
