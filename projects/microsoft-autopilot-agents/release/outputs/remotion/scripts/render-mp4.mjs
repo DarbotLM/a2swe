@@ -133,8 +133,8 @@ function audioMetadataValid(audioPath) {
 }
 
 function subtitleSentences(text) {
-  const parts = String(text).match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || [String(text)];
-  return parts.map((part) => part.trim()).filter(Boolean);
+  return Array.from(new Intl.Segmenter('en', { granularity: 'sentence' }).segment(String(text)),
+    (part) => part.segment.trim()).filter(Boolean);
 }
 
 function buildSubtitleCues(segments, fps, durationFrames) {
