@@ -12,6 +12,7 @@ import type { ContentIR, RenderSpec } from './contracts.ts';
 import { validate } from './contracts.ts';
 import type { AdapterFile, AdapterRenderOptions } from './adapters.ts';
 import { normalizeRaster } from './assets.ts';
+import { QUICK_RENDER_PROFILE } from './generation-profile.ts';
 
 type SupportedImageMediaType = 'image/png' | 'image/jpeg';
 
@@ -212,7 +213,7 @@ function remotionAssetManifest(content: ContentIR, spec: RenderSpec, assetMap: M
   };
 }
 
-function remotionTimeline(content: ContentIR, spec: RenderSpec): { schemaVersion: string; fps: number; width: number; height: number; sampleRate: number; durationInFrames: number; scenes: { id: string; kind: string; title: string; body: string; narration: string; speechStartFrame: number; speechEndFrame: number; decision: string; claims: string[]; claimSources: string[]; citations: { evidenceId: string; sourceTitle: string; canonicalUrl: string }[]; assetIds: string[]; visual: SectionVisual | null; visualId: string | null; startFrame: number; durationInFrames: number; endFrame: number }[] } {
+function remotionTimeline(content: ContentIR, spec: RenderSpec): { schemaVersion: string; profile?: 'quick'; fps: number; width: number; height: number; sampleRate: number; durationInFrames: number; scenes: { id: string; kind: string; title: string; body: string; narration: string; speechStartFrame: number; speechEndFrame: number; decision: string; claims: string[]; claimSources: string[]; citations: { evidenceId: string; sourceTitle: string; canonicalUrl: string }[]; assetIds: string[]; visual: SectionVisual | null; visualId: string | null; startFrame: number; durationInFrames: number; endFrame: number }[] } {
   const durationInFrames = Math.max(1, Math.ceil(spec.video.durationSeconds * spec.video.fps));
   const sceneInputs = [
     {
@@ -271,7 +272,8 @@ function remotionTimeline(content: ContentIR, spec: RenderSpec): { schemaVersion
     startFrame += sceneDuration;
     return output;
   });
-  return { schemaVersion: '1.0.0', fps: spec.video.fps, width: spec.video.width, height: spec.video.height, sampleRate: spec.video.sampleRate, durationInFrames, scenes };
+  // Quick renders carry profile=quick so the MP4 adapter and the composition select the lighter profile; full timelines are unchanged.
+  return { schemaVersion: '1.0.0', ...(spec.video.profile === 'quick' ? { profile: 'quick' as const } : {}), fps: spec.video.fps, width: spec.video.width, height: spec.video.height, sampleRate: spec.video.sampleRate, durationInFrames, scenes };
 }
 
 function synthesizeAudioWrapperScript(): string {
@@ -1481,7 +1483,11 @@ function sceneSpeechRangesFromMetadata(segments, fps) {
 }
 
 if (timeline.width !== 1920 || timeline.height !== 1080) fail(\`core MP4 adapter requires 1920x1080; got \${timeline.width}x\${timeline.height}\`);
-if (timeline.fps !== 30) fail(\`core MP4 adapter requires 30fps; got \${timeline.fps}\`);
+// Full renders stay at exactly 30 fps; only an explicit quick profile may render at ${QUICK_RENDER_PROFILE.fps} fps.
+const quickProfile = timeline.profile === 'quick';
+const expectedFps = quickProfile ? ${QUICK_RENDER_PROFILE.fps} : 30;
+if (timeline.profile !== undefined && !quickProfile) fail(\`unknown render profile: \${timeline.profile}\`);
+if (timeline.fps !== expectedFps) fail(\`core MP4 adapter requires \${expectedFps}fps for the \${quickProfile ? 'quick' : 'full'} profile; got \${timeline.fps}\`);
 if (timeline.sampleRate !== 48000) fail(\`core MP4 adapter requires 48kHz audio; got \${timeline.sampleRate}\`);
 requireFile('render-plan.json', 'render plan');
 requireFile('src/content.json', 'ContentIR projection');
@@ -1552,6 +1558,8 @@ if (existsSync(output) && process.env.A2SWE_OVERWRITE_MP4 !== '1') fail(\`refusi
 const qcPath = path.join(root, 'qc', 'mp4-qc.json');
 if (existsSync(qcPath)) unlinkSync(qcPath);
 run(process.execPath, [remotion, 'render', 'src/index.tsx', content.contentId, plan.encodedMp4Path, '--codec=h264', '--crf=16', '--pixel-format=yuv420p', '--log=error', '--timeout=120000',
+  // Quick renders use fewer parallel browser tabs and a faster x264 preset; audio flags are identical for both profiles.
+  ...(quickProfile ? ['--concurrency=${QUICK_RENDER_PROFILE.concurrency}', '--x264-preset=${QUICK_RENDER_PROFILE.x264Preset}'] : []),
   ...(process.env.A2SWE_BROWSER_EXECUTABLE ? ['--browser-executable=' + process.env.A2SWE_BROWSER_EXECUTABLE] : []),
   ...(/^[0-9]+$/.test(process.env.A2SWE_REMOTION_PORT ?? '') ? ['--port=' + process.env.A2SWE_REMOTION_PORT] : [])], 'Remotion render');
 const outputHash = sha256File(output);
@@ -1565,6 +1573,7 @@ writeFileSync(path.join(root, 'qc', 'render-receipt.json'), JSON.stringify({
   width: timeline.width,
   height: timeline.height,
   fps: timeline.fps,
+  ...(quickProfile ? { profile: { name: 'quick', fps: timeline.fps, fullFps: 30, concurrency: '${QUICK_RENDER_PROFILE.concurrency}', x264Preset: '${QUICK_RENDER_PROFILE.x264Preset}', audio: 'unchanged' } } : {}),
   sampleRate: timeline.sampleRate,
   assets: manifest.assets.map((asset) => asset.assetId)
 }, null, 2) + '\\n');

@@ -35,6 +35,9 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
   const [speed, setSpeed] = useState(1);
   const [outputs, setOutputs] = useState<OutputFormat[]>(formats.map(f => f.id));
   const [mode, setMode] = useState<'guided' | 'auto'>('auto');
+  const [timeout, setRunTimeout] = useState<NonNullable<GenerationRequest['timeout']>>('1h');
+  const [quickPass, setQuickPass] = useState(false);
+  const [precisionPreset, setPrecisionPreset] = useState<NonNullable<GenerationRequest['precisionPreset']>>('standard');
   const [proMode, setProMode] = useState(false);
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState('');
@@ -80,7 +83,10 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
       ...(voiceEdited ? {voiceProfile} : {}),
       ...(speed !== 1 ? {speed} : {}),
       ...(outputs.length !== formats.length ? {formats: outputs} : {}),
-      ...(mode !== 'auto' ? {mode} : {})
+      ...(mode !== 'auto' ? {mode} : {}),
+      ...(timeout !== '1h' ? {timeout} : {}),
+      ...(quickPass ? {quality: 'quick' as const} : {}),
+      ...(precisionPreset !== 'standard' ? {precisionPreset} : {})
     };
     setStarting(true);
     try {
@@ -119,6 +125,12 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
         {!profiles.length && <option value="">No voice profiles loaded</option>}
         {profiles.map(profile => <option key={profile.id} value={profile.id}>{profile.name ?? profile.title ?? profile.id}</option>)}
       </select></label><label>Speech speed<input aria-label="Speech speed" type="number" min={0.5} max={2} step={0.05} value={speed} onChange={event => setSpeed(Number(event.target.value))}/></label></div>
+      <div className="form-row"><label>Run time limit<select aria-label="Run time limit" value={timeout} onChange={event => setRunTimeout(event.target.value as NonNullable<GenerationRequest['timeout']>)}>
+        {[['5m', '5 minutes'], ['10m', '10 minutes'], ['15m', '15 minutes'], ['30m', '30 minutes'], ['1h', '1 hour (full run)']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+      </select></label><label>Review precision<select aria-label="Review precision" value={precisionPreset} onChange={event => setPrecisionPreset(event.target.value as NonNullable<GenerationRequest['precisionPreset']>)}>
+        {[['draft', 'Draft: 2 rounds'], ['standard', 'Standard: 4 rounds'], ['high', 'High: 6 rounds'], ['maximum', 'Maximum: 8 rounds']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+      </select></label></div>
+      <label><input type="checkbox" aria-label="Quick pass" checked={quickPass} onChange={event => setQuickPass(event.target.checked)}/> Quick pass: full pipeline and gates, lighter 15 fps video, same audio</label>
       <fieldset><legend>Generate outputs</legend><div className="output-options">{formats.map(format => <label key={format.id}><input type="checkbox" checked={outputs.includes(format.id)} onChange={event => setOutputs(current => event.target.checked ? [...current, format.id] : current.filter(value => value !== format.id))}/>{format.name}</label>)}</div></fieldset>
     </section><section>
       <h3>Attach library context <span className="count">{paths.length}</span></h3><p>Choose skills, agents, product documents, or reusable assets. The agent retrieves selected material as needed.</p>

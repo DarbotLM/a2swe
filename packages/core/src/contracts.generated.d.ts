@@ -454,6 +454,10 @@ export interface RenderSpec {
     fps: number;
     durationSeconds: number;
     sampleRate: 44100 | 48000;
+    /**
+     * Render profile; quick halves the frame rate and animation density. Omitted for full renders.
+     */
+    profile?: "full" | "quick";
   };
 }
 /**
@@ -1254,6 +1258,26 @@ export interface GenerationRequest {
   mode: "guided" | "auto";
   brandUrl?: string;
   distribution?: ContentDistribution;
+  /**
+   * Maximum wall-clock runtime for the generation run; 1h is the full run. When omitted the project default (canonical/generation-defaults.json) or 1h applies.
+   */
+  timeout?: "5m" | "10m" | "15m" | "30m" | "1h";
+  /**
+   * Output profile. quick runs the complete pipeline and all runbook gates with a lighter video profile (half frame rate, fewer animated layers, lower render concurrency); audio is unchanged.
+   */
+  quality?: "full" | "quick";
+  /**
+   * Review precision preset: draft=2, standard=4, high=6, maximum=8 review rounds (round 1 is a discarded draft).
+   */
+  precisionPreset?: "draft" | "standard" | "high" | "maximum";
+  /**
+   * Review rounds cap and minimum lens coverage; overrides precisionPreset.
+   */
+  precision?: number;
+  /**
+   * Pacing points budget (one time point per 30 s). Defaults to 2 points per minute of the timeout. Reaching it is a wrap-up cue, not a stop.
+   */
+  pointsBudget?: number;
 }
 export interface RenderRevision {
   schemaVersion: "1.0.0";

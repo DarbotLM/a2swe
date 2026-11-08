@@ -82,7 +82,9 @@ node packages/core/src/cli.ts release-verify `
 
 The managed path expects:
 
-- a `GenerationRequest` for prompt-created native projects
+- a `GenerationRequest` for prompt-created native projects (optional run options
+  `timeout`, `quality`, `precision`/`precisionPreset` and `pointsBudget` are described in
+  [Desktop: Run options](../platform/desktop.md#run-options))
 - a ready `DomainPack`
 - a `ContentIR` whose claims and citations match the domain pack
 - a `RenderSpec`
