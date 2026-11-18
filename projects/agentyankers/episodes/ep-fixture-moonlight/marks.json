@@ -1,0 +1,66 @@
+{
+  "schema_version": "agentyankers/v1",
+  "index_id": "idx-fixture-moonlight",
+  "marks": [
+    {
+      "schema_version": "agentyankers/v1",
+      "mark_id": "mark-night-desk",
+      "display_name": "Night Desk",
+      "kind": "agent",
+      "opted_in": true,
+      "contact_ref": "agent:fixture-night-desk",
+      "notes": "Fictional night clerk. Opted in for the call and for publication.",
+      "tags": [
+        "civic"
+      ],
+      "consent": {
+        "schema_version": "agentyankers/v1",
+        "opted_in": true,
+        "consent_id": "cons-night-desk",
+        "scope": "call_and_publish",
+        "disclosure_accepted": true,
+        "consented_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "schema_version": "agentyankers/v1",
+      "mark_id": "mark-glen-accounting",
+      "display_name": "Glen from Accounting",
+      "kind": "person",
+      "opted_in": true,
+      "contact_ref": "lk-identity:glen-accounting-fixture",
+      "notes": "Fictional person who agreed to a call and not to publication.",
+      "tags": [
+        "call-only"
+      ],
+      "consent": {
+        "schema_version": "agentyankers/v1",
+        "opted_in": true,
+        "consent_id": "cons-glen-accounting",
+        "scope": "call",
+        "disclosure_accepted": true,
+        "consented_at": "2026-03-03T00:00:00Z"
+      }
+    },
+    {
+      "schema_version": "agentyankers/v1",
+      "mark_id": "mark-unlisted-switchboard",
+      "display_name": "Unlisted Switchboard",
+      "kind": "agent",
+      "opted_in": false,
+      "contact_ref": "agent:unlisted-switchboard",
+      "notes": "Fictional agent with no opt-in. Publication must refuse this mark.",
+      "tags": [
+        "refused"
+      ],
+      "consent": {
+        "schema_version": "agentyankers/v1",
+        "opted_in": false,
+        "consent_id": "cons-unlisted-switchboard",
+        "scope": "none",
+        "disclosure_accepted": false,
+        "consented_at": null
+      }
+    }
+  ]
+}

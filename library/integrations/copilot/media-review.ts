@@ -5,6 +5,8 @@ import { access, mkdir, opendir, readFile, realpath, stat } from 'node:fs/promis
 import http from 'node:http';
 import path from 'node:path';
 import { sha256File } from '../../../packages/core/src/canonical.ts';
+import { findEpisodeDirectory, RECORDING_DISCLOSURE, reviewAgentYankersEpisode } from '../../../packages/core/src/agentyankers-review.ts';
+import type { EpisodeReview } from '../../../packages/core/src/agentyankers-review.ts';
 import { readJsonFile, safePath, toRepoRelative } from './helpers.ts';
 import type { JsonObject } from './helpers.ts';
 import type { ReviewControlAction, ReviewEvidence, ReviewEvidenceKind, ReviewFinding, ReviewKind, ReviewListItem, ReviewState, ReviewSubtitleCue } from './media-review.types.ts';
@@ -117,15 +119,29 @@ export class MediaReviewService {
     const kind = input.kind ?? item.kind;
     const reviewId = randomUUID();
     const subtitleTrack = await this.findSubtitleTrack(input.projectId, item.absolutePath);
-    const subtitles = subtitleTrack.path ? [subtitleTrack.path] : [];
-    const subtitleCues = subtitleTrack.cues;
+    const episodeDirectory = kind === 'studio' ? undefined : findEpisodeDirectory(item.absolutePath);
+    const episodeReview = episodeDirectory ? await this.episodeReview(episodeDirectory) : undefined;
+    let subtitleCues = subtitleTrack.cues;
+    if (episodeReview && subtitleCues.length === 0 && episodeDirectory) {
+      const sourcePath = toRepoRelative(this.workspace, path.join(episodeDirectory, 'chapters.json'));
+      subtitleCues = episodeReview.chapters.map((chapter) => ({
+        startSeconds: chapter.startSeconds,
+        endSeconds: chapter.endSeconds,
+        text: chapter.title === 'Recording disclosure' ? RECORDING_DISCLOSURE : chapter.title,
+        sourcePath
+      }));
+    }
+    const subtitleFiles = subtitleTrack.path ? [subtitleTrack.path] : episodeDirectory && subtitleCues.length ? [path.join(episodeDirectory, 'chapters.json')] : [];
     const spectrograms = await this.findSpectrograms(input.projectId, item.absolutePath);
     const qc = await this.findQcReceipts(input.projectId, item.absolutePath);
+    if (episodeReview && episodeDirectory) {
+      qc.unshift({ kind: 'agentyankers-episode', path: toRepoRelative(this.workspace, path.join(episodeDirectory, 'quality.json')), summary: episodeReview.passed ? 'passed' : 'failed' });
+    }
     const state: ReviewState & { absolutePath?: string; studioRoot?: string } = {
       reviewId,
       projectId: input.projectId ?? projectIdFromPath(this.workspace, item.absolutePath),
       playback: { timeSeconds: 0, playing: false, rate: 1, updatedAt: new Date().toISOString() },
-      tracks: { subtitles: subtitles.map((file, index) => ({ id: `subtitles-${index}`, path: toRepoRelative(this.workspace, file),
+      tracks: { subtitles: subtitleFiles.map((file, index) => ({ id: `subtitles-${index}`, path: toRepoRelative(this.workspace, file),
         url: `${this.baseUrl}/view/${this.readGrant}/subtitles/${reviewId}.vtt`, cueCount: subtitleCues.length, cues: index === 0 ? subtitleCues : undefined })),
         subtitleCues,
         spectrogram: { available: true, url: `${this.baseUrl}/view/${this.readGrant}/spectrogram/${reviewId}.png`, ...(spectrograms[0] ? { path: toRepoRelative(this.workspace, spectrograms[0]) } : {}) } },
@@ -145,6 +161,11 @@ export class MediaReviewService {
       if (kind === 'video' || kind === 'audio') {
         const analysis = await this.analysisEvidence(item.absolutePath);
         if (analysis) state.analysis = analysis;
+        if (episodeReview && episodeDirectory) {
+          const episodeFindings = episodeReview.findings.map((finding) => ({ severity: finding.severity, code: finding.code, message: finding.message }));
+          if (state.analysis) state.analysis.findings.push(...episodeFindings);
+          else state.analysis = { path: toRepoRelative(this.workspace, episodeDirectory), evidence: [], findings: episodeFindings };
+        }
       }
     }
     this.reviews.set(reviewId, state);
@@ -518,6 +539,17 @@ export class MediaReviewService {
     if (!revision) return undefined;
     const directory = path.join(revision[1], 'qc', 'analysis', revision[2], path.basename(revision[3], path.extname(revision[3])));
     return await exists(path.join(directory, 'analysis.json')) ? directory : undefined;
+  }
+
+  private async episodeReview(directory: string): Promise<EpisodeReview> {
+    try {
+      return await reviewAgentYankersEpisode(directory);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'episode review failed';
+      return { schema: 'agentyankers/episode-review/v1', episodeId: null, passed: false,
+        checks: { spectrogram: 'failed', disclosure: 'failed', publishConsent: 'failed', chapters: 'failed' },
+        audio: null, marks: [], chapters: [], findings: [{ severity: 'error', code: 'episode_unreadable', message }] };
+    }
   }
 
   private async analysisEvidence(nearFile: string): Promise<ReviewState['analysis']> {

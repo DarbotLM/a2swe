@@ -361,7 +361,7 @@ export async function workspaceList(workspace: string, repoPath = '.', depth = 2
 
 export const CORE_COMMANDS = [
   'capabilities', 'inventory', 'snapshot', 'validate', 'runbook-verify', 'domain-init', 'project-init',
-  'voice-profiles', 'audio-render', 'qc-index', 'media-analyze', 'revisions-organize', 'revisions-analyze', 'revision-produce',
+  'voice-profiles', 'audio-render', 'qc-index', 'media-analyze', 'agentyankers-review', 'agentyankers-highlights', 'revisions-organize', 'revisions-analyze', 'revision-produce',
   'revision-promote', 'office-render', 'runbook-project', 'account-import', 'brand-theme', 'workspace-init', 'semantic-model', 'alignment-rank', 'alignment-apply', 'canonical-bind', 'domain-certify', 'job-submit', 'job-status', 'job-events',
   'asset-generate', 'asset-import', 'asset-fetch', 'asset-verify', 'release-plan', 'release-produce',
   'release-verify', 'asset-job-submit', 'asset-job-run', 'asset-job-export', 'asset-diffusion-submit',
@@ -380,6 +380,8 @@ const CORE_PATH_OPTIONS_BY_COMMAND: Partial<Record<(typeof CORE_COMMANDS)[number
   'audio-render': ['root'],
   'qc-index': ['root'],
   'media-analyze': ['file', 'out'],
+  'agentyankers-review': ['root', 'marks', 'out'],
+  'agentyankers-highlights': ['root', 'marks', 'out'],
   'revisions-organize': ['root'],
   'revisions-analyze': ['root'],
   'revision-produce': ['root'],
@@ -486,6 +488,8 @@ export const CORE_COMMAND_SCHEMAS: Record<(typeof CORE_COMMANDS)[number], { desc
   'audio-render': { description: 'Render project audio when dependencies are available.', required: ['root'], options: { root: 'Project directory', engine: 'both|kokoro|kokoro_onnx', voice: 'Voice profile ID' } },
   'qc-index': { description: 'Index project QC artifacts.', required: ['root'], options: { root: 'Project directory' } },
   'media-analyze': { description: 'Measure one audio/video file: calibrated audio spectrograms, chunked spectrograms, EBU R128 loudness, noise floor, hum, speech spectrum, transitions, per-layer video activity, video temporal-frequency spectrograms with flicker detection, and spatial detail spectrograms.', required: ['file', 'out'], options: { file: 'Media file', out: 'Output analysis directory (replaced)' } },
+  'agentyankers-review': { description: 'Review an AgentYankers episode export: voicemapper spectrogram gate, recording disclosure, publish consent for every mark, and chapter/show-notes consistency.', required: ['root'], options: { root: 'Episode directory', marks: 'Optional mark index JSON', out: 'Optional review JSON file' } },
+  'agentyankers-highlights': { description: 'Write a Remotion audiogram plan for AgentYankers call clips after the episode review passes.', required: ['root', 'out'], options: { root: 'Episode directory', out: 'Highlight plan directory', marks: 'Optional mark index JSON' } },
   'revisions-organize': { description: 'Import existing renders and release packages into renders/<project>-<year>-<NN>/ with RenderRevision manifests.', required: ['root'], options: { root: 'Project directory' } },
   'revisions-analyze': { description: 'Analyze every revision video and write qc/analysis comparison evidence and report: audio spectrograms and loudness, video spectrograms (per-layer temporal frequency and flicker), spatial detail spectrograms, layer activity and frames.', required: ['root'], options: { root: 'Project directory', force: 'true to re-analyze cached digests' } },
   'revision-produce': { description: 'Render a new revision with one full core release per voice/engine variant and promote the first variant to release/.', required: ['root'], options: { root: 'Project directory with canonical inputs', variants: 'Comma list of PROFILE:ENGINE (kokoro_onnx|kokoro)', 'keep-release': 'true to skip promotion' } },

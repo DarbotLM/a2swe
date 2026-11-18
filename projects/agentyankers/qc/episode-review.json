@@ -1,0 +1,72 @@
+{
+  "schema": "agentyankers/episode-review/v1",
+  "episodeId": "ep-fixture-moonlight",
+  "passed": true,
+  "checks": {
+    "spectrogram": "passed",
+    "disclosure": "passed",
+    "publishConsent": "passed",
+    "chapters": "passed"
+  },
+  "audio": {
+    "durationSeconds": 4,
+    "sampleRate": 24000,
+    "channels": 1,
+    "samplesPerChannel": 96000,
+    "rmsDbfs": -19.927335304027704,
+    "clippingCount": 0,
+    "clippingRatio": 0,
+    "spectrogramFrames": 160
+  },
+  "marks": [
+    {
+      "markId": "mark-night-desk",
+      "consentId": "cons-night-desk",
+      "scope": "call_and_publish"
+    }
+  ],
+  "chapters": [
+    {
+      "chapterId": "ch-01",
+      "title": "Cold open",
+      "startSeconds": 0,
+      "endSeconds": 0.4
+    },
+    {
+      "chapterId": "ch-02",
+      "title": "Recording disclosure",
+      "startSeconds": 0.4,
+      "endSeconds": 1.3
+    },
+    {
+      "chapterId": "ch-03",
+      "title": "Host intro",
+      "startSeconds": 1.3,
+      "endSeconds": 1.8
+    },
+    {
+      "chapterId": "ch-04",
+      "title": "Heckle calls Night Desk",
+      "startSeconds": 1.8,
+      "endSeconds": 3.8
+    },
+    {
+      "chapterId": "ch-05",
+      "title": "Outro",
+      "startSeconds": 3.8,
+      "endSeconds": 4
+    }
+  ],
+  "findings": [
+    {
+      "severity": "info",
+      "code": "voice_asset_absent",
+      "message": "voice library asset not on disk: en-alice_woman -> samples/vibevoice/en-alice_woman.wav"
+    },
+    {
+      "severity": "info",
+      "code": "episode_review_passed",
+      "message": "Spectrogram, disclosure, publish consent, and chapters passed."
+    }
+  ]
+}

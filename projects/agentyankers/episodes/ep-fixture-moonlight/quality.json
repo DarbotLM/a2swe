@@ -1,0 +1,27 @@
+{
+  "schema": "agentyankers/audio-quality/v1",
+  "thresholds": {
+    "profile": "dlm-voicemapper-balanced",
+    "minimum_duration_seconds": 0.5,
+    "maximum_clipping_ratio": 0.01
+  },
+  "clipping_ratio": 0,
+  "gate": {
+    "passed": true,
+    "warnings": []
+  },
+  "measurements": {
+    "duration_seconds": 4,
+    "sample_rate": 24000,
+    "channels": 1,
+    "samples_per_channel": 96000,
+    "rms_dbfs": -19.927335304027704,
+    "clipping_count": 0,
+    "spectrogram": {
+      "frame_count": 160
+    }
+  },
+  "asset_warnings": [
+    "voice library asset not on disk: en-alice_woman -> samples/vibevoice/en-alice_woman.wav"
+  ]
+}
