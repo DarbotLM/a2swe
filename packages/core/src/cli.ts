@@ -47,7 +47,8 @@ async function main(): Promise<void> {
     review: { type: 'string' }, approvals: { type: 'string' }, trust: { type: 'string' },
     content: { type: 'string' }, render: { type: 'string' }, approval: { type: 'string' }, assets: { type: 'string' },
     engine: { type: 'string' }, voice: { type: 'string' }, variants: { type: 'string' }, force: { type: 'boolean' }, 'keep-release': { type: 'boolean' },
-    'skip-media-probe': { type: 'boolean' }, install: { type: 'boolean' }, canonical: { type: 'boolean' }, audience: { type: 'string' }
+    'skip-media-probe': { type: 'boolean' }, install: { type: 'boolean' }, canonical: { type: 'boolean' }, audience: { type: 'string' },
+    marks: { type: 'string' }
   } });
   const command = positionals[0];
   function required(name: keyof typeof values): string {
@@ -69,6 +70,8 @@ async function main(): Promise<void> {
       '  audio-render --root PROJECT_DIRECTORY [--engine both|kokoro|kokoro_onnx] [--voice PROFILE_ID]',
       '  qc-index --root PROJECT_DIRECTORY',
       '  media-analyze --file MEDIA --out NEW_DIRECTORY',
+      '  agentyankers-review --root EPISODE_DIRECTORY [--marks MARK_INDEX_JSON] [--out REPORT_JSON]',
+      '  agentyankers-highlights --root EPISODE_DIRECTORY --out PLAN_DIRECTORY [--marks MARK_INDEX_JSON]',
       '  revisions-organize --root PROJECT_DIRECTORY',
       '  revisions-analyze --root PROJECT_DIRECTORY [--force]',
       '  revision-produce --root PROJECT_DIRECTORY [--variants am_michael:kokoro_onnx,af_heart:kokoro_onnx,af_bella:kokoro_onnx,am_michael:kokoro] [--keep-release]',
@@ -126,6 +129,31 @@ async function main(): Promise<void> {
     const { analyzeMedia } = await import('./media-analysis.ts');
     const report = await analyzeMedia(required('file'), required('out'));
     console.log(JSON.stringify({ out: path.resolve(required('out')), probe: report.probe, loudness: report.audio?.loudness ?? null, findings: report.findings }, null, 2));
+    return;
+  }
+  if (command === 'agentyankers-review' || command === 'agentyankers-highlights') {
+    const episodeRoot = required('root');
+    const marks = typeof values.marks === 'string' ? values.marks : undefined;
+    if (command === 'agentyankers-review') {
+      const { reviewAgentYankersEpisode, writeJson } = await import('./agentyankers-review.ts');
+      const report = await reviewAgentYankersEpisode(episodeRoot, { marksPath: marks });
+      if (values.out) await writeJson(values.out, report);
+      console.log(JSON.stringify(report, null, 2));
+      if (!report.passed) process.exitCode = 1;
+      return;
+    }
+    const { writeHighlightPlan, HighlightReviewError } = await import('./agentyankers-highlights.ts');
+    try {
+      const plan = await writeHighlightPlan(episodeRoot, required('out'), { marksPath: marks });
+      console.log(JSON.stringify({ out: path.resolve(required('out')), compositionId: plan.compositionId, clips: plan.clips.length, durationInFrames: plan.durationInFrames, renderAvailable: plan.render.available }, null, 2));
+    } catch (error) {
+      if (error instanceof HighlightReviewError) {
+        console.log(JSON.stringify(error.review, null, 2));
+        process.exitCode = 1;
+        return;
+      }
+      throw error;
+    }
     return;
   }
   if (['revisions-organize', 'revisions-analyze', 'revision-produce', 'revision-promote'].includes(command)) {

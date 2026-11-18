@@ -1,0 +1,190 @@
+{
+  "schema_version": "agentyankers/v1",
+  "episode_id": "ep-fixture-moonlight",
+  "show_name": "AgentYankers",
+  "producer": "DarbotLabs",
+  "title": "Is the Streetlight Emotionally Available",
+  "premise_id": "prem-fixture-moonlight",
+  "segments": [
+    {
+      "schema_version": "agentyankers/v1",
+      "segment_id": "seg-01",
+      "kind": "stinger",
+      "title": "Cold open",
+      "text": null,
+      "voice": null,
+      "recording_ref_id": null,
+      "start_seconds": 0,
+      "duration_seconds": 0.2,
+      "source_clip_id": null,
+      "source_session_id": null,
+      "chapter_title": "Cold open"
+    },
+    {
+      "schema_version": "agentyankers/v1",
+      "segment_id": "seg-02",
+      "kind": "disclosure",
+      "title": "Recording disclosure",
+      "text": "This is AgentYankers, an adult comedy podcast from DarbotLabs. This call is being recorded. You are on with an automated agent. Say stop if you want the call to end.",
+      "voice": {
+        "schema_version": "agentyankers/v1",
+        "voice_id": "en-alice_woman",
+        "library": "genaid-voices",
+        "provider": "vibevoice",
+        "relative_path": "samples/vibevoice/en-alice_woman.wav"
+      },
+      "recording_ref_id": null,
+      "start_seconds": 0.4,
+      "duration_seconds": 0.8,
+      "source_clip_id": null,
+      "source_session_id": null,
+      "chapter_title": "Recording disclosure"
+    },
+    {
+      "schema_version": "agentyankers/v1",
+      "segment_id": "seg-03",
+      "kind": "commentary",
+      "title": "Host intro",
+      "text": "Tonight, one streetlight and a very serious clerk.",
+      "voice": {
+        "schema_version": "agentyankers/v1",
+        "voice_id": "en-alice_woman",
+        "library": "genaid-voices",
+        "provider": "vibevoice",
+        "relative_path": "samples/vibevoice/en-alice_woman.wav"
+      },
+      "recording_ref_id": null,
+      "start_seconds": 1.3,
+      "duration_seconds": 0.4,
+      "source_clip_id": null,
+      "source_session_id": null,
+      "chapter_title": "Host intro"
+    },
+    {
+      "schema_version": "agentyankers/v1",
+      "segment_id": "seg-04",
+      "kind": "commentary",
+      "title": "Heckle asks about Thursday",
+      "text": "Heckle asks if the streetlight can commit to Thursdays.",
+      "voice": {
+        "schema_version": "agentyankers/v1",
+        "voice_id": "en-alice_woman",
+        "library": "genaid-voices",
+        "provider": "vibevoice",
+        "relative_path": "samples/vibevoice/en-alice_woman.wav"
+      },
+      "recording_ref_id": null,
+      "start_seconds": 1.8,
+      "duration_seconds": 0.3,
+      "source_clip_id": "clip-night-desk",
+      "source_session_id": "call-heckle-mark-night-desk",
+      "chapter_title": "Heckle calls Night Desk"
+    },
+    {
+      "schema_version": "agentyankers/v1",
+      "segment_id": "seg-05",
+      "kind": "call_clip",
+      "title": "Night Desk",
+      "text": "The streetlight is booked through Thursday.",
+      "voice": null,
+      "recording_ref_id": "rec-heckle-mark-night-desk",
+      "start_seconds": 2.2,
+      "duration_seconds": 1.2,
+      "source_clip_id": "clip-night-desk",
+      "source_session_id": "call-heckle-mark-night-desk",
+      "chapter_title": null
+    },
+    {
+      "schema_version": "agentyankers/v1",
+      "segment_id": "seg-06",
+      "kind": "laugh",
+      "title": "Fake crowd",
+      "text": null,
+      "voice": null,
+      "recording_ref_id": null,
+      "start_seconds": 3.5,
+      "duration_seconds": 0.2,
+      "source_clip_id": "clip-night-desk",
+      "source_session_id": "call-heckle-mark-night-desk",
+      "chapter_title": null
+    },
+    {
+      "schema_version": "agentyankers/v1",
+      "segment_id": "seg-07",
+      "kind": "commentary",
+      "title": "Outro",
+      "text": "That was the municipal position.",
+      "voice": {
+        "schema_version": "agentyankers/v1",
+        "voice_id": "en-alice_woman",
+        "library": "genaid-voices",
+        "provider": "vibevoice",
+        "relative_path": "samples/vibevoice/en-alice_woman.wav"
+      },
+      "recording_ref_id": null,
+      "start_seconds": 3.8,
+      "duration_seconds": 0.2,
+      "source_clip_id": null,
+      "source_session_id": null,
+      "chapter_title": "Outro"
+    }
+  ],
+  "cues": [
+    {
+      "schema_version": "agentyankers/v1",
+      "cue_id": "cue-stinger-in",
+      "kind": "stinger",
+      "placement": "before",
+      "anchor_id": "ep-fixture-moonlight",
+      "gain_db": -12,
+      "duration_seconds": 0.2
+    },
+    {
+      "schema_version": "agentyankers/v1",
+      "cue_id": "cue-laugh-clip-night-desk",
+      "kind": "laugh",
+      "placement": "after",
+      "anchor_id": "clip-night-desk",
+      "gain_db": -12,
+      "duration_seconds": 0.2
+    }
+  ],
+  "chapters": [
+    {
+      "schema_version": "agentyankers/v1",
+      "chapter_id": "ch-01",
+      "title": "Cold open",
+      "start_seconds": 0,
+      "end_seconds": 0.4
+    },
+    {
+      "schema_version": "agentyankers/v1",
+      "chapter_id": "ch-02",
+      "title": "Recording disclosure",
+      "start_seconds": 0.4,
+      "end_seconds": 1.3
+    },
+    {
+      "schema_version": "agentyankers/v1",
+      "chapter_id": "ch-03",
+      "title": "Host intro",
+      "start_seconds": 1.3,
+      "end_seconds": 1.8
+    },
+    {
+      "schema_version": "agentyankers/v1",
+      "chapter_id": "ch-04",
+      "title": "Heckle calls Night Desk",
+      "start_seconds": 1.8,
+      "end_seconds": 3.8
+    },
+    {
+      "schema_version": "agentyankers/v1",
+      "chapter_id": "ch-05",
+      "title": "Outro",
+      "start_seconds": 3.8,
+      "end_seconds": 4
+    }
+  ],
+  "disclosure_text": "This is AgentYankers, an adult comedy podcast from DarbotLabs. This call is being recorded. You are on with an automated agent. Say stop if you want the call to end."
+}

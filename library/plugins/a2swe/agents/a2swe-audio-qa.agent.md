@@ -66,3 +66,48 @@ Return:
 - Whether cleanup ran, and which actions were applied
 - The spectrogram and metrics artifact paths
 - The focused commands used for verification
+
+## AgentYankers episodes
+
+When the checkout contains `projects/agentyankers`, review an exported episode
+directory as well as any core-managed Remotion narration. The directory holds
+`episode.wav`, `chapters.json`, `show_notes.md`, `show_notes.json`,
+`quality.json`, `rundown.json`, `marks.json`, and `sessions.json`. This profile
+does not place calls, load PersonaPlex or VibeVoice, or copy voice-library
+assets. The show model stays in `genaid_audio.agentyankers` on
+`DarbotLM/darbot-vllm` main.
+
+```powershell
+node packages\core\src\cli.ts agentyankers-review --root projects\agentyankers\episodes\ep-fixture-moonlight --out projects\agentyankers\qc\episode-review.json
+node packages\core\src\cli.ts agentyankers-highlights --root projects\agentyankers\episodes\ep-fixture-moonlight --out projects\agentyankers\qc\highlights
+```
+
+Required gates:
+
+- Spectrogram. `quality.json` uses schema `agentyankers/audio-quality/v1` and the
+  dlm-voicemapper balanced gate: at least 0.50 seconds, clipping ratio at most
+  1%, a non-empty spectrogram, and a finite RMS. Measure `episode.wav` again.
+  A passed gate with a silent file or an empty spectrogram fails.
+- Disclosure. The rundown, the disclosure segment, show notes JSON, and show
+  notes markdown contain the exact recording disclosure sentence.
+- Publish consent. Every mark named in the show notes or the session ledger has
+  an index record with `opted_in`, scope `publish` or `call_and_publish`, and
+  `disclosure_accepted`. The ledger snapshot, `disclosure_played`, status
+  `recorded`, and the disclosure sentence must agree. Call-only and opted-out
+  marks fail the episode if they appear.
+- Chapters. `chapters.json`, rundown chapters, and show note chapters match,
+  and the markdown timecodes match those starts.
+- Highlights. `agentyankers-highlights` writes Remotion props for
+  `AgentYankersHighlight` only after the review passes. The composition is
+  `projects/agentyankers/remotion/src/index.tsx`. Render it with the shared
+  template Remotion install. Do not add a second Remotion runtime.
+
+Phone numbers are refused. Findings name the file and do not repeat the matched
+text. LiveKit, PersonaPlex, and VibeVoice secrets stay in environment variables
+and are not written into the review.
+
+Add to the handoff:
+
+- Whether each AgentYankers gate passed
+- The episode id and the consent ids that were verified
+- The highlight plan path, and whether a Remotion render was invoked

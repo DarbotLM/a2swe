@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "1.0.0",
+  "runbookId": "agentyankers",
+  "projectId": "agentyankers",
+  "updatedAt": "2026-11-18T00:00:00.000Z",
+  "domainDigest": null,
+  "contentDigest": null,
+  "stage": "qa",
+  "gates": [
+    {
+      "name": "episode-review",
+      "status": "passed",
+      "evidencePath": "qc/episode-review.json",
+      "evidenceDigest": "c0a418823f151b7da3776994a1675715e396245575a09985c6ddd085b22e2d75"
+    },
+    {
+      "name": "highlight-plan",
+      "status": "passed",
+      "evidencePath": "qc/highlights/highlight-plan.json",
+      "evidenceDigest": "e9de15786fa632406a581d2e1f17623984e2cc5832ea1f62f8163b49ae2c126e"
+    },
+    {
+      "name": "publication",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    }
+  ],
+  "stages": [
+    {
+      "name": "scaffold",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [],
+      "evidencePaths": [
+        "README.md",
+        "agent/SWE_AGENT.md"
+      ]
+    },
+    {
+      "name": "production",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "scaffold"
+      ],
+      "evidencePaths": [
+        "scripts/produce_episode.py",
+        "canonical/mark_index.json",
+        "episodes/ep-fixture-moonlight/rundown.json",
+        "episodes/ep-fixture-moonlight/episode.wav",
+        "episodes/ep-fixture-moonlight/marks.json",
+        "episodes/ep-fixture-moonlight/sessions.json"
+      ]
+    },
+    {
+      "name": "qa",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "production"
+      ],
+      "evidencePaths": [
+        "qc/episode-review.json",
+        "episodes/ep-fixture-moonlight/quality.json",
+        "episodes/ep-fixture-moonlight/chapters.json",
+        "episodes/ep-fixture-moonlight/show_notes.md",
+        "episodes/ep-fixture-moonlight/show_notes.json"
+      ]
+    },
+    {
+      "name": "highlights",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "qa"
+      ],
+      "evidencePaths": [
+        "qc/highlights/highlight-plan.json",
+        "remotion/src/index.tsx"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "README.md",
+      "digest": "7dada182b4c8d25f81a293be59a72765be64d16ba13637097838f5c4114c1e7c",
+      "mediaType": "text/markdown",
+      "stage": "scaffold"
+    },
+    {
+      "path": "agent/SWE_AGENT.md",
+      "digest": "384953f466371aeaff51dd4ce422434ca4fa5b6ad13c5dd7bbc8520de7ea68d4",
+      "mediaType": "text/markdown",
+      "stage": "scaffold"
+    },
+    {
+      "path": "scripts/produce_episode.py",
+      "digest": "8e4dc87558c783a46460a7af7bc5f0f5b5dc5b2c6bde65bc1350871fe9df0b08",
+      "mediaType": "text/x-python",
+      "stage": "production"
+    },
+    {
+      "path": "canonical/mark_index.json",
+      "digest": "253cb44fff67425e673adc0cb4b9f6e2bc3dd6290fba7aefa9ec51c8b0cbe29d",
+      "mediaType": "application/json",
+      "stage": "production"
+    },
+    {
+      "path": "episodes/ep-fixture-moonlight/episode.wav",
+      "digest": "22cdab534f7a4b9bd0ae3b61382eacb3dab2fed780cf8bf27ba427d4cf6201be",
+      "mediaType": "audio/wav",
+      "stage": "production"
+    },
+    {
+      "path": "episodes/ep-fixture-moonlight/marks.json",
+      "digest": "253cb44fff67425e673adc0cb4b9f6e2bc3dd6290fba7aefa9ec51c8b0cbe29d",
+      "mediaType": "application/json",
+      "stage": "production"
+    },
+    {
+      "path": "episodes/ep-fixture-moonlight/sessions.json",
+      "digest": "270732ee8fc055f7acda8f760a1ec680d48f5937bde1b54fc4f6a121c7c43b32",
+      "mediaType": "application/json",
+      "stage": "production"
+    },
+    {
+      "path": "episodes/ep-fixture-moonlight/rundown.json",
+      "digest": "378d43ccff9456f2ca144d10078109082cbcb7967a2031839be91dc17ed8a433",
+      "mediaType": "application/json",
+      "stage": "production"
+    },
+    {
+      "path": "episodes/ep-fixture-moonlight/quality.json",
+      "digest": "f69085f1a93ab68e6c4fc3f03f8fc1b0429d97ba1e84adb87ed0f2cbcf7f39c0",
+      "mediaType": "application/json",
+      "stage": "qa"
+    },
+    {
+      "path": "episodes/ep-fixture-moonlight/chapters.json",
+      "digest": "f140309f8e6a7071f4cb9e771b7af1ff335bbbc1f89ba67dba3e52ab5bffe7da",
+      "mediaType": "application/json",
+      "stage": "qa"
+    },
+    {
+      "path": "episodes/ep-fixture-moonlight/show_notes.md",
+      "digest": "b52df511e95db32eeb6e782c21cc5a0f4e7ced0ba80e18da6acd0edb062c3768",
+      "mediaType": "text/markdown",
+      "stage": "qa"
+    },
+    {
+      "path": "episodes/ep-fixture-moonlight/show_notes.json",
+      "digest": "d32643eb3f98f941f66e6f467b79041d4e2bcec36716adeecdfb245efbf0d470",
+      "mediaType": "application/json",
+      "stage": "qa"
+    },
+    {
+      "path": "qc/episode-review.json",
+      "digest": "c0a418823f151b7da3776994a1675715e396245575a09985c6ddd085b22e2d75",
+      "mediaType": "application/json",
+      "stage": "qa"
+    },
+    {
+      "path": "qc/highlights/highlight-plan.json",
+      "digest": "e9de15786fa632406a581d2e1f17623984e2cc5832ea1f62f8163b49ae2c126e",
+      "mediaType": "application/json",
+      "stage": "highlights"
+    },
+    {
+      "path": "remotion/src/index.tsx",
+      "digest": "8f441782e270d47814772963a94d70e1fb83a9e48fa12040d2960c21e0fe48bf",
+      "mediaType": "text/tsx",
+      "stage": "highlights"
+    }
+  ],
+  "blockers": [
+    "Publication stays outside a2swe. LiveKit is not opened from this checkout, and voice assets stay in GENAID_VOICES_DIR."
+  ],
+  "nextAction": "Review episodes with agentyankers-review before rendering AgentYankersHighlight. Do not publish from this repo."
+}
