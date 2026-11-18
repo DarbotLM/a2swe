@@ -6,7 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { writeHighlightPlan, HighlightReviewError } from '../../packages/core/src/agentyankers-highlights.ts';
-import { containsPhoneNumber, phoneRefusal, RECORDING_DISCLOSURE, reviewAgentYankersEpisode, writeFixtureEpisode, writeJson } from '../../packages/core/src/agentyankers-review.ts';
+import { containsPhoneNumber, phoneRefusal, readWav, RECORDING_DISCLOSURE, reviewAgentYankersEpisode, writeFixtureEpisode, writeJson, writeWav } from '../../packages/core/src/agentyankers-review.ts';
 import { MediaReviewService } from '../../library/integrations/copilot/media-review.ts';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -19,6 +19,67 @@ async function tempEpisode(): Promise<{ root: string; episode: string; cleanup: 
   await writeFixtureEpisode(episode);
   return { root, episode, cleanup: () => rm(root, { recursive: true, force: true }) };
 }
+
+function wavWithFormat(bits: number, dataLength: number, options: { format?: number; channels?: number; blockAlign?: number; fmtSize?: number } = {}): Buffer {
+  const format = options.format ?? 1;
+  const channels = options.channels ?? 1;
+  const fmtSize = options.fmtSize ?? 16;
+  const blockAlign = options.blockAlign ?? Math.max(1, channels * Math.floor(bits / 8));
+  const fmt = Buffer.alloc(8 + fmtSize);
+  fmt.write('fmt ', 0, 'ascii');
+  fmt.writeUInt32LE(fmtSize, 4);
+  if (fmtSize >= 16) {
+    fmt.writeUInt16LE(format, 8);
+    fmt.writeUInt16LE(channels, 10);
+    fmt.writeUInt32LE(24_000, 12);
+    fmt.writeUInt32LE(24_000 * blockAlign, 16);
+    fmt.writeUInt16LE(blockAlign, 20);
+    fmt.writeUInt16LE(bits, 22);
+  }
+  const data = Buffer.alloc(8 + dataLength);
+  data.write('data', 0, 'ascii');
+  data.writeUInt32LE(dataLength, 4);
+  const body = Buffer.concat([fmt, data]);
+  const header = Buffer.alloc(12);
+  header.write('RIFF', 0, 'ascii');
+  header.writeUInt32LE(4 + body.length, 4);
+  header.write('WAVE', 8, 'ascii');
+  return Buffer.concat([header, body]);
+}
+
+test('WAV reader accepts 16-bit PCM and 32-bit float and refuses an unvalidated bit depth', () => {
+  const pcm = writeWav(Float64Array.from([0, 0.5, -0.5, 1]), 24_000);
+  assert.equal(readWav(pcm).samples.length, 4);
+  assert.ok(Math.abs(readWav(pcm).samples[1]! - 0.5) < 0.001);
+  const floatData = Buffer.alloc(4);
+  floatData.writeFloatLE(0.25, 0);
+  const fmt = Buffer.alloc(24);
+  fmt.write('fmt ', 0, 'ascii');
+  fmt.writeUInt32LE(16, 4);
+  fmt.writeUInt16LE(3, 8);
+  fmt.writeUInt16LE(1, 10);
+  fmt.writeUInt32LE(24_000, 12);
+  fmt.writeUInt32LE(96_000, 16);
+  fmt.writeUInt16LE(4, 20);
+  fmt.writeUInt16LE(32, 22);
+  const data = Buffer.concat([Buffer.from('data'), Buffer.alloc(4), floatData]);
+  data.writeUInt32LE(4, 4);
+  const body = Buffer.concat([fmt, data]);
+  const header = Buffer.alloc(12);
+  header.write('RIFF', 0, 'ascii');
+  header.writeUInt32LE(4 + body.length, 4);
+  header.write('WAVE', 8, 'ascii');
+  assert.ok(Math.abs(readWav(Buffer.concat([header, body])).samples[0]! - 0.25) < 1e-6);
+  for (const bytes of [
+    wavWithFormat(0, 4),
+    wavWithFormat(24, 6),
+    wavWithFormat(12, 4),
+    wavWithFormat(16, 3),
+    wavWithFormat(16, 4, { fmtSize: 8 }),
+    wavWithFormat(16, 2, { channels: 0 }),
+    wavWithFormat(16, 2, { blockAlign: 1 })
+  ]) assert.throws(() => readWav(bytes), /wav_header/);
+});
 
 test('fixture episode passes spectrogram, disclosure, publish consent, and chapter checks', async () => {
   const episode = await writeFixtureEpisode(path.join(await mkdtemp(path.join(tmpdir(), 'agentyankers-pass-')), 'episode'));

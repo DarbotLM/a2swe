@@ -103,6 +103,15 @@ interface WavAudio {
   samples: Float64Array;
 }
 
+const MAX_WAV_FRAMES = 60 * 60 * 48_000;
+
+/** Byte width for the two layouts this reviewer decodes. Anything else is refused before allocation. */
+function wavSampleWidth(audioFormat: number, bits: number): number {
+  if (audioFormat === 1 && bits === 16) return 2;
+  if (audioFormat === 3 && bits === 32) return 4;
+  throw new Error('wav_header');
+}
+
 export function readWav(bytes: Buffer): WavAudio {
   if (bytes.length < 12 || bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 12) !== 'WAVE') {
     throw new Error('wav_header');
@@ -112,6 +121,8 @@ export function readWav(bytes: Buffer): WavAudio {
   let channels = 0;
   let sampleRate = 0;
   let bits = 0;
+  let blockAlign = 0;
+  let sawFormat = false;
   let data: Buffer | undefined;
   while (offset + 8 <= bytes.length) {
     const id = bytes.toString('ascii', offset, offset + 4);
@@ -120,23 +131,30 @@ export function readWav(bytes: Buffer): WavAudio {
     const end = start + size;
     if (end > bytes.length) throw new Error('wav_header');
     if (id === 'fmt ') {
+      if (size < 16) throw new Error('wav_header');
       audioFormat = bytes.readUInt16LE(start);
       channels = bytes.readUInt16LE(start + 2);
       sampleRate = bytes.readUInt32LE(start + 4);
+      blockAlign = bytes.readUInt16LE(start + 12);
       bits = bytes.readUInt16LE(start + 14);
+      sawFormat = true;
     } else if (id === 'data') data = bytes.subarray(start, end);
     offset = end + (size % 2);
   }
-  if (!data || !sampleRate || !channels || (audioFormat !== 1 && audioFormat !== 3)) throw new Error('wav_header');
-  const samplesPerChannel = Math.floor(data.length / channels / (bits / 8));
+  if (!sawFormat || !data) throw new Error('wav_header');
+  if (!Number.isInteger(sampleRate) || sampleRate <= 0 || sampleRate > 384_000) throw new Error('wav_header');
+  if (!Number.isInteger(channels) || channels < 1 || channels > 8) throw new Error('wav_header');
+  const width = wavSampleWidth(audioFormat, bits);
+  const frameBytes = channels * width;
+  if (blockAlign !== frameBytes || data.length % frameBytes !== 0) throw new Error('wav_header');
+  const samplesPerChannel = data.length / frameBytes;
+  if (samplesPerChannel > MAX_WAV_FRAMES) throw new Error('wav_header');
   const samples = new Float64Array(samplesPerChannel);
   for (let frame = 0; frame < samplesPerChannel; frame += 1) {
     let total = 0;
     for (let channel = 0; channel < channels; channel += 1) {
-      const index = (frame * channels + channel) * (bits / 8);
-      if (audioFormat === 3 && bits === 32) total += data.readFloatLE(index);
-      else if (audioFormat === 1 && bits === 16) total += data.readInt16LE(index) / 32767;
-      else throw new Error('wav_header');
+      const index = (frame * channels + channel) * width;
+      total += width === 4 ? data.readFloatLE(index) : data.readInt16LE(index) / 32767;
     }
     samples[frame] = total / channels;
   }
@@ -167,6 +185,7 @@ export function writeWav(samples: Float64Array, sampleRate: number): Buffer {
 }
 
 export function measurePcm(samples: Float64Array, sampleRate: number, channels = 1): EpisodeAudioMeasurement {
+  if (!Number.isInteger(channels) || channels < 1) throw new Error('wav_header');
   let sum = 0;
   let clipped = 0;
   for (let index = 0; index < samples.length; index += 1) {
