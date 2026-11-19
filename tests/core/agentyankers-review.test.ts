@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -220,7 +220,11 @@ test('CLI review and highlight commands agree on the fixture episode', async () 
 });
 
 test('project media and brand selections are isolated and list finished renders once', async () => {
-  const workspace = await mkdtemp(path.join(tmpdir(), 'a2swe-project-review-'));
+  const fixture = await mkdtemp(path.join(tmpdir(), 'a2swe-project-review-'));
+  const checkout = path.join(fixture, 'checkout');
+  const workspace = path.join(fixture, 'workspace');
+  await mkdir(checkout);
+  await symlink(checkout, workspace, process.platform === 'win32' ? 'junction' : 'dir');
   const service = new MediaReviewService(workspace);
   try {
     const north = path.join(workspace, 'projects', 'north');
@@ -239,7 +243,7 @@ test('project media and brand selections are isolated and list finished renders 
     assert.deepEqual((await service.projectBrand('south')).assets, []);
   } finally {
     await service.close();
-    await rm(workspace, { recursive: true, force: true });
+    await rm(fixture, { recursive: true, force: true });
   }
 });
 

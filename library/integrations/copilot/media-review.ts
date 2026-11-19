@@ -576,7 +576,9 @@ export class MediaReviewService {
   private async walkFiles(root: string, skipAtRoot = new Set<string>()): Promise<string[]> {
     const files: string[] = [];
     const info = await stat(root);
-    if (!info.isDirectory() || path.relative(path.resolve(root), await realpath(root))) return files;
+    const physicalWorkspace = await realpath(this.workspace);
+    const expected = path.resolve(physicalWorkspace, path.relative(this.workspace, root));
+    if (!info.isDirectory() || path.relative(expected, await realpath(root))) return files;
     async function walk(directory: string) {
       if (files.length >= MAX_WALK_FILES) return;
       const dir = await opendir(directory);
