@@ -476,13 +476,13 @@ function Install-LockedRenderer {
             Fail "Unexpected model registry path for $($model.Key)." 2
         }
         $destination = Join-Path $env:USERPROFILE $entry.path.Substring(2)
-        if (-not (Test-Path -LiteralPath $destination) -or $model.Source) {
+        if (-not (Test-Path -LiteralPath $destination) -or $model['Source']) {
             $staged = Join-Path $script:CacheRoot (Split-Path -Leaf $destination)
-            if ($model.Source) {
-                Copy-Item -LiteralPath $model.Source -Destination $staged
-            } elseif ($model.Uri) {
+            if ($model['Source']) {
+                Copy-Item -LiteralPath $model['Source'] -Destination $staged
+            } elseif ($model['Uri']) {
                 Write-Log 'INFO' "Downloading narration asset $($model.Key)"
-                Invoke-WebRequest -Uri $model.Uri -OutFile $staged -TimeoutSec 300
+                Invoke-WebRequest -Uri $model['Uri'] -OutFile $staged -TimeoutSec 300
             } else {
                 Fail 'The normalized Kokoro ONNX model is required. Pass its exact-hash export with -KokoroOnnxModel.' 2
             }
