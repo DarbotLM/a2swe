@@ -41,6 +41,7 @@ const ALLOWED_METHODS: &[&str] = &[
     "tools.call",
     "tools.cancel",
     "intake",
+    "brand.project",
     "review.list",
     "review.open",
     "review.state",
@@ -249,6 +250,8 @@ impl BridgeManager {
             Duration::from_secs(2100)
         } else if method == "project.generate" {
             Duration::from_secs(600)
+        } else if method == "review.studio" {
+            Duration::from_secs(150)
         } else if method == "review.frame" || method == "review.spectrogram" {
             Duration::from_secs(120)
         } else {
@@ -553,6 +556,9 @@ pub fn run() {
                 eprintln!("a2swe bridge startup: {error}");
             }
             app.manage(manager);
+            for config in &app.config().app.windows {
+                tauri::WebviewWindowBuilder::from_config(app, config)?.build()?;
+            }
             let position_path = app.path().app_config_dir()?.join("widget-position.json");
             if position_path.is_file() {
                 let position: [i32; 2] = serde_json::from_slice(&fs::read(position_path)?)?;
