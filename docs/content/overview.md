@@ -34,7 +34,7 @@ redistribution checks.
 
 ## Shared runtime rules
 
-- Use the repository `.venv` on Python 3.14.7.
+- Use the toolbox-managed Python 3.15 renderer.
 - Install `template/requirements.lock.txt`.
 - Prefer Kokoro ONNX when ONNX model paths are configured.
 - Keep claims tied to cited evidence.

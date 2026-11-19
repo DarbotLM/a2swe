@@ -51,7 +51,7 @@ Human review remains optional and external.
 
 ## Speech rules
 
-- Use the repository `.venv` on Python 3.14.7
+- Use the toolbox-managed Python 3.15 renderer
 - Install `template/requirements.lock.txt`
 - Prefer Kokoro ONNX when `KOKORO_ONNX_MODEL` and `KOKORO_ONNX_VOICES` are set
 - Use explicit PyTorch Kokoro only when `A2SWE_KOKORO_CONFIG`,

@@ -52,7 +52,7 @@ horizontal squeeze or alternate-language baseline adjustment. English TTS
 defaults on Python 3.14 use the upgraded local Kokoro/Misaki stack, or explicit
 Edge `en-US-AndrewNeural` at +0%. The dependency lock includes local upgraded
 Misaki, Kokoro and Kokoro ONNX wheels and the English spaCy model. Full English
-inference is verified on Python 3.14.7; ONNX uses supplied model/voice-bank paths.
+inference is verified on Python 3.15; ONNX uses supplied model/voice-bank paths.
 Piper needs to be hardened and enhanced. Do not substitute model imports for real inference evidence.
 
 ## Image Inventory and Disposition

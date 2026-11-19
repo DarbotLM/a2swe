@@ -18,15 +18,10 @@ The template package pins:
 
 ## Python runtime
 
-Use one repository `.venv` on Python 3.14.7.
-
-`template/requirements.lock.txt` pins the dayour fork wheels for:
-
-- `kokoro`
-- `kokoro-onnx`
-- `misaki`
-
-It also pins the supporting runtime packages needed by the speech pipeline.
+The Windows renderer uses Python 3.15 in `.a2swe/speech315`. The toolbox
+provisions native ONNX Runtime and builds Kokoro, Kokoro ONNX, and Misaki
+from the verified source commits in `template/speech-sources.json`.
+The generated release records the speech dependencies and build provenance.
 
 ## System dependencies
 

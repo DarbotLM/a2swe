@@ -1,33 +1,25 @@
 ---
 title: Speech stack integration
-description: Repository speech-stack rules for the shared Python 3.14 environment, locked Kokoro forks, and core-managed audio generation.
+description: Repository speech-stack rules for the shared Python 3.15 environment, locked Kokoro forks, and core-managed audio generation.
 ---
 
 ## Runtime baseline
 
-Use the repository `.venv` on Python 3.14.7.
-
-The lockfile in `template/requirements.lock.txt` pins the dayour fork wheels for:
-
-- `kokoro`
-- `kokoro-onnx`
-- `misaki`
-
-Those wheels come from the `py314-2026.09.17` release set. Do not substitute
-different packages just because a similarly named upstream build exists.
+The Windows renderer uses Python 3.15 in `.a2swe/speech315`. The toolbox
+provisions native ONNX Runtime and builds Kokoro, Kokoro ONNX, and Misaki
+from the verified source commits in `template/speech-sources.json`.
+The generated release records the speech dependencies and build provenance.
 
 ## Install
 
 ```powershell
-uv python install 3.14.7
-uv venv --python 3.14.7 .venv --seed
-Push-Location template
-..\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
-Pop-Location
+.\scripts\toolbox.ps1 -Step RenderDeps
 ```
 
-If an older environment already exists, resynchronize it from the lockfile rather
-than mixing versions.
+The toolbox uses a dedicated renderer environment. It retains the built wheels
+and records their hashes for verification during rendering. On a fresh
+machine, pass the normalized exporter output with `-KokoroOnnxModel`. The
+toolbox checks the export against the model registry before installing it.
 
 ## Engine selection
 
@@ -38,8 +30,8 @@ Supported values are:
 - `kokoro`
 - `kokoro_onnx`
 
-`auto` prefers Kokoro ONNX when `KOKORO_ONNX_MODEL` and `KOKORO_ONNX_VOICES`
-exist. Explicit `kokoro` uses `A2SWE_KOKORO_CONFIG`,
+`auto` uses Kokoro ONNX and requires `KOKORO_ONNX_MODEL` and
+`KOKORO_ONNX_VOICES`. Explicit `kokoro` uses `A2SWE_KOKORO_CONFIG`,
 `A2SWE_KOKORO_WEIGHTS`, and the same `KOKORO_ONNX_VOICES` bank.
 
 Select the voice with `ContentIR.voice.profileId`, optional `speed`, and optional
@@ -49,7 +41,7 @@ Both engines use the same selected voice tensor and Misaki phoneme chunks.
 Old backend-specific voice/language/speed environment overrides now fail with a
 migration message rather than silently changing a digest-bound voice profile.
 `A2SWE_PYTHON` still selects an absolute interpreter; otherwise the core uses
-the repository `.venv`.
+the toolbox-managed renderer on Windows.
 
 ```powershell
 npm run a2swe -- voice-profiles
@@ -105,7 +97,7 @@ and `O Auth` to `HIPAA` and `OAuth`.
 Use these checks after speech-stack changes:
 
 ```powershell
-.\.venv\Scripts\python.exe template\scripts\test_pipeline.py -v
+.\.a2swe\speech315\python.exe template\scripts\test_pipeline.py -v
 npm --prefix template run typecheck
 npm --prefix template run build
 ```

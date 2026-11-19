@@ -86,6 +86,7 @@ class PipelineTests(unittest.TestCase):
             return np.ones(module.SR, dtype=np.float32) * 0.1, [0.0, 0.5], 1.0
 
         module.synth_sentence = fake_synthesis
+        module.ENGINE = 'kokoro'
         narration = self.root / 'script/narration.txt'
         narration.write_text('# CHAPTER 1 Opening\nHello world.|One clear idea.\n', encoding='utf-8')
         with patch.object(module, 'fork_provenance', return_value={'kokoro': {'url': 'fixture'}}), \
@@ -184,13 +185,12 @@ class PipelineTests(unittest.TestCase):
         module.runtime_fingerprint.cache_clear()
         self.assertNotEqual(first, module.cache_path('same text', '.wav'))
 
-    def test_unpinned_fork_is_rejected(self):
-        (self.root / 'requirements.lock.txt').write_text(
-            'kokoro @ https://github.com/dayour/kokoro/releases/download/test/kokoro.whl#sha256=' + 'a' * 64,
-            encoding='utf-8')
-        with patch('speech_runtime.distribution') as package:
+    def test_unverified_fork_is_rejected(self):
+        (self.root / 'speech-sources.json').write_text('{}', encoding='utf-8')
+        (self.root / 'a2swe-speech-wheels.json').write_text('{}', encoding='utf-8')
+        with patch('speech_runtime.sys.prefix', str(self.root)), patch('speech_runtime.distribution') as package:
             package.return_value.read_text.return_value = json.dumps({'url': 'https://pypi.org/upstream.whl'})
-            with self.assertRaisesRegex(SystemExit, 'not the locked fork'):
+            with self.assertRaisesRegex(SystemExit, 'no retained verified wheel'):
                 fork_provenance(self.root, 'kokoro')
 
     def test_invalid_wave_is_not_cached(self):
@@ -208,19 +208,19 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, 'English'):
             module.parse(str(narration))
 
-    def test_python314_auto_stays_local(self):
+    def test_python315_auto_uses_onnx(self):
         module = self.load_tts()
-        with patch.object(module.sys, 'version_info', (3, 14, 7)):
-            self.assertEqual(module.resolve_engine('auto'), 'kokoro')
+        with patch.object(module.sys, 'version_info', (3, 15, 2)):
+            self.assertEqual(module.resolve_engine('auto'), 'kokoro_onnx')
             self.assertEqual(module.resolve_engine('edge'), 'edge')
             for engine in ('kokoro', 'kokoro_onnx'):
                 self.assertEqual(module.resolve_engine(engine), engine)
 
-    def test_tts_requires_python314(self):
+    def test_tts_requires_python315(self):
         module = self.load_tts()
         with patch.object(module.sys, 'version_info', (3, 13, 0)):
-            with self.assertRaisesRegex(SystemExit, 'Python 3.14 is required'):
-                module.require_python314()
+            with self.assertRaisesRegex(SystemExit, 'Python 3.15 is required'):
+                module.require_python315()
 
     def test_piper_requires_model(self):
         module = self.load_tts()

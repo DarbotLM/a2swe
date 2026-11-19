@@ -10,18 +10,17 @@ if (python && !isAbsolute(python)) {
 }
 if (!python) {
   for (let dir = root; ; dir = dirname(dir)) {
-    const candidate = join(dir, '.venv', process.platform === 'win32' ? 'Scripts' : 'bin',
-      process.platform === 'win32' ? 'python.exe' : 'python');
+    const candidate = process.platform === 'win32' ? join(dir, '.a2swe', 'speech315', 'python.exe') : join(dir, '.venv', 'bin', 'python');
     if (existsSync(candidate)) { python = candidate; break; }
     if (dirname(dir) === dir) break;
   }
 }
 if (!python || !existsSync(python)) {
-  throw new Error('Create a Python 3.14 .venv and install requirements.lock.txt, or set A2SWE_PYTHON.');
+  throw new Error('Provision the Python 3.15 renderer with toolbox.ps1 -Step RenderDeps, or set A2SWE_PYTHON.');
 }
-const version = spawnSync(python, ['-c', 'import sys; print(sys.version.split()[0]); sys.exit(sys.version_info[:2] != (3, 14))'], {encoding: 'utf8'});
+const version = spawnSync(python, ['-c', 'import sys; print(sys.version.split()[0]); sys.exit(sys.version_info[:2] != (3, 15))'], {encoding: 'utf8'});
 if (version.error) throw version.error;
-if (version.status !== 0) throw new Error(`Python 3.14 required: ${version.stdout} ${version.stderr}`);
+if (version.status !== 0) throw new Error(`Python 3.15 required: ${version.stdout} ${version.stderr}`);
 const [script, ...args] = process.argv.slice(2);
 if (!script) throw new Error('Pass a Python script path.');
 console.log(`Python ${version.stdout.trim()}: ${python}`);

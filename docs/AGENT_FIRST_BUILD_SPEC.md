@@ -92,9 +92,10 @@ and reruns MP4 QC.
 
 ## Speech and timing
 
-The repository uses one `.venv` on Python 3.14.7. Dependencies are locked in
-`template/requirements.lock.txt`, including dayour fork wheels for Kokoro,
-Kokoro ONNX, and Misaki from the `py314-2026.09.17` release set.
+The Windows renderer uses Python 3.15 in `.a2swe/speech315`. The toolbox
+provisions native ONNX Runtime and builds Kokoro, Kokoro ONNX, and Misaki
+from the verified source commits in `template/speech-sources.json`.
+The generated release records the speech dependencies and build provenance.
 
 The core-managed path defaults to Kokoro ONNX when ONNX model paths are available.
 PyTorch Kokoro remains optional through the `A2SWE_KOKORO_*` model paths.

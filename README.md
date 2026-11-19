@@ -80,19 +80,15 @@ their own copy.
 
 ## Install
 
-Use Node.js 24 and a single repository `.venv` on Python 3.14.7.
+Use Node.js 24 and the toolbox-managed Python 3.15 renderer.
 
 ```powershell
 npm ci --ignore-scripts
 npm run build
 npm run contracts:check
 npm test
-uv python install 3.14.7
-uv venv --python 3.14.7 .venv --seed
-Push-Location template
-..\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
-Pop-Location
-.\.venv\Scripts\python.exe template\scripts\test_pipeline.py -v
+.\scripts\toolbox.ps1 -Step RenderDeps
+.\.a2swe\speech315\python.exe template\scripts\test_pipeline.py -v
 ```
 
 Install the documentation site separately when you need it:
@@ -231,14 +227,14 @@ PPTX theme colors and fonts carry the brand, so edits stay on brand. See
 
 ## Speech and video
 
-The repository uses one Python 3.14.7 environment at `.venv`. Speech dependencies
-are locked in `template/requirements.lock.txt`, including the dayour fork wheels
-for Kokoro, Kokoro ONNX, and Misaki from the `py314-2026.09.17` release set.
+The Windows renderer uses Python 3.15 in `.a2swe/speech315`. The toolbox
+provisions native ONNX Runtime and builds Kokoro, Kokoro ONNX, and Misaki
+from the verified source commits in `template/speech-sources.json`.
+The generated release records the speech dependencies and build provenance.
 
 The core-managed 1080p path defaults to Kokoro ONNX when
-`KOKORO_ONNX_MODEL` and `KOKORO_ONNX_VOICES` are configured. It can fall back to
-explicit PyTorch Kokoro only when `A2SWE_KOKORO_CONFIG`,
-`A2SWE_KOKORO_WEIGHTS`, and the shared `KOKORO_ONNX_VOICES` bank are configured.
+`KOKORO_ONNX_MODEL` and `KOKORO_ONNX_VOICES` are configured. To use PyTorch Kokoro explicitly, configure `A2SWE_KOKORO_CONFIG`,
+`A2SWE_KOKORO_WEIGHTS`, and the shared `KOKORO_ONNX_VOICES` bank.
 The core resolves local model paths and verifies their hashes from
 `library/assets/speech/models.json` unless explicitly overridden.
 `ContentIR.voice.profileId` selects the same voice for either engine; optional

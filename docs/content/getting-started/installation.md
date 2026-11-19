@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Install the root workspace, shared Python 3.14 environment, and optional documentation site for a2swe.
+description: Install the root workspace, shared Python 3.15 environment, and optional documentation site for a2swe.
 ---
 
 ## Supported baseline
@@ -9,8 +9,7 @@ The current verified baseline is:
 
 - Node.js 24
 - npm lockfile installation
-- Python 3.14.7
-- one repository `.venv`
+- Python 3.15 in `.a2swe/speech315` on Windows
 - FFmpeg and ffprobe for encoded-media QC
 
 ## Install the root workspace
@@ -27,16 +26,11 @@ npm test
 ## Install the shared Python environment
 
 ```powershell
-uv python install 3.14.7
-uv venv --python 3.14.7 .venv --seed
-Push-Location template
-..\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
-Pop-Location
-.\.venv\Scripts\python.exe template\scripts\test_pipeline.py -v
+.\scripts\toolbox.ps1 -Step RenderDeps
+.\.a2swe\speech315\python.exe template\scripts\test_pipeline.py -v
 ```
 
-The lockfile must be installed from the `template/` directory because it uses
-template-relative references.
+The toolbox installs native ONNX Runtime and builds the verified speech forks.
 
 ## Optional template install
 

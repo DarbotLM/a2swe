@@ -4,8 +4,10 @@ import asyncio, hashlib, json, os, re, subprocess, sys, tempfile
 from functools import lru_cache
 from importlib.metadata import PackageNotFoundError, distribution
 from pathlib import Path
+from speech_runtime import caption_starts, configure_native_libraries, fork_provenance, read_timing, sha256, write_json_atomic
+
+configure_native_libraries()
 import numpy as np
-from speech_runtime import caption_starts, fork_provenance, read_timing, sha256, write_json_atomic
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REM = ROOT
@@ -43,16 +45,16 @@ KOKORO_ONNX_VOICES = os.environ.get('KOKORO_ONNX_VOICES', '')
 KOKORO_ONNX_VOICE = os.environ.get('KOKORO_ONNX_VOICE', 'am_michael')
 KOKORO_ONNX_LANG = os.environ.get('KOKORO_ONNX_LANG', 'en-us')
 CHUNK_PAD = float(os.environ.get('CHUNK_PAD', 0.06))  
-REQUIRED_PYTHON = (3, 14)
+REQUIRED_PYTHON = (3, 15)
 
 
-def require_python314():
+def require_python315():
     version = sys.version_info
     if version[:2] != REQUIRED_PYTHON:
         actual = f'{version[0]}.{version[1]}.{version[2]}'
         raise SystemExit(
             f'Python {REQUIRED_PYTHON[0]}.{REQUIRED_PYTHON[1]} is required for the Kokoro speech stack; '
-            f'got {actual}. Use the repository .venv or uv-managed CPython 3.14.7.'
+            f'got {actual}. Run toolbox.ps1 -Step RenderDeps.'
         )
 
 
@@ -253,8 +255,8 @@ def synth_kokoro(text):
         try:
             from kokoro import KModel, KPipeline
         except ImportError:
-            raise SystemExit('TTS_ENGINE=kokoro requires the pinned Python 3.14 fork releases. '
-                             'Install requirements.lock.txt; see reference/speech-stack.md.')
+            raise SystemExit('TTS_ENGINE=kokoro requires the verified Python 3.15 fork builds. '
+                             'Run toolbox.ps1 -Step RenderDeps; see reference/speech-stack.md.')
         files = kokoro_files()
         model = KModel(repo_id=KOKORO_REPO, config=files['config'], model=files['weights']).eval()
         _kokoro = KPipeline(lang_code=KOKORO_LANG, repo_id=KOKORO_REPO, model=model)
@@ -325,7 +327,7 @@ def synth_kokoro_onnx(text):
         try:
             from kokoro_onnx import Kokoro
         except ImportError:
-            raise SystemExit('TTS_ENGINE=kokoro_onnx requires the pinned fork release in requirements.lock.txt')
+            raise SystemExit('TTS_ENGINE=kokoro_onnx requires the verified fork build from toolbox.ps1 -Step RenderDeps')
         _kokoro_onnx = Kokoro(KOKORO_ONNX_MODEL, KOKORO_ONNX_VOICES)
     s, sr = _kokoro_onnx.create(text, voice=KOKORO_ONNX_VOICE, speed=KOKORO_SPEED, lang=KOKORO_ONNX_LANG)
     write_wav(au, np.asarray(s, dtype=np.float32).reshape(-1), sr)
@@ -405,7 +407,7 @@ async def synth_sentence(chunks, sep=' '):
         x, lead_cut = trim_edges(decode(au))
         dur = len(x) / SR
         return x, chunk_starts(text, chunks, words, lead_cut, dur, sep), dur
-    chunk_synth = {'piper': synth_piper, 'kokoro_onnx': synth_kokoro_onnx}.get(ENGINE, synth_kokoro)
+    chunk_synth = {'piper': synth_piper, 'kokoro_onnx': synth_kokoro_onnx}[ENGINE]
     pad = np.zeros(int(CHUNK_PAD * SR), dtype=np.float32)
     parts = []; starts = []; pos = 0.0
     for i, c in enumerate(chunks):
@@ -419,14 +421,24 @@ async def synth_sentence(chunks, sep=' '):
 
 
 def resolve_engine(engine):
-    if engine == 'auto':
-        engine = 'kokoro'
-    return engine
+    return 'kokoro_onnx' if engine == 'auto' else engine
+
+
+def registered_onnx_path(key):
+    for parent in (Path(ROOT), *Path(ROOT).parents):
+        registry = parent / 'library' / 'assets' / 'speech' / 'models.json'
+        if registry.is_file():
+            entry = json.loads(registry.read_text(encoding='utf-8'))['models'][key]
+            model = Path(entry['path']).expanduser()
+            if model.is_file() and sha256(model) == entry['sha256']:
+                return str(model)
+            raise SystemExit(f'{key} is missing or failed its registry checksum. Run toolbox.ps1 -Step RenderDeps.')
+    raise SystemExit(f'Set {key} to the verified local narration asset.')
 
 
 async def main(narr):
-    global ENGINE
-    require_python314()
+    global ENGINE, KOKORO_ONNX_MODEL, KOKORO_ONNX_VOICES
+    require_python315()
     items = parse(narr)
     if not any(item['type'] == 'sent' and item['raw'].replace('|', '').strip() for item in items):
         raise SystemExit('Narration must contain at least one English sentence')
@@ -439,8 +451,8 @@ async def main(narr):
         MODELS.update({name: {'path': path, 'sha256': sha256(path)}
                        for name, path in kokoro_files().items()})
     elif ENGINE == 'kokoro_onnx':
-        if not (KOKORO_ONNX_MODEL and KOKORO_ONNX_VOICES):
-            raise SystemExit('Set KOKORO_ONNX_MODEL and KOKORO_ONNX_VOICES before synthesis')
+        KOKORO_ONNX_MODEL = KOKORO_ONNX_MODEL or registered_onnx_path('KOKORO_ONNX_MODEL')
+        KOKORO_ONNX_VOICES = KOKORO_ONNX_VOICES or registered_onnx_path('KOKORO_ONNX_VOICES')
         MODELS.update({name: {'path': str(Path(path).resolve()), 'sha256': sha256(path)}
                        for name, path in {'weights': KOKORO_ONNX_MODEL, 'voices': KOKORO_ONNX_VOICES}.items()})
     runtime_fingerprint.cache_clear()

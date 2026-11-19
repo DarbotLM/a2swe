@@ -4,10 +4,22 @@ import json
 import math
 import os
 import re
+import sys
 import tempfile
 from importlib.metadata import distribution
 from pathlib import Path
-from urllib.parse import unquote, urldefrag
+from urllib.parse import urlparse
+from urllib.request import url2pathname
+
+_dll_directory = None
+
+
+def configure_native_libraries():
+    global _dll_directory
+    directory = Path(sys.prefix) / 'Library' / 'bin'
+    if sys.platform == 'win32' and directory.is_dir() and _dll_directory is None:
+        _dll_directory = os.add_dll_directory(str(directory))
+        os.environ['PATH'] = str(directory) + os.pathsep + os.environ.get('PATH', '')
 
 
 def sha256(path):
@@ -35,25 +47,30 @@ def read_timing(wav):
 
 
 def fork_provenance(root, engine):
-    names = {'kokoro': ('kokoro', 'misaki'), 'kokoro_onnx': ('kokoro-onnx',)}.get(engine, ())
+    names = {'kokoro': ('kokoro', 'misaki'), 'kokoro_onnx': ('kokoro', 'misaki', 'kokoro-onnx')}.get(engine, ())
     if not names:
         return {}
-    lock = (Path(root) / 'requirements.lock.txt').read_text(encoding='utf-8')
+    try:
+        sources = json.loads((Path(root) / 'speech-sources.json').read_text(encoding='utf-8'))
+        builds = json.loads((Path(sys.prefix) / 'a2swe-speech-wheels.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError) as exc:
+        raise SystemExit('Verified speech environment missing. Run toolbox.ps1 -Step RenderDeps.') from exc
     result = {}
     for name in names:
-        match = re.search(rf'^{re.escape(name)}(?:\[.*?\])? @ (\S+)$', lock, re.MULTILINE)
-        if not match:
-            raise SystemExit(f'Missing pinned {name} wheel in requirements.lock.txt')
-        expected, fragment = urldefrag(match[1])
-        if not re.fullmatch(r'sha256=[0-9a-f]{64}', fragment):
-            raise SystemExit(f'{name} wheel must be pinned by SHA-256')
         package = distribution(name)
         source = json.loads(package.read_text('direct_url.json') or '{}')
-        if unquote(source.get('url', '')) != unquote(expected):
-            raise SystemExit(f'{name} is not the locked fork build; install requirements.lock.txt')
-        result[name] = {'version': package.version, 'url': expected,
-                        'locked_wheel_sha256': fragment.removeprefix('sha256='),
-                        'installed_source': source}
+        build = builds.get(name, {})
+        url = urlparse(source.get('url', ''))
+        wheel = Path(url2pathname(url.path)) if url.scheme == 'file' and not url.netloc else None
+        expected_folder = (Path(sys.prefix) / 'verified-wheels').resolve()
+        if not wheel or wheel.resolve().parent != expected_folder or not wheel.is_file():
+            raise SystemExit(f'{name} has no retained verified wheel. Run toolbox.ps1 -Step RenderDeps.')
+        digest = sha256(wheel)
+        if (name not in sources or build.get('source') != sources[name] or build.get('version') != package.version
+                or not re.fullmatch(r'[a-f0-9]{64}', digest) or digest != build.get('sha256')):
+            raise SystemExit(f'{name} is not the verified fork build. Run toolbox.ps1 -Step RenderDeps.')
+        result[name] = {'version': package.version, 'url': sources[name],
+                        'locked_wheel_sha256': digest, 'installed_source': source}
     return result
 
 

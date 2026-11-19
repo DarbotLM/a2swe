@@ -207,6 +207,7 @@ test('adapters deterministically produce editable/searchable/self-contained foun
     'outputs/remotion/requirements.lock.txt', 'outputs/remotion/timeline.json', 'outputs/remotion/asset-manifest.json',
     'outputs/remotion/speech/narration-manifest.json', 'outputs/remotion/tsconfig.json', 'outputs/remotion/remotion.config.ts',
     'outputs/remotion/scripts/synthesize-audio.mjs', 'outputs/remotion/scripts/synthesize-audio.py',
+    'outputs/remotion/scripts/speech_runtime.py', 'outputs/remotion/speech-sources.json',
     'outputs/remotion/scripts/audio-qa.mjs',
     'outputs/remotion/scripts/render-mp4.mjs', 'outputs/remotion/scripts/verify-mp4.mjs',
     'outputs/remotion/src/content.json', 'outputs/remotion/src/index.tsx', 'outputs/remotion/src/Root.tsx', 'outputs/remotion/src/palette.ts', 'outputs/remotion/src/Visuals.tsx']);

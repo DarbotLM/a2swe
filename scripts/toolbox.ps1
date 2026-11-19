@@ -18,7 +18,7 @@ Steps (run in this order when -Step All, the default):
            Windows SDK packaging tools (makeappx, signtool). The toolbox uses
            official Node archives and WinGet for missing system tools. The renderer
            uses the separate Python version and speech lock in template/.
-           Access to the locked private wheel releases uses the active gh login.
+           Windows renderer packages are built from verified fork source with the active gh login.
   Clean    Stops running a2swe instances, removes node_modules (root, docs,
            Copilot integration, desktop), apps/desktop/dist and the whole
            apps/desktop/src-tauri/target tree. npm uses a fresh, throwaway cache
@@ -92,6 +92,7 @@ param(
     [switch]$SkipDocs,
     [switch]$SkipClean,
     [switch]$SkipRenderDeps,
+    [string]$KokoroOnnxModel,
     [int]$LaunchTimeoutSeconds = 60,
 
     [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
@@ -391,62 +392,106 @@ function Install-LockedRenderer {
     if (-not $uv) { Fail 'uv was not found after install.' 2 }
     $template = Join-Path $RepoRoot 'template'
     $renderVersion = (Get-Content -LiteralPath (Join-Path $template '.python-version') -Raw).Trim()
-    $renderPython = Join-Path $RepoRoot '.venv\Scripts\python.exe'
+    $prefix = Join-Path $RepoRoot '.a2swe\speech315'
+    $renderPython = Join-Path $prefix 'python.exe'
     if (-not (Test-Path -LiteralPath $renderPython)) {
-        Invoke-Logged $uv @('python', 'install', $renderVersion, '--no-cache') -FailCode 2 | Out-Null
-        Invoke-Logged $uv @('venv', '.venv', '--python', $renderVersion) -FailCode 2 | Out-Null
+        $archive = Join-Path $script:CacheRoot 'micromamba-win-64.tar.bz2'
+        $mambaSource = 'https://conda.anaconda.org/conda-forge/win-64/micromamba-2.10.0-0.tar.bz2'
+        Invoke-WebRequest -Uri $mambaSource -OutFile $archive -TimeoutSec 120
+        if ((Get-Sha256 $archive) -ne '6283f25f8142606d86e81a43c7103b5d4f1d5c2027e3f9d7326eff23b33930d8') {
+            Fail 'Micromamba bootstrap checksum mismatch.' 2
+        }
+        $bootstrap = Join-Path $script:CacheRoot 'micromamba'
+        New-Item -ItemType Directory -Path $bootstrap | Out-Null
+        Invoke-Logged (Get-Tool @('tar.exe')) @('-xjf', $archive, '-C', $bootstrap) -FailCode 2 | Out-Null
+        $mamba = Get-ChildItem -LiteralPath $bootstrap -Filter micromamba.exe -File -Recurse | Select-Object -First 1
+        if (-not $mamba) { Fail 'Micromamba did not unpack.' 2 }
+        $env:MAMBA_ROOT_PREFIX = Join-Path $env:LOCALAPPDATA 'a2swe\toolbox\mamba'
+        Invoke-Logged $mamba.FullName @('create', '--yes', '-p', $prefix, '-c', 'conda-forge', '--strict-channel-priority',
+            "python=$renderVersion", 'onnxruntime=*=*_cpu', 'numpy', 'scipy', 'pysoundfile', 'pip') -FailCode 2 | Out-Null
     }
-    $actual = & $renderPython -c 'import platform; print(platform.python_version())'
-    if ($actual -ne $renderVersion) {
-        Fail "The existing renderer .venv uses Python $actual. The project lock requires $renderVersion." 2
-    }
-    $lock = Get-Content -LiteralPath (Join-Path $template 'requirements.lock.txt') -Raw
-    $wheelDir = Join-Path $script:CacheRoot 'wheels'
-    New-Item -ItemType Directory -Path $wheelDir -Force | Out-Null
-    $privateWheels = [regex]::Matches($lock,
-        '(?m)^([\w-]+) @ https://github\.com/(dayour/(?:kokoro|kokoro-onnx|misaki))/releases/download/([^/]+)/([^#\s]+\.whl)#sha256=([a-f0-9]{64})(?=\r?$)')
-    if ($privateWheels.Count -gt 0) {
-        if (-not (Get-Tool @('gh.exe'))) { Invoke-Winget -Id 'GitHub.cli' }
+    $actual = & $renderPython -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")'
+    if ($actual -ne $renderVersion) { Fail "Renderer requires Python $renderVersion, got $actual." 2 }
+    $gh = Get-Tool @('gh.exe')
+    if (-not $gh) {
+        Invoke-Winget -Id 'GitHub.cli'
         $gh = Get-Tool @('gh.exe')
-        if (-not $gh) { Fail 'GitHub CLI is required for the locked private speech wheels.' 2 }
-        foreach ($wheel in $privateWheels) {
-            $file = [uri]::UnescapeDataString($wheel.Groups[4].Value)
-            if ([IO.Path]::GetFileName($file) -ne $file) { Fail "Invalid locked wheel name: $file" 2 }
-            $path = Join-Path $wheelDir $file
-            Invoke-Logged $gh @('release', 'download', $wheel.Groups[3].Value, '--repo', $wheel.Groups[2].Value,
-                '--pattern', $file, '--dir', $wheelDir) -FailCode 2 | Out-Null
-            $hash = $wheel.Groups[5].Value
-            if ((Get-Sha256 $path) -ne $hash) { Fail "Locked wheel checksum mismatch for $file." 2 }
-            $lock = $lock.Replace($wheel.Value, "$($wheel.Groups[1].Value) @ $(([uri]$path).AbsoluteUri)#sha256=$hash")
+    }
+    if (-not $gh) { Fail 'GitHub CLI is required to retrieve the speech fork sources.' 2 }
+    $wheelDir = Join-Path $prefix 'verified-wheels'
+    New-Item -ItemType Directory -Path $wheelDir -Force | Out-Null
+    $sources = (Read-Json (Join-Path $template 'speech-sources.json')).PSObject.Properties
+    $receipt = [ordered]@{}
+    $wheels = @()
+    foreach ($entry in $sources) {
+        $name = $entry.Name
+        if ($entry.Value -notmatch '^https://github\.com/(dayour/(?:kokoro|kokoro-onnx|misaki))/commit/([a-f0-9]{40})$') {
+            Fail "Invalid speech source reference for $name." 2
+        }
+        $repository = $Matches[1]
+        $commit = $Matches[2]
+        $checkout = Join-Path $script:CacheRoot $name
+        Invoke-Logged $gh @('repo', 'clone', $repository, $checkout, '--', '--no-checkout', '--depth=1') -FailCode 2 | Out-Null
+        $git = Get-Tool @('git.exe')
+        Invoke-Logged $git @('-C', $checkout, 'fetch', '--depth=1', 'origin', $commit) -FailCode 2 | Out-Null
+        Invoke-Logged $git @('-C', $checkout, 'checkout', '--detach', $commit) -FailCode 2 | Out-Null
+        if ((& $git -C $checkout rev-parse HEAD) -ne $commit) { Fail "Unexpected source commit for $name." 2 }
+        $spec = Join-Path $checkout 'pyproject.toml'
+        $content = [IO.File]::ReadAllText($spec).Replace('Python :: 3.14', 'Python :: 3.15').Replace('py314.1', 'py315.1')
+        $content = [regex]::Replace($content, '(?m)^requires-python = "[^"]+"', 'requires-python = ">=3.15,<3.16"')
+        [IO.File]::WriteAllText($spec, $content, [Text.UTF8Encoding]::new($false))
+        $wheelStage = Join-Path $script:CacheRoot "$name-wheel"
+        Invoke-Logged $uv @('build', '--wheel', '--python', $renderPython, '--out-dir', $wheelStage,
+            '--no-sources', $checkout) -FailCode 2 | Out-Null
+        $built = @(Get-ChildItem -LiteralPath $wheelStage -Filter '*.whl' -File)
+        if ($built.Count -ne 1) { Fail "Expected one built wheel for $name." 2 }
+        $wheel = Copy-Item -LiteralPath $built[0].FullName -Destination $wheelDir -Force -PassThru
+        $wheels += $wheel.FullName
+        $receipt[$name] = @{
+            source = $entry.Value
+            version = $wheel.Name.Split('-')[1]
+            sha256 = (Get-Sha256 $wheel.FullName).ToLowerInvariant()
         }
     }
-    $renderLock = Join-Path $script:CacheRoot 'requirements.lock.txt'
-    Set-Content -LiteralPath $renderLock -Value $lock -Encoding utf8NoBOM
-    Invoke-Logged $uv @('pip', 'install', '--python', $renderPython,
-        '-r', $renderLock) -WorkingDirectory $template -FailCode 2 | Out-Null
+    $spacyModel = 'https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl'
+    Invoke-Logged $uv (@('pip', 'install', '--python', $renderPython,
+        '--reinstall-package', 'kokoro', '--reinstall-package', 'kokoro-onnx', '--reinstall-package', 'misaki') + $wheels +
+        @('torch>=2.15,<3', 'spacy>=3.8.18,<3.9', 'edge-tts', 'piper-tts', 'pycparser', 'pillow', $spacyModel)) -FailCode 2 | Out-Null
     Invoke-Logged $uv @('pip', 'check', '--python', $renderPython) -FailCode 2 | Out-Null
+    $receipt | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $prefix 'a2swe-speech-wheels.json') -Encoding utf8NoBOM
+
+    Invoke-Logged $renderPython @('-c', 'import sys; from pathlib import Path; root = Path(sys.argv[1]); sys.path.insert(0, str(root / "scripts")); import speech_runtime as runtime; runtime.configure_native_libraries(); import onnxruntime, soundfile, kokoro, kokoro_onnx, misaki; assert "CPUExecutionProvider" in onnxruntime.get_available_providers(); runtime.fork_provenance(root, "kokoro_onnx"); print(sys.version.split()[0], onnxruntime.__version__, onnxruntime.get_available_providers())', $template) -FailCode 2 | Out-Null
 
     $models = (Read-Json (Join-Path $RepoRoot 'library\assets\speech\models.json')).models
-    $speechRelease = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0'
+    $voiceRelease = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0'
+    $checkpointRelease = 'https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987'
     foreach ($model in @(
-        @{ Key = 'KOKORO_ONNX_MODEL'; File = 'kokoro-v1.0.onnx' },
-        @{ Key = 'KOKORO_ONNX_VOICES'; File = 'voices-v1.0.bin' }
+        @{ Key = 'KOKORO_ONNX_MODEL'; Source = $KokoroOnnxModel },
+        @{ Key = 'KOKORO_ONNX_VOICES'; Uri = "$voiceRelease/voices-v1.0.bin" },
+        @{ Key = 'A2SWE_KOKORO_CONFIG'; Uri = "$checkpointRelease/config.json" },
+        @{ Key = 'A2SWE_KOKORO_WEIGHTS'; Uri = "$checkpointRelease/kokoro-v1_0.pth" }
     )) {
         $entry = $models.($model.Key)
-        $destination = Join-Path $env:USERPROFILE $entry.path.Substring(2)
-        if ((Split-Path -Leaf $destination) -ne $model.File -or $entry.path -notmatch '^~/Downloads/kokoro-onnx/[^/]+$') {
+        if ($entry.path -notmatch '^~/(?:Downloads/kokoro-onnx|\.cache/huggingface/hub/models--hexgrad--Kokoro-82M/snapshots/[a-f0-9]{40})/[^/]+$') {
             Fail "Unexpected model registry path for $($model.Key)." 2
         }
-        if (-not (Test-Path -LiteralPath $destination)) {
-            $download = Join-Path $script:CacheRoot $model.File
-            Write-Log 'INFO' "Downloading verified narration model $($model.File)"
-            Invoke-WebRequest -Uri "$speechRelease/$($model.File)" -OutFile $download -TimeoutSec 300
-            if ((Get-Sha256 $download) -ne $entry.sha256) { Fail "Model checksum mismatch for $($model.File)." 2 }
+        $destination = Join-Path $env:USERPROFILE $entry.path.Substring(2)
+        if (-not (Test-Path -LiteralPath $destination) -or $model.Source) {
+            $staged = Join-Path $script:CacheRoot (Split-Path -Leaf $destination)
+            if ($model.Source) {
+                Copy-Item -LiteralPath $model.Source -Destination $staged
+            } elseif ($model.Uri) {
+                Write-Log 'INFO' "Downloading narration asset $($model.Key)"
+                Invoke-WebRequest -Uri $model.Uri -OutFile $staged -TimeoutSec 300
+            } else {
+                Fail 'The normalized Kokoro ONNX model is required. Pass its exact-hash export with -KokoroOnnxModel.' 2
+            }
+            if ((Get-Sha256 $staged) -ne $entry.sha256) { Fail "Model checksum mismatch for $($model.Key)." 2 }
             New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force | Out-Null
-            Move-Item -LiteralPath $download -Destination $destination
+            Copy-Item -LiteralPath $staged -Destination $destination -Force
         }
         if ((Get-Sha256 $destination) -ne $entry.sha256) { Fail "Installed model checksum mismatch: $destination" 2 }
-        Write-Log 'OK' "Verified narration model $($model.File)"
+        Write-Log 'OK' "Verified narration asset $($model.Key)"
     }
 }
 function Initialize-GateTools {
@@ -849,7 +894,7 @@ function Invoke-Toolbox {
     $environmentNames = 'Path', 'INCLUDE', 'LIB', 'LIBPATH', 'WindowsSdkDir', 'WindowsSDKVersion',
         'VCToolsInstallDir', 'CC', 'CARGO_HOME', 'CARGO_TARGET_DIR', 'CARGO_INCREMENTAL', 'CARGO_TERM_COLOR',
         'CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER', 'RUSTC_WRAPPER', 'RUSTC_WORKSPACE_WRAPPER',
-        'npm_config_cache', 'npm_config_prefer_online', 'A2SWE_WORKSPACE', 'A2SWE_NODE'
+        'npm_config_cache', 'npm_config_prefer_online', 'A2SWE_WORKSPACE', 'A2SWE_NODE', 'MAMBA_ROOT_PREFIX'
     $savedEnvironment = @{}
     foreach ($name in $environmentNames) { $savedEnvironment[$name] = [Environment]::GetEnvironmentVariable($name, 'Process') }
     $repoPath = (Resolve-Path -LiteralPath $RepoRoot).ProviderPath.ToUpperInvariant()
@@ -857,11 +902,9 @@ function Invoke-Toolbox {
     $mutex = [Threading.Mutex]::new($false, "Local\a2swe-toolbox-$digest")
     $ownsMutex = $false
     try {
-        if ($Step.Count -ne 1 -or $Step[0] -ne 'RenderDeps') {
-            try { $ownsMutex = $mutex.WaitOne(0) }
-            catch [Threading.AbandonedMutexException] { $ownsMutex = $true }
-            if (-not $ownsMutex) { Fail "A toolbox run already owns $RepoRoot." }
-        }
+        try { $ownsMutex = $mutex.WaitOne(0) }
+        catch [Threading.AbandonedMutexException] { $ownsMutex = $true }
+        if (-not $ownsMutex) { Fail "A toolbox run already owns $RepoRoot." }
         Update-SessionPath
         $steps = if ($Step -contains 'All') { @('Deps', 'Clean', 'Uprev', 'Gate', 'Build', 'Install', 'Launch', 'Verify') } else { $Step }
         if ($SkipClean) { $steps = @($steps | Where-Object { $_ -ne 'Clean' }) }

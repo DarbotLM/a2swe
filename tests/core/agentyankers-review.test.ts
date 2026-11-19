@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
@@ -220,11 +221,11 @@ test('CLI review and highlight commands agree on the fixture episode', async () 
 
 test('producer script exits when the darbot-vllm dependency is absent and does not print env secrets', () => {
   const script = path.join(repoRoot, 'projects', 'agentyankers', 'scripts', 'produce_episode.py');
-  const source = spawnSync('python3', ['-c', 'import pathlib,sys; sys.stdout.write(pathlib.Path(sys.argv[1]).read_text())', script], { encoding: 'utf8' });
-  assert.equal(source.status, 0, source.stderr);
-  assert.equal(source.stdout.includes('LIVEKIT_API_SECRET'), true);
-  assert.equal(/os\.environ\[.LIVEKIT_API_SECRET.\]/.test(source.stdout), false);
-  const run = spawnSync('python3', [script, '--out', path.join(tmpdir(), 'agentyankers-missing')], {
+  const source = readFileSync(script, 'utf8');
+  assert.equal(source.includes('LIVEKIT_API_SECRET'), true);
+  assert.equal(/os\.environ\[.LIVEKIT_API_SECRET.\]/.test(source), false);
+  const python = process.env.A2SWE_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+  const run = spawnSync(python, [script, '--out', path.join(tmpdir(), 'agentyankers-missing')], {
     encoding: 'utf8',
     env: { ...process.env, PYTHONPATH: '', LIVEKIT_API_SECRET: 'super-secret-value' }
   });
