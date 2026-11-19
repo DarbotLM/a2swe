@@ -691,7 +691,7 @@ class DesktopBridge {
         && await this.fileExists(path.join(this.workspace, state.projectPath, 'release', 'parity-manifest.json'))) {
       const recovered = await this.inspectGenerationOutputs(state);
       if (recovered.completion) {
-        return { ...status, state: 'ready for review', phase: 'verified-release', error: undefined,
+        return { ...status, state: 'ready for review', phase: 'verified-release', error: undefined, statusLine: undefined,
           completion: recovered.completion };
       }
     }
