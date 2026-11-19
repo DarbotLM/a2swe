@@ -685,7 +685,17 @@ class DesktopBridge {
     const state = await readJsonFile<GenerationState | undefined>(stateFile, undefined);
     if (!state) return null;
     const stale = this.staleReason(stateFile, state);
-    return { ...generationStatusPayload(state), ...this.budgetPayload(state), ...(stale ? { stale } : {}) };
+    const status = generationStatusPayload(state);
+    if (state.state === 'failed'
+        && state.errors?.some(error => error.message.includes('runbook_digest_mismatch'))
+        && await this.fileExists(path.join(this.workspace, state.projectPath, 'release', 'parity-manifest.json'))) {
+      const recovered = await this.inspectGenerationOutputs(state);
+      if (recovered.completion) {
+        return { ...status, state: 'ready for review', phase: 'verified-release', error: undefined,
+          completion: recovered.completion };
+      }
+    }
+    return { ...status, ...this.budgetPayload(state), ...(stale ? { stale } : {}) };
   }
 
   private async findActiveGeneration(exceptProjectId?: string): Promise<GenerationState | undefined> {
@@ -1058,13 +1068,18 @@ class DesktopBridge {
     if (verify.exitCode !== 0) return { message: `core release-verify failed: ${verify.stderr || verify.stdout || 'unknown failure'}` };
     const runbookCommand = (command: 'runbook-project' | 'runbook-verify') =>
       runCoreCommand(this.workspace, command, { root: state.projectPath }).catch((error: unknown) => ({ exitCode: 1, stdout: '', stderr: errorMessage(error) }));
+    const minimumGates = state.request.formats.length === 8 && state.request.formats.includes('remotion') ? 7 : 0;
+    const passedGates = (result: { exitCode: number; stdout: string }) =>
+      result.exitCode === 0 ? Number((JSON.parse(result.stdout) as { passedGateReferences?: number }).passedGateReferences ?? 0) : 0;
     let runbookVerify = await runbookCommand('runbook-verify');
-    if (runbookVerify.exitCode !== 0 && state.request.formats.includes('remotion')) {
+    if ((runbookVerify.exitCode !== 0 || passedGates(runbookVerify) < minimumGates) && state.request.formats.includes('remotion')) {
       const rebound = await runbookCommand('runbook-project');
       if (rebound.exitCode !== 0) return { message: `core runbook-project failed: ${rebound.stderr || rebound.stdout || 'unknown failure'}` };
       runbookVerify = await runbookCommand('runbook-verify');
     }
     if (runbookVerify.exitCode !== 0) return { message: `core runbook-verify failed: ${runbookVerify.stderr || runbookVerify.stdout || 'unknown failure'}` };
+    const gates = passedGates(runbookVerify);
+    if (gates < minimumGates) return { message: `Project QC is incomplete. ${gates} of ${minimumGates} release checks have current evidence.` };
     const voiceCheck = await this.verifyGenerationVoice(releasePath, state.request);
     if (voiceCheck) return { message: voiceCheck };
     const parity = await readJsonFile<{ outputs?: Array<{ format?: string; path?: string; byteSize?: number }> } | undefined>(parityPath, undefined);
