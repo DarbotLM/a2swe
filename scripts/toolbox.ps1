@@ -60,13 +60,15 @@ pwsh -File .\scripts\toolbox.ps1                       # full release run, patch
 .EXAMPLE
 pwsh -File .\scripts\toolbox.ps1 -Step Deps            # just install/verify dependencies
 .EXAMPLE
+pwsh -File .\scripts\toolbox.ps1 -Step RenderDeps      # retry the locked narration environment
+.EXAMPLE
 pwsh -File .\scripts\toolbox.ps1 -NoUprev -SkipDocs    # rebuild current version
 .EXAMPLE
 pwsh -File .\scripts\toolbox.ps1 -Step Install,Launch,Verify -InstallKind Msix
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('All', 'Deps', 'Clean', 'Uprev', 'Gate', 'Build', 'Package', 'Install', 'Launch', 'Verify')]
+    [ValidateSet('All', 'Deps', 'RenderDeps', 'Clean', 'Uprev', 'Gate', 'Build', 'Package', 'Install', 'Launch', 'Verify')]
     [string[]]$Step = @('All'),
 
     [ValidateSet('Patch', 'Minor', 'Major')]
@@ -81,6 +83,8 @@ param(
 
     [ValidateSet('Nsis', 'Msix')]
     [string]$InstallKind = 'Nsis',
+    [ValidateRange(0, 65535)]
+    [int]$MsixRevision = 0,
     [ValidatePattern('^[A-Fa-f0-9]{40}$')]
     [string]$CertificateThumbprint,
     [string]$TimestampUrl = 'http://timestamp.digicert.com',
@@ -116,6 +120,7 @@ $script:LogPath       = $null
 $script:CacheRoot     = $null
 $script:Artifacts     = [ordered]@{}
 $script:LaunchedPid   = $null
+$script:GateToolsReady = $false
 
 class ToolboxError : System.Exception {
     [int]$Code
@@ -365,6 +370,21 @@ function Test-WindowsSdk {
     }
 }
 function Install-RenderDependencies {
+    $lockPath = [IO.Path]::GetFullPath($RepoRoot).ToUpperInvariant()
+    $key = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($lockPath)))
+    $lock = [Threading.Mutex]::new($false, "Local\a2swe-render-deps-$key")
+    $owned = $false
+    try {
+        try { $owned = $lock.WaitOne(0) }
+        catch [Threading.AbandonedMutexException] { $owned = $true }
+        if (-not $owned) { Fail "Another run is installing the renderer in $RepoRoot." 2 }
+        Install-LockedRenderer
+    } finally {
+        if ($owned) { $lock.ReleaseMutex() }
+        $lock.Dispose()
+    }
+}
+function Install-LockedRenderer {
     Write-Log 'STEP' 'Locked narration and video dependencies'
     if (-not (Get-Tool @('uv.exe'))) { Invoke-Winget -Id 'Astral-sh.uv' }
     $uv = Get-Tool @('uv.exe')
@@ -407,7 +427,7 @@ function Install-RenderDependencies {
     Invoke-Logged $uv @('pip', 'check', '--python', $renderPython) -FailCode 2 | Out-Null
 
     $models = (Read-Json (Join-Path $RepoRoot 'library\assets\speech\models.json')).models
-    $release = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0'
+    $speechRelease = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0'
     foreach ($model in @(
         @{ Key = 'KOKORO_ONNX_MODEL'; File = 'kokoro-v1.0.onnx' },
         @{ Key = 'KOKORO_ONNX_VOICES'; File = 'voices-v1.0.bin' }
@@ -420,7 +440,7 @@ function Install-RenderDependencies {
         if (-not (Test-Path -LiteralPath $destination)) {
             $download = Join-Path $script:CacheRoot $model.File
             Write-Log 'INFO' "Downloading verified narration model $($model.File)"
-            Invoke-WebRequest -Uri "$release/$($model.File)" -OutFile $download -TimeoutSec 300
+            Invoke-WebRequest -Uri "$speechRelease/$($model.File)" -OutFile $download -TimeoutSec 300
             if ((Get-Sha256 $download) -ne $entry.sha256) { Fail "Model checksum mismatch for $($model.File)." 2 }
             New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force | Out-Null
             Move-Item -LiteralPath $download -Destination $destination
@@ -429,13 +449,18 @@ function Install-RenderDependencies {
         Write-Log 'OK' "Verified narration model $($model.File)"
     }
 }
+function Initialize-GateTools {
+    if ($script:GateToolsReady) { return }
+    Install-Node
+    Install-Python
+    Install-Ffmpeg
+    $script:GateToolsReady = $true
+}
 function Invoke-Deps {
     Write-Log 'STEP' '== Deps =='
     if (-not (Get-Tool @('git.exe'))) { Invoke-Winget -Id 'Git.Git' }
     Write-Log 'OK' "git -> $(Get-Tool @('git.exe')) ($((& git --version)))"
-    Install-Node
-    Install-Python
-    Install-Ffmpeg
+    Initialize-GateTools
     Test-WindowsSdk
     Test-Rust
     $edgeClients = @('HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients',
@@ -568,6 +593,7 @@ function Invoke-Uprev {
 # ---------------------------------------------------------------- Gate
 function Invoke-Gate {
     Write-Log 'STEP' '== Gate =='
+    Initialize-GateTools
     $npm = Get-Npm
     Invoke-Logged $npm @('ci', '--ignore-scripts') -FailCode 3 | Out-Null
     Invoke-Logged $npm @('run', 'contracts:check') -FailCode 3 | Out-Null
@@ -632,7 +658,7 @@ function Invoke-MsixPack([string]$Ver) {
          xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
          xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
          IgnorableNamespaces="uap rescap">
-  <Identity Name="$($script:MsixName)" Publisher="$pubXml" Version="$Ver.0" ProcessorArchitecture="x64" />
+  <Identity Name="$($script:MsixName)" Publisher="$pubXml" Version="$Ver.$MsixRevision" ProcessorArchitecture="x64" />
   <Properties>
     <DisplayName>a2swe</DisplayName>
     <PublisherDisplayName>a2swe</PublisherDisplayName>
@@ -669,6 +695,7 @@ function Invoke-MsixPack([string]$Ver) {
 }
 function Invoke-Build {
     Write-Log 'STEP' '== Build =='
+    Initialize-GateTools
     if (-not $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER -and -not (Initialize-Msvc)) { Fail 'No x64 MSVC desktop toolchain found. Run -Step Deps.' 2 }
     $npm = Get-Npm
     $ver = Get-RepoVersion
@@ -789,7 +816,7 @@ function Invoke-Verify {
     }
     if ($InstallKind -eq 'Msix') {
         $pkg = Get-AppxPackage -Name $script:MsixName | Select-Object -First 1
-        if ($pkg.Version -ne "$ver.0") { Fail "Appx version $($pkg.Version) != $ver.0" 6 }
+        if ($pkg.Version -ne "$ver.$MsixRevision") { Fail "Appx version $($pkg.Version) != $ver.$MsixRevision" 6 }
         Write-Log 'OK' "Appx package $($pkg.PackageFullName) status=$($pkg.Status)"
     } else {
         $reg = Get-NsisInstall
@@ -830,9 +857,11 @@ function Invoke-Toolbox {
     $mutex = [Threading.Mutex]::new($false, "Local\a2swe-toolbox-$digest")
     $ownsMutex = $false
     try {
-        try { $ownsMutex = $mutex.WaitOne(0) }
-        catch [Threading.AbandonedMutexException] { $ownsMutex = $true }
-        if (-not $ownsMutex) { Fail "A toolbox run already owns $RepoRoot." }
+        if ($Step.Count -ne 1 -or $Step[0] -ne 'RenderDeps') {
+            try { $ownsMutex = $mutex.WaitOne(0) }
+            catch [Threading.AbandonedMutexException] { $ownsMutex = $true }
+            if (-not $ownsMutex) { Fail "A toolbox run already owns $RepoRoot." }
+        }
         Update-SessionPath
         $steps = if ($Step -contains 'All') { @('Deps', 'Clean', 'Uprev', 'Gate', 'Build', 'Install', 'Launch', 'Verify') } else { $Step }
         if ($SkipClean) { $steps = @($steps | Where-Object { $_ -ne 'Clean' }) }
@@ -841,10 +870,11 @@ function Invoke-Toolbox {
         if (Get-Tool @('git.exe')) {
             Write-Log 'INFO' "git HEAD $((git -C $RepoRoot rev-parse --short HEAD)) branch $((git -C $RepoRoot branch --show-current)); version $(Get-RepoVersion)"
         }
-        if ($steps | Where-Object { $_ -in 'Deps', 'Gate', 'Build' }) { Initialize-BuildCache $steps }
+        if ($steps | Where-Object { $_ -in 'Deps', 'RenderDeps', 'Gate', 'Build' }) { Initialize-BuildCache $steps }
         foreach ($s in $steps) {
             switch ($s) {
-                'Deps' { Invoke-Deps } 'Clean' { Invoke-Clean } 'Uprev' { Invoke-Uprev } 'Gate' { Invoke-Gate }
+                'Deps' { Invoke-Deps } 'RenderDeps' { Install-RenderDependencies }
+                'Clean' { Invoke-Clean } 'Uprev' { Invoke-Uprev } 'Gate' { Invoke-Gate }
                 'Build' { Invoke-Build } 'Package' { Invoke-Package } 'Install' { Invoke-Install } 'Launch' { Invoke-Launch } 'Verify' { Invoke-Verify }
             }
         }

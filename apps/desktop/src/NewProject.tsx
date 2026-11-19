@@ -91,8 +91,8 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
     setStarting(true);
     try {
       const launch = await bridgeRequest<GenerationLaunch>('project.generate', request);
-      await onLaunched(launch, mode);
       onClose();
+      await onLaunched(launch, mode);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
       reportError(cause);
@@ -102,8 +102,14 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
     <header><div><span className="eyebrow">Prompt to production</span><h2><FolderPlus size={21}/> New project</h2></div><button type="button" className="icon-button" aria-label="Close new project" disabled={starting} onClick={onClose}><X size={18}/></button></header>
     <label className="quick-project-prompt">What would you like to create?<textarea autoFocus aria-label="Project brief" rows={5} maxLength={12000} value={brief} onChange={event => setBrief(event.target.value)} placeholder="Explain our product for engineering leaders... or paste a company, product or documentation URL." required/></label>
     <p className="quick-project-summary"><strong>Your domain agent + {outputs.length === formats.length ? 'all presentation materials' : 'your selected materials'}.</strong> {formats.filter(format => outputs.includes(format.id)).map(format => format.name).join(', ')}. a2swe researches, builds, refines and verifies{mode === 'auto' ? ' automatically' : ' with tool approvals'}.</p>
-    <div className="pro-mode-toggle"><button type="button" className="secondary-button" aria-expanded={proMode} aria-controls="project-pro-settings" onClick={() => setProMode(value => !value)}>{proMode ? 'Hide Pro settings' : 'Pro mode'}</button>
-      <span>{paths.length ? `${paths.length} library item${paths.length === 1 ? '' : 's'} attached · ` : ''}{mode === 'auto' ? 'Auto generation' : 'Guided generation'}{outputs.length !== formats.length ? ` · ${outputs.length} selected formats` : ''}</span></div>
+    <div className="pro-mode-toggle">
+      <fieldset className="generation-mode" aria-label="Generation mode">
+        <legend>Generation mode</legend>
+        <label><input type="radio" name="generation-mode" checked={mode === 'auto'} onChange={() => setMode('auto')} disabled={starting}/> Automatic</label>
+        <label><input type="radio" name="generation-mode" checked={mode === 'guided'} onChange={() => setMode('guided')} disabled={starting}/> Guided</label>
+      </fieldset>
+      <button type="button" className="secondary-button" aria-expanded={proMode} aria-controls="project-pro-settings" onClick={() => setProMode(value => !value)}>{proMode ? 'Hide Pro settings' : 'Pro mode'}</button>
+    </div>
     <div id="project-pro-settings" className="new-project-columns" hidden={!proMode}><section>
       <label>Audience<input aria-label="Project audience" maxLength={200} value={audience} onChange={event => setAudience(event.target.value)}/></label>
       <label>Project name (optional)<input aria-label="Project name" placeholder="From your prompt" maxLength={160} value={name} onChange={event => {
@@ -138,18 +144,10 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
       {paths.length > 0 && <div className="selected-context">{paths.map(path => <button type="button" key={path} onClick={() => setPaths(current => current.filter(p => p !== path))} title={`Remove ${path}`}>{path.split('/').slice(-2).join('/')} <X size={12}/></button>)}</div>}
       <div className="context-picker">{candidates.slice(0, 50).map(item => <label key={item.path}><input type="checkbox" checked={paths.includes(item.path!)} onChange={event => setPaths(current => event.target.checked ? [...current, item.path!] : current.filter(p => p !== item.path))}/><span><strong>{item.title ?? item.name ?? item.id}</strong><small>{item.path}</small></span></label>)}</div>
       {candidates.length > 50 && <p>Narrow the search to find additional entries.</p>}
-      <fieldset><legend>Generation mode</legend>
-        <label><input type="radio" name="generation-mode" checked={mode === 'guided'} onChange={() => setMode('guided')}/> Guided: review tool requests</label>
-        <label><input type="radio" name="generation-mode" checked={mode === 'auto'} onChange={() => setMode('auto')}/> Auto: generate and verify autonomously</label>
-      </fieldset>
-      <p className="mode-explanation">{mode === 'auto'
-        ? 'Auto authorizes the agent to research, edit this checkout, run tools, render the selected formats and repair failed checks without per-tool prompts, subject to managed policy. Model usage and local rendering consume resources. Stop remains available.'
-        : 'The agent builds the project with you. Permission prompts appear in the console and widget; production quality checks still run.'}</p>
     </section></div>
     {error && <p className="error-banner" role="alert">{error}</p>}
     {busyAgent && <p role="status">Stop or finish the current agent turn before starting another project.</p>}
-    <footer><span>{starting ? 'Creating project and connecting the agent...' : mode === 'auto' ? 'Generate authorizes autonomous tool use and local rendering. Stop is always available.' : 'Tool requests will ask for your approval.'}</span>
-      {starting && <button type="button" className="secondary-button" onClick={() => void bridgeRequest('agent.abort', {projectId: id}).catch(reportError)}>Stop launch</button>}
-      <button type="submit" className="primary-button" disabled={starting || busyAgent || !isNative || !brief.trim()}><Sparkles size={16}/>{starting ? 'Starting...' : 'Generate'}</button></footer>
+    <footer><span role="status">{starting ? 'Creating the project and starting the agent…' : !brief.trim() ? 'Enter a project brief to start.' : mode === 'auto' ? 'The agent will research, render, and verify the selected outputs.' : 'The agent will ask for tool approvals.'}</span>
+      <button type="submit" className="primary-button" disabled={starting || busyAgent || !isNative || !brief.trim()}><Sparkles size={16}/>{starting ? 'Starting…' : mode === 'auto' ? 'Generate automatically' : 'Generate with approvals'}</button></footer>
   </form></div>;
 }

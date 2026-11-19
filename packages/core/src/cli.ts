@@ -46,7 +46,7 @@ async function main(): Promise<void> {
     endpoint: { type: 'string' }, checkpoint: { type: 'string' }, url: { type: 'string' }, domain: { type: 'string' },
     review: { type: 'string' }, approvals: { type: 'string' }, trust: { type: 'string' },
     content: { type: 'string' }, render: { type: 'string' }, approval: { type: 'string' }, assets: { type: 'string' },
-    engine: { type: 'string' }, voice: { type: 'string' }, variants: { type: 'string' }, force: { type: 'boolean' }, 'keep-release': { type: 'boolean' },
+    engine: { type: 'string' }, voice: { type: 'string' }, variants: { type: 'string' }, force: { type: 'boolean' }, 'keep-release': { type: 'boolean' }, 'defer-visual-variations': { type: 'boolean' },
     'skip-media-probe': { type: 'boolean' }, install: { type: 'boolean' }, canonical: { type: 'boolean' }, audience: { type: 'string' }, scope: { type: 'string' },
     marks: { type: 'string' }
   } });
@@ -75,7 +75,7 @@ async function main(): Promise<void> {
       '  revisions-organize --root PROJECT_DIRECTORY',
       '  revisions-analyze --root PROJECT_DIRECTORY [--force]',
       '  revisions-regenerate --root PROJECT_OR_REPOSITORY [--id REVISION_TITLE] [--scope primary|all]',
-      '  revision-produce --root PROJECT_DIRECTORY [--variants am_michael:kokoro_onnx,af_heart:kokoro_onnx,af_bella:kokoro_onnx,am_michael:kokoro] [--keep-release]',
+      '  revision-produce --root PROJECT_DIRECTORY [--variants PROFILE:ENGINE,...] [--keep-release] [--defer-visual-variations]',
       '  revision-promote --root PROJECT_DIRECTORY --id REVISION_TITLE [--voice PROFILE-ENGINE]',
       '  office-render --root PROJECT_DIRECTORY',
       '  runbook-project --root PROJECT_DIRECTORY',
@@ -172,7 +172,8 @@ async function main(): Promise<void> {
     const result = command === 'revisions-organize' ? await revisions.organizeRevisions(root)
       : command === 'revisions-analyze' ? await revisions.analyzeRevisions(root, { force: values.force === true })
         : command === 'revision-promote' ? await revisions.promoteRevision(root, required('id'), values.voice)
-          : await revisions.produceRevision(root, { variants: revisions.parseVariants(values.variants), promote: values['keep-release'] !== true });
+          : await revisions.produceRevision(root, { variants: revisions.parseVariants(values.variants), promote: values['keep-release'] !== true,
+            regenerate: values['defer-visual-variations'] !== true });
     console.log(JSON.stringify(result, null, 2));
     return;
   }

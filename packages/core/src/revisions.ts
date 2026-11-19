@@ -406,7 +406,7 @@ export function parseVariants(value: string | undefined): RevisionVariant[] {
 }
 
 /** Renders a new revision with one full core release per voice/engine variant, then promotes the first variant to release/. */
-export async function produceRevision(projectDirectory: string, options: { variants: RevisionVariant[]; promote?: boolean; notes?: string[] }) {
+export async function produceRevision(projectDirectory: string, options: { variants: RevisionVariant[]; promote?: boolean; regenerate?: boolean; notes?: string[] }) {
   const project = path.resolve(projectDirectory);
   const projectId = projectIdOf(project);
   if (!options.variants.length) throw new Error('revision_requires_variants');
@@ -490,6 +490,10 @@ export async function produceRevision(projectDirectory: string, options: { varia
   const result = options.promote !== false
     ? await promoteRevision(project, title, `${options.variants[0].voice}-${options.variants[0].engine}`)
     : { projectId, title, outputs: videoSummary(revision), runbook: null };
+  if (options.regenerate === false) {
+    await indexProjectQc(project);
+    return { ...result, visualRegenerations: null };
+  }
   const { regenerateRevisions } = await import('./regenerations.ts');
   const visualRegenerations = await regenerateRevisions(project, { id: title });
   if (visualRegenerations.failures.length) {

@@ -207,6 +207,7 @@ function Console() {
     </main></div>
     {newProjectOpen && <NewProject library={library} profiles={profiles} selected={projectContext} busyAgent={agent.state === 'running' || agent.generation?.state === 'running'}
       reportError={agent.reportError} onClose={() => setNewProjectOpen(false)} onLaunched={async (launch, mode) => {
+        agent.setError(undefined);
         setSelectedProject(launch.projectId);setPermissionMode(mode === 'auto' ? 'auto' : 'ask');setActiveTab('chat');setProjectContext([]);
         await refresh();await agent.refresh();
       }}/>}

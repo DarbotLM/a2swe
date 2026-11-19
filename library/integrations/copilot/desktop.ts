@@ -148,6 +148,7 @@ class DesktopBridge {
   private agentBusy = false;
   private activeGenerationStateFile?: string;
   private generationLaunch?: { controller: AbortController; stateFile: string };
+  private generationRequestPending = false;
   private mediaReview?: MediaReviewService;
   private readonly stateFile: string;
   /** Distinguishes this bridge process from a later process that reuses the same PID. */
@@ -360,6 +361,17 @@ class DesktopBridge {
 
   private async projectGenerate(params: JsonObject) {
     if (this.agentBusy) throw new Error('agent_turn_active: cannot start project.generate while an agent turn is running');
+    if (this.generationRequestPending) throw new Error('generation_launch_active: a project is already starting');
+    this.generationRequestPending = true;
+    try {
+      return await this.launchProjectGeneration(params);
+    } finally {
+      this.generationLaunch = undefined;
+      this.generationRequestPending = false;
+    }
+  }
+
+  private async launchProjectGeneration(params: JsonObject) {
     const launchController = new AbortController();
     this.generationLaunch = { controller: launchController, stateFile: '' };
     let request: GenerationRequest;
@@ -449,7 +461,9 @@ class DesktopBridge {
       const messageId = await this.session!.send({ prompt });
       this.throwIfGenerationCancelled(launchController.signal);
       event('agent.user', { text: prompt, messageId, sessionId: this.session!.sessionId });
-      await this.writeGenerationState(stateFile, { ...base, state: 'running', phase: 'agent-running', attemptCount: 0, sessionId: start.sessionId, updatedAt: new Date().toISOString() });
+      const running: GenerationState = { ...base, schemaVersion: '1.0.0', state: 'running', phase: 'agent-running', attemptCount: 0, sessionId: start.sessionId, updatedAt: new Date().toISOString() };
+      await this.writeGenerationState(stateFile, running);
+      event('project.generation.status', generationStatusPayload(running));
       if (this.generationLaunch?.stateFile === stateFile) this.generationLaunch = undefined;
       this.emitBudget();
       return { projectId: request.id, path: toRepoRelative(this.workspace, projectPath), sessionId: start.sessionId, state: 'running', requestPath: toRepoRelative(this.workspace, requestPath),
@@ -694,18 +708,19 @@ class DesktopBridge {
   }
 
   private async agentAbort(params: JsonObject = {}) {
-    this.generationLaunch?.controller.abort();
+    const launch = this.generationLaunch;
+    const activeGeneration = this.activeGenerationStateFile;
+    this.activeGenerationStateFile = undefined;
+    launch?.controller.abort();
     if (this.session) await deadline(this.session.abort(), 10000).catch(() => undefined);
     for (const controller of this.localOperations.values()) controller.abort();
     this.localOperations.clear();
     this.rejectPending(new Error('agent_aborted'));
     const abortProjectId = stringParam(params, 'projectId', false) ?? stringParam(params, 'id', false) ?? this.activeProjectId ?? (await this.loadState()).activeProjectId;
     const persistedAbortFile = abortProjectId ? path.join(this.workspace, '.a2swe', 'project-generation', `${slug(abortProjectId)}.json`) : undefined;
-    const abortStateFile = this.activeGenerationStateFile ?? this.generationLaunch?.stateFile ?? persistedAbortFile;
-    if (abortStateFile) {
+    const abortStateFile = activeGeneration ?? launch?.stateFile ?? persistedAbortFile;
+    if (abortStateFile && launch?.stateFile !== abortStateFile) {
       const file = abortStateFile;
-      this.activeGenerationStateFile = undefined;
-      if (this.generationLaunch?.stateFile === file) this.generationLaunch = undefined;
       this.stopRunGovernor(file, 'cancelled');
       const state = await readJsonFile<GenerationState | undefined>(file, undefined);
       if (state && state.state === 'running') {
@@ -1101,7 +1116,7 @@ class DesktopBridge {
           'Create a project-specific domain SWE agent at agent/SWE_AGENT.md and maintain the evidence-bound agent/runbook.json.',
           'Create source-backed domain/content/render/approval-ready draft artifacts for selected formats.',
           'Generate all requested output formats; the default is the agent plus all eight presentation formats including narrated 1080p video.',
-           'Each retained video revision must keep its original video plus Editorial and Studio reference recompositions. revision-produce creates both for the primary original; use revisions-regenerate to resume or backfill a retained revision. These preserve the archived picture/audio and are not historical release-package rebuilds.',
+          'If the brief requires original video iterations before visual variations, use revision-produce with defer-visual-variations=true. Verify the requested distinct original videos before calling revisions-regenerate for Editorial and Studio compositions. These preserve the archived picture and audio.',
           'Use existing shared voice profiles, editable document layouts, real embedded assets and the core Remotion adapter. Do not build a parallel renderer or substitute placeholder output.',
           'Run project QC and core verification gates relevant to selected formats: revisions-analyze (audio and video spectrograms), office-render, alignment-rank and runbook-project, so every runbook gate including audience-alignment passes.',
           'Keep the final package at PROJECT/release and retain failed or superseded candidates under PROJECT/qc/revisions, not loose release-vN directories at the project root.',

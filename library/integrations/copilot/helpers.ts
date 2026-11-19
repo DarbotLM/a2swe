@@ -369,7 +369,7 @@ export const CORE_COMMANDS = [
 ] as const;
 
 const CORE_WRITE_OPTIONS = new Set(['out', 'state']);
-const CORE_FLAG_OPTIONS = new Set(['force', 'keep-release', 'install', 'canonical']);
+const CORE_FLAG_OPTIONS = new Set(['force', 'keep-release', 'defer-visual-variations', 'install', 'canonical']);
 const CORE_PATH_OPTIONS_BY_COMMAND: Partial<Record<(typeof CORE_COMMANDS)[number], readonly string[]>> = {
   inventory: ['root', 'out'],
   snapshot: ['root', 'out'],
@@ -494,7 +494,7 @@ export const CORE_COMMAND_SCHEMAS: Record<(typeof CORE_COMMANDS)[number], { desc
   'agentyankers-highlights': { description: 'Write a Remotion audiogram plan for AgentYankers call clips after the episode review passes.', required: ['root', 'out'], options: { root: 'Episode directory', out: 'Highlight plan directory', marks: 'Optional mark index JSON' } },
   'revisions-organize': { description: 'Import existing renders and release packages into renders/<project>-<year>-<NN>/ with RenderRevision manifests.', required: ['root'], options: { root: 'Project directory' } },
   'revisions-analyze': { description: 'Analyze every revision video and write qc/analysis comparison evidence and report: audio spectrograms and loudness, video spectrograms (per-layer temporal frequency and flicker), spatial detail spectrograms, layer activity and frames.', required: ['root'], options: { root: 'Project directory', force: 'true to re-analyze cached digests' } },
-  'revision-produce': { description: 'Render a new revision with one full core release per voice/engine variant, promote the first variant to release/, then retain Editorial and Studio visual recompositions of the primary original.', required: ['root'], options: { root: 'Project directory with canonical inputs', variants: 'Comma list of PROFILE:ENGINE (kokoro_onnx|kokoro)', 'keep-release': 'true to skip promotion' } },
+  'revision-produce': { description: 'Render a new revision, promote the first release, and produce Editorial and Studio visual variations unless deferred.', required: ['root'], options: { root: 'Project directory with canonical inputs', variants: 'Comma list of PROFILE:ENGINE (kokoro_onnx|kokoro)', 'keep-release': 'true to skip promotion', 'defer-visual-variations': 'true to retain the original now and create variations separately after revisions are ready' } },
   'revisions-regenerate': { description: 'Retain archived original videos and add Editorial and Studio brand recompositions with original audio, visual fingerprints and independent machine review. Does not promote or rewrite release packages.', required: ['root'], options: { root: 'Project, projects collection or repository directory', id: 'Optional existing revision title', scope: 'primary (default): two per revision; all: two per original voice video' } },
   'revision-promote': { description: 'Promote one rendered revision variant into release/, archiving the previous release; resumes a promotion blocked by a locked file.', required: ['root', 'id'], options: { root: 'Project directory', id: 'Revision title, for example project-2026-04', voice: 'Variant PROFILE-ENGINE, for example af_heart-kokoro_onnx (default: first variant)' } },
   'account-import': { description: 'Import a LayeredCards customer intake into canonical sources, a ready DomainPack with verbatim evidence, the kit brand render theme and the project VS Code workspace.', required: ['source', 'root'], options: { source: 'LayeredCards customer directory', root: 'Project directory to create or refresh' } },
