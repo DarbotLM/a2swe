@@ -5,7 +5,9 @@ import type {Activity, BridgeEvent, ChatMessage} from './types';
 type Permission = {requestId: string; request: unknown};
 type InputRequest = {requestId: string; question: string; choices?: string[]};
 export type GenerationStatus = {projectId: string; state: string; phase?: string; attempts?: number; error?: unknown;
-  completion?: {releasePath: string; outputs?: {format: string; path: string}[]}};
+  completion?: {releasePath: string; outputs?: {format: string; path: string}[]};
+  /** Burn-down line: module and session time left, extra time, points/budget and bonus. */
+  statusLine?: string; pointsBudgetExhausted?: boolean; pointsCue?: string; review?: string};
 type Snapshot = {
   sessionState: {currentSessionId?: string; savedSessionId?: string; lastState?: string; activeProjectId?: string};
   transcript: {events: {id?: string; type: string; content?: string; data?: Record<string, unknown>}[]};
@@ -53,10 +55,28 @@ export function useAgent() {
     }
     if (event.event === 'agent.error') reportError(data.message ?? 'Agent failed');
     if (event.event === 'project.generation.status' && typeof data.projectId === 'string' && typeof data.state === 'string') {
-      setGeneration({projectId: data.projectId, state: data.state, phase: typeof data.phase === 'string' ? data.phase : undefined,
+      setGeneration(current => ({projectId: String(data.projectId), state: String(data.state), phase: typeof data.phase === 'string' ? data.phase : undefined,
         error: data.error, attempts: typeof data.attempts === 'number' ? data.attempts : undefined,
         completion: data.completion && typeof data.completion === 'object' && 'releasePath' in data.completion
-          && typeof data.completion.releasePath === 'string' ? {releasePath: data.completion.releasePath} : undefined});
+          && typeof data.completion.releasePath === 'string' ? {releasePath: data.completion.releasePath} : undefined,
+        statusLine: typeof data.statusLine === 'string' ? data.statusLine : current && current.projectId === data.projectId ? current.statusLine : undefined,
+        pointsBudgetExhausted: data.pointsBudgetExhausted === true,
+        pointsCue: current && current.projectId === data.projectId ? current.pointsCue : undefined,
+        review: current && current.projectId === data.projectId ? current.review : undefined}));
+    }
+    if ((event.event === 'project.generation.budget' || event.event === 'project.generation.unit') && typeof data.projectId === 'string' && typeof data.statusLine === 'string') {
+      const line = data.statusLine;
+      setGeneration(current => current && current.projectId === data.projectId ? {...current, statusLine: line,
+        pointsBudgetExhausted: current.pointsBudgetExhausted || data.pointsBudgetExhausted === true} : current);
+    }
+    if (event.event === 'project.generation.points' && typeof data.projectId === 'string' && typeof data.message === 'string') {
+      const message = data.message;
+      setGeneration(current => current && current.projectId === data.projectId ? {...current, pointsCue: message,
+        pointsBudgetExhausted: current.pointsBudgetExhausted || data.pointsBudgetExhausted === true} : current);
+    }
+    if (event.event === 'project.generation.review' && typeof data.projectId === 'string') {
+      const summary = `Review round ${String(data.round)} (${String(data.lensTitle ?? data.lens)}): ${data.passed ? 'passed' : data.draft ? 'draft, discarded' : 'not passed'}`;
+      setGeneration(current => current && current.projectId === data.projectId ? {...current, review: summary} : current);
     }
     if (event.event === 'agent.user') setMessages(current => [...current, {id: crypto.randomUUID(), role: 'user', text: String(data.text ?? '')}]);
     if (event.event === 'agent.message.delta' && data.text) setMessages(current => {

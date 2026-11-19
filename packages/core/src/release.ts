@@ -8,6 +8,7 @@ import { renderFiles } from './adapters.ts';
 import type { AdapterAssetEmbed, AdapterFile, AdapterVisualImage } from './adapters.ts';
 import { readRasterFile, verifyAssetBundle } from './assets.ts';
 import { renderEncodedMp4, renderVisualStills, verifyEncodedMp4, visualStem } from './media-remotion.ts';
+import { applyRenderProfile, projectGenerationProfile } from './generation-profile.ts';
 
 function styleDigest(spec: RenderSpec): string {
   return digest(spec.theme);
@@ -52,11 +53,13 @@ export async function bindCanonicalInputs(directory: string) {
   const theme = existsSync(path.join(canonical, 'render-theme.json')) ? await read('render-theme.json') : existingRender?.theme;
   if (!theme) throw new Error('canonical_render_theme_missing');
   const words = String(content.voice.narration).split(/\s+/).filter(Boolean).length;
-  const renderSpec = validate('RenderSpec', existingRender ? { ...existingRender, contentDigest, theme } : {
+  // The quick-pass flag (GenerationRequest.quality or the project default) selects the lighter video profile; full specs are unchanged.
+  const quality = projectGenerationProfile(project).quality;
+  const renderSpec = validate('RenderSpec', applyRenderProfile(existingRender ? { ...existingRender, contentDigest, theme } : {
     schemaVersion: '1.0.0', renderId: `${domain.domainId}-r1`, contentDigest,
     formats: ['html', 'adaptiveDeck', 'pptx', 'docx', 'pdf', 'png', 'jpeg', 'remotion'], theme,
     viewport: { width: 1280, height: 720 }, video: { width: 1920, height: 1080, fps: 30, durationSeconds: Math.max(20, Math.round(words / 2.4)), sampleRate: 48000 }
-  });
+  }, quality));
   const existingApproval = existsSync(path.join(canonical, 'approval-manifest.json')) ? await read('approval-manifest.json') : null;
   const approval = validate('ApprovalManifest', { schemaVersion: '1.0.0', manifestId: existingApproval?.manifestId ?? `${domain.domainId}-assets`,
     domainDigest: digest(domain), contentDigest, reviewedAt: new Date().toISOString(), selectedAssets: existingApproval?.selectedAssets ?? [] });
@@ -64,7 +67,7 @@ export async function bindCanonicalInputs(directory: string) {
   for (const [name, value] of [['content-ir.json', content], ['render-spec.json', renderSpec], ['approval-manifest.json', approval]] as const) {
     await writeFile(path.join(canonical, name), `${JSON.stringify(value, null, 2)}\n`);
   }
-  return { projectId: domain.domainId, domainDigest: digest(domain), contentDigest, releaseDigest: plan.releaseDigest, narrationWords: words };
+  return { projectId: domain.domainId, domainDigest: digest(domain), contentDigest, releaseDigest: plan.releaseDigest, narrationWords: words, renderProfile: quality };
 }
 
 export async function indexProjectQc(directory: string) {

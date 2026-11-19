@@ -22,6 +22,10 @@ const assetSrc = (asset: AssetRecord) => staticFile(asset.path.replace(/^public\
 // The brand band and highlight rule frame every scene like the header of the brand's own cards; the rule doubles as the progress bar.
 const BAND = 84;
 const RULE = 6;
+// Quick pass renders at half the frame rate and collapses the per-word headline stagger and the staggered element entrances into one
+// shared entrance per scene. The slow backdrop drift stays so held scenes never read as frozen; scene fades, captions, the progress
+// rule and the audio track are identical to full renders.
+const QUICK = (timeline as { profile?: string }).profile === 'quick';
 
 const clip = (lines: number): React.CSSProperties => ({
   overflow: 'hidden', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: lines, overflowWrap: 'anywhere'
@@ -75,7 +79,7 @@ function Headline({ title, size, maxWidth }: { title: string; size: number; maxW
   const words = [...lead.split(' ').map((word) => ({ word, accent: false })), ...(tail ? tail.split(' ').map((word) => ({ word, accent: true })) : [])];
   return <h1 style={{ fontFamily: headingFont, fontSize: size, lineHeight: 1.05, fontWeight: brand.headingWeight, margin: 0, maxWidth, ...clip(3) }}>
     {words.map((item, index) => {
-      const p = spring({ frame: local - index * 3, fps, config: { damping: 200 } });
+      const p = spring({ frame: QUICK ? local : local - index * 3, fps, config: { damping: 200 } });
       return <span key={index} style={{ display: 'inline-block', marginRight: '0.26em', color: item.accent ? brand.accent : brand.text, opacity: p, transform: 'translateY(' + (1 - p) * 26 + 'px)' }}>{item.word}</span>;
     })}
   </h1>;
@@ -116,7 +120,7 @@ function SceneView({ scene, index }: { scene: TimelineScene; index: number }) {
   const fadeOut = last >= 24
     ? interpolate(local, [last - 10, last], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 1;
   const fade = fadeIn * fadeOut;
-  const enter = (delay: number) => spring({ frame: local - delay, fps, config: { damping: 200 } });
+  const enter = (delay: number) => spring({ frame: QUICK ? local : local - delay, fps, config: { damping: 200 } });
   const sceneAssets = scene.assetIds.map((id) => assetsById.get(id)).filter((asset): asset is AssetRecord => Boolean(asset) && Boolean(asset?.mediaType.startsWith('image/'))).slice(0, 2);
   const isTitle = scene.kind === 'title';
   const isLast = index === scenes.length - 1;

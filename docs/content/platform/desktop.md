@@ -82,10 +82,106 @@ Auto generation as described beside the button. Existing projects are never
 overwritten.
 
 Auto mode verifies the requested release formats, runbook, domain companion and
-voice settings. It can make up to three corrective turns when verification
-fails; it reports failure rather than looping indefinitely or declaring an
+voice settings, then runs graded review rounds (see below) up to the requested
+precision. It reports failure rather than looping indefinitely or declaring an
 unverified project complete. Stop also cancels initialization/source intake
 before a model turn starts.
+
+### Run options
+
+`project.generate` accepts these optional `GenerationRequest` fields. Each falls
+back to the project default in `projects/<id>/canonical/generation-defaults.json`
+(same keys, plus `narrationWpm: {min, max}` for the tone grade), then to the
+built-in default. `timeout`, `precision`, `precisionPreset` and `pointsBudget`
+are run controls: they are excluded from the request identity, so a retry may
+change them.
+
+| Field | Values | Default |
+| --- | --- | --- |
+| `timeout` | `5m`, `10m`, `15m`, `30m`, `1h` (full run) | `1h` |
+| `quality` | `full`, `quick` | `full` |
+| `precisionPreset` | `draft` (2), `standard` (4), `high` (6), `maximum` (8) | `standard` |
+| `precision` | integer 2-8; overrides the preset | from the preset |
+| `pointsBudget` | integer 1-1000 | 2 points per timeout minute (10, 20, 30, 60, 120) |
+
+**Timeout.** The running state in `.a2swe/project-generation/<id>.json` records
+`budget.pid`, `budget.bridgeInstanceId`, `budget.sessionId`, `budget.startedAt`,
+`budget.deadlineAt` and a `budget.heartbeatAt` refreshed every 15 seconds. At the
+deadline the bridge aborts the agent turn and local tools, denies further tool
+calls, saves the state as `timed_out` with the completed modules, and releases
+the lock. A running state is stale, and is reclaimed instead of blocking a retry
+or another project, when it is more than 60 seconds past its deadline, its
+heartbeat is older than 60 seconds, its PID is gone, or (in the owning process)
+its session is no longer attached. Running states written before heartbeats
+existed are stale after 61 minutes.
+
+**Module budgets.** The session budget is split into module budgets that sum to
+the deadline: brand-theme 2%, source-intake 6%, research 12%, authoring 14%,
+assets 6%, production 22%, QC 12%, review 18%, release-verify 4% and a 4%
+finalize reserve. Tool calls (core commands, MCP tools and connectors, skills,
+plugins and media review) are units budgeted under the module they belong to.
+Time a module does not use, or a module that is skipped, becomes extra time;
+an overrunning module draws on that slack, and only the session deadline stops
+the run. Before and after every tool call the agent receives a line such as:
+
+```text
+[a2swe budget] module production 6m12s left of 13m12s · session 31m40s left · extra 4m05s · points 56/120 (+12 bonus) · review round 2/4
+```
+
+The same line appears in `project.generation.budget` and `project.generation.unit`
+bridge events, in `project.generation.status`, in the desktop status panel and
+from the `a2swe.run_status` MCP tool.
+
+**Points.** One point per 30 seconds of session time, computed from
+`budget.startedAt`, so points survive restarts. At 80% of the points budget the
+bridge emits `project.generation.points` with `kind: "warning"`; at the budget it
+emits `kind: "exhausted"`, sets `budget.points.exhausted` and tells the agent once
+"points budget reached: wrap up and finalize". Points never change the deadline,
+budgets, gates or thresholds.
+
+**Quick pass.** `quality: "quick"` runs the full pipeline and the same seven
+runbook gates with a lighter video: `canonical-bind` writes `video.profile:
+"quick"` and 15 fps into the RenderSpec (half of 30 fps, so half the frames),
+the composition collapses staggered headline words and element entrances into
+one shared entrance per scene, and Remotion renders with `--concurrency=25%` and
+`--x264-preset=veryfast`. Narration synthesis, mastering and the encoded audio
+are unchanged. The profile is recorded in `render-spec.json`, `timeline.json`,
+`qc/render-receipt.json` and the revision notes. Full runs keep 30 fps and their
+existing checks. Quick pass caps precision at `standard` unless the request sets
+`precision` or `precisionPreset`.
+
+### Review rounds and bonus points
+
+Round 1 is the agent's first complete production. It is a draft: it earns no
+points and its result does not count even if it passes. Rounds 2 to `precision`
+each review the whole package (all requested formats, against each other and
+`canonical/content-ir.json`) through a rotating lens: source accuracy and
+grounding, audience and executive narrative, brand and theme fidelity, media and
+technical QC, accessibility and readability, cross-format consistency, then
+whole-package cross-checks. The agent records each round in
+`qc/review/round-N.json` (`round`, `lens`, `formatsReviewed`, `findings` with
+`severity` and `status`, and `toneFit` for the narrative lens). A round passes
+when the completion gates pass, the record covers every requested format and no
+high or medium finding is open. The run may finish from round
+`2 + floor((precision - 2) / 2)` (2, 3, 4 or 5 for the presets).
+
+Bonus points are separate from time points and never change gates:
+
+- review bonus `round(20 * (precision - passRound) / (precision - 2))`, or a flat
+  20 for `draft` passing at round 2
+- quality: +1 per resolved finding in a passing round with no open high or
+  medium findings, at most 10 per round, paid only on a passing exit
+- grades: +5 when audio and tone are both A, +2 when both are B or better; an F
+  on either blocks every bonus
+
+Audio and narration-tone grades (0-100, A at 90+, B 80+, C 70+, D 60+, F below)
+are written to `qc/review/grades-round-N.json`. Audio uses loudness against
+-16 LUFS, true peak against -1 dBTP, clipping, pause noise floor and SNR, sample
+rate and channels, and audio/video duration drift. Tone uses words per minute
+(140-170 by default), pause lengths, caption-to-narration alignment and the
+review's tone-fit rubric. Lip-sync offset, prosody and ASR are not measured and
+are reported as such. `qc/review/rounds.json` and the current revision's notes
+record lenses, findings, grades and bonus.
 
 Select the local a2swe checkout and a project before starting a session. The
 project list includes nested projects, such as customer overviews under

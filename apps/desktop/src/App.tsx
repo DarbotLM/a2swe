@@ -148,8 +148,11 @@ function Console() {
       {agent.generation && <section className="generation-status" role="status">
         <strong>{agent.generation.projectId}: {agent.generation.state}</strong><span>{agent.generation.phase}</span>
         {agent.generation.error !== undefined && <p>{typeof agent.generation.error === 'string' ? agent.generation.error : JSON.stringify(agent.generation.error)}</p>}
+        {agent.generation.statusLine && <p className="generation-budget">{agent.generation.statusLine.replace('[a2swe budget] ', '')}</p>}
+        {agent.generation.pointsCue && <p className={agent.generation.pointsBudgetExhausted ? 'generation-cue exhausted' : 'generation-cue'}>{agent.generation.pointsCue}</p>}
+        {agent.generation.review && <p>{agent.generation.review}</p>}
         {agent.generation.completion && <p>Verified release: {agent.generation.completion.releasePath}</p>}
-        {['failed', 'needs-attention'].includes(agent.generation.state) && <button className="secondary-button" onClick={() => setActiveTab('chat')}>Continue with agent</button>}
+        {['failed', 'needs-attention', 'timed_out'].includes(agent.generation.state) && <button className="secondary-button" onClick={() => setActiveTab('chat')}>Continue with agent</button>}
       </section>}
       <div className={`console-grid ${['studio', 'review'].includes(activeTab) ? 'review-expanded' : ''}`}><section className="chat-panel panel">
         <nav className="panel-tabs">{[['chat', 'Agent chat', MessageSquare], ['studio', 'Studio', Film], ['review', 'Media review', Waves], ['library', 'Library', Library], ['intake', 'Brand intake', FolderOpen], ['tools', 'Tools', Wrench]].map(([id, label, Icon]) =>

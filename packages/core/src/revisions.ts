@@ -478,7 +478,11 @@ export async function produceRevision(projectDirectory: string, options: { varia
     if (previousEngine === undefined) delete process.env.A2SWE_TTS_ENGINE;
     else process.env.A2SWE_TTS_ENGINE = previousEngine;
   }
-  const notes = [...(options.notes ?? []), `Rendered ${options.variants.length} complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.`];
+  const video = render.video as { fps?: number; profile?: string } | undefined;
+  const profileNote = video?.profile === 'quick'
+    ? `Render profile: quick pass (${video.fps} fps, shared scene entrances, reduced render concurrency); narration audio unchanged.`
+    : `Render profile: full (${video?.fps ?? 30} fps).`;
+  const notes = [...(options.notes ?? []), `Rendered ${options.variants.length} complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.`, profileNote];
   const revision: RenderRevision = validate('RenderRevision', { schemaVersion: '1.0.0', projectId, title, year, number, createdAt: instant(now),
     pipeline: 'core-release', status: 'current', source: relative(project, staging), ...(contentDigest ? { contentDigest } : {}), outputs, notes });
   await saveRevision(project, revision);
@@ -486,6 +490,17 @@ export async function produceRevision(projectDirectory: string, options: { varia
   if (options.promote !== false) return promoteRevision(project, title, `${options.variants[0].voice}-${options.variants[0].engine}`);
   await indexProjectQc(project);
   return { projectId, title, outputs: videoSummary(revision), runbook: null };
+}
+
+/** Appends run metadata (review rounds, lenses, grades and bonus) to the project's current revision; returns its title or null. */
+export async function annotateCurrentRevision(projectDirectory: string, notes: string[]): Promise<string | null> {
+  const project = path.resolve(projectDirectory);
+  const current = (await listRevisions(project)).filter((revision) => revision.status === 'current').at(-1);
+  if (!current || !notes.length) return null;
+  const kept = current.notes.filter((note) => !note.startsWith('Run review:') && !note.startsWith('Run grade:') && !note.startsWith('Run budget:'));
+  const bounded = notes.map((note) => note.slice(0, 1000));
+  await saveRevision(project, { ...current, notes: [...kept.slice(0, Math.max(0, 40 - bounded.length)), ...bounded].slice(0, 40) });
+  return current.title;
 }
 
 const voiceSlug = (voice: RevisionVoice) => `${voice.profileId}-${voice.engine}`;

@@ -6,6 +6,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import { mediaReviewClientFromEnv } from './media-review.ts';
 import type { ReviewState } from './media-review.types.ts';
+import { readActiveBurnDown } from './run-governor.ts';
 import {
   CORE_COMMANDS,
   CALLABLE_TOOL_NAMES,
@@ -75,6 +76,13 @@ export async function createA2sweMcpServer(workspace: string) {
     inputSchema: z.object({}),
     annotations: READ_ONLY_TOOL
   }, async () => jsonContent(await callLocalTool(workspace, 'context')));
+
+  server.registerTool('a2swe.run_status', {
+    title: 'Generation run burn-down',
+    description: 'Time remaining for the current pipeline module and the session, banked extra time, pacing points against the points budget, bonus points and review round for the active generation run.',
+    inputSchema: z.object({}),
+    annotations: READ_ONLY_TOOL
+  }, async () => jsonContent((await readActiveBurnDown(workspace)) ?? { active: false, message: 'No running generation in this workspace.' }));
 
   server.registerTool('a2swe.library', {
     title: 'List a2swe library',

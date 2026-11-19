@@ -13,6 +13,16 @@ import { callLocalTool } from './mcp-server.ts';
 import { MediaReviewService } from './media-review.ts';
 import { deadline, permissionMode, profileClient, profilePermissions, profileSession } from './profile.ts';
 import { inspectRuntime, resolveRuntime, sdkRuntimeCapabilities } from './runtime.ts';
+import { readProjectGenerationDefaults, resolveGenerationProfile } from '../../../packages/core/src/generation-profile.ts';
+import type { EffectiveGenerationProfile } from '../../../packages/core/src/generation-profile.ts';
+import { gradeRelease } from '../../../packages/core/src/grading.ts';
+import { annotateCurrentRevision } from '../../../packages/core/src/revisions.ts';
+import {
+  DEADLINE_GRACE_MS, HEARTBEAT_INTERVAL_MS, HEARTBEAT_STALE_MS, LEGACY_RUNNING_STALE_MS, MODULE_TABLE,
+  agentBudgetContext, burnDown, classifyTool, clock, createRunBudget, enterModule, gradeBonus, lensForRound, parseReviewRecord,
+  recordUnitEnd, recordUnitStart, reviewBonus, reviewPrompt, statusLine, REVIEW_QUALITY_CAP_PER_ROUND
+} from './run-governor.ts';
+import type { ModuleId, ReviewRoundResult, RunBudget } from './run-governor.ts';
 import {
   CORE_COMMANDS,
   DEFAULT_WORKSPACE,
@@ -65,7 +75,7 @@ type GenerationState = {
   projectId: string;
   requestDigest: string;
   request: GenerationRequest;
-  state: 'draft' | 'running' | 'needs-attention' | 'completed' | 'failed';
+  state: 'draft' | 'running' | 'needs-attention' | 'completed' | 'failed' | 'timed_out';
   phase?: string;
   attemptCount?: number;
   projectPath: string;
@@ -73,8 +83,13 @@ type GenerationState = {
   sessionId?: string;
   completion?: { releasePath: string; parityPath: string; outputs: Array<{ format?: string; path: string; byteSize?: number }> };
   errors?: Array<{ stage: string; message: string }>;
+  /** Effective run profile (timeout, quick pass, precision, points budget) resolved from the request and project defaults. */
+  profile?: EffectiveGenerationProfile;
+  /** Liveness and burn-down: pid, bridge instance, session, startedAt, deadlineAt, heartbeatAt, module ledger, points and bonus. */
+  budget?: RunBudget;
   updatedAt: string;
 };
+type ActiveRun = { stateFile: string; projectId: string; budget: RunBudget; heartbeat?: ReturnType<typeof setInterval>; deadline?: ReturnType<typeof setTimeout>; lastPersist: number; pendingCues: string[] };
 
 function sendLine(payload: unknown) {
   process.stdout.write(`${JSON.stringify(payload)}\n`);
@@ -135,6 +150,12 @@ class DesktopBridge {
   private generationLaunch?: { controller: AbortController; stateFile: string };
   private mediaReview?: MediaReviewService;
   private readonly stateFile: string;
+  /** Distinguishes this bridge process from a later process that reuses the same PID. */
+  private readonly instanceId = randomUUID();
+  private activeRun?: ActiveRun;
+  private generationTimedOut?: string;
+  private completionCheck?: Promise<void>;
+  private stateWrites: Promise<void> = Promise.resolve();
 
   constructor(workspace: string) {
     this.workspace = workspace;
@@ -349,20 +370,30 @@ class DesktopBridge {
       if (this.generationLaunch?.controller === launchController) this.generationLaunch = undefined;
       throw error;
     }
-    const requestDigest = digestText(JSON.stringify(request));
+    // Run controls (timeout, precision, points budget) do not change what is produced, so they stay out of the request identity:
+    // a retry may pick a different limit, and pre-existing requests keep their digest.
+    const requestDigest = digestText(JSON.stringify(requestIdentity(request)));
     const projectRelative = path.join('projects', request.id);
     const projectPath = await safePath(this.workspace, projectRelative, { forWrite: true });
     const requestRelative = path.join(projectRelative, 'canonical', 'generation-request.json');
     const stateFile = path.join(this.workspace, '.a2swe', 'project-generation', `${request.id}.json`);
     this.generationLaunch = { controller: launchController, stateFile };
-    const existingState = await readJsonFile<GenerationState | undefined>(stateFile, undefined);
+    let existingState = await readJsonFile<GenerationState | undefined>(stateFile, undefined);
     if (existingState && existingState.requestDigest !== requestDigest) throw new Error('generation_request_mismatch: existing project-generation state has a different request digest');
     if (existingState?.state === 'completed') return { projectId: request.id, path: existingState.projectPath, sessionId: existingState.sessionId, state: 'completed', requestPath: existingState.requestPath, completion: existingState.completion };
-    if (existingState?.state === 'running') return { projectId: request.id, path: existingState.projectPath, sessionId: existingState.sessionId, state: 'running', requestPath: existingState.requestPath, phase: existingState.phase, attemptCount: existingState.attemptCount ?? 0 };
+    if (existingState?.state === 'running') {
+      // A live run keeps its lock; a run past its deadline, with a stale heartbeat or a dead PID/session is reclaimed and relaunched.
+      const stale = this.staleReason(stateFile, existingState);
+      if (!stale) return { projectId: request.id, path: existingState.projectPath, sessionId: existingState.sessionId, state: 'running', requestPath: existingState.requestPath, phase: existingState.phase, attemptCount: existingState.attemptCount ?? 0, ...this.budgetPayload(existingState) };
+      existingState = await this.reclaimStaleGeneration(stateFile, existingState, stale);
+    }
     const active = await this.findActiveGeneration(request.id);
     if (active) throw new Error(`generation_active: ${active.projectId}:${active.phase ?? active.state}`);
-    await this.writeGenerationState(stateFile, { projectId: request.id, requestDigest, request, state: 'draft', phase: 'state-prepared',
-      attemptCount: existingState?.attemptCount ?? 0, projectPath: toRepoRelative(this.workspace, projectPath), requestPath: requestRelative.replace(/\\/g, '/'), updatedAt: new Date().toISOString() });
+    const profile = resolveGenerationProfile(request, await this.projectDefaults(projectPath));
+    const budget = createRunBudget(profile, { now: Date.now(), pid: process.pid, bridgeInstanceId: this.instanceId });
+    const base = { projectId: request.id, requestDigest, request, projectPath: toRepoRelative(this.workspace, projectPath), requestPath: requestRelative.replace(/\\/g, '/'), profile };
+    this.startRunGovernor(stateFile, request.id, budget);
+    await this.writeGenerationState(stateFile, { ...base, state: 'draft', phase: 'state-prepared', attemptCount: existingState?.attemptCount ?? 0, updatedAt: new Date().toISOString() });
     this.generationLaunch = { controller: launchController, stateFile };
     this.activeGenerationStateFile = stateFile;
     try {
@@ -376,14 +407,16 @@ class DesktopBridge {
       await mkdir(path.dirname(requestPath), { recursive: true, mode: 0o700 });
       await this.writeGenerationRequest(requestPath, request, requestDigest);
       this.throwIfGenerationCancelled(launchController.signal);
+      this.enterRunModule('brand-theme');
       // The brand look is installed deterministically before the agent starts; extraction failures are reported to the agent instead
       // of silently keeping the neutral default theme.
       const brandReceipt = request.brandUrl
-        ? await runCoreCommand(this.workspace, 'brand-theme', { root: projectRelative, url: request.brandUrl })
+        ? await runCoreCommand(this.workspace, 'brand-theme', { root: projectRelative, url: request.brandUrl }, launchController.signal)
           .then((result) => result.exitCode === 0 ? { brandUrl: request.brandUrl, status: 'installed', theme: 'canonical/render-theme.json' }
             : { brandUrl: request.brandUrl, status: 'failed', error: (result.stderr || result.stdout || 'unknown failure').slice(0, 1000) })
         : { status: 'not-requested' };
       this.throwIfGenerationCancelled(launchController.signal);
+      this.enterRunModule('source-intake');
       const intakeResults = [];
       const intakeErrors: Array<{ stage: string; message: string }> = [];
       for (const source of request.sources) {
@@ -398,8 +431,8 @@ class DesktopBridge {
       }
       this.throwIfGenerationCancelled(launchController.signal);
       if (intakeErrors.length) {
-        await this.writeGenerationState(stateFile, { projectId: request.id, requestDigest, request, state: 'failed', phase: 'source-intake', attemptCount: existingState?.attemptCount ?? 0,
-          projectPath: toRepoRelative(this.workspace, projectPath), requestPath: requestRelative.replace(/\\/g, '/'), errors: intakeErrors, updatedAt: new Date().toISOString() });
+        await this.writeGenerationState(stateFile, { ...base, state: 'failed', phase: 'source-intake', attemptCount: existingState?.attemptCount ?? 0, errors: intakeErrors, updatedAt: new Date().toISOString() });
+        this.stopRunGovernor(stateFile, 'failed');
         throw new Error(`generation_intake_failed: ${JSON.stringify(intakeErrors)}`);
       }
       const start = await this.agentStart({ projectId: request.id, new: true, permissions: request.mode === 'auto' ? 'auto' : 'ask' }) as { sessionId: string };
@@ -409,36 +442,225 @@ class DesktopBridge {
         this.session = undefined;
         throw new Error('generation_cancelled');
       }
-      const prompt = this.generationPrompt(request, toRepoRelative(this.workspace, requestPath), intakeResults, brandReceipt);
+      if (this.activeRun?.stateFile === stateFile) this.activeRun.budget.sessionId = start.sessionId;
+      this.enterRunModule('research');
+      const prompt = this.generationPrompt(request, toRepoRelative(this.workspace, requestPath), intakeResults, brandReceipt, profile);
       this.agentBusy = true;
       const messageId = await this.session!.send({ prompt });
       this.throwIfGenerationCancelled(launchController.signal);
       event('agent.user', { text: prompt, messageId, sessionId: this.session!.sessionId });
-      await this.writeGenerationState(stateFile, { projectId: request.id, requestDigest, request, state: 'running', phase: 'agent-running', attemptCount: 0,
-        projectPath: toRepoRelative(this.workspace, projectPath), requestPath: requestRelative.replace(/\\/g, '/'),
-        sessionId: start.sessionId, updatedAt: new Date().toISOString() });
+      await this.writeGenerationState(stateFile, { ...base, state: 'running', phase: 'agent-running', attemptCount: 0, sessionId: start.sessionId, updatedAt: new Date().toISOString() });
       if (this.generationLaunch?.stateFile === stateFile) this.generationLaunch = undefined;
-      return { projectId: request.id, path: toRepoRelative(this.workspace, projectPath), sessionId: start.sessionId, state: 'running', requestPath: toRepoRelative(this.workspace, requestPath) };
+      this.emitBudget();
+      return { projectId: request.id, path: toRepoRelative(this.workspace, projectPath), sessionId: start.sessionId, state: 'running', requestPath: toRepoRelative(this.workspace, requestPath),
+        ...this.budgetPayload({ budget: this.activeRun?.budget, profile } as GenerationState) };
     } catch (error) {
       const current = await readJsonFile<GenerationState | undefined>(stateFile, undefined);
       if (launchController.signal.aborted) {
-        await this.writeGenerationState(stateFile, { projectId: request.id, requestDigest, request, state: 'failed', phase: 'cancelled', attemptCount: current?.attemptCount ?? existingState?.attemptCount ?? 0,
-          projectPath: toRepoRelative(this.workspace, projectPath), requestPath: requestRelative.replace(/\\/g, '/'),
-          errors: [...(current?.errors ?? []), { stage: 'cancelled', message: 'Generation cancelled by user.' }], updatedAt: new Date().toISOString() });
+        const timedOut = this.generationTimedOut === stateFile;
+        this.generationTimedOut = undefined;
+        const terminal: GenerationState['state'] = timedOut ? 'timed_out' : 'failed';
+        const phase = timedOut ? 'deadline-reached' : 'cancelled';
+        const reason = timedOut ? { stage: 'timeout', message: `Generation reached its ${profile.timeout} limit during launch (${this.activeRun?.budget.currentModule ?? 'launch'}).` }
+          : { stage: 'cancelled', message: 'Generation cancelled by user.' };
+        const errors = [...(current?.errors ?? []), reason];
+        this.stopRunGovernor(stateFile, phase);
+        await this.writeGenerationState(stateFile, { ...base, ...(current ?? {}), state: terminal, phase, attemptCount: current?.attemptCount ?? existingState?.attemptCount ?? 0, errors, updatedAt: new Date().toISOString() });
         if (this.generationLaunch?.stateFile === stateFile) this.generationLaunch = undefined;
         this.activeGenerationStateFile = undefined;
         this.agentBusy = false;
-        event('project.generation.status', generationStatusPayload({ ...(current ?? { schemaVersion: '1.0.0', projectId: request.id, requestDigest, request, projectPath: toRepoRelative(this.workspace, projectPath), requestPath: requestRelative.replace(/\\/g, '/'), updatedAt: new Date().toISOString() }), state: 'failed', phase: 'cancelled', errors: [...(current?.errors ?? []), { stage: 'cancelled', message: 'Generation cancelled by user.' }] }));
-        throw new Error('generation_cancelled');
+        const final = await readJsonFile<GenerationState | undefined>(stateFile, undefined);
+        if (final) event('project.generation.status', generationStatusPayload(final));
+        throw new Error(timedOut ? 'generation_timed_out' : 'generation_cancelled');
       }
       if (current?.state !== 'failed' && current?.state !== 'running') {
-        await this.writeGenerationState(stateFile, { projectId: request.id, requestDigest, request, state: 'failed', phase: 'launch', attemptCount: existingState?.attemptCount ?? 0,
-          projectPath: toRepoRelative(this.workspace, projectPath), requestPath: requestRelative.replace(/\\/g, '/'),
+        await this.writeGenerationState(stateFile, { ...base, state: 'failed', phase: 'launch', attemptCount: existingState?.attemptCount ?? 0,
           errors: [{ stage: 'launch', message: errorMessage(error) }], updatedAt: new Date().toISOString() });
       }
+      if (current?.state !== 'running') this.stopRunGovernor(stateFile, 'launch-failed');
       if (this.generationLaunch?.stateFile === stateFile) this.generationLaunch = undefined;
       throw error;
     }
+  }
+
+  private async projectDefaults(projectPath: string) {
+    try { return readProjectGenerationDefaults(projectPath); }
+    catch (error) { throw new Error(`invalid_project_generation_defaults: ${errorMessage(error)}`); }
+  }
+
+  // ---- run governor: deadline, heartbeat, module burn-down, points ------------------------------------------------------------
+
+  private startRunGovernor(stateFile: string, projectId: string, budget: RunBudget) {
+    this.stopRunGovernor(this.activeRun?.stateFile ?? stateFile, 'replaced');
+    const run: ActiveRun = { stateFile, projectId, budget, lastPersist: 0, pendingCues: [] };
+    run.heartbeat = setInterval(() => { void this.runHeartbeat(run).catch((error) => event('agent.error', { message: errorMessage(error), phase: 'generation-heartbeat' })); }, HEARTBEAT_INTERVAL_MS);
+    run.deadline = setTimeout(() => { void this.concludeTimedOut(run).catch((error) => event('agent.error', { message: errorMessage(error), phase: 'generation-timeout' })); },
+      Math.max(0, Date.parse(budget.deadlineAt) - Date.now()));
+    run.heartbeat.unref?.();
+    run.deadline.unref?.();
+    this.activeRun = run;
+  }
+
+  private stopRunGovernor(stateFile: string, conclusion: string) {
+    const run = this.activeRun;
+    if (!run || run.stateFile !== stateFile) return;
+    if (run.heartbeat) clearInterval(run.heartbeat);
+    if (run.deadline) clearTimeout(run.deadline);
+    const now = Date.now();
+    if (!run.budget.concludedAt) {
+      enterModule(run.budget, 'finalize', now);
+      run.budget.concludedAt = new Date(now).toISOString();
+      run.budget.conclusion = conclusion;
+    }
+    this.activeRun = undefined;
+    // The concluded budget is written with the terminal state; if that state is already on disk, flush it now.
+    this.concludedBudgets.set(stateFile, run.budget);
+    void readJsonFile<GenerationState | undefined>(stateFile, undefined).then((state) => {
+      if (state && state.state !== 'running' && state.state !== 'draft' && this.concludedBudgets.has(stateFile)) return this.writeGenerationState(stateFile, state);
+      return undefined;
+    }).catch(() => undefined);
+  }
+  private concludedBudgets = new Map<string, RunBudget>();
+
+  private enterRunModule(id: ModuleId) {
+    const run = this.activeRun;
+    if (!run) return;
+    if (enterModule(run.budget, id, Date.now())) {
+      this.emitBudget();
+      void this.persistRunBudget(run).catch(() => undefined);
+    }
+  }
+
+  private budgetSnapshot(run = this.activeRun) {
+    if (!run) return undefined;
+    return burnDown(run.budget, Date.now());
+  }
+
+  private emitBudget() {
+    const run = this.activeRun;
+    const snapshot = this.budgetSnapshot(run);
+    if (!run || !snapshot) return;
+    event('project.generation.budget', { projectId: run.projectId, ...snapshot, statusLine: statusLine(snapshot) } as unknown as JsonObject);
+  }
+
+  /** Heartbeat/burn-down persistence. Read and write run inside the serialized write chain, and only while this run still owns the lock,
+   * so a queued heartbeat can never overwrite a terminal state. */
+  private async persistRunBudget(run: ActiveRun) {
+    run.lastPersist = Date.now();
+    const write = this.stateWrites.then(async () => {
+      if (this.activeRun !== run) return;
+      const state = await readJsonFile<GenerationState | undefined>(run.stateFile, undefined);
+      if (!state || (state.state !== 'running' && state.state !== 'draft') || this.activeRun !== run) return;
+      await writeJsonAtomic(run.stateFile, { ...state, budget: run.budget, schemaVersion: '1.0.0', updatedAt: new Date().toISOString() });
+    });
+    this.stateWrites = write.catch(() => undefined);
+    await write;
+  }
+
+  private async runHeartbeat(run: ActiveRun) {
+    if (this.activeRun !== run) return;
+    const now = Date.now();
+    run.budget.heartbeatAt = new Date(now).toISOString();
+    if (this.session?.sessionId) run.budget.sessionId ??= this.session.sessionId;
+    this.detectPointsCues(run, now);
+    await this.persistRunBudget(run);
+    this.emitBudget();
+    if (now >= Date.parse(run.budget.deadlineAt)) await this.concludeTimedOut(run);
+  }
+
+  /** Points are a pacing signal only: the 80% warning and the budget cue are one-time flags and never stop the run.
+   * Cue text is queued and handed to the agent exactly once, on its next tool call or review prompt. */
+  private checkPointsCues(run: ActiveRun, now: number): string | undefined {
+    this.detectPointsCues(run, now);
+    if (!run.pendingCues.length) return undefined;
+    const cues = run.pendingCues.join('\n');
+    run.pendingCues = [];
+    return cues;
+  }
+
+  private detectPointsCues(run: ActiveRun, now: number) {
+    const snapshot = burnDown(run.budget, now);
+    const notes: string[] = [];
+    if (snapshot.pointsWarning && !run.budget.points.warned) {
+      run.budget.points.warned = true;
+      run.budget.points.warnedAt = new Date(now).toISOString();
+      const message = `points ${snapshot.points}/${snapshot.pointsBudget} (80% of budget): start wrapping up; prioritize verification over new work.`;
+      event('project.generation.points', { projectId: run.projectId, kind: 'warning', points: snapshot.points, pointsBudget: snapshot.pointsBudget, pointsBudgetExhausted: false, message, statusLine: statusLine(snapshot) });
+      notes.push(message);
+    }
+    if (snapshot.pointsBudgetExhausted && !run.budget.points.exhausted) {
+      run.budget.points.exhausted = true;
+      run.budget.points.exhaustedAt = new Date(now).toISOString();
+      const message = `points budget reached (${snapshot.points}/${snapshot.pointsBudget}): wrap up and finalize. This is a cue, not a stop; the session deadline at ${snapshot.deadlineAt} is the only hard stop.`;
+      event('project.generation.points', { projectId: run.projectId, kind: 'exhausted', points: snapshot.points, pointsBudget: snapshot.pointsBudget, pointsBudgetExhausted: true, message, statusLine: statusLine(snapshot) });
+      notes.push(message);
+    }
+    run.pendingCues.push(...notes);
+  }
+
+  /** Deadline reached: stop agent work, persist timed_out with what completed, and release the running lock. */
+  private async concludeTimedOut(run: ActiveRun) {
+    if (this.activeRun !== run) return;
+    const file = run.stateFile;
+    if (this.generationLaunch?.stateFile === file) {
+      // Still launching (brand theme, intake): the launch catch block records timed_out.
+      this.generationTimedOut = file;
+      this.generationLaunch.controller.abort();
+      return;
+    }
+    const completed = run.budget.modules.filter((entry) => entry.status === 'done').map((entry) => entry.id);
+    const current = run.budget.currentModule;
+    this.activeGenerationStateFile = undefined;
+    this.stopRunGovernor(file, 'timed_out');
+    if (this.session) await deadline(this.session.abort(), 10000).catch(() => undefined);
+    for (const controller of this.localOperations.values()) controller.abort();
+    this.localOperations.clear();
+    this.rejectPending(new Error('generation_timed_out'));
+    this.agentBusy = false;
+    const state = await readJsonFile<GenerationState | undefined>(file, undefined);
+    if (state && (state.state === 'running' || state.state === 'draft')) {
+      const errors = [...(state.errors ?? []), { stage: 'timeout', message: `Generation reached its ${run.budget.timeout} limit in module ${current ?? 'none'}; completed modules: ${completed.join(', ') || 'none'}.` }];
+      const next: GenerationState = { ...state, state: 'timed_out', phase: 'deadline-reached', errors };
+      await this.writeGenerationState(file, next);
+      const saved = await readJsonFile<GenerationState | undefined>(file, undefined);
+      event('project.generation.status', generationStatusPayload(saved ?? next));
+    }
+    await this.persistState({ sessionId: this.session?.sessionId, activeProjectId: this.activeProjectId, model: this.sessionModel, lastState: 'timed_out' });
+    event('agent.status', { state: 'timed_out', sessionId: this.session?.sessionId });
+  }
+
+  /** Why a running state no longer holds its lock, or undefined when it is live. */
+  private staleReason(file: string, state: GenerationState, now = Date.now()): string | undefined {
+    if (state.state !== 'running') return undefined;
+    const budget = state.budget;
+    if (!budget) return now - Date.parse(state.updatedAt) > LEGACY_RUNNING_STALE_MS ? 'legacy-state-expired' : undefined;
+    if (now > Date.parse(budget.deadlineAt) + DEADLINE_GRACE_MS) return 'deadline-passed';
+    if (now - Date.parse(budget.heartbeatAt) > HEARTBEAT_STALE_MS) return 'heartbeat-stale';
+    if (budget.pid === process.pid) {
+      if (budget.bridgeInstanceId !== this.instanceId) return 'pid-reused';
+      if (this.activeRun?.stateFile !== file) return 'session-detached';
+      if (budget.sessionId && this.session?.sessionId !== budget.sessionId) return 'session-detached';
+      return undefined;
+    }
+    return pidAlive(budget.pid) ? undefined : 'pid-dead';
+  }
+
+  private async reclaimStaleGeneration(file: string, state: GenerationState, reason: string): Promise<GenerationState> {
+    const pastDeadline = state.budget ? Date.now() > Date.parse(state.budget.deadlineAt) : reason === 'legacy-state-expired';
+    const errors = [...(state.errors ?? []), { stage: 'stale-reclaimed', message: `Running state reclaimed (${reason}); it no longer blocks retries or other projects.` }];
+    const next: GenerationState = { ...state, state: pastDeadline ? 'timed_out' : 'failed', phase: `stale-reclaimed:${reason}`, errors,
+      ...(state.budget ? { budget: { ...state.budget, concludedAt: state.budget.concludedAt ?? new Date().toISOString(), conclusion: state.budget.conclusion ?? `stale:${reason}` } } : {}) };
+    await this.writeGenerationState(file, next);
+    event('project.generation.status', generationStatusPayload(next));
+    return next;
+  }
+
+  private budgetPayload(state: Pick<GenerationState, 'budget' | 'profile'>) {
+    const budget = this.activeRun && state.budget && this.activeRun.budget.startedAt === state.budget.startedAt ? this.activeRun.budget : state.budget;
+    if (!budget) return {};
+    const snapshot = burnDown(budget, budget.concludedAt ? Date.parse(budget.concludedAt) : Date.now(), budget.concludedAt ? budget.conclusion ?? 'concluded' : 'running');
+    return { budget: { ...snapshot, statusLine: statusLine(snapshot), timeout: budget.timeout, quality: budget.quality, precision: budget.precision, precisionPreset: budget.precisionPreset,
+      bonus: budget.bonus, review: budget.review.rounds.map((round) => ({ round: round.round, lens: round.lens, passed: round.passed, bonus: round.bonus, grades: round.grades })) } };
   }
 
   private async projectGenerationStatus(params: JsonObject) {
@@ -446,7 +668,8 @@ class DesktopBridge {
     const stateFile = await safePath(this.workspace, path.join('.a2swe', 'project-generation', `${projectId}.json`), { forWrite: true });
     const state = await readJsonFile<GenerationState | undefined>(stateFile, undefined);
     if (!state) return null;
-    return generationStatusPayload(state);
+    const stale = this.staleReason(stateFile, state);
+    return { ...generationStatusPayload(state), ...this.budgetPayload(state), ...(stale ? { stale } : {}) };
   }
 
   private async findActiveGeneration(exceptProjectId?: string): Promise<GenerationState | undefined> {
@@ -458,9 +681,14 @@ class DesktopBridge {
     if (!handle) return undefined;
     for await (const entry of handle) {
       if (!entry.isFile() || !entry.name.endsWith('.json')) continue;
-      const state = await readJsonFile<GenerationState | undefined>(path.join(directory, entry.name), undefined);
+      const file = path.join(directory, entry.name);
+      const state = await readJsonFile<GenerationState | undefined>(file, undefined);
       if (!state || state.projectId === exceptProjectId) continue;
-      if (state.state === 'running') return state;
+      if (state.state !== 'running') continue;
+      // Only a live run blocks other projects; a stale one (past deadline, stale heartbeat, dead PID or detached session) is reclaimed.
+      const stale = this.staleReason(file, state);
+      if (!stale) return state;
+      await this.reclaimStaleGeneration(file, state, stale);
     }
     return undefined;
   }
@@ -478,6 +706,7 @@ class DesktopBridge {
       const file = abortStateFile;
       this.activeGenerationStateFile = undefined;
       if (this.generationLaunch?.stateFile === file) this.generationLaunch = undefined;
+      this.stopRunGovernor(file, 'cancelled');
       const state = await readJsonFile<GenerationState | undefined>(file, undefined);
       if (state && state.state === 'running') {
         await this.writeGenerationState(file, { ...state, state: 'failed', phase: 'cancelled', errors: [...(state.errors ?? []), { stage: 'cancelled', message: 'Generation cancelled by user.' }] });
@@ -577,7 +806,8 @@ class DesktopBridge {
   }
 
   private async buildGenerationRequest(params: JsonObject): Promise<GenerationRequest> {
-    const allowed = new Set(['id', 'name', 'kind', 'brief', 'audience', 'sources', 'libraryPaths', 'voiceProfile', 'speed', 'formats', 'mode', 'brandUrl', 'distribution']);
+    const allowed = new Set(['id', 'name', 'kind', 'brief', 'audience', 'sources', 'libraryPaths', 'voiceProfile', 'speed', 'formats', 'mode', 'brandUrl', 'distribution',
+      'timeout', 'quality', 'precision', 'precisionPreset', 'pointsBudget']);
     for (const key of Object.keys(params)) if (!allowed.has(key)) throw new Error(`unknown_generation_option: ${key}`);
     const brief = stringParam(params, 'brief')!.trim();
     const registry: unknown = JSON.parse(await readFile(path.join(this.workspace, 'library', 'assets', 'speech', 'voice-profiles.json'), 'utf8'));
@@ -599,9 +829,15 @@ class DesktopBridge {
       formats: params.formats === undefined ? ['html', 'adaptiveDeck', 'pptx', 'docx', 'pdf', 'png', 'jpeg', 'remotion'] : params.formats,
       mode: params.mode === undefined ? 'auto' : params.mode,
       ...(params.brandUrl === undefined || !String(params.brandUrl).trim() ? {} : { brandUrl: stringParam(params, 'brandUrl')!.trim() }),
-      ...(params.distribution === undefined ? {} : { distribution: params.distribution })
+      ...(params.distribution === undefined ? {} : { distribution: params.distribution }),
+      // Run options are persisted only when requested, so existing request digests (and their project-generation states) stay valid.
+      ...(params.timeout === undefined ? {} : { timeout: params.timeout }),
+      ...(params.quality === undefined ? {} : { quality: params.quality }),
+      ...(params.precisionPreset === undefined ? {} : { precisionPreset: params.precisionPreset }),
+      ...(params.precision === undefined ? {} : { precision: params.precision }),
+      ...(params.pointsBudget === undefined ? {} : { pointsBudget: params.pointsBudget })
     };
-    const id = params.id === undefined ? `${slug(options.name).slice(0, 56)}-${digest(options).slice(0, 10)}` : stringParam(params, 'id')!;
+    const id = params.id === undefined ? `${slug(options.name).slice(0, 56)}-${digest(requestIdentity(options)).slice(0, 10)}` : stringParam(params, 'id')!;
     const request = validate('GenerationRequest', { ...options, id });
     const profiles = await discoverVoiceProfiles(this.workspace);
     if (!profiles.some((profile) => profile.id === request.voiceProfile)) throw new Error(`invalid_voice_profile: ${request.voiceProfile}`);
@@ -631,56 +867,168 @@ class DesktopBridge {
       throw error;
     });
     if (existing !== undefined) {
-      if (digestText(JSON.stringify(JSON.parse(existing) as unknown)) !== requestDigest) throw new Error('generation_request_file_mismatch');
+      const parsed = JSON.parse(existing) as GenerationRequest;
+      if (digestText(JSON.stringify(requestIdentity(parsed))) !== requestDigest) throw new Error('generation_request_file_mismatch');
+      // Same request with different run controls: record the controls this run uses.
+      if (JSON.stringify(parsed) !== JSON.stringify(request)) await writeJsonAtomic(file, request);
       return;
     }
     await writeJsonAtomic(file, request);
   }
 
   private async writeGenerationState(file: string, state: Omit<GenerationState, 'schemaVersion'> | GenerationState) {
-    await writeJsonAtomic(file, { ...state, schemaVersion: '1.0.0', updatedAt: new Date().toISOString() });
+    // The in-memory run budget is the freshest burn-down for the active run; a just-concluded budget is written once with the terminal state.
+    const concluded = this.concludedBudgets.get(file);
+    const budget = this.activeRun?.stateFile === file ? this.activeRun.budget : concluded ?? state.budget;
+    if (concluded && state.state !== 'running' && state.state !== 'draft') this.concludedBudgets.delete(file);
+    const write = this.stateWrites.then(() => writeJsonAtomic(file, { ...state, ...(budget ? { budget } : {}), schemaVersion: '1.0.0', updatedAt: new Date().toISOString() }));
+    this.stateWrites = write.catch(() => undefined);
+    await write;
   }
 
-  private async verifyActiveGenerationCompletion(sessionId: string) {
+  /**
+   * Completion check and graded review rounds. session.idle and assistant.idle both fire for one idle, so checks are serialized:
+   * a check already in flight absorbs the duplicate instead of issuing a second repair or review prompt.
+   */
+  private verifyActiveGenerationCompletion(sessionId: string): Promise<void> {
+    if (this.completionCheck) return this.completionCheck;
+    const check = this.runCompletionCheck(sessionId).finally(() => { if (this.completionCheck === check) this.completionCheck = undefined; });
+    this.completionCheck = check;
+    return check;
+  }
+
+  private async runCompletionCheck(sessionId: string) {
     if (!this.activeGenerationStateFile) return;
     const file = this.activeGenerationStateFile;
     const state = await readJsonFile<GenerationState | undefined>(file, undefined);
     if (this.activeGenerationStateFile !== file) return;
     if (!state || state.sessionId !== sessionId || state.state !== 'running') return;
+    const run = this.activeRun?.stateFile === file ? this.activeRun : undefined;
+    const budget = run?.budget;
+    const precision = budget?.precision ?? 4;
+    const minRounds = budget?.minReviewRounds ?? 3;
+    const round = (budget?.review.rounds.length ?? 0) + 1;
+    const lens = lensForRound(round);
+    const startedAt = budget?.review.rounds.at(-1)?.endedAt ?? budget?.startedAt ?? new Date().toISOString();
+    this.enterRunModule('release-verify');
     const inspection = await this.inspectGenerationOutputs(state);
-    if (!inspection.completion) {
-      const attemptCount = state.attemptCount ?? 0;
-      const errors = [...(state.errors ?? []), { stage: `completion-check-${attemptCount}`, message: inspection.message }];
-      if (state.request.mode === 'auto' && attemptCount < 3 && this.session && this.activeGenerationStateFile === file) {
-        const nextAttempt = attemptCount + 1;
-        const phase = `auto-repair-${nextAttempt}`;
-        await this.writeGenerationState(file, { ...state, state: 'running', phase, attemptCount: nextAttempt, errors });
-        event('project.generation.status', generationStatusPayload({ ...state, state: 'running', phase, attemptCount: nextAttempt, errors }));
-        this.agentBusy = true;
-        const prompt = [
-          `Generation completion check failed for project ${state.projectId}.`,
-          `Failure: ${inspection.message}`,
-          `Repair attempt ${nextAttempt} of 3.`,
-          'Continue autonomously. Create or repair the missing source-backed release artifacts, run core release-verify for the release directory, and do not report success until release-verify passes and all requested formats exist in parity-manifest.json.',
-          `Requested formats: ${state.request.formats.join(', ')}`,
-          `GenerationRequest: ${state.requestPath}`
-        ].join('\n');
-        const messageId = await this.session.send({ prompt });
-        event('agent.user', { text: prompt, messageId, sessionId: this.session.sessionId });
-        return;
+    if (this.activeGenerationStateFile !== file) return;
+    const gatesPassed = Boolean(inspection.completion);
+    const result: ReviewRoundResult = { round, lens: lens.id, lensTitle: lens.title, startedAt, endedAt: new Date().toISOString(), draft: round === 1,
+      gatesPassed, gateMessage: inspection.message, reviewRecord: null, reviewValid: false, formatsReviewed: [], findings: [], resolved: 0, openHighMedium: 0,
+      passed: false, bonus: { review: 0, quality: 0, grade: 0 } };
+    if (round >= 2) {
+      const relative = path.posix.join(state.projectPath.replace(/\\/g, '/'), 'qc', 'review', `round-${round}.json`);
+      const record = parseReviewRecord(await readJsonFile<unknown>(path.join(this.workspace, relative), undefined), round, lens.id, state.request.formats);
+      result.reviewRecord = relative;
+      result.reviewValid = record.valid;
+      if (record.issue) result.reviewIssue = record.issue;
+      result.formatsReviewed = record.formatsReviewed;
+      result.findings = record.findings;
+      result.resolved = record.findings.filter((finding) => finding.status === 'resolved').length;
+      result.openHighMedium = record.findings.filter((finding) => finding.status === 'open' && finding.severity !== 'low').length;
+      // The audience-narrative lens grades tone fit; later rounds reuse the latest rubric grade.
+      const toneFit = record.toneFit ?? [...(budget?.review.rounds ?? [])].reverse().find((item) => item.toneFit)?.toneFit;
+      if (toneFit) result.toneFit = toneFit;
+      try {
+        const grades = gradeRelease(path.join(this.workspace, state.projectPath), { narrationWpm: state.profile?.narrationWpm, toneFit: toneFit ?? null });
+        const gradePath = path.join(this.workspace, state.projectPath, 'qc', 'review', `grades-round-${round}.json`);
+        await writeJsonAtomic(gradePath, grades);
+        result.grades = { audio: { score: grades.audio.score, grade: grades.audio.grade }, tone: { score: grades.tone.score, grade: grades.tone.grade }, path: toRepoRelative(this.workspace, gradePath) };
+        const qualityEligible = gatesPassed && result.reviewValid && result.openHighMedium === 0;
+        // Per-round quality: +1 per resolved finding with no open high/medium regressions; banked and paid only on a passing exit.
+        result.bonus.quality = qualityEligible ? Math.min(REVIEW_QUALITY_CAP_PER_ROUND, result.resolved) : 0;
+        const gradeOutcome = gradeBonus(grades);
+        if (gradeOutcome.blocked) result.bonus.blocked = gradeOutcome.blocked;
+        result.bonus.grade = gatesPassed ? gradeOutcome.bonus : 0;
+      } catch (error) {
+        result.reviewIssue = [result.reviewIssue, `grading unavailable: ${errorMessage(error)}`].filter(Boolean).join('; ');
       }
-      const finalState = state.request.mode === 'guided' ? 'needs-attention' : 'failed';
-      const phase = state.request.mode === 'guided' ? 'needs-attention-release-verification' : 'auto-repair-exhausted';
-      await this.writeGenerationState(file, { ...state, state: finalState, phase, attemptCount, errors });
-      this.activeGenerationStateFile = undefined;
-      this.agentBusy = false;
-      event('project.generation.status', generationStatusPayload({ ...state, state: finalState, phase, attemptCount, errors }));
+      result.passed = gatesPassed && result.reviewValid && result.openHighMedium === 0;
+    }
+    if (budget) {
+      budget.review.rounds.push(result);
+      budget.bonus.pendingQuality += result.bonus.quality;
+    }
+    event('project.generation.review', { projectId: state.projectId, ...result, precision, minRounds, statusLine: this.currentStatusLine() } as unknown as JsonObject);
+    await this.writeReviewLedger(state, budget);
+    const exitAllowed = round >= minRounds;
+    if (round >= 2 && result.passed && exitAllowed) return this.completeGeneration(file, state, inspection.completion!, round, result);
+    const canContinue = state.request.mode === 'auto' && round < precision && this.session && this.activeGenerationStateFile === file;
+    if (round === 1 && state.request.mode === 'guided') {
+      // Guided runs do not send automatic review prompts: a passing draft completes without bonus; a failing one needs attention.
+      if (gatesPassed) return this.completeGeneration(file, state, inspection.completion!, round, result);
+    } else if (canContinue) {
+      const nextRound = round + 1;
+      const failure = gatesPassed ? (result.reviewIssue ?? (result.openHighMedium ? `${result.openHighMedium} open high/medium findings` : undefined)) : inspection.message;
+      const errors = gatesPassed ? state.errors : [...(state.errors ?? []), { stage: `completion-check-${round}`, message: inspection.message }];
+      const phase = `review-round-${nextRound}`;
+      this.enterRunModule('review');
+      const cue = run ? this.checkPointsCues(run, Date.now()) : undefined;
+      const next: GenerationState = { ...state, state: 'running', phase, attemptCount: round, ...(errors ? { errors } : {}) };
+      await this.writeGenerationState(file, next);
+      event('project.generation.status', generationStatusPayload({ ...next, ...(budget ? { budget } : {}) }));
+      this.agentBusy = true;
+      const prompt = [reviewPrompt({ projectId: state.projectId, round: nextRound, precision, minRounds, formats: state.request.formats, requestPath: state.requestPath,
+        failure, status: this.currentStatusLine() ?? '', previous: result }), cue ?? ''].filter(Boolean).join('\n');
+      const messageId = await this.session!.send({ prompt });
+      event('agent.user', { text: prompt, messageId, sessionId: this.session!.sessionId });
       return;
     }
-    await this.writeGenerationState(file, { ...state, state: 'completed', phase: 'release-verify-passed', completion: inspection.completion });
+    if (gatesPassed) return this.completeGeneration(file, state, inspection.completion!, round, result);
+    const errors = [...(state.errors ?? []), { stage: `completion-check-${round}`, message: inspection.message }];
+    const finalState = state.request.mode === 'guided' ? 'needs-attention' : 'failed';
+    const phase = state.request.mode === 'guided' ? 'needs-attention-release-verification' : 'auto-repair-exhausted';
     this.activeGenerationStateFile = undefined;
+    this.stopRunGovernor(file, finalState);
+    await this.writeGenerationState(file, { ...state, state: finalState, phase, attemptCount: round, errors });
     this.agentBusy = false;
-    event('project.generation.status', generationStatusPayload({ ...state, state: 'completed', phase: 'release-verify-passed', completion: inspection.completion }));
+    const saved = await readJsonFile<GenerationState | undefined>(file, undefined);
+    event('project.generation.status', generationStatusPayload(saved ?? { ...state, state: finalState, phase, attemptCount: round, errors }));
+  }
+
+  private currentStatusLine() {
+    const snapshot = this.budgetSnapshot();
+    return snapshot ? statusLine(snapshot) : undefined;
+  }
+
+  /** Completes the run. Bonus is paid only on a passing exit at round 2+; an F grade on audio or tone blocks every bonus. */
+  private async completeGeneration(file: string, state: GenerationState, completion: NonNullable<GenerationState['completion']>, round: number, result: ReviewRoundResult) {
+    const budget = this.activeRun?.stateFile === file ? this.activeRun.budget : undefined;
+    if (budget) {
+      const passedReview = round >= 2 && result.passed;
+      const blocked = result.bonus.blocked;
+      budget.bonus.review = passedReview && !blocked ? reviewBonus(round, budget.precision) : 0;
+      budget.bonus.quality = passedReview && !blocked ? budget.bonus.pendingQuality : 0;
+      budget.bonus.grade = passedReview && !blocked ? result.bonus.grade : 0;
+      budget.bonus.total = budget.bonus.review + budget.bonus.quality + budget.bonus.grade;
+      result.bonus.review = budget.bonus.review;
+    }
+    const phase = round >= 2 && result.passed ? `review-passed-round-${round}` : round >= 2 ? 'review-cap-reached-gates-passed' : 'release-verify-passed';
+    this.activeGenerationStateFile = undefined;
+    this.stopRunGovernor(file, 'completed');
+    await this.writeGenerationState(file, { ...state, state: 'completed', phase, attemptCount: round, completion });
+    await this.writeReviewLedger(state, budget, true).catch(() => undefined);
+    this.agentBusy = false;
+    const saved = await readJsonFile<GenerationState | undefined>(file, undefined);
+    event('project.generation.status', generationStatusPayload(saved ?? { ...state, state: 'completed', phase, completion }));
+  }
+
+  /** qc/review/rounds.json in the project, plus run notes on the current revision once the run concludes. */
+  private async writeReviewLedger(state: GenerationState, budget: RunBudget | undefined, final = false) {
+    if (!budget) return;
+    const project = path.join(this.workspace, state.projectPath);
+    await writeJsonAtomic(path.join(project, 'qc', 'review', 'rounds.json'), { schemaVersion: '1.0.0', projectId: state.projectId, precision: budget.precision,
+      precisionPreset: budget.precisionPreset, minReviewRounds: budget.minReviewRounds, quality: budget.quality, timeout: budget.timeout, bonus: budget.bonus, rounds: budget.review.rounds });
+    if (!final) return;
+    const passed = budget.review.rounds.find((round) => round.passed && round.round >= budget.minReviewRounds);
+    const last = budget.review.rounds.at(-1);
+    const snapshot = burnDown(budget, Date.now(), 'completed');
+    await annotateCurrentRevision(project, [
+      `Run review: precision ${budget.precision} (${budget.precisionPreset}), ${passed ? `passed at round ${passed.round}` : 'no passing review round'}; lenses ${budget.review.rounds.map((round) => `${round.round}:${round.lens}${round.passed ? '+' : ''}`).join(', ')}; bonus +${budget.bonus.total} (review ${budget.bonus.review}, quality ${budget.bonus.quality}, grades ${budget.bonus.grade}).`,
+      ...(last?.grades ? [`Run grade: audio ${last.grades.audio.grade}${last.grades.audio.score === null ? '' : ` (${last.grades.audio.score})`}, tone ${last.grades.tone.grade}${last.grades.tone.score === null ? '' : ` (${last.grades.tone.score})`}; details ${last.grades.path}.`] : []),
+      `Run budget: timeout ${budget.timeout}, quality ${budget.quality}, ${statusLine(snapshot).replace('[a2swe budget] ', '')}.`
+    ]).catch(() => null);
   }
 
   private async inspectGenerationOutputs(state: GenerationState): Promise<{ completion?: GenerationState['completion']; message: string }> {
@@ -722,7 +1070,9 @@ class DesktopBridge {
     return undefined;
   }
 
-  private generationPrompt(request: GenerationRequest, requestPath: string, intakeResults: unknown[], brandReceipt: Record<string, unknown>) {
+  private generationPrompt(request: GenerationRequest, requestPath: string, intakeResults: unknown[], brandReceipt: Record<string, unknown>, profile: EffectiveGenerationProfile) {
+    const snapshot = this.budgetSnapshot();
+    const allocation = this.activeRun?.budget.modules.map((entry) => `${entry.id} ${clock(entry.budgetMs)} (${Math.round(entry.share * 100)}%)`).join(', ') ?? '';
     return [
       'Run autonomous a2swe project generation for the selected project.',
       'The coordinator has already created this project and session. Do not call project.generate or start a nested generation; execute the existing core authoring, production and verification operations for this request.',
@@ -731,6 +1081,14 @@ class DesktopBridge {
       `Audience alignment: ${request.distribution === 'external' ? 'align for EXTERNAL readers. Cite only public or customer-shared sources, never restate or name internal-only material, and set ContentIR.distribution to external.' : request.distribution === 'internal' ? 'align for INTERNAL readers. Internal-only sources may be used, ContentIR.distribution is internal and every output is marked Internal.' : 'canonical-bind derives the audience from the cited sources (internal when any internal-only evidence is cited).'} After rendering, run core.command alignment-rank for the project, read qc/alignment/report.md, and resolve every blocker for the effective audience; review weakly grounded sentences and scenes where what is shown does not match what is said.`,
       'Do not request human editorial signoff. If a gate fails, repair and rerun the relevant local validation until the selected outputs are coherent or report a hard blocker.',
       'Use the persisted GenerationRequest as the source of truth.',
+      `Run budget: ${profile.timeout} session limit${profile.timeout === '1h' ? ' (full run)' : ''}, ending at ${this.activeRun?.budget.deadlineAt ?? 'unknown'}. Module budgets (shares of the session; unused time flows forward as extra time): ${allocation}.`,
+      snapshot ? statusLine(snapshot) : '',
+      `Pacing points: one point per 30 s of session time, budget ${profile.pointsBudget} (warning at ${profile.pointsWarningAt}). Reaching the budget is a cue to wrap up and finalize, not a stop; the session deadline is the only hard stop, and at the deadline the run is concluded and saved automatically.`,
+      'Every tool call returns the current burn-down (module time left, session time left, extra time, points); a2swe.run_status returns it on demand. Use remaining and extra time for quality rather than rushing, and finish verification before the deadline.',
+      `Review precision: ${profile.precision} rounds (${profile.precisionPreset}). Your first complete production is round 1, a discarded draft. Each later round reviews the whole package through a rotating lens and is recorded in qc/review/round-N.json; completion is accepted from round ${profile.minReviewRounds}.`,
+      profile.quality === 'quick'
+        ? 'Quick pass requested: run the complete pipeline (intake, search, semantic analysis, authoring, production, QC, release verification) and pass all seven runbook gates. canonical-bind applies the quick video profile (15 fps, shared scene entrances, reduced render concurrency) automatically; do not hand-edit fps or animation settings, and keep narration audio unchanged.'
+        : '',
       `Audience: ${request.audience ?? 'Executive decision-makers'}. Lead with the bottom line and decision, explain business impact and why it matters now, then the few facts, risks and next actions that change the decision. Avoid a feature-by-feature walkthrough.`,
       'Apply library/agents/a2swe-executive-engagement.agent.md. Use its identity, source-access, record-attribution and coverage rules when gathering customer, product, market or industry evidence.',
       'Prefer existing authorized read-only connectors when enterprise context is requested. Inspect actual tool schemas and connection status first. Never invent connector access, record identifiers, dates, metrics or customer matches.',
@@ -750,7 +1108,7 @@ class DesktopBridge {
           'Preserve citations/provenance and avoid protected/private source transfer.'
         ]
       }, null, 2)
-    ].join('\n\n');
+    ].filter(Boolean).join('\n\n');
   }
 
   private async fileExists(file: string) {
@@ -803,6 +1161,12 @@ class DesktopBridge {
     config.skillDirectories = [path.join(this.workspace, 'library', 'skills')];
     config.pluginDirectories = [path.join(this.workspace, 'library', 'plugins')];
     config.instructionDirectories = [path.join(this.workspace, 'library', 'agents')];
+    // Burn-down reaches the agent on every tool call through SDK hooks; past the deadline further tool calls are denied.
+    config.hooks = {
+      onPreToolUse: (input) => this.preToolUse(input.toolName, input.toolArgs),
+      onPostToolUse: (input) => this.postToolUse(input.toolName, input.toolArgs, true),
+      onPostToolUseFailure: (input) => this.postToolUse(input.toolName, (input as { toolArgs?: unknown }).toolArgs, false)
+    };
     config.onUserInputRequest = async (request) => {
       const requestId = cryptoRandomId();
       event('agent.input', { requestId, question: request.question, choices: request.choices });
@@ -830,6 +1194,42 @@ class DesktopBridge {
       'Do not invent company, product, or domain claims. Use cited URL intake or existing knowledge assets before claiming facts.',
       'All workspace file actions must remain inside the workspace and avoid .git, secrets, and out-of-workspace symlinks.'
     ].join('\n');
+  }
+
+  private preToolUse(toolName: string, toolArgs: unknown) {
+    const run = this.activeRun;
+    if (!run) return undefined;
+    const now = Date.now();
+    if (now >= Date.parse(run.budget.deadlineAt)) {
+      return { permissionDecision: 'deny' as const, permissionDecisionReason: `a2swe session deadline (${run.budget.timeout}) reached; the run is being concluded and saved.` };
+    }
+    // Review rounds own all work they trigger; otherwise the tool's pipeline module becomes the active module.
+    const reviewing = run.budget.currentModule === 'review';
+    const unit = classifyTool(toolName, toolArgs, run.budget.currentModule);
+    const module: ModuleId = reviewing ? 'review' : unit.module;
+    if (MODULE_TABLE.find((entry) => entry.id === module)?.owner === 'agent') this.enterRunModule(module);
+    const unitId = randomUUID();
+    const entry = recordUnitStart(run.budget, { unitId, kind: unit.kind, name: unit.name, module }, now);
+    const cue = this.checkPointsCues(run, now);
+    const snapshot = burnDown(run.budget, now);
+    event('project.generation.unit', { projectId: run.projectId, unitId, kind: entry.kind, name: entry.name, module, status: 'start', countdownMs: entry.countdownMs, statusLine: statusLine(snapshot) });
+    if (now - run.lastPersist > HEARTBEAT_INTERVAL_MS) void this.persistRunBudget(run).catch(() => undefined);
+    return { additionalContext: [agentBudgetContext(snapshot), `Unit ${entry.name} (${entry.kind}) countdown ${clock(entry.countdownMs)}.`, cue ?? ''].filter(Boolean).join('\n') };
+  }
+
+  private postToolUse(toolName: string, toolArgs: unknown, success: boolean) {
+    const run = this.activeRun;
+    if (!run) return undefined;
+    const now = Date.now();
+    // Hooks carry no call id: close the oldest running unit with the same classified name.
+    const name = classifyTool(toolName, toolArgs, run.budget.currentModule).name;
+    const unitId = run.budget.units.find((item) => item.status === 'running' && item.name === name)?.unitId ?? '';
+    const entry = recordUnitEnd(run.budget, unitId, success, now);
+    const snapshot = burnDown(run.budget, now);
+    const cue = this.checkPointsCues(run, now);
+    event('project.generation.unit', { projectId: run.projectId, unitId: entry?.unitId ?? unitId, name: entry?.name ?? toolName, module: entry?.module ?? snapshot.module,
+      status: success ? 'complete' : 'error', elapsedMs: entry?.elapsedMs ?? 0, statusLine: statusLine(snapshot) });
+    return { additionalContext: [statusLine(snapshot), cue ?? ''].filter(Boolean).join('\n') };
   }
 
   private wireSessionEvents(session: CopilotSession) {
@@ -901,6 +1301,13 @@ class DesktopBridge {
   }
 
   async shutdown() {
+    // A shutdown mid-run leaves the state running with a heartbeat that goes stale, so the next bridge reclaims it.
+    if (this.activeRun) {
+      if (this.activeRun.heartbeat) clearInterval(this.activeRun.heartbeat);
+      if (this.activeRun.deadline) clearTimeout(this.activeRun.deadline);
+      await this.persistRunBudget(this.activeRun).catch(() => undefined);
+      this.activeRun = undefined;
+    }
     await this.disconnectSession();
     this.rejectPending(new Error('bridge_shutdown'));
     if (this.client) {
@@ -952,6 +1359,21 @@ class DesktopBridge {
   }
 }
 
+const RUN_CONTROL_FIELDS = ['timeout', 'precision', 'precisionPreset', 'pointsBudget'] as const;
+
+/** The request without run controls; its digest is the project-generation identity. */
+function requestIdentity<Value extends object>(request: Value): Value {
+  const copy = { ...request } as Record<string, unknown>;
+  for (const field of RUN_CONTROL_FIELDS) delete copy[field];
+  return copy as Value;
+}
+
+function pidAlive(pid: number): boolean {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try { process.kill(pid, 0); return true; }
+  catch (error) { return (error as NodeJS.ErrnoException).code === 'EPERM'; }
+}
+
 function cryptoRandomId(): string {
   return randomUUID();
 }
@@ -991,7 +1413,13 @@ function generationStatusPayload(state: GenerationState) {
     phase: state.phase,
     attempts: state.attemptCount ?? 0,
     ...(lastError ? { error: lastError.message } : {}),
-    ...(state.completion ? { completion: state.completion } : {})
+    ...(state.completion ? { completion: state.completion } : {}),
+    ...(state.budget ? (() => {
+      const snapshot = burnDown(state.budget, state.budget.concludedAt ? Date.parse(state.budget.concludedAt) : Date.now(), state.budget.conclusion ?? state.state);
+      return { statusLine: statusLine(snapshot), points: snapshot.points, pointsBudget: snapshot.pointsBudget, pointsBudgetExhausted: state.budget.points.exhausted,
+        bonusPoints: state.budget.bonus.total, sessionRemainingMs: snapshot.sessionRemainingMs, deadlineAt: state.budget.deadlineAt,
+        timeout: state.budget.timeout, quality: state.budget.quality, reviewRound: state.budget.review.rounds.length, precision: state.budget.precision };
+    })() : {})
   };
 }
 

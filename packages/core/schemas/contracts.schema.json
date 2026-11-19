@@ -96,7 +96,16 @@
           "items": { "enum": ["html", "adaptiveDeck", "pptx", "docx", "pdf", "png", "jpeg", "remotion"] } },
         "mode": { "enum": ["guided", "auto"] },
         "brandUrl": { "type": "string", "minLength": 12, "maxLength": 2048, "pattern": "^https://" },
-        "distribution": { "$ref": "#/$defs/ContentDistribution" }
+        "distribution": { "$ref": "#/$defs/ContentDistribution" },
+        "timeout": { "description": "Maximum wall-clock runtime for the generation run; 1h is the full run. When omitted the project default (canonical/generation-defaults.json) or 1h applies.",
+          "enum": ["5m", "10m", "15m", "30m", "1h"] },
+        "quality": { "description": "Output profile. quick runs the complete pipeline and all runbook gates with a lighter video profile (half frame rate, fewer animated layers, lower render concurrency); audio is unchanged.",
+          "enum": ["full", "quick"] },
+        "precisionPreset": { "description": "Review precision preset: draft=2, standard=4, high=6, maximum=8 review rounds (round 1 is a discarded draft).",
+          "enum": ["draft", "standard", "high", "maximum"] },
+        "precision": { "description": "Review rounds cap and minimum lens coverage; overrides precisionPreset.", "type": "integer", "minimum": 2, "maximum": 8 },
+        "pointsBudget": { "description": "Pacing points budget (one time point per 30 s). Defaults to 2 points per minute of the timeout. Reaching it is a wrap-up cue, not a stop.",
+          "type": "integer", "minimum": 1, "maximum": 1000 }
       }
     },
     "AssetRequest": {
@@ -545,7 +554,8 @@
             "height": { "type": "integer", "minimum": 240, "maximum": 2160 },
             "fps": { "type": "integer", "minimum": 1, "maximum": 120 },
             "durationSeconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 3600 },
-            "sampleRate": { "type": "integer", "enum": [44100, 48000] }
+            "sampleRate": { "type": "integer", "enum": [44100, 48000] },
+            "profile": { "description": "Render profile; quick halves the frame rate and animation density. Omitted for full renders.", "enum": ["full", "quick"] }
           }
         }
       }
