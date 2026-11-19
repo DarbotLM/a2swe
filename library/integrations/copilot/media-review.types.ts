@@ -1,3 +1,5 @@
+import type { RenderTheme } from '../../../packages/core/src/contracts.generated.d.ts';
+
 export type ReviewKind = 'video' | 'audio' | 'image' | 'studio';
 export type ReviewControlAction = 'seek' | 'play' | 'pause';
 
@@ -61,4 +63,12 @@ export interface ReviewListItem {
   hasSubtitles: boolean;
   hasSpectrogram: boolean;
   hasQc: boolean;
+}
+
+export interface ProjectBrandInventory {
+  projectId: string;
+  theme?: RenderTheme;
+  themePath?: string;
+  sources: Array<{ path: string; title: string; url?: string }>;
+  assets: Array<{ path: string; title: string; mediaType: string; url?: string }>;
 }

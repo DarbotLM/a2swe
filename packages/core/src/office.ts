@@ -89,7 +89,8 @@ export async function renderNativeOffice(projectDirectory: string) {
     throw new Error(`native_office_failed: ${(office.error?.message ?? office.stderr ?? office.stdout).trim().slice(-2000)}`);
   }
   const result = JSON.parse(office.stdout.trim().split(/\r?\n/).at(-1) ?? '{}') as { powerPointVersion: string; wordVersion: string; slides: number; pages: number; overflow: unknown[] };
-  const python = path.join(REPOSITORY_ROOT, '.venv', process.platform === 'win32' ? 'Scripts' : 'bin', process.platform === 'win32' ? 'python.exe' : 'python');
+  const python = process.env.A2SWE_PYTHON || path.join(REPOSITORY_ROOT, '.a2swe', 'speech315', 'python.exe');
+  if (!path.isAbsolute(python) || !existsSync(python)) throw new Error('native_office_python_missing: provision the toolbox renderer or set absolute A2SWE_PYTHON');
   for (const [pdf, prefix] of [[path.join(out, 'document-native.pdf'), 'word'], [path.join(project, 'release', 'outputs', 'document.pdf'), 'core']]) {
     const raster = spawnSync(python, ['-c', RASTERIZE, pdf, path.join(out, 'pages'), prefix], { encoding: 'utf8', timeout: 5 * 60 * 1000, windowsHide: true });
     if (raster.error || raster.status !== 0) throw new Error(`native_office_rasterize_failed: ${(raster.error?.message ?? raster.stderr).trim().slice(-1000)}`);

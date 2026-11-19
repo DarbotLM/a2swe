@@ -406,17 +406,18 @@ export function parseVariants(value: string | undefined): RevisionVariant[] {
 }
 
 /** Renders a new revision with one full core release per voice/engine variant, then promotes the first variant to release/. */
-export async function produceRevision(projectDirectory: string, options: { variants: RevisionVariant[]; promote?: boolean; regenerate?: boolean; notes?: string[] }) {
+export async function produceRevision(projectDirectory: string, options: { variants?: RevisionVariant[]; promote?: boolean; regenerate?: boolean; notes?: string[] }) {
   const project = path.resolve(projectDirectory);
   const projectId = projectIdOf(project);
-  if (!options.variants.length) throw new Error('revision_requires_variants');
-  const profiles = voiceProfiles().profiles;
-  for (const variant of options.variants) if (!profiles.some((profile) => profile.id === variant.voice)) throw new Error(`unknown_voice_profile: ${variant.voice}`);
   if (options.promote !== false) await assertMovable(path.join(project, 'release'), project);
   await organizeRevisions(project);
   const canonical = path.join(project, 'canonical');
   const domain = await json(path.join(canonical, 'domain-pack.json'));
   const base = await json<ContentIR>(path.join(canonical, 'content-ir.json'));
+  const registry = voiceProfiles();
+  const variants = options.variants ?? [{ voice: base.voice.profileId ?? registry.defaultProfileId, engine: 'kokoro_onnx' as const }];
+  if (!variants.length) throw new Error('revision_requires_variants');
+  for (const variant of variants) if (!registry.profiles.some((profile) => profile.id === variant.voice)) throw new Error(`unknown_voice_profile: ${variant.voice}`);
   const render = await json<Record<string, unknown>>(path.join(canonical, 'render-spec.json'));
   const approval = await json<Record<string, unknown>>(path.join(canonical, 'approval-manifest.json'));
   const assets = base.assets.length ? path.join(canonical, 'assets') : undefined;
@@ -436,11 +437,11 @@ export async function produceRevision(projectDirectory: string, options: { varia
   const stageRoot = path.join(REPOSITORY_ROOT, '.a2swe', 'stage');
   let stage = '';
   try {
-    for (const variant of options.variants) {
+    for (const variant of variants) {
       const slug = `${variant.voice}-${variant.engine}`;
       const content: ContentIR = { ...base, voice: { ...base.voice, profileId: variant.voice } };
       const variantDigest = digest(content);
-      if (variant === options.variants[0]) contentDigest = variantDigest;
+      if (variant === variants[0]) contentDigest = variantDigest;
       const variantRender = { ...render, renderId: `${title}-${slug.replaceAll('_', '-')}`, contentDigest: variantDigest };
       const variantApproval = { ...approval, contentDigest: variantDigest };
       const out = path.join(staging, slug);
@@ -482,13 +483,13 @@ export async function produceRevision(projectDirectory: string, options: { varia
   const profileNote = video?.profile === 'quick'
     ? `Render profile: quick pass (${video.fps} fps, shared scene entrances, reduced render concurrency); narration audio unchanged.`
     : `Render profile: full (${video?.fps ?? 30} fps).`;
-  const notes = [...(options.notes ?? []), `Rendered ${options.variants.length} complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.`, profileNote];
+  const notes = [...(options.notes ?? []), `Rendered ${variants.length} complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.`, profileNote];
   const revision: RenderRevision = validate('RenderRevision', { schemaVersion: '1.0.0', projectId, title, year, number, createdAt: instant(now),
     pipeline: 'core-release', status: 'current', source: relative(project, staging), ...(contentDigest ? { contentDigest } : {}), outputs, notes });
   await saveRevision(project, revision);
   for (const previous of existing) if (previous.status === 'current') await saveRevision(project, { ...previous, status: 'superseded' });
   const result = options.promote !== false
-    ? await promoteRevision(project, title, `${options.variants[0].voice}-${options.variants[0].engine}`)
+    ? await promoteRevision(project, title, `${variants[0].voice}-${variants[0].engine}`)
     : { projectId, title, outputs: videoSummary(revision), runbook: null };
   if (options.regenerate === false) {
     await indexProjectQc(project);

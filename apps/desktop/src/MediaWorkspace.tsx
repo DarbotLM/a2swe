@@ -16,52 +16,104 @@ function timeLabel(seconds: number) {
   return `${Math.floor(seconds / 60)}:${(seconds % 60).toFixed(1).padStart(4, '0')}`;
 }
 
+function useProjectMedia(active: boolean, projectId: string, reportError: (error: unknown) => void) {
+  const [items, setItems] = useState<ReviewListItem[]>();
+  const pending = useRef(false);
+  const refresh = useCallback(async () => {
+    if (!isNative || !projectId || pending.current) return;
+    pending.current = true;
+    try {
+      const result = await bridgeRequest<{items: ReviewListItem[]}>('review.list', {projectId});
+      setItems(result.items);
+    } finally { pending.current = false; }
+  }, [projectId]);
+  useEffect(() => {
+    if (!active) return;
+    const load = () => void refresh().catch(reportError);
+    load();
+    const interval = window.setInterval(load, 12000);
+    return () => window.clearInterval(interval);
+  }, [active, refresh, reportError]);
+  return {items, refresh};
+}
+
 export function StudioWorkspace({active, projectId, onActivate, reportError}: {
   active: boolean; projectId: string; onActivate: () => void; reportError: (error: unknown) => void;
 }) {
   const [studio, setStudio] = useState<ReviewState>();
-  const [scope, setScope] = useState('template');
+  const [scope, setScope] = useState('project');
+  const [preview, setPreview] = useState<ReviewState>();
+  const [videoPath, setVideoPath] = useState('');
+  const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
-  const [version, setVersion] = useState(0);
+  const {items} = useProjectMedia(active, projectId, reportError);
+  const videos = items?.filter(item => item.kind === 'video') ?? [];
+  const chosenVideo = videos.find(item => item.path === videoPath)?.path ?? videos[0]?.path;
+  useEffect(() => {
+    if (!active || !chosenVideo || scope !== 'project') return;
+    let current = true;
+    void bridgeRequest<{state: ReviewState}>('review.open', {projectId, path: chosenVideo, kind: 'video', announce: false})
+      .then(result => {if (current) setPreview(result.state);})
+      .catch(error => {if (current) reportError(error);});
+    return () => {current = false;};
+  }, [active, chosenVideo, projectId, reportError, scope]);
   useEffect(() => {
     let cancelled = false;
     let dispose: (() => void) | undefined;
     void subscribeToBridgeEvents(event => {
       const state = reviewState(event);
-      if (event.event === 'review.opened' && state?.studio?.url && (!state.media || state.media.kind === 'studio')) {
+      if (event.event === 'review.opened' && state?.studio?.url &&
+          state.projectId === (scope === 'project' ? projectId : undefined)) {
         setStudio(state);onActivate();
       }
     }).then(unlisten => {if (cancelled) unlisten(); else dispose = unlisten;}).catch(reportError);
     return () => {cancelled = true;dispose?.();};
-  }, [onActivate, reportError]);
+  }, [onActivate, projectId, reportError, scope]);
   async function open() {
-    setBusy(true);
+    setBusy(true);setNotice('');
     try {
-      const result = await bridgeRequest<{state?: ReviewState; reason?: string}>('review.studio', scope === 'project' ? {projectId} : {});
-      if (!result.state?.studio?.url) throw new Error(result.reason ?? 'No compiled Studio bundle is available for this project');
-      setStudio(result.state);setVersion(value => value + 1);
+      const result = await bridgeRequest<{state?: ReviewState}>('review.studio', scope === 'project' ? {projectId} : {});
+      if (!result.state?.studio?.url) {
+        setNotice(scope === 'project' ? 'No editable Studio bundle. Rendered project videos are available below.'
+          : 'The template Studio bundle needs to be built.');
+        return;
+      }
+      setStudio(result.state);
     } catch (error) { reportError(error); } finally { setBusy(false); }
   }
-  return <section className="studio-workspace" hidden={!active}>
+  return <section className="studio-workspace tab-content" hidden={!active}>
     <div className="review-toolbar"><Film size={18}/><strong>Remotion Studio</strong>
-      <select aria-label="Studio source" value={scope} onChange={event => setScope(event.target.value)}>
-        <option value="template">Full template Studio</option><option value="project">Selected project Studio</option>
-      </select><button className="primary-button" disabled={!isNative || busy || (scope === 'project' && !projectId)} onClick={() => void open()}>
-        <RefreshCw size={15}/>{busy ? 'Opening...' : 'Open Studio'}
+      <select aria-label="Studio source" value={scope} disabled={busy}
+        onChange={event => {setScope(event.target.value);setStudio(undefined);setNotice('');}}>
+        <option value="project">Project Studio</option><option value="template">Template Studio</option>
+      </select>
+      <button className="primary-button" disabled={!isNative || busy || (scope === 'project' && !projectId)} onClick={() => void open()}>
+        <RefreshCw size={15}/>{busy ? 'Opening…' : 'Open Studio'}
       </button>
+      {studio && <button className="secondary-button" onClick={() => setStudio(undefined)}>Back to videos</button>}
     </div>
-    <p className="review-note">The complete compiled Remotion UI: compositions, assets, timeline and preview. This sandboxed view has no native filesystem permissions. Source changes require rebuilding its bundle.</p>
+    {notice && <p className="review-note" role="status">{notice}</p>}
     {active && studio?.studio?.url
-      ? <iframe key={`${studio.reviewId}-${version}`} title="Remotion Studio" className="studio-frame" src={studio.studio.url}
+      ? <iframe key={studio.reviewId} title="Remotion Studio" className="studio-frame" src={studio.studio.url}
           sandbox="allow-scripts allow-same-origin allow-downloads" allow="autoplay; fullscreen" allowFullScreen />
-      : <div className="empty-state">Open the template Studio or the selected project's compiled preview.</div>}
+      : scope === 'project' && chosenVideo
+        ? <><div className="review-toolbar"><label htmlFor="studio-video">Project video</label>
+            <select id="studio-video" value={chosenVideo} onChange={event => setVideoPath(event.target.value)}>
+              {videos.map(item => <option key={item.id} value={item.path}>{item.title}</option>)}
+            </select></div>
+          <div className="media-stage">{active && preview?.media?.path === chosenVideo &&
+            <video aria-label="Project video preview" controls playsInline preload="metadata" src={preview.media.url}/>}</div>
+        </>
+        : <div className="empty-state">{scope === 'project'
+          ? items ? 'Project videos will appear here as renders finish.' : 'Loading project videos…'
+          : 'Open the compiled template Studio.'}</div>}
   </section>;
 }
 
 export function MediaWorkspace({active, projectId, onActivate, reportError}: {
   active: boolean; projectId: string; onActivate: () => void; reportError: (error: unknown) => void;
 }) {
-  const [items, setItems] = useState<ReviewListItem[]>([]);
+  const {items, refresh} = useProjectMedia(active, projectId, reportError);
   const [review, setReview] = useState<ReviewState>();
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -85,12 +137,6 @@ export function MediaWorkspace({active, projectId, onActivate, reportError}: {
     }
     current.current = state;setReview(state);
   }, []);
-  const refresh = useCallback(async () => {
-    if (!isNative || !projectId) return;
-    const result = await bridgeRequest<{items: ReviewListItem[]}>('review.list', {projectId});
-    setItems(result.items);
-  }, [projectId]);
-  useEffect(() => {if (active) void refresh().catch(reportError);}, [active, refresh, reportError]);
   const applyControl = useCallback(async (event: BridgeEvent) => {
     const data = event.data;
     if (!data || typeof data.reviewId !== 'string' || typeof data.requestId !== 'string' || current.current?.reviewId !== data.reviewId) return;
@@ -127,14 +173,14 @@ export function MediaWorkspace({active, projectId, onActivate, reportError}: {
     let dispose: (() => void) | undefined;
     void subscribeToBridgeEvents(event => {
       const state = reviewState(event);
-      if (event.event === 'review.opened' && state?.media && state.media.kind !== 'studio') {
+      if (event.event === 'review.opened' && state?.projectId === projectId && state?.media && state.media.kind !== 'studio') {
         applyState(state);onActivate();
       } else if (event.event === 'review.state' && state && state.reviewId === current.current?.reviewId) applyState(state);
       else if (event.event === 'review.control.requested') void applyControl(event).catch(reportError);
       else if (event.event === 'review.progress' && event.data && event.data.reviewId === current.current?.reviewId) setProgress(`${event.data.action}: ${event.data.status}`);
     }).then(unlisten => {if (cancelled) unlisten();else dispose = unlisten;}).catch(reportError);
     return () => {cancelled = true;dispose?.();};
-  }, [applyControl, applyState, onActivate, reportError]);
+  }, [applyControl, applyState, onActivate, projectId, reportError]);
   async function open(item: ReviewListItem) {
     setBusy(true);
     const previous = current.current?.reviewId;
@@ -172,9 +218,9 @@ export function MediaWorkspace({active, projectId, onActivate, reportError}: {
   const evidence = review?.analysis?.evidence ?? [];
   const findings = review?.analysis?.findings ?? [];
   const shownEvidence = evidence.find(entry => entry.kind === evidenceKind);
-  const displayed = items.filter(item => item.kind !== 'studio' && (filter === 'all' || item.kind === filter));
-  return <section className="media-workspace" hidden={!active}>
-    <div className="review-toolbar"><Film size={18}/><strong>Output library & review</strong>
+  const displayed = (items ?? []).filter(item => item.kind !== 'studio' && (filter === 'all' || item.kind === filter));
+  return <section className="media-workspace tab-content" hidden={!active}>
+    <div className="review-toolbar"><Film size={18}/><strong>Project media</strong>
       <select aria-label="Output media type" value={filter} onChange={event => setFilter(event.target.value)}><option value="video">Videos</option><option value="audio">Audio</option><option value="image">Images</option><option value="all">All media</option></select>
       <button className="secondary-button" disabled={!isNative || !projectId} onClick={() => void refresh().catch(reportError)}><RefreshCw size={15}/> Refresh</button>
       <span role="status">{progress}</span>
@@ -183,7 +229,7 @@ export function MediaWorkspace({active, projectId, onActivate, reportError}: {
       {displayed.map(item => <button key={item.id} className={review?.media?.path === item.path ? 'selected' : ''} disabled={busy} onClick={() => void open(item)}>
         <strong>{item.title}</strong><small>{item.path}</small><span>{item.byteSize ? `${(item.byteSize / 1e6).toFixed(1)} MB` : item.kind}</span>
       </button>)}
-      {!displayed.length && <p>No matching output media in the selected project.</p>}
+      {!displayed.length && <p>{items ? 'No matching media yet. New renders appear here automatically.' : 'Loading project media…'}</p>}
     </aside><div className="media-inspector">
       {review?.media?.url ? <>
         <div className="media-stage">

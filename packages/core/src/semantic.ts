@@ -31,8 +31,10 @@ function python(): string {
     if (!path.isAbsolute(process.env.A2SWE_PYTHON)) throw new Error('semantic_python_invalid: A2SWE_PYTHON must be absolute');
     return process.env.A2SWE_PYTHON;
   }
-  const candidate = path.join(REPOSITORY_ROOT, '.venv', process.platform === 'win32' ? 'Scripts' : 'bin', process.platform === 'win32' ? 'python.exe' : 'python');
-  if (!existsSync(candidate)) throw new Error('semantic_python_missing: create the repository .venv or set absolute A2SWE_PYTHON');
+  const candidate = process.platform === 'win32'
+    ? path.join(REPOSITORY_ROOT, '.a2swe', 'speech315', 'python.exe')
+    : path.join(REPOSITORY_ROOT, '.venv', 'bin', 'python');
+  if (!existsSync(candidate)) throw new Error('semantic_python_missing: provision the toolbox renderer or set absolute A2SWE_PYTHON');
   return candidate;
 }
 

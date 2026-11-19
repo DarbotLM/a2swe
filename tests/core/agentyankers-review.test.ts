@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -217,6 +217,30 @@ test('CLI review and highlight commands agree on the fixture episode', async () 
     assert.equal(highlights.status, 0, highlights.stderr);
     assert.equal(JSON.parse(highlights.stdout).compositionId, 'AgentYankersHighlight');
   } finally { await rm(out, { recursive: true, force: true }); }
+});
+
+test('project media and brand selections are isolated and list finished renders once', async () => {
+  const workspace = await mkdtemp(path.join(tmpdir(), 'a2swe-project-review-'));
+  const service = new MediaReviewService(workspace);
+  try {
+    const north = path.join(workspace, 'projects', 'north');
+    await mkdir(path.join(north, 'renders'), { recursive: true });
+    await mkdir(path.join(north, 'release'), { recursive: true });
+    await mkdir(path.join(north, 'brand'), { recursive: true });
+    await mkdir(path.join(workspace, 'projects', 'south'), { recursive: true });
+    const video = 'projects/north/renders/briefing.mp4';
+    await writeFile(path.join(workspace, video), 'first video');
+    await writeFile(path.join(north, 'release', 'copy.mp4'), 'first video');
+    await writeFile(path.join(north, 'brand', 'wordmark.png'), 'project asset');
+    await writeFile(path.join(workspace, 'projects', 'south', 'other.mp4'), 'second video');
+    assert.deepEqual((await service.list('north')).items.filter(item => item.kind === 'video').map(item => item.path), [video]);
+    await assert.rejects(service.open({ projectId: 'south', path: video }), /outside_selected_project/);
+    assert.equal((await service.projectBrand('north')).assets[0]?.title, 'wordmark.png');
+    assert.deepEqual((await service.projectBrand('south')).assets, []);
+  } finally {
+    await service.close();
+    await rm(workspace, { recursive: true, force: true });
+  }
 });
 
 test('producer script exits when the darbot-vllm dependency is absent and does not print env secrets', () => {

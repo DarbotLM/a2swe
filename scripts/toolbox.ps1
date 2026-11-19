@@ -93,6 +93,7 @@ param(
     [switch]$SkipClean,
     [switch]$SkipRenderDeps,
     [string]$KokoroOnnxModel,
+    [switch]$IncludeGenaidAudio,
     [int]$LaunchTimeoutSeconds = 60,
 
     [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
@@ -456,7 +457,7 @@ function Install-LockedRenderer {
     $spacyModel = 'https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl'
     Invoke-Logged $uv (@('pip', 'install', '--python', $renderPython,
         '--reinstall-package', 'kokoro', '--reinstall-package', 'kokoro-onnx', '--reinstall-package', 'misaki') + $wheels +
-        @('torch>=2.15,<3', 'spacy>=3.8.18,<3.9', 'edge-tts', 'piper-tts', 'pycparser', 'pillow', $spacyModel)) -FailCode 2 | Out-Null
+        @('torch>=2.15,<3', 'spacy>=3.8.18,<3.9', 'edge-tts', 'piper-tts', 'pycparser', 'pillow', 'pymupdf', $spacyModel)) -FailCode 2 | Out-Null
     Invoke-Logged $uv @('pip', 'check', '--python', $renderPython) -FailCode 2 | Out-Null
     $receipt | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $prefix 'a2swe-speech-wheels.json') -Encoding utf8NoBOM
 
@@ -492,6 +493,38 @@ function Install-LockedRenderer {
         }
         if ((Get-Sha256 $destination) -ne $entry.sha256) { Fail "Installed model checksum mismatch: $destination" 2 }
         Write-Log 'OK' "Verified narration asset $($model.Key)"
+    }
+
+    $semanticRegistry = Join-Path $RepoRoot 'library\assets\semantic\models.json'
+    $semantic = (Read-Json $semanticRegistry).models.'a2swe-sentence-embedding'
+    $semanticMissing = @($semantic.files.PSObject.Properties.Value | Where-Object {
+        -not (Test-Path -LiteralPath (Join-Path $env:USERPROFILE $_.path.Substring(2)))
+    })
+    if ($semanticMissing.Count) {
+        $engine = Join-Path $RepoRoot 'packages\core\src\semantic_embed.py'
+        Invoke-Logged $renderPython @('-c', 'import json, runpy, sys; from pathlib import Path; entry = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))["models"]["a2swe-sentence-embedding"]; runpy.run_path(sys.argv[1])["install"](entry)', $engine, $semanticRegistry) -FailCode 2 | Out-Null
+    }
+    foreach ($asset in $semantic.files.PSObject.Properties.Value) {
+        $file = Join-Path $env:USERPROFILE $asset.path.Substring(2)
+        if ((Get-Sha256 $file) -ne $asset.sha256) { Fail "Semantic model checksum mismatch: $file" 2 }
+    }
+    Write-Log 'OK' 'Verified local sentence-embedding model and tokenizer.'
+
+    if ($IncludeGenaidAudio) {
+        $genaid = Join-Path $RepoRoot '.a2swe\genaid-audio'
+        if (-not (Test-Path -LiteralPath (Join-Path $genaid '.git'))) {
+            Invoke-Logged $gh @('repo', 'clone', 'DarbotLM/darbot-vllm', $genaid, '--', '--depth=1') -FailCode 2 | Out-Null
+        }
+        $sitePackages = & $renderPython -c 'import sysconfig; print(sysconfig.get_path("purelib"))'
+        $linkPath = Join-Path $sitePackages 'a2swe_genaid_audio.pth'
+        Set-Content -LiteralPath $linkPath -Value @($genaid, (Join-Path $template 'scripts'),
+            'import speech_runtime; speech_runtime.configure_native_libraries()') -Encoding utf8NoBOM
+        Invoke-Logged $renderPython @('-c', 'import soundfile; from genaid_audio.agentyankers import load_example_bundle; print(type(load_example_bundle()).__name__)') -FailCode 2 | Out-Null
+        Write-Log 'OK' 'Verified the local GenAID Audio package.'
+    }
+    if (-not (Test-Path -LiteralPath (Join-Path $template 'node_modules\@remotion\cli\remotion-cli.js'))) {
+        Install-Node
+        Invoke-Logged (Get-Npm) @('--prefix', 'template', 'ci') -FailCode 2 | Out-Null
     }
 }
 function Initialize-GateTools {

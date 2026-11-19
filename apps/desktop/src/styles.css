@@ -212,7 +212,6 @@ pre { max-width: 100%; overflow: auto; font: 11px/1.5 ui-monospace, monospace; w
 .review-toolbar input[type=number] { width: 100px; }
 .review-note { font-size: 11px; color: var(--muted); padding: 10px 16px; line-height: 1.5; overflow-wrap: anywhere; }
 .studio-frame { display: block; width: 100%; height: calc(100vh - 310px); min-height: 540px; border: 0; background: #15181c; }
-.studio-mode .sidebar { display: none; }
 .studio-mode .main-content { padding: 14px 16px; }
 .studio-mode .context-strip { padding-bottom: 12px; }
 .studio-mode .context-strip h1 { font-size: 19px; }
@@ -239,3 +238,46 @@ pre { max-width: 100%; overflow: auto; font: 11px/1.5 ui-monospace, monospace; w
 @media (max-width: 900px) { .media-review-layout { grid-template-columns: 1fr; } .media-output-list { max-height: 200px; } }
 @media (max-width: 950px) { .console-grid { grid-template-columns: 1fr; } .activity-panel { min-height: auto; } .context-strip { align-items: start; flex-direction: column; } }
 @media (max-width: 700px) { .topbar { padding: 0 12px; } .topbar-center, .topbar-actions .secondary-button { display: none; } .sidebar { position: absolute; z-index: 4; height: calc(100vh - 64px); box-shadow: 12px 0 35px rgba(0, 0, 0, .3); } .main-content { padding: 18px 12px; } .session-actions { flex-wrap: wrap; } }
+
+/* The workspace fits the window; only the active content regions scroll. */
+.compact-projects { display: none; }
+.app-shell { height: 100dvh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.topbar { flex: 0 0 64px; }
+.workspace-layout { flex: 1; min-height: 0; overflow: hidden; }
+.sidebar { position: relative; top: auto; align-self: stretch; height: auto; min-height: 0; }
+.project-list, .media-output-list, .activity-panel { scrollbar-width: none; }
+.project-list::-webkit-scrollbar, .media-output-list::-webkit-scrollbar, .activity-panel::-webkit-scrollbar { display: none; }
+.main-content { display: flex; flex-direction: column; min-height: 0; padding-bottom: 16px; }
+.context-strip { flex-shrink: 0; flex-wrap: wrap; gap: 10px; }
+.context-strip > div { min-width: 0; }
+.generation-status { flex: 0 1 auto; max-height: 22vh; overflow: auto; }
+.generation-status details { font-size: 12px; color: var(--muted); }
+.console-grid { flex: 1; min-height: 0; }
+.console-grid > .panel { min-height: 0; min-width: 0; }
+.panel-tabs { flex: 0 0 auto; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.panel-tabs button { white-space: nowrap; flex-shrink: 0; }
+.chat-messages, .tab-content, .activity-panel { min-height: 0; overflow: auto; }
+.tab-content { flex: 1; }
+.studio-workspace:not([hidden]), .media-workspace:not([hidden]) { display: flex; flex-direction: column; }
+.studio-frame, .studio-mode .studio-frame { flex: 1 0 260px; height: auto; min-height: 0; }
+.media-review-layout { min-width: 0; flex: 1; }
+.media-output-list { max-height: none; }
+.media-stage { min-height: 120px; }
+.media-stage video, .media-stage img { max-height: min(58dvh, 720px); }
+.review-toolbar select { min-width: 0; }
+.brand-inventory { padding: 22px 27px 0; display: grid; gap: 10px; overflow-wrap: anywhere; }
+.brand-inventory p, .brand-inventory small { color: var(--muted); font-size: 12px; }
+.brand-swatches, .brand-assets { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 8px; }
+.brand-swatches > div, .brand-assets article { display: grid; gap: 4px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; font-size: 12px; }
+.brand-swatches i { height: 22px; border: 1px solid var(--line); border-radius: 4px; }
+.brand-assets img { width: 100%; height: 90px; object-fit: contain; }
+@media (max-width: 900px) {
+  .media-output-list { max-height: 160px; border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 700px) {
+  .sidebar { display: none; }
+  .compact-projects { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--muted); font-size: 12px; }
+  .compact-projects select { flex: 1; min-width: 0; padding: 6px; }
+  .compact-projects button { flex-shrink: 0; }
+  .main-content { overflow: hidden; }
+}

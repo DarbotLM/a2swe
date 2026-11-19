@@ -66,6 +66,10 @@ export async function projectRunbook(rootPath: string) {
   const parity = JSON.parse(await readFile(path.join(root, 'release', 'parity-manifest.json'), 'utf8')) as {
     contentDigest: string; outputs: { path: string; digest: string }[] };
   const domain = JSON.parse(await readFile(path.join(root, 'release', 'domain-pack.json'), 'utf8'));
+  if (exists('canonical/domain-pack.json')) {
+    const canonicalDomain = JSON.parse(await readFile(path.join(root, 'canonical', 'domain-pack.json'), 'utf8'));
+    if (digest(canonicalDomain) !== digest(domain)) throw new Error('runbook_release_domain_outdated: render the current canonical domain first');
+  }
   const projectId: string = domain.domainId;
   const outputDigest = (relative: string) => parity.outputs.find((output) => output.path === relative)?.digest;
   const audio = JSON.parse(await readFile(path.join(root, 'release', 'outputs', 'remotion', 'qc', 'audio-qa.json'), 'utf8')) as { valid?: boolean };

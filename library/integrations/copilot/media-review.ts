@@ -1,15 +1,16 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { createReadStream } from 'node:fs';
-import { access, mkdir, opendir, readFile, realpath, stat } from 'node:fs/promises';
+import { access, cp, mkdir, mkdtemp, opendir, readFile, realpath, rename, rm, stat, symlink } from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
+import { validate } from '../../../packages/core/src/contracts.ts';
 import { sha256File } from '../../../packages/core/src/canonical.ts';
 import { findEpisodeDirectory, RECORDING_DISCLOSURE, reviewAgentYankersEpisode } from '../../../packages/core/src/agentyankers-review.ts';
 import type { EpisodeReview } from '../../../packages/core/src/agentyankers-review.ts';
 import { readJsonFile, safePath, toRepoRelative } from './helpers.ts';
 import type { JsonObject } from './helpers.ts';
-import type { ReviewControlAction, ReviewEvidence, ReviewEvidenceKind, ReviewFinding, ReviewKind, ReviewListItem, ReviewState, ReviewSubtitleCue } from './media-review.types.ts';
+import type { ProjectBrandInventory, ReviewControlAction, ReviewEvidence, ReviewEvidenceKind, ReviewFinding, ReviewKind, ReviewListItem, ReviewState, ReviewSubtitleCue } from './media-review.types.ts';
 export type { ReviewControlAction, ReviewEvidence, ReviewEvidenceKind, ReviewFinding, ReviewKind, ReviewListItem, ReviewMedia, ReviewState, ReviewSubtitleCue } from './media-review.types.ts';
 
 type EmitEvent = (event: string, data: JsonObject) => void;
@@ -39,6 +40,7 @@ export class MediaReviewService {
   private port?: number;
   private reviews = new Map<string, ReviewState & { absolutePath?: string; studioRoot?: string }>();
   private assets = new Map<string, { absolutePath: string; mediaType: string; fileName?: string }>();
+  private studioBuilds = new Map<string, Promise<string | undefined>>();
   private childProcesses = new Set<ReturnType<typeof spawn>>();
   private controlWaiters = new Map<string, { resolve: (state: ReviewState) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>();
   private readonly workspace: string;
@@ -87,9 +89,19 @@ export class MediaReviewService {
   async list(projectId?: string): Promise<{ projectId?: string; items: ReviewListItem[] }> {
     const roots = await this.reviewRoots(projectId);
     const files: string[] = [];
-    for (const root of roots) files.push(...await this.walkFiles(root));
+    for (const root of roots) {
+      if (projectId) {
+        for (const output of ['renders', 'release']) {
+          const directory = path.join(root, output);
+          if (await exists(directory)) files.push(...await this.walkFiles(directory));
+        }
+      }
+      const skip = projectId ? new Set(['renders', 'release']) : undefined;
+      files.push(...await this.walkFiles(root, skip));
+    }
     const qcCount = files.filter((file) => /qc|parity|runbook|manifest/i.test(file) && file.endsWith('.json')).length;
     const items: ReviewListItem[] = [];
+    const videosBySize = new Map<number, string[]>();
     // Revision renders are the reviewable history; local package archives, analysis frames and runtime bundles would only duplicate them.
     const excluded = /\/(qc\/revisions|qc\/releases|node_modules|build_production|qc\/analysis\/[^/]+\/[^/]+\/(frames|chunks)|outputs\/remotion\/public|public\/assets)\//;
     const rank = (repoPath: string) => (repoPath.includes('/renders/') ? 0 : repoPath.includes('/release/') ? 1 : 2);
@@ -102,6 +114,14 @@ export class MediaReviewService {
       else if (IMAGE_EXTENSIONS.has(extension)) kind = 'image';
       if (!kind) continue;
       const info = await stat(file);
+      if (kind === 'video') {
+        const sameSize = videosBySize.get(info.size) ?? [];
+        if (sameSize.length) {
+          const digest = await sha256File(file);
+          if ((await Promise.all(sameSize.map(sha256File))).includes(digest)) continue;
+        }
+        videosBySize.set(info.size, [...sameSize, file]);
+      }
       const subtitles = await this.findSubtitleTrack(projectId, file);
       const spectrograms = await this.findSpectrograms(projectId, file);
       items.push({ id: toRepoRelative(this.workspace, file), kind, title: path.basename(file), path: toRepoRelative(this.workspace, file),
@@ -113,10 +133,53 @@ export class MediaReviewService {
     return { projectId, items };
   }
 
-  async open(input: { projectId?: string; path?: string; kind?: ReviewKind }): Promise<{ reviewId: string; state: ReviewState; mediaUrl?: string; studioUrl?: string }> {
+  async projectBrand(projectId: string): Promise<ProjectBrandInventory> {
+    await this.start();
+    const [root] = await this.reviewRoots(projectId);
+    if (!root) throw new Error('brand_project_not_found');
+    const result: ProjectBrandInventory = { projectId, assets: [], sources: [] };
+    const themePath = path.join(root, 'canonical', 'render-theme.json');
+    if (await exists(themePath)) {
+      const safe = await safePath(this.workspace, toRepoRelative(this.workspace, themePath), { mustExist: true });
+      result.theme = validate('RenderTheme', await readJsonFile(safe, null));
+      result.themePath = toRepoRelative(this.workspace, safe);
+    }
+    const evidence = await Promise.all(['intake', 'qc/brand'].map(async (folder) => {
+      const directory = path.join(root, folder);
+      return await exists(directory) ? this.walkFiles(directory) : [];
+    }));
+    for (const file of evidence.flat().filter((candidate) => path.extname(candidate) === '.json').sort()) {
+      const data = await readJsonFile(file, {}) as { title?: string; siteName?: string; url?: string; finalUrl?: string; source?: { url?: string } };
+      result.sources.push({ path: toRepoRelative(this.workspace, file),
+        title: data.title || data.siteName || path.basename(file), url: data.finalUrl || data.source?.url || data.url });
+    }
+    const files = new Set<string>();
+    for (const folder of ['brand', 'brand-assets', 'assets/brand', 'intake/assets', 'canonical/assets', 'public/assets']) {
+      const directory = path.join(root, folder);
+      if (!await exists(directory)) continue;
+      const explicitlyBrand = /brand|intake/.test(folder);
+      for (const file of await this.walkFiles(directory)) {
+        const extension = path.extname(file).toLowerCase();
+        if (!/\.(?:png|jpe?g|webp|gif|svg|ico|pdf|woff2?|ttf|otf|ai|eps|psd)$/.test(extension)) continue;
+        if (explicitlyBrand || /(?:^|[\/\\_.-])(?:brand|logo|logos|icon|icons|mark|marks|palette|fonts?|typography|wordmark)(?:[\/\\_.-]|$)/i.test(path.relative(directory, file))) files.add(file);
+      }
+    }
+    for (const file of [...files].sort()) {
+      const type = mediaType(file);
+      const preview = IMAGE_EXTENSIONS.has(path.extname(file).toLowerCase());
+      result.assets.push({ path: toRepoRelative(this.workspace, file), title: path.basename(file), mediaType: type,
+        ...(preview ? { url: `${this.baseUrl}/view/${this.readGrant}/media/${this.registerAsset(file, type)}` } : {}) });
+    }
+    return result;
+  }
+
+  async open(input: { projectId?: string; path?: string; kind?: ReviewKind; announce?: boolean }): Promise<{ reviewId: string; state: ReviewState; mediaUrl?: string; studioUrl?: string }> {
     await this.start();
     const item = input.path ? await this.resolveReviewPath(input.path) : await this.pickDefaultItem(input.projectId, input.kind);
-    const kind = input.kind ?? item.kind;
+    if (input.projectId && !toRepoRelative(this.workspace, item.absolutePath).startsWith(`projects/${input.projectId.replaceAll('\\', '/')}/`)) {
+      throw new Error('review_media_outside_selected_project');
+    }
+    const kind = item.kind;
     const reviewId = randomUUID();
     const subtitleTrack = await this.findSubtitleTrack(input.projectId, item.absolutePath);
     const episodeDirectory = kind === 'studio' ? undefined : findEpisodeDirectory(item.absolutePath);
@@ -169,7 +232,7 @@ export class MediaReviewService {
       }
     }
     this.reviews.set(reviewId, state);
-    this.emit('review.opened', { reviewId, projectId: state.projectId, state: this.publicState(state) });
+    if (input.announce !== false) this.emit('review.opened', { reviewId, projectId: state.projectId, state: this.publicState(state) });
     return { reviewId, state: this.publicState(state), mediaUrl: state.media?.url, studioUrl: state.studio?.url };
   }
 
@@ -273,10 +336,61 @@ export class MediaReviewService {
   }
 
   async studio(projectId?: string): Promise<{ available: boolean; studioUrl?: string; reason?: string; state?: ReviewState }> {
-    const root = await this.findStudioRoot(projectId);
+    const root = await this.findStudioRoot(projectId) ?? (projectId ? await this.buildProjectStudio(projectId) : undefined);
     if (!root) return { available: false, reason: 'studio_bundle_not_found' };
     const opened = await this.open({ projectId, path: toRepoRelative(this.workspace, root), kind: 'studio' });
     return { available: true, studioUrl: opened.studioUrl, state: opened.state };
+  }
+
+  private async buildProjectStudio(projectId: string): Promise<string | undefined> {
+    const pending = this.studioBuilds.get(projectId);
+    if (pending) return pending;
+    const build = this.compileProjectStudio(projectId);
+    this.studioBuilds.set(projectId, build);
+    try { return await build; } finally { this.studioBuilds.delete(projectId); }
+  }
+
+  private async compileProjectStudio(projectId: string): Promise<string | undefined> {
+    const [root] = await this.reviewRoots(projectId);
+    if (!root) return undefined;
+    const release = path.join(root, 'release');
+    const manifest = await readJsonFile<{ releaseDigest?: string }>(path.join(release, 'parity-manifest.json'), {});
+    if (!manifest.releaseDigest || !/^[a-f0-9]{64}$/.test(manifest.releaseDigest)) return undefined;
+    const source = path.join(release, 'outputs', 'remotion');
+    const entry = path.join(source, 'src', 'index.tsx');
+    if (!await exists(entry)) return undefined;
+    const modules = path.join(this.workspace, 'template', 'node_modules');
+    const cli = path.join(modules, '@remotion', 'cli', 'remotion-cli.js');
+    if (!await exists(cli)) throw new Error('Build the Remotion template dependencies with toolbox.ps1 -Step Deps.');
+    const studioDir = path.join(root, 'build_production');
+    const output = path.join(studioDir, manifest.releaseDigest.slice(0, 20));
+    if (await exists(path.join(output, 'index.html'))) return output;
+    const stageRoot = path.join(this.workspace, '.a2swe', 'studio');
+    await mkdir(stageRoot, { recursive: true });
+    const stage = await mkdtemp(path.join(stageRoot, 'bundle-'));
+    try {
+      for (const name of ['package.json', 'remotion.config.ts', 'tsconfig.json', 'timeline.json', 'asset-manifest.json', 'src', 'public']) {
+        const input = await safePath(this.workspace, path.join(source, name), { mustExist: true });
+        await cp(input, path.join(stage, name), { recursive: true });
+      }
+      await symlink(modules, path.join(stage, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
+      await new Promise<void>((resolve, reject) => {
+        const child = spawn(process.execPath, [cli, 'bundle', 'src/index.tsx', '--out-dir', 'bundle', '--log=error'],
+          { cwd: stage, windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'], timeout: 120_000 });
+        this.childProcesses.add(child);
+        let stderr = '';
+        child.stderr.on('data', (chunk: Buffer) => { stderr = (stderr + chunk.toString()).slice(-2000); });
+        child.on('error', reject);
+        child.on('close', code => {
+          this.childProcesses.delete(child);
+          if (code === 0) resolve();
+          else reject(new Error(`Studio compilation failed: ${stderr || code}`));
+        });
+      });
+      await mkdir(studioDir, { recursive: true });
+      await rename(path.join(stage, 'bundle'), output);
+      return output;
+    } finally { await rm(stage, { recursive: true, force: true }); }
   }
 
   private async route(request: http.IncomingMessage, response: http.ServerResponse): Promise<void> {
@@ -406,11 +520,14 @@ export class MediaReviewService {
   }
 
   private async reviewRoots(projectId?: string): Promise<string[]> {
-    const roots = projectId ? [path.join('projects', projectId)] : ['projects', 'template'];
+    const normalized = projectId?.replaceAll('\\', '/');
+    if (normalized?.split('/').some((part) => !part || part === '.' || part === '..')) return [];
+    const roots = normalized ? [path.join('projects', normalized)] : ['projects', 'template'];
     const resolved: string[] = [];
     for (const root of roots) {
       try {
         const absolute = await safePath(this.workspace, root, { mustExist: true });
+        if (projectId && !toRepoRelative(this.workspace, absolute).startsWith('projects/')) continue;
         const info = await stat(absolute);
         if (info.isDirectory()) resolved.push(absolute);
       } catch { /* absent roots are fine */ }
@@ -437,14 +554,16 @@ export class MediaReviewService {
   }
 
   private async findStudioRoot(projectId?: string): Promise<string | undefined> {
-    const candidates = [
-      ...(projectId ? [
-        path.join('projects', projectId, 'build_production'),
-        path.join('projects', projectId, 'release', 'outputs', 'remotion'),
-        path.join('projects', projectId, 'outputs', 'remotion')
-      ] : []),
-      path.join('template', 'build_production')
-    ];
+    let candidates = [path.join('template', 'build_production')];
+    if (projectId) {
+      const [root] = await this.reviewRoots(projectId);
+      if (!root) return undefined;
+      const release = path.join(root, 'release');
+      const manifest = await readJsonFile<{ releaseDigest?: string }>(path.join(release, 'parity-manifest.json'), {});
+      const current = manifest.releaseDigest && /^[a-f0-9]{64}$/.test(manifest.releaseDigest)
+        ? [path.join(root, 'build_production', manifest.releaseDigest.slice(0, 20))] : [];
+      candidates = [...current, path.join(root, 'build_production'), path.join(release, 'outputs', 'remotion'), path.join(root, 'outputs', 'remotion')];
+    }
     for (const candidate of candidates) {
       const absolute = await safePath(this.workspace, candidate, { mustExist: true }).catch(() => undefined);
       if (!absolute) continue;
@@ -454,17 +573,20 @@ export class MediaReviewService {
     return undefined;
   }
 
-  private async walkFiles(root: string): Promise<string[]> {
+  private async walkFiles(root: string, skipAtRoot = new Set<string>()): Promise<string[]> {
     const files: string[] = [];
+    const info = await stat(root);
+    if (!info.isDirectory() || path.relative(path.resolve(root), await realpath(root))) return files;
     async function walk(directory: string) {
       if (files.length >= MAX_WALK_FILES) return;
       const dir = await opendir(directory);
       for await (const entry of dir) {
-        if (entry.name.startsWith('.') || entry.name === 'node_modules') continue;
+        if (files.length >= MAX_WALK_FILES) break;
+        if (entry.name.startsWith('.') || entry.name === 'node_modules'
+          || (directory === root && skipAtRoot.has(entry.name))) continue;
         const absolute = path.join(directory, entry.name);
-        const info = await stat(absolute);
-        if (info.isDirectory()) await walk(absolute);
-        else if (info.isFile()) files.push(absolute);
+        if (entry.isDirectory()) await walk(absolute);
+        else if (entry.isFile()) files.push(absolute);
       }
     }
     await walk(root);

@@ -209,10 +209,12 @@ class DesktopBridge {
           kind: stringParam(params, 'kind', false),
           sources: Array.isArray(params.sources) ? params.sources.filter((source): source is string => typeof source === 'string') : undefined
         });
+      case 'brand.project':
+        return this.ensureMediaReview().then((service) => service.projectBrand(stringParam(params, 'projectId')!));
       case 'review.list':
         return this.ensureMediaReview().then((service) => service.list(stringParam(params, 'projectId', false)));
       case 'review.open':
-        return this.ensureMediaReview().then((service) => service.open({ projectId: stringParam(params, 'projectId', false), path: stringParam(params, 'path', false), kind: stringParam(params, 'kind', false) as 'video' | 'audio' | 'image' | 'studio' | undefined }));
+        return this.ensureMediaReview().then((service) => service.open({ projectId: stringParam(params, 'projectId', false), path: stringParam(params, 'path', false), kind: stringParam(params, 'kind', false) as 'video' | 'audio' | 'image' | 'studio' | undefined, announce: params.announce !== false }));
       case 'review.state':
         return this.ensureMediaReview().then((service) => service.state(stringParam(params, 'reviewId', false)));
       case 'review.seek':
@@ -1051,10 +1053,18 @@ class DesktopBridge {
     const parityPath = path.join(releasePath, 'parity-manifest.json');
     const runbook = await readFile(path.join(this.workspace, state.projectPath, 'agent', 'SWE_AGENT.md'), 'utf8').catch(() => '');
     if (!runbook.trim()) return { message: 'required agent runbook missing or empty: agent/SWE_AGENT.md' };
-    const runbookVerify = await runCoreCommand(this.workspace, 'runbook-verify', { root: state.projectPath }).catch((error: unknown) => ({ exitCode: 1, stdout: '', stderr: errorMessage(error) }));
-    if (runbookVerify.exitCode !== 0) return { message: `core runbook-verify failed: ${runbookVerify.stderr || runbookVerify.stdout || 'unknown failure'}` };
+    if (!await this.fileExists(parityPath)) return { message: 'Render and promote a release before verifying the project runbook.' };
     const verify = await runCoreCommand(this.workspace, 'release-verify', { root: path.join(state.projectPath, 'release') }).catch((error: unknown) => ({ exitCode: 1, stdout: '', stderr: errorMessage(error) }));
     if (verify.exitCode !== 0) return { message: `core release-verify failed: ${verify.stderr || verify.stdout || 'unknown failure'}` };
+    const runbookCommand = (command: 'runbook-project' | 'runbook-verify') =>
+      runCoreCommand(this.workspace, command, { root: state.projectPath }).catch((error: unknown) => ({ exitCode: 1, stdout: '', stderr: errorMessage(error) }));
+    let runbookVerify = await runbookCommand('runbook-verify');
+    if (runbookVerify.exitCode !== 0 && state.request.formats.includes('remotion')) {
+      const rebound = await runbookCommand('runbook-project');
+      if (rebound.exitCode !== 0) return { message: `core runbook-project failed: ${rebound.stderr || rebound.stdout || 'unknown failure'}` };
+      runbookVerify = await runbookCommand('runbook-verify');
+    }
+    if (runbookVerify.exitCode !== 0) return { message: `core runbook-verify failed: ${runbookVerify.stderr || runbookVerify.stdout || 'unknown failure'}` };
     const voiceCheck = await this.verifyGenerationVoice(releasePath, state.request);
     if (voiceCheck) return { message: voiceCheck };
     const parity = await readJsonFile<{ outputs?: Array<{ format?: string; path?: string; byteSize?: number }> } | undefined>(parityPath, undefined);

@@ -172,7 +172,7 @@ async function main(): Promise<void> {
     const result = command === 'revisions-organize' ? await revisions.organizeRevisions(root)
       : command === 'revisions-analyze' ? await revisions.analyzeRevisions(root, { force: values.force === true })
         : command === 'revision-promote' ? await revisions.promoteRevision(root, required('id'), values.voice)
-          : await revisions.produceRevision(root, { variants: revisions.parseVariants(values.variants), promote: values['keep-release'] !== true,
+          : await revisions.produceRevision(root, { variants: values['defer-visual-variations'] === true && !values.variants ? undefined : revisions.parseVariants(values.variants), promote: values['keep-release'] !== true,
             regenerate: values['defer-visual-variations'] !== true });
     console.log(JSON.stringify(result, null, 2));
     return;
