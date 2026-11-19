@@ -159,7 +159,7 @@ class DesktopBridge {
 
   constructor(workspace: string) {
     this.workspace = workspace;
-    this.runtime = resolveRuntime({ runtime: 'copilot', cwd: this.workspace });
+    this.runtime = resolveRuntime({ runtime: 'copilot', cwd: this.workspace, preferSdkRuntime: true });
     this.stateFile = path.join(this.workspace, '.a2swe', 'desktop', 'state.json');
   }
 

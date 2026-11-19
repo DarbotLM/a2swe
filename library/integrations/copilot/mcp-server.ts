@@ -42,7 +42,7 @@ function asObject(value: unknown): JsonObject {
 }
 
 export async function createA2sweMcpServer(workspace: string) {
-  const server = new McpServer({ name: 'a2swe-core', version: '0.1.0' });
+  const server = new McpServer({ name: 'a2swe-core', version: '0.5.0' });
   const mediaReview = mediaReviewClientFromEnv();
   for (const resource of await discoverLibraryResources(workspace)) {
     server.registerResource(`library.${resource.kind}.${resource.id}`, resource.uri, {

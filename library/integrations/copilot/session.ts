@@ -18,7 +18,7 @@ async function main() {
   if (!values.capabilities && !values.doctor && !values.sessions && !(values.prompt || values.catalogs)) {
     throw new Error('Provide --prompt TEXT, --catalogs, --sessions or --doctor; use --help for details');
   }
-  const runtime = resolveRuntime({ runtime: values.runtime, cli: values.cli, home: values['runtime-home'], cwd: values.cwd });
+  const runtime = resolveRuntime({ runtime: values.runtime, cli: values.cli, home: values['runtime-home'], cwd: values.cwd, preferSdkRuntime: true });
   if (values.capabilities) {
     console.log(JSON.stringify(runtime.cli ? await inspectRuntime(runtime) : sdkRuntimeCapabilities(runtime), null, 2));
     return;

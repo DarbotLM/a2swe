@@ -35,6 +35,10 @@ test('existing Copilot resolution preserves home, cwd and Agency prefix without 
     writeFileSync(known, 'fixture');
     chmodSync(known, 0o700);
     assert.equal(resolveRuntime({}, { LOCALAPPDATA: root, PATH: root }, 'win32', root).cli, known);
+    const ambient = { LOCALAPPDATA: root, PATH: root };
+    assert.equal(resolveRuntime({ preferSdkRuntime: true }, ambient, 'win32', root).source, 'sdk-default');
+    assert.equal(resolveRuntime({ preferSdkRuntime: true, requireExecutable: true }, ambient, 'win32', root).cli, known);
+    assert.equal(resolveRuntime({ preferSdkRuntime: true, cli: binary }, ambient, 'win32', root).cli, binary);
     assert.equal(resolveRuntime({}, { LOCALAPPDATA: root }, 'win32', root).baseDirectory, path.join(root, '.copilot'));
   } finally { rmSync(root, { recursive: true, force: true }); }
 });

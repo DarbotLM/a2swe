@@ -22,9 +22,9 @@ async function main() {
   }
   const query = buildDomainQuery(JSON.parse(await readFile(values.domain, 'utf8')), values.question);
   const workingDirectory = await mkdtemp(path.join(tmpdir(), 'a2swe-copilot-'));
-  const runtime = resolveRuntime({ runtime: 'copilot', cli: values.cli, home: values['runtime-home'], cwd: workingDirectory });
+  const runtime = resolveRuntime({ runtime: 'copilot', cli: values.cli, home: values['runtime-home'], cwd: workingDirectory, preferSdkRuntime: true });
   const client = new CopilotClient({ ...(runtime.cli ? { connection: RuntimeConnection.forStdio({ path: runtime.cli, args: runtime.args }) } : {}),
-    mode: 'empty', workingDirectory, baseDirectory: runtime.baseDirectory, useLoggedInUser: true, logLevel: 'error', enableRemoteSessions: false });
+    mode: 'empty', workingDirectory, baseDirectory: runtime.baseDirectory, useLoggedInUser: true, logLevel: 'error' });
   let session: CopilotSession | undefined;
   const denied: string[] = [];
   let phase = 'runtime_start';
@@ -34,7 +34,7 @@ async function main() {
     const config: SessionConfig = { model: values.model, workingDirectory, availableTools: [], excludedTools: ['builtin:*', 'mcp:*', 'custom:*'],
       tools: [], mcpServers: {}, customAgents: [], skillDirectories: [], pluginDirectories: [], instructionDirectories: [],
       enableConfigDiscovery: false, enableOnDemandInstructionDiscovery: false, enableFileHooks: false, enableHostGitOperations: false,
-      enableSessionStore: false, enableSkills: false, memory: { enabled: false }, infiniteSessions: { enabled: false }, remoteSession: 'off',
+      enableSessionStore: false, enableSkills: false, memory: { enabled: false }, infiniteSessions: { enabled: false },
       skipEmbeddingRetrieval: true, embeddingCacheStorage: 'in-memory', systemMessage: { mode: 'append', content: query.system },
       onPermissionRequest: (request) => { denied.push(request.kind); return { kind: 'reject', feedback: 'This evaluator permits no tool or file access.' }; },
       hooks: { onPreToolUse: () => ({ permissionDecision: 'deny', permissionDecisionReason: 'No tools permitted' }) } };
@@ -44,7 +44,7 @@ async function main() {
     if (!response?.data.content) throw new Error('copilot_no_answer');
     const answer = resolveDomainAnswer(query.domain, response.data.content);
     phase = 'write_result';
-    await writeFile(values.out, `${JSON.stringify({ ...answer, backend: 'copilot-sdk-1.0.14', model: values.model,
+    await writeFile(values.out, `${JSON.stringify({ ...answer, backend: 'copilot-sdk-1.0.34', model: values.model,
       executedAt: new Date().toISOString(), deniedPermissionKinds: denied, runtimeDirectory: workingDirectory }, null, 2)}\n`, { flag: 'wx', mode: 0o600 });
     console.log(JSON.stringify({ output: values.out, backend: 'copilot-sdk', model: values.model, claimCount: answer.facts.length, engineeringExecution: 'not_run' }));
   } catch (error) {

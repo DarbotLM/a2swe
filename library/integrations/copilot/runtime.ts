@@ -10,6 +10,7 @@ export interface RuntimeOptions {
   home?: string;
   cwd?: string;
   requireExecutable?: boolean;
+  preferSdkRuntime?: boolean;
 }
 
 export interface ResolvedRuntime {
@@ -34,8 +35,10 @@ export function resolveRuntime(options: RuntimeOptions = {}, environment: NodeJS
     ? [path.join(environment.LOCALAPPDATA ?? path.join(userHome, 'AppData', 'Local'), 'Microsoft', 'WinGet', 'Links', executable)]
     : [path.join(environment.APPDATA ?? path.join(userHome, 'AppData', 'Roaming'), 'agency', 'CurrentVersion', executable)] : [];
   const searchPath = environment.PATH ?? environment.Path ?? '';
+  // The SDK package pins a runtime that implements its protocol. The standalone CLI updates independently.
+  const preferSdkRuntime = options.preferSdkRuntime && !options.requireExecutable && runtime === 'copilot';
   const candidates = explicit ? [{ file: explicit, source: 'explicit' as const }]
-    : [...known.map((file) => ({ file, source: 'known-location' as const })),
+    : preferSdkRuntime ? [] : [...known.map((file) => ({ file, source: 'known-location' as const })),
       ...searchPath.split(windows ? ';' : ':').filter((directory) => path.isAbsolute(directory))
         .map((directory) => ({ file: path.join(directory, executable), source: 'path' as const }))];
   const found = candidates.find((candidate) => {
