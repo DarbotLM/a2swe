@@ -70,6 +70,14 @@ export async function projectRunbook(rootPath: string) {
     const canonicalDomain = JSON.parse(await readFile(path.join(root, 'canonical', 'domain-pack.json'), 'utf8'));
     if (digest(canonicalDomain) !== digest(domain)) throw new Error('runbook_release_domain_outdated: render the current canonical domain first');
   }
+  if (exists('canonical/content-ir.json')) {
+    const canonical = validate('ContentIR', JSON.parse(await readFile(path.join(root, 'canonical', 'content-ir.json'), 'utf8')));
+    const released = validate('ContentIR', JSON.parse(await readFile(path.join(root, 'release', 'content-ir.json'), 'utf8')));
+    const content = released.voice.profileId
+      ? { ...canonical, voice: { ...canonical.voice, profileId: released.voice.profileId } }
+      : canonical;
+    if (digest(content) !== parity.contentDigest) throw new Error('runbook_release_content_outdated: render the current canonical content first');
+  }
   const projectId: string = domain.domainId;
   const outputDigest = (relative: string) => parity.outputs.find((output) => output.path === relative)?.digest;
   const audio = JSON.parse(await readFile(path.join(root, 'release', 'outputs', 'remotion', 'qc', 'audio-qa.json'), 'utf8')) as { valid?: boolean };
