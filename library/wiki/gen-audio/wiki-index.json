@@ -14,8 +14,8 @@
       "summary": [
         "Overview: genaid is a separate JavaScript prompting framework.",
         "Desktop app: Targets: Windows (WebView2, NSIS and MSI), macOS (WebKit, dmg), Linux (webkit2gtk 4.1, deb/appimage).",
-        "MCP, ACP, and harness: MCP is stateless: initialize stores no session, HTTP does not set Mcp-Session-Id, and the listener refuses non-loopback binds unless GENAUDIOMCPHTTPALLOWREMOTE=1.",
-        "Python SDK: The installable package is still genaudio (pip install -e .)."
+        "MCP, ACP, and harness: MCP is stateless: initialize stores no session, HTTP does not set Mcp-Session-Id, and the listener refuses non-loopback binds unless GEN_AUDIO_MCP_HTTP_ALLOW_REMOTE=1.",
+        "Python SDK: The installable package is still gen_audio (pip install -e .)."
       ]
     },
     {
@@ -25,7 +25,7 @@
       "url": "https://github.com/darbotlabs/gen-audio/blob/58b0a81f6090b952f490b3d080951b9b66f0b2ac/docs/ARCHITECTURE.md",
       "summary": [
         "Overview: gen-audio is a small Python 3.14 toolkit (requires-python is >=3.14,<3.15).",
-        "Engines: genaudio.engines is a registry, not a loader.",
+        "Engines: gen_audio.engines is a registry, not a loader.",
         "24 kHz publish path: Podcast delivery in this toolkit is mono, 24 kHz.",
         "Improve pipeline order: The order is intentional. Do not reorder the stages in callers by running them ad hoc and calling the result \"the publish chain\"."
       ]
@@ -37,7 +37,7 @@
       "url": "https://github.com/darbotlabs/gen-audio/blob/58b0a81f6090b952f490b3d080951b9b66f0b2ac/docs/ASSET_OBJECT_MODEL.md",
       "summary": [
         "Overview: One envelope for every composable Gen-Audio asset: voice models, voice profiles (agent personas), audio clips, 2D spectrograms, inverse-HDR cubes, cube layers, podcast scripts, transcripts, cards/livetiles and MCP tools.",
-        "2. Identity, preimage and uid: Darbot's earlier worked example (…ay76z, built from the old kokoroonnx cube under a 130-bit encoding) no longer applies: this spec takes 128 bits and zero pad bits.",
+        "2. Identity, preimage and uid: Darbot's earlier worked example (…ay76z, built from the old kokoro_onnx cube under a 130-bit encoding) no longer applies: this spec takes 128 bits and zero pad bits.",
         "5. Honesty invariants: Some invariants are expressed in the schema (S); the Rust validator enforces the rest (V).",
         "9. Open items for the hardening review: Darbot's RED review of c97a69e (B1, B2, D1–D4, D6, C2, C3) is folded in above."
       ]
@@ -48,10 +48,10 @@
       "title": "Connectors",
       "url": "https://github.com/darbotlabs/gen-audio/blob/58b0a81f6090b952f490b3d080951b9b66f0b2ac/docs/CONNECTORS.md",
       "summary": [
-        "Overview: Seven surfaces are registered with genaudioconnectors::roster, the MCP listconnectors tool, and the desktop ConnectorStatus cards.",
+        "Overview: Seven surfaces are registered with gen_audio_connectors::roster, the MCP list_connectors tool, and the desktop ConnectorStatus cards.",
         "Environment: Never commit these. .env files are gitignored.",
         "Smoke without secrets: The MCP smoke writes a fixture tone.",
-        "MCP tools: synth, improve, spectrogram, cuberevision, servehealth, connectorhealth, listconnectors, listengines, fixturetone, benchmarkreference, harnessplan."
+        "MCP tools: synth, improve, spectrogram, cube_revision, serve_health, connector_health, list_connectors, list_engines, fixture_tone, benchmark_reference, harness_plan."
       ]
     },
     {
@@ -61,7 +61,7 @@
       "url": "https://github.com/darbotlabs/gen-audio/blob/58b0a81f6090b952f490b3d080951b9b66f0b2ac/docs/genlm-audio/REVIEW-2026-10-06.md",
       "summary": [
         "Overview: Gen-Audio is the product. These controls live in this repository.",
-        "Where the controls run: vLLM client timeout defaults to 120 seconds and cannot exceed 600 (vllmtimeoutseconds).",
+        "Where the controls run: vLLM client timeout defaults to 120 seconds and cannot exceed 600 (vllm_timeout_seconds).",
         "What this review is not: The in-window spectrogram is a browser drawing of a fixture tone."
       ]
     },
@@ -109,7 +109,7 @@
         "Overview: A voice is a named asset plus the parameters of one speech framework.",
         "Library root: The example catalog leaves library.path empty.",
         "Frameworks: wired in the registry means this package can hand the plan to a synthesizer that already runs here.",
-        "Cast map: Speakers are only 1 and 2, both kokoroonnx, so one engine can render the example."
+        "Cast map: Speakers are only 1 and 2, both kokoro_onnx, so one engine can render the example."
       ]
     }
   ]
