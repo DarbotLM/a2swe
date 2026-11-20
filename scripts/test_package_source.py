@@ -50,6 +50,7 @@ class SourceDistributionTests(unittest.TestCase):
                     'apps/native/A2swe.Agent.Client/bin/Release/net10.0/A2swe.Agent.Client.deps.json',
                     'apps/native/A2swe.Agent.Client/obj/project.assets.json',
                     'apps/native/A2swe.Production/bin/Release/net10.0-windows/win-x64/publish/A2swe.Production.runtimeconfig.json',
+                    'apps/native/PortableConsumer/bin/Release/net10.0/Consumer.deps.json',
                     'template/build_production/frames/image.png', 'library/integrations/copilot/.env',
                     'library/integrations/copilot/credentials.json', 'library/skills/optional/source.docx']
         for name in included + excluded:

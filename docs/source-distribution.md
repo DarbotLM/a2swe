@@ -21,9 +21,10 @@ or newer. Keep the extracted source after installing the desktop app.
 
 | Dependency | Use and provisioning |
 | --- | --- |
-| Node 26.0+ within major version 26 | Core, SDK bridge, tests and rendering orchestration. Toolbox installs a verified official Node archive when needed. |
+| Node 26.0+ within major version 26 | TypeScript core, compatibility bridge, tests and Remotion authoring. NativeBuild and the native protocol do not need it. Toolbox installs a verified official Node archive for the compatibility workflow when needed. |
 | Public npm registry | Install locked root, desktop, integration and optional docs packages. The integration `.npmrc` pins the public `@microsoft` scope to `https://registry.npmjs.org/`. |
 | Copilot SDK/account | The integration pins public `@microsoft/copilot-sdk` 2.0.1 and its bundled compatible runtime. Account sign-in is separate from package installation. |
+| Native Copilot CLI/account | Install the native Windows CLI separately, for example `winget install GitHub.Copilot`, following the [official quickstart](https://docs.github.com/en/copilot/get-started/cli-quickstart). Native ACP connections use that executable and account access; NuGet restore supplies neither. `A2SWE_COPILOT_EXE` can select its absolute path. |
 | Git and GitHub CLI | Toolbox retrieves the pinned Kokoro/Misaki fork commits in `template/speech-sources.json`. Provide GitHub access to those repositories. |
 | Python 3.15 renderer | Toolbox provisions `.a2swe/speech315`, CPU ONNX Runtime, speech forks, Torch, NumPy/SciPy, SoundFile, Pillow, PyMuPDF and spaCy. |
 | Speech/semantic model files | External hash-verified assets from the speech and semantic registries. The normalized ONNX export must be supplied explicitly to toolbox. |
@@ -142,6 +143,17 @@ client and verifies restored desktop/contracts bytes. An explicit
 packaged headless native endpoint, calls read-only project/tool methods and stops
 that owned process. The private connection descriptor/token is never printed.
 See `scripts/packaging/NUGET-README.md` for the client API and manifest contract.
+
+Native Windows production outputs use the same Library flipcards and project
+video selector in Studio/Media. The native adapter inventories only completed
+`qc/native-production/<run-id>/manifest.json` packages whose project identity,
+canonical snapshots, required eight files, measured captions and receipts match
+their hashes. Page previews are exact receipt-bound images. HTTP grants name one
+verified file, support bounded ranges and expire; workspace relocation revokes
+old grants/review state. Local FFmpeg supplies actual frame/spectrogram captures
+with source-bound receipts. Native canonical films do not imply an editable
+Remotion scene, final editorial approval or a promoted release. In a normal
+Node-capable workspace the compatibility inventory retains its legacy artifacts.
 
 ## Produce and review the three treatments
 

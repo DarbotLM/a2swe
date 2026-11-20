@@ -5,9 +5,29 @@ param(
  [string]$ConnectionDescriptor,
  [switch]$StartDedicatedHost,
  [string]$Workspace,
- [switch]$MaskNode
+ [switch]$MaskNode,
+ [ValidateRange(15,180)][int]$ConnectTimeoutSeconds=90
 )
 $ErrorActionPreference='Stop'
+function Resolve-NativeCopilotExecutable {
+ $candidates=@()
+ if($env:A2SWE_COPILOT_EXE){$candidates+= $env:A2SWE_COPILOT_EXE}
+ if(-not $env:A2SWE_COPILOT_EXE){
+  if($env:LOCALAPPDATA){$candidates+=Join-Path $env:LOCALAPPDATA 'Microsoft/WinGet/Links/copilot.exe'}
+  $command=Get-Command copilot.exe -CommandType Application -ErrorAction SilentlyContinue|Select-Object -First 1
+  if($command){$candidates+=$command.Source}
+ }
+ foreach($candidate in $candidates){
+  if(-not [IO.Path]::IsPathFullyQualified($candidate)-or -not(Test-Path -LiteralPath $candidate -PathType Leaf)-or [IO.Path]::GetExtension($candidate) -ine '.exe'){continue}
+  $file=(Resolve-Path -LiteralPath $candidate).ProviderPath
+  $stream=[IO.File]::OpenRead($file)
+  try{if($stream.ReadByte() -ne 0x4d -or $stream.ReadByte() -ne 0x5a){continue}}finally{$stream.Dispose()}
+  return $file
+ }
+ throw 'The dedicated host smoke requires an installed native Copilot CLI (WinGet copilot.exe or explicit absolute A2SWE_COPILOT_EXE); Node wrappers are not accepted.'
+}
+# Resolve the user's installed native binary before isolating LOCALAPPDATA or masking PATH.
+$nativeCopilot=if($StartDedicatedHost){Resolve-NativeCopilotExecutable}else{$null}
 $archive=(Resolve-Path -LiteralPath $Package).ProviderPath
 $destination=[IO.Path]::GetFullPath($OutDirectory)
 [IO.Directory]::CreateDirectory($destination)|Out-Null
@@ -29,13 +49,15 @@ $source=@'
 using A2swe.Agent.Client;
 using System.Text.Json;
 if (args.Length == 0) { Console.WriteLine(JsonSerializer.Serialize(new {clientLoaded = typeof(AgentClient).Assembly.GetName().Version!.ToString(), nodeRequired = false})); return; }
-using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(int.Parse(args[1], System.Globalization.CultureInfo.InvariantCulture)));
+var clock = System.Diagnostics.Stopwatch.StartNew();
 await using var client = await AgentClient.ConnectAsync(args[0], timeout.Token);
+var connectMilliseconds = clock.ElapsedMilliseconds;
 var projects = await client.CallUiAsync("projects", new {}, timeout.Token);
 var tools = await client.ListToolsAsync(timeout.Token);
 if (!projects.TryGetProperty("projects", out var list) || list.ValueKind != JsonValueKind.Array) throw new InvalidDataException("Project protocol contract mismatch.");
 if (!tools.TryGetProperty("tools", out var catalog) || catalog.ValueKind != JsonValueKind.Array) throw new InvalidDataException("Tool protocol contract mismatch.");
-Console.WriteLine(JsonSerializer.Serialize(new {connected = true, projectCount = list.GetArrayLength(), toolCount = catalog.GetArrayLength(), protocol = "authenticated local ACP/JSON-RPC"}));
+Console.WriteLine(JsonSerializer.Serialize(new {connected = true, projectCount = list.GetArrayLength(), toolCount = catalog.GetArrayLength(), connectMilliseconds, totalMilliseconds = clock.ElapsedMilliseconds, protocol = "authenticated local ACP/JSON-RPC"}));
 '@
 [IO.File]::WriteAllText((Join-Path $testRoot 'Program.cs'),$source,[Text.UTF8Encoding]::new($false))
 $config='<configuration><packageSources><clear/><add key="local-offline" value="'+[Security.SecurityElement]::Escape($feed)+'" /></packageSources></configuration>'
@@ -46,6 +68,7 @@ $project=Join-Path $testRoot 'Consumer.csproj'
 if($LASTEXITCODE -ne 0){throw 'Offline local-source restore failed.'}
 $previousCache=$env:NUGET_PACKAGES
 $ownedHost=$null
+$connectionResult=$null
 try{
  $env:NUGET_PACKAGES=$cache
  & $dotnet build $project --no-restore --nologo
@@ -74,6 +97,7 @@ try{
   $start.UseShellExecute=$false;$start.CreateNoWindow=$true;$start.WindowStyle=[Diagnostics.ProcessWindowStyle]::Hidden
   foreach($argument in @('--protocol-only','--workspace',$workspacePath,'--connection-file',$ConnectionDescriptor)){$start.ArgumentList.Add($argument)}
   $start.Environment['LOCALAPPDATA']=Join-Path $testRoot 'isolated-user-state'
+  $start.Environment['A2SWE_COPILOT_EXE']=$nativeCopilot
   if($MaskNode){$start.Environment['Path']="$env:SystemRoot\System32;$env:SystemRoot";$start.Environment['A2SWE_NODE']=Join-Path $testRoot 'intentionally-unavailable-node.exe'}
   $ownedHost=[Diagnostics.Process]::Start($start)
   $deadline=[DateTime]::UtcNow.AddSeconds(30)
@@ -82,13 +106,16 @@ try{
  }
  if($ConnectionDescriptor){
   # Descriptor/token is never echoed; only aggregate read-only protocol results are printed.
-  & $dotnet $consumer ([IO.Path]::GetFullPath($ConnectionDescriptor))
+  $protocolLines=& $dotnet $consumer ([IO.Path]::GetFullPath($ConnectionDescriptor)) ([string]$ConnectTimeoutSeconds)
   if($LASTEXITCODE -ne 0){throw 'Restore-then-connect native consumer check failed.'}
+  $protocolLines|ForEach-Object{Write-Output $_}
+  $connectionResult=($protocolLines|Select-Object -Last 1)|ConvertFrom-Json
+  if($connectionResult.connected -ne $true){throw 'Native consumer did not report a successful protocol connection.'}
  }
- $result=[ordered]@{packageId=$release.packageId;version=$release.version;offlineRestore=$true;clientCompiled=$true;clientLoaded=$true;desktopSha256=$release.desktop.sha256;sourceRevision=$release.sourceRevision;connected=[bool]$ConnectionDescriptor;dedicatedHost=[bool]$StartDedicatedHost;nodeMasked=[bool]$MaskNode}
+ $result=[ordered]@{packageId=$release.packageId;version=$release.version;offlineRestore=$true;clientCompiled=$true;clientLoaded=$true;desktopSha256=$release.desktop.sha256;sourceRevision=$release.sourceRevision;connected=[bool]$ConnectionDescriptor;dedicatedHost=[bool]$StartDedicatedHost;nodeMasked=[bool]$MaskNode;nativeCopilotSha256=if($nativeCopilot){(Get-FileHash -LiteralPath $nativeCopilot -Algorithm SHA256).Hash.ToLowerInvariant()}else{$null};protocol=$connectionResult}
  [IO.File]::WriteAllText((Join-Path $testRoot 'result.json'),($result|ConvertTo-Json)+"`n",[Text.UTF8Encoding]::new($false))
  $result|ConvertTo-Json
 }finally{
- if($ownedHost -and -not $ownedHost.HasExited){$ownedHost.Kill();$ownedHost.WaitForExit()}
+ if($ownedHost -and -not $ownedHost.HasExited){$ownedHost.Kill($true);$ownedHost.WaitForExit()}
  $env:NUGET_PACKAGES=$previousCache
 }

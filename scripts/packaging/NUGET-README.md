@@ -15,7 +15,7 @@ dotnet add package A2swe.Agent.Client --version 0.5.0 --source D:\A2sweFeed
 
 ```csharp
 using A2swe.Agent.Client;
-using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(90));
 await using var client = await AgentClient.ConnectAsync(cancellationToken: cancellation.Token);
 var projects = await client.CallUiAsync("projects", new {}, cancellation.Token);
 var tools = await client.ListToolsAsync(cancellation.Token);
@@ -25,6 +25,12 @@ The native desktop must already be running. The client reads the current user's
 private connection descriptor from
 `LocalApplicationData/a2swe/protocol/connection.json`, or an explicit descriptor
 passed to `ConnectAsync`. Never publish or log that descriptor or its token.
+The native agent uses an installed [Copilot CLI](https://docs.github.com/en/copilot/get-started/cli-quickstart),
+for example `winget install GitHub.Copilot`, with separately configured account
+access. NuGet does not install or authenticate that agent. An explicit absolute
+`A2SWE_COPILOT_EXE` selects a native executable. The isolated smoke resolves it
+before masking PATH/user state and records cold connection timings within a
+90-second bound; actual turns use the caller's cancellation policy.
 
 MSBuild properties `A2sweDesktopExecutable`, `A2sweReleaseManifest` and
 `A2sweSchemaDirectory` expose the packaged assets. `A2sweProductionExecutable`

@@ -74,6 +74,8 @@ def permitted(relative: str) -> bool:
         return False
     if any(part in EXCLUDED_PARTS or part.startswith(('build_', 'fin_frames_')) for part in parts):
         return False
+    if parts[:2] == ('apps', 'native') and 'bin' in parts[2:]:
+        return False
     if relative.startswith(EXCLUDED_PREFIXES):
         return False
     name = parts[-1]
@@ -103,6 +105,8 @@ def select_source(root: Path) -> tuple[dict[str, bytes], dict[str, str], Counter
                          and d not in EXCLUDED_PARTS and not d.startswith(('build_', 'fin_frames_'))
                          and (relative_base != '.' or d in SOURCE_ROOTS)
                          and not ((base / d).relative_to(root).as_posix() + '/').startswith(EXCLUDED_PREFIXES))
+        if base.relative_to(root).parts[:2] == ('apps', 'native'):
+            dirs[:] = [directory for directory in dirs if directory != 'bin']
         for name in sorted(names):
             source = base / name
             relative = source.relative_to(root).as_posix()
