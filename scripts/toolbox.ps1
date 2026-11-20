@@ -726,6 +726,9 @@ function Initialize-GateTools {
     Install-Node
     Install-Python
     Install-Ffmpeg
+    # Build and Package run without Deps, and a new shell may not have rustup's bin on PATH.
+    $cargoBin = Join-Path ($(if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $env:USERPROFILE '.cargo' })) 'bin'
+    if (-not (Get-Tool @('cargo.exe')) -and (Test-Path -LiteralPath (Join-Path $cargoBin 'cargo.exe'))) { Add-PathPrefix $cargoBin }
     $script:GateToolsReady = $true
 }
 function Invoke-Deps {
