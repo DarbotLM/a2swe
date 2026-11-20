@@ -1,0 +1,246 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentId": "copilot-studio-agent-workflows",
+  "domainDigest": "6e022cfd2d652b58006b886cdd9835f8c4d49aff6b7c2b9c5966f2264fbfba2b",
+  "title": "Copilot Studio agent workflows: flows, agents and MCP",
+  "audience": "Makers and solution architects",
+  "decision": "Build with agent flows for the deterministic spine and add agents only where judgment is needed.",
+  "language": "en",
+  "summary": "Bottom line: let agent flows carry the predictable steps, let generative orchestration route the judgment calls, and add child agents, connected agents and MCP tools only where they earn their place.",
+  "claims": [
+    {
+      "claimId": "c1",
+      "text": "Copilot Studio puts agents and workflows in one studio; agent flows start from a trigger, run actions, and can run prompts, call agents and include human review.",
+      "evidenceIds": [
+        "ev-01",
+        "ev-02",
+        "ev-03",
+        "ev-04"
+      ]
+    },
+    {
+      "claimId": "c2",
+      "text": "Generative orchestration chooses tools, knowledge, topics and other agents for a request or event trigger, and admins can restrict an environment to classic orchestration.",
+      "evidenceIds": [
+        "ev-05",
+        "ev-06"
+      ]
+    },
+    {
+      "claimId": "c3",
+      "text": "Agents can hand off to each other; child agents are lightweight agents inside the main agent, and multi-agent orchestration is a design choice, not a default.",
+      "evidenceIds": [
+        "ev-07",
+        "ev-08",
+        "ev-09"
+      ]
+    },
+    {
+      "claimId": "c4",
+      "text": "MCP servers publish tools and resources that Copilot Studio picks up and keeps current, and the maker is responsible for trusting external servers.",
+      "evidenceIds": [
+        "ev-10",
+        "ev-11",
+        "ev-12"
+      ]
+    },
+    {
+      "claimId": "c5",
+      "text": "The Raybot build shows the pattern end to end: a Coral-runtime agent on Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in its tools and an audit of the new Workflows designer.",
+      "evidenceIds": [
+        "ev-13",
+        "ev-14",
+        "ev-15",
+        "ev-16"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "evidenceId": "ev-01",
+      "sourceTitle": "Overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-02",
+      "sourceTitle": "Overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-03",
+      "sourceTitle": "Agent flows overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-04",
+      "sourceTitle": "Agent flows overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-05",
+      "sourceTitle": "Orchestrate agent behavior with generative AI - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-06",
+      "sourceTitle": "Orchestrate agent behavior with generative AI - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-07",
+      "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-08",
+      "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-09",
+      "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-10",
+      "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-11",
+      "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-12",
+      "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-13",
+      "sourceTitle": "Raybot README.md (Copilot Studio Coral build runbook)",
+      "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/README.md",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-14",
+      "sourceTitle": "Raybot README.md (Copilot Studio Coral build runbook)",
+      "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/README.md",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-15",
+      "sourceTitle": "Raybot RUNBOOK.md (Copilot Studio Coral build runbook)",
+      "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/RUNBOOK.md",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-16",
+      "sourceTitle": "Raybot RUNBOOK.md (Copilot Studio Coral build runbook)",
+      "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/RUNBOOK.md",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    }
+  ],
+  "assets": [],
+  "sections": [
+    {
+      "assetIds": [],
+      "sectionId": "one-studio",
+      "title": "1. Agents and workflows, one studio",
+      "claimIds": [
+        "c1"
+      ],
+      "body": "Copilot Studio now builds agents and workflows side by side. An agent flow starts from a trigger, runs at least one action, and can run prompts, call agents and pause for human review.",
+      "speakerNotes": "Evidence: Microsoft Learn overview and agent flows overview, November 2026. Interpretation: treat flows as the deterministic spine an agent can call.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  trig[\"TRIGGER<br/>instant / schedule / event\"]\n  act[\"ACTIONS\"]\n  ag[\"CALL AGENT\"]\n  hr[\"HUMAN<br/>REVIEW\"]\n  trig --> act --> ag --> hr",
+        "caption": "An agent flow: one trigger, at least one action, optional agent calls and human review."
+      }
+    },
+    {
+      "assetIds": [],
+      "sectionId": "orchestrate",
+      "title": "2. Generative orchestration routes the work",
+      "claimIds": [
+        "c2"
+      ],
+      "body": "With generative orchestration the agent picks the best tools, knowledge, topics and other agents for each request or event. Admins can hold an environment to classic, trigger-phrase orchestration.",
+      "speakerNotes": "Evidence: orchestration article updated November 2026. Interpretation: descriptions of tools and agents become routing metadata, so write them carefully.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  req[\"REQUEST<br/>or EVENT\"] --> orch{\"GENERATIVE<br/>ORCHESTRATOR\"}\n  orch --> t[\"TOOLS\"]\n  orch --> k[\"KNOWLEDGE\"]\n  orch --> tp[\"TOPICS\"]\n  orch --> oa[\"OTHER AGENTS\"]",
+        "caption": "The orchestrator chooses tools, knowledge, topics or other agents."
+      }
+    },
+    {
+      "assetIds": [],
+      "sectionId": "connected-agents",
+      "title": "3. Child and connected agents",
+      "claimIds": [
+        "c3"
+      ],
+      "body": "Agents can hand work to each other. Child agents are lightweight agents inside the main agent; connected agents live outside it. Multi-agent orchestration is powerful, but only worth it when one agent is not enough.",
+      "speakerNotes": "Evidence: Add other agents overview, updated November 18 2026. Interpretation: default to child agents for single intents; connect separate agents when ownership or lifecycle differs.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart TB\n  main[\"MAIN AGENT\"]\n  main --> c1[\"CHILD AGENT<br/>single intent\"]\n  main --> c2[\"CHILD AGENT<br/>single task\"]\n  main --> ext[\"CONNECTED AGENT<br/>separate lifecycle\"]",
+        "caption": "Child agents stay inside the main agent; connected agents are separate."
+      }
+    },
+    {
+      "assetIds": [],
+      "sectionId": "mcp-tools",
+      "title": "4. MCP keeps tools current",
+      "claimIds": [
+        "c4"
+      ],
+      "body": "Connect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. External servers are on you: connect only the ones you trust.",
+      "speakerNotes": "Evidence: MCP article updated November 20 2026. Interpretation: an MCP server is a supply chain; review it like one.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  srv[\"MCP SERVER<br/>tools + resources\"] --> cs[\"COPILOT STUDIO<br/>auto-synced\"] --> agent[\"AGENT\"]\n  trust[\"TRUST REVIEW\"] -.-> srv",
+        "caption": "Published MCP tools sync into the agent; trust is the maker's responsibility."
+      }
+    },
+    {
+      "assetIds": [],
+      "sectionId": "raybot",
+      "title": "5. Raybot: the pattern, built",
+      "claimIds": [
+        "c5"
+      ],
+      "body": "Raybot is a Ray expert agent built in the new Coral runtime on Claude Sonnet 4.6, entirely through Playwright MCP. Its tools include agent workflows, and its audit maps the new Workflows designer.",
+      "speakerNotes": "Evidence: DarbotLM raybot README and runbook at d18c852. Interpretation: a working reference build for the workflow-plus-agents pattern, from a dev environment.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  pw[\"PLAYWRIGHT MCP\"] --> build[\"RAYBOT<br/>Coral runtime\"]\n  model[\"CLAUDE SONNET 4.6\"] --> build\n  build --> wf[\"AGENT WORKFLOWS\"]\n  build --> audit[\"WORKFLOWS DESIGNER<br/>AUDIT\"]",
+        "caption": "Raybot combines a Claude model, MCP-driven build and agent workflows."
+      }
+    }
+  ],
+  "voice": {
+    "style": "clear, practical maker briefing",
+    "profileId": "am_michael",
+    "speed": 1,
+    "pronunciations": {
+      "MCP": "M C P",
+      "Raybot": "Ray bot",
+      "Claude Sonnet 4.6": "Claude Sonnet four point six"
+    },
+    "narration": "Bottom line: let agent flows carry the predictable steps, let generative orchestration route the judgment calls, and add child agents, connected agents and MCP tools only where they earn their place.\n\nCopilot Studio now builds agents and workflows side by side. An agent flow starts from a trigger, runs at least one action, and can run prompts, call agents and pause for human review.\n\nWith generative orchestration the agent picks the best tools, knowledge, topics and other agents for each request or event. Admins can hold an environment to classic, trigger-phrase orchestration.\n\nAgents can hand work to each other. Child agents are lightweight agents inside the main agent; connected agents live outside it. Multi-agent orchestration is powerful, but only worth it when one agent is not enough.\n\nConnect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. External servers are on you: connect only the ones you trust.\n\nRaybot is a Ray expert agent built in the new Coral runtime on Claude Sonnet 4.6, entirely through Playwright MCP. Its tools include agent workflows, and its audit maps the new Workflows designer.",
+    "externalTransfer": false
+  }
+}

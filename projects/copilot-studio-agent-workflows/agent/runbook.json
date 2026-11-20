@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "runbookId": "copilot-studio-agent-workflows",
+  "projectId": "copilot-studio-agent-workflows",
+  "updatedAt": "2026-11-20T12:33:13.861Z",
+  "domainDigest": "3a69afe5483e383354942d41e7dea7ef9cdb2d36d1ed43427cfdd25194d33f9e",
+  "contentDigest": null,
+  "stage": "research",
+  "gates": [
+    {
+      "name": "domain",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    },
+    {
+      "name": "content",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    },
+    {
+      "name": "release",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    }
+  ],
+  "stages": [
+    {
+      "name": "scaffold",
+      "status": "complete",
+      "owner": null,
+      "dependencies": [],
+      "evidencePaths": [
+        "canonical/domain-pack.json"
+      ]
+    },
+    {
+      "name": "research",
+      "status": "not_started",
+      "owner": null,
+      "dependencies": [
+        "scaffold"
+      ],
+      "evidencePaths": []
+    },
+    {
+      "name": "content",
+      "status": "not_started",
+      "owner": null,
+      "dependencies": [
+        "research"
+      ],
+      "evidencePaths": []
+    },
+    {
+      "name": "render",
+      "status": "not_started",
+      "owner": null,
+      "dependencies": [
+        "content"
+      ],
+      "evidencePaths": []
+    },
+    {
+      "name": "qc",
+      "status": "not_started",
+      "owner": null,
+      "dependencies": [
+        "render"
+      ],
+      "evidencePaths": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "canonical/domain-pack.json",
+      "digest": "6aecc8f4b6bf45a255f192852a95d601768758cde372231f5c5839f56bcf1842",
+      "mediaType": "application/vnd.a2swe.domain+json",
+      "stage": "scaffold"
+    }
+  ],
+  "blockers": [
+    "Domain evidence and release inputs are not complete."
+  ],
+  "nextAction": "Collect sources and evidence for the draft domain."
+}
