@@ -4,7 +4,7 @@ import { readFile, readdir, realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { sha256File } from '../../../packages/core/src/canonical.ts';
+import { digest, sha256File } from '../../../packages/core/src/canonical.ts';
 import { isProjectDirectory, safePath } from './helpers.ts';
 import type { ProjectLibrary, ProjectLibraryItem, ProjectLibraryPreview } from './project-library.types.ts';
 
@@ -105,7 +105,8 @@ type Output = {
   digest?: string;
   durationSeconds?: number;
   role?: string;
-  voice?: { voiceName?: string; profileId?: string };
+  releaseDigest?: string;
+  voice?: { voiceName?: string; profileId?: string; engine?: string };
   visualRegeneration?: { variant?: number };
 };
 type OfficeProof = { pptx?: { sha256?: string; slides?: number }; docx?: { sha256?: string; pages?: number } };
@@ -118,25 +119,47 @@ export async function projectRevisionLabels(workspace: string, projectId: string
   for (const folder of await entries(workspace, projectId, 'renders')) {
     if (!folder.isDirectory() || !relativeName(folder.name)) continue;
     const directory = `renders/${folder.name}`;
-    const revision = await optionalJson<{ number?: number; status?: string; outputs?: Output[] }>(
+    const revision = await optionalJson<{ number?: number; status?: string; source?: string; contentDigest?: string; outputs?: Output[] }>(
       workspace,
       projectId,
       `${directory}/revision.json`
     );
     if (!revision?.number || !Array.isArray(revision.outputs)) continue;
-    const packages = revision.outputs.map((output) => output?.package).filter(relativeName);
-    const packagePath = packages.find((value) => value === 'release' || value.startsWith('qc/revisions/'));
-    const content =
-      packagePath &&
-      (await optionalJson<{ title?: string; audience?: string }>(
-        workspace,
-        projectId,
-        `${packagePath}/content-ir.json`
-      ));
-    const subject = content && typeof content.title === 'string' ? content.title.trim() : '';
+    const archived = (value: unknown): value is string => relativeName(value) && /^(?:qc\/revisions|qc\/releases)\//.test(value);
+    const packages = revision.outputs.map(output => output?.package).filter(archived);
+    const archiveRoots = [...new Set([revision.source, `qc/revisions/${folder.name}`, ...packages].filter(archived))];
+    const primary = revision.outputs.find(output => output?.role === 'video' && output.package);
+    const packageCache = new Map<string, Promise<{content?:Record<string,unknown>;parity?:{releaseDigest?:string;contentDigest?:string}}>>();
+    const contentFor = async (output: Output) => {
+      const voice = output.voice ?? primary?.voice;
+      const slug = voice?.profileId && voice.engine && /^[a-zA-Z0-9_-]+$/.test(voice.profileId) && /^[a-zA-Z0-9_-]+$/.test(voice.engine)
+        ? `${voice.profileId}-${voice.engine}` : undefined;
+      // A promoted package's old output.package can still say release. Resolve
+      // its own archived voice package before considering that mutable alias.
+      const candidates = [...new Set([
+        ...(archived(output.package) ? [output.package] : []),
+        ...archiveRoots.flatMap(root => [...(slug ? [`${root}/${slug}`] : []),root]),
+        ...(revision.status === 'current' ? ['release'] : [])
+      ])];
+      const expectedRelease = output.releaseDigest ?? primary?.releaseDigest;
+      for (const candidate of candidates) {
+        if (!packageCache.has(candidate)) packageCache.set(candidate, Promise.all([
+          optionalJson<Record<string,unknown>>(workspace,projectId,`${candidate}/content-ir.json`),
+          optionalJson<{releaseDigest?:string;contentDigest?:string}>(workspace,projectId,`${candidate}/parity-manifest.json`)
+        ]).then(([content,parity])=>({content,parity})));
+        const {content,parity}=await packageCache.get(candidate)!;
+        if (!content || typeof content.title !== 'string') continue;
+        if (expectedRelease && parity?.releaseDigest !== expectedRelease) continue;
+        if (parity?.contentDigest && digest(content) !== parity.contentDigest) continue;
+        if (!expectedRelease && revision.contentDigest && digest(content) !== revision.contentDigest) continue;
+        return content;
+      }
+    };
     const revisionName = `Revision ${String(revision.number).padStart(2, '0')}`;
     for (const output of revision.outputs) {
       if (!relativeName(output?.path)) continue;
+      const content = await contentFor(output);
+      const subject = content && typeof content.title === 'string' ? content.title.trim() : '';
       const variant = output.visualRegeneration?.variant;
       const edition =
         variant === 1
@@ -410,7 +433,11 @@ export class ProjectLibraryService {
     const file = this.files.get(id);
     if (!file || !relativeName(name)) throw new Error('library_file_not_found');
     if (name === path.posix.basename(file.relative)) {
-      return { absolute: await physicalFile(this.workspace, file.projectId, file.relative), mediaType: file.mediaType };
+      return {
+        absolute: await physicalFile(this.workspace, file.projectId, file.relative),
+        mediaType: file.mediaType,
+        ...(file.relative === 'review/index.html' ? { narrativeReviewProject: file.projectId } : {})
+      };
     }
     // Cross-links in generated wikis may open another already-inventoried file in the same view directory.
     const sibling = path.posix.join(path.posix.dirname(file.relative), name);

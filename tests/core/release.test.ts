@@ -388,6 +388,7 @@ test('opted-in narrative documents contain portable movie relationships, editabl
   const item=content(),spec={...renderSpec(digest(item)),formats:['pptx','docx','pdf']};
   const baseline=renderFiles(item,spec),explicitDefault=renderFiles(item,spec,{narrativeAppendix:undefined});
   assert.deepEqual(explicitDefault.map(f=>f.bytes),baseline.map(f=>f.bytes));
+  assert.doesNotMatch(zipEntries(baseline.find(f=>f.format==='pptx')!.bytes).get('ppt/notesSlides/notesSlide2.xml')!,/<p:ph type="body"/);
   const temporary=mkdtempSync(path.join(os.tmpdir(),'a2swe-movie-links-'));
   try{
     for(const variant of ['character','hybrid']){
@@ -400,6 +401,7 @@ test('opted-in narrative documents contain portable movie relationships, editabl
       // OPC External relative references resolve against the package location, not ppt/slides inside the ZIP.
       assert.deepEqual(readFileSync(new URL(relation[1],new URL('file:///'+packagedDeck.replaceAll('\\','/')))),movie);
       const notes=entries.get('ppt/notesSlides/notesSlide2.xml')!;assert.match(notes,/Scene scene-one; shot evidence;/);assert.match(notes,/speakers: rae; evidence: ev-1/);assert.match(notes,/https:\/\/example.com\/source/);
+      assert.match(notes,/<p:nvPr><p:ph type="body" idx="1"\/><\/p:nvPr>/);
       const word=zipEntries(files.find(f=>f.format==='docx')!.bytes);assert.match(word.get('word/document.xml')!,/Narrative and storyboard appendix/);assert.match(word.get('word/document.xml')!,/Scene scene-one; shot evidence/);assert.match(word.get('word/_rels/document.xml.rels')!,/rIdNarrativeMovie[^>]+TargetMode="External"/);
       const pdf=files.find(f=>f.format==='pdf')!.bytes.toString('binary');assert.match(pdf,/Narrative and storyboard appendix/);assert.match(pdf,/source receipt hash/);assert.match(pdf,/example.com\/source/);
     }

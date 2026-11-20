@@ -7,6 +7,8 @@ import { spawnSync } from 'node:child_process';
 import {
   avatarCaptionChunks,
   avatarCaptionCues,
+  avatarTextLayout,
+  avatarMeasuredPages,
   avatarExpressionForState,
   buildAvatarKit,
   renderAvatarScene,
@@ -18,6 +20,8 @@ import type { AvatarJob } from '../../packages/core/src/avatar-workflow.ts';
 import { sha256File } from '../../packages/core/src/canonical.ts';
 import type { SceneIR, PerformanceIR } from '../../packages/core/src/bob-narrative.ts';
 import type { RenderTheme } from '../../packages/core/src/contracts.ts';
+import { measureNarrativeCaptionLine } from '../../packages/core/src/narrative-caption-font.ts';
+import {validateNarrativeCaptions} from '../../packages/core/src/narrative-video-qc.ts';
 const theme: RenderTheme = {
   name: 'avatar-test',
   background: '#F4F9FC',
@@ -85,6 +89,7 @@ test('shared captions balance long utterances without one-word orphans and prese
   const wide=avatarCaptionChunks(Array(12).fill('WWWWWWWWWWWWWWWW').join(' '));
   assert.ok(wide.length>1);
   assert.ok(wide.every(chunk=>chunk.split(' ').length>=2&&chunk.split(' ').length<=12));
+  assert.ok(wide.every(chunk=>avatarMeasuredPages(chunk,1690,32,2).length===1));
   assert.throws(()=>avatarCaptionChunks('W'.repeat(200)),/avatar_caption_unbreakable_width/);
 });
 
@@ -93,6 +98,33 @@ test('speaking emotion direction maps to a supported face expression', () => {
   assert.equal(avatarExpressionForState('neutral', 'warm'), 'pleased');
   assert.equal(avatarExpressionForState('pleased', 'dry'), 'neutral');
   assert.equal(avatarExpressionForState('concerned', undefined), 'concerned');
+});
+
+test('actual eight-claim opener and long sourced claim retain bounded full text and timed pages', {skip:!mediaAvailable}, async()=>{
+ const fixture=JSON.parse(await readFile(new URL('../fixtures/avatar-sourced-evidence.json',import.meta.url),'utf8'));
+ const root=await mkdtemp(path.join(os.tmpdir(),'a2swe-avatar-long-evidence-'));
+ try {
+  const kit=await buildAvatarKit(path.join(root,'kit'),theme);
+  const opener={...fixture.opener,durationFrames:14};
+  const options={outputDirectory:path.join(root,'opener'),cacheDirectory:path.join(root,'cache'),fps:1,width:640,height:360,mode:'hybrid' as const,ffmpegPath:ffmpeg,evidenceCards:fixture.cards};
+  const rendered=await renderAvatarScene(opener,[],kit,theme,options);
+  const receipt=JSON.parse(await readFile(path.join(path.dirname(rendered.metadataPath),'text-layout.json'),'utf8'));
+  assert.equal(receipt.evidence.kind,'source-index');assert.equal(receipt.evidence.cards.length,8);
+  assert.equal(receipt.evidence.pages[0].startFrame,0);assert.equal(receipt.evidence.pages.at(-1).endFrame,14);
+  for(const card of fixture.cards){
+   const single={...opener,sceneId:card.claimId,shotType:'evidence' as const,characterStates:[],evidenceRefs:card.evidenceIds,durationFrames:20};
+   const layout=avatarTextLayout(single,options);
+   assert.equal(layout.evidence.cards.length,1);
+   assert.equal(layout.evidence.kind,'exact-claim-pages');
+   assert.equal(layout.evidence.pages.map(page=>'claimLines' in page?page.claimLines.join(' '):'').join(' '),card.text);
+   for(const page of layout.evidence.pages)if('claimLines' in page)assert.ok(page.claimLines.every(line=>measureNarrativeCaptionLine(line,32)<=1660));
+   if(card.claimId==='claim-controls') {
+    const actual=await renderAvatarScene(single,[],kit,theme,{...options,outputDirectory:path.join(root,'controls')});
+    const poster=await readFile(path.join(path.dirname(actual.metadataPath),'poster.svg'),'utf8');
+    assert.ok(poster.includes(card.text));assert.ok(poster.includes(card.sourceTitle));
+   }
+  }
+ } finally {await rm(root,{recursive:true,force:true});}
 });
 
 test('Character evidence-board renders mapped full-width cards without actors or placeholder UI', {skip: !mediaAvailable}, async () => {
@@ -282,6 +314,10 @@ test(
       assert.match(poster, /INTERNAL/);
       assert.match(poster, /Alex/);
       assert.match(poster, /Morgan/);
+      const rawDemo={assetId:'test-pattern-asset',clipId:demo.clipId,sourcePath:demo.sourcePath,sourceSha256:demo.sha256,sourceUri:demo.sourceUri,sourceFps:demo.fps,sourceFrameCount:6,inFrame:demo.inFrame,outFrame:demo.outFrame,playbackRate:demo.playbackRate,freezeHoldFrames:demo.freezeHoldFrames,cropKeyframes:demo.cropKeyframes,callouts:demo.callouts,evidenceRefs:['claim-one'],distribution:'public' as const,approval:'approved' as const,authentic:true as const,sourceKind:'test-footage' as const};
+      const raw=await renderAvatarScene(s,[performance(s)],kit,theme,{...options,outputDirectory:path.join(root,'raw'),demoAssets:[rawDemo]});
+      assert.match(await readFile(path.join(path.dirname(raw.metadataPath),'poster.svg'),'utf8'),/Test footage/);
+      assert.match(JSON.parse(await readFile(raw.metadataPath,'utf8')).disclosure,/Test footage/);
       await assert.rejects(
         renderAvatarScene(s, [performance(s)], kit, theme, {
           ...options,
@@ -380,7 +416,10 @@ test(
         theme
       });
       assert.ok((await readFile(result.videoPath)).length > 1000);
-      assert.match(await readFile(result.captionPath, 'utf8'), /00:00:00.000 --> 00:00:02.000/);
+      const captions=validateNarrativeCaptions(await readFile(result.captionPath,'utf8'),2,{layout:'avatar',performances:[performance(s)],fps:3});
+      assert.equal(captions.passed,true,captions.errors.join(';'));
+      assert.equal(captions.cues[0].startSeconds,0);
+      assert.equal(captions.cues.at(-1)!.endSeconds,2);
       const map = JSON.parse(await readFile(result.evidencePath, 'utf8'));
       assert.deepEqual(map.scenes[0].evidenceRefs, ['claim-one']);
       const character = scene('character-compare');

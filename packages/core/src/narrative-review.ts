@@ -287,9 +287,7 @@ export async function decideNarrativeVariant(project: string, action: ReviewActi
   return decision;
 }
 const esc = (v: string) => v.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
-export async function writeReviewBundle(project: string) {
-  const review = await readNarrativeReview(project);
-  await mkdir(path.join(project, 'review'), { recursive: true });
+export function narrativeReviewHtml(review: Pick<NarrativeReview, 'variants'>, link: (file: string) => string | undefined) {
   const rows = review.variants
     .map(
       (row) =>
@@ -298,16 +296,16 @@ export async function writeReviewBundle(project: string) {
         '</h2><p>' +
         esc(row.issue ?? row.status) +
         '</p>' +
-        (row.formats.mp4
-          ? '<video controls preload="metadata" src="../' +
-            esc(row.formats.mp4.path) +
+        (row.formats.mp4 && link(row.formats.mp4.path)
+          ? '<video controls preload="metadata" src="' +
+            esc(link(row.formats.mp4.path)!) +
             '">' +
-            (row.captions ? '<track kind="captions" srclang="en" src="../' + esc(row.captions) + '" default>' : '') +
+            (row.captions && link(row.captions) ? '<track kind="captions" srclang="en" src="' + esc(link(row.captions)!) + '" default>' : '') +
             '</video>'
           : '') +
         '<ul>' +
         Object.entries(row.formats)
-          .map(([kind, f]) => '<li><a href="../' + esc(f.path) + '">' + esc(kind) + '</a></li>')
+          .map(([kind, f]) => link(f.path) ? '<li><a href="' + esc(link(f.path)!) + '">' + esc(kind) + '</a></li>' : '')
           .join('') +
         '</ul>' +
         '<details><summary>Evidence</summary><p>' +
@@ -315,11 +313,15 @@ export async function writeReviewBundle(project: string) {
         '</p></details></article>'
     )
     .join('');
-  await writeFile(
-    path.join(project, 'review', 'index.html'),
+  return (
     '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Narrative review</title><style>body{font:16px system-ui;background:#101318;color:#f1f4f8;margin:3vw}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}video{width:100%}a{color:#8ccaff}li{margin:.5em 0}</style><h1>Narrative review</h1><main>' +
       rows +
       '</main></html>'
   );
+}
+export async function writeReviewBundle(project: string) {
+  const review = await readNarrativeReview(project);
+  await mkdir(path.join(project, 'review'), { recursive: true });
+  await writeFile(path.join(project, 'review', 'index.html'), narrativeReviewHtml(review, file => '../' + file));
   return review;
 }

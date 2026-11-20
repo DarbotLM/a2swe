@@ -17,6 +17,17 @@ import type {
 import "./narrative-review.css";
 
 const labels = { classic: "Classic", character: "Character", hybrid: "Hybrid" };
+function NarrativeCaptionTrack({ text }: { text: string }) {
+  const [url, setUrl] = useState("");
+  useEffect(() => {
+    // WebView2 requires tracks to share the page origin. The bridge has already read
+    // the selected project's VTT under its file grant.
+    const source = URL.createObjectURL(new Blob([text], { type: "text/vtt" }));
+    setUrl(source);
+    return () => URL.revokeObjectURL(source);
+  }, [text]);
+  return url ? <track key={url} src={url} kind="subtitles" srcLang="en" label="English" default /> : null;
+}
 function sourceLink(value: string) {
   try {
     const url = new URL(value);
@@ -384,15 +395,7 @@ export function NarrativeReview({ projectId }: { projectId: string }) {
                       video.muted = id !== selected;
                     }}
                   >
-                    {item?.captionUrl && (
-                      <track
-                        src={item.captionUrl}
-                        kind="subtitles"
-                        srcLang="en"
-                        label="English"
-                        default
-                      />
-                    )}
+                    {item?.captionText && <NarrativeCaptionTrack text={item.captionText} />}
                   </video>
                 ) : (
                   <div className="narrative-pending">

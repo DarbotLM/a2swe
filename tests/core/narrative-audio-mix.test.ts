@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import {mkdtemp,mkdir,readFile,writeFile,rm} from 'node:fs/promises';
+import {mkdtemp,mkdir,readFile,writeFile,rm,symlink} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {spawnSync} from 'node:child_process';
@@ -60,4 +61,19 @@ test('Azure returned PCM receives the same local tempo and pitch processing with
     const receipt=JSON.parse(await readFile(path.join(directory,'audio/performance-receipt.json'),'utf8'));assert.equal(receipt.utterances[0].appliedTempo.pace,1.25);assert.equal(receipt.utterances[0].appliedPitch.pitchSemitones,6);assert.equal(receipt.utterances[0].appliedPitch.durationSeconds,1.6);
     const transfer=JSON.parse(await readFile(path.join(directory,'speech/azure-utterance.wav.receipt.json'),'utf8'));assert.equal(transfer.transfer,'text-only');assert.equal(transfer.durationSeconds,2);
   }finally{globalThis.fetch=oldFetch;if(oldKey===undefined)delete process.env.A2SWE_TEST_NARRATIVE_AUDIO_KEY;else process.env.A2SWE_TEST_NARRATIVE_AUDIO_KEY=oldKey;await rm(root,{recursive:true,force:true});}
+});
+
+test('Windows junction aliases work for audio inputs/outputs while same-file aliases and escaped nonexistent parents are rejected',{skip:!present},async()=>{
+  const base=await mkdtemp(path.join(os.tmpdir(),'a2swe-audio-paths-')),root=path.join(base,'project'),alias=path.join(base,'project-alias'),outside=path.join(base,'outside');
+  try{
+    await mkdir(root);await mkdir(outside);await symlink(root,alias,process.platform==='win32'?'junction':'dir');await symlink(outside,path.join(root,'escape'),process.platform==='win32'?'junction':'dir');
+    const voice=path.join(root,'voice.wav'),bed=path.join(root,'bed.wav');await writeFile(voice,tone(440,4,.35,t=>t>=.6&&t<1.8));await writeFile(bed,tone(220,4,.4));
+    const asset:NarrativeAsset={assetId:'music',kind:'music',path:'bed.wav',sha256:await sha256File(bed),rights:'original',sourceUri:null,approval:'approved',distribution:'public'};
+    const receipt=await mixNarrativeMusic(path.join(alias,'voice.wav'),asset,path.join(alias,'renders/new/mix.wav'),{projectRoot:root,gainDb:-18});assert.ok(receipt.mastering.integratedLufs<-14.5);assert.ok(existsSync(path.join(root,'renders/new/mix.wav')));
+    for(const output of [path.join(root,'escape/uncreated/mix.wav'),path.join(root,'../outside/traversal.wav')])await assert.rejects(mixNarrativeMusic(voice,asset,output,{projectRoot:alias}),/outside_project/);
+    await assert.rejects(mixNarrativeMusic(voice,asset,path.join(alias,'voice.wav'),{projectRoot:alias}),/input_output_must_differ/);
+    const original=await sha256File(voice);await assert.rejects(applyNarrativePitch(voice,path.join(alias,'voice.wav'),2),/input_output_must_differ/);await assert.rejects(applyNarrativeTempo(voice,path.join(alias,'voice.wav'),1.2),/input_output_must_differ/);await applyNarrativePitch(voice,path.join(alias,'voice.wav'),0);assert.equal(await sha256File(voice),original);
+    await writeFile(path.join(outside,'bed.wav'),tone(220,4));await assert.rejects(mixNarrativeMusic(voice,{...asset,path:'escape/bed.wav',sha256:await sha256File(path.join(outside,'bed.wav'))},path.join(root,'no.wav'),{projectRoot:root}),/outside_project/);
+    assert.equal(existsSync(path.join(outside,'uncreated')),false);assert.equal(existsSync(path.join(outside,'traversal.wav')),false);
+  }finally{await rm(base,{recursive:true,force:true});}
 });

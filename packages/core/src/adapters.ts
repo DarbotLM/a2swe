@@ -550,8 +550,9 @@ ${band.join('\n')}
 ${shapes.join('\n')}
 </p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
 }
-function notesXml(title: string, body: string, notes: string, citations: string[]): string {
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:notes xmlns:a="${DRAWING_NS}" xmlns:r="${OFFICE_REL}" xmlns:p="${PPT_NS}"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>${pptTextbox(2, 'Notes', 685800, 685800, 7772400, 4572000, [title, body, notes, 'Citations', ...citations], 1400, true, '111111')}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:notes>`;
+function notesXml(title: string, body: string, notes: string, citations: string[], narrativeBody=false): string {
+  const shape=pptTextbox(2, 'Notes', 685800, 685800, 7772400, 4572000, [title, body, notes, 'Citations', ...citations], 1400, true, '111111');
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:notes xmlns:a="${DRAWING_NS}" xmlns:r="${OFFICE_REL}" xmlns:p="${PPT_NS}"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>${narrativeBody?shape.replace('<p:nvPr/>','<p:nvPr><p:ph type="body" idx="1"/></p:nvPr>'):shape}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:notes>`;
 }
 
 function pptTextStyleXml(): string {
@@ -648,7 +649,7 @@ function pptx(content: ContentIR, spec: RenderSpec, options: AdapterRenderOption
       ...slidePictures.map((picture) => ({ id: picture.relId, type: `${OFFICE_REL}/image`, target: picture.target }))])) });
     const narrative=options.narrativeAppendix;
     const notes = [slide.notes, ...slide.claims.map((claim, claimIndex) => `Evidence: ${claim} ${slide.claimSources[claimIndex] ?? ''}`),...(narrative?[...(slide.kind==='title'?[`Narrative treatment: ${narrative.treatment}`,`Narrated film: ${narrative.movieHref}`,...(narrative.disclosures??[])]:[]),...narrative.scenes.filter(scene=>slide.kind==='title'||scene.sectionId===slide.id).map(narrativeSceneNotes)]:[])].join('\n\n');
-    files.push({ name: `ppt/notesSlides/notesSlide${index + 1}.xml`, bytes: Buffer.from(notesXml(slide.title, slide.body || content.summary, notes, citations)) });
+    files.push({ name: `ppt/notesSlides/notesSlide${index + 1}.xml`, bytes: Buffer.from(notesXml(slide.title, slide.body || content.summary, notes, citations,Boolean(options.narrativeAppendix))) });
     files.push({ name: `ppt/notesSlides/_rels/notesSlide${index + 1}.xml.rels`, bytes: Buffer.from(rels([{ id: 'rIdSlide', type: `${OFFICE_REL}/slide`, target: `../slides/slide${index + 1}.xml` }])) });
   });
   return { format: 'pptx', path: 'outputs/deck.pptx', mediaType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', bytes: zip(files), adapter: 'a2swe-pptx-ooxml-8' };

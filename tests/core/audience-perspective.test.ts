@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -152,7 +152,7 @@ test('audience variants preserve canonical hashes, expose full views and bind pr
     const grant = new URL(wikiItem.url).pathname.split('/').at(-2)!;
     assert.equal(
       (await service.resolve(grant, 'present.html')).absolute,
-      path.join(technicalDirectory, 'present.html')
+      await realpath(path.join(technicalDirectory, 'present.html'))
     );
     assert.equal((await service.resolve(grant, 'agentcard.json')).mediaType, 'application/json; charset=utf-8');
     await assert.rejects(service.resolve(grant, 'private.json'), /library_file_not_found/);

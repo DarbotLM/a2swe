@@ -166,7 +166,7 @@ export class MediaReviewService {
       const formats=Object.fromEntries(await Promise.all(Object.entries(variant.formats).map(async ([format,file]) => {
         const grant=await this.library.narrativeFile(projectId,file.path,viewBase).catch(()=>undefined);
         if(!grant)issues.push(file.path);
-        return [format,{...file,...(grant?{url:grant.url}:{})}];
+        return [format,{...file,...(grant?{url:grant.url}:{})}] as const;
       })));
       const captions=variant.captions ? await this.library.narrativeFile(projectId,variant.captions,viewBase).catch(()=>undefined) : undefined;
       const captionPath=captions && variant.captions ? await safePath(root,variant.captions,{mustExist:true}) : undefined;
@@ -475,6 +475,22 @@ export class MediaReviewService {
       response.setHeader('x-content-type-options', 'nosniff');
       response.setHeader('referrer-policy', 'no-referrer');
       response.setHeader('cache-control', 'private, no-cache');
+      if (file.narrativeReviewProject && disposition === 'inline') {
+        const {narrativeReviewHtml} = await import('../../../packages/core/src/narrative-review.ts');
+        const project = await this.narrativeReview(file.narrativeReviewProject);
+        const links = new Map<string, string>();
+        for (const variant of project.variants) {
+          for (const asset of Object.values(variant.formats)) if (asset.url) links.set(asset.path, asset.url);
+          if (variant.captions && variant.captionUrl) links.set(variant.captions, variant.captionUrl);
+        }
+        const html = Buffer.from(narrativeReviewHtml(project, relative => links.get(relative)));
+        const media = [...links.values()].map(value => new URL(value).pathname)
+          .map(value => this.baseUrl + value);
+        response.setHeader('content-security-policy', `sandbox; default-src 'none'; style-src 'unsafe-inline'; media-src ${media.length ? media.join(' ') : "'none'"}; base-uri 'none'; form-action 'none'`);
+        response.writeHead(200, {'content-type': 'text/html; charset=utf-8', 'content-length': html.length});
+        response.end(request.method === 'HEAD' ? undefined : html);
+        return;
+      }
       if (url.searchParams.has('page')) {
         if (file.mediaType !== 'application/pdf') { response.writeHead(404).end(); return; }
         const bytes = await this.library.pdfPage(file.absolute, Number(url.searchParams.get('page')));

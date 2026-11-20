@@ -5,6 +5,7 @@ import {createCanvas} from '@napi-rs/canvas';
 import {probeMedia} from './media-analysis.ts';
 import {sha256File} from './canonical.ts';
 import type {SceneIR,PerformanceIR,DemoClip,CropKeyframe} from './bob-narrative.ts';
+import {measureNarrativeCaptionLine,NARRATIVE_CAPTION_FONT_RECEIPT} from './narrative-caption-font.ts';
 
 export interface VideoQcScene {
   sceneId:string;startSeconds:number;endSeconds:number;
@@ -37,13 +38,13 @@ export function validateNarrativeCaptions(vtt:string,durationSeconds:number,opti
     if(cues.length&&startSeconds<cues.at(-1)!.endSeconds-.002)errors.push('caption cues overlap or are not in chronological order');
     // The renderer wraps at 100 characters, in a 1,690 px safe text region. Check actual glyph widths too.
     const lines:string[]=[];let line='';for(const word of text.split(/\s+/)){if(line&&(classic?context.measureText(`${line} ${word}`).width>safeWidthPixels:`${line} ${word}`.length>100)){lines.push(line);line=word;}else line=line?`${line} ${word}`:word;}if(line)lines.push(line);
-    const maximumWidthPixels=Math.max(0,...lines.map(line=>context.measureText(line).width));
+    const maximumWidthPixels=Math.max(0,...lines.map(line=>classic?context.measureText(line).width:measureNarrativeCaptionLine(line)));
     if(lines.length>maximumLines||maximumWidthPixels>safeWidthPixels)errors.push(`caption exceeds safe region: ${round(maximumWidthPixels)}px / ${lines.length} lines (maximum ${safeWidthPixels}px / ${maximumLines} lines)`);
     cues.push({startSeconds,endSeconds,text,lines,maximumWidthPixels:round(maximumWidthPixels)});
   }
   if(!cues.length)errors.push('no caption cues');
   if(options.performances){const fps=options.fps??30;for(const p of options.performances){const startSeconds=p.startFrame/fps,endSeconds=(p.startFrame+p.durationFrames)/fps;const selected=cues.filter(c=>overlap(c,{startSeconds,endSeconds})>.002);const clean=(s:string)=>s.replace(/\s+/g,' ').replaceAll('-->','→').trim();if(clean(selected.map(c=>c.text).join(' '))!==clean(p.text))errors.push(`caption text coverage mismatch at ${round(startSeconds)}s`);const coverage=selected.reduce((n,c)=>n+overlap(c,{startSeconds,endSeconds}),0);if(Math.abs(coverage-(endSeconds-startSeconds))>.06)errors.push(`caption timed coverage gap at ${round(startSeconds)}s`);}}
-  return {passed:errors.length===0,errors,cueCount:cues.length,maximumLineWidthPixels:Math.max(0,...cues.map(c=>c.maximumWidthPixels)),safeWidthPixels,maximumLines,font:context.font,measuredDurationSeconds:durationSeconds,cues};
+  return {passed:errors.length===0,errors,cueCount:cues.length,maximumLineWidthPixels:Math.max(0,...cues.map(c=>c.maximumWidthPixels)),safeWidthPixels,maximumLines,font:classic?context.font:NARRATIVE_CAPTION_FONT_RECEIPT,measuredDurationSeconds:durationSeconds,cues};
 }
 
 /** Decode every 0.1 s, masking changing captions, header and progress bar rather than accepting their motion. */

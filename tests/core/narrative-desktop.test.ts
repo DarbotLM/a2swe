@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, realpath, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -341,12 +341,12 @@ test("narrative artifact grants are exact, project-scoped and survive ordinary L
     const id = new URL(grant.url).pathname.split("/").at(-2)!;
     assert.equal(
       (await service.resolve(id, "story.png")).absolute,
-      path.join(project, "review/contact-sheets/story.png"),
+      await realpath(path.join(project, "review/contact-sheets/story.png")),
     );
     await service.list("Customers/A", "http://localhost/view/token");
     assert.equal(
       (await service.resolve(id, "story.png")).absolute,
-      path.join(project, "review/contact-sheets/story.png"),
+      await realpath(path.join(project, "review/contact-sheets/story.png")),
     );
     await assert.rejects(
       service.narrativeFile(

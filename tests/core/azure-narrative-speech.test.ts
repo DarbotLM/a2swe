@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, rm, mkdir, symlink } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -50,6 +50,18 @@ async function setup(config: SpeechConfig) {
   return root;
 }
 const fakeKey = 'test-only-private-key-must-never-be-written';
+
+test('Windows junction aliases and canonical output paths share project scope; junction escapes fail before directory creation or transfer',async()=>{
+  const base=await mkdtemp(path.join(os.tmpdir(),'a2swe-azure-paths-')),root=path.join(base,'project'),alias=path.join(base,'project-alias'),outside=path.join(base,'outside'),previous=process.env.A2SWE_TEST_AZURE_NARRATIVE_KEY;
+  try{
+    await mkdir(root);await mkdir(outside);await symlink(root,alias,process.platform==='win32'?'junction':'dir');await symlink(outside,path.join(root,'escape'),process.platform==='win32'?'junction':'dir');
+    const config=configuration();await writeGenerationSpec(root,resolveGenerationSpec({narrativeVariants:{enabled:true,speech:config}}));process.env.A2SWE_TEST_AZURE_NARRATIVE_KEY=fakeKey;let calls=0;const mock:typeof fetch=async()=>{calls++;return new Response(monoWav(),{status:200});};
+    await synthesizeAzureUtterance('Legitimate aliased output','rae',config,path.join(alias,'renders/new/take.wav'),{projectRoot:root,fetch:mock});assert.equal(calls,1);assert.ok(existsSync(path.join(root,'renders/new/take.wav')));
+    await synthesizeAzureUtterance('Legitimate aliased output','rae',config,path.join(root,'renders/canonical.wav'),{projectRoot:alias,fetch:mock});assert.equal(calls,1);
+    for(const output of [path.join(root,'escape/uncreated/take.wav'),path.join(root,'../outside/traversal.wav')])await assert.rejects(synthesizeAzureUtterance('Rejected output','rae',config,output,{projectRoot:alias,fetch:mock}),/outside_project/);
+    assert.equal(calls,1);assert.equal(existsSync(path.join(outside,'uncreated')),false);assert.equal(existsSync(path.join(outside,'traversal.wav')),false);
+  }finally{if(previous===undefined)delete process.env.A2SWE_TEST_AZURE_NARRATIVE_KEY;else process.env.A2SWE_TEST_AZURE_NARRATIVE_KEY=previous;await rm(base,{recursive:true,force:true});}
+});
 
 test('Azure adapter sends escaped text only, caches concurrent takes, writes real stereo WAV and never persists credentials', async () => {
   const config = configuration(),

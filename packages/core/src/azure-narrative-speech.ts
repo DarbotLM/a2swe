@@ -1,6 +1,7 @@
 /** Azure REST contract: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-text-to-speech */
 import { mkdir, readFile, writeFile, rename, rmdir, realpath, copyFile } from 'node:fs/promises';
 import path from 'node:path';
+import {containedNarrativePath} from './narrative-paths.ts';
 import { randomUUID } from 'node:crypto';
 import { digest, sha256, sha256File } from './canonical.ts';
 import { readGenerationSpec, validateBobContract } from './bob-narrative.ts';
@@ -193,14 +194,11 @@ export async function synthesizeAzureUtterance(
     throw new Error('azure_speech_consent_not_persisted_for_project');
   const key = process.env[speechConfig.credentialRef];
   if (!key) throw new Error('azure_speech_credential_unavailable');
-  const target = path.resolve(outWav),
-    targetRelative = path.relative(project, target);
-  if (targetRelative.startsWith('..') || path.isAbsolute(targetRelative))
-    throw new Error('azure_speech_output_outside_project');
-  const directory = path.join(project, 'qc/speech'),
-    takes = path.join(directory, 'azure-takes');
+  const target = await containedNarrativePath(project,outWav,'azure_speech_output_outside_project');
+  const directory = await containedNarrativePath(project,path.join(project, 'qc/speech'),'azure_speech_output_link_outside_project'),
+    takes = await containedNarrativePath(project,path.join(directory, 'azure-takes'),'azure_speech_output_link_outside_project');
   await mkdir(takes, { recursive: true });
-  const ledgerFile = path.join(directory, 'azure-budget.json');
+  const ledgerFile = await containedNarrativePath(project,path.join(directory, 'azure-budget.json'),'azure_speech_output_link_outside_project');
   const load = async (): Promise<Ledger> => {
     try {
       const ledger = JSON.parse(await readFile(ledgerFile, 'utf8')) as Ledger;
@@ -251,7 +249,7 @@ export async function synthesizeAzureUtterance(
     await atomic(ledgerFile, ledger);
     return { created: true, item };
   });
-  const cache = path.join(takes, `${requestKey}.wav`);
+  const cache = await containedNarrativePath(project,path.join(takes, `${requestKey}.wav`),'azure_speech_output_link_outside_project');
   const publish = async (receipt: AzureSpeechReceipt) => {
     if ((await sha256File(cache)) !== receipt.audioSha256) throw new Error('azure_speech_cached_audio_digest_mismatch');
     await mkdir(path.dirname(target), { recursive: true });

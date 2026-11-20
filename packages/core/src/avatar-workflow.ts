@@ -1,4 +1,4 @@
-import { mkdir, readFile, realpath, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, realpath, writeFile, copyFile } from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -13,6 +13,7 @@ import { buildAvatarKit, renderAvatarTimeline } from './avatar-production.ts';
 import type { AvatarDemoAsset, AvatarEvidenceCard } from './avatar-production.ts';
 import { scoreNarration, runMedia } from './narrative-speech.ts';
 import { avatarVideoQcScenes, analyzeNarrativeVideo } from './narrative-video-qc.ts';
+import {NARRATIVE_CAPTION_FONT_FILE,NARRATIVE_CAPTION_FONT_RECEIPT} from './narrative-caption-font.ts';
 
 export interface AvatarJob {
   schemaVersion: '1.0.0';
@@ -133,8 +134,9 @@ export async function produceAvatarProject(
   for (const performance of job.performances)
     if (performance.phonemeTimingRef)
       performance.phonemeTimingRef = await inside(project, performance.phonemeTimingRef);
-  const runtimeModules = ['avatar-workflow.ts','avatar-production.ts','narrative-speech.ts','narrative-audio-mix.ts','narrative-video-qc.ts',...(job.settings.speech?.provider === 'azure-speech' ? ['azure-narrative-speech.ts'] : [])];
+  const runtimeModules = ['avatar-workflow.ts','avatar-production.ts','narrative-speech.ts','narrative-audio-mix.ts','narrative-paths.ts','narrative-video-qc.ts','narrative-caption-font.ts',...(job.settings.speech?.provider === 'azure-speech' ? ['azure-narrative-speech.ts'] : [])];
   const runtimeCode = await Promise.all(runtimeModules.map(async module => ({module:`packages/core/src/${module}`,sha256:await sha256File(fileURLToPath(new URL(module,import.meta.url)))})));
+  runtimeCode.push({module:NARRATIVE_CAPTION_FONT_RECEIPT.path,sha256:NARRATIVE_CAPTION_FONT_RECEIPT.sha256});
   const plan = {
     schemaVersion: '1.0.0',
     workflow: 'a2swe-avatar',
@@ -155,6 +157,9 @@ export async function produceAvatarProject(
   await mkdir(path.dirname(outputDirectory), { recursive: true });
   await mkdir(outputDirectory, { recursive: false });
   await writeFile(path.join(outputDirectory, 'avatar-job.json'), JSON.stringify(job, null, 2) + '\n');
+  await mkdir(path.join(outputDirectory,'assets/fonts'),{recursive:true});
+  await copyFile(NARRATIVE_CAPTION_FONT_FILE,path.join(outputDirectory,'assets/fonts/NotoSansSC.ttf'));
+  await copyFile(path.join(path.dirname(NARRATIVE_CAPTION_FONT_FILE),'LICENSE.md'),path.join(outputDirectory,'assets/fonts/LICENSE.md'));
   const kit = await buildAvatarKit(path.join(outputDirectory, 'assets/characters'), theme, {
     packId: job.settings.characterPackId,
     cast: job.settings.cast
@@ -287,6 +292,7 @@ export async function produceAvatarProject(
     pictureManifest: path.relative(outputDirectory, picture.manifestPath).replaceAll('\\', '/'),
     cacheHits: picture.scenes.filter((s) => s.cacheHit).length,
     videoAcceptance: { path: 'video-acceptance.json', passed: true, sha256: await sha256File(path.join(outputDirectory, 'video-acceptance.json')) },
+    captionFont: {...NARRATIVE_CAPTION_FONT_RECEIPT,deliveredPath:'assets/fonts/NotoSansSC.ttf',deliveredLicensePath:'assets/fonts/LICENSE.md'},
     ...(musicReceipt ? {musicReceipt} : {})
   };
   await writeFile(path.join(outputDirectory, 'avatar-release.json'), JSON.stringify(manifest, null, 2) + '\n');

@@ -240,6 +240,9 @@ export async function produceNarrativeVariants(root: string, options: Options = 
         'narrative-speech.ts',
         'narrative-audio-mix.ts',
         'narrative-video-qc.ts',
+        'narrative-caption-font.ts',
+        'narrative-paths.ts',
+        '../../../template/public/fonts/NotoSansSC.ttf',
         'azure-narrative-speech.ts',
         'adapters.ts',
         'media-remotion.ts'

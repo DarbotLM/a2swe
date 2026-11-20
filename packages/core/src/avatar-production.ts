@@ -5,7 +5,7 @@ import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import {createCanvas} from '@napi-rs/canvas';
+import {measureNarrativeCaptionLine, renderNarrativeCaptionOverlay, renderNarrativeTextOverlay, NARRATIVE_CAPTION_FONT_RECEIPT} from './narrative-caption-font.ts';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { digest, sha256, sha256File } from './canonical.ts';
 import type { RenderTheme } from './contracts.ts';
@@ -487,11 +487,9 @@ function vttTime(frame: number, fps: number): string {
   const ms = Math.round((frame * 1000) / fps);
   return `${String(Math.floor(ms / 3600000)).padStart(2, '0')}:${String(Math.floor(ms / 60000) % 60).padStart(2, '0')}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}.${String(ms % 1000).padStart(3, '0')}`;
 }
-const captionMeasureContext = createCanvas(1,1).getContext('2d');
-captionMeasureContext.font = '600 32px Arial';
 const captionChunkCache = new Map<string,string[]>();
 function captionGroupFits(text:string):boolean {
-  try {return wrapped(text,100,2).every(line=>captionMeasureContext.measureText(line).width<=1690);}
+  try {return wrapped(text,100,2).every(line=>measureNarrativeCaptionLine(line)<=1690);}
   catch {return false;}
 }
 /** Balanced, width-checked groups shared by picture and VTT; a thirteenth word is not orphaned. */
@@ -570,6 +568,57 @@ export function avatarExpressionForState(expression: Expression, emotion?: Perfo
   return emotion === 'curious' ? 'curious' : emotion === 'warm' ? 'pleased' : emotion === 'neutral' || emotion === 'dry' ? 'neutral' : expression;
 }
 
+/** Measured lines retain every word; fields paginate rather than clip or shrink factual text. */
+export function avatarMeasuredPages(text: string, width: number, fontSize: number, maximumLines: number, weight = 600): string[][] {
+  const lines: string[] = []; let line = '';
+  for (const word of text.trim().split(/\s+/).filter(Boolean)) {
+    if (measureNarrativeCaptionLine(word, fontSize, weight) > width) throw new Error('avatar_text_unbreakable_width');
+    if (line && measureNarrativeCaptionLine(`${line} ${word}`, fontSize, weight) > width) { lines.push(line); line = word; }
+    else line = line ? `${line} ${word}` : word;
+  }
+  if (line) lines.push(line);
+  return Array.from({length: Math.max(1, Math.ceil(lines.length / maximumLines))}, (_, i) => lines.slice(i * maximumLines, (i + 1) * maximumLines));
+}
+function measuredSvg(lines: string[], fullText: string, x: number, baseline: number, width: number, fontSize: number, color: string, maximumLines: number, weight = 600): string {
+  const image = renderNarrativeTextOverlay(lines, {width, fontSize, color, maximumLines, weight});
+  return `<g aria-label="${esc(fullText)}"><title>${esc(fullText)}</title><image x="${x}" y="${baseline-image.baselineOffset}" width="${image.width}" height="${image.height}" href="${image.dataUri}"/></g>`;
+}
+function measuredField(text: string, x: number, baseline: number, width: number, fontSize: number, color: string, maximumLines: number, frame: number, duration: number, weight = 600): string {
+  const pages = avatarMeasuredPages(text,width,fontSize,maximumLines,weight);
+  return measuredSvg(pages[Math.min(pages.length-1,Math.floor(frame/duration*pages.length))],text,x,baseline,width,fontSize,color,maximumLines,weight);
+}
+function evidenceLayout(scene: SceneIR, options: AvatarRenderOptions) {
+  const cards=(options.evidenceCards??[]).filter(card=>evidenceCardMatches(card,scene));
+  const fullWidth=scene.characterStates.length===0, width=fullWidth?1660:1030;
+  // Setup/payoff links the complete source index; dedicated evidence shots display exact factual sentences.
+  const index=cards.length>1&&scene.shotType!=='evidence';
+  if(index) {
+    const text=cards.map(card=>`${card.claimId} · ${card.sourceTitle}`).join('\n');
+    const lines=cards.flatMap(card=>avatarMeasuredPages(`${card.claimId} · ${card.sourceTitle}`,width,23,100).flat());
+    const pages=Array.from({length:Math.ceil(lines.length/14)},(_,i)=>({lines:lines.slice(i*14,(i+1)*14),claimIds:cards.map(card=>card.claimId),text}));
+    return {kind:'source-index' as const,width,fullWidth,cards,pages};
+  }
+  const pages=cards.flatMap(card=>{
+    const claim=avatarMeasuredPages(card.text,width,32,7),source=avatarMeasuredPages(`${card.claimId} · ${card.sourceTitle}`,width,20,3);
+    return Array.from({length:Math.max(claim.length,source.length)},(_,i)=>({claimId:card.claimId,claimLines:claim[Math.min(i,claim.length-1)],sourceLines:source[Math.min(i,source.length-1)],text:card.text,sourceTitle:card.sourceTitle,evidenceIds:card.evidenceIds??[]}));
+  });
+  return {kind:'exact-claim-pages' as const,width,fullWidth,cards,pages};
+}
+function computeAvatarTextLayout(scene: SceneIR, options: AvatarRenderOptions) {
+  const evidence=evidenceLayout(scene,options);
+  const pageWeights=evidence.pages.map(page=>Math.max(1,('claimLines' in page?page.claimLines:page.lines).join(' ').split(/\s+/).length));
+  const total=pageWeights.reduce((a,b)=>a+b,0);let prior=0;
+  return {font:NARRATIVE_CAPTION_FONT_RECEIPT,caption:{size:32,weight:600,safeWidth:1690,maximumLines:2},label:{text:scene.label,pages:avatarMeasuredPages(scene.label,1760,40,2,700)},disclosure:{text:scene.disclosure,pages:avatarMeasuredPages(scene.disclosure??'Illustrated scenario — not product UI',scene.characterStates.length?1030:1660,17,1,700)},evidence:{...evidence,pages:evidence.pages.map((page,index)=>{const startFrame=Math.floor(prior/total*scene.durationFrames);prior+=pageWeights[index];return {...page,startFrame,endFrame:index===pageWeights.length-1?scene.durationFrames:Math.floor(prior/total*scene.durationFrames)};}),readingRateLimitWordsPerMinute:300,minimumReadingSeconds:evidence.kind==='exact-claim-pages'?evidence.cards.reduce((n,c)=>n+c.text.trim().split(/\s+/).length,0)/5:0}};
+}
+const textLayoutCache=new Map<string,ReturnType<typeof computeAvatarTextLayout>>();
+export function avatarTextLayout(scene: SceneIR, options: AvatarRenderOptions) {
+ const key=digest({label:scene.label,disclosure:scene.disclosure,durationFrames:scene.durationFrames,shotType:scene.shotType,evidenceRefs:scene.evidenceRefs,characters:scene.characterStates.length,cards:options.evidenceCards??[],font:NARRATIVE_CAPTION_FONT_RECEIPT.sha256});
+ const cached=textLayoutCache.get(key);if(cached)return cached;
+ const result=computeAvatarTextLayout(scene,options);textLayoutCache.set(key,result);
+ if(textLayoutCache.size>256)textLayoutCache.delete(textLayoutCache.keys().next().value!);
+ return result;
+}
+
 function frameSvg(
   scene: SceneIR,
   performances: PerformanceIR[],
@@ -609,7 +658,7 @@ function frameSvg(
       700
     );
   if (options.distribution === 'internal') body += textBlock('INTERNAL', 1640, 74, 15, 25, '#FFFFFF', 1, 700);
-  body += textBlock(scene.label, 78, 183, hybrid ? 68 : 80, 40, ink, 2, 700);
+  body += measuredField(scene.label,78,183,1760,40,ink,2,frame,scene.durationFrames,700);
   const states = scene.characterStates.slice(0, 2);
   states.forEach((state, i) => {
     const definition = kit.characters.find((c) => c.id === state.characterId)!;
@@ -655,9 +704,9 @@ function frameSvg(
     if (demoPng)
       body += `<image x="720" y="295" width="1100" height="505" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,${demoPng.toString('base64')}"/>`;
     else {
-      const cards = (options.evidenceCards ?? []).filter((c) => evidenceCardMatches(c, scene)).slice(0, 3);
+      const layout = avatarTextLayout(scene,options).evidence,cards=layout.cards;
       body += textBlock(
-        cards.length ? 'SUPPORTED EVIDENCE' : 'ILLUSTRATED WORKFLOW',
+        cards.length ? layout.kind==='source-index'?'EVIDENCE INDEX · EXACT CLAIMS FOLLOW':'SUPPORTED EVIDENCE' : 'ILLUSTRATED WORKFLOW',
         cardsOnly ? 125 : 740,
         330,
         48,
@@ -666,29 +715,15 @@ function frameSvg(
         1,
         700
       );
-      if (cards.length)
-        cards.forEach((card, i) => {
-          body +=
-            textBlock(
-              card.text,
-              cardsOnly ? 130 : 745,
-              405 + i * 145,
-              cardsOnly ? 92 : 62,
-              cardsOnly ? 32 : 28,
-              ink,
-              3,
-              600
-            ) +
-            textBlock(
-              `${card.claimId} · ${card.sourceTitle}`,
-              cardsOnly ? 130 : 745,
-              500 + i * 145,
-              cardsOnly ? 126 : 84,
-              cardsOnly ? 19 : 17,
-              theme.palette?.muted ?? '#536B7C',
-              1
-            );
-        });
+      if (cards.length) {
+        const schedule=avatarTextLayout(scene,options).evidence.pages;
+        const pageIndex=Math.max(0,schedule.findIndex(page=>frame>=page.startFrame&&frame<page.endFrame));
+        const x=cardsOnly?130:745;
+        const page=layout.pages[pageIndex];
+        if('lines' in page)body+=measuredSvg(page.lines,page.text,x,385,layout.width,23,ink,14);
+        else body+=measuredSvg(page.claimLines,page.text,x,405,layout.width,32,ink,7)+measuredSvg(page.sourceLines,`${page.claimId} · ${page.sourceTitle}`,x,735,layout.width,20,theme.palette?.muted??'#536B7C',3);
+        body+=measuredSvg([`${pageIndex+1} / ${layout.pages.length} · ${cards.length} supported claim${cards.length===1?'':'s'}`],'Evidence page counter',x,820,layout.width,18,blue,1);
+      }
       else
         body +=
           '<g fill="none" stroke="#0077B3" stroke-width="6"><rect x="775" y="440" width="235" height="170" rx="25"/><path d="M1025 525h85m-20-20 20 20-20 20"/><rect x="1130" y="440" width="235" height="170" rx="25"/><path d="M1385 525h85m-20-20 20 20-20 20"/><rect x="1490" y="440" width="235" height="170" rx="25"/></g>' +
@@ -696,19 +731,19 @@ function frameSvg(
           textBlock('Review', 1185, 540, 16, 29, ink, 1, 700) +
           textBlock('Receipt', 1540, 540, 16, 29, ink, 1, 700);
     }
-    body += textBlock(disclosure, cardsOnly ? 130 : 745, 849, cardsOnly ? 130 : 85, 20, blue, 1, 700);
+    body += measuredField(disclosure,cardsOnly?130:745,855,cardsOnly?1660:1030,17,blue,1,frame,scene.durationFrames,700);
   } else if (fullDemo)
     body +=
       `<rect x="180" y="255" width="1560" height="625" rx="24" fill="${panel}" stroke="${theme.palette?.line ?? '#CBDCE9'}" stroke-width="3"/><image x="195" y="268" width="1530" height="595" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,${demoPng!.toString('base64')}"/>` +
       textBlock(disclosure, 190, 918, 100, 22, blue, 1, 700);
-  else body += textBlock(disclosure, 78, 1033, 130, 21, ink, 1, 600);
+  else body += measuredField(disclosure,78,1033,1760,21,ink,1,frame,scene.durationFrames);
   if (!hybrid && scene.evidenceRefs.length)
-    body += textBlock(`Source refs: ${scene.evidenceRefs.slice(0, 5).join(' · ')}`, 78, 1058, 170, 15, ink, 1);
+    body += measuredField(`Source refs: ${scene.evidenceRefs.join(' · ')}`,78,1058,1760,15,ink,1,frame,scene.durationFrames);
   const caption = active?.text ? avatarCaptionCues(active).find(cue => globalFrame >= cue.startFrame && globalFrame < cue.endFrame)?.text ?? '' : '';
   if (caption)
     body +=
       `<rect x="80" y="${hybrid || fullDemo || evidenceBoard ? 938 : 875}" width="1760" height="120" rx="20" fill="#071C33" opacity=".96"/>` +
-      textBlock(caption, 115, hybrid || fullDemo || evidenceBoard ? 985 : 922, 100, 32, '#FFFFFF', 2, 600);
+      `<g aria-label="${esc(caption)}"><title>${esc(caption)}</title><image x="115" y="${(hybrid||fullDemo||evidenceBoard?985:922)-32}" width="1690" height="${renderNarrativeCaptionOverlay(caption).height}" href="${renderNarrativeCaptionOverlay(caption).dataUri}"/></g>`;
   body += `<rect x="0" y="1070" width="${(1920 * (frame + 1)) / scene.durationFrames}" height="10" fill="${blue}"/>`;
   return svgRoot(body, options.width ?? 1920, options.height ?? 1080);
 }
@@ -735,7 +770,7 @@ function normalizedDemos(options: AvatarRenderOptions): LocalDemoAsset[] {
             freezeHoldFrames: input.freezeHoldFrames,
             cropKeyframes: input.cropKeyframes,
             callouts: input.callouts,
-            sourceKind: 'recorded-demo'
+            sourceKind: input.sourceKind ?? 'recorded-demo'
           }
         : clone(input);
     if (!path.isAbsolute(demo.sourcePath) && !options.projectRoot)
@@ -884,6 +919,9 @@ export async function renderAvatarScene(
   options: AvatarRenderOptions
 ): Promise<AvatarSceneRender> {
   validateTiming(scene, performances, options.fps);
+  const textLayout=avatarTextLayout(scene,options);
+  if(scene.shotType==='evidence'&&textLayout.evidence.minimumReadingSeconds>scene.durationFrames/options.fps+.05)
+    throw new Error(`avatar_evidence_reading_budget: ${scene.sceneId} needs at least ${Math.ceil(textLayout.evidence.minimumReadingSeconds*options.fps)} frames for exact claim text`);
   if (
     scene.shotType === 'evidence' &&
     !scene.demoClipRef &&
@@ -912,6 +950,8 @@ export async function renderAvatarScene(
   const dependencyDigest = digest({
     adapter: AVATAR_ADAPTER_VERSION,
     engineSha256,
+    textEngineSha256: sha256(readFileSync(new URL('./narrative-caption-font.ts',import.meta.url))),
+    bundledTextFont: NARRATIVE_CAPTION_FONT_RECEIPT,
     scene: localScene,
     performances: localPerformances,
     mouthTimings: [...mouthTimings].map(([utteranceId, entry]) => ({
@@ -1056,7 +1096,8 @@ export async function renderAvatarScene(
     path.join(cache, 'frame-hashes.json'),
     json({ hashes: frameHashes, frameCount: frameHashes.length, preserved: options.preserveFrames === true })
   );
-  const fileNames = ['scene.mkv', 'poster.png', 'poster.svg', 'contact-sheet.png', 'captions.vtt', 'frame-hashes.json'];
+  await writeFile(path.join(cache,'text-layout.json'),json(avatarTextLayout(scene,options)));
+  const fileNames = ['scene.mkv', 'poster.png', 'poster.svg', 'contact-sheet.png', 'captions.vtt', 'frame-hashes.json', 'text-layout.json'];
   const files = await Promise.all(
     fileNames.map(async (file) => ({ path: file, sha256: await sha256File(path.join(cache, file)) }))
   );
@@ -1199,6 +1240,7 @@ export async function renderAvatarTimeline(
         evidenceRefs: s.evidenceRefs,
         demoClipRef: s.demoClipRef,
         disclosure: s.disclosure
+        ,textLayout: avatarTextLayout(s,input)
       })),
       performances: performances.map((p) => ({
         utteranceId: p.utteranceId,

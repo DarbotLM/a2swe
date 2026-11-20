@@ -4,6 +4,7 @@ import path from 'node:path';
 import {digest,sha256File,safeRelativePath} from './canonical.ts';
 import {probeMedia} from './media-analysis.ts';
 import type {NarrativeAsset} from './bob-narrative.ts';
+import {canonicalNarrativePath,containedNarrativePath,narrativePathInside} from './narrative-paths.ts';
 
 export interface NarrativeMusicSettings {assetId:string;gainDb?:number}
 const ffmpeg=()=>process.env.FFMPEG_PATH??'ffmpeg';
@@ -22,6 +23,7 @@ async function measured(file:string) {
 /** Local resampling + inverse tempo shift. This does not claim formant preservation or provider acting controls. */
 export async function applyNarrativePitch(inputWav:string,outWav:string,pitchSemitones:number,options:{startSeconds?:number;endSeconds?:number}={}) {
   if(!Number.isFinite(pitchSemitones)||Math.abs(pitchSemitones)>6)throw new Error('narrative_pitch_outside_supported_range');
+  inputWav=await realpath(inputWav);outWav=await canonicalNarrativePath(outWav);
   const input=await wavInfo(inputWav),start=options.startSeconds??0,end=options.endSeconds??input.durationSeconds;
   if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<=start||end>input.durationSeconds+.001)throw new Error('invalid_narrative_pitch_trim');
   await mkdir(path.dirname(outWav),{recursive:true});const sourceSha256=await sha256File(inputWav),durationFrames=Math.round((end-start)*48000);
@@ -37,6 +39,7 @@ export async function applyNarrativePitch(inputWav:string,outWav:string,pitchSem
 }
 export async function applyNarrativeTempo(inputWav:string,outWav:string,pace:number) {
   if(!Number.isFinite(pace)||pace<.5||pace>2)throw new Error('narrative_tempo_outside_supported_range');
+  inputWav=await realpath(inputWav);outWav=await canonicalNarrativePath(outWav);
   const input=await wavInfo(inputWav),durationFrames=Math.round(input.durationSeconds/pace*48000);await mkdir(path.dirname(outWav),{recursive:true});
   if(pace===1){if(path.resolve(inputWav)!==path.resolve(outWav))await copyFile(inputWav,outWav);}
   else{if(path.resolve(inputWav)===path.resolve(outWav))throw new Error('tempo_input_output_must_differ');media(['-hide_banner','-loglevel','error','-y','-i',inputWav,'-af',`atempo=${pace},aresample=48000,apad,atrim=end_sample=${durationFrames}`,'-ar','48000','-ac','2','-c:a','pcm_s16le',outWav]);}
@@ -54,8 +57,10 @@ export async function mixNarrativeMusic(narrationWav:string,musicAsset:Narrative
   const root=await realpath(options.projectRoot),music=await realpath(path.join(root,musicAsset.path)),relative=path.relative(root,music);
   if(relative.startsWith('..')||path.isAbsolute(relative))throw new Error('narrative_music_outside_project');
   if(await sha256File(music)!==musicAsset.sha256)throw new Error('narrative_music_digest_mismatch');
-  const output=path.resolve(outWav),outputRelative=path.relative(root,output);if(outputRelative.startsWith('..')||path.isAbsolute(outputRelative))throw new Error('narrative_music_output_outside_project');
-  if(path.resolve(narrationWav)===output||music===output)throw new Error('narrative_mix_input_output_must_differ');
+  const output=await containedNarrativePath(root,outWav,'narrative_music_output_outside_project');outWav=output;
+  narrationWav=await realpath(narrationWav);if(!narrativePathInside(root,narrationWav))throw new Error('narrative_narration_outside_project');
+  const receiptPath=await containedNarrativePath(root,outWav+'.mix.json','narrative_music_output_link_outside_project');
+  if(narrationWav===output||music===output)throw new Error('narrative_mix_input_output_must_differ');
   const info=await wavInfo(narrationWav),durationSeconds=info.durationSeconds;const voiceProbe=probeMedia(narrationWav),musicProbe=probeMedia(music);if(!voiceProbe.audio||!musicProbe.audio)throw new Error('narrative_mix_audio_stream_missing');
   await mkdir(path.dirname(outWav),{recursive:true});const outputParent=await realpath(path.dirname(outWav));if(path.relative(root,outputParent).startsWith('..')||path.isAbsolute(path.relative(root,outputParent)))throw new Error('narrative_music_output_link_outside_project');
   const filter=`[0:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[voice][side];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=${gainDb}dB,atrim=duration=${durationSeconds},asetpts=PTS-STARTPTS,afade=t=in:d=0.1,afade=t=out:st=${Math.max(0,durationSeconds-.2)}:d=0.2[bed];[bed][side]sidechaincompress=threshold=0.015625:ratio=8:attack=15:release=250:makeup=1[ducked];[voice][ducked]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,loudnorm=I=-16:TP=-2:LRA=11,aresample=48000,apad,atrim=end_sample=${Math.round(durationSeconds*48000)}[out]`;
@@ -63,7 +68,7 @@ export async function mixNarrativeMusic(narrationWav:string,musicAsset:Narrative
   let loudness=await measured(outWav);
   const measuredGainCorrectionsDb:number[]=[];
   for(let pass=0;pass<3&&Number.isFinite(loudness.integratedLufs)&&(Math.abs(loudness.integratedLufs+16)>.35||loudness.truePeakDbtp>-1.5);pass++){
-    const gain=-16-loudness.integratedLufs,temporary=outWav+`.master-${pass}.wav`;
+    const gain=-16-loudness.integratedLufs,temporary=await containedNarrativePath(root,outWav+`.master-${pass}.wav`,'narrative_music_output_link_outside_project');
     media(['-hide_banner','-loglevel','error','-y','-i',outWav,'-af',`volume=${gain}dB,aresample=192000,alimiter=limit=0.7943282347:level=false:latency=true,aresample=48000,apad,atrim=end_sample=${Math.round(durationSeconds*48000)}`,'-ar','48000','-ac','2','-c:a','pcm_s16le',temporary]);
     await copyFile(temporary,outWav);await rm(temporary);measuredGainCorrectionsDb.push(gain);loudness=await measured(outWav);
   }
@@ -73,5 +78,5 @@ export async function mixNarrativeMusic(narrationWav:string,musicAsset:Narrative
     musicSha256:musicAsset.sha256,narrationSha256:await sha256File(narrationWav),gainDb,looped:true,
     ducking:{sidechain:'narration',threshold:.015625,ratio:8,attackMilliseconds:15,releaseMilliseconds:250},
     mastering:{targetLufs:-16,truePeakCeilingDbtp:-2,measuredGainCorrectionsDb,...loudness},durationSeconds,sampleRate:48000,channels:2,outputSha256:await sha256File(outWav),configDigest:digest({musicAssetId:musicAsset.assetId,musicSha256:musicAsset.sha256,gainDb,filter})};
-  await writeFile(outWav+'.mix.json',JSON.stringify(receipt,null,2)+'\n');return receipt;
+  await writeFile(receiptPath,JSON.stringify(receipt,null,2)+'\n');return receipt;
 }

@@ -46,14 +46,19 @@ test('every revision render is indexed and the current and previous revisions ar
   });
   const sources = manifests.flatMap(({project, folder, manifest}) => manifest.outputs.filter((output) => output.role === 'video')
     .map((output) => `projects/${project}/renders/${folder}/${output.path}`));
-  assert.ok(videos.length > 0);
+  if (catalog.projects.length) assert.ok(videos.length > 0);
+  else {
+    assert.equal(videos.length, 0, 'a source distribution with no public projects must publish no movies');
+    assert.equal(manifests.length, 0);
+  }
   assert.deepEqual(videos.map((v) => v.source).sort(), sources.sort());
   for (const project of catalog.projects) {
     const published = new Set(project.revisions.filter((video) => video.movie).map((video) => video.revisionTitle));
     assert.ok(published.size <= 2, `${project.id} publishes more than the current and previous revisions`);
     if (project.revisions.length) assert.ok(project.revisions.some((video) => video.latest && video.movie));
   }
-  assert.deepEqual(walk(path.join(docs, 'static', 'library', 'videos')).sort(),
+  const publishedMovies = path.join(docs, 'static', 'library', 'videos');
+  assert.deepEqual(existsSync(publishedMovies) ? walk(publishedMovies).sort() : [],
     videos.filter((v) => v.movie).map((v) => path.join(docs, 'static', v.movie)).sort());
   assert.equal(new Set(videos.map((v) => v.id)).size, videos.length);
   for (const video of videos) {
@@ -74,9 +79,11 @@ test('all skills, including nested Office skills, have source-backed template en
   assert.deepEqual(actual, entries.map((f) => path.relative(root, f).split(path.sep).join('/')).sort());
   assert.equal(new Set(catalog.templates.map((t) => t.id)).size, catalog.templates.length);
   for (const entry of catalog.templates) assert.equal(sha(readFileSync(path.join(root, entry.source))), entry.digest);
-  for (const category of ['Agents', 'Graphics', 'Layouts', 'Storylines', 'Projects', 'Skills', 'Plugins']) {
+  for (const category of ['Agents', 'Graphics', 'Layouts', 'Projects', 'Skills', 'Plugins', ...(catalog.projects.length ? ['Storylines'] : [])]) {
     assert.ok(catalog.templates.some((t) => t.category === category), `Missing category: ${category}`);
   }
+  if (!catalog.projects.length) assert.equal(catalog.templates.filter((entry) => entry.source.startsWith('projects/')).length, 0,
+    'empty source archives must not retain project-derived catalog entries');
 });
 test('feedback round-trip remains local and unadjudicated', () => {
   const record = sample();

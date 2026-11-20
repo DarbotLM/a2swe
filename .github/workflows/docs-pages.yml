@@ -1,4 +1,4 @@
-name: Deploy documentation to GitHub Pages
+name: Validate documentation and deploy configured Pages
 
 on:
   push:
@@ -28,6 +28,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      pages_enabled: ${{ steps.pages_probe.outputs.enabled }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -49,11 +51,52 @@ jobs:
       - name: Build documentation
         working-directory: docs
         run: npm run build
+      # Validation and a downloadable build are required even without a Pages
+      # entitlement/site. This artifact never publishes a website.
+      - name: Upload built documentation
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentation-site
+          path: docs/build
+          if-no-files-found: error
+      # An absent private-repository site is explicitly optional. Any configured
+      # site, public-repository error, auth/rate-limit or server failure stays hard.
+      # Set repository variable A2SWE_PAGES_REQUIRED=true to require a site even
+      # in a private repository. This workflow never creates/enables a Pages site.
+      - name: Check existing Pages deployment availability
+        id: pages_probe
+        uses: actions/github-script@v7
+        env:
+          PAGES_REQUIRED: ${{ vars.A2SWE_PAGES_REQUIRED }}
+        with:
+          script: |
+            const requiredValue = (process.env.PAGES_REQUIRED || '').trim().toLowerCase();
+            if (!['', 'true', 'false'].includes(requiredValue)) {
+              throw new Error('A2SWE_PAGES_REQUIRED must be true or false.');
+            }
+            const required = requiredValue === 'true';
+            try {
+              await github.rest.repos.getPages(context.repo);
+              core.setOutput('enabled', 'true');
+            } catch (error) {
+              if (error.status !== 404 || required) throw error;
+              const {data: repository} = await github.rest.repos.get(context.repo);
+              if (repository.private !== true || repository.has_pages !== false) throw error;
+              core.setOutput('enabled', 'false');
+              const reason = 'Documentation validation and build artifact succeeded. Pages deployment is optional because this private repository has no configured Pages site. No site or visibility setting was changed. To require deployment, configure an Actions Pages site separately and set A2SWE_PAGES_REQUIRED=true.';
+              core.info(reason);
+              await core.summary.addHeading('Documentation built; Pages not configured').addRaw(reason).write();
+            }
       - uses: actions/configure-pages@v5
+        if: steps.pages_probe.outputs.enabled == 'true'
+        with:
+          enablement: false
       - uses: actions/upload-pages-artifact@v3
+        if: steps.pages_probe.outputs.enabled == 'true'
         with:
           path: docs/build
   deploy:
+    if: needs.build.outputs.pages_enabled == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

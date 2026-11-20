@@ -39,6 +39,7 @@ does not satisfy the pinned model requirement.
 ```powershell
 # Full toolbox run: declared dependency downloads, gates, native build,
 # package, install, workspace registration, launch and verification.
+$env:npm_config_registry = 'https://registry.npmjs.org/'
 pwsh -File .\scripts\toolbox.ps1 -NoUprev -SkipDocs `
   -KokoroOnnxModel 'D:\Models\kokoro-v1.0.onnx'
 ```
@@ -142,3 +143,6 @@ without supplied footage the new treatments use disclosed illustrations.
 
 The source archive carries the repository notices. Account access, third-party
 model/media files and signing certificates remain separately provisioned inputs.
+The core regression suite generates its synthetic episode media in temporary
+directories. Its small producer/composition source fixtures live under
+`tests/fixtures`; no archived user project is required for those checks.
