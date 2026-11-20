@@ -134,7 +134,7 @@ export async function produceAvatarProject(
   for (const performance of job.performances)
     if (performance.phonemeTimingRef)
       performance.phonemeTimingRef = await inside(project, performance.phonemeTimingRef);
-  const runtimeModules = ['avatar-workflow.ts','avatar-production.ts','narrative-speech.ts','narrative-audio-mix.ts','narrative-paths.ts','narrative-video-qc.ts','narrative-caption-font.ts',...(job.settings.speech?.provider === 'azure-speech' ? ['azure-narrative-speech.ts'] : [])];
+  const runtimeModules = ['avatar-workflow.ts','avatar-production.ts','narrative-speech.ts','narrative-audio-mix.ts','narrative-paths.ts','narrative-video-qc.ts','narrative-caption-font.ts',...(job.settings.characterPackId === 'claims-conversation-v1' ? ['avatar-claims-art.ts','narrative-performance.ts'] : []),...(job.settings.speech?.provider === 'azure-speech' ? ['azure-narrative-speech.ts'] : [])];
   const runtimeCode = await Promise.all(runtimeModules.map(async module => ({module:`packages/core/src/${module}`,sha256:await sha256File(fileURLToPath(new URL(module,import.meta.url)))})));
   runtimeCode.push({module:NARRATIVE_CAPTION_FONT_RECEIPT.path,sha256:NARRATIVE_CAPTION_FONT_RECEIPT.sha256});
   const plan = {
@@ -197,7 +197,7 @@ export async function produceAvatarProject(
       style: 'Authored Avatar performance',
       pronunciations: job.settings.pronunciations,
       externalTransfer: false
-    });
+    }, {conversation:job.settings.characterPackId === 'claims-conversation-v1'});
     scenes = soundtrack.scenes;
     performances = soundtrack.performances;
     audio = soundtrack.audio;

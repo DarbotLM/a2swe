@@ -118,7 +118,7 @@ export class MediaReviewService {
     const excluded = /\/(qc\/revisions|qc\/releases|node_modules|build_production|qc\/analysis\/[^/]+\/[^/]+\/(frames|chunks)|outputs\/remotion\/public|public\/assets)\//;
     const rank = (file: string) => {
       const origin=labelFor(file)?.origin,relative=toRepoRelative(this.workspace,file);
-      return origin==='narrative'?0:origin==='revision'?1:origin==='legacy-render'||relative.includes('/renders/')?2:relative.includes('/release/')?3:4;
+      return origin==='narrative'?0:origin==='native'?0.5:origin==='revision'?1:origin==='legacy-render'||relative.includes('/renders/')?2:relative.includes('/release/')?3:4;
     };
     for (const file of files.sort((a, b) => rank(a) - rank(b) || b.localeCompare(a))) {
       if (!metadata.has(file) && excluded.test(`/${toRepoRelative(this.workspace, file)}`)) continue;
@@ -132,7 +132,7 @@ export class MediaReviewService {
       if (kind === 'video') {
         const sameSize = videosBySize.get(info.size) ?? [];
         const origin=labelFor(file)?.origin;
-        if (sameSize.length && origin!=='narrative' && origin!=='revision') {
+        if (sameSize.length && origin!=='narrative' && origin!=='native' && origin!=='revision') {
           const digest = await sha256File(file);
           if ((await Promise.all(sameSize.map(sha256File))).includes(digest)) continue;
         }
@@ -169,6 +169,31 @@ export class MediaReviewService {
     const id = this.registerAsset(absolutePath, 'video/mp4');
     this.wikiAssets.set(absolutePath, id);
     return id;
+  }
+
+  async videoContexts(projectId:string) {
+    await this.start();
+    const {readProjectVideoContexts}=await import('./video-context.ts');
+    const result=await readProjectVideoContexts(this.workspace,projectId),root=await projectRoot(this.workspace,projectId),viewBase=`${this.baseUrl}/view/${this.readGrant}`;
+    for(const context of result.contexts){
+      const {readDesignReview}=await import('./video-design-review.ts');
+      context.review=await readDesignReview(root,context);
+      context.cardUrl=(await this.library.videoContextFile(projectId,context.artifacts.card,viewBase).catch(()=>undefined))?.url;
+      context.manifestUrl=(await this.library.videoContextFile(projectId,context.artifacts.manifest,viewBase).catch(()=>undefined))?.url;
+      if(context.thumbnail){try{const file=await safePath(root,context.thumbnail.path,{mustExist:true});if(await sha256File(file)===context.thumbnail.sha256)context.thumbnail.previewUrl=(await this.library.videoContextFile(projectId,context.thumbnail.path,viewBase)).url;}catch{context.coverage.status='partial';}}
+      for(const frame of context.frames){
+        try{const file=await safePath(root,frame.path,{mustExist:true});
+          if(await sha256File(file)!==frame.sha256){frame.yumlog.verified=false;frame.yumlog.issue='Current image no longer matches its evidence receipt';context.coverage.status='partial';continue;}
+          frame.previewUrl=(await this.library.videoContextFile(projectId,frame.path,viewBase)).url;
+        }catch{context.coverage.status='partial';}
+      }
+      if(context.source.path&&/\.(?:mp4|webm|mov)$/i.test(context.source.path)){
+        try{const file=await safePath(root,context.source.path,{mustExist:true});
+          if(await sha256File(file)===context.source.sha256)context.source.previewUrl=`${viewBase}/media/${this.registerAsset(file,mediaType(file))}`;
+        }catch{context.coverage.status='partial';}
+      }
+    }
+    return result;
   }
 
   async narrativeReview(projectId: string) {
@@ -714,6 +739,8 @@ export class MediaReviewService {
   private async findSubtitleTrack(projectId: string | undefined, nearFile: string): Promise<{ path?: string; cues: ReviewSubtitleCue[] }> {
     const explicit=this.scopedCaptions.get(nearFile);
     if(explicit&&await exists(explicit))return {path:explicit,cues:await this.parseSubtitleFile(explicit)};
+    const native=await this.nativeRunForFile(projectId,nearFile);
+    if(native!==undefined)return native?.captions?{path:native.captions,cues:await this.parseSubtitleFile(native.captions)}:{cues:[]};
     const remotionRoot = await this.findRemotionRoot(nearFile);
     if (remotionRoot) {
       const timeline = path.join(remotionRoot, 'timeline.json');
@@ -822,6 +849,8 @@ export class MediaReviewService {
   }
 
   private async findQcReceipts(projectId: string | undefined, nearFile: string): Promise<Array<{ kind: string; path: string; summary?: string }>> {
+    const native=await this.nativeRunForFile(projectId,nearFile);
+    if(native!==undefined)return native?native.files.filter(file=>file.relative.endsWith('.json')).map(file=>({kind:path.basename(file.relative,'.json'),path:toRepoRelative(this.workspace,file.absolute),summary:'Native production receipt · editorial review required'})):[];
     const roots = await this.reviewRoots(projectId ?? projectIdFromPath(this.workspace, nearFile));
     const receipts: Array<{ kind: string; path: string; summary?: string }> = [];
     for (const root of roots) {
@@ -835,6 +864,15 @@ export class MediaReviewService {
       }
     }
     return receipts;
+  }
+
+  private async nativeRunForFile(projectId:string|undefined,file:string) {
+    const id=projectId??projectIdFromPath(this.workspace,file);
+    if(!id)return undefined;
+    const relative=path.relative(path.join(this.workspace,'projects',id),file).replaceAll('\\','/');
+    if(!/^qc\/native-production\//.test(relative))return undefined;
+    const {readNativeProductionRuns}=await import('./native-production-library.ts');
+    return (await readNativeProductionRuns(this.workspace,id)).find(run=>run.files.some(artifact=>artifact.absolute===file))??null;
   }
 
   private async parseSubtitleFile(file: string): Promise<ReviewSubtitleCue[]> {

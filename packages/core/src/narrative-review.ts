@@ -5,6 +5,7 @@ import { mkdir, open, readFile, readdir, realpath, rename, stat, writeFile } fro
 import path from 'node:path';
 import { digest, safeRelativePath, sha256File } from './canonical.ts';
 import { readExplicitProjectAudience } from './audience-perspective.ts';
+import { containedNarrativePath } from './narrative-paths.ts';
 import type { ProjectAudienceSettings } from './audience-types.ts';
 import type { NarrativeVariantId } from './bob-narrative.ts';
 
@@ -167,21 +168,34 @@ export async function readNarrativeReview(project: string): Promise<NarrativeRev
   const staleAudience =
     snapshot &&
     digest((await readExplicitProjectAudience(project)) ?? null) !== digest(snapshot.audiencePerspective ?? null);
-  const variants = staleAudience
+  let staleStory = false;
+  let storyIssue = 'Authored dialogue changed. Render this treatment to use the current script.';
+  try {
+    const storyPath = await containedNarrativePath(project, path.join(project,'narrative','authored-story.json'), 'authored_story_outside_project');
+    const [currentStory, compiledStory] = await Promise.all([
+      optionalJson(storyPath), optionalJson(path.join(project,'narrative','runs',index.runId,'authored-story.json'))
+    ]);
+    staleStory = digest(currentStory ?? null) !== digest(compiledStory ?? null);
+  } catch (error) {
+    staleStory = true;
+    storyIssue = 'Unable to verify authored dialogue: ' + (error as Error).message;
+  }
+  const stale = staleAudience || staleStory;
+  const variants = stale
     ? index.variants.map((row) =>
         row.id === 'classic'
           ? row
           : {
               ...row,
               status: 'failed' as const,
-              issue:
+              issue: staleStory ? storyIssue :
                 'Audience perspective changed; regenerate this narrative treatment from the current project overlay.'
             }
       )
     : index.variants;
   return {
     ...index,
-    status: staleAudience ? 'partial' : index.status,
+    status: stale ? 'partial' : index.status,
     variants,
     decisions: decisions.sort(
       (a, b) => a.timestamp.localeCompare(b.timestamp) || a.decisionId.localeCompare(b.decisionId)

@@ -312,6 +312,19 @@ function ProjectOutputs({ projectId }: { projectId: string }) {
   const [format, setFormat] = useState('');
   const [selectedPath, setSelectedPath] = useState('');
   const requestRefresh = useRef<() => void>(() => {});
+  const [producing,setProducing]=useState(false);
+  const [productionResult,setProductionResult]=useState('');
+  async function buildWindowsOutputs() {
+    if (producing || !projectId) return;
+    setProducing(true);setProductionResult('Building Windows outputs…');
+    try {
+      const result=await bridgeRequest<{projectId:string;primaryFormats:string[];cached:boolean}>('native.project.produce',{projectId});
+      if (result.projectId !== projectId) throw new Error('Unexpected production project');
+      setProductionResult(`${result.primaryFormats.length} Windows formats ${result.cached ? 'verified' : 'built'}.`);
+      requestRefresh.current();
+    } catch(reason){setProductionResult(reason instanceof Error ? reason.message : String(reason));}
+    finally{setProducing(false);}
+  }
   useEffect(() => {
     if (!projectId || !isNative) return;
     let active = true;
@@ -350,6 +363,9 @@ function ProjectOutputs({ projectId }: { projectId: string }) {
   return (
     <section aria-label="Project outputs" className="project-outputs">
       <div className="output-toolbar">
+        <button className="secondary-button" disabled={!isNative || !projectId || producing} onClick={() => void buildWindowsOutputs()}>
+          {producing ? 'Building…' : 'Build Windows outputs'}
+        </button>
         <p>
           {items &&
             `${visible?.length}${selectedFormat ? ` of ${items.length}` : ''} ${items.length === 1 ? 'file' : 'files'}`}
@@ -383,6 +399,7 @@ function ProjectOutputs({ projectId }: { projectId: string }) {
           {error}
         </p>
       )}
+      {productionResult && <p role="status">{productionResult}</p>}
       {!projectId ? (
         <p className="output-empty" role="status">
           Select a project to view its outputs.

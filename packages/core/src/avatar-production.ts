@@ -8,6 +8,7 @@ import sharp from 'sharp';
 import {measureNarrativeCaptionLine, renderNarrativeCaptionOverlay, renderNarrativeTextOverlay, NARRATIVE_CAPTION_FONT_RECEIPT} from './narrative-caption-font.ts';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { digest, sha256, sha256File } from './canonical.ts';
+import {CLAIMS_CHARACTER_PACK,CLAIMS_ART_VERSION,claimsCharacterSvg,claimsCharacterSideSvg,claimsActorPanels} from './avatar-claims-art.ts';
 import type { RenderTheme } from './contracts.ts';
 import type { SceneIR, PerformanceIR, DemoClip } from './bob-narrative.ts';
 
@@ -185,9 +186,10 @@ function textBlock(
 /** All drawings are original normalized cutout geometry. No third-party character or product UI is used. */
 export function avatarCharacterSvg(
   character: AvatarCharacter,
-  state: { pose?: Pose; expression?: Expression; wardrobeLabel?: string; mouth?: Mouth; blink?: boolean },
+  state: { pose?: Pose; expression?: Expression; wardrobeLabel?: string; mouth?: Mouth; blink?: boolean;artStyle?:'claims';headTilt?:number;speaking?:boolean },
   transform = ''
 ): string {
+  if(state.artStyle==='claims')return claimsCharacterSvg(character,state,transform);
   const pose = state.pose ?? 'neutral',
     expression = state.expression ?? 'neutral',
     mouth = state.mouth ?? 'rest';
@@ -246,6 +248,8 @@ export async function buildAvatarKit(
   const directory = path.resolve(outputRoot),
     packId = safe(options.packId ?? AVATAR_PACK_ID),
     cast = clone(options.characters ?? characters);
+  const claimsStyle=packId===CLAIMS_CHARACTER_PACK;
+  if(claimsStyle)for(const character of cast){if(character.id==='rae')Object.assign(character,{skin:'#B87858',hair:'#253746',costume:'#087F8C',accent:'#B2E3DA',glasses:false});else Object.assign(character,{skin:'#E2B89D',hair:'#493F58',costume:'#393C70',accent:'#B9B6DF',glasses:true});}
   if (
     cast.length !== 2 ||
     new Set(cast.map((c) => c.id)).size !== 2 ||
@@ -260,7 +264,9 @@ export async function buildAvatarKit(
       character.role =
         settings.role === 'lead' ? 'Team lead' : settings.role === 'guide' ? 'Platform guide' : settings.role;
     }
+    if(claimsStyle)character.role=character.id==='rae'?'Claimant':'Claims adjuster';
   }
+  const drawCharacter=(character:AvatarCharacter,state:Parameters<typeof avatarCharacterSvg>[1]={},transform='')=>avatarCharacterSvg(character,{...state,...(claimsStyle?{artStyle:'claims' as const}:{})},transform);
   await mkdir(directory, { recursive: true });
   const files: { path: string; sha256: string }[] = [];
   const put = async (file: string, data: string | Buffer) => {
@@ -270,7 +276,7 @@ export async function buildAvatarKit(
   };
   const rig = {
     schemaVersion: '1.0.0',
-    rigVersion: AVATAR_ADAPTER_VERSION,
+    rigVersion: claimsStyle?CLAIMS_ART_VERSION:AVATAR_ADAPTER_VERSION,
     normalizedCanvas: [360, 640],
     anchors: {
       head: [181, 123],
@@ -298,15 +304,15 @@ export async function buildAvatarKit(
   await put('rig.json', json(rig));
   for (const c of cast) {
     await put(`characters/${c.id}/definition.json`, json(c));
-    await put(`characters/${c.id}/front.svg`, svgRoot(avatarCharacterSvg(c, {}, 'translate(650 90) scale(1.4)')));
-    await put(`characters/${c.id}/side.svg`, svgRoot(sideProfile(c)));
+    await put(`characters/${c.id}/front.svg`, svgRoot(drawCharacter(c, {}, 'translate(650 90) scale(1.4)')));
+    await put(`characters/${c.id}/side.svg`, svgRoot(claimsStyle?claimsCharacterSideSvg(c):sideProfile(c)));
     await put(
       `characters/${c.id}/poses.svg`,
       svgRoot(
         ['neutral', 'present', 'think', 'point', 'listen']
           .map(
             (pose, i) =>
-              avatarCharacterSvg(c, { pose: pose as Pose }, `translate(${i * 370} 190) scale(.9)`) +
+              drawCharacter(c, { pose: pose as Pose }, `translate(${i * 370} 190) scale(.9)`) +
               textBlock(pose, i * 370 + 110, 850, 20, 28, '#153C5C')
           )
           .join('')
@@ -318,7 +324,7 @@ export async function buildAvatarKit(
         ['neutral', 'curious', 'concerned', 'pleased']
           .map(
             (expression, i) =>
-              avatarCharacterSvg(c, { expression: expression as Expression }, `translate(${i * 465 + 10} 180)`) +
+              drawCharacter(c, { expression: expression as Expression }, `translate(${i * 465 + 10} 180)`) +
               textBlock(expression, i * 465 + 110, 850, 20, 28, '#153C5C')
           )
           .join('')
@@ -330,7 +336,7 @@ export async function buildAvatarKit(
         mouthOrder
           .map(
             (mouth, i) =>
-              avatarCharacterSvg(c, { mouth }, `translate(${i * 316} 220) scale(.8)`) +
+              drawCharacter(c, { mouth }, `translate(${i * 316} 220) scale(.8)`) +
               textBlock(mouth, i * 316 + 100, 850, 12, 28, '#153C5C')
           )
           .join('')
@@ -354,7 +360,7 @@ export async function buildAvatarKit(
   );
   await put(
     'character-bible.md',
-    '# Rae & Quinn — original office cast\n\nRae is the inquisitive team lead; Quinn is the practical platform guide. Their clothing labels identify roles, not brands. Preserve face, body, skin, hair and wardrobe geometry across shots. Expressions change eyebrows, eyes and mouth only. Arm poses use fixed shoulder/elbow/hand paths within the documented reach. Side views are editable stylized profiles, not anatomical claims.\n\nNo third-party likenesses, trademarks, proprietary Bob, Clippy or CAT assets are included.\n'
+    claimsStyle?`# ${cast.map(character=>character.name).join(' & ')} — original claims conversation\n\n${cast[0].name} is the claimant and ${cast[1].name} is the accountable human adjuster. This is original editorial character art with plain role badges, not a real spokesperson or brand uniform. Speaker gestures never mirror onto the listener. Restrained nods and asynchronous blinks support authored dialogue beats. Preserve silhouettes, skin, wardrobe and facial anchors across frames. Speech mouth shapes are illustrative unless a measured timing source is explicitly supplied.\n`:'# Rae & Quinn — original office cast\n\nRae is the inquisitive team lead; Quinn is the practical platform guide. Their clothing labels identify roles, not brands. Preserve face, body, skin, hair and wardrobe geometry across shots. Expressions change eyebrows, eyes and mouth only. Arm poses use fixed shoulder/elbow/hand paths within the documented reach. Side views are editable stylized profiles, not anatomical claims.\n\nNo third-party likenesses, trademarks, proprietary Bob, Clippy or CAT assets are included.\n'
   );
   await put(
     'LICENSE.txt',
@@ -396,7 +402,7 @@ export async function buildAvatarKit(
           cast
             .map(
               (c, i) =>
-                avatarCharacterSvg(
+                drawCharacter(
                   c,
                   { pose: i ? 'present' : 'think', expression: i ? 'pleased' : 'curious' },
                   `translate(${350 + i * 700} 180) scale(1.15)`
@@ -413,7 +419,7 @@ export async function buildAvatarKit(
     schemaVersion: '1.0.0',
     packId,
     directory,
-    rigVersion: AVATAR_ADAPTER_VERSION,
+    rigVersion: claimsStyle?CLAIMS_ART_VERSION:AVATAR_ADAPTER_VERSION,
     characters: cast,
     files,
     inventoryDigest: digest(files),
@@ -632,7 +638,8 @@ function frameSvg(
   const globalFrame = scene.startFrame + frame,
     active = performances.find((p) => globalFrame >= p.startFrame && globalFrame < p.startFrame + p.durationFrames),
     hybrid = options.mode === 'hybrid',
-    fullDemo = !!demoPng && !hybrid;
+    fullDemo = !!demoPng && (!hybrid||kit.packId===CLAIMS_CHARACTER_PACK);
+  const claimsStyle=kit.packId===CLAIMS_CHARACTER_PACK;
   const evidenceBoard = scene.shotType === 'evidence' && !demoPng;
   const cardsOnly = evidenceBoard && scene.characterStates.length === 0;
   const ink = theme.foreground,
@@ -659,12 +666,13 @@ function frameSvg(
     );
   if (options.distribution === 'internal') body += textBlock('INTERNAL', 1640, 74, 15, 25, '#FFFFFF', 1, 700);
   body += measuredField(scene.label,78,183,1760,40,ink,2,frame,scene.durationFrames,700);
+  if(claimsStyle&&!hybrid&&!fullDemo&&!evidenceBoard)body+=claimsActorPanels(active?.speakerId,blue);
   const states = scene.characterStates.slice(0, 2);
   states.forEach((state, i) => {
     const definition = kit.characters.find((c) => c.id === state.characterId)!;
     const talking = active?.speakerId === state.characterId,
       relative = active ? globalFrame - active.startFrame : 0;
-    const cue = active?.gestureCues.filter((c) => c.frame <= relative).at(-1);
+    const cue = talking?active?.gestureCues.filter((c) => c.frame <= relative).at(-1):undefined;
     const pose =
       cue?.gesture === 'rest' ? 'neutral' : cue?.gesture === 'nod' ? state.pose : (cue?.gesture ?? state.pose);
     const timedMouth = active ? mouthTimings.get(active.utteranceId) : undefined;
@@ -673,8 +681,8 @@ function frameSvg(
       : timedMouth
         ? (timedMouth.cues.find((c) => relative >= c.startFrame && relative < c.endFrame)?.shape ?? 'rest')
         : mouthOrder[Math.floor(relative / Math.max(2, Math.round(options.fps / 8))) % mouthOrder.length];
-    const scale = fullDemo ? 0.34 : hybrid ? 0.78 : 0.88,
-      left = fullDemo ? 15 + i * 1760 : hybrid ? 50 + i * 275 : 300 + i * 820;
+    const scale = fullDemo ? claimsStyle?.28:.34 : hybrid ? 0.78 : claimsStyle?.93:.88,
+      left = fullDemo ? 15 + i * 1760 : hybrid ? 50 + i * 275 : claimsStyle?350+i*850:300 + i * 820;
     const bob = talking ? Math.sin(relative * 0.16) * 2 : 0;
     body += avatarCharacterSvg(
       definition,
@@ -683,7 +691,8 @@ function frameSvg(
         expression: avatarExpressionForState(state.expression, talking ? active?.emotionHint : undefined),
         wardrobeLabel: state.wardrobeLabel,
         mouth: localMouth,
-        blink: frame % 137 < 3
+        blink: (frame+i*61) % 137 < 3,
+        ...(claimsStyle?{artStyle:'claims' as const,speaking:talking,headTilt:cue?.gesture==='nod'&&relative-cue.frame<options.fps*.7?Math.sin((relative-cue.frame)/options.fps/.7*Math.PI*2)*3:!talking&&active&&relative<options.fps*.8?Math.sin(relative/options.fps/.8*Math.PI)*1.5:0}:{})
       },
       `translate(${left} ${fullDemo ? 705 : hybrid ? 365 : 250 + bob}) scale(${scale})`
     );
@@ -699,7 +708,7 @@ function frameSvg(
         700
       );
   });
-  if (hybrid || evidenceBoard) {
+  if ((hybrid&&!fullDemo) || evidenceBoard) {
     body += `<rect x="${cardsOnly ? 80 : 695}" y="270" width="${cardsOnly ? 1765 : 1150}" height="610" rx="32" fill="${panel}" stroke="${theme.palette?.line ?? '#CBDCE9'}" stroke-width="3"/>`;
     if (demoPng)
       body += `<image x="720" y="295" width="1100" height="505" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,${demoPng.toString('base64')}"/>`;
@@ -950,6 +959,7 @@ export async function renderAvatarScene(
   const dependencyDigest = digest({
     adapter: AVATAR_ADAPTER_VERSION,
     engineSha256,
+    ...(kit.packId===CLAIMS_CHARACTER_PACK?{artEngineSha256:await sha256File(fileURLToPath(new URL('./avatar-claims-art.ts',import.meta.url)))}:{}),
     textEngineSha256: sha256(readFileSync(new URL('./narrative-caption-font.ts',import.meta.url))),
     bundledTextFont: NARRATIVE_CAPTION_FONT_RECEIPT,
     scene: localScene,

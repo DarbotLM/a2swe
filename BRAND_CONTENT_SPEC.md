@@ -49,7 +49,7 @@ names, source provenance, and authoritative license terms.
 Use UTF-8. English subtitle blocks have a 48-character budget, a 1160px safe
 width at 44px, and spaces between narration chunks. Default typography has no
 horizontal squeeze or alternate-language baseline adjustment. English TTS
-defaults on Python 3.14 use the upgraded local Kokoro/Misaki stack, or explicit
+defaults on Python 3.15 use the upgraded local Kokoro/Misaki stack, or explicit
 Edge `en-US-AndrewNeural` at +0%. The dependency lock includes local upgraded
 Misaki, Kokoro and Kokoro ONNX wheels and the English spaCy model. Full English
 inference is verified on Python 3.15; ONNX uses supplied model/voice-bank paths.

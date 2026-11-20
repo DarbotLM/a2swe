@@ -1,6 +1,8 @@
 import {Fragment, useCallback, useEffect, useState} from 'react';
+import {VideoContextCards} from './VideoContextCards';
 import {ArrowUpRight, BookOpen, Bot, CircleAlert, Film, FolderOpen, FolderPlus, Library, MessageSquare, Search, Send, Settings2, ShieldCheck, Sparkles, Square, Waves, Wrench, X} from 'lucide-react';
 import {invoke} from '@tauri-apps/api/core';
+import {listen} from '@tauri-apps/api/event';
 import {getCurrentWindow} from '@tauri-apps/api/window';
 import {bridgeRequest, focusMain, hideWidget, imageData, isNative, readSettings, saveSettings, showWidget} from './bridge';
 import {useAgent} from './agent';
@@ -9,6 +11,7 @@ import {ProjectLibrary} from './ProjectLibrary';
 import {selectedProjectAgent} from './agent-scope';
 import {NarrativeReview} from './NarrativeReview';
 import {NewProject} from './NewProject';
+import type {ProjectFormDraft} from './NewProject';
 import {Wiki} from './Wiki';
 import {MediaWorkspace, StudioWorkspace} from './MediaWorkspace';
 import type {AppSettings, LibraryItem, PermissionMode, Project, RuntimeStatus} from './types';
@@ -82,6 +85,7 @@ function Console() {
   const [status, setStatus] = useState<RuntimeStatus>();
   const [projects, setProjects] = useState<Project[]>([]);
   const [selectedProject, setSelectedProject] = useState('');
+  const [remoteDraft,setRemoteDraft]=useState<ProjectFormDraft>();
   const [permissionMode, setPermissionMode] = useState<PermissionMode>('ask');
   const [library, setLibrary] = useState<LibraryItem[]>([]);
   const [profiles, setProfiles] = useState<LibraryItem[]>([]);
@@ -119,6 +123,23 @@ function Console() {
     void readSettings().then(setSettings).then(refresh).catch(agent.reportError);
   }, [agent.reportError]);
   useEffect(() => { if (agent.activeProjectId) setSelectedProject(agent.activeProjectId); }, [agent.activeProjectId]);
+  useEffect(() => {
+    if (!isNative) return;
+    let active = true;
+    const release = listen<{projectId?:string; tab:string}>('a2swe-navigation', ({payload}) => {
+      if (!active) return;
+      setNewProjectOpen(false);
+      if (payload.projectId) setSelectedProject(payload.projectId);
+      setActiveTab(payload.tab);
+    });
+    const drafts = listen<ProjectFormDraft>('a2swe-compose-project',({payload})=>{
+      if(active){setRemoteDraft(payload);setNewProjectOpen(true);}
+    });
+    return () => {active=false; void release.then(unlisten=>unlisten());void drafts.then(unlisten=>unlisten());};
+  }, []);
+  useEffect(() => {
+    if (isNative) void invoke('report_view', {projectId:selectedProject, tab:activeTab}).catch(agent.reportError);
+  }, [selectedProject,activeTab,agent.reportError]);
   async function start() {
     const result = await bridgeRequest('agent.start', {projectId: selectedProject, permissions: permissionMode});
     await agent.refresh(); return result;
@@ -205,6 +226,7 @@ function Console() {
         {activeTab === 'intake' && <div className="tab-content">
           <ProjectBrand key={selectedProject} projectId={selectedProject} projectName={selected?.name ?? 'Project'}
             version={brandVersion} reportError={agent.reportError}/>
+          <VideoContextCards key={`video-research-${selectedProject}`} projectId={selectedProject} version={brandVersion}/>
           <form className="intake-form" onSubmit={event => {event.preventDefault();void action(async () => {
           const result = await bridgeRequest('intake', {input, projectId: selectedProject || undefined, name: name || undefined, kind: 'company-product-docs'});
           setReceipt(result); setBrandVersion(value => value + 1);
@@ -231,8 +253,8 @@ function Console() {
       </section><aside className="activity-panel panel" hidden={['studio', 'review', 'library','narrative','wiki'].includes(activeTab)}><div className="activity-header"><Wrench size={15}/><h2>Tool activity</h2></div><Requests agent={scopedAgent}/>{scopedAgent.activities.map(activity =>
         <div key={activity.id} className="activity-item"><strong>{activity.name}</strong><span>{activity.status}</span>{activity.details && <details><summary>Details</summary><pre>{activity.details}</pre></details>}</div>)}</aside></div>
     </main></div>
-    {newProjectOpen && <NewProject library={library} profiles={profiles} selected={projectContext} busyAgent={agent.state === 'running' || agent.generation?.state === 'running'}
-      reportError={agent.reportError} onClose={() => setNewProjectOpen(false)} onLaunched={async (launch, mode) => {
+    {newProjectOpen && <NewProject key={remoteDraft?.draftId ?? 'manual'} draft={remoteDraft} library={library} profiles={profiles} selected={projectContext} busyAgent={agent.state === 'running' || agent.generation?.state === 'running'}
+      reportError={agent.reportError} onClose={() => {setNewProjectOpen(false);setRemoteDraft(undefined);}} onLaunched={async (launch, mode) => {
         agent.setError(undefined);
         setSelectedProject(launch.projectId);setPermissionMode(mode === 'auto' ? 'auto' : 'ask');setActiveTab('chat');setProjectContext([]);
         await refresh();await agent.refresh();

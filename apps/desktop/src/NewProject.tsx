@@ -1,4 +1,6 @@
-import {useEffect, useMemo, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
+import {listen} from '@tauri-apps/api/event';
+import {invoke} from '@tauri-apps/api/core';
 import {FolderPlus, Sparkles, X} from 'lucide-react';
 import {bridgeRequest, isNative} from './bridge';
 import type {GenerationRequest,BobCharacterDefinition as CharacterDefinition,BobSpeechConfig as SpeechConfig} from '../../../packages/core/src/contracts.generated';
@@ -6,6 +8,14 @@ import type {LibraryItem} from './types';
 import {NARRATIVE_TONE_OPTIONS, NEW_NARRATIVE_DEFAULTS, ORIGINAL_NARRATIVE_PACK, newProjectNarrativeRequest, originalNarrativeCast} from './narrative-request';
 
 export type GenerationLaunch = {projectId: string; path: string; sessionId: string; state: string; requestPath: string};
+export type ProjectFormDraft = {draftId:string; name:string; id:string; brief:string; audience?:string; brandUrl?:string; sources?:string[]; claimsCast?:boolean; durationSeconds?:number; adversarialBakeoff?:boolean};
+function castForPack(claims: boolean): CharacterDefinition[] {
+  return originalNarrativeCast().map(character => {
+    if (claims && character.role === 'lead') return {...character, name:'Maya', wardrobeLabel:'Driver'};
+    if (claims && character.role === 'guide') return {...character, name:'Jordan', wardrobeLabel:'Claims adjuster'};
+    return character;
+  });
+}
 type OutputFormat = GenerationRequest['formats'][number];
 type GenerationDraft = Partial<Omit<GenerationRequest, 'schemaVersion' | 'sources' | 'libraryPaths' | 'formats'>> & {
   brief: string; sources?: string[]; libraryPaths?: string[]; formats?: OutputFormat[];
@@ -16,19 +26,20 @@ const formats: {id: GenerationRequest['formats'][number]; name: string}[] = [
   {id: 'png', name: 'PNG'}, {id: 'jpeg', name: 'JPEG'}
 ];
 
-export function NewProject({library, profiles, selected, onClose, onLaunched, reportError, busyAgent}: {
+export function NewProject({library, profiles, selected, onClose, onLaunched, reportError, busyAgent, draft}: {
+  draft?:ProjectFormDraft;
   library: LibraryItem[]; profiles: LibraryItem[]; selected: string[]; onClose: () => void;
   onLaunched: (launch: GenerationLaunch, mode: 'guided' | 'auto') => Promise<void>; reportError: (error: unknown) => void; busyAgent: boolean;
 }) {
-  const [name, setName] = useState('');
-  const [id, setId] = useState('');
+  const [name, setName] = useState(draft?.name ?? '');
+  const [id, setId] = useState(draft?.id ?? '');
   const [idEdited, setIdEdited] = useState(false);
-  const [kind, setKind] = useState<GenerationRequest['kind']>('topic');
-  const [audience, setAudience] = useState('Executive decision-makers');
+  const [kind, setKind] = useState<GenerationRequest['kind']>(draft?.brandUrl ? 'company' : 'topic');
+  const [audience, setAudience] = useState(draft?.audience ?? 'Executive decision-makers');
   const [audienceEdited, setAudienceEdited] = useState(false);
-  const [brief, setBrief] = useState('');
-  const [sourceText, setSourceText] = useState('');
-  const [brandUrl, setBrandUrl] = useState('');
+  const [brief, setBrief] = useState(draft?.brief ?? '');
+  const [sourceText, setSourceText] = useState(draft?.sources?.join('\n') ?? '');
+  const [brandUrl, setBrandUrl] = useState(draft?.brandUrl ?? '');
   const [distribution, setDistribution] = useState<'' | 'internal' | 'external'>('');
   const [paths, setPaths] = useState(selected);
   const [query, setQuery] = useState('');
@@ -39,13 +50,14 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
   const [mode, setMode] = useState<'guided' | 'auto'>('auto');
   const [timeout, setRunTimeout] = useState<NonNullable<GenerationRequest['timeout']>>('1h');
   const [quickPass, setQuickPass] = useState(false);
-  const [adversarialBakeoff, setAdversarialBakeoff] = useState(false);
+  const [adversarialBakeoff, setAdversarialBakeoff] = useState(draft?.adversarialBakeoff ?? false);
   const [narrativeEnabled,setNarrativeEnabled]=useState(true);
   const [narrativeTone,setNarrativeTone]=useState<NonNullable<NonNullable<GenerationRequest['narrativeVariants']>['tone']>>(NEW_NARRATIVE_DEFAULTS.tone);
-  const [narrativeDuration,setNarrativeDuration]=useState(NEW_NARRATIVE_DEFAULTS.durationTargetSeconds);
+  const [narrativeDuration,setNarrativeDuration]=useState(draft?.durationSeconds ?? NEW_NARRATIVE_DEFAULTS.durationTargetSeconds);
   const [storyboardStyle,setStoryboardStyle]=useState<'cutout-office'|'evidence-board'>('cutout-office');
   const [speechProvider,setSpeechProvider]=useState<SpeechConfig['provider']>('kokoro_onnx');
-  const [cast,setCast]=useState<CharacterDefinition[]>(originalNarrativeCast);
+  const [cast,setCast]=useState<CharacterDefinition[]>(() => castForPack(!!draft?.claimsCast));
+  const [characterPack,setCharacterPack]=useState(draft?.claimsCast ? 'claims-conversation-v1' : ORIGINAL_NARRATIVE_PACK);
   const [demoManifest,setDemoManifest]=useState('');const [sceneApprovalManifest,setSceneApprovalManifest]=useState('');
   const [azureConsent,setAzureConsent]=useState(false);const [azureApprover,setAzureApprover]=useState('');
   const [azureCredentialRef,setAzureCredentialRef]=useState('AZURE_SPEECH_KEY');const [azureBudget,setAzureBudget]=useState(1);
@@ -64,7 +76,19 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
       .filter(item => { if (seen.has(item.path!)) return false; seen.add(item.path!); return true; })
       .filter(item => `${item.title ?? item.name} ${item.description ?? ''}`.toLowerCase().includes(query.toLowerCase()));
   }, [library, query]);
+  const generateDraft=useRef<() => Promise<void>>(generate);
+  generateDraft.current=generate;
+  useEffect(() => {
+    if (!isNative || !draft) return;
+    let active=true;
+    const subscribed=listen<{draftId:string}>('a2swe-submit-project',event => {
+      if (active && event.payload.draftId===draft.draftId) void generateDraft.current();
+    });
+    void subscribed.then(()=> {if(active) return invoke('report_form',{draftId:draft.draftId,open:true});}).catch(reportError);
+    return () => {active=false; void subscribed.then(unlisten=>unlisten()); void invoke('report_form',{draftId:draft.draftId,open:false}).catch(reportError);};
+  },[draft,reportError]);
   async function generate() {
+    if(starting || busyAgent) return;
     setError('');
     const sources = [...new Set(sourceText.split(/\r?\n/).map(value => value.trim()).filter(Boolean))];
     if (!brief.trim()) { setError('Tell a2swe what you want to create.'); return; }
@@ -102,7 +126,7 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
       ...(quickPass ? {quality: 'quick' as const} : {}),
       ...(adversarialBakeoff && outputs.includes('remotion') ? {evaluation: 'adversarial-bakeoff' as const} : {}),
       narrativeVariants:newProjectNarrativeRequest(narrativeEnabled?{enabled:true,
-        durationTargetSeconds:narrativeDuration,characterPackId:ORIGINAL_NARRATIVE_PACK,
+        durationTargetSeconds:narrativeDuration,characterPackId:characterPack,
         tone:narrativeTone,storyboardStyle,cast,
           speech:speechProvider==='azure-speech'?{provider:speechProvider,roleVoices:cast.map(character=>({speakerId:character.characterId,azureVoiceId:azureVoices[character.characterId]})),
             azureConsent:{approved:true,textOnly:true,approvedBy:azureApprover.trim(),approvedAt:new Date().toISOString(),costBudgetUsd:azureBudget},credentialRef:azureCredentialRef.trim(),region:azureRegion.trim(),costPerMillionCharactersUsd:azureUnitCost,costRecordingRequired:true,voiceClone:false}
@@ -173,8 +197,12 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
         <label>Narrative tone<select aria-label="Narrative tone" value={narrativeTone} onChange={event=>setNarrativeTone(event.target.value as typeof narrativeTone)}>{NARRATIVE_TONE_OPTIONS.map(tone=><option key={tone.id} value={tone.id}>{tone.label}</option>)}</select></label>
         <div className="form-row"><label>Target duration (seconds)<input aria-label="Narrative duration" type="number" min={10} max={900} step={1} value={narrativeDuration} onChange={event=>setNarrativeDuration(Number(event.target.value))}/></label>
           <label>Storyboard style<select aria-label="Narrative storyboard style" value={storyboardStyle} onChange={event=>setStoryboardStyle(event.target.value as typeof storyboardStyle)}><option value="cutout-office">Original workplace characters</option><option value="evidence-board">Evidence board</option></select></label></div>
-        <label>Character pack<select aria-label="Narrative character pack" value={ORIGINAL_NARRATIVE_PACK} disabled><option value={ORIGINAL_NARRATIVE_PACK}>Original office · Rae and Quinn</option></select><small>The supported original character pack keeps identity and wardrobe consistent.</small></label>
-        <p>Original cast: Rae and Quinn, with a narrator. Character identity and wardrobe stay consistent between scenes.</p>
+        <label>Character pack<select aria-label="Narrative character pack" value={characterPack} onChange={event => {
+          const pack = event.target.value;
+          setCharacterPack(pack);
+          setCast(castForPack(pack === 'claims-conversation-v1'));
+        }}><option value={ORIGINAL_NARRATIVE_PACK}>Original office · Rae and Quinn</option>
+          <option value="claims-conversation-v1">Claims conversation · Maya and Jordan</option></select></label>
         {cast.map((character,index)=><div key={character.characterId} className="form-row"><label>{character.characterId} name<input aria-label={`${character.characterId} name`} maxLength={100} value={character.name} onChange={event=>setCast(current=>current.map((item,i)=>i===index?{...item,name:event.target.value}:item))}/></label>
           <label>Wardrobe label<input aria-label={`${character.characterId} wardrobe label`} maxLength={100} value={character.wardrobeLabel} onChange={event=>setCast(current=>current.map((item,i)=>i===index?{...item,wardrobeLabel:event.target.value}:item))}/></label>
           <label>Voice<select aria-label={`${character.characterId} voice`} value={character.voiceProfileId} onChange={event=>setCast(current=>current.map((item,i)=>i===index?{...item,voiceProfileId:event.target.value}:item))}>

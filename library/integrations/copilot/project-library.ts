@@ -43,6 +43,9 @@ const kinds: Record<string, Kind> = {
 };
 
 function kindOf(name: string): Kind | undefined {
+  if(/^qc\/native-production\/[a-f0-9]{20}\/deck\.json$/.test(name))return ['adaptiveDeck','application/vnd.adaptive-deck+json'];
+  if(/^qc\/native-production\/[a-f0-9]{20}\/(?:manifest|caption-cues|video-acceptance|scene-notes|audio\/(?:raw\.wav|normalization-receipt))\.json$/.test(name))return ['json','application/json; charset=utf-8'];
+  if(/^intake\/video-context\/[a-f0-9]{64}\/context\.json$/.test(name))return ['json','application/json; charset=utf-8'];
   if (/(?:release\/variant-parity|review\/decisions)\.json$/i.test(name))
     return ['json', 'application/json; charset=utf-8'];
   if (name.toLowerCase().endsWith('/qc/bakeoff/report.json') || name.toLowerCase() === 'qc/bakeoff/report.json')
@@ -222,10 +225,20 @@ export class ProjectLibraryService {
     };
   }
 
+  async videoContextFile(projectId:string,relative:string,viewBase:string) {
+    if(!relativeName(relative)||!/^intake\/video-context\/[a-f0-9]{64}\/(?:context\.json|card\.html|thumbnail\.png|frames\/frame-\d{4}\.png)$/.test(relative))throw new Error('invalid_video_context_artifact');
+    const absolute=await physicalFile(this.workspace,projectId,relative),info=await stat(absolute),kind=kindOf(relative);
+    if(!info.isFile()||!kind)throw new Error('unsupported_video_context_artifact');
+    const id=createHash('sha256').update(JSON.stringify([projectId,relative])).digest('hex');
+    this.files.set(id,{projectId,relative,mediaType:kind[1],review:true});
+    return {url:`${viewBase}/library/${id}/${encodeURIComponent(path.posix.basename(relative))}?v=${info.size}-${info.mtimeMs}`,mediaType:kind[1]};
+  }
+
   async list(projectId: string, viewBase: string): Promise<ProjectLibrary> {
     const root = await physicalProject(this.workspace, projectId);
     if (!(await isProjectDirectory(root))) throw new Error('library_project_not_found');
     const candidates = new Map<string, Candidate>();
+    const nativePreviews=new Map<string,string[]>();
     const add = (relative: string, info: Omit<Candidate, 'relative'> = {}) => {
       if (relativeName(relative) && kindOf(relative) && !candidates.has(relative))
         candidates.set(relative, { relative, ...info });
@@ -255,6 +268,11 @@ export class ProjectLibraryService {
     // Historical projects can ship standalone deliverables or a raw outputs directory without parity data.
     for (const directory of ['', 'release', 'release/outputs', 'outputs']) {
       await addFiles(directory, (name) => !/^readme\.md$/i.test(name));
+    }
+    const {readProjectVideoContexts}=await import('./video-context.ts');
+    for(const context of (await readProjectVideoContexts(this.workspace,projectId)).contexts){
+      add(context.artifacts.card,{title:`Video evidence · ${context.title}`,tags:['Research','Video context',context.coverage.status],detail:`${context.coverage.frameCount} sampled frames · ${context.coverage.ocrFrameCount} OCR observations · ${context.rights.usage}`});
+      add(context.artifacts.manifest,{title:`Video provenance · ${context.title}`,tags:['Research','Video context','Provenance']});
     }
     if (await optionalJson(this.workspace, projectId, 'release/variant-parity.json')) {
       const { readNarrativeReview } = await import('../../../packages/core/src/narrative-workflow.ts');
@@ -311,6 +329,14 @@ export class ProjectLibraryService {
       }
     }
     const revisionLabels = await projectRevisionLabels(this.workspace, projectId);
+    const {readNativeProductionRuns}=await import('./native-production-library.ts');
+    for(const native of await readNativeProductionRuns(this.workspace,projectId)){
+      for(const file of native.files){
+        const name=path.posix.basename(file.relative),label=name==='movie.mp4'?'Movie':name==='deck.json'?'AdaptiveDeck':name==='captions.vtt'?'Measured captions':name==='manifest.json'?'Production receipt':name;
+        add(file.relative,{digest:file.sha256,title:`${native.title} · Native · ${label}`,tags:['Native production','Review',native.current?'Current canonical':'Archived canonical'],detail:'Native Windows canonical engine · separate editorial review required'});
+        if(native.pages.length&&/\.(?:pptx|docx|pdf)$/.test(name))nativePreviews.set(file.relative,native.pages.map(page=>page.relative));
+      }
+    }
     for (const [relative, label] of revisionLabels) add(relative, label);
     for (const folder of await entries(this.workspace, projectId, 'renders')) {
       if (!folder.isDirectory() || !relativeName(folder.name)) continue;
@@ -345,7 +371,7 @@ export class ProjectLibraryService {
       // Old revisions sometimes have an extra alias of the named render without a receipt entry.
       const fileDigest = digest ?? (media && mediaSizes.has(sizeKey) ? await sha256File(physical) : undefined);
       const dedupKey =
-        media && fileDigest && /^[\da-f]{64}$/i.test(fileDigest) ? `${sizeKey}-${fileDigest}` : undefined;
+        media && fileDigest && /^[\da-f]{64}$/i.test(fileDigest) ? `${sizeKey}-${fileDigest}${relative.startsWith('qc/native-production/')?'-'+relative:''}` : undefined;
       const existing = dedupKey && mediaDigests.get(dedupKey);
       if (existing) {
         if (candidate.title && !existing.tags)
@@ -365,6 +391,11 @@ export class ProjectLibraryService {
         ...(previewType ? { previewType, previewUrl: url } : {}),
         ...(detail ? { detail } : {})
       };
+      const nativePages=nativePreviews.get(relative);
+      if(nativePages?.length){
+        item.previewPages=await Promise.all(nativePages.map(async page=>{const pageInfo=await stat(await physicalFile(this.workspace,projectId,page));return urlFor(page,'image/png',`${pageInfo.size}-${pageInfo.mtimeMs}`);}));
+        item.previewType='image';item.previewUrl=item.previewPages[0];item.detail=`${nativePages.length} native pages · review required`;
+      }
       if (relative === 'release/outputs/deck.pptx' || relative === 'release/outputs/document.docx') {
         const isDeck = format === 'pptx';
         const proofDigest = isDeck ? proof?.pptx?.sha256 : proof?.docx?.sha256;
@@ -410,7 +441,7 @@ export class ProjectLibraryService {
           item.detail = `${item.slides.length} ${item.slides.length === 1 ? 'slide' : 'slides'}`;
         }
       }
-      if (format === 'pdf' && path.isAbsolute(pdfPython)) {
+      if (format === 'pdf' && !item.previewPages && path.isAbsolute(pdfPython)) {
         const version = `${info.size}-${info.mtimeMs}`;
         let cached = this.pdfCounts.get(physical);
         if (!cached || cached.version !== version) {

@@ -35,12 +35,21 @@ class SourceDistributionTests(unittest.TestCase):
     def test_curated_source_retains_locks_controls_runtime_assets_and_public_registry(self):
         included = ['apps/desktop/package-lock.json', 'apps/desktop/src/NarrativeReview.tsx',
                     'library/integrations/copilot/media-review.ts', 'docs/sidebars.ts',
-                    'docs/scripts/build-library.mjs', 'template/public/fonts/Inter.woff2']
+                    'docs/scripts/build-library.mjs', 'template/public/fonts/Inter.woff2',
+                    'apps/native/A2swe.Agent.Client/AgentClient.cs',
+                    'apps/native/A2swe.Agent.Client/A2swe.Agent.Client.csproj',
+                    'apps/native/A2swe.Production/Program.cs', 'apps/native/A2swe.Production/A2swe.Production.csproj',
+                    'scripts/prepare-native-payload.ps1', 'scripts/package-native-nuget.ps1',
+                    'scripts/test-native-nuget.ps1',
+                    'scripts/packaging/A2swe.Agent.Client.props', 'scripts/packaging/A2swe.Agent.Client.nuspec']
         excluded = ['projects/private/canonical/content.json', 'projects/private/intake/raw.pdf',
                     'docs/audit/research.json', 'docs/static/library/captions/private.vtt',
                     'library/assets/knowledge/capture.json', 'library/assets/product_knowledgebase/raw.txt',
                     'node_modules/dependency/index.js', '.a2swe/run.log',
                     'apps/desktop/src-tauri/target/release/application.exe',
+                    'apps/native/A2swe.Agent.Client/bin/Release/net10.0/A2swe.Agent.Client.deps.json',
+                    'apps/native/A2swe.Agent.Client/obj/project.assets.json',
+                    'apps/native/A2swe.Production/bin/Release/net10.0-windows/win-x64/publish/A2swe.Production.runtimeconfig.json',
                     'template/build_production/frames/image.png', 'library/integrations/copilot/.env',
                     'library/integrations/copilot/credentials.json', 'library/skills/optional/source.docx']
         for name in included + excluded:

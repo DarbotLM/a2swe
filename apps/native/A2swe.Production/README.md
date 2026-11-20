@@ -1,0 +1,15 @@
+# Native Windows production
+
+`A2swe.Production.exe --workspace <framework-root> --project <project-id>` creates a separate, content-addressed `qc/native-production/<run-id>` package. It never promotes or overwrites the project's Remotion/Bob release. Rust exposes the same operation as `native.project.produce`.
+
+This engine requires Windows, the provisioned managed Python 3.15 speech environment, the registry-pinned Kokoro model/voice bank, and FFmpeg/ffprobe. The published worker is a self-contained single-file .NET 10 executable. No Node process or Microsoft Office installation is required for production.
+
+Supported inputs are canonical domain/content/render/approval JSON, explicitly approved PNG/JPEG/BMP asset bundles with verified manifest file hashes and sizes, and a selected catalogue voice. `voice.narration` must contain one authored paragraph for the summary and each canonical section, in order. Scenes that exceed the native measured text bounds fail with a clear issue; the worker does not invent or shorten narration. Unapproved, malformed or mutated assets are rejected. Vector/HTML/proprietary design imports require an explicitly approved raster rendering before use.
+
+The eight primaries are editable PPTX (editable body, shot notes and citations; portable sibling movie hyperlink), editable DOCX, native paginated PDF, HTML, AdaptiveDeck JSON, PNG/JPEG posters and a 1920×1080/30fps H.264/AAC movie. Original approved assets are embedded in Office and rendered into the picture. PDF pages are raster renderings of the same native pages. The movie uses documented static canonical evidence scenes, not the Bob character renderer or Remotion scene code. Captions use measured utterance timing with proportional chunk subdivision, not forced word alignment. The manuscript and sources remain in the package.
+
+The embedded speech producer calls actual Misaki G2P and passes the resulting phonemes to actual Kokoro ONNX CPU inference. It records G2P calls, inference tensor hashes, actual session providers/model hashes, installed module/source hashes, retained fork-wheel receipts, selected voice tensor and PCM hashes. No network or alternative engine fallback is used. Output audio is normalized to -16 LUFS target / -1.5 dBTP ceiling, 48 kHz stereo; the receipt records the actual FFmpeg version and files. Full MP4 decode, stream geometry/codecs and measured caption bounds are checked before a manifest is written.
+
+Native checks bind canonical digests/evidence and asset approvals; they do not implement the complete core JSON Schema or replace editorial review. `fullSchemaValidation:false`, `certifiedRelease:false` and `promoted:false` are explicit in the manifest. Equal-input reruns verify every retained file hash before using the package; mutated or incomplete caches fail closed.
+
+Run `pwsh -File tests/native-production.ps1 -Workspace <root> -Scratch <new empty test folder>` for the real isolated regression (actual speech/model inference and encode, no mocks). It masks Node from PATH and tests all eight primaries, editable OOXML, sibling movie target, original asset embedding, cache hashes and rejected/mutated assets.

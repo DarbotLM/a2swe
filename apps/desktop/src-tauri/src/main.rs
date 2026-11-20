@@ -20,6 +20,10 @@ use std::{
     time::Duration,
 };
 use tauri::{Emitter, Manager, RunEvent, State};
+mod agent_process;
+mod native_catalog;
+mod native_workspace;
+mod protocol;
 mod workspace;
 
 const BRIDGE_TIMEOUT: Duration = Duration::from_secs(45);
@@ -33,10 +37,13 @@ const ALLOWED_METHODS: &[&str] = &[
     "project.audience.get",
     "project.audience.set",
     "narrative.review",
+    "narrative.story.import",
+    "project.videoContext.review",
     "narrative.decide",
     "narrative.produce",
     "library",
     "library.project",
+    "project.videoContext.list",
     "library.open",
     "wiki.list",
     "knowledge.search",
@@ -85,13 +92,29 @@ struct BridgeInner {
 }
 
 #[derive(Clone, Debug)]
+struct DesktopEvents {
+    window: Option<tauri::AppHandle>,
+    events: tokio::sync::broadcast::Sender<Value>,
+    view: Arc<Mutex<Value>>,
+    form: Arc<Mutex<Option<String>>>,
+}
+impl DesktopEvents {
+    fn emit(&self, name: &str, value: Value) -> Result<(), String> {
+        let _ = self.events.send(value.clone());
+        if let Some(app) = &self.window {
+            app.emit(name, value).map_err(|e| e.to_string())?;
+        }
+        Ok(())
+    }
+}
+#[derive(Clone, Debug)]
 struct BridgeManager {
     inner: Arc<Mutex<BridgeInner>>,
-    app: tauri::AppHandle,
+    app: DesktopEvents,
 }
 
 impl BridgeManager {
-    fn new(app: tauri::AppHandle, settings: &AppSettings) -> Self {
+    fn new(app: Option<tauri::AppHandle>, settings: &AppSettings) -> Self {
         Self {
             inner: Arc::new(Mutex::new(BridgeInner {
                 child: None,
@@ -102,7 +125,12 @@ impl BridgeManager {
                 node_path: settings.node_path.as_ref().map(PathBuf::from),
                 generation: 0,
             })),
-            app,
+            app: DesktopEvents {
+                window: app,
+                events: tokio::sync::broadcast::channel(256).0,
+                view: Arc::new(Mutex::new(Value::Null)),
+                form: Arc::default(),
+            },
         }
     }
 
@@ -222,6 +250,131 @@ impl BridgeManager {
     }
 
     fn request(&self, method: &str, params: Value) -> Result<Value, String> {
+        if method == "tools.list" {
+            return Ok(native_catalog::catalog());
+        }
+        let root = self.workspace()?;
+        if method == "ui.state" {
+            return Ok(
+                json!({"attached":self.app.window.is_some(),"view":self.app.view.lock().map_err(|_|"UI state unavailable")?.clone(),"draftId":self.app.form.lock().map_err(|_|"Form state unavailable")?.clone()}),
+            );
+        }
+        if method == "ui.composeProject" {
+            let app = self
+                .app
+                .window
+                .as_ref()
+                .ok_or("This host has no attached desktop window")?;
+            let mut draft = params.clone();
+            for (key, limit) in [("name", 160), ("id", 80), ("brief", 16000)] {
+                if !draft[key]
+                    .as_str()
+                    .is_some_and(|s| !s.trim().is_empty() && s.len() <= limit)
+                {
+                    return Err(format!("Invalid project field: {key}"));
+                }
+            }
+            if !draft["id"]
+                .as_str()
+                .unwrap()
+                .bytes()
+                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+            {
+                return Err("Invalid project ID".into());
+            }
+            for key in ["audience", "brandUrl"] {
+                if !draft[key].is_null() && !draft[key].is_string() {
+                    return Err(format!("Expected text for {key}"));
+                }
+            }
+            if !draft["sources"].is_null()
+                && !draft["sources"]
+                    .as_array()
+                    .is_some_and(|a| a.len() <= 20 && a.iter().all(|v| v.is_string()))
+            {
+                return Err("Invalid project sources".into());
+            }
+            for key in ["claimsCast", "adversarialBakeoff"] {
+                if !draft[key].is_null() && !draft[key].is_boolean() {
+                    return Err(format!("Expected boolean for {key}"));
+                }
+            }
+            if !draft["durationSeconds"].is_null()
+                && !draft["durationSeconds"]
+                    .as_u64()
+                    .is_some_and(|n| (10..=900).contains(&n))
+            {
+                return Err("Invalid target duration".into());
+            }
+            let draft_id = uuid::Uuid::new_v4().to_string();
+            draft["draftId"] = json!(draft_id);
+            show_window(app, "main")?;
+            app.emit("a2swe-compose-project", draft)
+                .map_err(|e| e.to_string())?;
+            return Ok(json!({"draftId":draft_id}));
+        }
+        if method == "ui.submitProject" {
+            let app = self
+                .app
+                .window
+                .as_ref()
+                .ok_or("This host has no attached desktop window")?;
+            let draft = params["draftId"].as_str().ok_or("Expected draftId")?;
+            let mut open = self.app.form.lock().map_err(|_| "Form state unavailable")?;
+            if open.as_deref() != Some(draft) {
+                return Err("The requested form is not ready for submission".into());
+            }
+            app.emit("a2swe-submit-project", json!({"draftId":draft}))
+                .map_err(|e| e.to_string())?;
+            *open = None;
+            return Ok(json!({"submitted":draft}));
+        }
+        if method == "ui.navigate" {
+            let app = self
+                .app
+                .window
+                .as_ref()
+                .ok_or("This host has no attached desktop window")?;
+            let tab = params["tab"].as_str().ok_or("Expected a tab name")?;
+            if ![
+                "chat",
+                "studio",
+                "review",
+                "narrative",
+                "library",
+                "wiki",
+                "intake",
+                "tools",
+            ]
+            .contains(&tab)
+            {
+                return Err("Unknown desktop tab".into());
+            }
+            if let Some(id) = params["projectId"].as_str() {
+                let projects =
+                    native_workspace::dispatch(&root, "projects", &json!({})).unwrap()?;
+                if !projects["projects"]
+                    .as_array()
+                    .is_some_and(|rows| rows.iter().any(|p| p["id"] == id))
+                {
+                    return Err("Unknown project".into());
+                }
+            }
+            show_window(app, "main")?;
+            self.app.emit("a2swe-navigation", params.clone())?;
+            return Ok(json!({"requested":params}));
+        }
+        if let Some(result) = native_workspace::dispatch(&root, method, &params) {
+            return result;
+        }
+        if method == "tools.call" {
+            if let Some(name) = params["name"].as_str().filter(|n| n.starts_with("native.")) {
+                if let Some(result) = native_workspace::dispatch(&root, name, &params["arguments"])
+                {
+                    return result;
+                }
+            }
+        }
         if !ALLOWED_METHODS.contains(&method) {
             return Err(format!("Bridge method is not allowed: {method}"));
         }
@@ -323,7 +476,7 @@ impl BridgeManager {
     }
 }
 
-fn handle_bridge_line(shared: &Arc<Mutex<BridgeInner>>, app: &tauri::AppHandle, line: &str) {
+fn handle_bridge_line(shared: &Arc<Mutex<BridgeInner>>, app: &DesktopEvents, line: &str) {
     let parsed: Value = match serde_json::from_str(line) {
         Ok(value) => value,
         Err(error) => {
@@ -532,6 +685,41 @@ async fn restart_bridge(
 }
 
 #[tauri::command]
+fn report_form(
+    manager: State<'_, BridgeManager>,
+    draft_id: String,
+    open: bool,
+) -> Result<(), String> {
+    let mut current = manager
+        .app
+        .form
+        .lock()
+        .map_err(|_| "Form state unavailable")?;
+    if open {
+        *current = Some(draft_id)
+    } else if current.as_deref() == Some(&draft_id) {
+        *current = None
+    }
+    Ok(())
+}
+#[tauri::command]
+fn report_view(
+    manager: State<'_, BridgeManager>,
+    project_id: String,
+    tab: String,
+) -> Result<(), String> {
+    let view = json!({"projectId":project_id,"tab":tab});
+    *manager
+        .app
+        .view
+        .lock()
+        .map_err(|_| "UI state unavailable")? = view.clone();
+    manager.app.emit(
+        "a2swe-bridge-event",
+        json!({"event":"ui.changed","data":view}),
+    )
+}
+#[tauri::command]
 async fn bridge_request(
     manager: State<'_, BridgeManager>,
     method: String,
@@ -617,7 +805,14 @@ pub fn run() {
     tauri::Builder::default()
         .setup(|app| {
             let settings = load_settings(app.handle())?;
-            let manager = BridgeManager::new(app.handle().clone(), &settings);
+            let manager = BridgeManager::new(Some(app.handle().clone()), &settings);
+            let protocol_bridge = manager.clone();
+            let descriptor = connection_file()?;
+            tauri::async_runtime::spawn(async move {
+                if let Err(error) = protocol::serve(protocol_bridge, descriptor).await {
+                    eprintln!("a2swe protocol: {error}")
+                }
+            });
             // Keep the native shell usable when the explicitly configured workspace
             // does not yet contain the backend adapter. Requests will return the
             // concrete startup error instead of fabricating project or agent data.
@@ -650,6 +845,8 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             bridge_request,
+            report_view,
+            report_form,
             get_settings,
             save_settings,
             restart_bridge,
@@ -713,6 +910,43 @@ pub fn run() {
         });
 }
 
+fn connection_file() -> Result<PathBuf, String> {
+    std::env::var_os("LOCALAPPDATA")
+        .map(|p| PathBuf::from(p).join("a2swe/protocol/connection.json"))
+        .ok_or_else(|| "Windows local application data directory unavailable".to_owned())
+}
+fn run_protocol(args: &[String]) -> Result<(), String> {
+    let arg = |name: &str| {
+        args.windows(2)
+            .find(|v| v[0] == name)
+            .map(|v| PathBuf::from(&v[1]))
+    };
+    let workspace = arg("--workspace")
+        .and_then(|p| workspace::verified_workspace(&p))
+        .ok_or("Expected --workspace pointing to the a2swe framework")?;
+    let descriptor = arg("--connection-file")
+        .map(Ok)
+        .unwrap_or_else(connection_file)?;
+    let manager = BridgeManager::new(
+        None,
+        &AppSettings {
+            workspace: workspace.to_string_lossy().into_owned(),
+            node_path: None,
+        },
+    );
+    let runtime = tokio::runtime::Runtime::new().map_err(|e| e.to_string())?;
+    let result = runtime.block_on(protocol::serve(manager.clone(), descriptor));
+    manager.shutdown();
+    result
+}
 fn main() {
-    run();
+    let args = std::env::args().skip(1).collect::<Vec<_>>();
+    if args.first().is_some_and(|arg| arg == "--protocol-only") {
+        if let Err(error) = run_protocol(&args) {
+            eprintln!("{error}");
+            std::process::exit(1)
+        }
+    } else {
+        run();
+    }
 }

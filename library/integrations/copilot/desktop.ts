@@ -187,6 +187,8 @@ export class DesktopBridge {
         return discoverLibrary(this.workspace);
       case 'library.project':
         return this.ensureMediaReview().then(service => service.projectLibrary(stringParam(params, 'projectId')!));
+      case 'project.videoContext.list':
+        return this.ensureMediaReview().then(service => service.videoContexts(stringParam(params,'projectId')!));
       case 'wiki.list':
         return this.ensureMediaReview().then(service => service.wiki());
       case 'library.open':
@@ -208,6 +210,15 @@ export class DesktopBridge {
         return decideNarrativeVariant(root,{variantId:enumParam(params,'variantId',['classic','character','hybrid'] as const),
           reviewer:stringParam(params,'reviewer')!,scope:stringParam(params,'scope')!,decision:enumParam(params,'decision',['approve','reject','annotate','promote'] as const),
           notes:stringParam(params,'notes',false)??'',evidenceDigest:stringParam(params,'evidenceDigest')!});
+      }
+      case 'narrative.story.import': {
+        const root = await projectRoot(this.workspace, stringParam(params, 'projectId')!);
+        const { importAuthoredStory } = await import('../../../packages/core/src/narrative-workflow.ts');
+        return importAuthoredStory(root, params.story);
+      }
+      case 'project.videoContext.review': {
+        const {saveDesignReview}=await import('./video-design-review.ts');
+        return saveDesignReview(this.workspace,stringParam(params,'projectId')!,stringParam(params,'contextId')!,objectParams(params.review));
       }
       case 'narrative.produce': {
         for(const key of Object.keys(params))if(!['projectId','variant','mode'].includes(key))throw new Error(`invalid_narrative_production_option: ${key}`);
@@ -258,7 +269,9 @@ export class DesktopBridge {
           projectId: stringParam(params, 'projectId', false),
           name: stringParam(params, 'name', false),
           kind: stringParam(params, 'kind', false),
-          sources: Array.isArray(params.sources) ? params.sources.filter((source): source is string => typeof source === 'string') : undefined
+          sources: Array.isArray(params.sources) ? params.sources.filter((source): source is string => typeof source === 'string') : undefined,
+          videoAnalysis:params.videoAnalysis as import('./video-context.types.ts').VideoAnalysisOptions|undefined,
+          rights:params.rights as import('./video-context.types.ts').VideoRights|undefined
         });
       case 'brand.project':
         return this.ensureMediaReview().then((service) => service.projectBrand(stringParam(params, 'projectId')!));
@@ -1247,6 +1260,7 @@ export class DesktopBridge {
       'Run autonomous a2swe project generation for the selected project.',
       'The coordinator has already created this project and session. Do not call project.generate or start a nested generation; execute the existing core authoring, production and verification operations for this request.',
       'Use only source-backed contracts and repository tools; do not invent facts or brand knowledge.',
+      'Video research: source intake may include contextManifestPath/contextCardPath under intake/video-context/<contextId>/. Read those project-relative manifests and any evidence-bound human observations under agent/research/video-context-notes/ before authoring brand/tone/role references. Metadata/thumbnail-only YouTube cards do not prove that the film was watched. Yumlog frame receipts, classic OS OCR, supplied captions and measured pixels have separate provenance. Tone/actors require cited review; never identify or clone a performer/voice from a reference. Analysis-only footage is research evidence, not licensed production footage. Keep canonical factual claims separately source-grounded.',
       'Brand: canonical/render-theme.json is the project brand theme (colors, header band, highlight, fonts) that every output format and the video render from. Never hand-pick colors or fonts. If brandReceipt shows no installed brand and the subject has an owning organization or product with an official site, run core.command brand-theme with --url set to that official site; if it reports brand_site_insufficient_evidence, keep the installed default theme.',
       `Audience alignment: ${request.distribution === 'external' ? 'align for EXTERNAL readers. Cite only public or customer-shared sources, never restate or name internal-only material, and set ContentIR.distribution to external.' : request.distribution === 'internal' ? 'align for INTERNAL readers. Internal-only sources may be used, ContentIR.distribution is internal and every output is marked Internal.' : 'canonical-bind derives the audience from the cited sources (internal when any internal-only evidence is cited).'} After rendering, run core.command alignment-rank for the project, read qc/alignment/report.md, and resolve every blocker for the effective audience; review weakly grounded sentences and scenes where what is shown does not match what is said.`,
       'Do not request human editorial signoff. If a gate fails, repair and rerun the relevant local validation until the selected outputs are coherent or report a hard blocker.',
@@ -1265,6 +1279,7 @@ export class DesktopBridge {
         ? 'Triple narrative production is enabled in canonical/generation-spec.json. Keep the regular Classic A2SWE release path unchanged. After the evidence-bound Classic release exists, run core.command variant-produce for this project, then variants-verify. Produce Classic, Character Story and Hybrid for every requested output format. They share one evidence snapshot and their own isolated outputs/QC. Record partial branch failures honestly and preserve Classic. Use the original or explicitly licensed cast, authentic demo media only, and configured speech consent/budget. Do not auto-approve editorial decisions or promote a variant; the in-app Narrative review records those independently.'
         : 'The character story/hybrid workflow is OFF for this request. Preserve the existing Classic production path and do not schedule character or hybrid branches.',
       'Read the current agent/audience-perspective.json before authoring or adapting any script, narration, slides, wiki or agent cards; the persisted overlay takes precedence over a historical GenerationRequest audience. Canonical claims and their evidence stay invariant. The target audience changes narrative framing, decision focus, questions, implications and level of explanation. Preserve customer/company identity, company kind, brand URL and source URLs from this project only. release-produce also materializes the full Present, human wiki and machine agent-card views from the same shared content.',
+      ...(request.narrativeVariants?.enabled ? ['Before variant-produce, author narrative/authored-story.json in the project. See the AuthoredStory definition in packages/core/schemas/a2swe_bob.schema.json. Write each Character conversation turn in the voice of the original cast and each Hybrid turn for a different viewpoint, using this project’s research and audience. Use exact section and claim IDs from ContentIR, keep fictional characters and proposed workflow clearly identified, and cover every approved claim in each treatment. Preserve an existing authored story during refinement.'] : []),
       'Apply library/agents/a2swe-executive-engagement.agent.md. Use its identity, source-access, record-attribution and coverage rules when gathering customer, product, market or industry evidence.',
       'Prefer existing authorized read-only connectors when enterprise context is requested. Inspect actual tool schemas and connection status first. Never invent connector access, record identifiers, dates, metrics or customer matches.',
       JSON.stringify({

@@ -4,7 +4,7 @@ import {safeRelativePath} from '../../../packages/core/src/canonical.ts';
 import {safePath} from './helpers.ts';
 import {projectRevisionLabels} from './project-library.ts';
 
-export interface ProjectReviewFile {absolutePath:string;relative:string;title?:string;tags?:string[];origin:'narrative'|'revision'|'legacy-render'|'release'|'authored';captions?:string}
+export interface ProjectReviewFile {absolutePath:string;relative:string;title?:string;tags?:string[];origin:'narrative'|'native'|'revision'|'legacy-render'|'release'|'authored';captions?:string}
 const media=/\.(?:mp4|webm|mov|wav|mp3|m4a|aac|flac|ogg|png|jpe?g|webp)$/i;
 const video=/\.(?:mp4|webm|mov)$/i;
 const ignored=new Set(['node_modules','target','cache','caches','shot-cache','frames','chunks','diagnostics','intermediates','build_production','analysis','qc','characters']);
@@ -44,6 +44,9 @@ export async function projectReviewInventory(workspace:string,projectId:string,r
     }
   }
   const labels=await projectRevisionLabels(workspace,projectId);
+  const {readNativeProductionRuns}=await import('./native-production-library.ts');
+  const nativeRuns=await readNativeProductionRuns(workspace,projectId);
+  for(const run of nativeRuns)for(const file of run.files)add(file.relative,{origin:'native',title:`${run.title} — Native ${file.relative.endsWith('movie.mp4')?'movie':path.posix.basename(file.relative)}`,tags:['Native production','Review',run.current?'Current canonical':'Archived canonical'],captions:run.captions});
   for(const [relative,label]of labels)add(relative,{origin:'revision',title:label.title,tags:label.tags});
   const release=await json<{outputs?:Array<{path?:string;format?:string}>}>('release/parity-manifest.json');
   for(const output of release?.outputs??[]){
@@ -78,6 +81,6 @@ export async function projectReviewInventory(workspace:string,projectId:string,r
   for(const directory of ['assets','media','source-media','recordings','episodes'])await authored(directory);
   const files:ProjectReviewFile[]=[];
   for(const [relative,meta]of candidates){const file=await checked(relative);if(file)files.push({absolutePath:file,relative,...meta});}
-  const hasQc=Boolean(marker||await checked('qc/index.json')||await checked('agent/runbook.json')||await checked('release/parity-manifest.json'));
+  const hasQc=Boolean(nativeRuns.length||marker||await checked('qc/index.json')||await checked('agent/runbook.json')||await checked('release/parity-manifest.json'));
   return {files,hasQc};
 }

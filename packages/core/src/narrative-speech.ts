@@ -7,6 +7,7 @@ import type { ContentIR } from './contracts.ts';
 import type { PerformanceIR, SceneIR, SpeechConfig } from './bob-narrative.ts';
 import type {NarrativeAsset} from './bob-narrative.ts';
 import {applyNarrativePitch,applyNarrativeTempo,mixNarrativeMusic} from './narrative-audio-mix.ts';
+import {conversationalSpeechWindow,energyMouthCues,conversationalGapFrames} from './narrative-performance.ts';
 
 export function runMedia(command: string, args: string[]) {
   const result = spawnSync(command, args, {
@@ -36,7 +37,7 @@ export async function scoreNarration(
   fps: number,
   speech: SpeechConfig,
   voice: ContentIR['voice'],
-  mixOptions: {music?:NarrativeAsset;gainDb?:number;distribution?:'internal'|'external'} = {}
+  mixOptions: {music?:NarrativeAsset;gainDb?:number;distribution?:'internal'|'external';conversation?:boolean} = {}
 ) {
   const sessions = new Map<string, PerformanceIR[]>();
   const takes = new Map<string, Take>();
@@ -121,15 +122,21 @@ export async function scoreNarration(
         pitch=await applyNarrativePitch(take.wav,takeWav,item.pitchSemitones,{startSeconds:take.start,endSeconds:take.end});
         takeStart=0;takeEnd=pitch.durationSeconds;
       }
-      const frames = Math.ceil((take.end - take.start) * fps),
-        lead = j === 0 ? gap : 0;
-      const adjusted = { ...item, startFrame: cursor + lead, durationFrames: frames, phonemeTimingRef: null };
+      const delivery=mixOptions.conversation?await conversationalSpeechWindow(takeWav,takeStart,takeEnd):undefined;
+      const envelopeOffset=delivery?delivery.startSeconds-takeStart:0;
+      if(delivery){takeStart=delivery.startSeconds;takeEnd=delivery.endSeconds;}
+      const frames = Math.ceil((mixOptions.conversation?takeEnd-takeStart:take.end-take.start) * fps),
+        lead = j === 0 ? mixOptions.conversation?Math.max(1,Math.round(fps*.12)):gap : 0;
+      const tail=mixOptions.conversation?conversationalGapFrames(item.text,fps):gap;
+      let mouthTiming: {path:string;sha256:string;method:string}|undefined;
+      if(delivery){const file=path.join(directory,'audio','mouth',item.utteranceId+'.json');await mkdir(path.dirname(file),{recursive:true});const document={...energyMouthCues(delivery.samples,delivery.sampleRate,envelopeOffset,frames,fps),sourceWavSha256:delivery.sourceSha256,utteranceId:item.utteranceId};await writeFile(file,JSON.stringify(document,null,2)+'\n');mouthTiming={path:file,sha256:await sha256File(file),method:document.method};}
+      const adjusted = { ...item, startFrame: cursor + lead, durationFrames: frames, phonemeTimingRef: mouthTiming?.path??null };
       performances.push(adjusted);
       const extra =
         scene.demoClipRef && j === utterances.length - 1
-          ? Math.max(0, scene.durationFrames - (cursor - sceneStart) - lead - frames - gap)
+          ? Math.max(0, scene.durationFrames - (cursor - sceneStart) - lead - frames - tail)
           : 0;
-      const length = lead + frames + gap + extra;
+      const length = lead + frames + tail + extra;
       const chunk = path.join(directory, 'audio', String(n) + '-' + String(j) + '.wav');
       const filter =
         'atrim=start=' +
@@ -168,6 +175,7 @@ export async function scoreNarration(
         metadata: path.relative(directory, take.metadata).split(path.sep).join('/'),
         ...(pitch?{appliedPitch:pitch}:{}),
         ...(take.localTempo?{appliedTempo:take.localTempo}:{})
+        ,...(delivery?{conversation:{trimStartSeconds:delivery.trimStartSeconds,trimEndSeconds:delivery.trimEndSeconds,thresholdDbfs:delivery.thresholdDbfs,safetyLeadSeconds:delivery.safetyLeadSeconds,safetyTailSeconds:delivery.safetyTailSeconds,leadFrames:lead,responseGapFrames:tail},mouthTiming:{...mouthTiming,path:path.relative(directory,mouthTiming!.path).split(path.sep).join('/')}}:{})
       });
       cursor += length;
     }

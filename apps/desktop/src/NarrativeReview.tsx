@@ -279,6 +279,28 @@ export function NarrativeReview({ projectId }: { projectId: string }) {
           Refresh variants
         </button>
       </header>
+      <details className="review-evidence">
+        <summary>Authored dialogue</summary>
+        <p>Import a Character and Hybrid script linked to this project's section and claim IDs. Render the treatments to apply the script.</p>
+        <label>Story JSON <input type="file" accept="application/json,.json" disabled={!isNative || producing} onChange={async event => {
+          const file = event.currentTarget.files?.[0];
+          event.currentTarget.value = "";
+          if (!file) return;
+          setBusy(true);
+          setError("");
+          setMessage("");
+          try {
+            if (file.size > 512_000) throw new Error("Choose a story JSON file under 512 KB.");
+            const result = await bridgeRequest<{characterTurns:number;hybridTurns:number}>("narrative.story.import", {projectId, story:JSON.parse(await file.text())});
+            setMessage(`Saved ${result.characterTurns} Character turns and ${result.hybridTurns} Hybrid turns.`);
+          } catch (reason) {
+            setError(reason instanceof Error ? reason.message : String(reason));
+          } finally {
+            setBusy(false);
+          }
+        }}/></label>
+        <button className="secondary-button" disabled={!isNative || producing} onClick={() => void produce()}>Render treatments</button>
+      </details>
       {displayError && (
         <p className="error-banner" role="alert">
           {displayError}

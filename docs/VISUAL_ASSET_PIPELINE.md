@@ -126,7 +126,7 @@ visuals in documents, request the `remotion` format so the still images exist.
 
 ## Speech and visual coupling
 
-The generated Remotion project uses local Python 3.14 speech synthesis, measured
+The generated Remotion project uses local Python 3.15 speech synthesis, measured
 audio duration, and encoded-media QC. Narration paragraphs align directly to scenes
 only when paragraph count matches scene count. Otherwise the renderer falls back to
 proportional text length for scene cuts.
