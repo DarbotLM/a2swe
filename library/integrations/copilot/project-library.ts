@@ -369,17 +369,24 @@ export class ProjectLibraryService {
         const isDeck = format === 'pptx';
         const proofDigest = isDeck ? proof?.pptx?.sha256 : proof?.docx?.sha256;
         const count = isDeck ? proof?.pptx?.slides : proof?.docx?.pages;
-        if (proofDigest && typeof count === 'number' && count > 0 && (await sha256File(physical)) === proofDigest) {
+        if (proofDigest && typeof count === 'number' && Number.isSafeInteger(count) && count > 0 && (await sha256File(physical)) === proofDigest) {
           const dir = isDeck ? 'qc/native-office/slides' : 'qc/native-office/pages';
           const pattern = isDeck ? /^slide(\d+)\.png$/i : /^word-(\d+)\.png$/i;
-          const pages = (await entries(this.workspace, projectId, dir))
-            .filter((file) => file.isFile() && pattern.test(file.name))
-            .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
+          const numbered = new Map<number,string>();
+          let duplicate = false;
+          for (const file of await entries(this.workspace, projectId, dir)) {
+            const match = file.isFile() && pattern.exec(file.name);
+            const number = match ? Number(match[1]) : 0;
+            // Extra pages from an older export do not belong to this receipt.
+            if (!Number.isSafeInteger(number) || number < 1 || number > count) continue;
+            if (numbered.has(number)) duplicate = true;
+            numbered.set(number,file.name);
+          }
           item.detail = `${count} ${isDeck ? (count === 1 ? 'slide' : 'slides') : count === 1 ? 'page' : 'pages'}`;
-          if (pages.length === count) {
+          if (!duplicate && numbered.size === count) {
             item.previewPages = await Promise.all(
-              pages.map(async (file) => {
-                const page = `${dir}/${file.name}`;
+              Array.from({length:count}, (_,index) => numbered.get(index+1)!).map(async (name) => {
+                const page = `${dir}/${name}`;
                 const pageInfo = await stat(await physicalFile(this.workspace, projectId, page));
                 return urlFor(page, 'image/png', `${pageInfo.size}-${pageInfo.mtimeMs}`);
               })
