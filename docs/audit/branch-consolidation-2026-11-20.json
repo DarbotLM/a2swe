@@ -688,7 +688,7 @@
     },
     "nativeDotnetBuilds": "Agent client and production worker built without warnings or errors",
     "desktopViteBuild": "passed",
-    "nativeWebview": "Source compilation passed using exact npm-cached archives, with the production builder verifying each SHA-512. PowerShell public-registry TLS failed on this host; default public download was not verified locally.",
+    "nativeWebview": "Source compilation passed using exact npm-cached archives, with the production builder verifying each SHA-512. PowerShell public-registry TLS failed on this host; default public download was not verified locally. Hosted desktop CI also passed the production download, SHA-512 verification and build path.",
     "remotion": "Template typecheck, production bundle and persistent-browser-profile check passed",
     "syntheticAssets": {
       "images": 3,
@@ -697,7 +697,25 @@
     "contracts": "passed",
     "embeddedToolCatalog": "passed after normalizing CRLF for Windows checks",
     "workflows": "YAML parsed successfully; current official action release SHAs pinned",
-    "hostedCI": "Pending audit-branch push"
+    "hostedCI": {
+      "codeCommit": "5feec9eceeb7000175527b97740a16a8513567c5",
+      "coreAndDesktop": {
+        "result": "success",
+        "url": "https://github.com/DarbotLM/a2swe/actions/runs/44716357781",
+        "jobs": [
+          "core (windows-latest)",
+          "core (ubuntu-latest)",
+          "desktop"
+        ]
+      },
+      "documentation": {
+        "result": "success",
+        "commit": "462d8fffae38448500af3187779ad2d1d934f1d2",
+        "url": "https://github.com/DarbotLM/a2swe/actions/runs/44714939288",
+        "note": "Subsequent code change affects only media review and a workspace test; documentation inputs unchanged."
+      },
+      "iteration": "First Windows CI exposed short versus long workspace path handling. Canonical filesystem paths fix native subtitle discovery; workspace registration test compares real paths. Affected tests and the full local suite passed, followed by successful hosted CI on both platforms."
+    }
   },
   "openDependencyAlerts": [
     {
