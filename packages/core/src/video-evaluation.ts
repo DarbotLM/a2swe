@@ -1,4 +1,5 @@
-import {readFile, writeFile, mkdir, realpath,stat} from 'node:fs/promises';
+import {readFile, writeFile, rename, rm, realpath,stat} from 'node:fs/promises';
+import {randomUUID} from 'node:crypto';
 import path from 'node:path';
 import {digest, sha256File} from './canonical.ts';
 import {embedTexts, cosine, semanticModel} from './semantic.ts';
@@ -176,6 +177,10 @@ export async function evaluateProjectVideo(root:string,contextPath:string,transc
       {id:'yumlog-receipts',status:context.frames.length&&context.frames.every(f=>f.yumlog.verified)?'passed':'blocked'},
       {id:'editorial-grounding',status:'pending'},{id:'reference-transcript',status:'pending'}],segments};
   const out=path.join(await within(root,path.join('intake','video-context',context.contextId)),'evaluation.json');
-  await mkdir(path.dirname(out),{recursive:true});await writeFile(out,JSON.stringify(report,null,2)+'\n');
+  const staging=out+'.'+randomUUID()+'.tmp';
+  try {
+    await writeFile(staging,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
+    await rename(staging,out);
+  } finally {await rm(staging,{force:true});}
   return {output:out,metrics:report.metrics,gates:report.gates};
 }
