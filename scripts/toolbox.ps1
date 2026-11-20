@@ -369,12 +369,50 @@ function Install-Ffmpeg {
     if (-not $ff -or -not $fp) { Fail 'ffmpeg/ffprobe not on PATH after install.' 2 }
     Write-Log 'OK' "ffmpeg -> $ff ($((& $ff -hide_banner -version)[0]))"
 }
+# The bridge runs desktop.ts with Node 26 type stripping. Returns the first Node 26+
+# among the toolbox copy and PATH, or $null. Older versions are never returned.
+function Get-Node26 {
+    $portable = Join-Path $env:LOCALAPPDATA "a2swe\toolbox\tools\node-v$NodeVersion-win-x64\node.exe"
+    foreach ($candidate in @($portable, (Get-Tool @('node.exe', 'node')))) {
+        if (-not $candidate -or -not (Test-Path -LiteralPath $candidate -PathType Leaf)) { continue }
+        $v = ((& $candidate --version 2>$null) -replace '^v', '').Trim()
+        if ($v -match '^(\d+)\.\d+\.\d+$' -and [int]$Matches[1] -ge 26) { return $candidate }
+    }
+    return $null
+}
+# A persisted A2SWE_NODE that is not Node 26+ (an old toolbox Node 24) would pin the
+# desktop bridge to it. Repoint it, or clear it when no Node 26 exists.
+function Sync-A2sweNodeEnv([string]$Node) {
+    $saved = [Environment]::GetEnvironmentVariable('A2SWE_NODE', 'User')
+    if ($Node) {
+        if ($saved -ne $Node) { Write-Log 'INFO' "A2SWE_NODE: '$saved' -> '$Node'" }
+        [Environment]::SetEnvironmentVariable('A2SWE_NODE', $Node, 'User'); $env:A2SWE_NODE = $Node
+    } elseif ($saved) {
+        Write-Log 'WARN' "A2SWE_NODE '$saved' is not Node 26; clearing it."
+        [Environment]::SetEnvironmentVariable('A2SWE_NODE', $null, 'User'); Remove-Item Env:A2SWE_NODE -ErrorAction SilentlyContinue
+    }
+}
+# Toolbox Node archives other than the pinned 26.x are dead weight and a footgun.
+function Remove-StaleToolboxNode {
+    $toolDir = Join-Path $env:LOCALAPPDATA 'a2swe\toolbox\tools'
+    Get-ChildItem -LiteralPath $toolDir -Directory -Filter 'node-v*-win-x64' -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -ne "node-v$NodeVersion-win-x64" -and $_.Name -notmatch '^node-v26\.' } |
+        ForEach-Object {
+            $exe = Join-Path $_.FullName 'node.exe'
+            $busy = Get-Process node -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe }
+            if ($busy) { Write-Log 'WARN' "Stale $($_.Name) is in use by PID $($busy.Id -join ','); left in place."; return }
+            Remove-Item -LiteralPath $_.FullName -Recurse -Force
+            Write-Log 'OK' "Removed stale toolbox $($_.Name)."
+        }
+}
 function Install-Node {
     Write-Log 'STEP' 'Node.js 26'
+    Remove-StaleToolboxNode
     $node = Get-Tool @('node.exe')
     $version = if ($node) { ((& $node --version) -replace '^v', '').Trim() }
     if ($version -match '^26\.\d+\.\d+$' -and [version]$version -ge [version]$NodeVersion) {
         Write-Log 'OK' "node -> $node (v$version); npm $((& (Get-Npm) --version))"
+        if ([Environment]::GetEnvironmentVariable('A2SWE_NODE', 'User')) { Sync-A2sweNodeEnv (Get-Node26) }
         return
     }
 
@@ -399,6 +437,7 @@ function Install-Node {
     $node = Get-Tool @('node.exe')
     if ((& $node --version) -ne "v$NodeVersion") { Fail "Node v$NodeVersion failed verification." 2 }
     Write-Log 'OK' "node -> $node (v$NodeVersion); npm $((& (Get-Npm) --version))"
+    if ([Environment]::GetEnvironmentVariable('A2SWE_NODE', 'User')) { Sync-A2sweNodeEnv (Get-Node26) }
 }
 function Initialize-Msvc {
     $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
@@ -1227,20 +1266,16 @@ function Invoke-Install {
     Write-Log 'OK' "Installed: $($exe.FullName)"
 }
 function Invoke-RegisterWorkspace {
-    $portableNode = Join-Path $env:LOCALAPPDATA "a2swe\toolbox\tools\node-v$NodeVersion-win-x64\node.exe"
-    $node = if (Test-Path -LiteralPath $portableNode -PathType Leaf) { $portableNode } else { Get-Tool @('node.exe', 'node') }
-    if ($node) {
-        $version = (& $node --version).Trim()
-        if ($version -notmatch '^v26\.\d+\.\d+$') { $node = $null }
-    }
+    $node = Get-Node26
     $registration = Register-A2sweWorkspace -RepoRoot $RepoRoot -NodePath $node
     Write-Log 'OK' "Workspace registered: $($registration.workspace) -> $($registration.registrationPath)"
 }
 function Invoke-Launch {
     Write-Log 'STEP' '== Launch =='
     Stop-A2swe
-    $node = Get-Tool @('node.exe')
-    if ($node) { [Environment]::SetEnvironmentVariable('A2SWE_NODE', $node, 'User') }
+    $node = Get-Node26
+    Sync-A2sweNodeEnv $node
+    if (-not $node) { Fail 'Node 26 not found; run -Step Deps first. The desktop bridge will not start on older Node.' 6 }
     [Environment]::SetEnvironmentVariable('A2SWE_WORKSPACE', $RepoRoot, 'User')
     if ($InstallKind -eq 'Msix') {
         Import-Module Appx -UseWindowsPowerShell -WarningAction SilentlyContinue
@@ -1254,12 +1289,6 @@ function Invoke-Launch {
         $exe = Get-InstalledExe
         if (-not $exe) { Fail 'Installed app executable not found.' 6 }
         $env:A2SWE_WORKSPACE = $RepoRoot
-        $portableNode = Join-Path $env:LOCALAPPDATA "a2swe\toolbox\tools\node-v$NodeVersion-win-x64\node.exe"
-        if (Test-Path -LiteralPath $portableNode) { $node = $portableNode }
-        if ($node) {
-            $env:A2SWE_NODE = $node
-            [Environment]::SetEnvironmentVariable('A2SWE_NODE', $node, 'User')
-        }
         $proc = Start-Process -FilePath $exe.FullName -WorkingDirectory $exe.DirectoryName -PassThru
     }
     $script:LaunchedPid = $proc.Id
