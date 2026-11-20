@@ -88,7 +88,7 @@ For an extracted framework source archive, start with
 [Source distribution setup](docs/source-distribution.md). It explains workspace
 registration, relocation and the external runtime/model requirements.
 
-Use Node.js 24 and the toolbox-managed Python 3.15 renderer.
+Use Node.js 26 and the toolbox-managed Python 3.15 renderer.
 
 ```powershell
 npm ci --ignore-scripts

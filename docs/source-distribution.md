@@ -19,7 +19,7 @@ or newer. Keep the extracted source after installing the desktop app.
 
 | Dependency | Use and provisioning |
 | --- | --- |
-| Node 24.8+ within major version 24 | Core, SDK bridge, tests and rendering orchestration. Toolbox installs a verified official Node archive when needed. |
+| Node 26.0+ within major version 26 | Core, SDK bridge, tests and rendering orchestration. Toolbox installs a verified official Node archive when needed. |
 | Public npm registry | Install locked root, desktop, integration and optional docs packages. The integration `.npmrc` pins the public `@microsoft` scope to `https://registry.npmjs.org/`. |
 | Copilot SDK/account | The integration pins public `@microsoft/copilot-sdk` 2.0.1 and its bundled compatible runtime. Account sign-in is separate from package installation. |
 | Git and GitHub CLI | Toolbox retrieves the pinned Kokoro/Misaki fork commits in `template/speech-sources.json`. Provide GitHub access to those repositories. |

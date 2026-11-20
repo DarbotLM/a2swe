@@ -7,7 +7,7 @@ description: Install the root workspace, shared Python 3.15 environment, and opt
 
 The current verified baseline is:
 
-- Node.js 24
+- Node.js 26
 - npm lockfile installation
 - Python 3.15 in `.a2swe/speech315` on Windows
 - FFmpeg and ffprobe for encoded-media QC

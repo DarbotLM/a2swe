@@ -58,7 +58,7 @@ npm run desktop:build
 
 The root `desktop`, `desktop:build`, and `desktop:check` commands launch, package,
 and compile the native app. The packaged host uses the configured checkout and
-installed Node 24. It does not bundle model weights or private knowledge files.
+installed Node 26. It does not bundle model weights or private knowledge files.
 
 ## Shared agent and tools
 

@@ -13,7 +13,7 @@ deterministic stop of running instances before install/launch, and a final
 verification of the installed, running build.
 
 Steps (run in this order when -Step All, the default):
-  Deps     Install/verify Git, Node (>= 24.8), Python (3.15 by default,
+  Deps     Install/verify Git, Node (>= 26.13), Python (3.15 by default,
            with a python3 alias), FFmpeg/FFprobe, Rust/cargo, the MSVC desktop toolchain and the
            Windows SDK packaging tools (makeappx, signtool). The toolbox uses
            official Node archives and WinGet for missing system tools. The renderer
@@ -80,8 +80,8 @@ param(
 
     [ValidatePattern('^\d+\.\d+(\.\d+)?$')]
     [string]$PythonVersion = '3.15',
-    [ValidatePattern('^24\.\d+\.\d+$')]
-    [string]$NodeVersion = '24.8.0',
+    [ValidatePattern('^26\.\d+\.\d+$')]
+    [string]$NodeVersion = '26.13.0',
 
     [ValidateSet('Nsis', 'Msix')]
     [string]$InstallKind = 'Nsis',
@@ -271,10 +271,10 @@ function Install-Ffmpeg {
     Write-Log 'OK' "ffmpeg -> $ff ($((& $ff -hide_banner -version)[0]))"
 }
 function Install-Node {
-    Write-Log 'STEP' 'Node.js 24'
+    Write-Log 'STEP' 'Node.js 26'
     $node = Get-Tool @('node.exe')
     $version = if ($node) { ((& $node --version) -replace '^v', '').Trim() }
-    if ($version -match '^24\.\d+\.\d+$' -and [version]$version -ge [version]$NodeVersion) {
+    if ($version -match '^26\.\d+\.\d+$' -and [version]$version -ge [version]$NodeVersion) {
         Write-Log 'OK' "node -> $node (v$version); npm $((& (Get-Npm) --version))"
         return
     }
@@ -872,7 +872,7 @@ function Invoke-RegisterWorkspace {
     $node = if (Test-Path -LiteralPath $portableNode -PathType Leaf) { $portableNode } else { Get-Tool @('node.exe', 'node') }
     if ($node) {
         $version = (& $node --version).Trim()
-        if ($version -notmatch '^v24\.\d+\.\d+$' -or [version]$version.Substring(1) -lt [version]'24.8.0') { $node = $null }
+        if ($version -notmatch '^v26\.\d+\.\d+$') { $node = $null }
     }
     $registration = Register-A2sweWorkspace -RepoRoot $RepoRoot -NodePath $node
     Write-Log 'OK' "Workspace registered: $($registration.workspace) -> $($registration.registrationPath)"

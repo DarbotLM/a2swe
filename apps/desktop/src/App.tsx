@@ -238,7 +238,7 @@ function Console() {
     {settingsOpen && <div className="settings-backdrop"><form className="settings-dialog" onSubmit={event => {event.preventDefault();if (!settings) return;void action(async () => {
       const saved = await saveSettings(settings);await invoke('restart_bridge', {settings: saved});await refresh();await agent.refresh();setSettingsOpen(false);
     });}}><h2>Local workspace</h2><label>Checkout path<input aria-label="Workspace path" value={settings?.workspace ?? ''} onChange={event => setSettings({...settings, workspace: event.target.value})}/></label>
-      <label>Node 24 executable (optional)<input aria-label="Node executable" value={settings?.nodePath ?? ''} onChange={event => setSettings({workspace: settings?.workspace ?? '', nodePath: event.target.value})}/></label>
+      <label>Node 26 executable (optional)<input aria-label="Node executable" value={settings?.nodePath ?? ''} onChange={event => setSettings({workspace: settings?.workspace ?? '', nodePath: event.target.value})}/></label>
       <p>Copilot uses your installed authentication. Media uses the selected checkout's shared Python environment and models.</p>
       <button className="primary-button" disabled={!isNative || busy}>Save and reconnect</button><button type="button" className="secondary-button" onClick={() => setSettingsOpen(false)}>Cancel</button>
       <button type="button" className="secondary-button" disabled={!isNative} onClick={() => void invoke('quit_app').catch(agent.reportError)}>Quit app</button>

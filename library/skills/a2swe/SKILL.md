@@ -7,7 +7,7 @@ description: Validate and resume an a2swe project's runbook, release inputs, and
 
 ## Prerequisites
 
-Use this skill inside an a2swe checkout with Node 24 and the repository Python
+Use this skill inside an a2swe checkout with Node 26 and the repository Python
 3.14 environment available.
 
 Read:

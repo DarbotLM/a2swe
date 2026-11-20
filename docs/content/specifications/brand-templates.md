@@ -29,7 +29,7 @@ negative-space geometry in an `a2swe-scenario/2` authoring plan.
 `template/scripts/brand-plan.ts` supplies the shared types, plan construction,
 geometry validation, warnings, and coding-agent instructions.
 `template/scripts/check_brand_plan.ts` is copied into newly scaffolded projects
-and checks an exported plan without dependencies, using Node 24.
+and checks an exported plan without dependencies, using Node 26.
 
 **The composition recipes are an authoring and preflight contract, not a core
 release contract.** The core PPTX adapter applies the brand theme to its own

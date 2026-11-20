@@ -19,7 +19,7 @@ responses in both windows, MCP core command execution, image preview, knowledge
 search, public URL intake, and a permission-gated workspace write approved from
 the widget. These checks use the native WebView2 bridge, not browser mocks.
 
-This is a local developer application. It requires an a2swe checkout, Node 24,
+This is a local developer application. It requires an a2swe checkout, Node 26,
 the integration dependencies, and an authenticated Copilot runtime. Generating
 media also requires the existing Python 3.14 speech environment and local
 models. Installing the desktop application does not install models or grant
@@ -37,8 +37,8 @@ npm run desktop:check
 npm run desktop:build
 ```
 
-Use Settings to select the checkout and an absolute Node 24 executable when
-Node 24 is not the default on `PATH`. Save and reconnect applies changes without
+Use Settings to select the checkout and an absolute Node 26 executable when
+Node 26 is not the default on `PATH`. Save and reconnect applies changes without
 restarting the desktop app. Closing the console while the widget is visible
 keeps the shared session available.
 
@@ -50,7 +50,7 @@ node library/integrations/copilot/session.ts --doctor
 ```
 
 The native host starts the bridge automatically. For another MCP client, register
-this local stdio server with Node 24 and an absolute workspace path:
+this local stdio server with Node 26 and an absolute workspace path:
 
 ```powershell
 node library/integrations/copilot/mcp-server.ts --workspace C:\path\to\a2swe

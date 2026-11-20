@@ -22,8 +22,8 @@ function Register-A2sweWorkspace {
         $node = (Resolve-Path -LiteralPath $NodePath -ErrorAction Stop).ProviderPath
         if (-not (Test-Path -LiteralPath $node -PathType Leaf)) { throw 'NodePath must identify an executable file.' }
         $version = (& $node --version).Trim()
-        if ($LASTEXITCODE -ne 0 -or $version -notmatch '^v24\.\d+\.\d+$' -or [version]$version.Substring(1) -lt [version]'24.8.0') {
-            throw 'Workspace registration requires Node 24.8 or later within major version 24.'
+        if ($LASTEXITCODE -ne 0 -or $version -notmatch '^v26\.\d+\.\d+$') {
+            throw 'Workspace registration requires Node 26 (major version 26).'
         }
         $record['nodePath'] = $node
     }
