@@ -1,0 +1,507 @@
+{
+  "schemaVersion": "1.0.0",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "sampleRate": 48000,
+  "durationInFrames": 3504,
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "title": "MAI Code 2: route the work, verify the output",
+      "body": "Bottom line: route demanding agentic and multi-file work to MAI Code 2, use Code 2 Flash for routine volume, and keep human review, least privilege and tests in the loop.",
+      "narration": "Bottom line: route demanding agentic and multi-file work to MAI Code 2, use Code 2 Flash for routine volume, and keep human review, least privilege and tests in the loop.",
+      "claims": [
+        "Microsoft positions MAI Code 2 for demanding, long-horizon agentic coding and MAI Code 2 Flash for high-volume everyday development; the models share a lineage and differ primarily in scale.",
+        "MAI Code 2 is a text-and-image sparse Mixture-of-Experts model with 77 billion active and about 2.8 trillion total parameters, a 1-million-token context window, configurable reasoning effort, and hosted Azure delivery rather than distributed local weights.",
+        "Microsoft reports that MAI Code 2 reaches 98% of GPT-6.1 Sol performance at 40% of cost and 96% of Claude Opus 5.5 performance at 5% of cost; a blind frontend study favored it over GPT-6 Sol in 64% of comparisons, under workload- and pricing-specific evaluation caveats.",
+        "On Microsoft’s MSBench configuration, MAI Code 2 scored 73.2% on DeepSWE 1.1, 84.6% on TerminalBench 2.1 and 43.1% on SWE Atlas, compared with 59.9%, 78.3% and 44.8% for Code 2 Flash; these results are benchmark evidence, not a guarantee for every repository.",
+        "MAI Code 2 and Code 2 Flash are available in GitHub Copilot, while Code 2 Flash is in limited-access preview in Microsoft Foundry; Microsoft also presents attributed partner-specific fine-tuning results, which should not be generalized as universal outcomes.",
+        "MAI Code 2 training combines public, commercially acquired and crawled code and vision-language data with more than 1.4 million post-training task prompts, about 166 billion trained tokens and 16 task families selected for agentic software engineering.",
+        "Microsoft directs developers to treat output as a draft, review and security-test code, keep humans in control of side effects, and account for an August 2026 knowledge cut-off and incomplete coverage of recent libraries, APIs and vulnerabilities.",
+        "Safety evaluations report strong indirect prompt-injection resistance and authorization-boundary behavior, but the model card also discloses alignment risks and states that safeguard conflicts can still produce risky agentic behavior, requiring least privilege and monitoring."
+      ],
+      "claimSources": [
+        "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+        "MAI Code 2 and MAI Code 2 Flash Model Card",
+        "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+        "MAI Code 2 and MAI Code 2 Flash Model Card",
+        "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+        "Data Summary for MAI Code 2",
+        "MAI Code 2 and MAI Code 2 Flash Model Card",
+        "MAI Code 2 and MAI Code 2 Flash Model Card"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-positioning",
+          "sourceTitle": "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+          "canonicalUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/"
+        },
+        {
+          "evidenceId": "ev-foundry-demand",
+          "sourceTitle": "From model choice to your durable advantage: Build AI that keeps improving",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/from-model-choice-to-your-durable-advantage-build-ai-that-keeps-improving/4573609"
+        },
+        {
+          "evidenceId": "ev-foundry-flash",
+          "sourceTitle": "From model choice to your durable advantage: Build AI that keeps improving",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/from-model-choice-to-your-durable-advantage-build-ai-that-keeps-improving/4573609"
+        },
+        {
+          "evidenceId": "ev-architecture",
+          "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf"
+        },
+        {
+          "evidenceId": "ev-scale-context",
+          "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf"
+        },
+        {
+          "evidenceId": "ev-hosted",
+          "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf"
+        },
+        {
+          "evidenceId": "ev-price",
+          "sourceTitle": "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+          "canonicalUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/"
+        },
+        {
+          "evidenceId": "ev-visual",
+          "sourceTitle": "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+          "canonicalUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/"
+        },
+        {
+          "evidenceId": "ev-comparison-caveat",
+          "sourceTitle": "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+          "canonicalUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/"
+        },
+        {
+          "evidenceId": "ev-benchmarks",
+          "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf"
+        },
+        {
+          "evidenceId": "ev-availability",
+          "sourceTitle": "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+          "canonicalUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/"
+        },
+        {
+          "evidenceId": "ev-custom-tuning",
+          "sourceTitle": "Custom Models",
+          "canonicalUrl": "https://microsoft.ai/models/custom-models/"
+        },
+        {
+          "evidenceId": "ev-training-mix",
+          "sourceTitle": "Data Summary for MAI Code 2",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-Data-Card.pdf"
+        },
+        {
+          "evidenceId": "ev-training-scale",
+          "sourceTitle": "Data Summary for MAI Code 2",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-Data-Card.pdf"
+        },
+        {
+          "evidenceId": "ev-training-selection",
+          "sourceTitle": "Data Summary for MAI Code 2",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-Data-Card.pdf"
+        },
+        {
+          "evidenceId": "ev-human-review",
+          "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf"
+        },
+        {
+          "evidenceId": "ev-limitations",
+          "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf"
+        },
+        {
+          "evidenceId": "ev-prompt-injection",
+          "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf"
+        },
+        {
+          "evidenceId": "ev-alignment",
+          "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf"
+        }
+      ],
+      "assetIds": [],
+      "visual": null,
+      "visualId": null,
+      "decision": "Approve MAI Code 2 as a routed production coding tier: reserve Code 2 for demanding multi-file work, use Code 2 Flash for routine volume, and enforce human review, least privilege, test evidence and workload-specific evaluation.",
+      "startFrame": 0,
+      "durationInFrames": 420,
+      "endFrame": 420,
+      "speechStartFrame": 8,
+      "speechEndFrame": 412
+    },
+    {
+      "id": "routing-decision",
+      "kind": "section",
+      "title": "1. Route work by complexity",
+      "body": "Route complex refactors, deep debugging and repo-wide UI work to MAI Code 2. Use Code 2 Flash for explanations, targeted edits and routine fixes. Measure quality, latency and cost locally.",
+      "narration": "Route complex refactors, deep debugging and repo-wide UI work to MAI Code 2. Use Code 2 Flash for explanations, targeted edits and routine fixes. Measure quality, latency and cost locally.",
+      "claims": [
+        "Microsoft positions MAI Code 2 for demanding, long-horizon agentic coding and MAI Code 2 Flash for high-volume everyday development; the models share a lineage and differ primarily in scale."
+      ],
+      "claimSources": [
+        "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-positioning",
+          "sourceTitle": "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+          "canonicalUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/"
+        },
+        {
+          "evidenceId": "ev-foundry-demand",
+          "sourceTitle": "From model choice to your durable advantage: Build AI that keeps improving",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/from-model-choice-to-your-durable-advantage-build-ai-that-keeps-improving/4573609"
+        },
+        {
+          "evidenceId": "ev-foundry-flash",
+          "sourceTitle": "From model choice to your durable advantage: Build AI that keeps improving",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/from-model-choice-to-your-durable-advantage-build-ai-that-keeps-improving/4573609"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  task[\"WORK ARRIVES\"] --> classify{\"COMPLEX?\"}\n  classify -->|YES| code2[\"MAI CODE 2\\nDeep + multi-file\"]\n  classify -->|NO| flash[\"CODE 2 FLASH\\nRoutine + high-volume\"]\n  code2 --> verify[\"REVIEW + TEST\"]\n  flash --> verify",
+        "caption": "Route difficult agentic work to Code 2 and routine volume to Code 2 Flash, then verify both."
+      },
+      "visualId": "01-routing-decision",
+      "decision": "Approve MAI Code 2 as a routed production coding tier: reserve Code 2 for demanding multi-file work, use Code 2 Flash for routine volume, and enforce human review, least privilege, test evidence and workload-specific evaluation.",
+      "startFrame": 420,
+      "durationInFrames": 484,
+      "endFrame": 904,
+      "speechStartFrame": 428,
+      "speechEndFrame": 896
+    },
+    {
+      "id": "technical-profile",
+      "kind": "section",
+      "title": "2. Know the technical operating profile",
+      "body": "The family accepts text and images, uses sparse Mixture-of-Experts architecture and offers about one million tokens of context. MAI Code 2 is the 77-billion-active model. Azure hosts the variants, so deployment is an access, capacity and governance decision, not a local-weights task.",
+      "narration": "The family accepts text and images, uses sparse Mixture-of-Experts architecture and offers about one million tokens of context. MAI Code 2 is the 77-billion-active model. Azure hosts the variants, so deployment is an access, capacity and governance decision, not a local-weights task.",
+      "claims": [
+        "MAI Code 2 is a text-and-image sparse Mixture-of-Experts model with 77 billion active and about 2.8 trillion total parameters, a 1-million-token context window, configurable reasoning effort, and hosted Azure delivery rather than distributed local weights."
+      ],
+      "claimSources": [
+        "MAI Code 2 and MAI Code 2 Flash Model Card"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-architecture",
+          "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf"
+        },
+        {
+          "evidenceId": "ev-scale-context",
+          "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf"
+        },
+        {
+          "evidenceId": "ev-hosted",
+          "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart TB\n  inputs[\"TEXT + IMAGES\"] --> model[\"SPARSE MoE\\n1M CONTEXT\"]\n  model --> effort{\"REASONING\\nEFFORT\"}\n  effort --> quality[\"QUALITY\"]\n  effort --> latency[\"LATENCY + COST\"]\n  model --> azure[\"HOSTED ON AZURE\"]",
+        "caption": "Long-context multimodal capability is balanced by reasoning effort, latency, cost and hosted-service controls."
+      },
+      "visualId": "02-technical-profile",
+      "decision": "Approve MAI Code 2 as a routed production coding tier: reserve Code 2 for demanding multi-file work, use Code 2 Flash for routine volume, and enforce human review, least privilege, test evidence and workload-specific evaluation.",
+      "startFrame": 904,
+      "durationInFrames": 688,
+      "endFrame": 1592,
+      "speechStartFrame": 912,
+      "speechEndFrame": 1583
+    },
+    {
+      "id": "evidence-economics",
+      "kind": "section",
+      "title": "3. Use evidence, not leaderboard intuition",
+      "body": "Microsoft reports near-frontier coding results at lower listed cost, plus strong visual-coding preference. Its caveat matters: performance and price depend on workload, reasoning effort, configuration and promotions. Reproduce representative tasks in the target harness before setting policy.",
+      "narration": "Microsoft reports near-frontier coding results at lower listed cost, plus strong visual-coding preference. Its caveat matters: performance and price depend on workload, reasoning effort, configuration and promotions. Reproduce representative tasks in the target harness before setting policy.",
+      "claims": [
+        "Microsoft reports that MAI Code 2 reaches 98% of GPT-6.1 Sol performance at 40% of cost and 96% of Claude Opus 5.5 performance at 5% of cost; a blind frontend study favored it over GPT-6 Sol in 64% of comparisons, under workload- and pricing-specific evaluation caveats.",
+        "On Microsoft’s MSBench configuration, MAI Code 2 scored 73.2% on DeepSWE 1.1, 84.6% on TerminalBench 2.1 and 43.1% on SWE Atlas, compared with 59.9%, 78.3% and 44.8% for Code 2 Flash; these results are benchmark evidence, not a guarantee for every repository."
+      ],
+      "claimSources": [
+        "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+        "MAI Code 2 and MAI Code 2 Flash Model Card"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-price",
+          "sourceTitle": "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+          "canonicalUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/"
+        },
+        {
+          "evidenceId": "ev-visual",
+          "sourceTitle": "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+          "canonicalUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/"
+        },
+        {
+          "evidenceId": "ev-comparison-caveat",
+          "sourceTitle": "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+          "canonicalUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/"
+        },
+        {
+          "evidenceId": "ev-benchmarks",
+          "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "marp",
+        "source": "# WORKLOAD SCORECARD\n\n| PROVE | MEASURE | DECIDE |\n|---|---|---|\n| Four real tasks | Quality + latency + cost | Route + budget |\n\n**Benchmark claims do not replace a local eval.**",
+        "caption": "Convert benchmark claims into a local workload scorecard before deployment decisions."
+      },
+      "visualId": "03-evidence-economics",
+      "decision": "Approve MAI Code 2 as a routed production coding tier: reserve Code 2 for demanding multi-file work, use Code 2 Flash for routine volume, and enforce human review, least privilege, test evidence and workload-specific evaluation.",
+      "startFrame": 1592,
+      "durationInFrames": 659,
+      "endFrame": 2251,
+      "speechStartFrame": 1600,
+      "speechEndFrame": 2243
+    },
+    {
+      "id": "access-data",
+      "kind": "section",
+      "title": "4. Plan access, customization and provenance",
+      "body": "MAI Code 2 is available in GitHub Copilot; Code 2 Flash is in limited-access Foundry preview. Training spans a large code and vision corpus plus 1.4 million post-training prompts. Partner tuning stories suggest potential, but each needs a local holdout evaluation.",
+      "narration": "MAI Code 2 is available in GitHub Copilot; Code 2 Flash is in limited-access Foundry preview. Training spans a large code and vision corpus plus 1.4 million post-training prompts. Partner tuning stories suggest potential, but each needs a local holdout evaluation.",
+      "claims": [
+        "MAI Code 2 and Code 2 Flash are available in GitHub Copilot, while Code 2 Flash is in limited-access preview in Microsoft Foundry; Microsoft also presents attributed partner-specific fine-tuning results, which should not be generalized as universal outcomes.",
+        "MAI Code 2 training combines public, commercially acquired and crawled code and vision-language data with more than 1.4 million post-training task prompts, about 166 billion trained tokens and 16 task families selected for agentic software engineering."
+      ],
+      "claimSources": [
+        "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+        "Data Summary for MAI Code 2"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-availability",
+          "sourceTitle": "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+          "canonicalUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/"
+        },
+        {
+          "evidenceId": "ev-custom-tuning",
+          "sourceTitle": "Custom Models",
+          "canonicalUrl": "https://microsoft.ai/models/custom-models/"
+        },
+        {
+          "evidenceId": "ev-training-mix",
+          "sourceTitle": "Data Summary for MAI Code 2",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-Data-Card.pdf"
+        },
+        {
+          "evidenceId": "ev-training-scale",
+          "sourceTitle": "Data Summary for MAI Code 2",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-Data-Card.pdf"
+        },
+        {
+          "evidenceId": "ev-training-selection",
+          "sourceTitle": "Data Summary for MAI Code 2",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-Data-Card.pdf"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  copilot[\"GITHUB COPILOT\\nAvailable\"] --> app[\"BUILD WORKFLOW\"]\n  foundry[\"FOUNDRY\\nFlash preview\"] --> app\n  data[\"CUSTOM DATA + EVAL\"] --> tune[\"ATTRIBUTED TUNING\"]\n  tune --> app",
+        "caption": "Choose a delivery surface, then add governed customization only after holdout evaluation."
+      },
+      "visualId": "04-access-data",
+      "decision": "Approve MAI Code 2 as a routed production coding tier: reserve Code 2 for demanding multi-file work, use Code 2 Flash for routine volume, and enforce human review, least privilege, test evidence and workload-specific evaluation.",
+      "startFrame": 2251,
+      "durationInFrames": 659,
+      "endFrame": 2910,
+      "speechStartFrame": 2259,
+      "speechEndFrame": 2901
+    },
+    {
+      "id": "guardrails",
+      "kind": "section",
+      "title": "5. Treat agency as a controlled privilege",
+      "body": "Review, scan and test output, and require a human for side effects. Microsoft reports strong prompt-injection resistance but also alignment risks and jailbreak susceptibility. Use a sandbox, least privilege, scoped tools, logging and API freshness checks.",
+      "narration": "Review, scan and test output, and require a human for side effects. Microsoft reports strong prompt-injection resistance but also alignment risks and jailbreak susceptibility. Use a sandbox, least privilege, scoped tools, logging and API freshness checks.",
+      "claims": [
+        "Microsoft directs developers to treat output as a draft, review and security-test code, keep humans in control of side effects, and account for an August 2026 knowledge cut-off and incomplete coverage of recent libraries, APIs and vulnerabilities.",
+        "Safety evaluations report strong indirect prompt-injection resistance and authorization-boundary behavior, but the model card also discloses alignment risks and states that safeguard conflicts can still produce risky agentic behavior, requiring least privilege and monitoring."
+      ],
+      "claimSources": [
+        "MAI Code 2 and MAI Code 2 Flash Model Card",
+        "MAI Code 2 and MAI Code 2 Flash Model Card"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-human-review",
+          "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf"
+        },
+        {
+          "evidenceId": "ev-limitations",
+          "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf"
+        },
+        {
+          "evidenceId": "ev-prompt-injection",
+          "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf"
+        },
+        {
+          "evidenceId": "ev-alignment",
+          "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+          "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart TB\n  draft[\"MODEL DRAFT\"] --> sandbox[\"SANDBOX + SCOPE\"]\n  sandbox --> review{\"HUMAN REVIEW\"}\n  review --> test[\"TEST + SECURITY SCAN\"]\n  test --> monitor[\"LOG + MONITOR\"]\n  review -->|DENY| stop[\"NO SIDE EFFECT\"]",
+        "caption": "Model output remains a draft until scoped tests, review and monitoring pass."
+      },
+      "visualId": "05-guardrails",
+      "decision": "Approve MAI Code 2 as a routed production coding tier: reserve Code 2 for demanding multi-file work, use Code 2 Flash for routine volume, and enforce human review, least privilege, test evidence and workload-specific evaluation.",
+      "startFrame": 2910,
+      "durationInFrames": 594,
+      "endFrame": 3504,
+      "speechStartFrame": 2918,
+      "speechEndFrame": 3488
+    }
+  ],
+  "subtitleCues": [
+    {
+      "text": "Bottom line: route demanding agentic and multi-file work to MAI Code 2, use Code 2 Flash for routine volume, and keep human review, least privilege and tests in the loop.",
+      "startFrame": 8,
+      "endFrame": 412,
+      "sourceSegmentIndex": 0,
+      "sceneId": "title"
+    },
+    {
+      "text": "Route complex refactors, deep debugging and repo-wide UI work to MAI Code 2.",
+      "startFrame": 428,
+      "endFrame": 619,
+      "sourceSegmentIndex": 1,
+      "sceneId": "routing-decision"
+    },
+    {
+      "text": "Use Code 2 Flash for explanations, targeted edits and routine fixes.",
+      "startFrame": 619,
+      "endFrame": 790,
+      "sourceSegmentIndex": 1,
+      "sceneId": "routing-decision"
+    },
+    {
+      "text": "Measure quality, latency and cost locally.",
+      "startFrame": 790,
+      "endFrame": 896,
+      "sourceSegmentIndex": 1,
+      "sceneId": "routing-decision"
+    },
+    {
+      "text": "The family accepts text and images, uses sparse Mixture-of-Experts architecture and offers about one million tokens of context.",
+      "startFrame": 912,
+      "endFrame": 1214,
+      "sourceSegmentIndex": 2,
+      "sceneId": "technical-profile"
+    },
+    {
+      "text": "MAI Code 2 is the 77-billion-active model.",
+      "startFrame": 1214,
+      "endFrame": 1314,
+      "sourceSegmentIndex": 2,
+      "sceneId": "technical-profile"
+    },
+    {
+      "text": "Azure hosts the variants, so deployment is an access, capacity and governance decision, not a local-weights task.",
+      "startFrame": 1314,
+      "endFrame": 1583,
+      "sourceSegmentIndex": 2,
+      "sceneId": "technical-profile"
+    },
+    {
+      "text": "Microsoft reports near-frontier coding results at lower listed cost, plus strong visual-coding preference.",
+      "startFrame": 1600,
+      "endFrame": 1835,
+      "sourceSegmentIndex": 3,
+      "sceneId": "evidence-economics"
+    },
+    {
+      "text": "Its caveat matters: performance and price depend on workload, reasoning effort, configuration and promotions.",
+      "startFrame": 1835,
+      "endFrame": 2077,
+      "sourceSegmentIndex": 3,
+      "sceneId": "evidence-economics"
+    },
+    {
+      "text": "Reproduce representative tasks in the target harness before setting policy.",
+      "startFrame": 2077,
+      "endFrame": 2243,
+      "sourceSegmentIndex": 3,
+      "sceneId": "evidence-economics"
+    },
+    {
+      "text": "MAI Code 2 is available in GitHub Copilot; Code 2 Flash is in limited-access Foundry preview.",
+      "startFrame": 2259,
+      "endFrame": 2487,
+      "sourceSegmentIndex": 4,
+      "sceneId": "access-data"
+    },
+    {
+      "text": "Training spans a large code and vision corpus plus 1.4 million post-training prompts.",
+      "startFrame": 2487,
+      "endFrame": 2695,
+      "sourceSegmentIndex": 4,
+      "sceneId": "access-data"
+    },
+    {
+      "text": "Partner tuning stories suggest potential, but each needs a local holdout evaluation.",
+      "startFrame": 2695,
+      "endFrame": 2901,
+      "sourceSegmentIndex": 4,
+      "sceneId": "access-data"
+    },
+    {
+      "text": "Review, scan and test output, and require a human for side effects.",
+      "startFrame": 2918,
+      "endFrame": 3069,
+      "sourceSegmentIndex": 5,
+      "sceneId": "guardrails"
+    },
+    {
+      "text": "Microsoft reports strong prompt-injection resistance but also alignment risks and jailbreak susceptibility.",
+      "startFrame": 3069,
+      "endFrame": 3310,
+      "sourceSegmentIndex": 5,
+      "sceneId": "guardrails"
+    },
+    {
+      "text": "Use a sandbox, least privilege, scoped tools, logging and API freshness checks.",
+      "startFrame": 3310,
+      "endFrame": 3488,
+      "sourceSegmentIndex": 5,
+      "sceneId": "guardrails"
+    }
+  ],
+  "narrationTimingProvenance": {
+    "source": "audio/narration-metadata.json",
+    "cueSource": "narration-metadata.segments",
+    "cueMode": "global-subtitle-cues",
+    "sceneTimingMode": "metadata-scene-id-ranges",
+    "sceneIdsPresent": true,
+    "segmentCount": 6,
+    "cueCount": 16
+  }
+}

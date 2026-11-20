@@ -1,0 +1,263 @@
+{
+  "schemaVersion": "1.0.0",
+  "audience": {
+    "schemaVersion": "1.0.0",
+    "profile": "technical-leader",
+    "label": "Engineering executives, platform leaders, and application security teams",
+    "context": "general"
+  },
+  "provenance": {
+    "contentId": "mai-code-2",
+    "contentDigest": "0391b5580b5a016bf44e33a8d5248fab3df2821a1c5124081816693c71e751c4",
+    "domainDigest": "a6ca9ec52e5a6c2cef251c2c4b9775ae6bb5fcc00956e1e79bf1c170ef0cf9c0",
+    "canonicalFacts": "canonical/content-ir.json",
+    "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
+  },
+  "authoringInstructions": "Target audience: Engineering executives, platform leaders, and application security teams. Context: General project. Lead with architectural fit and the engineering decision. Explain integration boundaries, dependencies, validation criteria and failure modes with source-backed detail. Decision focus: Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate. Keep research and canonical claim wording/evidence unchanged across audiences. Store perspective in agent/audience-perspective.json; use the overlay for narrative, questions and implications, never as a source of facts. EBC uses Present slides, humans use the wiki and agents use agent cards. Read release/outputs/audience/technical-leader/generation-handoff.json when adapting future video scripts, narration or presentations.",
+  "decision": {
+    "canonical": "Approve MAI Code 2 as a routed production coding tier: reserve Code 2 for demanding multi-file work, use Code 2 Flash for routine volume, and enforce human review, least privilege, test evidence and workload-specific evaluation.",
+    "perspective": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate."
+  },
+  "title": "MAI Code 2: route the work, verify the output",
+  "summary": "Bottom line: route demanding agentic and multi-file work to MAI Code 2, use Code 2 Flash for routine volume, and keep human review, least privilege and tests in the loop.",
+  "videoScript": {
+    "narrativeGuidance": "Lead with architectural fit and the engineering decision. Explain integration boundaries, dependencies, validation criteria and failure modes with source-backed detail.",
+    "canonicalNarration": "Bottom line: route demanding agentic and multi-file work to MAI Code 2, use Code 2 Flash for routine volume, and keep human review, least privilege and tests in the loop.\n\nRoute complex refactors, deep debugging and repo-wide UI work to MAI Code 2. Use Code 2 Flash for explanations, targeted edits and routine fixes. Measure quality, latency and cost locally.\n\nThe family accepts text and images, uses sparse Mixture-of-Experts architecture and offers about one million tokens of context. MAI Code 2 is the 77-billion-active model. Azure hosts the variants, so deployment is an access, capacity and governance decision, not a local-weights task.\n\nMicrosoft reports near-frontier coding results at lower listed cost, plus strong visual-coding preference. Its caveat matters: performance and price depend on workload, reasoning effort, configuration and promotions. Reproduce representative tasks in the target harness before setting policy.\n\nMAI Code 2 is available in GitHub Copilot; Code 2 Flash is in limited-access Foundry preview. Training spans a large code and vision corpus plus 1.4 million post-training prompts. Partner tuning stories suggest potential, but each needs a local holdout evaluation.\n\nReview, scan and test output, and require a human for side effects. Microsoft reports strong prompt-injection resistance but also alignment risks and jailbreak susceptibility. Use a sandbox, least privilege, scoped tools, logging and API freshness checks.",
+    "scenes": [
+      {
+        "sectionId": "routing-decision",
+        "title": "1. Route work by complexity",
+        "sourceNarration": "Route complex refactors, deep debugging and repo-wide UI work to MAI Code 2. Use Code 2 Flash for explanations, targeted edits and routine fixes. Measure quality, latency and cost locally.",
+        "speakerNotes": "Microsoft’s announcement and Foundry post distinguish demanding agentic work from high-volume everyday work. This is a routing recommendation, not a universal model ranking.",
+        "claimIds": [
+          "c1"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "1. Route work by complexity: What architecture and integration assumptions need validation?",
+            "1. Route work by complexity: Which dependencies, failure modes and security boundaries affect adoption?",
+            "1. Route work by complexity: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      },
+      {
+        "sectionId": "technical-profile",
+        "title": "2. Know the technical operating profile",
+        "sourceNarration": "The family accepts text and images, uses sparse Mixture-of-Experts architecture and offers about one million tokens of context. MAI Code 2 is the 77-billion-active model. Azure hosts the variants, so deployment is an access, capacity and governance decision, not a local-weights task.",
+        "speakerNotes": "The model card supplies architecture, scale, one-million-token context and hosted-service details. Treat exact limits and regional terms as deployment checks, because service configuration can change.",
+        "claimIds": [
+          "c2"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "2. Know the technical operating profile: What architecture and integration assumptions need validation?",
+            "2. Know the technical operating profile: Which dependencies, failure modes and security boundaries affect adoption?",
+            "2. Know the technical operating profile: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      },
+      {
+        "sectionId": "evidence-economics",
+        "title": "3. Use evidence, not leaderboard intuition",
+        "sourceNarration": "Microsoft reports near-frontier coding results at lower listed cost, plus strong visual-coding preference. Its caveat matters: performance and price depend on workload, reasoning effort, configuration and promotions. Reproduce representative tasks in the target harness before setting policy.",
+        "speakerNotes": "The package preserves the public performance and cost claims as Microsoft-reported results. It does not convert a promotional benchmark comparison into a general savings guarantee.",
+        "claimIds": [
+          "c3",
+          "c4"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "3. Use evidence, not leaderboard intuition: What architecture and integration assumptions need validation?",
+            "3. Use evidence, not leaderboard intuition: Which dependencies, failure modes and security boundaries affect adoption?",
+            "3. Use evidence, not leaderboard intuition: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      },
+      {
+        "sectionId": "access-data",
+        "title": "4. Plan access, customization and provenance",
+        "sourceNarration": "MAI Code 2 is available in GitHub Copilot; Code 2 Flash is in limited-access Foundry preview. Training spans a large code and vision corpus plus 1.4 million post-training prompts. Partner tuning stories suggest potential, but each needs a local holdout evaluation.",
+        "speakerNotes": "Access availability can change. Partner quotes are attributable evidence, not independent customer validation. Data-card figures describe the training process, not model quality.",
+        "claimIds": [
+          "c5",
+          "c6"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "4. Plan access, customization and provenance: What architecture and integration assumptions need validation?",
+            "4. Plan access, customization and provenance: Which dependencies, failure modes and security boundaries affect adoption?",
+            "4. Plan access, customization and provenance: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      },
+      {
+        "sectionId": "guardrails",
+        "title": "5. Treat agency as a controlled privilege",
+        "sourceNarration": "Review, scan and test output, and require a human for side effects. Microsoft reports strong prompt-injection resistance but also alignment risks and jailbreak susceptibility. Use a sandbox, least privilege, scoped tools, logging and API freshness checks.",
+        "speakerNotes": "The package does not claim that classifiers eliminate misuse. Evaluation findings support defense in depth: least privilege, scoped tools, human authorization, test evidence, monitoring and incident response.",
+        "claimIds": [
+          "c7",
+          "c8"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "5. Treat agency as a controlled privilege: What architecture and integration assumptions need validation?",
+            "5. Treat agency as a controlled privilege: Which dependencies, failure modes and security boundaries affect adoption?",
+            "5. Treat agency as a controlled privilege: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      }
+    ]
+  },
+  "presentation": {
+    "view": "present.html",
+    "slideOrder": [
+      "routing-decision",
+      "technical-profile",
+      "evidence-economics",
+      "access-data",
+      "guardrails"
+    ]
+  },
+  "citations": [
+    {
+      "evidenceId": "ev-positioning",
+      "sourceTitle": "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+      "canonicalUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    },
+    {
+      "evidenceId": "ev-foundry-demand",
+      "sourceTitle": "From model choice to your durable advantage: Build AI that keeps improving",
+      "canonicalUrl": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/from-model-choice-to-your-durable-advantage-build-ai-that-keeps-improving/4573609",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    },
+    {
+      "evidenceId": "ev-foundry-flash",
+      "sourceTitle": "From model choice to your durable advantage: Build AI that keeps improving",
+      "canonicalUrl": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/from-model-choice-to-your-durable-advantage-build-ai-that-keeps-improving/4573609",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    },
+    {
+      "evidenceId": "ev-architecture",
+      "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+      "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    },
+    {
+      "evidenceId": "ev-scale-context",
+      "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+      "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    },
+    {
+      "evidenceId": "ev-hosted",
+      "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+      "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    },
+    {
+      "evidenceId": "ev-price",
+      "sourceTitle": "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+      "canonicalUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    },
+    {
+      "evidenceId": "ev-visual",
+      "sourceTitle": "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+      "canonicalUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    },
+    {
+      "evidenceId": "ev-comparison-caveat",
+      "sourceTitle": "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+      "canonicalUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    },
+    {
+      "evidenceId": "ev-benchmarks",
+      "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+      "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    },
+    {
+      "evidenceId": "ev-availability",
+      "sourceTitle": "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+      "canonicalUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    },
+    {
+      "evidenceId": "ev-custom-tuning",
+      "sourceTitle": "Custom Models",
+      "canonicalUrl": "https://microsoft.ai/models/custom-models/",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    },
+    {
+      "evidenceId": "ev-training-mix",
+      "sourceTitle": "Data Summary for MAI Code 2",
+      "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-Data-Card.pdf",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    },
+    {
+      "evidenceId": "ev-training-scale",
+      "sourceTitle": "Data Summary for MAI Code 2",
+      "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-Data-Card.pdf",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    },
+    {
+      "evidenceId": "ev-training-selection",
+      "sourceTitle": "Data Summary for MAI Code 2",
+      "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-Data-Card.pdf",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    },
+    {
+      "evidenceId": "ev-human-review",
+      "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+      "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    },
+    {
+      "evidenceId": "ev-limitations",
+      "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+      "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    },
+    {
+      "evidenceId": "ev-prompt-injection",
+      "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+      "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    },
+    {
+      "evidenceId": "ev-alignment",
+      "sourceTitle": "MAI Code 2 and MAI Code 2 Flash Model Card",
+      "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+      "retrievedAt": "2026-11-20T01:22:39.170Z"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+flowchart TB
+  draft["MODEL DRAFT"] --> sandbox["SANDBOX + SCOPE"]
+  sandbox --> review{"HUMAN REVIEW"}
+  review --> test["TEST + SECURITY SCAN"]
+  test --> monitor["LOG + MONITOR"]
+  review -->|DENY| stop["NO SIDE EFFECT"]

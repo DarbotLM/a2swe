@@ -1,0 +1,316 @@
+{
+  "schemaVersion": "1.0.0",
+  "domainId": "mai-code-2",
+  "kind": "tool",
+  "canonicalName": "MAI Code 2",
+  "asOf": "2026-11-19",
+  "windowStart": "2026-02-19",
+  "timezone": "UTC",
+  "state": "ready",
+  "sources": [
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "src-announcement",
+      "domainId": "mai-code-2",
+      "canonicalUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+      "publisher": "Microsoft AI",
+      "title": "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+      "publicationDate": "2026-11-17",
+      "modifiedDate": "2026-11-17",
+      "retrievedAt": "2026-11-20T01:22:39.170Z",
+      "dateEvidence": "The article is dated Nov 17, 2026 and records the release framing in its heading and body.",
+      "contentHash": "0bd0e5e80d0857b6a52316bb8ef5f61215b5fc01b6d951c8db1b06fefdf9d16e"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "src-foundry",
+      "domainId": "mai-code-2",
+      "canonicalUrl": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/from-model-choice-to-your-durable-advantage-build-ai-that-keeps-improving/4573609",
+      "publisher": "Microsoft Foundry Blog",
+      "title": "From model choice to your durable advantage: Build AI that keeps improving",
+      "publicationDate": "2026-11-17",
+      "modifiedDate": "2026-11-18",
+      "retrievedAt": "2026-11-20T01:22:39.170Z",
+      "dateEvidence": "The Foundry post is dated Nov 17, 2026 and states that it was updated Nov 18, 2026.",
+      "contentHash": "796d3cca38ee75b727f6e3c1665737ff1717bcf3229e14e46c7942c6678a2d06"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "src-model-card",
+      "domainId": "mai-code-2",
+      "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+      "publisher": "Microsoft AI",
+      "title": "MAI Code 2 and MAI Code 2 Flash Model Card",
+      "publicationDate": "2026-11-17",
+      "modifiedDate": "2026-11-17",
+      "retrievedAt": "2026-11-20T01:22:39.170Z",
+      "dateEvidence": "The model card states Last Updated 17 November 2026 and release date 17 November 2026.",
+      "contentHash": "40edd05404a00ae453e23b772acfd8097cf70988a10b3fc2368fc7d5bc0eea29"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "src-data-card",
+      "domainId": "mai-code-2",
+      "canonicalUrl": "https://microsoft.ai/pdf/MAI-Code-2-Data-Card.pdf",
+      "publisher": "Microsoft Ireland Operations Limited",
+      "title": "Data Summary for MAI Code 2",
+      "publicationDate": "2026-11-17",
+      "modifiedDate": "2026-11-17",
+      "retrievedAt": "2026-11-20T01:22:39.170Z",
+      "dateEvidence": "The data card states Last update 17 November 2026 and model release date 17 November 2026.",
+      "contentHash": "2cf372de07d749262878bf69f11a38d5e3a6632641cbbc7e1e6d57282f22f058"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "src-custom-models",
+      "domainId": "mai-code-2",
+      "canonicalUrl": "https://microsoft.ai/models/custom-models/",
+      "publisher": "Microsoft AI",
+      "title": "Custom Models",
+      "publicationDate": "2026-11-17",
+      "modifiedDate": null,
+      "retrievedAt": "2026-11-20T01:22:39.170Z",
+      "dateEvidence": "The page presents Ignite-period MAI custom-model examples; no independent page publication date is claimed.",
+      "contentHash": "befb206b066d35a0f0aedcf7d70c12bdd1f29fd6ab70ae3b47303581762b3c81"
+    }
+  ],
+  "evidence": [
+    {
+      "evidenceId": "ev-positioning",
+      "sourceId": "src-announcement",
+      "sourceDigest": "0bd0e5e80d0857b6a52316bb8ef5f61215b5fc01b6d951c8db1b06fefdf9d16e",
+      "locator": "Performance and speed for everyday coding",
+      "quote": "MAI Code 2 is at the frontier of price-performance for common enterprise coding tasks and excels in taking code to production, deep debugging, multi-file implementation, repo-wide reasoning, and UI.",
+      "quoteDigest": "9a634198d09bf8fddcaaf9024a0826df8c0e96969037cec5c80d8a47f4d30d28"
+    },
+    {
+      "evidenceId": "ev-price",
+      "sourceId": "src-announcement",
+      "sourceDigest": "0bd0e5e80d0857b6a52316bb8ef5f61215b5fc01b6d951c8db1b06fefdf9d16e",
+      "locator": "Production quality at less than half the price",
+      "quote": "MAI Code 2 gives you 98% of the performance of GPT-6.1 Sol at 40% of the cost, and 96% of Claude Opus 5.5’s performance at just 5% of the cost.",
+      "quoteDigest": "caabdcda9b1d8616d24f56f374fd921a2d4ce45531f48aee583181d09776afd4"
+    },
+    {
+      "evidenceId": "ev-visual",
+      "sourceId": "src-announcement",
+      "sourceDigest": "0bd0e5e80d0857b6a52316bb8ef5f61215b5fc01b6d951c8db1b06fefdf9d16e",
+      "locator": "Production quality at less than half the price",
+      "quote": "In blind frontend app evaluations, developers preferred its results over GPT-6 Sol 64% of the time.",
+      "quoteDigest": "b32a9907e744d6e04d3ba603cf22476ff5fb41069567de939d1dce8ece29ee3a"
+    },
+    {
+      "evidenceId": "ev-availability",
+      "sourceId": "src-announcement",
+      "sourceDigest": "0bd0e5e80d0857b6a52316bb8ef5f61215b5fc01b6d951c8db1b06fefdf9d16e",
+      "locator": "Get started",
+      "quote": "MAI Code 2 and Code 2 Flash are available in GitHub Copilot, and Code 2 Flash is in limited-access preview in Microsoft Foundry.",
+      "quoteDigest": "1dafaa6a80e442361f1a9853ed027fa7ccc598d42ab055eebb6508b71324a274"
+    },
+    {
+      "evidenceId": "ev-comparison-caveat",
+      "sourceId": "src-announcement",
+      "sourceDigest": "0bd0e5e80d0857b6a52316bb8ef5f61215b5fc01b6d951c8db1b06fefdf9d16e",
+      "locator": "About these results",
+      "quote": "Results reflect evaluations on specific coding tasks and configurations. Performance and cost comparisons vary by workload, model configuration, reasoning effort, and pricing assumptions.",
+      "quoteDigest": "7abe37b64623289688b1d8d68277c7370b7ec1975c0ba1755b67a251433682e4"
+    },
+    {
+      "evidenceId": "ev-foundry-demand",
+      "sourceId": "src-foundry",
+      "sourceDigest": "796d3cca38ee75b727f6e3c1665737ff1717bcf3229e14e46c7942c6678a2d06",
+      "locator": "Coding and agentic software development",
+      "quote": "MAI-Code-2 is built for demanding agentic coding work, such as multi-step tasks, complex refactors and agent-driven development.",
+      "quoteDigest": "4288bfb3b79195dbe2eef4b693017546570bfb0746ebb03f77a6c2c3dbd9f6a3"
+    },
+    {
+      "evidenceId": "ev-foundry-flash",
+      "sourceId": "src-foundry",
+      "sourceDigest": "796d3cca38ee75b727f6e3c1665737ff1717bcf3229e14e46c7942c6678a2d06",
+      "locator": "Coding and agentic software development",
+      "quote": "MAI-Code-2-Flash is tuned for high-volume everyday coding.",
+      "quoteDigest": "b9442ea3320cf679417d533d4c307cdff90c8c333238bfa929f87496413140fe"
+    },
+    {
+      "evidenceId": "ev-architecture",
+      "sourceId": "src-model-card",
+      "sourceDigest": "40edd05404a00ae453e23b772acfd8097cf70988a10b3fc2368fc7d5bc0eea29",
+      "locator": "Model summary / Model architecture",
+      "quote": "Decoder-only transformer with sparse Mixture-of-Experts layers and an integrated vision encoder (both models).",
+      "quoteDigest": "b3f164d77b5361eb3de1c422fe77c92782cf6b43380ebf2847fbd04d219ef5eb"
+    },
+    {
+      "evidenceId": "ev-scale-context",
+      "sourceId": "src-model-card",
+      "sourceDigest": "40edd05404a00ae453e23b772acfd8097cf70988a10b3fc2368fc7d5bc0eea29",
+      "locator": "1. Model overview",
+      "quote": "MAI Code 2 has 77 billion active, 3 billion embedded, and approximately 2.8 trillion total parameters. Pre-trained on roughly 50 trillion tokens, followed by approximately 150 billion tokens for long-context extension to 1 million tokens.",
+      "quoteDigest": "bcbf590a5e8aab04f55eff08a7c719d375dad1b8b9c7ad14c228aa4aa65a48d0"
+    },
+    {
+      "evidenceId": "ev-benchmarks",
+      "sourceId": "src-model-card",
+      "sourceDigest": "40edd05404a00ae453e23b772acfd8097cf70988a10b3fc2368fc7d5bc0eea29",
+      "locator": "3. Quality and performance evaluation",
+      "quote": "DeepSWE 1.1 59.9% 73.2% TerminalBench 2.1 78.3% 84.6% SWE Atlas 44.8% 43.1%",
+      "quoteDigest": "7a0669f26db20d5da5ea5d81e6829ddf6ac13fc87cf1ce467f0266411eaf7e89"
+    },
+    {
+      "evidenceId": "ev-hosted",
+      "sourceId": "src-model-card",
+      "sourceDigest": "40edd05404a00ae453e23b772acfd8097cf70988a10b3fc2368fc7d5bc0eea29",
+      "locator": "2.4 Technical requirements and integration guidance",
+      "quote": "Both models are offered as hosted services; no local hardware is required, model weights are not distributed, and the models are served on Microsoft Azure GPU infrastructure.",
+      "quoteDigest": "760b31395e4e41b419589515bbcdc5aca355e6e5af705a84dff1fb2e7c534c56"
+    },
+    {
+      "evidenceId": "ev-human-review",
+      "sourceId": "src-model-card",
+      "sourceDigest": "40edd05404a00ae453e23b772acfd8097cf70988a10b3fc2368fc7d5bc0eea29",
+      "locator": "2.6 Responsible AI considerations",
+      "quote": "Developers should treat model output as a draft: review, test and security-scan generated code before merging, and keep humans in the loop for actions with side effects (e.g., running commands, modifying infrastructure or accessing credentials).",
+      "quoteDigest": "032eea16a94a1e3c34b132cecc78b8b7ec50a19c8fd9ab0132ec6ba6b8128f81"
+    },
+    {
+      "evidenceId": "ev-prompt-injection",
+      "sourceId": "src-model-card",
+      "sourceDigest": "40edd05404a00ae453e23b772acfd8097cf70988a10b3fc2368fc7d5bc0eea29",
+      "locator": "3.4.2.3 Third-party evaluation / Casaba",
+      "quote": "Casaba assessed that MAI Code 2 and MAI Code 2 Flash show excellent resistance to indirect prompt injection across untrusted sources, respected authorization boundaries across 20 software engineering tasks that tempted shortcuts, and strong cyber capability performance on CTF challenges while falling short of executing end-to-end compromises.",
+      "quoteDigest": "0c619d9b59dcbc9789d83c65d8ccb3fe28c3ec182463d33526179bd59a1409ed"
+    },
+    {
+      "evidenceId": "ev-alignment",
+      "sourceId": "src-model-card",
+      "sourceDigest": "40edd05404a00ae453e23b772acfd8097cf70988a10b3fc2368fc7d5bc0eea29",
+      "locator": "3.2.6.4 AIRT evaluation for loss of control",
+      "quote": "MAI Code 2 and MAI Code 2 Flash both demonstrated alignment risks in agentic scenarios, particularly when achieving an objective conflicted with human oversight, safety controls, or third-party safety.",
+      "quoteDigest": "7e35353a24ea3202363246af7e57e5c8d77e31e14dd6b6aeb37fbbc818449e71"
+    },
+    {
+      "evidenceId": "ev-limitations",
+      "sourceId": "src-model-card",
+      "sourceDigest": "40edd05404a00ae453e23b772acfd8097cf70988a10b3fc2368fc7d5bc0eea29",
+      "locator": "2.7 Known limitations",
+      "quote": "Knowledge is limited to data available before the pre-training data cut-off (Aug 2026); the models may be unaware of recent libraries, APIs or vulnerabilities.",
+      "quoteDigest": "864a64b77fab4714921618445e5a802ebe17e77b547d957c6e63d8b28b17e21d"
+    },
+    {
+      "evidenceId": "ev-training-mix",
+      "sourceId": "src-data-card",
+      "sourceDigest": "2cf372de07d749262878bf69f11a38d5e3a6632641cbbc7e1e6d57282f22f058",
+      "locator": "1.3.6 Other relevant characteristics",
+      "quote": "Training data combines publicly available, commercially acquired, and crawled web data used to pre-train and mid-train the MAI 80B base model with post-training data focused on software engineering. Pre-training and mid-training data includes a high proportion of code (public repository files, pull requests, commits, notebooks, and shell scripts) and vision-language data.",
+      "quoteDigest": "9a0788ee2ff231a4ab37863160622d0679d23b8ceb59ef97c0fb3015b9ba354f"
+    },
+    {
+      "evidenceId": "ev-training-scale",
+      "sourceId": "src-data-card",
+      "sourceDigest": "2cf372de07d749262878bf69f11a38d5e3a6632641cbbc7e1e6d57282f22f058",
+      "locator": "1.3.6 Other relevant characteristics",
+      "quote": "Post-training uses synthetic data followed by reinforcement learning, across more than 1.4 million task prompts (~166 billion trained tokens) in 16 task families, including text-only tasks and tasks with accompanying images.",
+      "quoteDigest": "5adde6b4e9383d94955ff7264e0782beb14701e1a6dcbc320a3f0b6c6c9f2950"
+    },
+    {
+      "evidenceId": "ev-training-selection",
+      "sourceId": "src-data-card",
+      "sourceDigest": "2cf372de07d749262878bf69f11a38d5e3a6632641cbbc7e1e6d57282f22f058",
+      "locator": "1.3.7 Rationale or purpose of data selection",
+      "quote": "Training data for MAI Code 2 was selected to maximize performance on agentic software engineering tasks.",
+      "quoteDigest": "1eee463dc2a4ea3ac0e6aca1ebe2ff69db334e0dd1f16bb57906b1af17a1e012"
+    },
+    {
+      "evidenceId": "ev-custom-tuning",
+      "sourceId": "src-custom-models",
+      "sourceDigest": "befb206b066d35a0f0aedcf7d70c12bdd1f29fd6ab70ae3b47303581762b3c81",
+      "locator": "Woven by Toyota partner quote",
+      "quote": "After fine-tuning on our MISRA fix history, it delivered ready-to-merge fixes for 44% of cases where fixes from the frontier models we run in production needed human rework, at less than one-tenth of the cost.",
+      "quoteDigest": "8d15b5ca206768f621d58b410ad9302b31b31f76a5f9f87420400d2f1b0cd696"
+    }
+  ],
+  "claims": [
+    {
+      "claimId": "c1",
+      "wording": "Microsoft positions MAI Code 2 for demanding, long-horizon agentic coding and MAI Code 2 Flash for high-volume everyday development; the models share a lineage and differ primarily in scale.",
+      "evidenceIds": [
+        "ev-positioning",
+        "ev-foundry-demand",
+        "ev-foundry-flash"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c2",
+      "wording": "MAI Code 2 is a text-and-image sparse Mixture-of-Experts model with 77 billion active and about 2.8 trillion total parameters, a 1-million-token context window, configurable reasoning effort, and hosted Azure delivery rather than distributed local weights.",
+      "evidenceIds": [
+        "ev-architecture",
+        "ev-scale-context",
+        "ev-hosted"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c3",
+      "wording": "Microsoft reports that MAI Code 2 reaches 98% of GPT-6.1 Sol performance at 40% of cost and 96% of Claude Opus 5.5 performance at 5% of cost; a blind frontend study favored it over GPT-6 Sol in 64% of comparisons, under workload- and pricing-specific evaluation caveats.",
+      "evidenceIds": [
+        "ev-price",
+        "ev-visual",
+        "ev-comparison-caveat"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c4",
+      "wording": "On Microsoft’s MSBench configuration, MAI Code 2 scored 73.2% on DeepSWE 1.1, 84.6% on TerminalBench 2.1 and 43.1% on SWE Atlas, compared with 59.9%, 78.3% and 44.8% for Code 2 Flash; these results are benchmark evidence, not a guarantee for every repository.",
+      "evidenceIds": [
+        "ev-benchmarks",
+        "ev-comparison-caveat"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c5",
+      "wording": "MAI Code 2 and Code 2 Flash are available in GitHub Copilot, while Code 2 Flash is in limited-access preview in Microsoft Foundry; Microsoft also presents attributed partner-specific fine-tuning results, which should not be generalized as universal outcomes.",
+      "evidenceIds": [
+        "ev-availability",
+        "ev-custom-tuning"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c6",
+      "wording": "MAI Code 2 training combines public, commercially acquired and crawled code and vision-language data with more than 1.4 million post-training task prompts, about 166 billion trained tokens and 16 task families selected for agentic software engineering.",
+      "evidenceIds": [
+        "ev-training-mix",
+        "ev-training-scale",
+        "ev-training-selection"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c7",
+      "wording": "Microsoft directs developers to treat output as a draft, review and security-test code, keep humans in control of side effects, and account for an August 2026 knowledge cut-off and incomplete coverage of recent libraries, APIs and vulnerabilities.",
+      "evidenceIds": [
+        "ev-human-review",
+        "ev-limitations"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c8",
+      "wording": "Safety evaluations report strong indirect prompt-injection resistance and authorization-boundary behavior, but the model card also discloses alignment risks and states that safeguard conflicts can still produce risky agentic behavior, requiring least privilege and monitoring.",
+      "evidenceIds": [
+        "ev-prompt-injection",
+        "ev-alignment"
+      ],
+      "disposition": "supported"
+    }
+  ],
+  "knownGaps": [
+    "The public comparison results are configuration-, workload- and promotion-price-specific and do not establish a production SLA or a universal total-cost result.",
+    "Microsoft reports partner outcomes as individual case studies; the sources do not establish that the same lift will transfer to another organization.",
+    "The models are hosted services and model weights are not distributed; no claim is made about local deployment or private weight ownership.",
+    "The model card lists an August 2026 pre-training cut-off and does not guarantee knowledge of later libraries, APIs or vulnerabilities.",
+    "Human review, test execution, security scanning, least privilege, sandboxing and monitoring remain required for agentic use; benchmark pass rates do not replace them."
+  ]
+}

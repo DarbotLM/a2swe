@@ -1,0 +1,6 @@
+flowchart LR
+  task["WORK ARRIVES"] --> classify{"COMPLEX?"}
+  classify -->|YES| code2["MAI CODE 2\nDeep + multi-file"]
+  classify -->|NO| flash["CODE 2 FLASH\nRoutine + high-volume"]
+  code2 --> verify["REVIEW + TEST"]
+  flash --> verify

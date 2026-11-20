@@ -1,0 +1,542 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "mai-code-2",
+  "generatedAt": "2026-11-20T02:29:52.432Z",
+  "source": "release",
+  "contentDigest": "0391b5580b5a016bf44e33a8d5248fab3df2821a1c5124081816693c71e751c4",
+  "domainDigest": "a6ca9ec52e5a6c2cef251c2c4b9775ae6bb5fcc00956e1e79bf1c170ef0cf9c0",
+  "declaredDistribution": "external",
+  "derivedDistribution": "external",
+  "effectiveDistribution": "external",
+  "model": {
+    "id": "a2swe-sentence-embedding",
+    "repository": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "dimensions": 384
+  },
+  "profiles": {
+    "path": "library/assets/alignment/audience-profiles.json",
+    "digest": "cb096e2fb4d0569fce00b636ad65ff5a443f1213c60793605f6fa171d354933b"
+  },
+  "thresholds": {
+    "weakGrounding": 0.45,
+    "leakSimilarity": 0.6,
+    "leakMargin": 0.08,
+    "visualAligned": 0.45,
+    "visualWeak": 0.3,
+    "lowRelevance": 0.18
+  },
+  "sources": [
+    {
+      "sourceId": "src-announcement",
+      "title": "MAI Code 2 and Code 2 Flash: Everyday coding at scalable prices",
+      "host": "microsoft.ai",
+      "distribution": "public",
+      "basis": "inferred-from-host"
+    },
+    {
+      "sourceId": "src-foundry",
+      "title": "From model choice to your durable advantage: Build AI that keeps improving",
+      "host": "techcommunity.microsoft.com",
+      "distribution": "public",
+      "basis": "inferred-from-host"
+    },
+    {
+      "sourceId": "src-model-card",
+      "title": "MAI Code 2 and MAI Code 2 Flash Model Card",
+      "host": "microsoft.ai",
+      "distribution": "public",
+      "basis": "inferred-from-host"
+    },
+    {
+      "sourceId": "src-data-card",
+      "title": "Data Summary for MAI Code 2",
+      "host": "microsoft.ai",
+      "distribution": "public",
+      "basis": "inferred-from-host"
+    },
+    {
+      "sourceId": "src-custom-models",
+      "title": "Custom Models",
+      "host": "microsoft.ai",
+      "distribution": "public",
+      "basis": "inferred-from-host"
+    }
+  ],
+  "audiences": {
+    "internal": {
+      "audience": "internal",
+      "label": "Internal: account team and leadership",
+      "ready": true,
+      "readiness": 1,
+      "blockers": [],
+      "warnings": [
+        "routing-decision: weakly grounded sentence (0.216): \"Measure quality, latency and cost locally.\"",
+        "evidence-economics: weakly grounded sentence (0.31): \"Reproduce representative tasks in the target harness before setting policy.\"",
+        "access-data: weakly grounded sentence (0.284): \"Partner tuning stories suggest potential, but each needs a local holdout evaluation.\"",
+        "access-data: low relevance to internal priorities (0.166).",
+        "guardrails: weakly grounded sentence (0.387): \"Review, scan and test output, and require a human for side effects.\"",
+        "guardrails: weakly grounded sentence (0.342): \"Use a sandbox, least privilege, scoped tools, logging and API freshness checks.\"",
+        "Scene access-data: what is shown does not match what is said (0.211)."
+      ],
+      "eligibleEvidence": 19,
+      "totalEvidence": 19,
+      "leadClaim": "c1",
+      "recommendedOrder": [
+        "technical-profile",
+        "access-data",
+        "evidence-economics",
+        "routing-decision",
+        "guardrails"
+      ],
+      "sections": [
+        {
+          "sectionId": "technical-profile",
+          "title": "2. Know the technical operating profile",
+          "relevance": 0.231,
+          "intent": "platform-strategy",
+          "grounding": 0.62,
+          "decision": 0.594,
+          "eligibleClaims": 1,
+          "claims": 1,
+          "leakage": 0,
+          "score": 0.702,
+          "rank": 1,
+          "weakSentences": []
+        },
+        {
+          "sectionId": "access-data",
+          "title": "4. Plan access, customization and provenance",
+          "relevance": 0.166,
+          "intent": "platform-strategy",
+          "grounding": 0.642,
+          "decision": 0.736,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.653,
+          "rank": 2,
+          "weakSentences": [
+            {
+              "text": "Partner tuning stories suggest potential, but each needs a local holdout evaluation.",
+              "grounding": 0.284
+            }
+          ]
+        },
+        {
+          "sectionId": "evidence-economics",
+          "title": "3. Use evidence, not leaderboard intuition",
+          "relevance": 0.344,
+          "intent": "decision",
+          "grounding": 0.498,
+          "decision": 0.372,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.61,
+          "rank": 3,
+          "weakSentences": [
+            {
+              "text": "Reproduce representative tasks in the target harness before setting policy.",
+              "grounding": 0.31
+            }
+          ]
+        },
+        {
+          "sectionId": "routing-decision",
+          "title": "1. Route work by complexity",
+          "relevance": 0.223,
+          "intent": "platform-strategy",
+          "grounding": 0.465,
+          "decision": 0.525,
+          "eligibleClaims": 1,
+          "claims": 1,
+          "leakage": 0,
+          "score": 0.567,
+          "rank": 4,
+          "weakSentences": [
+            {
+              "text": "Measure quality, latency and cost locally.",
+              "grounding": 0.216
+            }
+          ]
+        },
+        {
+          "sectionId": "guardrails",
+          "title": "5. Treat agency as a controlled privilege",
+          "relevance": 0.364,
+          "intent": "governance",
+          "grounding": 0.422,
+          "decision": 0.345,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.56,
+          "rank": 5,
+          "weakSentences": [
+            {
+              "text": "Review, scan and test output, and require a human for side effects.",
+              "grounding": 0.387
+            },
+            {
+              "text": "Use a sandbox, least privilege, scoped tools, logging and API freshness checks.",
+              "grounding": 0.342
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "c1",
+          "text": "Microsoft positions MAI Code 2 for demanding, long-horizon agentic coding and MAI Code 2 Flash for high-volume everyday development; the models share a lineage and differ primarily in scale.",
+          "eligible": true,
+          "relevance": 0.22,
+          "intent": "platform-strategy",
+          "support": 0.753,
+          "decision": 0.7,
+          "score": 0.62,
+          "rank": 1
+        },
+        {
+          "claimId": "c3",
+          "text": "Microsoft reports that MAI Code 2 reaches 98% of GPT-6.1 Sol performance at 40% of cost and 96% of Claude Opus 5.5 performance at 5% of cost; a blind frontend study favored it over GPT-6 Sol in 64% of comparisons, under workload- and pricing-specific evaluation caveats.",
+          "eligible": true,
+          "relevance": 0.157,
+          "intent": "platform-strategy",
+          "support": 0.628,
+          "decision": 0.573,
+          "score": 0.546,
+          "rank": 2
+        },
+        {
+          "claimId": "c5",
+          "text": "MAI Code 2 and Code 2 Flash are available in GitHub Copilot, while Code 2 Flash is in limited-access preview in Microsoft Foundry; Microsoft also presents attributed partner-specific fine-tuning results, which should not be generalized as universal outcomes.",
+          "eligible": true,
+          "relevance": 0.158,
+          "intent": "platform-strategy",
+          "support": 0.551,
+          "decision": 0.702,
+          "score": 0.529,
+          "rank": 3
+        },
+        {
+          "claimId": "c8",
+          "text": "Safety evaluations report strong indirect prompt-injection resistance and authorization-boundary behavior, but the model card also discloses alignment risks and states that safeguard conflicts can still produce risky agentic behavior, requiring least privilege and monitoring.",
+          "eligible": true,
+          "relevance": 0.293,
+          "intent": "governance",
+          "support": 0.542,
+          "decision": 0.232,
+          "score": 0.511,
+          "rank": 4
+        },
+        {
+          "claimId": "c6",
+          "text": "MAI Code 2 training combines public, commercially acquired and crawled code and vision-language data with more than 1.4 million post-training task prompts, about 166 billion trained tokens and 16 task families selected for agentic software engineering.",
+          "eligible": true,
+          "relevance": 0.109,
+          "intent": "customer-signals",
+          "support": 0.684,
+          "decision": 0.634,
+          "score": 0.509,
+          "rank": 5
+        },
+        {
+          "claimId": "c7",
+          "text": "Microsoft directs developers to treat output as a draft, review and security-test code, keep humans in control of side effects, and account for an August 2026 knowledge cut-off and incomplete coverage of recent libraries, APIs and vulnerabilities.",
+          "eligible": true,
+          "relevance": 0.228,
+          "intent": "accountability",
+          "support": 0.52,
+          "decision": 0.408,
+          "score": 0.503,
+          "rank": 6
+        },
+        {
+          "claimId": "c4",
+          "text": "On Microsoft’s MSBench configuration, MAI Code 2 scored 73.2% on DeepSWE 1.1, 84.6% on TerminalBench 2.1 and 43.1% on SWE Atlas, compared with 59.9%, 78.3% and 44.8% for Code 2 Flash; these results are benchmark evidence, not a guarantee for every repository.",
+          "eligible": true,
+          "relevance": 0.119,
+          "intent": "platform-strategy",
+          "support": 0.559,
+          "decision": 0.473,
+          "score": 0.444,
+          "rank": 7
+        },
+        {
+          "claimId": "c2",
+          "text": "MAI Code 2 is a text-and-image sparse Mixture-of-Experts model with 77 billion active and about 2.8 trillion total parameters, a 1-million-token context window, configurable reasoning effort, and hosted Azure delivery rather than distributed local weights.",
+          "eligible": true,
+          "relevance": 0.072,
+          "intent": "platform-strategy",
+          "support": 0.465,
+          "decision": 0.595,
+          "score": 0.417,
+          "rank": 8
+        }
+      ],
+      "leakage": []
+    },
+    "external": {
+      "audience": "external",
+      "label": "External: customer and partner executives",
+      "ready": true,
+      "readiness": 1,
+      "blockers": [],
+      "warnings": [
+        "routing-decision: weakly grounded sentence (0.216): \"Measure quality, latency and cost locally.\"",
+        "evidence-economics: weakly grounded sentence (0.31): \"Reproduce representative tasks in the target harness before setting policy.\"",
+        "access-data: weakly grounded sentence (0.284): \"Partner tuning stories suggest potential, but each needs a local holdout evaluation.\"",
+        "access-data: low relevance to external priorities (0.168).",
+        "guardrails: weakly grounded sentence (0.387): \"Review, scan and test output, and require a human for side effects.\"",
+        "guardrails: weakly grounded sentence (0.342): \"Use a sandbox, least privilege, scoped tools, logging and API freshness checks.\"",
+        "Scene access-data: what is shown does not match what is said (0.211)."
+      ],
+      "eligibleEvidence": 19,
+      "totalEvidence": 19,
+      "leadClaim": "c1",
+      "recommendedOrder": [
+        "technical-profile",
+        "access-data",
+        "routing-decision",
+        "guardrails",
+        "evidence-economics"
+      ],
+      "sections": [
+        {
+          "sectionId": "technical-profile",
+          "title": "2. Know the technical operating profile",
+          "relevance": 0.275,
+          "intent": "architecture-choices",
+          "grounding": 0.62,
+          "decision": 0.594,
+          "eligibleClaims": 1,
+          "claims": 1,
+          "leakage": 0,
+          "score": 0.737,
+          "rank": 1,
+          "weakSentences": []
+        },
+        {
+          "sectionId": "access-data",
+          "title": "4. Plan access, customization and provenance",
+          "relevance": 0.168,
+          "intent": "architecture-choices",
+          "grounding": 0.642,
+          "decision": 0.736,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.654,
+          "rank": 2,
+          "weakSentences": [
+            {
+              "text": "Partner tuning stories suggest potential, but each needs a local holdout evaluation.",
+              "grounding": 0.284
+            }
+          ]
+        },
+        {
+          "sectionId": "routing-decision",
+          "title": "1. Route work by complexity",
+          "relevance": 0.279,
+          "intent": "capabilities",
+          "grounding": 0.465,
+          "decision": 0.525,
+          "eligibleClaims": 1,
+          "claims": 1,
+          "leakage": 0,
+          "score": 0.611,
+          "rank": 3,
+          "weakSentences": [
+            {
+              "text": "Measure quality, latency and cost locally.",
+              "grounding": 0.216
+            }
+          ]
+        },
+        {
+          "sectionId": "guardrails",
+          "title": "5. Treat agency as a controlled privilege",
+          "relevance": 0.415,
+          "intent": "assurance",
+          "grounding": 0.422,
+          "decision": 0.345,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.601,
+          "rank": 4,
+          "weakSentences": [
+            {
+              "text": "Review, scan and test output, and require a human for side effects.",
+              "grounding": 0.387
+            },
+            {
+              "text": "Use a sandbox, least privilege, scoped tools, logging and API freshness checks.",
+              "grounding": 0.342
+            }
+          ]
+        },
+        {
+          "sectionId": "evidence-economics",
+          "title": "3. Use evidence, not leaderboard intuition",
+          "relevance": 0.305,
+          "intent": "capabilities",
+          "grounding": 0.498,
+          "decision": 0.372,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.578,
+          "rank": 5,
+          "weakSentences": [
+            {
+              "text": "Reproduce representative tasks in the target harness before setting policy.",
+              "grounding": 0.31
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "c1",
+          "text": "Microsoft positions MAI Code 2 for demanding, long-horizon agentic coding and MAI Code 2 Flash for high-volume everyday development; the models share a lineage and differ primarily in scale.",
+          "eligible": true,
+          "relevance": 0.267,
+          "intent": "architecture-choices",
+          "support": 0.753,
+          "decision": 0.7,
+          "score": 0.667,
+          "rank": 1
+        },
+        {
+          "claimId": "c8",
+          "text": "Safety evaluations report strong indirect prompt-injection resistance and authorization-boundary behavior, but the model card also discloses alignment risks and states that safeguard conflicts can still produce risky agentic behavior, requiring least privilege and monitoring.",
+          "eligible": true,
+          "relevance": 0.377,
+          "intent": "assurance",
+          "support": 0.542,
+          "decision": 0.232,
+          "score": 0.595,
+          "rank": 2
+        },
+        {
+          "claimId": "c7",
+          "text": "Microsoft directs developers to treat output as a draft, review and security-test code, keep humans in control of side effects, and account for an August 2026 knowledge cut-off and incomplete coverage of recent libraries, APIs and vulnerabilities.",
+          "eligible": true,
+          "relevance": 0.246,
+          "intent": "risk-mitigation",
+          "support": 0.52,
+          "decision": 0.408,
+          "score": 0.522,
+          "rank": 3
+        },
+        {
+          "claimId": "c5",
+          "text": "MAI Code 2 and Code 2 Flash are available in GitHub Copilot, while Code 2 Flash is in limited-access preview in Microsoft Foundry; Microsoft also presents attributed partner-specific fine-tuning results, which should not be generalized as universal outcomes.",
+          "eligible": true,
+          "relevance": 0.138,
+          "intent": "architecture-choices",
+          "support": 0.551,
+          "decision": 0.702,
+          "score": 0.508,
+          "rank": 4
+        },
+        {
+          "claimId": "c6",
+          "text": "MAI Code 2 training combines public, commercially acquired and crawled code and vision-language data with more than 1.4 million post-training task prompts, about 166 billion trained tokens and 16 task families selected for agentic software engineering.",
+          "eligible": true,
+          "relevance": 0.107,
+          "intent": "architecture-choices",
+          "support": 0.684,
+          "decision": 0.634,
+          "score": 0.507,
+          "rank": 5
+        },
+        {
+          "claimId": "c3",
+          "text": "Microsoft reports that MAI Code 2 reaches 98% of GPT-6.1 Sol performance at 40% of cost and 96% of Claude Opus 5.5 performance at 5% of cost; a blind frontend study favored it over GPT-6 Sol in 64% of comparisons, under workload- and pricing-specific evaluation caveats.",
+          "eligible": true,
+          "relevance": 0.083,
+          "intent": "architecture-choices",
+          "support": 0.628,
+          "decision": 0.573,
+          "score": 0.489,
+          "rank": 6
+        },
+        {
+          "claimId": "c2",
+          "text": "MAI Code 2 is a text-and-image sparse Mixture-of-Experts model with 77 billion active and about 2.8 trillion total parameters, a 1-million-token context window, configurable reasoning effort, and hosted Azure delivery rather than distributed local weights.",
+          "eligible": true,
+          "relevance": 0.114,
+          "intent": "architecture-choices",
+          "support": 0.465,
+          "decision": 0.595,
+          "score": 0.432,
+          "rank": 7
+        },
+        {
+          "claimId": "c4",
+          "text": "On Microsoft’s MSBench configuration, MAI Code 2 scored 73.2% on DeepSWE 1.1, 84.6% on TerminalBench 2.1 and 43.1% on SWE Atlas, compared with 59.9%, 78.3% and 44.8% for Code 2 Flash; these results are benchmark evidence, not a guarantee for every repository.",
+          "eligible": true,
+          "relevance": 0.107,
+          "intent": "architecture-choices",
+          "support": 0.559,
+          "decision": 0.473,
+          "score": 0.431,
+          "rank": 8
+        }
+      ],
+      "leakage": []
+    }
+  },
+  "audiovisual": {
+    "status": "measured",
+    "meanSimilarity": 0.489,
+    "scenes": [
+      {
+        "sceneId": "title",
+        "kind": "title",
+        "visual": null,
+        "similarity": 0.771,
+        "status": "aligned"
+      },
+      {
+        "sceneId": "routing-decision",
+        "kind": "section",
+        "visual": "mermaid",
+        "similarity": 0.606,
+        "status": "aligned"
+      },
+      {
+        "sceneId": "technical-profile",
+        "kind": "section",
+        "visual": "mermaid",
+        "similarity": 0.609,
+        "status": "aligned"
+      },
+      {
+        "sceneId": "evidence-economics",
+        "kind": "section",
+        "visual": "marp",
+        "similarity": 0.368,
+        "status": "weak"
+      },
+      {
+        "sceneId": "access-data",
+        "kind": "section",
+        "visual": "mermaid",
+        "similarity": 0.211,
+        "status": "misaligned"
+      },
+      {
+        "sceneId": "guardrails",
+        "kind": "section",
+        "visual": "mermaid",
+        "similarity": 0.369,
+        "status": "weak"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+flowchart TB
+  inputs["TEXT + IMAGES"] --> model["SPARSE MoE\n1M CONTEXT"]
+  model --> effort{"REASONING\nEFFORT"}
+  effort --> quality["QUALITY"]
+  effort --> latency["LATENCY + COST"]
+  model --> azure["HOSTED ON AZURE"]

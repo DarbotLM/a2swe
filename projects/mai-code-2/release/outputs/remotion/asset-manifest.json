@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentDigest": "0391b5580b5a016bf44e33a8d5248fab3df2821a1c5124081816693c71e751c4",
+  "audio": {
+    "required": true,
+    "path": "public/assets/mai-code-2/audio.wav",
+    "metadataPath": "audio/narration-metadata.json",
+    "narrationManifestPath": "speech/narration-manifest.json",
+    "narrationSha256": "80192c8b333cfed17dfd39a314d73ace5d896fa541ba14e8ae4b5b5dfef697e9",
+    "expectedDurationSeconds": 116.775,
+    "maxDurationDriftSeconds": 0.06666666666666667,
+    "sampleRate": 48000,
+    "voiceProfile": {
+      "id": "am_michael",
+      "name": "Michael (stock, US)",
+      "language": "a",
+      "speed": 1,
+      "kind": "stock",
+      "description": "Stock Kokoro English style pack.",
+      "pronunciations": {
+        "Cowork": "co-work",
+        "MAI Code 2": "M A I code two",
+        "Code 2 Flash": "code two flash",
+        "SWE Atlas": "S W E atlas",
+        "DeepSWE": "deep S W E"
+      }
+    },
+    "source": "Generated locally from digest-bound narration via Python 3.15 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
+    "digestBoundInContentIR": true,
+    "command": "npm run audio"
+  },
+  "assets": []
+}

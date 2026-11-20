@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "mai-code-2",
+  "title": "mai-code-2-2026-01",
+  "year": 2026,
+  "number": 1,
+  "createdAt": "2026-11-20T01:35:33.402Z",
+  "pipeline": "core-release",
+  "status": "superseded",
+  "source": "qc/revisions/release-before-capacity-fix",
+  "contentDigest": "960e2f2372f6f81c3741ba4274ffc762d79beed1cd949d5af60244485baee6f3",
+  "outputs": [
+    {
+      "path": "mai-code-2-2026-01.mp4",
+      "role": "video",
+      "digest": "23c194c2a7e1d628eebeae39567e9e6152522ba5b4f5edb3758ffb922f3bd574",
+      "byteSize": 17012525,
+      "mediaType": "video/mp4",
+      "durationSeconds": 116.544,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro_onnx",
+        "profileId": "am_michael",
+        "voiceName": "Michael"
+      },
+      "captions": "mai-code-2-2026-01.vtt",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 14
+        },
+        {
+          "id": "routing-decision",
+          "startSeconds": 14,
+          "endSeconds": 30.133
+        },
+        {
+          "id": "technical-profile",
+          "startSeconds": 30.133,
+          "endSeconds": 52.8
+        },
+        {
+          "id": "evidence-economics",
+          "startSeconds": 52.8,
+          "endSeconds": 74.767
+        },
+        {
+          "id": "access-data",
+          "startSeconds": 74.767,
+          "endSeconds": 96.7
+        },
+        {
+          "id": "guardrails",
+          "startSeconds": 96.7,
+          "endSeconds": 116.5
+        }
+      ],
+      "releaseDigest": "a9e082f1672f8324adac78c9a9e6007754e03df915f716842a1f249618e42c9c",
+      "package": "qc/revisions/release-before-capacity-fix"
+    },
+    {
+      "path": "mai-code-2-2026-01.vtt",
+      "role": "captions",
+      "digest": "8d803ede230912b352fb34f6a7a09303a0f25402f3acd25884ca5201b28e7da4",
+      "byteSize": 1959,
+      "mediaType": "text/vtt"
+    }
+  ],
+  "notes": [
+    "Imported from release."
+  ]
+}
