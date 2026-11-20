@@ -5,7 +5,12 @@ import {measureNarrativeCaptionLine,renderNarrativeCaptionOverlay,renderNarrativ
 
 test('shipped licensed caption font supplies the same measured geometry and actual cached glyph pixels',async(t)=>{
   const text='Working evidence review',width=measureNarrativeCaptionLine(text);
-  assert.ok(Math.abs(width-348.22)<.05,'Bundled face geometry must not change with installed host fonts');
+  // NotoSansSC.ttf is a variable font (wght 100-900, default instance Thin). @napi-rs/canvas
+  // <= 1.0.x ignored the wght axis and measured every weight as Thin (348.22). 1.1's
+  // Blink-style shaper applies the requested 600, so the caption really is semibold.
+  assert.ok(Math.abs(width-386.39)<.05,`Bundled face geometry must not change with installed host fonts (got ${width})`);
+  const regular=measureNarrativeCaptionLine(text,32,400),bold=measureNarrativeCaptionLine(text,32,700);
+  assert.ok(regular<width&&width<bold,'The variable font wght axis must follow the requested weight');
   const overlay=renderNarrativeCaptionOverlay(text),again=renderNarrativeCaptionOverlay(text);
   assert.strictEqual(overlay,again);assert.strictEqual(overlay.png,again.png);
   assert.match(NARRATIVE_CAPTION_FONT_RECEIPT.sha256,/^[a-f0-9]{64}$/);assert.match(overlay.font.license,/Open Font License/);
