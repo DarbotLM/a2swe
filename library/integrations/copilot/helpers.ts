@@ -9,6 +9,7 @@ import https from 'node:https';
 import { isIP } from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { extractPdfText, videoMetadataDocument, videoMetadataUrl } from './intake-documents.ts';
 
 export type JsonObject = Record<string, unknown>;
 
@@ -212,7 +213,7 @@ export async function discoverLibraryResources(workspace: string): Promise<Libra
 const PROJECT_MARKERS = [['canonical', 'domain-pack.json'], ['agent', 'runbook.json'], ['release', 'parity-manifest.json']] as const;
 const PROJECT_SEARCH_DEPTH = 3;
 
-async function isProjectDirectory(dir: string): Promise<boolean> {
+export async function isProjectDirectory(dir: string): Promise<boolean> {
   for (const marker of PROJECT_MARKERS) if (await exists(path.join(dir, ...marker))) return true;
   return false;
 }
@@ -230,9 +231,15 @@ export async function discoverProjects(workspace: string) {
   const projects = await Promise.all(found.map(async (dir) => {
     // The id is the folder path under projects/, so nested projects resolve as projects/<id> everywhere.
     const id = path.relative(root, dir).split(path.sep).join('/');
-    const domain = await readJsonFile<{ canonicalName?: string }>(path.join(dir, 'canonical', 'domain-pack.json'), {});
+    const [domain, request] = await Promise.all([
+      readJsonFile<{ canonicalName?: unknown }>(path.join(dir, 'canonical', 'domain-pack.json'), {}),
+      readJsonFile<{ name?: unknown }>(path.join(dir, 'canonical', 'generation-request.json'), {})
+    ]);
+    // A company is the research subject, while the authored request names this
+    // particular project. Research must not replace its requested display title.
+    const name = [request?.name, domain?.canonicalName].find(value => typeof value === 'string' && value.trim());
     const group = id.includes('/') ? id.slice(0, id.lastIndexOf('/')) : undefined;
-    return { id, name: domain.canonicalName ?? path.basename(dir), path: toRepoRelative(workspace, dir), ...(group ? { group } : {}),
+    return { id, name: typeof name === 'string' ? name.trim() : path.basename(dir), path: toRepoRelative(workspace, dir), ...(group ? { group } : {}),
       hasCanonical: await exists(path.join(dir, 'canonical', 'domain-pack.json')), hasQc: await exists(path.join(dir, 'qc', 'index.json')),
       hasRelease: await exists(path.join(dir, 'release', 'parity-manifest.json')) };
   }));
@@ -360,8 +367,10 @@ export async function workspaceList(workspace: string, repoPath = '.', depth = 2
 }
 
 export const CORE_COMMANDS = [
+  'a2swe-avatar', 'a2swe-bob',
+  'narrative-plan', 'character-assets-build', 'demo-track-build', 'scene-render', 'variant-produce', 'variant-analyze', 'variants-verify', 'variants-review-bundle', 'variant-promote',
   'capabilities', 'inventory', 'snapshot', 'validate', 'runbook-verify', 'domain-init', 'project-init',
-  'voice-profiles', 'audio-render', 'qc-index', 'media-analyze', 'agentyankers-review', 'agentyankers-highlights', 'revisions-organize', 'revisions-analyze', 'revisions-regenerate', 'revision-produce',
+  'voice-profiles', 'audio-render', 'qc-index', 'media-analyze', 'agentyankers-review', 'agentyankers-highlights', 'revisions-organize', 'revisions-analyze', 'bakeoff', 'revisions-regenerate', 'revision-produce',
   'revision-promote', 'office-render', 'runbook-project', 'account-import', 'brand-theme', 'workspace-init', 'semantic-model', 'alignment-rank', 'alignment-apply', 'canonical-bind', 'domain-certify', 'job-submit', 'job-status', 'job-events',
   'asset-generate', 'asset-import', 'asset-fetch', 'asset-verify', 'release-plan', 'release-produce',
   'release-verify', 'asset-job-submit', 'asset-job-run', 'asset-job-export', 'asset-diffusion-submit',
@@ -369,8 +378,10 @@ export const CORE_COMMANDS = [
 ] as const;
 
 const CORE_WRITE_OPTIONS = new Set(['out', 'state']);
-const CORE_FLAG_OPTIONS = new Set(['force', 'keep-release', 'defer-visual-variations', 'install', 'canonical']);
+const CORE_FLAG_OPTIONS = new Set(['force', 'keep-release', 'defer-visual-variations', 'install', 'canonical', 'dry-run']);
 const CORE_PATH_OPTIONS_BY_COMMAND: Partial<Record<(typeof CORE_COMMANDS)[number], readonly string[]>> = {
+  'a2swe-avatar':['root','file'], 'a2swe-bob':['root'],
+  'narrative-plan': ['root'], 'character-assets-build': ['root'], 'demo-track-build': ['root'], 'scene-render': ['root'], 'variant-produce': ['root'], 'variant-analyze': ['root'], 'variants-verify': ['root'], 'variants-review-bundle': ['root'], 'variant-promote': ['root', 'file'],
   inventory: ['root', 'out'],
   snapshot: ['root', 'out'],
   validate: ['file'],
@@ -384,6 +395,7 @@ const CORE_PATH_OPTIONS_BY_COMMAND: Partial<Record<(typeof CORE_COMMANDS)[number
   'agentyankers-highlights': ['root', 'marks', 'out'],
   'revisions-organize': ['root'],
   'revisions-analyze': ['root'],
+  'bakeoff': ['root', 'file', 'out'],
   'revisions-regenerate': ['root'],
   'revision-produce': ['root'],
   'revision-promote': ['root'],
@@ -414,7 +426,9 @@ const CORE_PATH_OPTIONS_BY_COMMAND: Partial<Record<(typeof CORE_COMMANDS)[number
 };
 
 const CORE_COMMAND_TIMEOUTS: Partial<Record<(typeof CORE_COMMANDS)[number], number>> = {
-  'release-produce': 30 * 60_000,
+  'a2swe-avatar': 4 * 60 * 60_000, 'a2swe-bob': 4 * 60 * 60_000,
+  'variant-produce': 4 * 60 * 60_000, 'scene-render': 60 * 60_000, 'variants-verify': 15 * 60_000, 'variant-analyze': 15 * 60_000,
+  'release-produce': 190 * 60_000,
   'release-verify': 15 * 60_000,
   'audio-render': 10 * 60_000,
   'asset-diffusion-submit': 10 * 60_000,
@@ -429,8 +443,9 @@ const CORE_COMMAND_TIMEOUTS: Partial<Record<(typeof CORE_COMMANDS)[number], numb
   'media-analyze': 15 * 60_000,
   'revisions-organize': 10 * 60_000,
   'revisions-analyze': 60 * 60_000,
+  'bakeoff': 60 * 60_000,
   'revisions-regenerate': 120 * 60_000,
-  'revision-produce': 120 * 60_000,
+  'revision-produce': 240 * 60_000,
   'revision-promote': 15 * 60_000,
   'office-render': 15 * 60_000,
   'runbook-project': 5 * 60_000,
@@ -471,21 +486,46 @@ export const BRIDGE_METHOD_SCHEMAS: Array<{ name: string; description: string; i
   { name: 'agent.snapshot', description: 'JSONL bridge snapshot for late-attaching widgets.', inputSchema: { type: 'object', properties: { limit: { type: 'number' } }, additionalProperties: false } },
   { name: 'agent.permission', description: 'JSONL bridge permission answer.', inputSchema: { type: 'object', properties: { requestId: { type: 'string' }, approved: { type: 'boolean' } }, required: ['requestId', 'approved'], additionalProperties: false } },
   { name: 'agent.input', description: 'JSONL bridge ask-user answer.', inputSchema: { type: 'object', properties: { requestId: { type: 'string' }, answer: { type: 'string' } }, required: ['requestId', 'answer'], additionalProperties: false } },
-  { name: 'project.generate', description: 'JSONL bridge autonomous project generation; intentionally not MCP-callable to avoid recursive generation.', inputSchema: { type: 'object', properties: { id: { type: 'string' }, name: { type: 'string' }, kind: { type: 'string', enum: ['company', 'customer', 'topic', 'framework', 'repository', 'tool'], default: 'topic' }, brief: { type: 'string' }, audience: { type: 'string', default: 'Executive decision-makers' }, sources: { type: 'array', items: { type: 'string' } }, libraryPaths: { type: 'array', items: { type: 'string' } }, voiceProfile: { type: 'string' }, speed: { type: 'number', default: 1 }, formats: { type: 'array', items: { type: 'string', enum: ['html', 'adaptiveDeck', 'pptx', 'docx', 'pdf', 'png', 'jpeg', 'remotion'] } }, mode: { type: 'string', enum: ['guided', 'auto'], default: 'auto' }, brandUrl: { type: 'string', description: 'Official HTTPS brand site; its colors and fonts style every output.' }, distribution: { type: 'string', enum: ['internal', 'external'], description: 'Audience to align for: internal may use internal-only sources and is marked Internal; external may cite only public or customer-shared sources.' } }, required: ['brief'], additionalProperties: false } },
+  { name: 'project.generate', description: 'JSONL bridge autonomous project generation; intentionally not MCP-callable to avoid recursive generation.', inputSchema: { type: 'object', properties: { id: { type: 'string' }, name: { type: 'string' }, kind: { type: 'string', enum: ['company', 'customer', 'topic', 'framework', 'repository', 'tool'], default: 'topic' }, brief: { type: 'string' }, audience: { type: 'string', default: 'Executive decision-makers' }, sources: { type: 'array', items: { type: 'string' } }, libraryPaths: { type: 'array', items: { type: 'string' } }, voiceProfile: { type: 'string' }, speed: { type: 'number', default: 1 }, formats: { type: 'array', items: { type: 'string', enum: ['html', 'adaptiveDeck', 'pptx', 'docx', 'pdf', 'png', 'jpeg', 'remotion'] } }, mode: { type: 'string', enum: ['guided', 'auto'], default: 'auto' }, evaluation: { type: 'string', enum: ['adversarial-bakeoff'], description: 'Opt-in three-original adversarial video comparison and promoted-winner finish gate.' }, brandUrl: { type: 'string', description: 'Official HTTPS brand site; its colors and fonts style every output.' }, distribution: { type: 'string', enum: ['internal', 'external'], description: 'Audience to align for: internal may use internal-only sources and is marked Internal; external may cite only public or customer-shared sources.' } }, required: ['brief'], additionalProperties: false } },
   { name: 'project.generation.status', description: 'JSONL bridge generation receipt/status lookup.', inputSchema: { type: 'object', properties: { projectId: { type: 'string' }, id: { type: 'string' } }, additionalProperties: false } },
+  { name: 'project.audience.get', description: 'Read the selected project audience overlay independently from research and canonical facts.', inputSchema: { type: 'object', properties: { projectId: { type: 'string' } }, required: ['projectId'], additionalProperties: false } },
+  { name: 'narrative.review', description: 'Read three independently reviewable narrative variants with guarded artifact URLs, captions and evidence.', inputSchema: { type:'object',properties:{projectId:{type:'string'}},required:['projectId'],additionalProperties:false } },
+  { name: 'narrative.produce', description: 'Explicit one-shot production or selective retry. mode=all opts a legacy project into this run without changing its persisted defaults.', inputSchema: { type:'object',properties:{projectId:{type:'string'},variant:{type:'string',enum:['classic','character','hybrid']},mode:{type:'string',enum:['all','classic']}},required:['projectId'],additionalProperties:false } },
+  { name: 'narrative.decide', description: 'Record an independent annotation, approval, rejection or promotion bound to a variant evidence digest.', inputSchema: { type:'object',properties:{projectId:{type:'string'},variantId:{type:'string',enum:['classic','character','hybrid']},reviewer:{type:'string'},scope:{type:'string'},decision:{type:'string',enum:['annotate','approve','reject','promote']},notes:{type:'string'},evidenceDigest:{type:'string'}},required:['projectId','variantId','reviewer','scope','decision','evidenceDigest'],additionalProperties:false } },
+  { name: 'project.audience.set', description: 'Save a project audience overlay and derive complete Present slides, human wiki, agent cards and generation handoff without rewriting canonical facts or hashes.', inputSchema: { type: 'object', properties: { projectId: { type: 'string' }, profile: { type: 'string', enum: ['executive', 'technical-leader', 'tenant-owner', 'technical-operations', 'general'] }, label: { type: 'string' }, context: { type: 'string', enum: ['ebc', 'general'] } }, required: ['projectId', 'profile'], additionalProperties: false } },
   { name: 'review.*', description: 'JSONL bridge Studio/media review methods. Some review methods are also directly exposed as MCP tools.', inputSchema: { type: 'object', properties: {}, additionalProperties: true } }
 ];
 
 export const CALLABLE_TOOL_NAMES = new Set(CALLABLE_TOOL_SCHEMAS.map((tool) => tool.name));
 
+// Bridge metadata advertises the additive request field; the core GenerationRequest/Bob schemas validate its complete shape.
+const generationBridge=BRIDGE_METHOD_SCHEMAS.find(method=>method.name==='project.generate');
+if(generationBridge?.inputSchema.properties) generationBridge.inputSchema.properties.narrativeVariants={type:'object',description:'New-project UI defaults ON/all. Omitted legacy requests stay OFF; explicit OFF schedules only the existing Classic path.',properties:{
+  enabled:{type:'boolean'},mode:{type:'string',enum:['all','classic']},stylePreset:{type:'string',enum:['deadpan-corporate']},reviewRequired:{type:'boolean'},demoPolicy:{type:'string',enum:['authentic-only']},
+  durationTargetSeconds:{type:'number'},characterPackId:{description:'Original or licensed character pack ID, or null for the default pack'},tone:{type:'string'},storyboardStyle:{type:'string',enum:['cutout-office','evidence-board']},
+  cast:{type:'array',items:{type:'object',additionalProperties:true}},speech:{type:'object',additionalProperties:true},demoClips:{type:'array',items:{type:'object',additionalProperties:true}},sceneApprovals:{type:'array',items:{type:'object',additionalProperties:true}}
+},additionalProperties:false};
+
 export const CORE_COMMAND_SCHEMAS: Record<(typeof CORE_COMMANDS)[number], { description: string; required: string[]; options: Record<string, string> }> = {
+  'a2swe-avatar':{description:'Produce an independent avatar film from an authored AvatarJob.',required:['root','file'],options:{root:'Project root',file:'AvatarJob JSON','dry-run':'Validate and estimate without rendering'}},
+  'a2swe-bob':{description:'Produce and verify parallel evidence-bound narrative variants.',required:['root'],options:{root:'Project root',variant:'Individual branch','narrative-variants':'all or classic','dry-run':'Show scheduled branches'}},
+  'narrative-plan': {description:'Compile the evidence-bound narrative, scene, performance and variant plans.',required:['root'],options:{root:'Project directory', variant:'Optional classic, character, or hybrid', 'narrative-variants':'Optional persisted mode override all or classic', 'dry-run':'Return planned work without starting production'}},
+  'character-assets-build': {description:'Build the original character rig and editable asset kit.',required:['root'],options:{root:'Project directory', variant:'Optional classic, character, or hybrid', 'narrative-variants':'Optional persisted mode override all or classic', 'dry-run':'Return planned work without starting production'}},
+  'demo-track-build': {description:'Verify source footage and build its frame-to-evidence mapping.',required:['root'],options:{root:'Project directory', variant:'Optional classic, character, or hybrid', 'narrative-variants':'Optional persisted mode override all or classic', 'dry-run':'Return planned work without starting production'}},
+  'scene-render': {description:'Render a named character or hybrid shot.',required:['root','id'],options:{root:'Project directory', variant:'Optional classic, character, or hybrid', 'narrative-variants':'Optional persisted mode override all or classic', 'dry-run':'Return planned work without starting production',id:'Scene ID'}},
+  'variant-produce': {description:'Run independent Classic, Character and Hybrid production workers.',required:['root'],options:{root:'Project directory', variant:'Optional classic, character, or hybrid', 'narrative-variants':'Optional persisted mode override all or classic', 'dry-run':'Return planned work without starting production'}},
+  'variant-analyze': {description:'Check the chosen variant and read its measured media QC.',required:['root'],options:{root:'Project directory', variant:'Optional classic, character, or hybrid', 'narrative-variants':'Optional persisted mode override all or classic', 'dry-run':'Return planned work without starting production'}},
+  'variants-verify': {description:'Verify all required files and their frozen evidence.',required:['root'],options:{root:'Project directory', variant:'Optional classic, character, or hybrid', 'narrative-variants':'Optional persisted mode override all or classic', 'dry-run':'Return planned work without starting production'}},
+  'variants-review-bundle': {description:'Build the offline review page.',required:['root'],options:{root:'Project directory', variant:'Optional classic, character, or hybrid', 'narrative-variants':'Optional persisted mode override all or classic', 'dry-run':'Return planned work without starting production'}},
+  'variant-promote': {description:'Record an editorial decision bound to the current reviewed evidence.',required:['root','file'],options:{root:'Project directory', variant:'Optional classic, character, or hybrid', 'narrative-variants':'Optional persisted mode override all or classic', 'dry-run':'Return planned work without starting production',file:'ReviewDecision JSON'}},
+  bakeoff: { description: 'Compare archived domain treatments using real transcript, story perspective, measured audio pace/energy and authored visual bytes; retain/reject the first original and write scored JSON/Markdown with adversarial gate reasons.', required: ['root'], options: {root: 'Project directory', file: 'Optional treatments manifest (default PROJECT/qc/bakeoff-treatments.json)', out: 'Optional report directory (default PROJECT/qc/bakeoff)', force: 'true to remeasure MP4 analysis'} },
   capabilities: { description: 'Print local core capability manifest.', required: [], options: {} },
   inventory: { description: 'Create passive inventory for a root/source/kind.', required: ['root', 'source', 'kind', 'out'], options: { root: 'Directory to inventory', source: 'Inventory alias', kind: 'repository|installed', out: 'New output JSON file' } },
   snapshot: { description: 'Create a git snapshot manifest.', required: ['root', 'out'], options: { root: 'Git repository root', out: 'New output JSON file' } },
   validate: { description: 'Validate a contract JSON file against a named schema.', required: ['schema', 'file'], options: { schema: 'DomainPack|SourceDocument|WorkItem|TaskResult|LibraryEntry|AssetRequest|AssetRecord|ApprovalManifest|ContentIR|RenderSpec|RenderTheme|AssetInventory|FormatParityManifest|ReleasePlan|Runbook', file: 'JSON file to validate' } },
   'runbook-verify': { description: 'Verify project runbook outputs.', required: ['root'], options: { root: 'Project directory' } },
   'domain-init': { description: 'Create a draft DomainPack.', required: ['id', 'name', 'kind', 'as-of'], options: { id: 'Domain slug', name: 'Canonical name', kind: 'company|customer|topic|framework|repository|tool', 'as-of': 'YYYY-MM-DD', out: 'Optional new output JSON file' } },
-  'project-init': { description: 'Initialize a project directory with draft domain files.', required: ['id', 'name', 'kind', 'as-of', 'out'], options: { id: 'Project/domain slug', name: 'Display name', kind: 'company|customer|topic|framework|repository|tool', 'as-of': 'YYYY-MM-DD', out: 'New project directory' } },
+  'project-init': { description: 'Initialize a project directory with draft domain files.', required: ['id', 'name', 'kind', 'as-of', 'out'], options: { id: 'Project/domain slug', name: 'Display name', kind: 'company|customer|topic|framework|repository|tool', 'as-of': 'YYYY-MM-DD', out: 'New project directory', 'narrative-variants':'all (default for new projects) or classic' } },
   'voice-profiles': { description: 'List supported voice profiles.', required: [], options: {} },
   'audio-render': { description: 'Render project audio when dependencies are available.', required: ['root'], options: { root: 'Project directory', engine: 'both|kokoro|kokoro_onnx', voice: 'Voice profile ID' } },
   'qc-index': { description: 'Index project QC artifacts.', required: ['root'], options: { root: 'Project directory' } },
@@ -717,6 +757,12 @@ async function guardedFetch(rawUrl: string, redirectCount = 0): Promise<{ text: 
   const url = new URL(rawUrl);
   if (!['http:', 'https:'].includes(url.protocol)) throw new Error('unsupported_url_scheme');
   if (url.username || url.password) throw new Error('url_credentials_rejected');
+  const metadataUrl = videoMetadataUrl(url);
+  if (metadataUrl) {
+    const metadata = await guardedFetch(metadataUrl.href, redirectCount + 1);
+    const document = videoMetadataDocument(rawUrl, metadataUrl, JSON.parse(metadata.text));
+    return {mediaType: 'application/json', digest: metadata.digest, title: document.title, text: JSON.stringify(document)};
+  }
   const literalHost = url.hostname.replace(/^\[|\]$/g, '');
   if ((isIP(literalHost) || literalHost.toLowerCase().startsWith('::ffff:')) && privateAddress(literalHost)) throw new Error('private_or_unresolvable_host_rejected');
   return new Promise((resolve, reject) => {
@@ -725,7 +771,7 @@ async function guardedFetch(rawUrl: string, redirectCount = 0): Promise<{ text: 
       method: 'GET',
       timeout: URL_TIMEOUT_MS,
       maxHeaderSize: 16 * 1024,
-      headers: { 'user-agent': 'a2swe-copilot-intake/0.1', accept: 'text/*, application/json, application/xml, application/xhtml+xml, text/markdown' },
+      headers: { 'user-agent': 'a2swe-copilot-intake/0.1', accept: 'text/*, application/json, application/xml, application/xhtml+xml, application/pdf' },
       lookup: (hostname, options, callback) => {
         const done = callback as (error: NodeJS.ErrnoException | null, address?: string | Array<{ address: string; family: number }>, family?: number) => void;
         lookup(hostname, { all: true, verbatim: false, family: typeof options.family === 'number' ? options.family : 0 })
@@ -754,7 +800,7 @@ async function guardedFetch(rawUrl: string, redirectCount = 0): Promise<{ text: 
         return;
       }
       const mediaType = String(response.headers['content-type'] ?? 'application/octet-stream').split(';')[0]?.trim() ?? 'application/octet-stream';
-      if (!/^text\/|\/(json|xml|html|markdown)$/.test(mediaType)) {
+      if (mediaType !== 'application/pdf' && !/^text\/|\/(json|xml|html|markdown)$/.test(mediaType)) {
         response.resume();
         reject(new Error(`unsupported_media_type: ${mediaType}`));
         return;
@@ -763,14 +809,19 @@ async function guardedFetch(rawUrl: string, redirectCount = 0): Promise<{ text: 
       let size = 0;
       response.on('data', (chunk: Buffer) => {
         size += chunk.byteLength;
-        if (size > MAX_URL_BYTES) {
+        if (size > (mediaType === 'application/pdf' ? 8 * MAX_URL_BYTES : MAX_URL_BYTES)) {
           request.destroy(new Error('url_content_too_large'));
           return;
         }
         chunks.push(chunk);
       });
       response.on('end', () => {
-        const text = Buffer.concat(chunks).toString('utf8');
+        const bytes = Buffer.concat(chunks);
+        if (mediaType === 'application/pdf') {
+          extractPdfText(bytes, MAX_URL_BYTES).then(text => resolve({text, digest:`sha256:${createHash('sha256').update(bytes).digest('hex')}`, mediaType}), reject);
+          return;
+        }
+        const text = bytes.toString('utf8');
         resolve({ text: truncate(text, MAX_URL_BYTES), digest: digestText(text), mediaType, title: /<title[^>]*>([^<]+)<\/title>/i.exec(text)?.[1]?.trim() });
       });
     });

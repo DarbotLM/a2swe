@@ -1,7 +1,7 @@
 import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
-import { CopilotClient } from '@github/copilot-sdk';
-import type { CopilotSession, PermissionHandler } from '@github/copilot-sdk';
+import { CopilotClient } from '@microsoft/copilot-sdk';
+import type { CopilotSession, PermissionHandler } from '@microsoft/copilot-sdk';
 import { inspectRuntime, resolveRuntime, sdkRuntimeCapabilities } from './runtime.ts';
 import { deadline, permissionMode, profileClient, profilePermissions, profileSession } from './profile.ts';
 
@@ -62,11 +62,11 @@ async function main() {
     phase = values.resume ? 'session_resume' : 'session_create';
     const config = profileSession(runtime.workingDirectory, profilePermissions(permissions, interactivePermission), { ...(values.model ? { model: values.model } : {}),
       ...(values.agent ? { agent: values.agent } : {}) });
-    config.onUserInputRequest = async (request) => {
+    config.interaction = {onUserInputRequest:async (request) => {
       if (!process.stdin.isTTY) throw new Error('Interactive user input requires a terminal');
       const answer = await ask(`${request.question}\n${(request.choices ?? []).join(' / ')}\n> `);
       return { answer, wasFreeform: !request.choices?.includes(answer) };
-    };
+    }};
     session = await deadline(values.resume ? client.resumeSession(values.resume, config) : client.createSession(config), 60000);
     console.error(`Copilot session: ${session.sessionId}; permissions: ${permissions}`);
     if (values.catalogs) {

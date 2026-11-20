@@ -13,7 +13,7 @@ deterministic stop of running instances before install/launch, and a final
 verification of the installed, running build.
 
 Steps (run in this order when -Step All, the default):
-  Deps     Install/verify Git, Node (>= 24.8), Python (pinned, default 3.15.2,
+  Deps     Install/verify Git, Node (>= 24.8), Python (3.15 by default,
            with a python3 alias), FFmpeg/FFprobe, Rust/cargo, the MSVC desktop toolchain and the
            Windows SDK packaging tools (makeappx, signtool). The toolbox uses
            official Node archives and WinGet for missing system tools. The renderer
@@ -48,6 +48,8 @@ Steps (run in this order when -Step All, the default):
   Install  Installs the NSIS .exe silently per-user (default) or the MSIX
            (-InstallKind Msix). Upgrades in place; no side-by-side copies.
   Launch   Starts the installed app.
+  Workspace Registers this verified source workspace for installed Start-menu launches.
+           Also runs automatically after a successful Install. No downloads or app restart.
   Verify   Process alive, main window "a2swe native console" visible and
            responding, installed exe ProductVersion and registry/Appx version
            equal the repo version, artifacts SHA256 written to the log.
@@ -68,7 +70,7 @@ pwsh -File .\scripts\toolbox.ps1 -Step Install,Launch,Verify -InstallKind Msix
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('All', 'Deps', 'RenderDeps', 'Clean', 'Uprev', 'Gate', 'Build', 'Package', 'Install', 'Launch', 'Verify')]
+    [ValidateSet('All', 'Deps', 'RenderDeps', 'Clean', 'Uprev', 'Gate', 'Build', 'Package', 'Install', 'Launch', 'Verify', 'Workspace')]
     [string[]]$Step = @('All'),
 
     [ValidateSet('Patch', 'Minor', 'Major')]
@@ -76,8 +78,8 @@ param(
     [string]$Version,
     [switch]$NoUprev,
 
-    [ValidatePattern('^\d+\.\d+\.\d+$')]
-    [string]$PythonVersion = '3.15.2',
+    [ValidatePattern('^\d+\.\d+(\.\d+)?$')]
+    [string]$PythonVersion = '3.15',
     [ValidatePattern('^24\.\d+\.\d+$')]
     [string]$NodeVersion = '24.8.0',
 
@@ -105,6 +107,7 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 Set-StrictMode -Version 3.0
 if ($Help) { Get-Help $PSCommandPath -Detailed; return }
+. (Join-Path $PSScriptRoot 'workspace-registration.ps1')
 
 # ---------------------------------------------------------------- constants
 $script:ProductName   = 'a2swe'
@@ -227,7 +230,7 @@ function Find-PythonExe([string]$Ver) {
     foreach ($c in $candidates) {
         if (Test-Path $c) {
             $v = (& $c -c "import platform;print(platform.python_version())" 2>$null)
-            if ($v -eq $Ver) { return $c }
+            if ($v -eq $Ver -or ($Ver.Split('.').Count -eq 2 -and $v -match ('^' + [regex]::Escape($Ver) + '\.\d+$'))) { return $c }
             Write-Log 'INFO' "Found $c but version is '$v' (want $Ver)."
         }
     }
@@ -238,7 +241,8 @@ function Install-Python {
     $exe = Find-PythonExe $PythonVersion
     if (-not $exe) {
         $mm = ($PythonVersion.Split('.')[0..1]) -join '.'
-        Invoke-Winget -Id "Python.Python.$mm" -WingetVersion $PythonVersion -Extra @('--custom', 'PrependPath=1')
+        $requestedPatch = if ($PythonVersion.Split('.').Count -eq 3) { $PythonVersion } else { $null }
+        Invoke-Winget -Id "Python.Python.$mm" -WingetVersion $requestedPatch -Extra @('--custom', 'PrependPath=1')
         $exe = Find-PythonExe $PythonVersion
         if (-not $exe) { Fail "Python $PythonVersion still not found after winget install." 2 }
     }
@@ -252,7 +256,8 @@ function Install-Python {
     }
     Add-PathPrefix (Join-Path $dir 'Scripts'); Add-PathPrefix $dir
     $v3 = & python3 -c "import platform;print(platform.python_version())" 2>$null
-    if ($v3 -ne $PythonVersion) { Fail "python3 on PATH reports '$v3', expected $PythonVersion." 2 }
+    $installedVersion = & $exe -c "import platform;print(platform.python_version())"
+    if ($v3 -ne $installedVersion) { Fail "python3 on PATH reports '$v3', expected installed Python $installedVersion." 2 }
     Write-Log 'OK' "python3 -> $((Get-Command python3).Source) ($v3)"
 }
 function Install-Ffmpeg {
@@ -668,16 +673,24 @@ function Invoke-Uprev {
     Write-Log 'OK' "All version sources at $next"
 }
 
+$script:FrameworkPackagesInstalled = $false
+function Install-FrameworkPackages([int]$FailCode) {
+    if ($script:FrameworkPackagesInstalled) { return }
+    $npm = Get-Npm
+    Invoke-Logged $npm @('ci', '--ignore-scripts') -FailCode $FailCode | Out-Null
+    Invoke-Logged $npm @('--prefix', 'library/integrations/copilot', 'ci', '--include=optional', '--ignore-scripts') -FailCode $FailCode | Out-Null
+    $script:FrameworkPackagesInstalled = $true
+}
+
 # ---------------------------------------------------------------- Gate
 function Invoke-Gate {
     Write-Log 'STEP' '== Gate =='
     Initialize-GateTools
     $npm = Get-Npm
-    Invoke-Logged $npm @('ci', '--ignore-scripts') -FailCode 3 | Out-Null
+    Install-FrameworkPackages 3
     Invoke-Logged $npm @('run', 'contracts:check') -FailCode 3 | Out-Null
     Invoke-Logged $npm @('run', 'build') -FailCode 3 | Out-Null
     Invoke-Logged $npm @('test') -FailCode 3 | Out-Null
-    Invoke-Logged $npm @('--prefix', 'library/integrations/copilot', 'ci', '--include=optional', '--ignore-scripts') -FailCode 3 | Out-Null
     Invoke-Logged $npm @('--prefix', 'library/integrations/copilot', 'run', 'typecheck') -FailCode 3 | Out-Null
     Invoke-Logged $npm @('--prefix', 'library/integrations/copilot', 'test') -FailCode 3 | Out-Null
     Invoke-Logged $npm @('run', 'assets:proof') -FailCode 3 | Out-Null
@@ -780,8 +793,7 @@ function Invoke-Build {
     if (@(Get-VersionReport | Where-Object Version -ne $ver).Count -gt 0) {
         Fail 'Release version sources disagree. Resolve the version mismatch before building.' 4
     }
-    if (-not (Test-Path (Join-Path $RepoRoot 'node_modules'))) { Invoke-Logged $npm @('ci', '--ignore-scripts') -FailCode 4 | Out-Null }
-    if (-not (Test-Path (Join-Path $RepoRoot 'library\integrations\copilot\node_modules'))) { Invoke-Logged $npm @('--prefix', 'library/integrations/copilot', 'ci', '--include=optional', '--ignore-scripts') -FailCode 4 | Out-Null }
+    Install-FrameworkPackages 4
     Invoke-Logged $npm @('--prefix', 'apps/desktop', 'ci') -FailCode 4 | Out-Null
     Remove-IfExists $script:BundleDir
     $env:CARGO_TERM_COLOR = 'never'
@@ -852,7 +864,18 @@ function Invoke-Install {
     }
     $exe = Get-InstalledExe
     if (-not $exe) { Fail 'Installed app executable not found after install.' 5 }
+    Invoke-RegisterWorkspace
     Write-Log 'OK' "Installed: $($exe.FullName)"
+}
+function Invoke-RegisterWorkspace {
+    $portableNode = Join-Path $env:LOCALAPPDATA "a2swe\toolbox\tools\node-v$NodeVersion-win-x64\node.exe"
+    $node = if (Test-Path -LiteralPath $portableNode -PathType Leaf) { $portableNode } else { Get-Tool @('node.exe', 'node') }
+    if ($node) {
+        $version = (& $node --version).Trim()
+        if ($version -notmatch '^v24\.\d+\.\d+$' -or [version]$version.Substring(1) -lt [version]'24.8.0') { $node = $null }
+    }
+    $registration = Register-A2sweWorkspace -RepoRoot $RepoRoot -NodePath $node
+    Write-Log 'OK' "Workspace registered: $($registration.workspace) -> $($registration.registrationPath)"
 }
 function Invoke-Launch {
     Write-Log 'STEP' '== Launch =='
@@ -943,15 +966,17 @@ function Invoke-Toolbox {
         if ($SkipClean) { $steps = @($steps | Where-Object { $_ -ne 'Clean' }) }
         if ($NoUprev) { $steps = @($steps | Where-Object { $_ -ne 'Uprev' }) }
         Write-Log 'INFO' "RepoRoot=$RepoRoot Steps=$($steps -join ',') InstallKind=$InstallKind Python=$PythonVersion Log=$script:LogPath"
-        if (Get-Tool @('git.exe')) {
+        if ((Get-Tool @('git.exe')) -and (Test-Path -LiteralPath (Join-Path $RepoRoot '.git'))) {
             Write-Log 'INFO' "git HEAD $((git -C $RepoRoot rev-parse --short HEAD)) branch $((git -C $RepoRoot branch --show-current)); version $(Get-RepoVersion)"
+        } else {
+            Write-Log 'INFO' "Framework source distribution without Git metadata; version $(Get-RepoVersion)."
         }
         if ($steps | Where-Object { $_ -in 'Deps', 'RenderDeps', 'Gate', 'Build' }) { Initialize-BuildCache $steps }
         foreach ($s in $steps) {
             switch ($s) {
                 'Deps' { Invoke-Deps } 'RenderDeps' { Install-RenderDependencies }
                 'Clean' { Invoke-Clean } 'Uprev' { Invoke-Uprev } 'Gate' { Invoke-Gate }
-                'Build' { Invoke-Build } 'Package' { Invoke-Package } 'Install' { Invoke-Install } 'Launch' { Invoke-Launch } 'Verify' { Invoke-Verify }
+                'Build' { Invoke-Build } 'Package' { Invoke-Package } 'Install' { Invoke-Install } 'Launch' { Invoke-Launch } 'Verify' { Invoke-Verify } 'Workspace' { Invoke-RegisterWorkspace }
             }
         }
         if ($script:Artifacts.Count -gt 0) { $script:Artifacts.GetEnumerator() | ForEach-Object { Write-Log 'OK' ("{0}: {1} ({2} bytes) SHA256 {3}" -f $_.Key, $_.Value.Path, $_.Value.Bytes, $_.Value.SHA256) } }

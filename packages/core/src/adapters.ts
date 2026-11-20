@@ -18,6 +18,7 @@ export interface AdapterFile {
 export interface AdapterVisualImage {
   sectionId: string;
   bytes: Buffer;
+  alt?: string;
 }
 
 export interface AdapterRenderOptions {
@@ -25,6 +26,17 @@ export interface AdapterRenderOptions {
   strictAssetEmbeds?: boolean;
   // Settled PNG renders of section visuals (mermaid, excalidraw, marp), embedded as diagrams by every document format.
   visualImages?: AdapterVisualImage[];
+  /** Optional derived-treatment records; omitted for byte-identical Classic output. */
+  narrativeAppendix?: {
+    treatment: string;
+    movieHref: string;
+    disclosures?: string[];
+    scenes: {sectionId:string;sceneId:string;shotType:string;startSeconds:number;endSeconds:number;speakerIds:string[];evidenceIds:string[];sourceReference?:string;disclosure?:string|null}[];
+  };
+}
+
+function narrativeSceneNotes(scene:NonNullable<AdapterRenderOptions['narrativeAppendix']>['scenes'][number]):string {
+  return `Scene ${scene.sceneId}; shot ${scene.shotType}; ${scene.startSeconds.toFixed(3)}–${scene.endSeconds.toFixed(3)} s; speakers: ${scene.speakerIds.join(', ')||'off-screen narration'}; evidence: ${scene.evidenceIds.join(', ')||'fictional framing only'}.${scene.sourceReference?` Source: ${scene.sourceReference}.`:''}${scene.disclosure?` Disclosure: ${scene.disclosure}`:''}`;
 }
 
 type ZipFile = { name: string; bytes: Buffer };
@@ -451,6 +463,7 @@ interface PptSlideInput {
   kicker: string;
   sources: { title: string; url: string; retrievedAt: string }[];
   decision?: string;
+  movieRelId?: string;
   pictures: { relId: string; asset: ContentIR['assets'][number]; width: number; height: number }[];
 }
 
@@ -491,6 +504,7 @@ function pptSlideXml(slide: PptSlideInput, spec: RenderSpec, index: number, tota
         [pptParagraph(pptRun('DECISION  ', 1400, true, accent) + pptRun(decision.text, decision.size, true, foreground))],
         { fill: pptColor(tokens.callout), line: pptColor(tokens.calloutLine), geometry: 'roundRect', radius }, 'ctr'));
     }
+    if(slide.movieRelId)shapes.push(pptShape(id++,'Watch narrated film',left,5800000,width,380000,[pptParagraph(pptRun('Watch narrated film',1500,true,accent).replace('</a:rPr>',`<a:hlinkClick r:id="${attr(slide.movieRelId)}" tooltip="Open the sibling MP4 film"/></a:rPr>`))]));
   } else if (slide.kind === 'citations') {
     shapes.push(pptShape(id++, 'Title', left, 760000, width, 1000000, [headline({ cx: width, cy: 1000000 }, 4000, 2400)], {}, 'ctr'));
     const items = slide.sources.map((source) => pptParagraph(pptRun(source.title, 1400, true, foreground) + pptRun(`  retrieved ${source.retrievedAt.slice(0, 10)}`, 1100, false, muted), 0)
@@ -629,9 +643,11 @@ function pptx(content: ContentIR, spec: RenderSpec, options: AdapterRenderOption
       .flatMap((id) => claimFor(content, id).evidenceIds).map((evidenceId) => citationFor(content, evidenceId).sourceTitle) ?? [])] : [];
     const footer = slide.kind === 'section' ? `Sources: ${sectionSources.slice(0, 3).join('  ·  ')}${sectionSources.length > 3 ? `  ·  +${sectionSources.length - 3} more` : ''}` : spec.renderId;
     files.push({ name: `ppt/slides/slide${index + 1}.xml`, bytes: Buffer.from(pptSlideXml({ kind: slide.kind, title: slide.title, body: slide.body, claims: slide.claims,
-      claimSources: slide.claimSources, footer, kicker: distributionMarking(content) + headlineParts(content.title)[0].replace(/[:.]$/, ''), sources: 'sources' in slide ? slide.sources : [], decision: slide.decision, pictures: slidePictures }, spec, index + 1, slideModels.length)) });    files.push({ name: `ppt/slides/_rels/slide${index + 1}.xml.rels`, bytes: Buffer.from(rels([{ id: 'rIdLayout', type: `${OFFICE_REL}/slideLayout`, target: '../slideLayouts/slideLayout1.xml' }, { id: 'rIdNotes', type: `${OFFICE_REL}/notesSlide`, target: `../notesSlides/notesSlide${index + 1}.xml` },
+      claimSources: slide.claimSources, footer, kicker: distributionMarking(content) + headlineParts(content.title)[0].replace(/[:.]$/, ''), sources: 'sources' in slide ? slide.sources : [], decision: slide.decision, pictures: slidePictures,...(options.narrativeAppendix&&slide.kind==='title'?{movieRelId:'rIdNarrativeMovie'}:{}) }, spec, index + 1, slideModels.length)) });    files.push({ name: `ppt/slides/_rels/slide${index + 1}.xml.rels`, bytes: Buffer.from(rels([{ id: 'rIdLayout', type: `${OFFICE_REL}/slideLayout`, target: '../slideLayouts/slideLayout1.xml' }, { id: 'rIdNotes', type: `${OFFICE_REL}/notesSlide`, target: `../notesSlides/notesSlide${index + 1}.xml` },
+      ...(options.narrativeAppendix&&slide.kind==='title'?[{id:'rIdNarrativeMovie',type:`${OFFICE_REL}/hyperlink`,target:options.narrativeAppendix.movieHref,targetMode:'External' as const}]:[]),
       ...slidePictures.map((picture) => ({ id: picture.relId, type: `${OFFICE_REL}/image`, target: picture.target }))])) });
-    const notes = [slide.notes, ...slide.claims.map((claim, claimIndex) => `Evidence: ${claim} ${slide.claimSources[claimIndex] ?? ''}`)].join('\n\n');
+    const narrative=options.narrativeAppendix;
+    const notes = [slide.notes, ...slide.claims.map((claim, claimIndex) => `Evidence: ${claim} ${slide.claimSources[claimIndex] ?? ''}`),...(narrative?[...(slide.kind==='title'?[`Narrative treatment: ${narrative.treatment}`,`Narrated film: ${narrative.movieHref}`,...(narrative.disclosures??[])]:[]),...narrative.scenes.filter(scene=>slide.kind==='title'||scene.sectionId===slide.id).map(narrativeSceneNotes)]:[])].join('\n\n');
     files.push({ name: `ppt/notesSlides/notesSlide${index + 1}.xml`, bytes: Buffer.from(notesXml(slide.title, slide.body || content.summary, notes, citations)) });
     files.push({ name: `ppt/notesSlides/_rels/notesSlide${index + 1}.xml.rels`, bytes: Buffer.from(rels([{ id: 'rIdSlide', type: `${OFFICE_REL}/slide`, target: `../slides/slide${index + 1}.xml` }])) });
   });
@@ -680,7 +696,7 @@ function docx(content: ContentIR, spec: RenderSpec, options: AdapterRenderOption
   const assetRelOffset = citationRels.length + 2;
   const assetRels = embeddedAssets.map((asset, index) => ({ id: `rId${assetRelOffset + index}`, type: `${OFFICE_REL}/image`, target: `media/${asset.filename}` }));
   // The TOC field carries a rendered result so it reads correctly before Word refreshes it.
-  const tocEntries = ['Executive Summary', ...content.sections.map((section) => section.title), 'Citations'];
+  const tocEntries = ['Executive Summary', ...content.sections.map((section) => section.title),...(options.narrativeAppendix?['Narrative and storyboard appendix']:[]), 'Citations'];
   let drawingId = 100;
   const body = [
     wp(content.title, 'Title'),
@@ -707,6 +723,13 @@ function docx(content: ContentIR, spec: RenderSpec, options: AdapterRenderOption
           : [wp(`${item.asset.assetId}: ${item.asset.alt} (digest-only reference; raster bytes not supplied to DOCX adapter)`)];
       })] : [])
     ]),
+    ...(options.narrativeAppendix?[
+      wp('Narrative and storyboard appendix','Heading1'),wp(`Treatment: ${options.narrativeAppendix.treatment}`),
+      hyperlink('Watch narrated film (portable sibling MP4)','rIdNarrativeMovie'),
+      ...(options.narrativeAppendix.disclosures??[]).map(note=>wp(note)),
+      ...options.narrativeAppendix.scenes.flatMap(scene=>[wp(scene.sceneId,'Heading2'),wp(narrativeSceneNotes(scene))]),
+      wp('Evidence appendix: source citations and claim references follow. Dialogue and editable shot posters appear in the corresponding sections above.')
+    ]:[]),
     wp('Citations', 'Heading1'),
     ...sources.map((citation, index) => hyperlink(`[${citation.evidenceIds.join(', ')}] ${citation.sourceTitle} (retrieved ${citation.retrievedAt})`, `rId${index + 2}`)),
     `<w:sectPr>${internal ? '<w:headerReference w:type="default" r:id="rIdMarking"/>' : ''}<w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr>`
@@ -717,7 +740,8 @@ function docx(content: ContentIR, spec: RenderSpec, options: AdapterRenderOption
     { name: '_rels/.rels', bytes: Buffer.from(rels([{ id: 'rId1', type: `${OFFICE_REL}/officeDocument`, target: 'word/document.xml' }, { id: 'rId2', type: `${OFFICE_REL}/metadata/core-properties`, target: 'docProps/core.xml' }])) },
     { name: 'docProps/core.xml', bytes: Buffer.from(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${text(content.title)}</dc:title><dc:creator>a2swe</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">2020-01-01T00:00:00Z</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">2020-01-01T00:00:00Z</dcterms:modified></cp:coreProperties>`) },
     { name: 'word/_rels/document.xml.rels', bytes: Buffer.from(rels([{ id: 'rId1', type: `${OFFICE_REL}/styles`, target: 'styles.xml' }, ...citationRels, ...assetRels,
-      ...(marking ? [{ id: 'rIdMarking', type: `${OFFICE_REL}/header`, target: 'header1.xml' }] : [])])) },
+      ...(marking ? [{ id: 'rIdMarking', type: `${OFFICE_REL}/header`, target: 'header1.xml' }] : []),
+      ...(options.narrativeAppendix?[{id:'rIdNarrativeMovie',type:`${OFFICE_REL}/hyperlink`,target:options.narrativeAppendix.movieHref,targetMode:'External' as const}]:[])])) },
     { name: 'word/styles.xml', bytes: Buffer.from(docxStyles(spec)) },
     ...(marking ? [{ name: 'word/header1.xml', bytes: Buffer.from(marking) }] : []),
     { name: 'word/document.xml', bytes: Buffer.from(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="${WORD_NS}" xmlns:r="${OFFICE_REL}" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="${DRAWING_NS}" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${body}</w:body></w:document>`) }
@@ -1018,6 +1042,14 @@ function pdf(content: ContentIR, spec: RenderSpec, options: AdapterRenderOptions
     pushPdfBlock(lines, 'Speaker notes', heading(12, 17, 8));
     pushPdfBlock(lines, section.speakerNotes);
   });
+  if(options.narrativeAppendix){
+    pushPdfBlock(lines,'Narrative and storyboard appendix',heading(14,19,14));
+    pushPdfBlock(lines,`Treatment: ${options.narrativeAppendix.treatment}`);
+    pushPdfBlock(lines,`Narrated film: ${options.narrativeAppendix.movieHref} (relative to this document; see the portable review index).`);
+    for(const note of options.narrativeAppendix.disclosures??[])pushPdfBlock(lines,note);
+    for(const scene of options.narrativeAppendix.scenes){pushPdfBlock(lines,scene.sceneId,heading(12,17,8));pushPdfBlock(lines,narrativeSceneNotes(scene));}
+    pushPdfBlock(lines,'Evidence appendix: source citations and claim references follow. Dialogue and storyboard posters appear in the corresponding sections above.');
+  }
   pushPdfBlock(lines, 'Citations', heading(14, 19, 14));
   citationGroups(content).forEach((citation) => {
     const start = lines.length;
@@ -1079,17 +1111,18 @@ function withVisualImages(content: ContentIR, options: AdapterRenderOptions): { 
   const assets = [...content.assets];
   const sections = content.sections.map((section): ContentIR['sections'][number] => {
     const image = images.find((item) => item.sectionId === section.sectionId);
-    if (!image || !section.visual) return section;
+    if (!image || (!section.visual && !image.alt)) return section;
     assertSupportedImageBytes('image/png', image.bytes, section.sectionId);
     const assetId = `visual-${slug(section.sectionId)}`;
     assets.push({ assetId, digest: sha256(image.bytes), mediaType: 'image/png', role: 'diagram',
-      alt: `${section.visual.caption} (${section.visual.kind} diagram)` });
+      alt: image.alt ?? `${section.visual!.caption} (${section.visual!.kind} diagram)` });
     embeds.push({ assetId, mediaType: 'image/png', bytes: image.bytes });
     return { ...section, assetIds: [...section.assetIds, assetId] };
   });
   return { content: { ...content, assets, sections: sections as ContentIR['sections'] }, options: { ...options, assetEmbeds: embeds } };
 }
 export function renderFiles(contentInput: unknown, specInput: unknown, options: AdapterRenderOptions = {}): AdapterFile[] {
+  if(options.narrativeAppendix){const appendix=options.narrativeAppendix;if(!/^\.\.\/mp4\/[a-z0-9][a-z0-9._-]*\.mp4$/.test(appendix.movieHref))throw new Error('narrative_movie_link_must_target_portable_sibling_mp4');for(const scene of appendix.scenes)if(!Number.isFinite(scene.startSeconds)||!Number.isFinite(scene.endSeconds)||scene.startSeconds<0||scene.endSeconds<=scene.startSeconds)throw new Error('invalid_narrative_appendix_timing');}
   const content = validate('ContentIR', contentInput);
   const spec = validate('RenderSpec', specInput);
   if (digest(content) !== spec.contentDigest) throw new Error('render_content_digest_mismatch');

@@ -49,6 +49,7 @@ jobs:
           node-version: '24.8.0'
           cache: npm
       - run: npm ci --ignore-scripts
+      - run: npm --prefix library/integrations/copilot ci --ignore-scripts
       - name: Install FFmpeg for media integration tests (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
@@ -58,7 +59,6 @@ jobs:
       - run: npm run contracts:check
       - run: npm run build
       - run: npm test
-      - run: npm --prefix library/integrations/copilot ci --omit=optional --ignore-scripts
       - run: npm --prefix library/integrations/copilot run typecheck
       - run: npm --prefix library/integrations/copilot test
       - run: npm run assets:proof -- --out .a2swe/ci-asset-proof

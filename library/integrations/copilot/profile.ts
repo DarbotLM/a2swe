@@ -1,5 +1,5 @@
-import { approveAll, RuntimeConnection } from '@github/copilot-sdk';
-import type { CopilotClientOptions, PermissionHandler, SessionConfig } from '@github/copilot-sdk';
+import { approveAll, RuntimeConnection } from '@microsoft/copilot-sdk';
+import type { CopilotClientOptions, PermissionHandler, CreateSessionOptions } from '@microsoft/copilot-sdk';
 import type { resolveRuntime } from './runtime.ts';
 
 export type PermissionMode = 'auto' | 'ask' | 'deny';
@@ -25,16 +25,17 @@ export function profilePermissions(mode: PermissionMode = 'auto', ask?: Permissi
 
 export function profileClient(runtime: ReturnType<typeof resolveRuntime>): CopilotClientOptions {
   if (runtime.runtime !== 'copilot') throw new Error('Agency injects --session-id and cannot launch SDK --headless mode. Use npm run agency:copilot for Agency, or --cli with a Copilot executable for SDK sessions.');
-  return { ...(runtime.cli ? { connection: RuntimeConnection.forStdio({ path: runtime.cli, args: runtime.args }) } : {}),
-    mode: 'copilot-cli', baseDirectory: runtime.baseDirectory, workingDirectory: runtime.workingDirectory,
-    useLoggedInUser: true, logLevel: 'error' };
+  return {runtime:RuntimeConnection.forSpawnedStdio({...(runtime.cli?{path:runtime.cli,args:runtime.args}:{}),
+    baseDirectory:runtime.baseDirectory,workingDirectory:runtime.workingDirectory}),mode:'coding-agent',
+    github:{useLoggedInUser:true},observability:{logLevel:'error'}};
 }
 
 export function profileSession(workingDirectory: string, onPermissionRequest: PermissionHandler,
-  options: { model?: string; agent?: string } = {}): SessionConfig {
-  return { workingDirectory, ...options, enableConfigDiscovery: true, enableOnDemandInstructionDiscovery: true,
-    enableSkills: true, enableSessionStore: true, enableFileHooks: true, skipCustomInstructions: false,
-    mcpOAuthTokenStorage: 'persistent', onPermissionRequest };
+  options: { model?: string; agent?: string } = {}): CreateSessionOptions {
+  return {workingDirectory,model:options.model,...(options.agent?{agents:{selected:options.agent}}:{}),
+    enableConfigDiscovery:true,instructions:{onDemandDiscovery:true,skipCustomInstructions:false},
+    skills:{enabled:true},state:{enableCrossSessionStore:true},hooks:{enableRepositoryHooks:true},
+    mcp:{oauthTokenStorage:'persistent'},permissions:{onRequest:onPermissionRequest}};
 }
 
 export async function deadline<Value>(operation: Promise<Value>, milliseconds: number): Promise<Value> {

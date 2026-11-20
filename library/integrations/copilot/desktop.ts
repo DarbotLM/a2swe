@@ -4,18 +4,24 @@ import { access, mkdir, opendir, readFile, stat } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { CopilotClient } from '@github/copilot-sdk';
-import type { CopilotSession, PermissionHandler, SessionConfig } from '@github/copilot-sdk';
+import { fileURLToPath } from 'node:url';
+import { CopilotClient } from '@microsoft/copilot-sdk';
+import type { CopilotSession, PermissionHandler, CreateSessionOptions } from '@microsoft/copilot-sdk';
 import { validate } from '../../../packages/core/src/contracts.ts';
 import { digest } from '../../../packages/core/src/canonical.ts';
 import type { GenerationRequest } from '../../../packages/core/src/contracts.ts';
 import { callLocalTool } from './mcp-server.ts';
 import { MediaReviewService } from './media-review.ts';
+import { projectAudience,projectRoot } from './project-audience.ts';
+import {resolveGenerationSpec,writeGenerationSpec} from '../../../packages/core/src/bob-narrative.ts';
+import {ensureNarrativeVariants} from './narrative-orchestration.ts';
+import { audienceAuthoringInstructions, resolveAudienceSettings, saveProjectAudience } from '../../../packages/core/src/audience-perspective.ts';
 import { deadline, permissionMode, profileClient, profilePermissions, profileSession } from './profile.ts';
 import { inspectRuntime, resolveRuntime, sdkRuntimeCapabilities } from './runtime.ts';
 import { readProjectGenerationDefaults, resolveGenerationProfile } from '../../../packages/core/src/generation-profile.ts';
 import type { EffectiveGenerationProfile } from '../../../packages/core/src/generation-profile.ts';
 import { gradeRelease } from '../../../packages/core/src/grading.ts';
+import {generationBakeoffInstructions, isVideoBakeoff, verifyPromotedBakeoff} from '../../../packages/core/src/generation-bakeoff.ts';
 import { annotateCurrentRevision } from '../../../packages/core/src/revisions.ts';
 import {
   DEADLINE_GRACE_MS, HEARTBEAT_INTERVAL_MS, HEARTBEAT_STALE_MS, LEGACY_RUNNING_STALE_MS, MODULE_TABLE,
@@ -132,7 +138,7 @@ function slug(value: string): string {
   return normalized || 'project';
 }
 
-class DesktopBridge {
+export class DesktopBridge {
   private readonly workspace: string;
   private readonly runtime: ReturnType<typeof resolveRuntime>;
   private client?: CopilotClient;
@@ -157,6 +163,8 @@ class DesktopBridge {
   private generationTimedOut?: string;
   private completionCheck?: Promise<void>;
   private stateWrites: Promise<void> = Promise.resolve();
+  private desktopStateWrites: Promise<void> = Promise.resolve();
+  private narrativeProductions=new Map<string,{projectId:string;state:'running'|'ready'|'failed'|'partial';variant?:string;startedAt:string;message:string;error?:string}>();
 
   constructor(workspace: string) {
     this.workspace = workspace;
@@ -177,6 +185,47 @@ class DesktopBridge {
         return discoverProjects(this.workspace);
       case 'library':
         return discoverLibrary(this.workspace);
+      case 'library.project':
+        return this.ensureMediaReview().then(service => service.projectLibrary(stringParam(params, 'projectId')!));
+      case 'library.open':
+        return this.ensureMediaReview().then(service => service.openLibraryFile(stringParam(params, 'projectId')!, stringParam(params, 'path')!));
+      case 'project.audience.get':
+        return projectAudience(this.workspace, stringParam(params, 'projectId')!);
+      case 'project.audience.set': {
+        const { projectId, ...update } = params;
+        return projectAudience(this.workspace, stringParam(params, 'projectId')!, update);
+      }
+      case 'narrative.review': {
+        const projectId=stringParam(params,'projectId')!;
+        const review=await (await this.ensureMediaReview()).narrativeReview(projectId);
+        return {...review,...(this.narrativeProductions.has(projectId)?{production:this.narrativeProductions.get(projectId)}:{})};
+      }
+      case 'narrative.decide': {
+        const root=await projectRoot(this.workspace,stringParam(params,'projectId')!);
+        const {decideNarrativeVariant}=await import('../../../packages/core/src/narrative-workflow.ts');
+        return decideNarrativeVariant(root,{variantId:enumParam(params,'variantId',['classic','character','hybrid'] as const),
+          reviewer:stringParam(params,'reviewer')!,scope:stringParam(params,'scope')!,decision:enumParam(params,'decision',['approve','reject','annotate','promote'] as const),
+          notes:stringParam(params,'notes',false)??'',evidenceDigest:stringParam(params,'evidenceDigest')!});
+      }
+      case 'narrative.produce': {
+        for(const key of Object.keys(params))if(!['projectId','variant','mode'].includes(key))throw new Error(`invalid_narrative_production_option: ${key}`);
+        const projectId=stringParam(params,'projectId')!;await projectRoot(this.workspace,projectId);
+        const variant=params.variant===undefined?undefined:enumParam(params,'variant',['classic','character','hybrid'] as const);
+        const mode=params.mode===undefined?undefined:enumParam(params,'mode',['all','classic'] as const);
+        if(this.narrativeProductions.get(projectId)?.state==='running')throw new Error('narrative_production_already_active: refresh this project to follow its current render');
+        if(this.agentBusy&&this.activeProjectId===projectId)throw new Error('agent_turn_active: finish or stop the current project turn before starting a separate narrative render');
+        const startedAt=new Date().toISOString();
+        this.narrativeProductions.set(projectId,{projectId,state:'running',variant,startedAt,message:variant?`Rendering ${variant}. Other variant outputs are preserved.`:'Generating Classic, Character Story and Hybrid. Available outputs remain reviewable.'});
+        try{
+          const result=await this.runLocalTool(envelope.id,'core.command',{command:'variant-produce',options:{root:`projects/${projectId}`,...(variant?{variant}:{}),...(mode?{'narrative-variants':mode}:{})}},{activeProjectId:projectId}) as {exitCode:number;stdout:string;stderr:string};
+          let produced:{status?:string;variants?:Array<{id:string;status:string;issue?:string}>}={};
+          try{produced=JSON.parse(result.stdout);}catch{/* A command failure can return only diagnostics. */}
+          if(result.exitCode!==0){const issues=produced.variants?.filter(row=>row.status==='failed').map(row=>`${row.id}: ${row.issue??'render failed'}`).join('; ');throw new Error(`narrative_production_failed: ${issues||result.stderr||result.stdout||'Inspect branch issues in Narrative review.'}`);}
+          const partial=produced.status==='partial';
+          this.narrativeProductions.set(projectId,{projectId,state:partial?'partial':'ready',variant,startedAt,message:partial?'Requested render finished. Some treatments still need attention.':'Requested treatments are ready for independent review.'});
+          return result;
+        }catch(error){const message=errorMessage(error);this.narrativeProductions.set(projectId,{projectId,state:'failed',variant,startedAt,message:'Narrative production needs attention. Existing outputs remain available.',error:message});throw error;}
+      }
       case 'knowledge.search':
         return searchKnowledge(this.workspace, stringParam(params, 'query')!, typeof params.limit === 'number' ? params.limit : 10);
       case 'agent.start':
@@ -344,8 +393,10 @@ class DesktopBridge {
       this.session = await deadline(client.createSession(config), 60000);
     }
     this.wireSessionEvents(this.session);
-    await this.persistState({ sessionId: this.session.sessionId, activeProjectId: this.activeProjectId, model: this.sessionModel, lastState: 'ready' });
-    event('agent.status', { state: 'ready', sessionId: this.session.sessionId });
+    const nextState = this.activeGenerationStateFile ? 'running' : 'ready';
+    this.agentBusy = nextState === 'running';
+    await this.persistState({ sessionId: this.session.sessionId, activeProjectId: this.activeProjectId, model: this.sessionModel, lastState: nextState });
+    event('agent.status', { state: nextState, sessionId: this.session.sessionId, activeProjectId: this.activeProjectId });
     return { sessionId: this.session.sessionId, resumed: didResume, saved: true };
   }
 
@@ -353,12 +404,25 @@ class DesktopBridge {
     if (!this.session) await this.agentStart({ resume: true, ...(this.activeProjectId ? { projectId: this.activeProjectId } : {}) });
     if (!this.session) throw new Error('agent_session_unavailable');
     const prompt = stringParam(params, 'prompt')!;
-    event('agent.status', { state: 'running', sessionId: this.session.sessionId });
+    const audience = this.activeProjectId ? await projectAudience(this.workspace, this.activeProjectId) : undefined;
+    const session = this.session;
+    const wasBusy = this.agentBusy;
     this.agentBusy = true;
-    await this.persistState({ sessionId: this.session.sessionId, activeProjectId: this.activeProjectId, model: this.sessionModel, lastState: 'running' });
-    const messageId = await this.session.send({ prompt });
-    event('agent.user', { text: prompt, messageId, sessionId: this.session.sessionId });
-    return { queued: true, messageId, sessionId: this.session.sessionId };
+    try {
+      await this.persistState({ sessionId: session.sessionId, activeProjectId: this.activeProjectId, model: this.sessionModel, lastState: 'running' });
+      if (this.session !== session) throw new Error('session_replaced_during_send');
+      event('agent.status', { state: 'running', sessionId: session.sessionId, activeProjectId: this.activeProjectId });
+      const messageId = await session.send({ prompt: audience ? `${audienceAuthoringInstructions(audience.settings)}\n\n${prompt}` : prompt });
+      event('agent.user', { text: prompt, messageId, sessionId: session.sessionId });
+      return { queued: true, messageId, sessionId: session.sessionId };
+    } catch (error) {
+      if (this.session === session && !wasBusy && !this.activeGenerationStateFile) {
+        this.agentBusy = false;
+        event('agent.status', {state: 'idle', sessionId: session.sessionId, activeProjectId: this.activeProjectId});
+        await this.persistState({lastState: 'idle'}).catch(() => undefined);
+      }
+      throw error;
+    }
   }
 
   private async projectGenerate(params: JsonObject) {
@@ -420,6 +484,11 @@ class DesktopBridge {
       const requestPath = await safePath(this.workspace, requestRelative, { forWrite: true });
       await mkdir(path.dirname(requestPath), { recursive: true, mode: 0o700 });
       await this.writeGenerationRequest(requestPath, request, requestDigest);
+      if(request.narrativeVariants!==undefined) await writeGenerationSpec(projectPath,resolveGenerationSpec({narrativeVariants:request.narrativeVariants}));
+      // Audience is a project overlay, independent of research, canonical facts and release hashes.
+      // Preserve an existing user-selected overlay on resumed generation.
+      const audiencePath = path.join(projectPath, 'agent', 'audience-perspective.json');
+      if (!await this.fileExists(audiencePath)) await saveProjectAudience(projectPath, resolveAudienceSettings(request));
       this.throwIfGenerationCancelled(launchController.signal);
       this.enterRunModule('brand-theme');
       // The brand look is installed deterministically before the agent starts; extraction failures are reported to the agent instead
@@ -460,6 +529,8 @@ class DesktopBridge {
       this.enterRunModule('research');
       const prompt = this.generationPrompt(request, toRepoRelative(this.workspace, requestPath), intakeResults, brandReceipt, profile);
       this.agentBusy = true;
+      await this.persistState({sessionId: start.sessionId, activeProjectId: request.id, lastState: 'running'});
+      event('agent.status', {state: 'running', sessionId: start.sessionId, activeProjectId: request.id});
       const messageId = await this.session!.send({ prompt });
       this.throwIfGenerationCancelled(launchController.signal);
       event('agent.user', { text: prompt, messageId, sessionId: this.session!.sessionId });
@@ -493,7 +564,15 @@ class DesktopBridge {
         await this.writeGenerationState(stateFile, { ...base, state: 'failed', phase: 'launch', attemptCount: existingState?.attemptCount ?? 0,
           errors: [{ stage: 'launch', message: errorMessage(error) }], updatedAt: new Date().toISOString() });
       }
-      if (current?.state !== 'running') this.stopRunGovernor(stateFile, 'launch-failed');
+      if (current?.state !== 'running') {
+        this.stopRunGovernor(stateFile, 'launch-failed');
+        if (this.activeGenerationStateFile === stateFile) this.activeGenerationStateFile = undefined;
+        this.agentBusy = false;
+        await this.persistState({lastState: 'failed'}).catch(() => undefined);
+        const failed = await readJsonFile<GenerationState | undefined>(stateFile, undefined);
+        if (failed) event('project.generation.status', generationStatusPayload(failed));
+        event('agent.status', {state: 'failed', sessionId: this.session?.sessionId, activeProjectId: request.id});
+      }
       if (this.generationLaunch?.stateFile === stateFile) this.generationLaunch = undefined;
       throw error;
     }
@@ -761,16 +840,17 @@ class DesktopBridge {
     return { cancelled: true, count };
   }
 
-  private async runLocalTool(requestId: string, name: string, args: JsonObject) {
+  private async runLocalTool(requestId: string, name: string, args: JsonObject,scopeOverride?:{activeProjectId?:string;sessionId?:string}) {
     const controller = new AbortController();
+    const scope = scopeOverride??{activeProjectId: this.activeProjectId, sessionId: this.session?.sessionId};
     this.localOperations.set(requestId, controller);
-    event('tool.status', { requestId, name, status: 'running' });
+    event('tool.status', { requestId, name, status: 'running', ...scope });
     try {
       const result = await callLocalTool(this.workspace, name, args, controller.signal);
-      event('tool.status', { requestId, name, status: 'complete' });
+      event('tool.status', { requestId, name, status: 'complete', ...scope });
       return result;
     } catch (error) {
-      event('tool.status', { requestId, name, status: controller.signal.aborted ? 'cancelled' : 'error', message: errorMessage(error) });
+      event('tool.status', { requestId, name, status: controller.signal.aborted ? 'cancelled' : 'error', message: errorMessage(error), ...scope });
       throw error;
     } finally {
       this.localOperations.delete(requestId);
@@ -788,7 +868,7 @@ class DesktopBridge {
         savedSessionId: saved.sessionId,
         canResume: Boolean(saved.sessionId),
         updatedAt: saved.updatedAt,
-        lastState: saved.lastState,
+        lastState: this.agentBusy || this.activeGenerationStateFile ? 'running' : saved.lastState,
         activeProjectId: this.activeProjectId ?? saved.activeProjectId,
         projectSessionId: (this.activeProjectId ?? saved.activeProjectId) ? saved.projectSessions?.[this.activeProjectId ?? saved.activeProjectId!]?.sessionId : undefined,
         model: this.sessionModel ?? saved.model
@@ -834,19 +914,23 @@ class DesktopBridge {
 
   private async buildGenerationRequest(params: JsonObject): Promise<GenerationRequest> {
     const allowed = new Set(['id', 'name', 'kind', 'brief', 'audience', 'sources', 'libraryPaths', 'voiceProfile', 'speed', 'formats', 'mode', 'brandUrl', 'distribution',
-      'timeout', 'quality', 'precision', 'precisionPreset', 'pointsBudget']);
+      'timeout', 'quality', 'precision', 'precisionPreset', 'pointsBudget', 'evaluation','narrativeVariants']);
     for (const key of Object.keys(params)) if (!allowed.has(key)) throw new Error(`unknown_generation_option: ${key}`);
     const brief = stringParam(params, 'brief')!.trim();
     const registry: unknown = JSON.parse(await readFile(path.join(this.workspace, 'library', 'assets', 'speech', 'voice-profiles.json'), 'utf8'));
     if (!registry || typeof registry !== 'object' || !('defaultProfileId' in registry)
       || typeof registry.defaultProfileId !== 'string' || !registry.defaultProfileId.trim()) throw new Error('missing_default_voice_profile');
     const inferredName = brief.split(/\r?\n/)[0].replace(/^(?:create|generate|make|build|produce|explain)\s+(?:an?\s+|the\s+)?/i, '').trim().slice(0, 120);
+    const inferredAudience = resolveAudienceSettings({ brief });
+    // Keep the historical default spelling in GenerationRequest identities; the overlay carries the richer label.
+    const defaultAudience = inferredAudience.profile === 'executive' && inferredAudience.label === 'C-suite and executive decision-makers'
+      ? 'Executive decision-makers' : inferredAudience.label;
     const options = {
       schemaVersion: '1.0.0',
       name: params.name === undefined ? inferredName || brief.slice(0, 120) : stringParam(params, 'name')!.trim(),
       kind: params.kind === undefined ? 'topic' : params.kind,
       brief,
-      audience: params.audience === undefined ? 'Executive decision-makers' : stringParam(params, 'audience')!.trim(),
+      audience: params.audience === undefined ? defaultAudience : stringParam(params, 'audience')!.trim(),
       sources: params.sources === undefined
         ? [...new Set((brief.match(/https?:\/\/[^\s<>"`]+/g) ?? []).map(url => url.replace(/[.,;!?)\]]+$/, '')))]
         : stringArrayParam(params, 'sources'),
@@ -857,6 +941,8 @@ class DesktopBridge {
       mode: params.mode === undefined ? 'auto' : params.mode,
       ...(params.brandUrl === undefined || !String(params.brandUrl).trim() ? {} : { brandUrl: stringParam(params, 'brandUrl')!.trim() }),
       ...(params.distribution === undefined ? {} : { distribution: params.distribution }),
+      ...(params.evaluation === undefined ? {} : { evaluation: params.evaluation }),
+      ...(params.narrativeVariants === undefined ? {} : {narrativeVariants:params.narrativeVariants}),
       // Run options are persisted only when requested, so existing request digests (and their project-generation states) stay valid.
       ...(params.timeout === undefined ? {} : { timeout: params.timeout }),
       ...(params.quality === undefined ? {} : { quality: params.quality }),
@@ -984,7 +1070,7 @@ class DesktopBridge {
     const canContinue = state.request.mode === 'auto' && round < precision && this.session && this.activeGenerationStateFile === file;
     if (round === 1 && state.request.mode === 'guided') {
       // Guided runs do not send automatic review prompts: a passing draft completes without bonus; a failing one needs attention.
-      if (gatesPassed) return this.completeGeneration(file, state, inspection.completion!, round, result);
+      if (gatesPassed && !isVideoBakeoff(state.request)) return this.completeGeneration(file, state, inspection.completion!, round, result);
     } else if (canContinue) {
       const nextRound = round + 1;
       const failure = gatesPassed ? (result.reviewIssue ?? (result.openHighMedium ? `${result.openHighMedium} open high/medium findings` : undefined)) : inspection.message;
@@ -998,18 +1084,37 @@ class DesktopBridge {
       this.agentBusy = true;
       const prompt = [reviewPrompt({ projectId: state.projectId, round: nextRound, precision, minRounds, formats: state.request.formats, requestPath: state.requestPath,
         failure, status: this.currentStatusLine() ?? '', previous: result }), cue ?? ''].filter(Boolean).join('\n');
-      const messageId = await this.session!.send({ prompt });
-      event('agent.user', { text: prompt, messageId, sessionId: this.session!.sessionId });
+      const session = this.session!;
+      try {
+        const messageId = await session.send({ prompt });
+        if (session === this.session) event('agent.user', { text: prompt, messageId, sessionId: session.sessionId, activeProjectId: state.projectId });
+      } catch (error) {
+        if (this.activeGenerationStateFile === file && session === this.session) {
+          this.activeGenerationStateFile = undefined;
+          this.stopRunGovernor(file, 'review-send-failed');
+          this.agentBusy = false;
+          const failed: GenerationState = {...next, state:'failed', phase:'review-send-failed', errors:[...(next.errors ?? []), {stage:'review-send',message:errorMessage(error)}]};
+          await this.writeGenerationState(file, failed).catch(() => undefined);
+          await this.persistState({lastState:'failed'}).catch(() => undefined);
+          event('project.generation.status', generationStatusPayload(failed));
+          event('agent.status', {state:'failed', sessionId:session.sessionId, activeProjectId:state.projectId});
+        }
+        throw error;
+      }
       return;
     }
-    if (gatesPassed) return this.completeGeneration(file, state, inspection.completion!, round, result);
-    const errors = [...(state.errors ?? []), { stage: `completion-check-${round}`, message: inspection.message }];
+    if (gatesPassed && !isVideoBakeoff(state.request)) return this.completeGeneration(file, state, inspection.completion!, round, result);
+    const finalMessage = gatesPassed && isVideoBakeoff(state.request)
+      ? `Adversarial bakeoff requires a passing review at round ${minRounds} or later; current round ${round} has not passed the required review.` : inspection.message;
+    const errors = [...(state.errors ?? []), { stage: `completion-check-${round}`, message: finalMessage }];
     const finalState = state.request.mode === 'guided' ? 'needs-attention' : 'failed';
     const phase = state.request.mode === 'guided' ? 'needs-attention-release-verification' : 'auto-repair-exhausted';
     this.activeGenerationStateFile = undefined;
     this.stopRunGovernor(file, finalState);
     await this.writeGenerationState(file, { ...state, state: finalState, phase, attemptCount: round, errors });
     this.agentBusy = false;
+    event('agent.status', {state: 'idle', sessionId: this.session?.sessionId, activeProjectId: state.projectId});
+    await this.persistState({lastState: 'idle'}).catch(() => undefined);
     const saved = await readJsonFile<GenerationState | undefined>(file, undefined);
     event('project.generation.status', generationStatusPayload(saved ?? { ...state, state: finalState, phase, attemptCount: round, errors }));
   }
@@ -1037,6 +1142,8 @@ class DesktopBridge {
     await this.writeGenerationState(file, { ...state, state: 'completed', phase, attemptCount: round, completion });
     await this.writeReviewLedger(state, budget, true).catch(() => undefined);
     this.agentBusy = false;
+    event('agent.status', {state: 'idle', sessionId: this.session?.sessionId, activeProjectId: state.projectId});
+    await this.persistState({lastState: 'idle'}).catch(() => undefined);
     const saved = await readJsonFile<GenerationState | undefined>(file, undefined);
     event('project.generation.status', generationStatusPayload(saved ?? { ...state, state: 'completed', phase, completion }));
   }
@@ -1066,6 +1173,23 @@ class DesktopBridge {
     if (!await this.fileExists(parityPath)) return { message: 'Render and promote a release before verifying the project runbook.' };
     const verify = await runCoreCommand(this.workspace, 'release-verify', { root: path.join(state.projectPath, 'release') }).catch((error: unknown) => ({ exitCode: 1, stdout: '', stderr: errorMessage(error) }));
     if (verify.exitCode !== 0) return { message: `core release-verify failed: ${verify.stderr || verify.stdout || 'unknown failure'}` };
+    if(state.request.narrativeVariants?.enabled===true || state.request.narrativeVariants?.mode==='all') {
+      const controller=new AbortController();const operation=`narrative:${state.projectId}`;
+      this.localOperations.set(operation,controller);
+      try {
+        const options={root:state.projectPath};
+        const narrative=await ensureNarrativeVariants(state.request,command=>runCoreCommand(this.workspace,command,options,controller.signal),
+          (message,status)=>event('project.generation.narrative',{projectId:state.projectId,status,message}));
+        if(narrative.status==='partial')return {message:narrative.message!};
+      }catch(error){return {message:`Narrative variant production did not finish: ${errorMessage(error)}`};}
+      finally{this.localOperations.delete(operation);}
+    }
+    if (isVideoBakeoff(state.request)) {
+      const bakeoff = await runCoreCommand(this.workspace, 'bakeoff', {root: state.projectPath}).catch((error: unknown) => ({exitCode: 1, stdout: '', stderr: errorMessage(error)}));
+      if (bakeoff.exitCode !== 0) return {message: `adversarial bakeoff gate failed; read qc/bakeoff/report.md: ${bakeoff.stderr || bakeoff.stdout || 'missing bakeoff treatments/evidence'}`};
+      const winner = await verifyPromotedBakeoff(path.join(this.workspace, state.projectPath));
+      if (!winner.pass) return {message: winner.message};
+    }
     const runbookCommand = (command: 'runbook-project' | 'runbook-verify') =>
       runCoreCommand(this.workspace, command, { root: state.projectPath }).catch((error: unknown) => ({ exitCode: 1, stdout: '', stderr: errorMessage(error) }));
     const minimumGates = state.request.formats.length === 8 && state.request.formats.includes('remotion') ? 7 : 0;
@@ -1100,6 +1224,10 @@ class DesktopBridge {
   }
 
   private async verifyGenerationVoice(releasePath: string, request: GenerationRequest): Promise<string | undefined> {
+    if (isVideoBakeoff(request)) {
+      const winner = await verifyPromotedBakeoff(path.dirname(releasePath));
+      return winner.pass ? undefined : winner.message;
+    }
     const content = await readJsonFile<{ voice?: { profileId?: string; speed?: number } } | undefined>(path.join(releasePath, 'content-ir.json'), undefined);
     if (!content?.voice) return 'content-ir voice spec missing';
     const registry = await readJsonFile<{ defaultProfileId?: string }>(path.join(this.workspace, 'library', 'assets', 'speech', 'voice-profiles.json'), {});
@@ -1121,6 +1249,7 @@ class DesktopBridge {
       `Audience alignment: ${request.distribution === 'external' ? 'align for EXTERNAL readers. Cite only public or customer-shared sources, never restate or name internal-only material, and set ContentIR.distribution to external.' : request.distribution === 'internal' ? 'align for INTERNAL readers. Internal-only sources may be used, ContentIR.distribution is internal and every output is marked Internal.' : 'canonical-bind derives the audience from the cited sources (internal when any internal-only evidence is cited).'} After rendering, run core.command alignment-rank for the project, read qc/alignment/report.md, and resolve every blocker for the effective audience; review weakly grounded sentences and scenes where what is shown does not match what is said.`,
       'Do not request human editorial signoff. If a gate fails, repair and rerun the relevant local validation until the selected outputs are coherent or report a hard blocker.',
       'Use the persisted GenerationRequest as the source of truth.',
+      generationBakeoffInstructions(request),
       `Run budget: ${profile.timeout} session limit${profile.timeout === '1h' ? ' (full run)' : ''}, ending at ${this.activeRun?.budget.deadlineAt ?? 'unknown'}. Module budgets (shares of the session; unused time flows forward as extra time): ${allocation}.`,
       snapshot ? statusLine(snapshot) : '',
       `Pacing points: one point per 30 s of session time, budget ${profile.pointsBudget} (warning at ${profile.pointsWarningAt}). Reaching the budget is a cue to wrap up and finalize, not a stop; the session deadline is the only hard stop, and at the deadline the run is concluded and saved automatically.`,
@@ -1129,7 +1258,11 @@ class DesktopBridge {
       profile.quality === 'quick'
         ? 'Quick pass requested: run the complete pipeline (intake, search, semantic analysis, authoring, production, QC, release verification) and pass all seven runbook gates. canonical-bind applies the quick video profile (15 fps, shared scene entrances, reduced render concurrency) automatically; do not hand-edit fps or animation settings, and keep narration audio unchanged.'
         : '',
-      `Audience: ${request.audience ?? 'Executive decision-makers'}. Lead with the bottom line and decision, explain business impact and why it matters now, then the few facts, risks and next actions that change the decision. Avoid a feature-by-feature walkthrough.`,
+      audienceAuthoringInstructions(resolveAudienceSettings(request)),
+      request.narrativeVariants?.enabled===true||request.narrativeVariants?.mode==='all'
+        ? 'Triple narrative production is enabled in canonical/generation-spec.json. Keep the regular Classic A2SWE release path unchanged. After the evidence-bound Classic release exists, run core.command variant-produce for this project, then variants-verify. Produce Classic, Character Story and Hybrid for every requested output format. They share one evidence snapshot and their own isolated outputs/QC. Record partial branch failures honestly and preserve Classic. Use the original or explicitly licensed cast, authentic demo media only, and configured speech consent/budget. Do not auto-approve editorial decisions or promote a variant; the in-app Narrative review records those independently.'
+        : 'The character story/hybrid workflow is OFF for this request. Preserve the existing Classic production path and do not schedule character or hybrid branches.',
+      'Read the current agent/audience-perspective.json before authoring or adapting any script, narration, slides, wiki or agent cards; the persisted overlay takes precedence over a historical GenerationRequest audience. Canonical claims and their evidence stay invariant. The target audience changes narrative framing, decision focus, questions, implications and level of explanation. Preserve customer/company identity, company kind, brand URL and source URLs from this project only. release-produce also materializes the full Present, human wiki and machine agent-card views from the same shared content.',
       'Apply library/agents/a2swe-executive-engagement.agent.md. Use its identity, source-access, record-attribution and coverage rules when gathering customer, product, market or industry evidence.',
       'Prefer existing authorized read-only connectors when enterprise context is requested. Inspect actual tool schemas and connection status first. Never invent connector access, record identifiers, dates, metrics or customer matches.',
       JSON.stringify({
@@ -1165,7 +1298,7 @@ class DesktopBridge {
     if (signal.aborted) throw new Error('generation_cancelled');
   }
 
-  private async sessionConfig(permissions: 'ask' | 'auto' | 'deny'): Promise<SessionConfig> {
+  private async sessionConfig(permissions: 'ask' | 'auto' | 'deny'): Promise<CreateSessionOptions> {
     const permissionHandler: PermissionHandler = permissions === 'ask' ? async (request) => {
       const key = permissionRequestKey(request);
       const existingId = this.pendingPermissionKeys.get(key);
@@ -1187,10 +1320,10 @@ class DesktopBridge {
     const mediaReview = await this.ensureMediaReview();
     const context = await this.agentSystemContext();
     config.clientName = 'a2swe-tauri-widget';
-    config.streaming = true;
+    config.events = {streaming:true};
     config.workingDirectory = this.workspace;
     config.systemMessage = { mode: 'append', content: context };
-    config.mcpServers = {
+    config.mcp = {...config.mcp,servers:{
       a2swe: {
         type: 'stdio',
         command: process.execPath,
@@ -1199,33 +1332,35 @@ class DesktopBridge {
         timeout: 35 * 60_000,
         env: { A2SWE_MEDIA_REVIEW_URL: mediaReview.baseUrl, A2SWE_MEDIA_REVIEW_TOKEN: mediaReview.token }
       }
-    };
-    config.skillDirectories = [path.join(this.workspace, 'library', 'skills')];
-    config.pluginDirectories = [path.join(this.workspace, 'library', 'plugins')];
-    config.instructionDirectories = [path.join(this.workspace, 'library', 'agents')];
+    }};
+    config.skills = {...config.skills,directories:[path.join(this.workspace,'library','skills')]};
+    config.plugins = {directories:[path.join(this.workspace,'library','plugins')]};
+    config.instructions = {...config.instructions,directories:[path.join(this.workspace,'library','agents')]};
     // Burn-down reaches the agent on every tool call through SDK hooks; past the deadline further tool calls are denied.
-    config.hooks = {
+    config.hooks = {...config.hooks,handlers:{
       onPreToolUse: (input) => this.preToolUse(input.toolName, input.toolArgs),
       onPostToolUse: (input) => this.postToolUse(input.toolName, input.toolArgs, true),
       onPostToolUseFailure: (input) => this.postToolUse(input.toolName, (input as { toolArgs?: unknown }).toolArgs, false)
-    };
-    config.onUserInputRequest = async (request) => {
+    }};
+    config.interaction = {onUserInputRequest:async (request) => {
       const requestId = cryptoRandomId();
       event('agent.input', { requestId, question: request.question, choices: request.choices });
       return new Promise((resolve, reject) => {
         this.pendingInputs.set(requestId, { createdAt: Date.now(), question: request.question, resolve, reject, choices: request.choices });
       });
-    };
+    }};
     return config;
   }
 
   private async agentSystemContext() {
     const [projects, library] = await Promise.all([discoverProjects(this.workspace), discoverLibrary(this.workspace)]);
     const activeProject = this.activeProjectId ? projects.projects.find((project) => project.id === this.activeProjectId) : undefined;
+    const audience = activeProject ? await projectAudience(this.workspace, activeProject.id) : undefined;
     return [
       'You are running inside the a2swe Tauri desktop widget backend.',
       `Workspace: ${this.workspace}`,
       `Active project: ${activeProject ? `${activeProject.name} (${activeProject.path})` : 'none selected'}`,
+      audience ? audienceAuthoringInstructions(audience.settings) : '',
       `Core commands available through MCP a2swe.core_command only, not arbitrary shell: ${CORE_COMMANDS.join(', ')}`,
       'Discover executable MCP tools from the configured server. The helper tools catalog separates callable workspace tools from native bridgeMethods; do not invoke native-only methods through a2swe.tools_call.',
       'For actual media review use review.list, review.open, review.frame, review.subtitles and review.spectrogram, and review.evidence for the stored measurements of a revision render (audio, speech, video and spatial spectrograms, layer activity, contact sheet and findings). Playback controls operate the native player and require its acknowledgement.',
@@ -1276,35 +1411,46 @@ class DesktopBridge {
 
   private wireSessionEvents(session: CopilotSession) {
     session.on((sdkEvent: unknown) => {
+      if (session !== this.session) return;
       const entry = sdkEvent as { type?: string; data?: JsonObject };
       const data = objectParams(entry.data);
       switch (entry.type) {
         case 'assistant.message_delta':
-          event('agent.message.delta', { text: typeof data.deltaContent === 'string' ? data.deltaContent : '' });
+          event('agent.message.delta', { text: typeof data.deltaContent === 'string' ? data.deltaContent : '', sessionId: session.sessionId, activeProjectId: this.activeProjectId });
           break;
         case 'assistant.message':
-          if (typeof data.content === 'string' && data.content.length > 0) event('agent.message', { text: data.content });
+          if (typeof data.content === 'string' && data.content.length > 0) event('agent.message', { text: data.content, sessionId: session.sessionId, activeProjectId: this.activeProjectId });
           break;
         case 'tool.execution_start':
-          event('agent.tool', { name: data.toolName, status: 'start', details: boundedDetails(data) });
+          event('agent.tool', { name: data.toolName, status: 'start', details: boundedDetails(data), sessionId: session.sessionId, activeProjectId: this.activeProjectId });
           break;
         case 'tool.execution_progress':
-          event('agent.tool', { status: 'progress', details: boundedDetails(data) });
+          event('agent.tool', { status: 'progress', details: boundedDetails(data), sessionId: session.sessionId, activeProjectId: this.activeProjectId });
           break;
         case 'tool.execution_complete':
-          event('agent.tool', { status: data.success === true ? 'complete' : 'error', details: boundedDetails(data) });
+          event('agent.tool', { status: data.success === true ? 'complete' : 'error', details: boundedDetails(data), sessionId: session.sessionId, activeProjectId: this.activeProjectId });
           break;
         case 'session.idle':
-        case 'assistant.idle':
-          event('agent.status', { state: 'idle', sessionId: session.sessionId });
-          void this.persistState({ sessionId: session.sessionId, activeProjectId: this.activeProjectId, model: this.sessionModel, lastState: 'idle' }).catch(() => undefined);
+        case 'assistant.idle': {
+          const nextState = this.activeGenerationStateFile ? 'running' : 'idle';
+          this.agentBusy = nextState === 'running';
+          event('agent.status', { state: nextState, sessionId: session.sessionId, activeProjectId: this.activeProjectId });
+          void this.persistState({ sessionId: session.sessionId, activeProjectId: this.activeProjectId, model: this.sessionModel, lastState: nextState }).catch(() => undefined);
           void this.verifyActiveGenerationCompletion(session.sessionId).catch((error) => event('agent.error', { message: errorMessage(error), phase: 'generation-completion-check' }));
           this.cleanupSettledPending();
           break;
+        }
         case 'session.error':
+          if (!this.activeGenerationStateFile) {
+            this.agentBusy = false;
+            event('agent.status', {state:'failed',sessionId:session.sessionId,activeProjectId:this.activeProjectId});
+            void this.persistState({lastState:'failed'}).catch(() => undefined);
+          }
+          event('agent.error', { message: JSON.stringify(data), sessionId: session.sessionId, activeProjectId: this.activeProjectId });
+          break;
         case 'error':
         case 'model_call.failure':
-          event('agent.error', { message: JSON.stringify(data) });
+          event('agent.error', { message: JSON.stringify(data), sessionId: session.sessionId, activeProjectId: this.activeProjectId });
           break;
         case 'permission.requested':
           break;
@@ -1367,6 +1513,7 @@ class DesktopBridge {
     if (!this.session) return;
     const session = this.session;
     this.session = undefined;
+    this.agentBusy = false;
     await deadline(session.abort(), 5000).catch(() => undefined);
     await deadline(session.disconnect(), 5000).catch(() => undefined);
     this.rejectPending(new Error('session_replaced'));
@@ -1377,16 +1524,20 @@ class DesktopBridge {
   }
 
   private async persistState(update: Partial<DesktopState>) {
-    const current = await this.loadState();
-    const updatedAt = new Date().toISOString();
-    const next: DesktopState = { ...current, ...update, schemaVersion: '1.0.0', updatedAt };
-    if (update.sessionId && update.activeProjectId) {
-      next.projectSessions = {
-        ...(current.projectSessions ?? {}),
-        [update.activeProjectId]: { sessionId: update.sessionId, model: update.model, updatedAt }
-      };
-    }
-    await writeJsonAtomic(this.stateFile, next);
+    const write = this.desktopStateWrites.then(async () => {
+      const current = await this.loadState();
+      const updatedAt = new Date().toISOString();
+      const next: DesktopState = { ...current, ...update, schemaVersion: '1.0.0', updatedAt };
+      if (update.sessionId && update.activeProjectId) {
+        next.projectSessions = {
+          ...(current.projectSessions ?? {}),
+          [update.activeProjectId]: { sessionId: update.sessionId, model: update.model, updatedAt }
+        };
+      }
+      await writeJsonAtomic(this.stateFile, next);
+    });
+    this.desktopStateWrites = write.catch(() => undefined);
+    await write;
   }
 
   async diagnostics() {
@@ -1553,7 +1704,7 @@ async function main() {
   input.on('close', () => { void close().catch((error) => process.stderr.write(`${errorMessage(error)}\n`)); });
 }
 
-main().catch((error: unknown) => {
+if (fileURLToPath(import.meta.url) === path.resolve(process.argv[1] ?? '')) main().catch((error: unknown) => {
   process.stderr.write(`${errorMessage(error)}\n`);
   process.exitCode = 1;
 });

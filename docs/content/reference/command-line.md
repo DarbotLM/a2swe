@@ -42,6 +42,7 @@ Node: the current runtime when it satisfies `engines`, otherwise `A2SWE_NODE`.
 | `node packages/core/src/cli.ts revision-promote --root PROJECT --id TITLE [--voice PROFILE-ENGINE]` | Promote a revision variant into `release/`, or resume a promotion a locked file stopped |
 | `node packages/core/src/cli.ts revisions-organize --root PROJECT` | Import existing renders and packages into revision folders |
 | `node packages/core/src/cli.ts revisions-analyze --root PROJECT [--force]` | Measure every revision video (audio and video spectrograms, loudness, flicker, detail, frames) and write `qc/analysis/report.md` |
+| `node packages/core/src/cli.ts bakeoff --root PROJECT [--file TREATMENTS_JSON] [--out REPORT_DIRECTORY] [--force]` | Score archived original treatments and require pairwise transcript, perspective, measured energy/pace and authored visual diversity; retain/reject the first original |
 | `node packages/core/src/cli.ts media-analyze --file MEDIA --out DIR` | Audio and video spectrograms, loudness, pauses, scene, freeze, flicker, detail and layer measurements for one file |
 | `node packages/core/src/cli.ts office-render --root PROJECT` | Render the release PPTX and DOCX with native PowerPoint and Word on Windows |
 | `node packages/core/src/cli.ts runbook-project --root PROJECT` | Project `agent/runbook.json` gates from the verified release and current evidence |

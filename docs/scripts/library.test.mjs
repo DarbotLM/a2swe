@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -22,9 +23,14 @@ const sample = () => ({schemaVersion: 1, id: 'review-1', createdAt: '2026-09-21T
   comparison: null, tags: ['readability'], rating: 3, comment: 'Title is readable.',
   status: 'unadjudicated', origin: 'browser-local-human-feedback'});
 
-test('every repository project appears, including unfinished projects', () => {
+test('every repository project appears and local projects stay out of the public catalog', () => {
   const isProject = (name) => ['canonical', 'agent', 'renders', 'release'].some((part) => existsSync(path.join(root, 'projects', name, part)));
-  const projects = readdirSync(path.join(root, 'projects'), {withFileTypes: true}).filter((p) => p.isDirectory() && isProject(p.name)).map((p) => p.name).sort();
+  const tracked = spawnSync('git', ['ls-files', '-z', '--', 'projects/'], {cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024});
+  const published = tracked.status === 0 ? new Set(tracked.stdout.split('\0').map((file) => file.split('/')[1])) : new Set([
+    ...Object.keys(JSON.parse(readFileSync(path.join(docs, 'catalog/projects.json'), 'utf8'))),
+    ...Object.keys(JSON.parse(readFileSync(path.join(docs, 'catalog/media.json'), 'utf8'))).map((file) => file.split('/')[1])
+  ]);
+  const projects = readdirSync(path.join(root, 'projects'), {withFileTypes: true}).filter((p) => p.isDirectory() && published.has(p.name) && isProject(p.name)).map((p) => p.name).sort();
   assert.deepEqual(catalog.projects.map((p) => p.id).sort(), projects);
   for (const project of catalog.projects) {
     assert.equal(project.state, project.revisions.length ? 'Generated' : 'Not rendered');

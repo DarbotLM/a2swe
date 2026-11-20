@@ -51,10 +51,14 @@ const add = (source, category, name, description, preview, symbol = null, tags =
 };
 
 const isProject = (dir) => ['canonical', 'agent', 'renders', 'release'].some((name) => existsSync(path.join(dir, name)));
-// Git-ignored project folders hold private material such as customer overviews; the public library never indexes or copies them.
-const gitIgnored = (repoPath) => spawnSync('git', ['check-ignore', '-q', repoPath], {cwd: root}).status === 0;
+// A locally generated project can be untracked and still contain private customer media.
+// Source archives have no Git index, so use their explicitly curated catalog entries.
+const tracked = spawnSync('git', ['ls-files', '-z', '--', 'projects/'], {cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024});
+const publicProjects = tracked.status === 0
+  ? new Set(tracked.stdout.split('\0').filter(Boolean).map((file) => file.split('/')[1]))
+  : new Set([...Object.keys(projectNotes), ...Object.keys(metadata).map((file) => file.split('/')[1])]);
 for (const dir of readdirSync(path.join(root, 'projects'), {withFileTypes: true})
-  .filter((d) => d.isDirectory() && !gitIgnored(`projects/${d.name}`) && isProject(path.join(root, 'projects', d.name))).sort((a, b) => a.name.localeCompare(b.name))) {
+  .filter((d) => d.isDirectory() && publicProjects.has(d.name) && isProject(path.join(root, 'projects', d.name))).sort((a, b) => a.name.localeCompare(b.name))) {
   const id = dir.name;
   const prefix = `projects/${id}`;
   const notes = projectNotes[id] ?? {title: title(id), description: 'Repository project.', note: 'No curated completion record.', blockers: [], evidence: []};

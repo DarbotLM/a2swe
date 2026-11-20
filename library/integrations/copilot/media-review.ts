@@ -9,6 +9,10 @@ import { sha256File } from '../../../packages/core/src/canonical.ts';
 import { findEpisodeDirectory, RECORDING_DISCLOSURE, reviewAgentYankersEpisode } from '../../../packages/core/src/agentyankers-review.ts';
 import type { EpisodeReview } from '../../../packages/core/src/agentyankers-review.ts';
 import { readJsonFile, safePath, toRepoRelative } from './helpers.ts';
+import { ProjectLibraryService } from './project-library.ts';
+import {projectReviewInventory} from './project-review-inventory.ts';
+import type {ProjectReviewFile} from './project-review-inventory.ts';
+import {projectRoot} from './project-audience.ts';
 import type { JsonObject } from './helpers.ts';
 import type { ProjectBrandInventory, ReviewControlAction, ReviewEvidence, ReviewEvidenceKind, ReviewFinding, ReviewKind, ReviewListItem, ReviewState, ReviewSubtitleCue } from './media-review.types.ts';
 export type { ReviewControlAction, ReviewEvidence, ReviewEvidenceKind, ReviewFinding, ReviewKind, ReviewListItem, ReviewMedia, ReviewState, ReviewSubtitleCue } from './media-review.types.ts';
@@ -44,10 +48,13 @@ export class MediaReviewService {
   private childProcesses = new Set<ReturnType<typeof spawn>>();
   private controlWaiters = new Map<string, { resolve: (state: ReviewState) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>();
   private readonly workspace: string;
+  private readonly library: ProjectLibraryService;
+  private readonly scopedCaptions=new Map<string,string>();
   private readonly emit: EmitEvent;
 
   constructor(workspace: string, emit: EmitEvent = () => undefined) {
     this.workspace = workspace;
+    this.library = new ProjectLibraryService(workspace);
     this.emit = emit;
   }
 
@@ -87,26 +94,29 @@ export class MediaReviewService {
   }
 
   async list(projectId?: string): Promise<{ projectId?: string; items: ReviewListItem[] }> {
+    projectId=projectId?.replaceAll('\\','/');
     const roots = await this.reviewRoots(projectId);
     const files: string[] = [];
+    const metadata=new Map<string,ProjectReviewFile>();
+    let scopedQc=false;
     for (const root of roots) {
       if (projectId) {
-        for (const output of ['renders', 'release']) {
-          const directory = path.join(root, output);
-          if (await exists(directory)) files.push(...await this.walkFiles(directory));
-        }
+        const inventory=await projectReviewInventory(this.workspace,projectId,root);
+        scopedQc ||= inventory.hasQc;
+        for(const file of inventory.files){files.push(file.absolutePath);metadata.set(file.absolutePath,file);if(file.captions)this.scopedCaptions.set(file.absolutePath,file.captions);}
+        continue;
       }
-      const skip = projectId ? new Set(['renders', 'release']) : undefined;
-      files.push(...await this.walkFiles(root, skip));
+      files.push(...await this.walkFiles(root));
     }
-    const qcCount = files.filter((file) => /qc|parity|runbook|manifest/i.test(file) && file.endsWith('.json')).length;
+    const qcCount = scopedQc?1:files.filter((file) => /qc|parity|runbook|manifest/i.test(file) && file.endsWith('.json')).length;
     const items: ReviewListItem[] = [];
+    const labelFor = (file: string) => metadata.get(file);
     const videosBySize = new Map<number, string[]>();
     // Revision renders are the reviewable history; local package archives, analysis frames and runtime bundles would only duplicate them.
     const excluded = /\/(qc\/revisions|qc\/releases|node_modules|build_production|qc\/analysis\/[^/]+\/[^/]+\/(frames|chunks)|outputs\/remotion\/public|public\/assets)\//;
-    const rank = (repoPath: string) => (repoPath.includes('/renders/') ? 0 : repoPath.includes('/release/') ? 1 : 2);
-    for (const file of files.sort((a, b) => rank(toRepoRelative(this.workspace, a)) - rank(toRepoRelative(this.workspace, b)) || b.localeCompare(a))) {
-      if (excluded.test(`/${toRepoRelative(this.workspace, file)}`)) continue;
+    const rank = (file: string) => labelFor(file)?.origin==='narrative'?0:labelFor(file)?.origin==='revision'?1:toRepoRelative(this.workspace, file).includes('/release/')?2:3;
+    for (const file of files.sort((a, b) => rank(a) - rank(b) || b.localeCompare(a))) {
+      if (!metadata.has(file) && excluded.test(`/${toRepoRelative(this.workspace, file)}`)) continue;
       const extension = path.extname(file).toLowerCase();
       let kind: ReviewKind | undefined;
       if (VIDEO_EXTENSIONS.has(extension)) kind = 'video';
@@ -116,21 +126,62 @@ export class MediaReviewService {
       const info = await stat(file);
       if (kind === 'video') {
         const sameSize = videosBySize.get(info.size) ?? [];
-        if (sameSize.length) {
+        const origin=labelFor(file)?.origin;
+        if (sameSize.length && origin!=='narrative' && origin!=='revision') {
           const digest = await sha256File(file);
           if ((await Promise.all(sameSize.map(sha256File))).includes(digest)) continue;
         }
         videosBySize.set(info.size, [...sameSize, file]);
       }
-      const subtitles = await this.findSubtitleTrack(projectId, file);
-      const spectrograms = await this.findSpectrograms(projectId, file);
-      items.push({ id: toRepoRelative(this.workspace, file), kind, title: path.basename(file), path: toRepoRelative(this.workspace, file),
+      const subtitles = await this.findSubtitleTrack(projectId, file).catch(()=>({cues:[]}));
+      const spectrograms = await this.findSpectrograms(projectId, file).catch(()=>[]);
+      const label = labelFor(file);
+      items.push({ id: toRepoRelative(this.workspace, file), kind, title: label?.title ?? path.basename(file), tags: label?.tags, path: toRepoRelative(this.workspace, file),
         mediaType: mediaType(file), byteSize: info.size, hasSubtitles: subtitles.cues.length > 0, hasSpectrogram: spectrograms.length > 0, hasQc: qcCount > 0 });
     }
     const studio = await this.findStudioRoot(projectId);
     if (studio) items.unshift({ id: `studio:${toRepoRelative(this.workspace, studio)}`, kind: 'studio', title: 'Remotion Studio',
       path: toRepoRelative(this.workspace, studio), mediaType: 'text/html', hasSubtitles: false, hasSpectrogram: false, hasQc: qcCount > 0 });
     return { projectId, items };
+  }
+
+  async projectLibrary(projectId: string) {
+    await this.start();
+    return this.library.list(projectId, `${this.baseUrl}/view/${this.readGrant}`);
+  }
+
+  async narrativeReview(projectId: string) {
+    await this.start();
+    const root=await projectRoot(this.workspace,projectId);
+    const {readNarrativeReview}=await import('../../../packages/core/src/narrative-workflow.ts');
+    const review=await readNarrativeReview(root);
+    const content=await readJsonFile<{claims?:Array<{claimId:string;text:string;evidenceIds:string[]}>;citations?:Array<{evidenceId:string;sourceTitle:string;canonicalUrl:string}>}|undefined>(path.join(root,'canonical/content-ir.json'),undefined);
+    const domain=await readJsonFile<{sources?:Array<{sourceId:string;title:string;canonicalUrl:string}>}|undefined>(path.join(root,'canonical/domain-pack.json'),undefined);
+    const viewBase=`${this.baseUrl}/view/${this.readGrant}`;
+    const variants=await Promise.all(review.variants.map(async variant => {
+      const issues:string[]=[];
+      const formats=Object.fromEntries(await Promise.all(Object.entries(variant.formats).map(async ([format,file]) => {
+        const grant=await this.library.narrativeFile(projectId,file.path,viewBase).catch(()=>undefined);
+        if(!grant)issues.push(file.path);
+        return [format,{...file,...(grant?{url:grant.url}:{})}];
+      })));
+      const captions=variant.captions ? await this.library.narrativeFile(projectId,variant.captions,viewBase).catch(()=>undefined) : undefined;
+      const captionPath=captions && variant.captions ? await safePath(root,variant.captions,{mustExist:true}) : undefined;
+      const captionText=captionPath && (await stat(captionPath)).size<=2*1024*1024 ? await readFile(captionPath,'utf8') : undefined;
+      const contact=variant.contactSheet ? await this.library.narrativeFile(projectId,variant.contactSheet,viewBase).catch(()=>undefined) : undefined;
+      const claims=content?.claims?.filter(claim=>variant.claimIds.includes(claim.claimId))??[];
+      const sources=(domain?.sources??[]).filter(source=>variant.sourceIds.includes(source.sourceId));
+      const citedSources=(content?.citations??[]).filter(citation=>variant.sourceIds.includes(citation.evidenceId));
+      return {...variant,formats,claims,sources:[...sources,...citedSources.map(source=>({sourceId:source.evidenceId,title:source.sourceTitle,canonicalUrl:source.canonicalUrl}))],
+        ...(captionText?{captionText,captionUrl:captions?.url}:{}),...(contact?{contactSheetUrl:contact.url}:{}),
+        ...(issues.length?{status:'failed' as const,issue:`Missing or inaccessible review artifacts: ${issues.join(', ')}`}:{})};
+    }));
+    return {...review,projectId,variants,status:review.status==='unproduced'?'unproduced':variants.length>0&&variants.every(variant=>variant.status==='ready')?'ready':'partial'};
+  }
+
+  async openLibraryFile(projectId: string, repoPath: string) {
+    await this.start();
+    return this.library.open(projectId, repoPath, `${this.baseUrl}/view/${this.readGrant}`);
   }
 
   async projectBrand(projectId: string): Promise<ProjectBrandInventory> {
@@ -407,6 +458,34 @@ export class MediaReviewService {
       return;
     }
     if (pathName.startsWith('/media/')) return this.serveAsset(pathName.slice('/media/'.length), request, response);
+    if (pathName.startsWith('/library/')) {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        response.writeHead(405, {allow: 'GET, HEAD'}).end();
+        return;
+      }
+      const match = /^\/library\/([a-f0-9]{64})\/(.+)$/.exec(pathName);
+      const file = match && await this.library.resolve(match[1], decodeURIComponent(match[2])).catch(() => undefined);
+      if (!file) { response.writeHead(404).end(); return; }
+      const name = path.basename(file.absolute);
+      const disposition = url.searchParams.get('download') === '1' ? 'attachment' : 'inline';
+      response.setHeader('content-disposition', `${disposition}; filename*=UTF-8''${encodeURIComponent(name).replace(/['()*]/g, ch => '%'+ch.charCodeAt(0).toString(16))}`);
+      response.setHeader('x-content-type-options', 'nosniff');
+      response.setHeader('referrer-policy', 'no-referrer');
+      response.setHeader('cache-control', 'private, no-cache');
+      if (url.searchParams.has('page')) {
+        if (file.mediaType !== 'application/pdf') { response.writeHead(404).end(); return; }
+        const bytes = await this.library.pdfPage(file.absolute, Number(url.searchParams.get('page')));
+        response.removeHeader('content-disposition');
+        response.writeHead(200, {'content-type':'image/png', 'content-length':bytes.length});
+        response.end(request.method === 'HEAD' ? undefined : bytes);
+        return;
+      }
+      if (file.mediaType.startsWith('text/html') || file.mediaType === 'image/svg+xml') {
+        const assets = `${this.baseUrl}/view/${this.readGrant}/library/${match![1]}/`;
+        response.setHeader('content-security-policy', `sandbox; default-src 'none'; img-src data: ${assets}; style-src 'unsafe-inline' ${assets}; font-src data: ${assets}; base-uri 'none'; form-action 'none'`);
+      }
+      return serveFile(file.absolute, file.mediaType, request, response);
+    }
     if (pathName.startsWith('/studio/')) return this.serveStudio(pathName.slice('/studio/'.length), request, response);
     if (pathName.startsWith('/subtitles/')) return this.serveSubtitles(pathName.split('/')[2], response);
     if (pathName.startsWith('/frame/')) return this.serveGeneratedImage('frame', pathName.split('/')[2]?.replace(/\.png$/, ''), url, response);
@@ -596,6 +675,8 @@ export class MediaReviewService {
   }
 
   private async findSubtitleTrack(projectId: string | undefined, nearFile: string): Promise<{ path?: string; cues: ReviewSubtitleCue[] }> {
+    const explicit=this.scopedCaptions.get(nearFile);
+    if(explicit&&await exists(explicit))return {path:explicit,cues:await this.parseSubtitleFile(explicit)};
     const remotionRoot = await this.findRemotionRoot(nearFile);
     if (remotionRoot) {
       const timeline = path.join(remotionRoot, 'timeline.json');
@@ -605,11 +686,11 @@ export class MediaReviewService {
       const metadataCues = await this.cuesFromNarrationMetadata(metadata);
       if (metadataCues.length) return { path: metadata, cues: metadataCues };
     }
-    const all: string[] = [];
     const dir = path.dirname(nearFile);
-    for (const file of await this.walkFiles(dir)) {
-      if (SUBTITLE_EXTENSIONS.has(path.extname(file).toLowerCase())) all.push(file);
-    }
+    const [scopedRoot]=projectId?await this.reviewRoots(projectId):[];
+    const bases=[dir,path.dirname(dir)].filter(directory=>!scopedRoot||!path.relative(scopedRoot,directory).startsWith('..'));
+    const nearby=bases.flatMap(directory=>[directory,...['captions','subtitles','tracks'].map(child=>path.join(directory,child))]);
+    const all=(await this.directFiles(nearby)).filter(file=>SUBTITLE_EXTENSIONS.has(path.extname(file).toLowerCase()));
     const stem = path.basename(nearFile, path.extname(nearFile)).toLowerCase();
     const file = all.sort((a, b) => subtitleScore(b, stem) - subtitleScore(a, stem)).find((candidate) => subtitleScore(candidate, stem) > 0);
     return file ? { path: file, cues: await this.parseSubtitleFile(file) } : { cues: [] };
@@ -621,7 +702,8 @@ export class MediaReviewService {
     for (;;) {
       if (await exists(path.join(directory, 'timeline.json')) || await exists(path.join(directory, 'remotion.config.ts')) || path.basename(directory) === 'remotion') return directory;
       const parent = path.dirname(directory);
-      if (parent === directory || path.relative(root, parent).startsWith('..')) return undefined;
+      const physicalParent=await realpath(parent).catch(()=>undefined);
+      if (parent === directory || !physicalParent || path.relative(root, physicalParent).startsWith('..')) return undefined;
       directory = parent;
     }
   }
@@ -641,17 +723,23 @@ export class MediaReviewService {
     return (value?.segments ?? []).map((segment, index) => cueFromUnknown(segment, index, toRepoRelative(this.workspace, file))).filter((cue): cue is ReviewSubtitleCue => Boolean(cue));
   }
 
-  private async findSpectrograms(_projectId: string | undefined, nearFile: string): Promise<string[]> {
-    const analysis = await this.analysisDirectory(nearFile);
-    const roots = [...(analysis ? [analysis] : []), path.dirname(nearFile), path.resolve(path.dirname(nearFile), '..')];
-    const files: string[] = [];
-    for (const root of roots) {
-      try {
-        for (const file of await this.walkFiles(root)) {
-          if (AUDIO_SPECTROGRAM.test(file)) files.push(file);
-        }
-      } catch { /* ignore */ }
+  private async directFiles(directories:string[],limit=300):Promise<string[]>{
+    const files:string[]=[];
+    for(const directory of new Set(directories)){
+      try{await safePath(this.workspace,directory,{mustExist:true});const entries=await opendir(directory);let count=0;
+        for await(const entry of entries){if(++count>limit)break;if(entry.isFile()&&!entry.name.startsWith('.'))files.push(path.join(directory,entry.name));}
+      }catch{/* Optional nearby metadata folder absent. */}
     }
+    return files;
+  }
+
+  private async findSpectrograms(projectId: string | undefined, nearFile: string): Promise<string[]> {
+    const analysis = await this.analysisDirectory(nearFile);
+    const [scopedRoot]=projectId?await this.reviewRoots(projectId):[];
+    const roots = [...(analysis ? [analysis] : []), path.dirname(nearFile), path.resolve(path.dirname(nearFile), '..')]
+      .filter(directory=>!scopedRoot||!path.relative(scopedRoot,directory).startsWith('..'));
+    const nearby=roots.flatMap(directory=>[directory,path.join(directory,'qc'),path.join(directory,'audio')]);
+    const files=(await this.directFiles(nearby)).filter(file=>AUDIO_SPECTROGRAM.test(file));
     const rank = (file: string) => (/(?:^|[\\/])spectrogram\./i.test(file) ? 0 : /spectrogram-speech\./i.test(file) ? 1 : 2);
     return [...new Set(files)].sort((a, b) => rank(a) - rank(b)).slice(0, 4);
   }
@@ -700,7 +788,10 @@ export class MediaReviewService {
     const roots = await this.reviewRoots(projectId ?? projectIdFromPath(this.workspace, nearFile));
     const receipts: Array<{ kind: string; path: string; summary?: string }> = [];
     for (const root of roots) {
-      for (const file of await this.walkFiles(root)) {
+      const analysis=await this.analysisDirectory(nearFile);
+      const directories=[path.join(root,'qc'),path.join(root,'agent'),path.join(root,'release'),path.dirname(nearFile),path.dirname(path.dirname(nearFile)),...(analysis?[analysis]:[])];
+      const bounded=directories.filter(directory=>{const relative=path.relative(root,directory);return !relative.startsWith('..')&&!path.isAbsolute(relative);});
+      for (const file of await this.directFiles(bounded)) {
         if (!file.endsWith('.json') || !/qc|parity|manifest|runbook/i.test(file)) continue;
         receipts.push({ kind: path.basename(file, '.json'), path: toRepoRelative(this.workspace, file) });
         if (receipts.length >= 20) return receipts;
@@ -710,6 +801,7 @@ export class MediaReviewService {
   }
 
   private async parseSubtitleFile(file: string): Promise<ReviewSubtitleCue[]> {
+    if((await stat(file)).size>2*1024*1024)return [];
     const text = await readFile(file, 'utf8');
     if (file.endsWith('.srt')) return parseSrt(text, toRepoRelative(this.workspace, file));
     return parseVtt(text, toRepoRelative(this.workspace, file));
@@ -805,11 +897,13 @@ async function serveFile(file: string, type: string, request: http.IncomingMessa
       return;
     }
     response.writeHead(206, { 'content-type': type, 'accept-ranges': 'bytes', 'content-length': end - start + 1, 'content-range': `bytes ${start}-${end}/${info.size}` });
-    createReadStream(file, { start, end }).pipe(response);
+    if (request.method === 'HEAD') response.end();
+    else createReadStream(file, { start, end }).pipe(response);
     return;
   }
   response.writeHead(200, { 'content-type': type, 'accept-ranges': 'bytes', 'content-length': info.size });
-  createReadStream(file).pipe(response);
+  if (request.method === 'HEAD') response.end();
+  else createReadStream(file).pipe(response);
 }
 
 async function safeChildPath(root: string, relative: string): Promise<string> {

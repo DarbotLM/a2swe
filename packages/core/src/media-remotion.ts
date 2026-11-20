@@ -1,9 +1,9 @@
-import { cpSync, createReadStream, existsSync, readFileSync, readdirSync, symlinkSync } from 'node:fs';
+import { cpSync, createReadStream, existsSync, mkdtempSync, readFileSync, readdirSync, rmdirSync, symlinkSync, unlinkSync } from 'node:fs';
 import { readFile, mkdir, mkdtemp, writeFile, copyFile, rm, rename } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { createHash, randomInt } from 'node:crypto';
 import { createServer } from 'node:net';
-import { homedir } from 'node:os';
+import { homedir, tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { digest, sha256 } from './canonical.ts';
@@ -23,10 +23,17 @@ interface ResolvedAsset {
   filename?: string;
 }
 
-const REMOTION_MP4_ADAPTER = 'a2swe-remotion-mp4-adapter-13';
+const REMOTION_MP4_ADAPTER = 'a2swe-remotion-mp4-adapter-14';
 export const MP4_ADAPTER = REMOTION_MP4_ADAPTER;
 const REPOSITORY_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
-interface VoiceProfile { id: string; name: string; language: 'a' | 'b'; speed: number }
+interface VoiceProfile {
+  id: string; name: string; language: 'a' | 'b'; speed: number;
+  voiceId?: string;
+  blend?: { voiceId: string; weight: number }[];
+  kind?: 'stock' | 'persona' | 'synthetic';
+  description?: string;
+  source?: string;
+}
 const VOICE_PROFILES: { defaultProfileId: string; pronunciations: Record<string, string>; profiles: VoiceProfile[] } =
   JSON.parse(readFileSync(new URL('../../../library/assets/speech/voice-profiles.json', import.meta.url), 'utf8'));
 
@@ -503,6 +510,52 @@ def resolve_engine() -> str:
     return 'kokoro_onnx'
 
 
+def resolve_voice_tensor(profile: dict, voices_path):
+    np, _, _ = import_audio_deps()
+    voice = profile.get('id')
+    lang = profile.get('language')
+    recipe = profile.get('blend')
+    if recipe is not None and profile.get('voiceId') is not None:
+        fail('voice profile cannot specify both voiceId and blend')
+    if recipe is None:
+        recipe = [{'voiceId': profile.get('voiceId', voice), 'weight': 1.0}]
+    elif not isinstance(recipe, list) or not 2 <= len(recipe) <= 8:
+        fail('voice blend must have 2 to 8 parts')
+    parts = []
+    seen = set()
+    for part in recipe:
+        if not isinstance(part, dict) or set(part) != {'voiceId', 'weight'}:
+            fail('invalid voice recipe part')
+        pack, weight = part['voiceId'], part['weight']
+        if (not isinstance(pack, str) or not re.fullmatch(r'[ab][fm]_[a-z0-9_]+', pack)
+                or pack[0] != lang or pack in seen or isinstance(weight, bool)
+                or not isinstance(weight, (int, float)) or not math.isfinite(weight) or not 0 < weight <= 1):
+            fail('voice recipe requires unique same-language packs and positive finite weights')
+        seen.add(pack)
+        parts.append({'voiceId': pack, 'weight': float(weight)})
+    if not math.isclose(sum(part['weight'] for part in parts), 1.0, rel_tol=0, abs_tol=1e-6):
+        fail('voice recipe weights must sum to 1')
+    voice_data = None
+    # Gen-Audio blend_vectors contract: sum of equal-shaped float32 style tensors.
+    # Resolve once here, so ONNX and torch consume the identical voice tensor.
+    with np.load(voices_path, allow_pickle=False) as bank:
+        for part in parts:
+            pack = part['voiceId']
+            if pack not in bank:
+                fail(f'voice recipe pack {pack} is absent from the configured voice bank')
+            vector = np.array(bank[pack], dtype=np.float32, copy=True)
+            if vector.ndim != 3 or vector.shape[1:] != (1, 256) or not np.isfinite(vector).all():
+                fail(f'invalid voice bank tensor: {pack}')
+            if voice_data is None:
+                voice_data = np.zeros_like(vector, dtype=np.float32)
+            elif voice_data.shape != vector.shape:
+                fail('voice recipe tensors must have the same shape')
+            voice_data = voice_data + vector * np.float32(part['weight'])
+    if voice_data.ndim != 3 or voice_data.shape[1:] != (1, 256) or not np.isfinite(voice_data).all():
+        fail('invalid voice bank tensor')
+    return voice_data, parts
+
+
 def synth_segments(segments: list[str], profile: dict, engine: str):
     enforce_offline_runtime()
     np, _, _ = import_audio_deps()
@@ -521,12 +574,7 @@ def synth_segments(segments: list[str], profile: dict, engine: str):
             fail(f'{key} is superseded by ContentIR.voice profileId/speed; remove the override')
     torch.set_num_threads(min(4, os.cpu_count() or 1))
     voices_path = require_file_env('KOKORO_ONNX_VOICES')
-    with np.load(voices_path) as bank:
-        if voice not in bank:
-            fail(f'voice profile {voice} is absent from the configured voice bank')
-        voice_data = np.array(bank[voice], dtype=np.float32, copy=True)
-    if voice_data.ndim != 3 or voice_data.shape[1:] != (1, 256) or not np.isfinite(voice_data).all():
-        fail('invalid voice bank tensor')
+    voice_data, recipe_parts = resolve_voice_tensor(profile, voices_path)
     pipeline = KPipeline(lang_code=lang, repo_id=KOKORO_REPO, model=False)
     if engine == 'kokoro':
         config = require_file_env('A2SWE_KOKORO_CONFIG', ('.json',))
@@ -579,7 +627,7 @@ def synth_segments(segments: list[str], profile: dict, engine: str):
     finally:
         if engine == 'kokoro_onnx':
             model.voices.close()
-    return pieces, 24000, {'profileId': voice, 'lang': lang, 'speed': speed, 'phonemizer': 'misaki',
+    return pieces, 24000, {'profileId': voice, 'lang': lang, 'speed': speed, 'phonemizer': 'misaki', 'recipe': recipe_parts,
         'voiceTensorSha256': hashlib.sha256(voice_data.tobytes()).hexdigest(),
         'spokenSegments': spoken_segments, 'phonemeSegments': phoneme_segments,
         'phonemesSha256': sha256_text(json.dumps(phoneme_segments, ensure_ascii=True))}
@@ -1969,16 +2017,17 @@ async function speechEnvironment(engine: string): Promise<NodeJS.ProcessEnv & { 
   return { ...env, A2SWE_PYTHON: python };
 }
 
-export async function renderProjectAudio(projectDirectory: string, engine: string, profileId?: string) {
+export async function renderProjectAudio(projectDirectory: string, engine: string, profileId?: string,
+  performance?: Pick<ContentIR['voice'], 'narration' | 'speed' | 'pronunciations'>) {
   if (!['both', 'kokoro', 'kokoro_onnx'].includes(engine)) throw new Error('invalid_speech_engine');
   const project = path.resolve(projectDirectory);
   const contentFile = path.join(project, 'canonical', 'content-ir.json');
   const content = existsSync(contentFile) ? validate('ContentIR', JSON.parse(await readFile(contentFile, 'utf8'))) : null;
-  const narration = content?.voice.narration ?? (await readFile(path.join(project, 'script', 'narration.txt'), 'utf8'))
+  const narration = performance?.narration ?? content?.voice.narration ?? (await readFile(path.join(project, 'script', 'narration.txt'), 'utf8'))
     .split(/\r?\n/).filter((line) => !line.startsWith('#')).join('\n').replaceAll('|', ' ').trim();
   if (!narration.trim()) throw new Error('empty_narration');
   const profile = speechProfile({ ...(content?.voice ?? { style: 'clear', narration, externalTransfer: false }),
-    ...(profileId ? { profileId } : {}) });
+    ...performance, ...(profileId ? { profileId } : {}) });
   const qc = path.join(project, 'qc');
   await mkdir(qc, { recursive: true });
   const staging = await mkdtemp(path.join(qc, '.speech-'));
@@ -2042,19 +2091,28 @@ export async function renderEncodedMp4(releaseRoot: string, content: ContentIR):
   const contentId = content.contentId;
   const root = path.join(path.resolve(releaseRoot), 'outputs', 'remotion');
   const profile = remotionProfile(releaseRoot, content);
-  const cleanup = await prepareRuntime(root, content);  try {
+  const concurrency = Number(process.env.A2SWE_RENDER_CONCURRENCY ?? 4);
+  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 32) throw new Error('invalid_render_concurrency');
+  const config = path.join(root, 'remotion.config.ts');
+  const packagedConfig = await readFile(config);
+  const cleanup = await prepareRuntime(root, content);
+  try {
+    // This is a staging directory owned by this render. Machine-specific limits do not enter the portable release.
+    await writeFile(config, Buffer.concat([packagedConfig, Buffer.from('\nConfig.setConcurrency(' + concurrency + ');\n')]));
     const env = await speechEnvironment(process.env.A2SWE_TTS_ENGINE ?? process.env.TTS_ENGINE ?? 'auto');
     const browser = releaseBrowser();
     if (browser && !env.A2SWE_BROWSER_EXECUTABLE) env.A2SWE_BROWSER_EXECUTABLE = browser;
     env.A2SWE_REMOTION_PORT = String(await freePort());
     env.REMOTION_USER_DATA_DIR = profile;
     const result = spawnSync(process.execPath, ['scripts/render-mp4.mjs'], {
-      cwd: root, env, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, timeout: 30 * 60 * 1000, windowsHide: true
+      cwd: root, env, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, timeout: 3 * 60 * 60 * 1000, windowsHide: true
     });
     if (result.error || result.status !== 0) {
       throw new Error(`mp4_render_failed: ${result.error?.message ?? (result.stderr || result.stdout).trim().slice(-4000)}`);
     }
-  } finally { await cleanup(); }
+  } finally {
+    try { await writeFile(config, packagedConfig); } finally { await cleanup(); }
+  }
   const outputs = [
     ['render-plan.json', 'application/json'],
     ['timeline.json', 'application/json'],
@@ -2078,10 +2136,21 @@ export async function renderEncodedMp4(releaseRoot: string, content: ContentIR):
 
 export function verifyEncodedMp4(releaseRoot: string): void {
   const root = path.join(path.resolve(releaseRoot), 'outputs', 'remotion');
-  const result = spawnSync(process.execPath, ['scripts/verify-mp4.mjs', '--verify-only'], {
-    cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, timeout: 120000, windowsHide: true
-  });
-  if (result.error || result.status !== 0) {
-    throw new Error(`mp4_qc_failed: ${result.error?.message ?? (result.stderr || result.stdout).trim().slice(-4000)}`);
+  // Windows CreateProcess limits the working directory even when Node can open the long file paths.
+  const temporary = process.platform === 'win32' && root.length >= 240 ? mkdtempSync(path.join(tmpdir(), 'a2q-')) : undefined;
+  const cwd = temporary ? path.join(temporary, 'media') : root;
+  try {
+    if (temporary) symlinkSync(root, cwd, 'junction');
+    const result = spawnSync(process.execPath, ['scripts/verify-mp4.mjs', '--verify-only'], {
+      cwd, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, timeout: 120000, windowsHide: true
+    });
+    if (result.error || result.status !== 0) {
+      throw new Error(`mp4_qc_failed: ${result.error?.message ?? (result.stderr || result.stdout).trim().slice(-4000)}`);
+    }
+  } finally {
+    if (temporary) {
+      if (existsSync(cwd)) unlinkSync(cwd);
+      rmdirSync(temporary);
+    }
   }
 }

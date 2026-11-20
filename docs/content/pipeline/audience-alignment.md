@@ -5,6 +5,33 @@ description: Rank claims, sections and video scenes for internal and external au
 
 # Audience alignment
 
+## Target audience and briefing context
+
+Target audience controls narrative focus independently from source distribution.
+An EBC is an **executive briefing context** and defaults to C-suite decision-makers.
+Explicit requests can target technical leaders, tenant owners, or both together.
+New project exposes this choice before generation; existing projects expose it
+under **Library → Target audience → Save and adapt views**.
+
+The project stores this choice in `agent/audience-perspective.json`, separately
+from `canonical/domain-pack.json` and `canonical/content-ir.json`. Switching the
+perspective preserves canonical claims, evidence IDs, citations and content hashes.
+The audience changes decision focus, questions, implications and authoring guidance
+for later scripts, narration, presentations and other content.
+
+Production also derives complete audience views in
+`release/outputs/audience/<profile>/`: `present.html` for slide presentation,
+`wiki.html` and `wiki.md` for human readers, `agentcard.json` for agent consumers,
+and `generation-handoff.json` for subsequent video and presentation authoring.
+All views appear in the selected project's Library. The machine view includes
+the same full facts and provenance plus adaptive flipcards that use the shared
+`a2swe:///schemas/project-output-card.v1.json` schema and `a2swe.project_cards`
+discovery tool. Perspective questions and implications are labeled as items to
+evaluate, separately from source-backed claims. Existing projects without an
+overlay inherit their saved GenerationRequest or ContentIR audience.
+
+## Internal and external distribution
+
 Every project is aligned for an audience before delivery:
 
 - **Internal** readers belong to the organization that owns the engagement or

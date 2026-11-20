@@ -7,26 +7,29 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import type { PermissionRequest } from '@github/copilot-sdk';
+import type { PermissionRequest } from '@microsoft/copilot-sdk';
 import { permissionMode, profileClient, profilePermissions, profileSession } from './profile.ts';
 
 test('profile mode preserves keychain auth, native catalogs and persistent sessions', () => {
   const runtime = { runtime: 'copilot' as const, cli: '/existing/copilot', args: [], baseDirectory: '/home/user/.copilot', workingDirectory: '/repo', source: 'explicit' as const };
   const client = profileClient(runtime);
   assert.throws(() => profileClient({ ...runtime, runtime: 'agency', args: ['copilot'] }), /cannot launch SDK/);
-  assert.equal(client.mode, 'copilot-cli');
-  assert.equal(client.useLoggedInUser, true);
-  assert.equal(client.baseDirectory, '/home/user/.copilot');
-  assert.deepEqual(client.connection, { kind: 'stdio', path: '/existing/copilot', args: [], env: undefined });
+  assert.equal(client.mode, 'coding-agent');
+  assert.equal(client.github?.useLoggedInUser, true);
+  assert.equal(client.runtime?.kind, 'spawned-stdio');
+  assert.ok(client.runtime?.kind==='spawned-stdio');
+  assert.equal(client.runtime.baseDirectory, '/home/user/.copilot');
+  assert.equal(client.runtime.path,'/existing/copilot');
+  assert.deepEqual(client.runtime.args,[]);
   const sdkDefault = profileClient({ ...runtime, cli: undefined, source: 'sdk-default' });
-  assert.equal(Object.hasOwn(sdkDefault, 'connection'), false, 'SDK default runtime must not require an existing CLI path');
+  assert.ok(sdkDefault.runtime?.kind==='spawned-stdio' && !sdkDefault.runtime.path, 'SDK uses its bundled executable by default');
   const permission = () => ({ kind: 'reject' as const, feedback: 'test' });
   const session = profileSession('/repo', permission, { agent: 'existing-agent' });
-  assert.equal(session.agent, 'existing-agent');
+  assert.equal(session.agents?.selected, 'existing-agent');
   assert.equal(session.enableConfigDiscovery, true);
-  assert.equal(session.enableSessionStore, true);
-  assert.equal(session.enableSkills, true);
-  assert.equal(session.onPermissionRequest, permission);
+  assert.equal(session.state?.enableCrossSessionStore,true);
+  assert.equal(session.skills?.enabled,true);
+  assert.equal(session.permissions?.onRequest,permission);
   for (const key of ['availableTools', 'excludedTools', 'customAgents', 'mcpServers', 'pluginDirectories', 'skillDirectories']) {
     assert.equal(Object.hasOwn(session, key), false, `${key} must not override native discovery`);
   }

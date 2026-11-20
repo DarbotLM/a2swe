@@ -48,9 +48,10 @@ async function main(): Promise<void> {
     content: { type: 'string' }, render: { type: 'string' }, approval: { type: 'string' }, assets: { type: 'string' },
     engine: { type: 'string' }, voice: { type: 'string' }, variants: { type: 'string' }, force: { type: 'boolean' }, 'keep-release': { type: 'boolean' }, 'defer-visual-variations': { type: 'boolean' },
     'skip-media-probe': { type: 'boolean' }, install: { type: 'boolean' }, canonical: { type: 'boolean' }, audience: { type: 'string' }, scope: { type: 'string' },
-    marks: { type: 'string' }
+    marks: { type: 'string' }, variant: {type:'string'}, 'narrative-variants': {type:'string'}, 'dry-run': {type:'boolean'}
   } });
-  const command = positionals[0];
+  const namedWorkflow = positionals[0]?.replace(/^a2swe_(bob|avatar)$/, 'a2swe-$1');
+  const command = namedWorkflow === 'a2swe-bob' ? 'variant-produce' : namedWorkflow;
   function required(name: keyof typeof values): string {
     const value = values[name];
     if (typeof value !== 'string' || !value.trim()) throw new Error(`missing_argument: --${name}`);
@@ -74,6 +75,14 @@ async function main(): Promise<void> {
       '  agentyankers-highlights --root EPISODE_DIRECTORY --out PLAN_DIRECTORY [--marks MARK_INDEX_JSON]',
       '  revisions-organize --root PROJECT_DIRECTORY',
       '  revisions-analyze --root PROJECT_DIRECTORY [--force]',
+      '  bakeoff --root PROJECT_DIRECTORY [--file TREATMENTS_JSON] [--out REPORT_DIRECTORY] [--force]',
+      '  narrative-plan | character-assets-build | demo-track-build --root PROJECT [--narrative-variants all|classic] [--dry-run]',
+      '  a2swe-avatar --root PROJECT --file AVATAR_JOB [--dry-run]',
+      '  a2swe-bob --root PROJECT [--narrative-variants all|classic] [--variant classic|character|hybrid] [--dry-run]',
+      '  scene-render --root PROJECT --id SCENE [--dry-run]',
+      '  variant-produce --root PROJECT [--narrative-variants all|classic] [--variant classic|character|hybrid] [--dry-run]',
+      '  variant-analyze | variants-verify | variants-review-bundle --root PROJECT [--variant NAME]',
+      '  variant-promote --root PROJECT --file REVIEW_DECISION_JSON',
       '  revisions-regenerate --root PROJECT_OR_REPOSITORY [--id REVISION_TITLE] [--scope primary|all]',
       '  revision-produce --root PROJECT_DIRECTORY [--variants PROFILE:ENGINE,...] [--keep-release] [--defer-visual-variations]',
       '  revision-promote --root PROJECT_DIRECTORY --id REVISION_TITLE [--voice PROFILE-ENGINE]',
@@ -110,6 +119,46 @@ async function main(): Promise<void> {
     return;
   }
   if (positionals.length !== 1) throw new Error('unexpected_positional_argument');
+  if(command==='a2swe-avatar') {
+    const {produceAvatarProject}=await import('./avatar-workflow.ts');
+    console.log(JSON.stringify(await produceAvatarProject(required('root'),required('file'),{dryRun:values['dry-run']}),null,2));return;
+  }
+  const mode=values['narrative-variants'];
+  if(mode && mode!=='all' && mode!=='classic') throw new Error('invalid_narrative_mode');
+  const variant=values.variant;
+  if(variant && variant!=='classic' && variant!=='character' && variant!=='hybrid') throw new Error('invalid_narrative_variant');
+  if(['narrative-plan','character-assets-build','demo-track-build','scene-render','variant-produce','variant-analyze','variants-verify','variants-review-bundle','variant-promote'].includes(command)) {
+    const flow=await import('./narrative-workflow.ts');
+    const root=required('root'),options={mode:mode as 'all'|'classic'|undefined,variant:variant as 'classic'|'character'|'hybrid'|undefined,dryRun:values['dry-run']};
+    let result:unknown;
+    if(command==='variant-produce'){
+      result=await flow.produceNarrativeVariants(root,{...options,onProgress:event=>console.error(JSON.stringify(event))});
+      if((result as {status?:string}).status==='partial' && !variant) process.exitCode=1;
+      if(variant && (result as {variants?:{id:string;status:string}[]}).variants?.some(r=>r.id===variant&&r.status!=='ready')) process.exitCode=1;
+    } else if(command==='narrative-plan'||command==='demo-track-build'){
+      const plan=await flow.planNarrative(root,options);
+      result=command==='demo-track-build' ? {clips:plan.narrative?.demoTrack??[],warnings:plan.warnings} : {plans:plan.variantPlans,scenes:plan.scenes.map(s=>s.sceneId),warnings:plan.warnings};
+    } else if(command==='scene-render') result=await flow.renderNarrativeScene(root,required('id'),options);
+    else if(command==='character-assets-build'&&!options.dryRun) result=await flow.buildNarrativeKit(root,options);
+    else if(command==='variants-verify'||command==='variant-analyze'){
+      const verified=await flow.verifyNarrativeVariants(root,options.variant);
+      result=verified;
+      if(command==='variant-analyze'){
+        const review=await flow.readNarrativeReview(root);
+        result={...verified,qc:await Promise.all(review.variants.filter(row=>!variant||row.id===variant).map(async row=>({id:row.id,measurements:JSON.parse(await readFile(path.join(root,'release','variants',row.id,verified.runId,'qc.json'),'utf8'))})))};
+      }
+    } else if(command==='variant-promote'&&!options.dryRun) result=await flow.decideNarrativeVariant(root,JSON.parse(await readFile(required('file'),'utf8')));
+    else if(command==='variants-review-bundle'&&!options.dryRun) result=await flow.writeReviewBundle(root);
+    else result=await flow.produceNarrativeVariants(root,{...options,dryRun:true});
+    console.log(JSON.stringify(result,null,2));return;
+  }
+  if (command === 'bakeoff') {
+    const {runBakeoff} = await import('./bakeoff.ts');
+    const result = await runBakeoff(required('root'), {file: values.file, out: values.out, force: values.force});
+    console.log(JSON.stringify(result, null, 2));
+    if (result.decision === 'no_eligible_candidate') process.exitCode = 1;
+    return;
+  }
   if (command === 'revisions-regenerate') {
     const { regenerateRevisions } = await import('./regenerations.ts');
     const scope = values.scope ?? 'primary';
@@ -274,7 +323,7 @@ async function main(): Promise<void> {
         'html_adapter', 'adaptive_deck_adapter', 'pptx_adapter', 'docx_adapter', 'pdf_adapter', 'remotion_mp4_project_adapter', 'vscode_project_workspace',
         'local_mp4_encoding_and_qc_when_dependencies_available', 'multi_format_generation', 'output_set_verification',
         'shared_voice_profiles', 'matched_audio_comparison', 'project_qc_index', 'copilot_sdk_sessions', 'mcp',
-        'native_tauri_workspace', 'source_linked_knowledge_search', 'guarded_document_intake'],
+        'native_tauri_workspace', 'source_linked_knowledge_search', 'guarded_document_intake', 'a2swe_avatar', 'a2swe_bob', 'parallel_narrative_variants'],
       partial: ['bounded_public_raster_fetch', 'local_signed_domain_certification', 'durable_diagram_worker', 'optional_restricted_copilot_sdk_query'],
       unavailable: ['archive_import', 'acp'],
       trustBoundary: 'Trusted local OS user only; no network authentication or sandbox', sqlite: 'Node built-in experimental API' }, null, 2));
@@ -308,8 +357,15 @@ async function main(): Promise<void> {
   }
   if (command === 'validate') {
     const name = required('schema');
+    const raw=JSON.parse(await readFile(required('file'),'utf8'));
+    if(name.startsWith('a2swe_bob.')||name.startsWith('a2swe_avatar.')) {
+      if(['a2swe_bob.VariantParityManifest','a2swe_bob.ReviewDecision'].includes(name)) (await import('./narrative-review.ts')).validateNarrativeRelease(name.slice(10),raw);
+      else if(name.startsWith('a2swe_bob.')) (await import('./bob-narrative.ts')).validateBobContract(name.slice(10),raw);
+      else (await import('./avatar-production.ts')).validateAvatarDocument(name.slice(13) as 'AvatarKit',raw);
+      console.log(JSON.stringify({valid:true,schema:name,digest:digest(raw)}));return;
+    }
     if (!isContractName(name)) throw new Error('unknown_schema');
-    const data = validate(name, JSON.parse(await readFile(required('file'), 'utf8')));
+    const data = validate(name, raw);
     console.log(JSON.stringify({ valid: true, schema: name, digest: digest(data) }));
     return;
   }
@@ -337,7 +393,9 @@ async function main(): Promise<void> {
       return;
     }
     const domain = JSON.parse(await readFile(required('domain'), 'utf8'));
-    const parity = await release.writeRelease(required('out'), content, render, approval, domain, values.assets);
+    const contentDirectory = path.dirname(path.resolve(required('content')));
+    const projectDirectory = path.basename(contentDirectory) === 'canonical' ? path.dirname(contentDirectory) : undefined;
+    const parity = await release.writeRelease(required('out'), content, render, approval, domain, values.assets, projectDirectory);
     console.log(JSON.stringify({ releaseDigest: parity.releaseDigest, contentDigest: parity.contentDigest,
       output: required('out'), outputs: parity.outputs.length }));
     return;
@@ -391,6 +449,8 @@ async function main(): Promise<void> {
       const { indexProjectQc } = await import('./release.ts');
       await indexProjectQc(root);
       await writeJson(domainFile, domain, true);
+      const {writeGenerationSpec,resolveGenerationSpec}=await import('./bob-narrative.ts');
+      await writeGenerationSpec(root,resolveGenerationSpec(mode==='classic'||mode==='all'?{narrativeVariants:{mode}}:undefined,{newProject:true}));
       const starter = JSON.parse(await readFile(new URL('../../../library/assets/runbook/runbook-starter.json', import.meta.url), 'utf8'));
       const runbook = validate('Runbook', { ...starter, runbookId: id, projectId: id, updatedAt: new Date().toISOString(),
         domainDigest: digest(domain), stage: 'research',

@@ -10,7 +10,7 @@ start, resume, inspect, and constrain SDK-driven assistant sessions.
 
 ## Copilot SDK bridge
 
-The bridge uses `@github/copilot-sdk` and has two runtime modes:
+The bridge uses `@microsoft/copilot-sdk` with its matching protocol-4 runtime. It supports two runtime modes.
 
 - SDK session mode (`npm run copilot:sdk`) creates or resumes Copilot SDK
   sessions. It defaults to the SDK runtime connection and no longer requires a

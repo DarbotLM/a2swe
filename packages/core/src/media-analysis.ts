@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { mkdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -808,8 +809,16 @@ async function contactSheet(frames: { file: string; label: string }[], target: s
 }
 
 function extractFrame(input: string, timeSeconds: number, target: string): void {
-  run(tool('ffmpeg'), ['-hide_banner', '-loglevel', 'error', '-y', '-ss', String(Math.max(0, timeSeconds)), '-i', input, '-map', '0:v:0',
-    '-frames:v', '1', '-vf', 'scale=960:-2', '-q:v', '3', target], 'frame_extract');
+  run(tool('ffmpeg'), ['-hide_banner', '-loglevel', 'error', '-y', '-seek_timestamp', '1', '-ss', String(timeSeconds), '-i', input,
+    '-map', '0:v:0', '-frames:v', '1', '-vf', 'scale=960:-2,format=yuvj420p', '-strict', 'unofficial', '-q:v', '3', target], 'frame_extract');
+  if (!existsSync(target)) throw new Error(`frame_extract_missing: ${timeSeconds}s`);
+}
+
+function videoFrameTimes(input: string): number[] {
+  const { stdout } = run(tool('ffprobe'), ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'packet=pts_time', '-of', 'csv=p=0', input], 'frame_times');
+  const times = stdout.toString('utf8').split(/\r?\n/).map(line => Number.parseFloat(line)).filter(Number.isFinite).sort((a, b) => a - b);
+  if (!times.length) throw new Error('video_frame_timestamps_missing');
+  return times;
 }
 
 function findings(report: { probe: ReturnType<typeof probeMedia>; audio: ReturnType<typeof analyzeAudio> | null; video: { black: { startSeconds: number; durationSeconds: number }[]; freezes: { startSeconds: number; durationSeconds: number }[]; flicker?: { id: string; flickerSeconds: number; flickerPeakHz: number | null }[] } | null }): AnalysisFinding[] {
@@ -913,10 +922,14 @@ export async function analyzeMedia(inputPath: string, outputDirectory: string, o
     }
     for (const fraction of [0.1, 0.3, 0.5, 0.7, 0.9]) plan.push({ kind: `p${Math.round(fraction * 100)}`, time: fraction * duration });
     const extracted: { kind: string; timeSeconds: number; file: string }[] = [];
+    const timestamps = videoFrameTimes(input);
     for (const [index, item] of plan.entries()) {
-      const time = round(Math.min(duration - 0.05, Math.max(0, item.time)), 3);
+      const requested = timestamps[0] + Math.max(0, item.time);
+      const sample = timestamps.findLast(value => value <= requested) ?? timestamps[0];
+      const time = round(sample - timestamps[0], 3);
       const file = path.join(out, 'frames', `${String(index + 1).padStart(2, '0')}.jpg`);
-      extractFrame(input, time, file);
+      // FFprobe prints PTS to six decimals. Seek just before the selected frame to avoid rounding past it.
+      extractFrame(input, sample - 0.000001, file);
       extracted.push({ kind: item.kind, timeSeconds: time, file });
       frameRecords.push({ kind: item.kind, timeSeconds: time });
     }

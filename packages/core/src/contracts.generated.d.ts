@@ -1256,6 +1256,10 @@ export interface GenerationRequest {
         "html" | "adaptiveDeck" | "pptx" | "docx" | "pdf" | "png" | "jpeg" | "remotion"
       ];
   mode: "guided" | "auto";
+  /**
+   * Opt-in adversarial video bakeoff: retain/reject the first original, compare three distinct archived originals and promote a verified eligible winner before completion. Omitted for ordinary generation.
+   */
+  evaluation?: "adversarial-bakeoff";
   brandUrl?: string;
   distribution?: ContentDistribution;
   /**
@@ -1278,6 +1282,214 @@ export interface GenerationRequest {
    * Pacing points budget (one time point per 30 s). Defaults to 2 points per minute of the timeout. Reaching it is a wrap-up cue, not a stop.
    */
   pointsBudget?: number;
+  narrativeVariants?: BobNarrativeVariantInput;
+}
+export interface BobNarrativeVariantInput {
+  enabled?: boolean;
+  mode?: "all" | "classic";
+  stylePreset?: "deadpan-corporate";
+  reviewRequired?: boolean;
+  demoPolicy?: "authentic-only";
+  durationTargetSeconds?: number;
+  characterPackId?: string | null;
+  tone?: "deadpan-corporate" | "dry" | "warm" | "curious" | "neutral";
+  /**
+   * @maxItems 10
+   */
+  cast?:
+    | []
+    | [BobCharacterDefinition]
+    | [BobCharacterDefinition, BobCharacterDefinition]
+    | [BobCharacterDefinition, BobCharacterDefinition, BobCharacterDefinition]
+    | [BobCharacterDefinition, BobCharacterDefinition, BobCharacterDefinition, BobCharacterDefinition]
+    | [
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition
+      ]
+    | [
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition
+      ]
+    | [
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition
+      ]
+    | [
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition
+      ]
+    | [
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition
+      ]
+    | [
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition,
+        BobCharacterDefinition
+      ];
+  storyboardStyle?: "cutout-office" | "evidence-board";
+  speech?: BobSpeechConfig;
+  /**
+   * @maxItems 30
+   */
+  demoClips?: BobDemoClip[];
+  /**
+   * @maxItems 100
+   */
+  sceneApprovals?: BobSceneApproval[];
+  music?: {
+    assetId: string;
+    gainDb?: number;
+  };
+}
+export interface BobCharacterDefinition {
+  characterId: string;
+  name: string;
+  role: "narrator" | "lead" | "guide";
+  voiceProfileId: string;
+  wardrobeLabel: string;
+  designOrigin: "original" | "licensed";
+  designAssetId: string | null;
+}
+export interface BobSpeechConfig {
+  provider: "kokoro_onnx" | "kokoro" | "azure-speech";
+  /**
+   * @maxItems 10
+   */
+  roleVoices?:
+    | []
+    | [BobRoleVoice]
+    | [BobRoleVoice, BobRoleVoice]
+    | [BobRoleVoice, BobRoleVoice, BobRoleVoice]
+    | [BobRoleVoice, BobRoleVoice, BobRoleVoice, BobRoleVoice]
+    | [BobRoleVoice, BobRoleVoice, BobRoleVoice, BobRoleVoice, BobRoleVoice]
+    | [BobRoleVoice, BobRoleVoice, BobRoleVoice, BobRoleVoice, BobRoleVoice, BobRoleVoice]
+    | [BobRoleVoice, BobRoleVoice, BobRoleVoice, BobRoleVoice, BobRoleVoice, BobRoleVoice, BobRoleVoice]
+    | [BobRoleVoice, BobRoleVoice, BobRoleVoice, BobRoleVoice, BobRoleVoice, BobRoleVoice, BobRoleVoice, BobRoleVoice]
+    | [
+        BobRoleVoice,
+        BobRoleVoice,
+        BobRoleVoice,
+        BobRoleVoice,
+        BobRoleVoice,
+        BobRoleVoice,
+        BobRoleVoice,
+        BobRoleVoice,
+        BobRoleVoice
+      ]
+    | [
+        BobRoleVoice,
+        BobRoleVoice,
+        BobRoleVoice,
+        BobRoleVoice,
+        BobRoleVoice,
+        BobRoleVoice,
+        BobRoleVoice,
+        BobRoleVoice,
+        BobRoleVoice,
+        BobRoleVoice
+      ];
+  azureConsent?: BobSpeechConsent;
+  credentialRef?: string | null;
+  costRecordingRequired?: true;
+  voiceClone?: false;
+  region?: string;
+  costPerMillionCharactersUsd?: number;
+}
+export interface BobRoleVoice {
+  speakerId: string;
+  voiceProfileId?: string;
+  azureVoiceId?: string;
+  pace?: number;
+  pitchSemitones?: number;
+}
+export interface BobSpeechConsent {
+  approved: true;
+  textOnly: true;
+  approvedBy: string;
+  approvedAt: string;
+  costBudgetUsd: number;
+}
+export interface BobDemoClip {
+  clipId: string;
+  assetId: string;
+  sourcePath: string;
+  sourceSha256: string;
+  sourceUri: string;
+  sourceFps: number;
+  sourceFrameCount: number;
+  inFrame: number;
+  outFrame: number;
+  playbackRate: number;
+  freezeHoldFrames: number;
+  /**
+   * @maxItems 100
+   */
+  cropKeyframes: BobCropKeyframe[];
+  /**
+   * @maxItems 100
+   */
+  callouts: BobDemoCallout[];
+  /**
+   * @maxItems 100
+   */
+  evidenceRefs: string[];
+  distribution: "public" | "customer" | "internal";
+  approval: "review" | "approved" | "rejected";
+  authentic: true;
+  sourceKind?: "recorded-demo" | "test-footage";
+}
+export interface BobCropKeyframe {
+  frame: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+export interface BobDemoCallout {
+  frame: number;
+  text: string;
+  /**
+   * @maxItems 100
+   */
+  claimRefs: string[];
+}
+export interface BobSceneApproval {
+  sceneId: string;
+  status: "review" | "approved" | "rejected";
+  reviewer?: string;
 }
 export interface RenderRevision {
   schemaVersion: "1.0.0";

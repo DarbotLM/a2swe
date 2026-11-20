@@ -57,6 +57,7 @@ export interface ReviewListItem {
   id: string;
   kind: ReviewKind;
   title: string;
+  tags?: string[];
   path: string;
   mediaType: string;
   byteSize?: number;

@@ -1,4 +1,5 @@
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
+import {acceptsAgentEvent} from './agent-scope';
 import {bridgeRequest, isNative, subscribeToBridgeEvents} from './bridge';
 import type {Activity, BridgeEvent, ChatMessage} from './types';
 
@@ -7,7 +8,7 @@ type InputRequest = {requestId: string; question: string; choices?: string[]};
 export type GenerationStatus = {projectId: string; state: string; phase?: string; attempts?: number; error?: unknown;
   completion?: {releasePath: string; outputs?: {format: string; path: string}[]};
   /** Burn-down line: module and session time left, extra time, points/budget and bonus. */
-  statusLine?: string; pointsBudgetExhausted?: boolean; pointsCue?: string; review?: string};
+  statusLine?: string; pointsBudgetExhausted?: boolean; pointsCue?: string; review?: string;narrative?:string};
 type Snapshot = {
   sessionState: {currentSessionId?: string; savedSessionId?: string; lastState?: string; activeProjectId?: string};
   transcript: {events: {id?: string; type: string; content?: string; data?: Record<string, unknown>}[]};
@@ -25,17 +26,23 @@ export function useAgent() {
   const [inputs, setInputs] = useState<InputRequest[]>([]);
   const [error, setError] = useState<string>();
   const [generation, setGeneration] = useState<GenerationStatus>();
+  const scope = useRef<{sessionId?: string; projectId?: string}>({});
+  const refreshVersion = useRef(0);
   const reportError = useCallback((cause: unknown) => setError(cause instanceof Error ? cause.message : String(cause)), []);
   const refresh = useCallback(async () => {
     if (!isNative) return;
+    const version = ++refreshVersion.current;
     const snapshot = await bridgeRequest<Snapshot>('agent.snapshot', {limit: 100});
+    const generationStatus = snapshot.sessionState.activeProjectId
+      ? await bridgeRequest<GenerationStatus | null>('project.generation.status', {projectId: snapshot.sessionState.activeProjectId}) : null;
+    if (version !== refreshVersion.current) return;
+    const nextSessionId = snapshot.sessionState.currentSessionId ?? snapshot.sessionState.savedSessionId;
+    if (scope.current.sessionId !== nextSessionId || scope.current.projectId !== snapshot.sessionState.activeProjectId) setActivities([]);
+    scope.current = {sessionId: nextSessionId, projectId: snapshot.sessionState.activeProjectId};
     setState(snapshot.sessionState.lastState ?? 'idle');
     setSessionId(snapshot.sessionState.currentSessionId ?? snapshot.sessionState.savedSessionId);
     setActiveProjectId(snapshot.sessionState.activeProjectId);
-    if (snapshot.sessionState.activeProjectId) {
-      const status = await bridgeRequest<GenerationStatus | null>('project.generation.status', {projectId: snapshot.sessionState.activeProjectId});
-      setGeneration(status ?? undefined);
-    }
+    setGeneration(generationStatus ?? undefined);
     setPermissions(snapshot.pendingPermissions ?? []);
     setInputs(snapshot.pendingInputs ?? []);
     const history = snapshot.transcript.events.filter(e => ['user.message', 'assistant.message'].includes(e.type))
@@ -45,11 +52,20 @@ export function useAgent() {
   }, []);
   const onEvent = useCallback((event: BridgeEvent) => {
     const data = event.data ?? {};
+    if (!acceptsAgentEvent(event, scope.current)) return;
     if (event.event === 'agent.status') {
+      // A snapshot requested before this status must not overwrite the newer live state.
+      ++refreshVersion.current;
+      const nextSession = typeof data.sessionId === 'string' ? data.sessionId : scope.current.sessionId;
+      const nextProject = typeof data.activeProjectId === 'string' ? data.activeProjectId : scope.current.projectId;
+      if (nextSession !== scope.current.sessionId || nextProject !== scope.current.projectId) {
+        setMessages([]);setActivities([]);setPermissions([]);setInputs([]);
+      }
+      scope.current = {sessionId: nextSession, projectId: nextProject};
       setState(String(data.state ?? 'idle'));
       if (typeof data.sessionId === 'string') setSessionId(data.sessionId);
       if (typeof data.activeProjectId === 'string') setActiveProjectId(data.activeProjectId);
-      if (['aborted', 'idle', 'ready'].includes(String(data.state))) {
+      if (['aborted', 'idle', 'ready','failed','timed_out'].includes(String(data.state))) {
         setMessages(current => current.map(m => ({...m, streaming: false})));
       }
     }
@@ -77,6 +93,9 @@ export function useAgent() {
     if (event.event === 'project.generation.review' && typeof data.projectId === 'string') {
       const summary = `Review round ${String(data.round)} (${String(data.lensTitle ?? data.lens)}): ${data.passed ? 'passed' : data.draft ? 'draft, discarded' : 'not passed'}`;
       setGeneration(current => current && current.projectId === data.projectId ? {...current, review: summary} : current);
+    }
+    if(event.event==='project.generation.narrative'&&typeof data.projectId==='string'&&typeof data.message==='string'){
+      const narrative=data.message;setGeneration(current=>current&&current.projectId===data.projectId?{...current,narrative}:current);
     }
     if (event.event === 'agent.user') setMessages(current => [...current, {id: crypto.randomUUID(), role: 'user', text: String(data.text ?? '')}]);
     if (event.event === 'agent.message.delta' && data.text) setMessages(current => {

@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { copyFile, mkdir, open, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, mkdtemp, open, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -10,7 +10,7 @@ import { readImage, writeImage } from './image-io.ts';
 import { analyzeMedia, probeMedia } from './media-analysis.ts';
 import type { AnalysisScene, MediaAnalysisReport } from './media-analysis.ts';
 import { voiceProfiles } from './media-remotion.ts';
-import { indexProjectQc, projectIdOf, verifyRelease, writeRelease } from './release.ts';
+import { createReleasePlan, indexProjectQc, projectIdOf, verifyRelease, writeRelease } from './release.ts';
 import { projectRunbook } from './runbook.ts';
 
 type RevisionOutput = RenderRevision['outputs'][number];
@@ -62,7 +62,7 @@ function vttTime(seconds: number): string {
 
 interface PackageTimeline { fps: number; scenes: { id: string; startFrame: number; durationInFrames: number }[]; subtitleCues?: { text: string; startFrame: number; endFrame: number }[] }
 
-async function packageDetails(packageRoot: string) {
+export async function packageDetails(packageRoot: string) {
   const remotion = path.join(packageRoot, 'outputs', 'remotion');
   const timeline = existsSync(path.join(remotion, 'timeline.json')) ? await json<PackageTimeline>(path.join(remotion, 'timeline.json')) : null;
   const metadata = existsSync(path.join(remotion, 'audio', 'narration-metadata.json'))
@@ -436,6 +436,7 @@ export async function produceRevision(projectDirectory: string, options: { varia
   const previousEngine = process.env.A2SWE_TTS_ENGINE;
   const stageRoot = path.join(REPOSITORY_ROOT, '.a2swe', 'stage');
   let stage = '';
+  let verifiedStage = false;
   try {
     for (const variant of variants) {
       const slug = `${variant.voice}-${variant.engine}`;
@@ -447,16 +448,22 @@ export async function produceRevision(projectDirectory: string, options: { varia
       const out = path.join(staging, slug);
       // Render under a short path: deep project folders push Python, Chrome and Remotion temp files past the Windows 260-character limit.
       stage = path.join(stageRoot, sha256(`${project}|${title}|${slug}`).slice(0, 12));
-      await removeTree(stage);
       await mkdir(stageRoot, { recursive: true });
       process.env.A2SWE_TTS_ENGINE = variant.engine;
-      const parity = await writeRelease(stage, content, variantRender, variantApproval, domain, assets);
-      await verifyRelease(stage);
+      verifiedStage = false;
+      const expected = createReleasePlan(content, variantRender, variantApproval);
+      let parity = existsSync(path.join(stage,'parity-manifest.json')) ? await verifyRelease(stage).catch(()=>undefined) : undefined;
+      if (parity?.releaseDigest !== expected.releaseDigest) {
+        await removeTree(stage);
+        await writeRelease(stage, content, variantRender, variantApproval, domain, assets, project);
+        parity = await verifyRelease(stage);
+      }
       const details = await packageDetails(stage);
       if (details.voice?.engine !== variant.engine || details.voice.profileId !== variant.voice) throw new Error(`revision_voice_mismatch: ${slug}`);
+      verifiedStage = true;
       const name = `${title}-${slug}`;
       await copyFile(path.join(stage, 'outputs', 'remotion', 'dist', 'render.mp4'), path.join(folder, `${name}.mp4`));
-      await moveTree(stage, out);
+      await deliverRenderedPackage(stage, out);
       stage = '';
       const video = await readFile(path.join(folder, `${name}.mp4`));
       const probe = probeMedia(path.join(folder, `${name}.mp4`));
@@ -473,7 +480,7 @@ export async function produceRevision(projectDirectory: string, options: { varia
     }
   } catch (error) {
     // A failed variant leaves no partial revision behind; cleanup problems never replace the original failure.
-    await Promise.all([folder, staging, stage].filter(Boolean).map(removeTree));
+    await Promise.all([folder, staging, verifiedStage ? '' : stage].filter(Boolean).map(removeTree));
     throw error;
   } finally {
     if (previousEngine === undefined) delete process.env.A2SWE_TTS_ENGINE;
@@ -521,6 +528,22 @@ const videoSummary = (revision: RenderRevision) => revision.outputs.filter((outp
   path: `renders/${revision.title}/${output.path}`, voice: output.voice, durationSeconds: output.durationSeconds, releaseDigest: output.releaseDigest, package: output.package }));
 
 const LOCK_CODES = ['EBUSY', 'EPERM', 'EACCES'];
+
+/** Across volumes, publish the verified package with a rename on the destination volume. */
+export async function deliverRenderedPackage(source:string,destination:string) {
+  try { await rename(source,destination); return; }
+  catch(e) { if((e as NodeJS.ErrnoException).code!=='EXDEV') throw e; }
+  const temp=await mkdtemp(path.join(path.dirname(destination),'.transfer-'));
+  try {
+    const copy=path.join(temp,'package');
+    await cp(source,copy,{recursive:true,force:false,errorOnExist:true});
+    const original=await json<{releaseDigest:string}>(path.join(source,'parity-manifest.json'));
+    const verified=await verifyRelease(copy);
+    if(verified.releaseDigest!==original.releaseDigest) throw new Error('cross_volume_release_digest_mismatch');
+    await rename(copy,destination);
+    await removeTree(source);
+  } finally {await removeTree(temp);}
+}
 
 /** Fails before any move when another process holds a file inside the directory open (for example PowerPoint reviewing deck.pptx). */
 async function assertMovable(directory: string, project: string): Promise<void> {

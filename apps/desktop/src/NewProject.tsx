@@ -1,8 +1,9 @@
 import {useEffect, useMemo, useState} from 'react';
 import {FolderPlus, Sparkles, X} from 'lucide-react';
 import {bridgeRequest, isNative} from './bridge';
-import type {GenerationRequest} from '../../../packages/core/src/contracts.generated';
+import type {GenerationRequest,BobCharacterDefinition as CharacterDefinition,BobSpeechConfig as SpeechConfig} from '../../../packages/core/src/contracts.generated';
 import type {LibraryItem} from './types';
+import {NARRATIVE_TONE_OPTIONS, NEW_NARRATIVE_DEFAULTS, ORIGINAL_NARRATIVE_PACK, newProjectNarrativeRequest, originalNarrativeCast} from './narrative-request';
 
 export type GenerationLaunch = {projectId: string; path: string; sessionId: string; state: string; requestPath: string};
 type OutputFormat = GenerationRequest['formats'][number];
@@ -24,6 +25,7 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
   const [idEdited, setIdEdited] = useState(false);
   const [kind, setKind] = useState<GenerationRequest['kind']>('topic');
   const [audience, setAudience] = useState('Executive decision-makers');
+  const [audienceEdited, setAudienceEdited] = useState(false);
   const [brief, setBrief] = useState('');
   const [sourceText, setSourceText] = useState('');
   const [brandUrl, setBrandUrl] = useState('');
@@ -37,6 +39,18 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
   const [mode, setMode] = useState<'guided' | 'auto'>('auto');
   const [timeout, setRunTimeout] = useState<NonNullable<GenerationRequest['timeout']>>('1h');
   const [quickPass, setQuickPass] = useState(false);
+  const [adversarialBakeoff, setAdversarialBakeoff] = useState(false);
+  const [narrativeEnabled,setNarrativeEnabled]=useState(true);
+  const [narrativeTone,setNarrativeTone]=useState<NonNullable<NonNullable<GenerationRequest['narrativeVariants']>['tone']>>(NEW_NARRATIVE_DEFAULTS.tone);
+  const [narrativeDuration,setNarrativeDuration]=useState(NEW_NARRATIVE_DEFAULTS.durationTargetSeconds);
+  const [storyboardStyle,setStoryboardStyle]=useState<'cutout-office'|'evidence-board'>('cutout-office');
+  const [speechProvider,setSpeechProvider]=useState<SpeechConfig['provider']>('kokoro_onnx');
+  const [cast,setCast]=useState<CharacterDefinition[]>(originalNarrativeCast);
+  const [demoManifest,setDemoManifest]=useState('');const [sceneApprovalManifest,setSceneApprovalManifest]=useState('');
+  const [azureConsent,setAzureConsent]=useState(false);const [azureApprover,setAzureApprover]=useState('');
+  const [azureCredentialRef,setAzureCredentialRef]=useState('AZURE_SPEECH_KEY');const [azureBudget,setAzureBudget]=useState(1);
+  const [azureRegion,setAzureRegion]=useState('');const [azureUnitCost,setAzureUnitCost]=useState(0);
+  const [azureVoices,setAzureVoices]=useState<Record<string,string>>({narrator:'en-US-AriaNeural',rae:'en-US-JennyNeural',quinn:'en-US-GuyNeural'});
   const [precisionPreset, setPrecisionPreset] = useState<NonNullable<GenerationRequest['precisionPreset']>>('standard');
   const [proMode, setProMode] = useState(false);
   const [starting, setStarting] = useState(false);
@@ -75,7 +89,7 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
       brief: brief.trim(),
       ...(id ? {id} : {}), ...(name.trim() ? {name: name.trim()} : {}),
       ...(kind !== 'topic' ? {kind} : {}),
-      ...(audience !== 'Executive decision-makers' ? {audience} : {}),
+      ...(audienceEdited || audience !== 'Executive decision-makers' ? {audience} : {}),
       ...(sources.length ? {sources} : {}),
       ...(brand ? {brandUrl: brand} : {}),
       ...(distribution ? {distribution} : {}),
@@ -86,8 +100,24 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
       ...(mode !== 'auto' ? {mode} : {}),
       ...(timeout !== '1h' ? {timeout} : {}),
       ...(quickPass ? {quality: 'quick' as const} : {}),
+      ...(adversarialBakeoff && outputs.includes('remotion') ? {evaluation: 'adversarial-bakeoff' as const} : {}),
+      narrativeVariants:newProjectNarrativeRequest(narrativeEnabled?{enabled:true,
+        durationTargetSeconds:narrativeDuration,characterPackId:ORIGINAL_NARRATIVE_PACK,
+        tone:narrativeTone,storyboardStyle,cast,
+          speech:speechProvider==='azure-speech'?{provider:speechProvider,roleVoices:cast.map(character=>({speakerId:character.characterId,azureVoiceId:azureVoices[character.characterId]})),
+            azureConsent:{approved:true,textOnly:true,approvedBy:azureApprover.trim(),approvedAt:new Date().toISOString(),costBudgetUsd:azureBudget},credentialRef:azureCredentialRef.trim(),region:azureRegion.trim(),costPerMillionCharactersUsd:azureUnitCost,costRecordingRequired:true,voiceClone:false}
+            :{provider:speechProvider,roleVoices:cast.map(character=>({speakerId:character.characterId,voiceProfileId:character.voiceProfileId})),voiceClone:false}}:{enabled:false}),
       ...(precisionPreset !== 'standard' ? {precisionPreset} : {})
     };
+    if(narrativeEnabled){
+      if(!Number.isInteger(narrativeDuration)||narrativeDuration<10||narrativeDuration>900){setError('Choose a narrative duration from 10 to 900 seconds.');return;}
+      if(speechProvider==='azure-speech'&&(!azureConsent||!azureApprover.trim()||!/^[A-Z_][A-Z0-9_]{2,99}$/.test(azureCredentialRef.trim())||!azureRegion.trim()||!Number.isFinite(azureUnitCost)||azureUnitCost<=0||!Number.isFinite(azureBudget)||azureBudget<=0)){
+        setError('Azure Speech requires explicit text-only consent, an approver, a region, an environment-secret name, configured character pricing and a positive cost budget.');return;}
+      try{
+        if(demoManifest.trim()){const clips=JSON.parse(demoManifest);if(!Array.isArray(clips))throw new Error('Expected an array of authentic demo clips');request.narrativeVariants!.demoClips=clips;}
+        if(sceneApprovalManifest.trim()){const approvals=JSON.parse(sceneApprovalManifest);if(!Array.isArray(approvals))throw new Error('Expected an array of scene approvals');request.narrativeVariants!.sceneApprovals=approvals;}
+      }catch(cause){setError(`Check the narrative manifests: ${cause instanceof Error?cause.message:String(cause)}`);return;}
+    }
     setStarting(true);
     try {
       const launch = await bridgeRequest<GenerationLaunch>('project.generate', request);
@@ -101,6 +131,14 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
   return <div className="settings-backdrop"><form className={`new-project-dialog ${proMode ? '' : 'quick-project-dialog'}`} aria-label="New a2swe project" onSubmit={event => {event.preventDefault();void generate();}}>
     <header><div><span className="eyebrow">Prompt to production</span><h2><FolderPlus size={21}/> New project</h2></div><button type="button" className="icon-button" aria-label="Close new project" disabled={starting} onClick={onClose}><X size={18}/></button></header>
     <label className="quick-project-prompt">What would you like to create?<textarea autoFocus aria-label="Project brief" rows={5} maxLength={12000} value={brief} onChange={event => setBrief(event.target.value)} placeholder="Explain our product for engineering leaders... or paste a company, product or documentation URL." required/></label>
+    <label>Target audience<select aria-label="Target audience for scripts and presentations" value={audience} onChange={event => {setAudience(event.target.value);setAudienceEdited(true);}}>
+      <option value="Executive decision-makers">C-suite and executive decision-makers (EBC default)</option>
+      <option value="Technical leaders">Technical leaders</option><option value="Tenant owners">Tenant owners</option>
+      <option value="Technical leaders and tenant owners">Technical leaders and tenant owners</option><option value="General audience">General audience</option>
+      {!['Executive decision-makers', 'Technical leaders', 'Tenant owners', 'Technical leaders and tenant owners', 'General audience'].includes(audience) && <option value={audience}>{audience}</option>}
+    </select><small>Applies to video scripts, content and presentations. EBC means executive briefing context; specify technical audiences explicitly. You can adapt the same research later in the project Library.</small></label>
+    <label className="narrative-generation-toggle"><span><input type="checkbox" aria-label="Include character story and hybrid" checked={narrativeEnabled} disabled={starting} onChange={event=>setNarrativeEnabled(event.target.checked)}/> Include character story + hybrid</span>
+      <small>{narrativeEnabled?'Generate Classic A2SWE, Character Story, and Hybrid for review. Three treatments use the same evidence; all requested formats are produced for each.':'Generate the existing Classic A2SWE package. Character and Hybrid work will not be scheduled.'}</small></label>
     <p className="quick-project-summary"><strong>Your domain agent + {outputs.length === formats.length ? 'all presentation materials' : 'your selected materials'}.</strong> {formats.filter(format => outputs.includes(format.id)).map(format => format.name).join(', ')}. a2swe researches, builds, refines and verifies{mode === 'auto' ? ' automatically' : ' with tool approvals'}.</p>
     <div className="pro-mode-toggle">
       <fieldset className="generation-mode" aria-label="Generation mode">
@@ -111,7 +149,7 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
       <button type="button" className="secondary-button" aria-expanded={proMode} aria-controls="project-pro-settings" onClick={() => setProMode(value => !value)}>{proMode ? 'Hide Pro settings' : 'Pro mode'}</button>
     </div>
     <div id="project-pro-settings" className="new-project-columns" hidden={!proMode}><section>
-      <label>Audience<input aria-label="Project audience" maxLength={200} value={audience} onChange={event => setAudience(event.target.value)}/></label>
+      <label>Audience<input aria-label="Project audience" maxLength={200} value={audience} onChange={event => {setAudience(event.target.value);setAudienceEdited(true);}}/></label>
       <label>Project name (optional)<input aria-label="Project name" placeholder="From your prompt" maxLength={160} value={name} onChange={event => {
         setName(event.target.value);
         if (!idEdited) setId(event.target.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80));
@@ -131,12 +169,34 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
         {!profiles.length && <option value="">No voice profiles loaded</option>}
         {profiles.map(profile => <option key={profile.id} value={profile.id}>{profile.name ?? profile.title ?? profile.id}</option>)}
       </select></label><label>Speech speed<input aria-label="Speech speed" type="number" min={0.5} max={2} step={0.05} value={speed} onChange={event => setSpeed(Number(event.target.value))}/></label></div>
+      {narrativeEnabled&&<fieldset className="narrative-advanced"><legend>Character story + hybrid settings</legend>
+        <label>Narrative tone<select aria-label="Narrative tone" value={narrativeTone} onChange={event=>setNarrativeTone(event.target.value as typeof narrativeTone)}>{NARRATIVE_TONE_OPTIONS.map(tone=><option key={tone.id} value={tone.id}>{tone.label}</option>)}</select></label>
+        <div className="form-row"><label>Target duration (seconds)<input aria-label="Narrative duration" type="number" min={10} max={900} step={1} value={narrativeDuration} onChange={event=>setNarrativeDuration(Number(event.target.value))}/></label>
+          <label>Storyboard style<select aria-label="Narrative storyboard style" value={storyboardStyle} onChange={event=>setStoryboardStyle(event.target.value as typeof storyboardStyle)}><option value="cutout-office">Original workplace characters</option><option value="evidence-board">Evidence board</option></select></label></div>
+        <label>Character pack<select aria-label="Narrative character pack" value={ORIGINAL_NARRATIVE_PACK} disabled><option value={ORIGINAL_NARRATIVE_PACK}>Original office · Rae and Quinn</option></select><small>The supported original character pack keeps identity and wardrobe consistent.</small></label>
+        <p>Original cast: Rae and Quinn, with a narrator. Character identity and wardrobe stay consistent between scenes.</p>
+        {cast.map((character,index)=><div key={character.characterId} className="form-row"><label>{character.characterId} name<input aria-label={`${character.characterId} name`} maxLength={100} value={character.name} onChange={event=>setCast(current=>current.map((item,i)=>i===index?{...item,name:event.target.value}:item))}/></label>
+          <label>Wardrobe label<input aria-label={`${character.characterId} wardrobe label`} maxLength={100} value={character.wardrobeLabel} onChange={event=>setCast(current=>current.map((item,i)=>i===index?{...item,wardrobeLabel:event.target.value}:item))}/></label>
+          <label>Voice<select aria-label={`${character.characterId} voice`} value={character.voiceProfileId} onChange={event=>setCast(current=>current.map((item,i)=>i===index?{...item,voiceProfileId:event.target.value}:item))}>
+            {!profiles.some(profile=>profile.id===character.voiceProfileId)&&<option value={character.voiceProfileId}>{character.voiceProfileId}</option>}{profiles.map(profile=><option key={profile.id} value={profile.id}>{profile.name??profile.title??profile.id}</option>)}</select></label></div>)}
+        <label>Speech provider<select aria-label="Narrative speech provider" value={speechProvider} onChange={event=>setSpeechProvider(event.target.value as SpeechConfig['provider'])}><option value="kokoro_onnx">Kokoro ONNX · local</option><option value="kokoro">Kokoro PyTorch · local</option><option value="azure-speech">Azure Speech · explicit consent and budget</option></select></label>
+        {speechProvider==='azure-speech'&&<><label><span><input type="checkbox" checked={azureConsent} onChange={event=>setAzureConsent(event.target.checked)}/> I approve sending narration text only to Azure Speech. Record costs; use stock voices without voice cloning.</span></label>
+          <label>Consent approver<input value={azureApprover} maxLength={160} onChange={event=>setAzureApprover(event.target.value)}/></label><div className="form-row"><label>Secret reference (no key value)<input value={azureCredentialRef} maxLength={200} onChange={event=>setAzureCredentialRef(event.target.value)}/></label><label>Cost budget (USD)<input type="number" min={.01} step={.01} value={azureBudget} onChange={event=>setAzureBudget(Number(event.target.value))}/></label></div>
+          <div className="form-row"><label>Azure region<input value={azureRegion} maxLength={100} onChange={event=>setAzureRegion(event.target.value)}/></label><label>Configured USD per million characters<input type="number" min={.01} step={.01} value={azureUnitCost} onChange={event=>setAzureUnitCost(Number(event.target.value))}/></label></div>
+          {cast.map(character=><label key={character.characterId}>{character.name} Azure stock voice<input value={azureVoices[character.characterId]??''} onChange={event=>setAzureVoices(current=>({...current,[character.characterId]:event.target.value}))}/></label>)}</>}
+        <label>Authentic demo clip manifest (optional JSON)<textarea aria-label="Authentic demo sources" rows={3} value={demoManifest} onChange={event=>setDemoManifest(event.target.value)} placeholder="Original source clips, hashes, in/out frames and evidence references"/></label>
+        <small>Use approved source footage with traceable timestamps. With no source clip, the narrative uses a disclosed illustration and never invents product behavior.</small>
+        <label>Scene approval manifest (optional JSON)<textarea aria-label="Narrative scene approvals" rows={2} value={sceneApprovalManifest} onChange={event=>setSceneApprovalManifest(event.target.value)} placeholder="Scene IDs and review, approved or rejected status"/></label>
+        <small>Generation continues without blocking editorial prompts. Review, annotate and approve each variant or scene in Narrative review before promotion.</small>
+      </fieldset>}
       <div className="form-row"><label>Run time limit<select aria-label="Run time limit" value={timeout} onChange={event => setRunTimeout(event.target.value as NonNullable<GenerationRequest['timeout']>)}>
         {[['5m', '5 minutes'], ['10m', '10 minutes'], ['15m', '15 minutes'], ['30m', '30 minutes'], ['1h', '1 hour (full run)']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}
       </select></label><label>Review precision<select aria-label="Review precision" value={precisionPreset} onChange={event => setPrecisionPreset(event.target.value as NonNullable<GenerationRequest['precisionPreset']>)}>
         {[['draft', 'Draft: 2 rounds'], ['standard', 'Standard: 4 rounds'], ['high', 'High: 6 rounds'], ['maximum', 'Maximum: 8 rounds']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}
       </select></label></div>
       <label><input type="checkbox" aria-label="Quick pass" checked={quickPass} onChange={event => setQuickPass(event.target.checked)}/> Quick pass: full pipeline and gates, lighter 15 fps video, same audio</label>
+      <label><input type="checkbox" aria-label="Adversarial video bakeoff" checked={adversarialBakeoff} disabled={!outputs.includes('remotion')} onChange={event => setAdversarialBakeoff(event.target.checked)}/> Adversarial video bakeoff</label>
+      <p>Compare three original videos with different stories, delivery and authored visuals. Keep the first as a rejected baseline and release a verified winner within the run time limit.</p>
       <fieldset><legend>Generate outputs</legend><div className="output-options">{formats.map(format => <label key={format.id}><input type="checkbox" checked={outputs.includes(format.id)} onChange={event => setOutputs(current => event.target.checked ? [...current, format.id] : current.filter(value => value !== format.id))}/>{format.name}</label>)}</div></fieldset>
     </section><section>
       <h3>Attach library context <span className="count">{paths.length}</span></h3><p>Choose skills, agents, product documents, or reusable assets. The agent retrieves selected material as needed.</p>

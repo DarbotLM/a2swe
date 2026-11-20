@@ -9,6 +9,7 @@ import type { AdapterAssetEmbed, AdapterFile, AdapterVisualImage } from './adapt
 import { readRasterFile, verifyAssetBundle } from './assets.ts';
 import { renderEncodedMp4, renderVisualStills, verifyEncodedMp4, visualStem } from './media-remotion.ts';
 import { applyRenderProfile, projectGenerationProfile } from './generation-profile.ts';
+import { materializeAudienceViews } from './audience-perspective.ts';
 
 function styleDigest(spec: RenderSpec): string {
   return digest(spec.theme);
@@ -181,7 +182,7 @@ function assetInventory(content: ContentIR, embeds: AdapterAssetEmbed[], stills:
 
 
 export async function writeRelease(directory: string, contentInput: unknown, renderInput: unknown, approvalInput: unknown,
-  domainInput: unknown, assetBundlesDirectory?: string): Promise<FormatParityManifest> {
+  domainInput: unknown, assetBundlesDirectory?: string, projectDirectory = path.dirname(path.resolve(directory))): Promise<FormatParityManifest> {
   const { content, domain } = validateContentAgainstDomain(contentInput, domainInput);
   const renderSpec = validate('RenderSpec', renderInput);
   const approval = validate('ApprovalManifest', approvalInput);
@@ -230,6 +231,8 @@ export async function writeRelease(directory: string, contentInput: unknown, ren
     await writeJson(path.join(root, 'release-plan.json'), plan);
     await writeJson(path.join(root, 'asset-inventory.json'), inventory);
     await writeJson(path.join(root, 'parity-manifest.json'), parity);
+    // Audience views are derived sidecars: switching a lens never changes canonical content or release parity.
+    await materializeAudienceViews(projectDirectory, undefined, { content, outputRoot: path.join(root, 'outputs'), theme: renderSpec.theme });
     if (existsSync(path.join(path.dirname(root), 'canonical', 'domain-pack.json'))) {
       await indexProjectQc(path.dirname(root));
     }

@@ -16,14 +16,6 @@ function timeLabel(seconds: number) {
   return `${Math.floor(seconds / 60)}:${(seconds % 60).toFixed(1).padStart(4, '0')}`;
 }
 
-function mediaTitle(item: ReviewListItem) {
-  if (item.kind !== 'video') return item.title;
-  const revision = /-(\d{4})-(\d+)(?=-|\.)/.exec(item.title);
-  if (!revision) return item.title;
-  const edition = /editorial/i.test(item.title) ? 'Editorial' : /studio/i.test(item.title) ? 'Studio' : 'Original';
-  return `Revision ${revision[2]} · ${edition}`;
-}
-
 function useProjectMedia(active: boolean, projectId: string, reportError: (error: unknown) => void) {
   const [items, setItems] = useState<ReviewListItem[]>();
   const pending = useRef(false);
@@ -107,7 +99,7 @@ export function StudioWorkspace({active, projectId, onActivate, reportError}: {
       : scope === 'project' && chosenVideo
         ? <><div className="review-toolbar"><label htmlFor="studio-video">Project video</label>
             <select id="studio-video" value={chosenVideo} onChange={event => setVideoPath(event.target.value)}>
-              {videos.map(item => <option key={item.id} value={item.path}>{mediaTitle(item)}</option>)}
+              {videos.map(item => <option key={item.id} value={item.path}>{item.title}</option>)}
             </select></div>
           <div className="media-stage">{active && preview?.media?.path === chosenVideo &&
             <video aria-label="Project video preview" controls playsInline preload="metadata" src={preview.media.url}/>}</div>
@@ -235,7 +227,8 @@ export function MediaWorkspace({active, projectId, onActivate, reportError}: {
     </div>
     <div className="media-review-layout"><aside className="media-output-list">
       {displayed.map(item => <button key={item.id} title={item.path} className={review?.media?.path === item.path ? 'selected' : ''} disabled={busy} onClick={() => void open(item)}>
-        <strong>{mediaTitle(item)}</strong>
+        <strong>{item.title}</strong>
+        {item.tags?.length ? <span>{item.tags.join(' · ')}</span> : null}
         <span>{item.byteSize ? `${(item.byteSize / 1e6).toFixed(1)} MB` : item.kind}{item.hasSubtitles && ' · Captions'}</span>
       </button>)}
       {!displayed.length && <p>{items ? 'No matching media yet. New renders appear here automatically.' : 'Loading project media…'}</p>}

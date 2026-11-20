@@ -20,6 +20,7 @@ use std::{
     time::Duration,
 };
 use tauri::{Emitter, Manager, RunEvent, State};
+mod workspace;
 
 const BRIDGE_TIMEOUT: Duration = Duration::from_secs(45);
 const ALLOWED_METHODS: &[&str] = &[
@@ -29,7 +30,14 @@ const ALLOWED_METHODS: &[&str] = &[
     "projects",
     "project.generate",
     "project.generation.status",
+    "project.audience.get",
+    "project.audience.set",
+    "narrative.review",
+    "narrative.decide",
+    "narrative.produce",
     "library",
+    "library.project",
+    "library.open",
     "knowledge.search",
     "agent.start",
     "agent.send",
@@ -102,10 +110,12 @@ impl BridgeManager {
         if inner.child.is_some() {
             return Ok(());
         }
-        let node = inner
-            .node_path
-            .clone()
-            .or_else(|| std::env::var_os("A2SWE_NODE").map(PathBuf::from))
+        if workspace::verified_workspace(&inner.workspace).is_none() {
+            return Err("No valid a2swe workspace is configured. Run scripts/toolbox.ps1 -Step Workspace in the extracted source checkout, set A2SWE_WORKSPACE, or choose the checkout in Workspace settings.".to_string());
+        }
+        let node = std::env::var_os("A2SWE_NODE")
+            .map(PathBuf::from)
+            .or_else(|| inner.node_path.clone())
             .unwrap_or_else(|| PathBuf::from("node"));
         let script = inner
             .workspace
@@ -248,6 +258,8 @@ impl BridgeManager {
         }
         let timeout = if method == "tools.call" {
             Duration::from_secs(2100)
+        } else if method == "narrative.produce" {
+            Duration::from_secs(2100)
         } else if method == "project.generate" {
             Duration::from_secs(600)
         } else if method == "review.studio" {
@@ -346,11 +358,24 @@ fn handle_bridge_line(shared: &Arc<Mutex<BridgeInner>>, app: &tauri::AppHandle, 
     }
 }
 
-fn default_workspace() -> PathBuf {
-    if let Some(value) = std::env::var_os("A2SWE_WORKSPACE") {
-        return PathBuf::from(value);
+fn registered_workspace() -> Option<AppSettings> {
+    let path = PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join("a2swe/workspace.json");
+    let value: Value = serde_json::from_slice(&fs::read(path).ok()?).ok()?;
+    if value.get("schemaVersion")?.as_str()? != "1.0.0" {
+        return None;
     }
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..")
+    let mut settings: AppSettings = serde_json::from_value(value).ok()?;
+    settings.workspace = portable_path(workspace::verified_workspace(std::path::Path::new(
+        &settings.workspace,
+    ))?)
+    .display()
+    .to_string();
+    settings.node_path = settings.node_path.and_then(|node| {
+        let node = PathBuf::from(node).canonicalize().ok()?;
+        node.is_file()
+            .then(|| portable_path(node).display().to_string())
+    });
+    Some(settings)
 }
 
 fn portable_path(path: PathBuf) -> PathBuf {
@@ -377,20 +402,69 @@ fn settings_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
 }
 
 fn load_settings(app: &tauri::AppHandle) -> Result<AppSettings, String> {
-    let path = settings_path(app)?;
-    if path.is_file() {
-        let contents = fs::read_to_string(&path).map_err(|error| error.to_string())?;
-        return serde_json::from_str::<AppSettings>(&contents)
-            .map_err(|error| format!("Invalid desktop settings at {}: {error}", path.display()));
+    // Explicit process configuration wins over saved settings and toolbox discovery.
+    if let Some(value) = std::env::var_os("A2SWE_WORKSPACE").filter(|value| !value.is_empty()) {
+        let selected = PathBuf::from(value);
+        let selected = selected.canonicalize().unwrap_or(selected);
+        return Ok(AppSettings {
+            workspace: portable_path(selected).display().to_string(),
+            node_path: std::env::var_os("A2SWE_NODE")
+                .map(|node| PathBuf::from(node).display().to_string()),
+        });
     }
-    let workspace = portable_path(
-        default_workspace()
-            .canonicalize()
-            .unwrap_or_else(|_| default_workspace()),
+    let path = settings_path(app)?;
+    let saved = if path.is_file() {
+        let contents = fs::read_to_string(&path).map_err(|error| error.to_string())?;
+        Some(
+            serde_json::from_str::<AppSettings>(&contents).map_err(|error| {
+                format!("Invalid desktop settings at {}: {error}", path.display())
+            })?,
+        )
+    } else {
+        None
+    };
+    if let Some(mut settings) = saved.clone() {
+        if let Some(root) = workspace::verified_workspace(std::path::Path::new(&settings.workspace))
+        {
+            settings.workspace = portable_path(root).display().to_string();
+            return Ok(settings);
+        }
+    }
+    let registered = registered_workspace();
+    let mut locations = Vec::new();
+    if let Ok(current) = std::env::current_dir() {
+        locations.push(current);
+    }
+    if let Ok(executable) = std::env::current_exe() {
+        if let Some(parent) = executable.parent() {
+            locations.push(parent.to_path_buf());
+        }
+    }
+    #[cfg(debug_assertions)]
+    let developer = Some(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../.."));
+    #[cfg(not(debug_assertions))]
+    let developer: Option<PathBuf> = None;
+    let discovered = workspace::discover_workspace(
+        registered
+            .as_ref()
+            .map(|settings| std::path::Path::new(&settings.workspace)),
+        &locations,
+        developer.as_deref(),
     );
+    if let Some(root) = discovered {
+        let node_path = registered.and_then(|settings| settings.node_path);
+        return Ok(AppSettings {
+            workspace: portable_path(root).display().to_string(),
+            node_path,
+        });
+    }
     Ok(AppSettings {
-        workspace: workspace.display().to_string(),
-        node_path: None,
+        // Keep the shell usable so an unconfigured installation can open Settings.
+        workspace: saved
+            .as_ref()
+            .map(|settings| settings.workspace.clone())
+            .unwrap_or_default(),
+        node_path: saved.and_then(|settings| settings.node_path),
     })
 }
 
@@ -400,14 +474,8 @@ fn validate_settings(settings: &AppSettings) -> Result<AppSettings, String> {
             .canonicalize()
             .map_err(|error| format!("Workspace is not accessible: {error}"))?,
     );
-    if !workspace.is_dir() {
-        return Err("Workspace must be a directory".to_string());
-    }
-    if !workspace
-        .join("library/integrations/copilot/desktop.ts")
-        .is_file()
-    {
-        return Err("Select an a2swe checkout containing its Copilot desktop bridge".to_string());
+    if workspace::verified_workspace(&workspace).is_none() {
+        return Err("Select an a2swe checkout or extracted framework distribution containing its core, desktop bridge, contracts and toolbox".to_string());
     }
     let node_path = match settings
         .node_path

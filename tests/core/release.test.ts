@@ -10,6 +10,7 @@ import { digest, sha256, windowStart } from '../../packages/core/src/canonical.t
 import { renderFiles } from '../../packages/core/src/adapters.ts';
 import { createAsset, writeAssetBundle } from '../../packages/core/src/assets.ts';
 import { createReleasePlan, verifyRelease, writeRelease } from '../../packages/core/src/release.ts';
+import { verifyEncodedMp4 } from '../../packages/core/src/media-remotion.ts';
 import { validate } from '../../packages/core/src/contracts.ts';
 
 const cli = fileURLToPath(new URL('../../packages/core/src/cli.ts', import.meta.url));
@@ -182,6 +183,23 @@ async function releaseFixture(root: string) {
     ({ ...value, assetDigest: asset.record.artifact.digest })) };
   return { item, spec, grants, bundles };
 }
+
+test('Windows can launch the packaged media verifier from a deeply nested project', { skip: process.platform !== 'win32' }, () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), 'a2swe-long-qc-'));
+  try {
+    const release = path.join(root, 'revision-'.repeat(18), 'treatment-'.repeat(12));
+    const media = path.join(release, 'outputs', 'remotion');
+    mkdirSync(path.join(media, 'scripts'), { recursive: true });
+    writeFileSync(path.join(media, 'expected.txt'), 'verified');
+    writeFileSync(path.join(media, 'scripts', 'verify-mp4.mjs'),
+      "import {readFileSync,writeFileSync} from 'node:fs';\nwriteFileSync('checked.txt', readFileSync('expected.txt'));\n");
+    assert.ok(media.length > 260);
+    verifyEncodedMp4(release);
+    assert.equal(readFileSync(path.join(media, 'checked.txt'), 'utf8'), 'verified');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
 
 test('ContentIR and RenderSpec contracts reject dangling references and digest drift', () => {
   assert.equal(validate('ContentIR', content()).contentId, 'release-fixture');
@@ -366,6 +384,29 @@ test('document and deck adapters embed supplied PNG assets and report missing as
   assert.match(pdf, /\/FlateDecode/);
 });
 
+test('opted-in narrative documents contain portable movie relationships, editable timed shot notes and evidence appendix',()=>{
+  const item=content(),spec={...renderSpec(digest(item)),formats:['pptx','docx','pdf']};
+  const baseline=renderFiles(item,spec),explicitDefault=renderFiles(item,spec,{narrativeAppendix:undefined});
+  assert.deepEqual(explicitDefault.map(f=>f.bytes),baseline.map(f=>f.bytes));
+  const temporary=mkdtempSync(path.join(os.tmpdir(),'a2swe-movie-links-'));
+  try{
+    for(const variant of ['character','hybrid']){
+      const movieHref=`../mp4/${variant}.mp4`,root=path.join(temporary,variant);mkdirSync(path.join(root,'pptx'),{recursive:true});mkdirSync(path.join(root,'mp4'));const movie=Buffer.from('portable movie fixture');writeFileSync(path.join(root,'mp4',`${variant}.mp4`),movie);
+      const files=renderFiles(item,spec,{narrativeAppendix:{treatment:variant,movieHref,disclosures:['Original synthetic cast; illustrated scenario.'],scenes:[{sectionId:'section-1',sceneId:'scene-one',shotType:'evidence',startSeconds:0,endSeconds:4,speakerIds:['rae'],evidenceIds:['ev-1'],sourceReference:'Original source receipt hash',disclosure:'Illustrated scenario'}]}});
+      const deck=files.find(f=>f.format==='pptx')!,entries=zipEntries(deck.bytes),slide=entries.get('ppt/slides/slide1.xml')!,relationships=entries.get('ppt/slides/_rels/slide1.xml.rels')!;
+      assert.match(slide,/<a:hlinkClick r:id="rIdNarrativeMovie"/);assert.match(slide,/Watch narrated film/);
+      const relation=relationships.match(/<Relationship Id="rIdNarrativeMovie"[^>]*Target="([^"]+)"[^>]*TargetMode="External"/);assert.ok(relation);assert.equal(relation[1],movieHref);
+      const packagedDeck=path.join(root,'pptx','deck.pptx');writeFileSync(packagedDeck,deck.bytes);
+      // OPC External relative references resolve against the package location, not ppt/slides inside the ZIP.
+      assert.deepEqual(readFileSync(new URL(relation[1],new URL('file:///'+packagedDeck.replaceAll('\\','/')))),movie);
+      const notes=entries.get('ppt/notesSlides/notesSlide2.xml')!;assert.match(notes,/Scene scene-one; shot evidence;/);assert.match(notes,/speakers: rae; evidence: ev-1/);assert.match(notes,/https:\/\/example.com\/source/);
+      const word=zipEntries(files.find(f=>f.format==='docx')!.bytes);assert.match(word.get('word/document.xml')!,/Narrative and storyboard appendix/);assert.match(word.get('word/document.xml')!,/Scene scene-one; shot evidence/);assert.match(word.get('word/_rels/document.xml.rels')!,/rIdNarrativeMovie[^>]+TargetMode="External"/);
+      const pdf=files.find(f=>f.format==='pdf')!.bytes.toString('binary');assert.match(pdf,/Narrative and storyboard appendix/);assert.match(pdf,/source receipt hash/);assert.match(pdf,/example.com\/source/);
+    }
+    assert.throws(()=>renderFiles(item,spec,{narrativeAppendix:{treatment:'bad',movieHref:'https://example.com/film.mp4',scenes:[]}}),/portable_sibling/);
+  }finally{rmSync(temporary,{recursive:true,force:true});}
+});
+
 test('standalone PNG and JPEG adapters render deterministic 1080p raster releases', () => {
   const item = content();
   const spec = { ...renderSpec(digest(item)), formats: ['png', 'jpeg'] };
@@ -469,6 +510,12 @@ test('release fails closed on rejected assets and unready domains, then verifies
     assert.equal(existsSync(root), false);
     const parity = await writeRelease(root, item, spec, grants, domainPack, bundles);
     assert.equal(parity.releaseDigest, plan.releaseDigest);
+    const audienceRoot = path.join(root, 'outputs', 'audience', 'technical-leader');
+    assert.equal(existsSync(path.join(audienceRoot, 'present.html')), true);
+    const audienceCard = JSON.parse(readFileSync(path.join(audienceRoot, 'agentcard.json'), 'utf8'));
+    assert.equal(audienceCard.provenance.contentDigest, plan.contentDigest);
+    assert.deepEqual(audienceCard.claims, item.claims);
+    assert.equal(parity.outputs.some(output => output.path.startsWith('outputs/audience/')), false);
     assert.equal((await verifyRelease(root)).outputs.length, parity.outputs.length);
     writeFileSync(path.join(root, 'asset-inputs', 'diagram-1.png'), 'tampered');
     await assert.rejects(() => verifyRelease(root), /asset_input_mismatch/);

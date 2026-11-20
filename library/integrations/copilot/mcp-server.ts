@@ -1,10 +1,13 @@
 import { parseArgs } from 'node:util';
+import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import { mediaReviewClientFromEnv } from './media-review.ts';
+import { ProjectLibraryService } from './project-library.ts';
+import { createProjectOutputCard, projectCardSchema } from '../../../packages/core/src/project-output-card.ts';
 import type { ReviewState } from './media-review.types.ts';
 import { readActiveBurnDown } from './run-governor.ts';
 import {
@@ -44,6 +47,21 @@ function asObject(value: unknown): JsonObject {
 export async function createA2sweMcpServer(workspace: string) {
   const server = new McpServer({ name: 'a2swe-core', version: '0.5.0' });
   const mediaReview = mediaReviewClientFromEnv();
+  server.registerResource('project-output-card-schema', projectCardSchema, {
+    title: 'Project output live tile schema', mimeType: 'application/schema+json'
+  }, async () => ({contents: [{
+    uri: projectCardSchema, mimeType: 'application/schema+json',
+    text: await readFile(new URL('../../../packages/core/schemas/project-output-card.schema.json', import.meta.url), 'utf8')
+  }]}));
+  server.registerTool('a2swe.project_cards', {
+    title: 'Read project output cards',
+    description: 'Read current file references, both tile faces, supported viewer actions and refresh metadata for one project.',
+    inputSchema: z.object({projectId: z.string().min(1)}), annotations: READ_ONLY_TOOL
+  }, async ({projectId}) => {
+    if (!(await discoverProjects(workspace)).projects.some(project => project.id === projectId)) throw new Error('unknown_project');
+    const {items} = await new ProjectLibraryService(workspace).list(projectId, '');
+    return jsonContent({projectId, cards: items.map(item => createProjectOutputCard({...item, projectId}))});
+  });
   for (const resource of await discoverLibraryResources(workspace)) {
     server.registerResource(`library.${resource.kind}.${resource.id}`, resource.uri, {
       title: resource.title,

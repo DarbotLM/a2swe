@@ -27,6 +27,10 @@ domain SWE agent and all eight presentation formats, including narrated video.
 Expand **Pro mode** only to customize sources, the brand site, library context,
 voice, speed, formats, naming, or guided tool approvals. Resolved defaults are
 persisted in the project's generation specification.
+New projects can also generate Character Story and Hybrid editions in parallel
+with Classic. The independent Avatar workflow accepts an authored film job.
+See [Avatar and Bob production workflows](docs/content/pipeline/narrative-production.md)
+for the project schemas, CLI commands and output locations.
 Executive decision-makers are the default audience: lead with the decision,
 why it matters, supported impact, risks, and next actions. Pro mode can override
 the audience. Customer and market research must distinguish verified sources,
@@ -79,6 +83,10 @@ core MP4 adapter installs into each release workspace. Projects do not carry
 their own copy.
 
 ## Install
+
+For an extracted framework source archive, start with
+[Source distribution setup](docs/source-distribution.md). It explains workspace
+registration, relocation and the external runtime/model requirements.
 
 Use Node.js 24 and the toolbox-managed Python 3.15 renderer.
 
