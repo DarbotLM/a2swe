@@ -75,8 +75,10 @@ export async function readNativeProductionRuns(
     return JSON.parse(await readFile(file, "utf8"));
   };
   let currentDigest: string | undefined;
+  let currentDomainDigest: string | undefined;
   try {
     currentDigest = digest(await json("canonical/content-ir.json"));
+    currentDomainDigest = digest(await json("canonical/domain-pack.json"));
   } catch {
     /* Historical native review remains visible. */
   }
@@ -202,7 +204,9 @@ export async function readNativeProductionRuns(
           typeof content.title === "string"
             ? content.title
             : "Native canonical production",
-        current: manifest.contentDigest === currentDigest,
+        current:
+          manifest.contentDigest === currentDigest &&
+          manifest.domainDigest === currentDomainDigest,
         files,
         pages,
         captions,

@@ -22,8 +22,11 @@ pub struct AgentProcess {
     pending: ReplyMap,
 }
 
-fn executable() -> PathBuf {
-    if let Some(path) = std::env::var_os("A2SWE_COPILOT_EXE") {
+pub(crate) fn executable() -> PathBuf {
+    if let Some(path) = ["A2SWE_COPILOT_EXE", "A2SWE_COPILOT_CLI", "COPILOT_CLI_PATH"]
+        .iter()
+        .find_map(|name| std::env::var_os(name))
+    {
         return path.into();
     }
     if let Some(dir) = std::env::var_os("LOCALAPPDATA") {

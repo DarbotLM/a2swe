@@ -108,15 +108,20 @@ function Console() {
   const activateStudio = useCallback(() => setActiveTab('studio'), []);
   const activateReview = useCallback(() => setActiveTab('review'), []);
   async function refresh() {
-    const [nextStatus, nextProjects, nextLibrary, toolCatalog] = await Promise.all([
-      bridgeRequest<RuntimeStatus>('status'), bridgeRequest<{projects: Project[]}>('projects'),
-      bridgeRequest<LibraryData>('library'), bridgeRequest<{tools: Tool[]}>('tools.list')
+    const results = await Promise.allSettled([
+      bridgeRequest<RuntimeStatus>('status').then(setStatus),
+      bridgeRequest<{projects: Project[]}>('projects').then(({projects}) => {
+        setProjects(projects);
+        setSelectedProject(current => current || projects[0]?.id || '');
+      }),
+      bridgeRequest<LibraryData>('library').then(data => {
+        setLibrary([...data.assets, ...data.documents, ...data.skills, ...data.agents, ...data.plugins, ...data.profiles]);
+        setProfiles(data.profiles);
+      }),
+      bridgeRequest<{tools: Tool[]}>('tools.list').then(({tools}) => setTools(tools))
     ]);
-    setStatus(nextStatus); setProjects(nextProjects.projects);
-    setSelectedProject(current => current || nextProjects.projects[0]?.id || '');
-    setLibrary([...nextLibrary.assets, ...nextLibrary.documents, ...nextLibrary.skills, ...nextLibrary.agents, ...nextLibrary.plugins, ...nextLibrary.profiles]);
-    setProfiles(nextLibrary.profiles);
-    setTools(toolCatalog.tools);
+    const errors = results.flatMap(result => result.status === 'rejected' ? [String(result.reason)] : []);
+    if (errors.length) agent.reportError([...new Set(errors)].join('\n'));
   }
   useEffect(() => {
     if (!isNative) { agent.reportError('Native bridge unavailable. Launch the Tauri app to operate a2swe.'); return; }
@@ -129,6 +134,7 @@ function Console() {
     const release = listen<{projectId?:string; tab:string}>('a2swe-navigation', ({payload}) => {
       if (!active) return;
       setNewProjectOpen(false);
+      setRemoteDraft(undefined);
       if (payload.projectId) setSelectedProject(payload.projectId);
       setActiveTab(payload.tab);
     });
@@ -253,7 +259,7 @@ function Console() {
       </section><aside className="activity-panel panel" hidden={['studio', 'review', 'library','narrative','wiki'].includes(activeTab)}><div className="activity-header"><Wrench size={15}/><h2>Tool activity</h2></div><Requests agent={scopedAgent}/>{scopedAgent.activities.map(activity =>
         <div key={activity.id} className="activity-item"><strong>{activity.name}</strong><span>{activity.status}</span>{activity.details && <details><summary>Details</summary><pre>{activity.details}</pre></details>}</div>)}</aside></div>
     </main></div>
-    {newProjectOpen && <NewProject key={remoteDraft?.draftId ?? 'manual'} draft={remoteDraft} library={library} profiles={profiles} selected={projectContext} busyAgent={agent.state === 'running' || agent.generation?.state === 'running'}
+    {newProjectOpen && <NewProject key={remoteDraft?.draftId ?? 'manual'} draft={remoteDraft} capabilities={status?.capabilities} library={library} profiles={profiles} selected={projectContext} busyAgent={!status?.capabilities?.parallelJobs && (agent.state === 'running' || agent.generation?.state === 'running')}
       reportError={agent.reportError} onClose={() => {setNewProjectOpen(false);setRemoteDraft(undefined);}} onLaunched={async (launch, mode) => {
         agent.setError(undefined);
         setSelectedProject(launch.projectId);setPermissionMode(mode === 'auto' ? 'auto' : 'ask');setActiveTab('chat');setProjectContext([]);

@@ -22,6 +22,8 @@ use std::{
 use tauri::{Emitter, Manager, RunEvent, State};
 mod agent_process;
 mod native_catalog;
+mod native_media;
+mod native_session;
 mod native_workspace;
 mod protocol;
 mod workspace;
@@ -89,6 +91,7 @@ struct BridgeInner {
     workspace: PathBuf,
     node_path: Option<PathBuf>,
     generation: u64,
+    native_only: Option<bool>,
 }
 
 #[derive(Clone, Debug)]
@@ -107,15 +110,24 @@ impl DesktopEvents {
         Ok(())
     }
 }
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 struct BridgeManager {
     inner: Arc<Mutex<BridgeInner>>,
+    media: Arc<Mutex<Option<Arc<native_media::NativeMedia>>>>,
     app: DesktopEvents,
+    native: native_session::NativeSession,
 }
 
 impl BridgeManager {
     fn new(app: Option<tauri::AppHandle>, settings: &AppSettings) -> Self {
+        let events = DesktopEvents {
+            window: app,
+            events: tokio::sync::broadcast::channel(256).0,
+            view: Arc::new(Mutex::new(Value::Null)),
+            form: Arc::default(),
+        };
         Self {
+            media: Arc::default(),
             inner: Arc::new(Mutex::new(BridgeInner {
                 child: None,
                 stdin: None,
@@ -124,17 +136,17 @@ impl BridgeManager {
                 workspace: PathBuf::from(&settings.workspace),
                 node_path: settings.node_path.as_ref().map(PathBuf::from),
                 generation: 0,
+                native_only: None,
             })),
-            app: DesktopEvents {
-                window: app,
-                events: tokio::sync::broadcast::channel(256).0,
-                view: Arc::new(Mutex::new(Value::Null)),
-                form: Arc::default(),
-            },
+            native: native_session::NativeSession::new(events.clone()),
+            app: events,
         }
     }
 
     fn start(&self) -> Result<(), String> {
+        if self.native_only() {
+            return Ok(());
+        }
         let mut inner = self.inner.lock().map_err(|_| "bridge state poisoned")?;
         if inner.child.is_some() {
             return Ok(());
@@ -240,16 +252,26 @@ impl BridgeManager {
     }
 
     fn restart(&self, settings: &AppSettings) -> Result<(), String> {
+        if let Some(media) = self
+            .media
+            .lock()
+            .map_err(|_| "Native media state unavailable")?
+            .clone()
+        {
+            media.relocate(PathBuf::from(&settings.workspace))?;
+        }
         self.shutdown();
         {
             let mut inner = self.inner.lock().map_err(|_| "bridge state poisoned")?;
             inner.workspace = PathBuf::from(&settings.workspace);
             inner.node_path = settings.node_path.as_ref().map(PathBuf::from);
+            inner.native_only = None;
         }
         self.start()
     }
 
     fn request(&self, method: &str, params: Value) -> Result<Value, String> {
+        let params = if params.is_null() { json!({}) } else { params };
         if method == "tools.list" {
             return Ok(native_catalog::catalog());
         }
@@ -367,6 +389,29 @@ impl BridgeManager {
         if let Some(result) = native_workspace::dispatch(&root, method, &params) {
             return result;
         }
+        if self.native_only() {
+            if let Some(result) = self.native.request(&root, method, params.clone()) {
+                let mut value=result?;
+                if matches!(method,"context"|"context.refresh") {
+                    let service=self.media.lock().map_err(|_|"Native media state unavailable")?.clone().ok_or("Native framework library is initializing")?;
+                    value["library"]=service.dispatch("library",&json!({})).ok_or("Native library method unavailable")??;
+                }
+                return Ok(value);
+            }
+            let service = self
+                .media
+                .lock()
+                .map_err(|_| "Native media state unavailable")?
+                .clone();
+            if let Some(service) = service {
+                if let Some(result) = service.dispatch(method, &params) {
+                    for event in service.drain_events() {
+                        self.app.emit("a2swe-bridge-event", event)?;
+                    }
+                    return result;
+                }
+            }
+        }
         if method == "tools.call" {
             if let Some(name) = params["name"].as_str().filter(|n| n.starts_with("native.")) {
                 if let Some(result) = native_workspace::dispatch(&root, name, &params["arguments"])
@@ -377,6 +422,9 @@ impl BridgeManager {
         }
         if !ALLOWED_METHODS.contains(&method) {
             return Err(format!("Bridge method is not allowed: {method}"));
+        }
+        if self.native_only() {
+            return Err(format!("The native backend does not yet support {method}. Supported native capabilities are listed in status."));
         }
         self.start()?;
         let id = {
@@ -444,7 +492,65 @@ impl BridgeManager {
             .map_err(|_| "bridge state poisoned".to_string())
     }
 
+    fn native_only(&self) -> bool {
+        if std::env::var("A2SWE_NATIVE_ONLY").is_ok_and(|v| v == "1" || v == "true") {
+            return true;
+        }
+        let mut inner = match self.inner.lock() {
+            Ok(v) => v,
+            Err(_) => return true,
+        };
+        if let Some(value) = inner.native_only {
+            return value;
+        }
+        let node = std::env::var_os("A2SWE_NODE")
+            .map(PathBuf::from)
+            .or_else(|| inner.node_path.clone())
+            .unwrap_or_else(|| PathBuf::from("node"));
+        let mut command = Command::new(node);
+        command
+            .arg("--version")
+            .stdout(Stdio::piped())
+            .stderr(Stdio::null());
+        #[cfg(windows)]
+        command.creation_flags(0x08000000);
+        let available = match command.spawn() {
+            Ok(mut child) => {
+                let began = std::time::Instant::now();
+                loop {
+                    match child.try_wait() {
+                        Ok(Some(status)) => {
+                            let mut version = String::new();
+                            if let Some(mut out) = child.stdout.take() {
+                                use std::io::Read;
+                                let _ = out.read_to_string(&mut version);
+                            }
+                            break status.success()
+                                && version
+                                    .trim()
+                                    .strip_prefix('v')
+                                    .and_then(|v| v.split('.').next())
+                                    .is_some_and(|v| v == "26");
+                        }
+                        Ok(None) if began.elapsed() < Duration::from_secs(3) => {
+                            thread::sleep(Duration::from_millis(25))
+                        }
+                        _ => {
+                            let _ = child.kill();
+                            let _ = child.wait();
+                            break false;
+                        }
+                    }
+                }
+            }
+            Err(_) => false,
+        };
+        inner.native_only = Some(!available);
+        !available
+    }
+
     fn shutdown(&self) {
+        self.native.shutdown();
         if let Ok(mut inner) = self.inner.lock() {
             inner.generation += 1;
             for (_, sender) in inner.pending.drain() {

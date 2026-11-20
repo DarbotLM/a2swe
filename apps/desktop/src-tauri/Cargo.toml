@@ -12,7 +12,7 @@ tauri-build = { version = "2.4.1", features = [] }
 sha2 = "0.10"
 async-stream = "0.3.6"
 axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "tokio"] }
-tokio = { version = "1", features = ["io-util", "net", "process", "rt-multi-thread", "sync", "time", "signal"] }
+tokio = { version = "1", features = ["fs", "io-util", "net", "process", "rt-multi-thread", "sync", "time", "signal"] }
 uuid = { version = "1", features = ["v4"] }
 base64 = "0.22"
 serde = { version = "1", features = ["derive"] }

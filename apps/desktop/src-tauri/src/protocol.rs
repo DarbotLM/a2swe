@@ -21,6 +21,27 @@ use std::{
 use tokio::sync::watch;
 use uuid::Uuid;
 
+struct LocalMcp {
+    root: PathBuf,
+    authority: String,
+    token: String,
+}
+fn local_mcp_state() -> &'static Mutex<Option<LocalMcp>> {
+    static STATE: std::sync::OnceLock<Mutex<Option<LocalMcp>>> = std::sync::OnceLock::new();
+    STATE.get_or_init(|| Mutex::new(None))
+}
+pub(crate) fn local_mcp_config(root: &std::path::Path) -> Option<Value> {
+    let canonical = root.canonicalize().ok()?;
+    let state = local_mcp_state().lock().ok()?;
+    let current = state.as_ref()?;
+    if current.root != canonical {
+        return None;
+    }
+    Some(
+        json!({"type":"http","name":"a2swe","url":format!("http://{}/mcp",current.authority),"headers":[{"name":"Authorization","value":format!("Bearer {}",current.token)}]}),
+    )
+}
+
 const CONNECTION: &str = "a2swe-connection-id";
 struct History {
     next: u64,
@@ -58,7 +79,7 @@ impl EventLog {
         }
         self.change.send_replace(id);
     }
-    fn after(&self, cursor: u64) -> Option<Vec<(u64, String)>> {
+    pub(crate) fn after(&self, cursor: u64) -> Option<Vec<(u64, String)>> {
         let h = self.history.lock().unwrap();
         if cursor > h.next
             || h.rows
@@ -314,6 +335,24 @@ pub async fn serve(bridge: BridgeManager, descriptor: PathBuf) -> Result<(), Str
         .map_err(|e| e.to_string())?
         .to_string();
     let token = format!("{}{}", Uuid::new_v4().simple(), Uuid::new_v4().simple());
+    *local_mcp_state()
+        .lock()
+        .map_err(|_| "Native MCP scope unavailable")? = Some(LocalMcp {
+        root: bridge
+            .workspace()?
+            .canonicalize()
+            .map_err(|e| e.to_string())?,
+        authority: authority.clone(),
+        token: token.clone(),
+    });
+    let media = Arc::new(super::native_media::NativeMedia::new(
+        bridge.workspace()?,
+        format!("http://{authority}"),
+    ));
+    *bridge
+        .media
+        .lock()
+        .map_err(|_| "Native media state unavailable")? = Some(media.clone());
     let host = Host {
         bridge: bridge.clone(),
         authority: authority.clone(),
@@ -324,7 +363,8 @@ pub async fn serve(bridge: BridgeManager, descriptor: PathBuf) -> Result<(), Str
         .route("/acp", post(acp).get(stream).delete(disconnect))
         .route("/mcp", post(mcp))
         .layer(DefaultBodyLimit::max(2 * 1024 * 1024))
-        .with_state(host.clone());
+        .with_state(host.clone())
+        .merge(super::native_media::router(media));
     fs::create_dir_all(descriptor.parent().ok_or("Invalid connection descriptor")?)
         .map_err(|e| e.to_string())?;
     let tmp = descriptor.with_extension(Uuid::new_v4().to_string());
@@ -363,6 +403,12 @@ pub async fn serve(bridge: BridgeManager, descriptor: PathBuf) -> Result<(), Str
         .map_err(|e| e.to_string());
     relay.abort();
     expiry.abort();
+    {
+        let mut state = local_mcp_state().lock().unwrap();
+        if state.as_ref().is_some_and(|v| v.token == token) {
+            *state = None;
+        }
+    }
     if fs::read(&descriptor)
         .ok()
         .and_then(|b| serde_json::from_slice::<Value>(&b).ok())

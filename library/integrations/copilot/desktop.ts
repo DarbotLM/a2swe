@@ -169,7 +169,9 @@ export class DesktopBridge {
   constructor(workspace: string) {
     this.workspace = workspace;
     this.runtime = resolveRuntime({ runtime: 'copilot', cwd: this.workspace, preferSdkRuntime: true });
-    this.stateFile = path.join(this.workspace, '.a2swe', 'desktop', 'state.json');
+    const channel = process.env.A2SWE_DESKTOP_CHANNEL;
+    if (channel && !/^[a-z0-9-]{1,64}$/.test(channel)) throw new Error('invalid_desktop_channel');
+    this.stateFile = path.join(this.workspace, '.a2swe', 'desktop', channel ? `state-${channel}.json` : 'state.json');
   }
 
   async handle(envelope: RequestEnvelope): Promise<unknown> {
@@ -805,9 +807,12 @@ export class DesktopBridge {
       const state = await readJsonFile<GenerationState | undefined>(file, undefined);
       if (!state || state.projectId === exceptProjectId) continue;
       if (state.state !== 'running') continue;
-      // Only a live run blocks other projects; a stale one (past deadline, stale heartbeat, dead PID or detached session) is reclaimed.
+      // Each desktop controller owns its Copilot session. Independent windows may render distinct projects.
       const stale = this.staleReason(file, state);
-      if (!stale) return state;
+      if (!stale) {
+        if (state.budget?.pid === process.pid && state.budget.bridgeInstanceId === this.instanceId) return state;
+        continue;
+      }
       await this.reclaimStaleGeneration(file, state, stale);
     }
     return undefined;

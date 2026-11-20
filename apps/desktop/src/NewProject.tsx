@@ -4,7 +4,7 @@ import {invoke} from '@tauri-apps/api/core';
 import {FolderPlus, Sparkles, X} from 'lucide-react';
 import {bridgeRequest, isNative} from './bridge';
 import type {GenerationRequest,BobCharacterDefinition as CharacterDefinition,BobSpeechConfig as SpeechConfig} from '../../../packages/core/src/contracts.generated';
-import type {LibraryItem} from './types';
+import type {LibraryItem, RuntimeStatus} from './types';
 import {NARRATIVE_TONE_OPTIONS, NEW_NARRATIVE_DEFAULTS, ORIGINAL_NARRATIVE_PACK, newProjectNarrativeRequest, originalNarrativeCast} from './narrative-request';
 
 export type GenerationLaunch = {projectId: string; path: string; sessionId: string; state: string; requestPath: string};
@@ -26,7 +26,8 @@ const formats: {id: GenerationRequest['formats'][number]; name: string}[] = [
   {id: 'png', name: 'PNG'}, {id: 'jpeg', name: 'JPEG'}
 ];
 
-export function NewProject({library, profiles, selected, onClose, onLaunched, reportError, busyAgent, draft}: {
+export function NewProject({library, profiles, selected, onClose, onLaunched, reportError, busyAgent, draft, capabilities}: {
+  capabilities?: RuntimeStatus['capabilities'];
   draft?:ProjectFormDraft;
   library: LibraryItem[]; profiles: LibraryItem[]; selected: string[]; onClose: () => void;
   onLaunched: (launch: GenerationLaunch, mode: 'guided' | 'auto') => Promise<void>; reportError: (error: unknown) => void; busyAgent: boolean;
@@ -51,7 +52,8 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
   const [timeout, setRunTimeout] = useState<NonNullable<GenerationRequest['timeout']>>('1h');
   const [quickPass, setQuickPass] = useState(false);
   const [adversarialBakeoff, setAdversarialBakeoff] = useState(draft?.adversarialBakeoff ?? false);
-  const [narrativeEnabled,setNarrativeEnabled]=useState(true);
+  const [includeNarrative,setNarrativeEnabled]=useState(true);
+  const narrativeEnabled = includeNarrative && capabilities?.narrativeVariants !== false;
   const [narrativeTone,setNarrativeTone]=useState<NonNullable<NonNullable<GenerationRequest['narrativeVariants']>['tone']>>(NEW_NARRATIVE_DEFAULTS.tone);
   const [narrativeDuration,setNarrativeDuration]=useState(draft?.durationSeconds ?? NEW_NARRATIVE_DEFAULTS.durationTargetSeconds);
   const [storyboardStyle,setStoryboardStyle]=useState<'cutout-office'|'evidence-board'>('cutout-office');
@@ -79,17 +81,20 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
   const generateDraft=useRef<() => Promise<void>>(generate);
   generateDraft.current=generate;
   useEffect(() => {
-    if (!isNative || !draft) return;
+    if (!isNative || !draft || busyAgent || starting) return;
     let active=true;
     const subscribed=listen<{draftId:string}>('a2swe-submit-project',event => {
       if (active && event.payload.draftId===draft.draftId) void generateDraft.current();
     });
     void subscribed.then(()=> {if(active) return invoke('report_form',{draftId:draft.draftId,open:true});}).catch(reportError);
     return () => {active=false; void subscribed.then(unlisten=>unlisten()); void invoke('report_form',{draftId:draft.draftId,open:false}).catch(reportError);};
-  },[draft,reportError]);
+  },[draft,busyAgent,starting,reportError]);
   async function generate() {
     if(starting || busyAgent) return;
     setError('');
+    if (adversarialBakeoff && capabilities?.adversarialBakeoff === false) {
+      setError('This runtime cannot run the requested adversarial bakeoff.'); return;
+    }
     const sources = [...new Set(sourceText.split(/\r?\n/).map(value => value.trim()).filter(Boolean))];
     if (!brief.trim()) { setError('Tell a2swe what you want to create.'); return; }
     if ((id && !/^[a-z0-9][a-z0-9-]{0,79}$/.test(id)) || !outputs.length || (voiceEdited && !voiceProfile)) {
@@ -161,7 +166,7 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
       <option value="Technical leaders and tenant owners">Technical leaders and tenant owners</option><option value="General audience">General audience</option>
       {!['Executive decision-makers', 'Technical leaders', 'Tenant owners', 'Technical leaders and tenant owners', 'General audience'].includes(audience) && <option value={audience}>{audience}</option>}
     </select><small>Applies to video scripts, content and presentations. EBC means executive briefing context; specify technical audiences explicitly. You can adapt the same research later in the project Library.</small></label>
-    <label className="narrative-generation-toggle"><span><input type="checkbox" aria-label="Include character story and hybrid" checked={narrativeEnabled} disabled={starting} onChange={event=>setNarrativeEnabled(event.target.checked)}/> Include character story + hybrid</span>
+    <label className="narrative-generation-toggle"><span><input type="checkbox" aria-label="Include character story and hybrid" checked={narrativeEnabled} disabled={starting || capabilities?.narrativeVariants === false} onChange={event=>setNarrativeEnabled(event.target.checked)}/> Include character story + hybrid</span>
       <small>{narrativeEnabled?'Generate Classic A2SWE, Character Story, and Hybrid for review. Three treatments use the same evidence; all requested formats are produced for each.':'Generate the existing Classic A2SWE package. Character and Hybrid work will not be scheduled.'}</small></label>
     <p className="quick-project-summary"><strong>Your domain agent + {outputs.length === formats.length ? 'all presentation materials' : 'your selected materials'}.</strong> {formats.filter(format => outputs.includes(format.id)).map(format => format.name).join(', ')}. a2swe researches, builds, refines and verifies{mode === 'auto' ? ' automatically' : ' with tool approvals'}.</p>
     <div className="pro-mode-toggle">
@@ -223,7 +228,7 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
         {[['draft', 'Draft: 2 rounds'], ['standard', 'Standard: 4 rounds'], ['high', 'High: 6 rounds'], ['maximum', 'Maximum: 8 rounds']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}
       </select></label></div>
       <label><input type="checkbox" aria-label="Quick pass" checked={quickPass} onChange={event => setQuickPass(event.target.checked)}/> Quick pass: full pipeline and gates, lighter 15 fps video, same audio</label>
-      <label><input type="checkbox" aria-label="Adversarial video bakeoff" checked={adversarialBakeoff} disabled={!outputs.includes('remotion')} onChange={event => setAdversarialBakeoff(event.target.checked)}/> Adversarial video bakeoff</label>
+      <label><input type="checkbox" aria-label="Adversarial video bakeoff" checked={adversarialBakeoff} disabled={!outputs.includes('remotion') || capabilities?.adversarialBakeoff === false && !adversarialBakeoff} onChange={event => setAdversarialBakeoff(event.target.checked)}/> Adversarial video bakeoff</label>
       <p>Compare three original videos with different stories, delivery and authored visuals. Keep the first as a rejected baseline and release a verified winner within the run time limit.</p>
       <fieldset><legend>Generate outputs</legend><div className="output-options">{formats.map(format => <label key={format.id}><input type="checkbox" checked={outputs.includes(format.id)} onChange={event => setOutputs(current => event.target.checked ? [...current, format.id] : current.filter(value => value !== format.id))}/>{format.name}</label>)}</div></fieldset>
     </section><section>
