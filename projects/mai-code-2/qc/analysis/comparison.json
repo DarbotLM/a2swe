@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "projectId": "mai-code-2",
-  "generatedAt": "2026-11-20T02:31:26.980Z",
+  "generatedAt": "2026-11-20T02:57:19.687Z",
   "rows": [
     {
       "title": "mai-code-2-2026-01",
@@ -83,7 +83,7 @@
     },
     {
       "title": "mai-code-2-2026-03",
-      "status": "current",
+      "status": "superseded",
       "pipeline": "core-release",
       "file": "mai-code-2-2026-03.mp4",
       "role": "video",
@@ -108,6 +108,45 @@
       "speechHf8k": 0.003361,
       "speechFlatness": 0.0001,
       "humProminenceDb": 6.19,
+      "transitions": 13,
+      "staticHolds": 1,
+      "captionDetail": 12.647,
+      "flickerSeconds": 0,
+      "motionBelow2Hz": 0.9345050642544547,
+      "bodyFineDetail": 0.23132,
+      "captionFineDetail": 0.07903,
+      "findings": [
+        "info:dual-mono",
+        "info:static-hold"
+      ]
+    },
+    {
+      "title": "mai-code-2-2026-04",
+      "status": "current",
+      "pipeline": "core-release",
+      "file": "mai-code-2-2026-04.mp4",
+      "role": "video",
+      "analysis": "qc/analysis/mai-code-2-2026-04/mai-code-2-2026-04/analysis.json",
+      "voice": {
+        "engine": "kokoro_onnx",
+        "profileId": "am_michael",
+        "voiceName": "Michael (stock, US)"
+      },
+      "durationSeconds": 116.843,
+      "width": 1920,
+      "height": 1080,
+      "integratedLufs": -16,
+      "truePeakDbtp": -1.5,
+      "loudnessRangeLu": 2.8,
+      "speechRmsDbfs": -18.52,
+      "noiseFloorDbfs": -61.15,
+      "snrDb": 42.63,
+      "speechRatio": 0.8012,
+      "longestPauseSeconds": 1.65,
+      "speechCentroidHz": 783.1,
+      "speechHf8k": 0.003351,
+      "speechFlatness": 0.0001,
+      "humProminenceDb": 6.11,
       "transitions": 13,
       "staticHolds": 1,
       "captionDetail": 12.647,

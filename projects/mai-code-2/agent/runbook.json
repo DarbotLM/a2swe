@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "runbookId": "mai-code-2",
   "projectId": "mai-code-2",
-  "updatedAt": "2026-11-20T02:31:29.884Z",
+  "updatedAt": "2026-11-20T02:57:23.158Z",
   "domainDigest": "a6ca9ec52e5a6c2cef251c2c4b9775ae6bb5fcc00956e1e79bf1c170ef0cf9c0",
   "contentDigest": "0391b5580b5a016bf44e33a8d5248fab3df2821a1c5124081816693c71e751c4",
   "stage": "delivery",
@@ -23,31 +23,31 @@
       "name": "audio",
       "status": "passed",
       "evidencePath": "release/outputs/remotion/qc/audio-qa.json",
-      "evidenceDigest": "917f42519411243646e5b0dbe57ba19cf63e880afce10f984dbcbf22eb4ce3b3"
+      "evidenceDigest": "3f442a3a0b44ad0e19d064246d0b13485e320c3354755f3a7be734a32ee048ed"
     },
     {
       "name": "native-office",
       "status": "passed",
       "evidencePath": "qc/native-office/native-render.json",
-      "evidenceDigest": "987fd29923a406ba10047b2c9457c9696dc4f86ad45857072c5a9a26eb134dc0"
+      "evidenceDigest": "0dc5393c22cbeb0f09bc756a6a6e8610681176aae207ae2ab7183cff9523d5ab"
     },
     {
       "name": "media-analysis",
       "status": "passed",
-      "evidencePath": "qc/analysis/mai-code-2-2026-03/mai-code-2-2026-03/analysis.json",
-      "evidenceDigest": "fb13f0ce55178bd61854576176cb3ed375fe8db97745db8987044198413cee37"
+      "evidencePath": "qc/analysis/mai-code-2-2026-04/mai-code-2-2026-04/analysis.json",
+      "evidenceDigest": "d5516c17975dbed19d35e7c10a006f60a75abd8a18f47ca1d459b0247b086859"
     },
     {
       "name": "audience-alignment",
       "status": "passed",
       "evidencePath": "qc/alignment/alignment.json",
-      "evidenceDigest": "18ca717b908d5f108fc485621fa17173b89e6e67c107e8ad2093074d397e53c3"
+      "evidenceDigest": "83513297dabb8e36c456d1a4f37dd3c947e4fb5740f139057b707c8a351a6f0e"
     },
     {
       "name": "release",
       "status": "passed",
       "evidencePath": "release/parity-manifest.json",
-      "evidenceDigest": "0e304b92e63170489d345b53bc69d4d8274aec66990822ea2b073d71555ce499"
+      "evidenceDigest": "6c442199bbc35a1175173bd27077bcc50a6f50cbbebe9badb8cfa5ef16eca472"
     }
   ],
   "stages": [
@@ -115,7 +115,7 @@
         "release/outputs/remotion/qc/audio-spectrogram.svg",
         "release/parity-manifest.json",
         "qc/native-office/native-render.json",
-        "qc/analysis/mai-code-2-2026-03/mai-code-2-2026-03/analysis.json",
+        "qc/analysis/mai-code-2-2026-04/mai-code-2-2026-04/analysis.json",
         "qc/alignment/alignment.json"
       ]
     },
@@ -213,43 +213,43 @@
     },
     {
       "path": "release/outputs/remotion/dist/render.mp4",
-      "digest": "147e30f1e004714c93abbcc735b6a8be5686fe1740225e5378a39625a54beccd",
+      "digest": "475a6c68a317f86137cb0225723f76eb96ad632510a4091ebd2a6e25a294e3ff",
       "mediaType": "video/mp4",
       "stage": "render"
     },
     {
       "path": "release/outputs/remotion/qc/audio-qa.json",
-      "digest": "917f42519411243646e5b0dbe57ba19cf63e880afce10f984dbcbf22eb4ce3b3",
+      "digest": "3f442a3a0b44ad0e19d064246d0b13485e320c3354755f3a7be734a32ee048ed",
       "mediaType": "application/json",
       "stage": "qc"
     },
     {
       "path": "release/outputs/remotion/qc/audio-spectrogram.svg",
-      "digest": "e638f3c3f5ac4e045dad20b5486288a708ea085553bd30778addc2f87adac38e",
+      "digest": "a0f4079443aa65ad7733a2c8aa185adbb51599ceeff857666869aa501e3917a3",
       "mediaType": "image/svg+xml",
       "stage": "qc"
     },
     {
       "path": "release/parity-manifest.json",
-      "digest": "0e304b92e63170489d345b53bc69d4d8274aec66990822ea2b073d71555ce499",
+      "digest": "6c442199bbc35a1175173bd27077bcc50a6f50cbbebe9badb8cfa5ef16eca472",
       "mediaType": "application/json",
       "stage": "qc"
     },
     {
       "path": "qc/native-office/native-render.json",
-      "digest": "987fd29923a406ba10047b2c9457c9696dc4f86ad45857072c5a9a26eb134dc0",
+      "digest": "0dc5393c22cbeb0f09bc756a6a6e8610681176aae207ae2ab7183cff9523d5ab",
       "mediaType": "application/json",
       "stage": "qc"
     },
     {
-      "path": "qc/analysis/mai-code-2-2026-03/mai-code-2-2026-03/analysis.json",
-      "digest": "fb13f0ce55178bd61854576176cb3ed375fe8db97745db8987044198413cee37",
+      "path": "qc/analysis/mai-code-2-2026-04/mai-code-2-2026-04/analysis.json",
+      "digest": "d5516c17975dbed19d35e7c10a006f60a75abd8a18f47ca1d459b0247b086859",
       "mediaType": "application/json",
       "stage": "qc"
     },
     {
       "path": "qc/alignment/alignment.json",
-      "digest": "18ca717b908d5f108fc485621fa17173b89e6e67c107e8ad2093074d397e53c3",
+      "digest": "83513297dabb8e36c456d1a4f37dd3c947e4fb5740f139057b707c8a351a6f0e",
       "mediaType": "application/json",
       "stage": "qc"
     },
@@ -261,7 +261,7 @@
     },
     {
       "path": "release/release-plan.json",
-      "digest": "ff0dca704fa65f6f63c2db111408fc47cb8c74b6a8cb507d13a4e786769dee18",
+      "digest": "6c083699efb41daae5100f8d0ee62f04b8f8a52f42d6bbb42a935f38d76046a6",
       "mediaType": "application/json",
       "stage": "delivery"
     }

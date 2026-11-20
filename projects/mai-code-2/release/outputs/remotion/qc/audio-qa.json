@@ -3,8 +3,8 @@
   "adapter": "a2swe-remotion-mp4-adapter-14",
   "contentDigest": "0391b5580b5a016bf44e33a8d5248fab3df2821a1c5124081816693c71e751c4",
   "input": "dist/render.mp4",
-  "inputSha256": "147e30f1e004714c93abbcc735b6a8be5686fe1740225e5378a39625a54beccd",
-  "sourceAudioSha256": "1a5e12ab8e89b72a41e8d31a7263dd2ecf1bc37dc1f4bbe9a97bb905a8a2cc9f",
+  "inputSha256": "475a6c68a317f86137cb0225723f76eb96ad632510a4091ebd2a6e25a294e3ff",
+  "sourceAudioSha256": "cbb94d1657547c3a782edd656c6e7245f2c7f64c635289fe718029cc4bba3af0",
   "sampleRate": 48000,
   "durationSeconds": 116.842667,
   "producer": "scripts/synthesize-audio.py",
@@ -55,17 +55,17 @@
     "overall": {
       "label": "overall",
       "durationSeconds": 116.842667,
-      "rmsDbfs": -19.485309,
-      "peakDbfs": -1.462936,
-      "highFrequencyRatio8k": 0.002823,
+      "rmsDbfs": -19.48477,
+      "peakDbfs": -1.455428,
+      "highFrequencyRatio8k": 0.002795,
       "spectralFlatness": 0.000001
     },
     "speech": {
       "label": "speech",
       "durationSeconds": 113.275,
-      "rmsDbfs": -19.350635,
-      "peakDbfs": -1.462936,
-      "highFrequencyRatio8k": 0.003213,
+      "rmsDbfs": -19.350096,
+      "peakDbfs": -1.455428,
+      "highFrequencyRatio8k": 0.003233,
       "spectralFlatness": 0.000001
     },
     "silence": {
@@ -92,7 +92,7 @@
       "maxTailRmsDbfs": -240,
       "maxJumpDbfs": -240
     },
-    "snrSpeechVsSilenceDb": 220.649365,
+    "snrSpeechVsSilenceDb": 220.649904,
     "loudness": {
       "integratedLufs": -16,
       "loudnessRangeLu": 2.8,
@@ -100,10 +100,10 @@
     }
   },
   "mastering": {
-    "gainDb": 8.64,
+    "gainDb": 8.63,
     "inputLufs": -24.38,
-    "limitedSampleRatio": 0.02373,
-    "maxLimiterReductionDb": 6.62,
+    "limitedSampleRatio": 0.02436,
+    "maxLimiterReductionDb": 6.73,
     "outputLufs": -16.03,
     "outputTruePeakDbtp": -1.5,
     "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
