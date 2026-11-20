@@ -37,8 +37,9 @@ Steps (run in this order when -Step All, the default):
            -SkipDocs). Fails on any red step.
   Build    npm ci for apps/desktop, then `tauri build --ci --bundles nsis`
            (release, custom-protocol) -> NSIS setup .exe, then runs Package.
-  Package  Packs a native MSIX from the current release binary with makeappx.
-           The MSIX is signed with
+  Package  Packs a native MSIX (makeappx) and a tools NuGet package
+           (A2swe.Desktop.<version>.nupkg) from the current release binary.
+           The MSIX and NuGet package are signed with
            signtool alongside the NSIS installer when -CertificateThumbprint
            is given (an existing cert
            in your store); otherwise it is an unsigned package whose publisher
@@ -785,7 +786,80 @@ function Invoke-MsixPack([string]$Ver) {
     Remove-IfExists $layout
     Add-Artifact 'msix' $out
 }
-function Invoke-Build {
+function Invoke-NugetPack([string]$Ver) {
+    # A tools-only NuGet package (nuget install / Chocolatey style) carrying the
+    # same release binary as the NSIS and MSIX packages.
+    $exe = Get-ReleaseExe
+    $id = 'A2swe.Desktop'
+    $dir = Join-Path $script:BundleDir 'nuget'
+    Remove-IfExists $dir
+    New-Item -ItemType Directory -Force -Path $dir | Out-Null
+    $out = Join-Path $dir "$id.$Ver.nupkg"
+    $esc = { param($s) [Security.SecurityElement]::Escape([string]$s) }
+    $nuspec = @"
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>$id</id>
+    <version>$Ver</version>
+    <title>a2swe</title>
+    <authors>a2swe</authors>
+    <description>$(& $esc 'Native a2swe agent console for Windows x64 (tools/ holds the release executable; the same binary ships in the NSIS and MSIX packages).')</description>
+    <projectUrl>https://github.com/DarbotLM/a2swe</projectUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <tags>a2swe tauri desktop agent windows</tags>
+  </metadata>
+</package>
+"@
+    Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+    $zip = [IO.Compression.ZipFile]::Open($out, [IO.Compression.ZipArchiveMode]::Create)
+    try {
+        $write = {
+            param([string]$Name, [string]$Text)
+            $entry = $zip.CreateEntry($Name, [IO.Compression.CompressionLevel]::Optimal)
+            $writer = New-Object IO.StreamWriter($entry.Open(), (New-Object Text.UTF8Encoding($false)))
+            try { $writer.Write($Text) } finally { $writer.Dispose() }
+        }
+        & $write "$id.nuspec" $nuspec
+        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $exe.FullName, "tools/$($exe.Name)", [IO.Compression.CompressionLevel]::Optimal) | Out-Null
+        $coreProps = 'package/services/metadata/core-properties/' + [guid]::NewGuid().ToString('N') + '.psmdcp'
+        & $write '_rels/.rels' @"
+<?xml version="1.0" encoding="utf-8"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Type="http://schemas.microsoft.com/packaging/2010/07/manifest" Target="/$id.nuspec" Id="R1" />
+  <Relationship Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="/$coreProps" Id="R2" />
+</Relationships>
+"@
+        & $write $coreProps @"
+<?xml version="1.0" encoding="utf-8"?>
+<coreProperties xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.openxmlformats.org/package/2006/metadata/core-properties">
+  <dc:creator>a2swe</dc:creator>
+  <dc:description>Native a2swe agent console</dc:description>
+  <dc:identifier>$id</dc:identifier>
+  <version>$Ver</version>
+  <keywords>a2swe tauri desktop agent windows</keywords>
+  <lastModifiedBy>a2swe toolbox</lastModifiedBy>
+</coreProperties>
+"@
+        & $write '[Content_Types].xml' @"
+<?xml version="1.0" encoding="utf-8"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml" />
+  <Default Extension="nuspec" ContentType="application/octet" />
+  <Default Extension="exe" ContentType="application/octet" />
+  <Default Extension="psmdcp" ContentType="application/vnd.openxmlformats-package.core-properties+xml" />
+</Types>
+"@
+    } finally { $zip.Dispose() }
+    if ($CertificateThumbprint) {
+        $dotnet = Get-Tool @('dotnet.exe')
+        if (-not $dotnet) { Fail 'dotnet is required to sign the NuGet package.' 4 }
+        Invoke-Logged $dotnet @('nuget', 'sign', $out, '--certificate-fingerprint', $CertificateThumbprint, '--timestamper', $TimestampUrl, '--overwrite') -FailCode 4 | Out-Null
+    } else {
+        Write-Log 'WARN' 'NuGet package left unsigned (no -CertificateThumbprint).'
+    }
+    Add-Artifact 'nupkg' $out
+}function Invoke-Build {
     Write-Log 'STEP' '== Build =='
     Initialize-GateTools
     if (-not $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER -and -not (Initialize-Msvc)) { Fail 'No x64 MSVC desktop toolchain found. Run -Step Deps.' 2 }
@@ -820,6 +894,7 @@ function Invoke-Package {
     Add-Artifact 'release-exe' $exe.FullName
     Add-Artifact 'nsis-setup' $setup.FullName
     Invoke-MsixPack $ver
+    Invoke-NugetPack $ver
 }
 
 # ---------------------------------------------------------------- Install / Launch / Verify
