@@ -223,6 +223,17 @@ agent reads the same video spectrogram the reviewer sees.
 Loopback control uses a private token, while local media/Studio assets use
 separate read grants and byte-range serving. Nothing is deployed to a cloud API.
 
+## Wiki
+
+The Wiki tab lists the narrated wikis in `library/wiki/<wikiId>/wiki-index.json`.
+The gen-audio wiki covers `README.md` and every `docs/` page of
+`darbotlabs/gen-audio` at a pinned commit, because that repository has no GitHub
+wiki pages. Each page shows its source link, a section summary, and its narrated
+video. Videos are not committed. The bridge (`wiki.list`) reads them from
+`<mediaRoot>/<wikiId>-wiki/<slug>/release/outputs/remotion/dist/render.mp4`,
+where `mediaRoot` is `A2SWE_WIKI_MEDIA_ROOT` or the `a2swe-deliverables` folder
+beside the checkout. Pages without a rendered video show where to render it with
+`a2swe release-produce`.
 ## URL, company, and product intake
 
 Supply a company name, product URL, or documentation URL from the library view.

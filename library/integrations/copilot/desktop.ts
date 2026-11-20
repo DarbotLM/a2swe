@@ -187,6 +187,8 @@ export class DesktopBridge {
         return discoverLibrary(this.workspace);
       case 'library.project':
         return this.ensureMediaReview().then(service => service.projectLibrary(stringParam(params, 'projectId')!));
+      case 'wiki.list':
+        return this.ensureMediaReview().then(service => service.wiki());
       case 'library.open':
         return this.ensureMediaReview().then(service => service.openLibraryFile(stringParam(params, 'projectId')!, stringParam(params, 'path')!));
       case 'project.audience.get':

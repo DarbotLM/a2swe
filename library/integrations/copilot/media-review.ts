@@ -10,6 +10,7 @@ import { findEpisodeDirectory, RECORDING_DISCLOSURE, reviewAgentYankersEpisode }
 import type { EpisodeReview } from '../../../packages/core/src/agentyankers-review.ts';
 import { readJsonFile, safePath, toRepoRelative } from './helpers.ts';
 import { ProjectLibraryService } from './project-library.ts';
+import { discoverWikis } from './wiki.ts';
 import {projectReviewInventory} from './project-review-inventory.ts';
 import type {ProjectReviewFile} from './project-review-inventory.ts';
 import {projectRoot} from './project-audience.ts';
@@ -50,6 +51,7 @@ export class MediaReviewService {
   private readonly workspace: string;
   private readonly library: ProjectLibraryService;
   private readonly scopedCaptions=new Map<string,string>();
+  private readonly wikiAssets = new Map<string, string>();
   private readonly emit: EmitEvent;
 
   constructor(workspace: string, emit: EmitEvent = () => undefined) {
@@ -151,6 +153,22 @@ export class MediaReviewService {
   async projectLibrary(projectId: string) {
     await this.start();
     return this.library.list(projectId, `${this.baseUrl}/view/${this.readGrant}`);
+  }
+
+  /** Lists the narrated wikis (library/wiki) with a read-grant URL for every rendered page video. */
+  async wiki() {
+    await this.start();
+    const wikis = await discoverWikis(this.workspace);
+    return { wikis: wikis.map((wiki) => ({ ...wiki, pages: wiki.pages.map(({ video, ...page }) => ({ ...page,
+      ...(video ? { videoUrl: `${this.baseUrl}/view/${this.readGrant}/media/${this.wikiAsset(video)}`, video } : {}) })) })) };
+  }
+
+  private wikiAsset(absolutePath: string): string {
+    const known = this.wikiAssets.get(absolutePath);
+    if (known && this.assets.has(known)) return known;
+    const id = this.registerAsset(absolutePath, 'video/mp4');
+    this.wikiAssets.set(absolutePath, id);
+    return id;
   }
 
   async narrativeReview(projectId: string) {

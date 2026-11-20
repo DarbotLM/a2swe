@@ -38,6 +38,7 @@ const ALLOWED_METHODS: &[&str] = &[
     "library",
     "library.project",
     "library.open",
+    "wiki.list",
     "knowledge.search",
     "agent.start",
     "agent.send",
