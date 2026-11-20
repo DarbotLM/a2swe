@@ -232,10 +232,11 @@ function Initialize-Repository {
     $RepoRoot = $script:RepoRoot
     $manifest = Join-Path $RepoRoot 'package.json'
     if ((Test-Path -LiteralPath $manifest -PathType Leaf) -and (Read-Json $manifest).name -eq 'a2swe') {
-        if (-not (Test-Path -LiteralPath (Join-Path $RepoRoot '.git'))) {
-            Fail "An a2swe tree exists at $RepoRoot but it is not a Git checkout." 2
+        if (Test-Path -LiteralPath (Join-Path $RepoRoot '.git')) {
+            Write-Log 'OK' "Using existing checkout: $RepoRoot"
+        } else {
+            Write-Log 'WARN' "Using extracted a2swe source tree without Git metadata: $RepoRoot"
         }
-        Write-Log 'OK' "Using existing checkout: $RepoRoot"
     } else {
         if ((Test-Path -LiteralPath $RepoRoot) -and @(Get-ChildItem -LiteralPath $RepoRoot -Force -ErrorAction SilentlyContinue).Count) {
             Fail "Refusing to overwrite non-empty checkout path: $RepoRoot" 2
