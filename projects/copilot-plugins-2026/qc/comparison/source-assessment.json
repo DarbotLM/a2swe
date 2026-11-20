@@ -1,0 +1,95 @@
+{
+  "topic": "Copilot Plugins",
+  "asOf": "2026-11-19",
+  "scope": "Microsoft Copilot plugin registry and Ignite 2026 messaging; distinguish GitHub Copilot plugin formats and declarative-agent actions.",
+  "sources": [
+    {
+      "id": "microsoft-ignite-blog",
+      "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/plugins-at-microsoft-ignite-2026/4569951",
+      "title": "Plugins at Microsoft Ignite 2026",
+      "publisher": "Microsoft",
+      "published": "2026-11-12",
+      "evidenceInspected": ["fetched article text", "plugin navigation screenshot", "plugin catalog screenshot"],
+      "tone": "Positive, ecosystem-building and event-promotional.",
+      "perspective": "Vendor introduction for users, IT and event attendees.",
+      "assets": "Actual product-navigation and public-catalog screenshots; these demonstrate appearance, not an independently exercised tenant workflow.",
+      "audio": "Not applicable to the article. No audio track was inspected.",
+      "value": "Current definitions and discoverability story, plus a clear distinction between skills, tools and agents.",
+      "limitation": "Does not establish independently measured business outcomes or deployment success in a specific tenant."
+    },
+    {
+      "id": "microsoft-registry-blog",
+      "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682",
+      "title": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+      "publisher": "Microsoft",
+      "published": "2026-09-30",
+      "evidenceInspected": ["fetched article text"],
+      "tone": "Benefit-led and promotional, with operational details.",
+      "perspective": "Vendor explanation of centralized discovery, administration and developer packaging.",
+      "assets": "Article embeds end-user, admin and ecosystem screenshots. Only the text and image descriptions were inspected for this particular article.",
+      "audio": "Not applicable to the article.",
+      "value": "Names supported experiences, admin ownership and the WIQD lifecycle; explicitly describes GitHub Copilot support as future in this announcement.",
+      "limitation": "An announcement is not proof of present availability across every host or tenant."
+    },
+    {
+      "id": "richard-hogan-blog",
+      "url": "https://themicrosoftcloudblog.com/2026/10/microsoft-adds-a-plugin-registry-for-copilot/",
+      "title": "Microsoft adds a plugin registry for Copilot",
+      "publisher": "The Microsoft Cloud Blog",
+      "author": "Richard Hogan",
+      "published": "2026-10-13",
+      "classification": "Non-Microsoft-published practitioner commentary, not independent product testing.",
+      "evidenceInspected": ["fetched article text", "search-index byline"],
+      "tone": "Pragmatic, mildly skeptical about another terminology change.",
+      "perspective": "Enterprise IT change management, user support and governance.",
+      "assets": "No video or visual assets were established by the fetched text.",
+      "audio": "Not applicable to the inspected text article.",
+      "value": "Concrete actions: update documentation, prepare users and review governance; separates registry rollout from UI rollout.",
+      "limitation": "Relies on Microsoft's Message Center announcement; it is not an independent benchmark of the registry."
+    },
+    {
+      "id": "petri-cowork",
+      "url": "https://petri.com/copilot-cowork-task-automation-microsoft-365/",
+      "title": "Copilot Cowork Brings AI Task Automation to Microsoft 365",
+      "publisher": "Petri",
+      "published": "2026-06-16",
+      "classification": "Independent technology publication covering related Cowork capabilities, not the later registry launch.",
+      "evidenceInspected": ["fetched article text"],
+      "tone": "Accessible news reporting with benefit-led language and cost-control context.",
+      "perspective": "IT news, rollout, model choice and usage-based cost management.",
+      "assets": "No complete video or visual sequence was inspected.",
+      "audio": "Not applicable to the inspected text article.",
+      "value": "Adds an operational cost perspective that a taxonomy-only plugin explainer can miss.",
+      "limitation": "Earlier and broader than the Ignite registry topic; must not be scored as if it were the same release or used to assert current pricing without fresh verification."
+    },
+    {
+      "id": "microsoft-ignite-video",
+      "url": "https://www.youtube.com/watch?v=llWUmF3HArg",
+      "title": "Make Copilot Your Own: Plugins, Skills, and Extensibility | Microsoft Ignite 2026",
+      "publisher": "Microsoft AI Cloud Partner Program",
+      "published": "2026-11-19",
+      "evidenceInspected": ["public oEmbed metadata", "thumbnail", "playability response"],
+      "tone": "Title and indexed description frame customization positively; full spoken tone is unassessed.",
+      "perspective": "First-party partner-facing extensibility coverage.",
+      "assets": "Inspected thumbnail shows two presenters at an event venue. It does not establish the rest of the video's visual treatment.",
+      "audio": "Unassessed. YouTube returned LOGIN_REQUIRED / Sign in to confirm you're not a bot.",
+      "value": "Useful same-day first-party reference, but not a full audiovisual comparator in this environment.",
+      "limitation": "Do not infer pacing, music, microphone quality, loudness, prosody, complete narrative or demonstration quality from the thumbnail."
+    }
+  ],
+  "excludedAsIndependentEvidence": [
+    {
+      "url": "https://tech.hub.ms/devops/videos/build-reusable-copilot-workflows-with-skills-and-agents",
+      "originalVideo": "https://www.youtube.com/watch?v=5062_E26pJE",
+      "reason": "The public oEmbed identifies Microsoft Developer as the original channel. Aggregation on Tech Hub does not turn it into independent blogger coverage; it also concerns GitHub Copilot rather than the Microsoft registry."
+    }
+  ],
+  "comparisonMethod": {
+    "tone": "Compare the complete generated narration with inspected article wording; separate editorial observations from measured speech properties.",
+    "perspective": "Assess whose decision is served, whether host boundaries and uncertainty are explicit, and whether the content is promotional, instructional or analytical.",
+    "assets": "Inspect every generated scene, opening/closing frames and transitions; distinguish original conceptual diagrams from genuine product screenshots and demonstrated interactions.",
+    "audio": "Measure the entire generated audio stream and decoded MP4. Do not rank it against unavailable external audio or claim subjective listening.",
+    "value": "Assess factual traceability, actionable specificity, demonstration depth, governance, deployment boundaries and costs. Do not claim audience engagement or business impact without outcome data."
+  },
+  "externalVideoComparisonStatus": "Partial: metadata and thumbnail only. A complete video-to-video comparison is blocked by external playback access."
+}
