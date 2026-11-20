@@ -4,7 +4,7 @@ import {safeRelativePath} from '../../../packages/core/src/canonical.ts';
 import {safePath} from './helpers.ts';
 import {projectRevisionLabels} from './project-library.ts';
 
-export interface ProjectReviewFile {absolutePath:string;relative:string;title?:string;tags?:string[];origin:'narrative'|'revision'|'release'|'authored';captions?:string}
+export interface ProjectReviewFile {absolutePath:string;relative:string;title?:string;tags?:string[];origin:'narrative'|'revision'|'legacy-render'|'release'|'authored';captions?:string}
 const media=/\.(?:mp4|webm|mov|wav|mp3|m4a|aac|flac|ogg|png|jpe?g|webp)$/i;
 const video=/\.(?:mp4|webm|mov)$/i;
 const ignored=new Set(['node_modules','target','cache','caches','shot-cache','frames','chunks','diagnostics','intermediates','build_production','analysis','qc','characters']);
@@ -59,9 +59,9 @@ export async function projectReviewInventory(workspace:string,projectId:string,r
       if(entry.isFile()&&!entry.name.startsWith('.'))add(path.posix.join(relative,entry.name),{origin});
     }}catch{/* Missing optional folders are normal. */}
   }
-  for(const directory of ['','release','release/outputs','outputs','renders'])await shallow(directory,directory.startsWith('release')?'release':'authored');
+  for(const directory of ['','release','release/outputs','outputs','renders'])await shallow(directory,directory==='renders'?'legacy-render':directory.startsWith('release')?'release':'authored');
   try{const directories=await opendir(path.join(root,'renders'));for await(const entry of directories){
-    if(entry.isDirectory()&&!entry.name.startsWith('.')&&!ignored.has(entry.name.toLowerCase())&&!['classic','character','hybrid'].includes(entry.name.toLowerCase()))await shallow(`renders/${entry.name}`,'authored');
+    if(entry.isDirectory()&&!entry.name.startsWith('.')&&!ignored.has(entry.name.toLowerCase())&&!['classic','character','hybrid'].includes(entry.name.toLowerCase()))await shallow(`renders/${entry.name}`,'legacy-render');
   }}catch{/* No render history yet. */}
   const specification=await json<{narrativeVariants?:{demoClips?:Array<{sourcePath?:string;clipId?:string}>}}>('canonical/generation-spec.json');
   for(const clip of specification?.narrativeVariants?.demoClips??[])add(clip.sourcePath,{origin:'authored',title:`Demo source — ${clip.clipId??path.basename(clip.sourcePath??'clip')}`,tags:['Source media','Demo']});

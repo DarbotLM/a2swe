@@ -30,6 +30,8 @@ test('scoped Media/Studio list leads with exact current narrative movies and nev
     await put('renders/revision-01/edition.mp4','marked edition source');
     await put('renders/revision-01/edition.vtt','WEBVTT\n\n00:00:00.000 --> 00:00:01.000\nRevision caption\n');
     await put('media/authored-source.mp4','authored source media');
+    await put('renders/legacy-edition/briefing.mp4','legacy finished render');
+    await put('release/duplicate-legacy.mp4','legacy finished render');
     for(const relative of ['renders/shot-cache/hash/sample.mp4','renders/character/old/picture/frames/0001.png','renders/classic/old/diagnostic.mp4','.cache/hidden.mp4','assets/characters/pack/frames/0001.png','media/cache/preview.mp4'])await put(relative,'internal fixture');
     await mkdir(path.join(workspace,'projects/Customers/B'),{recursive:true});await writeFile(path.join(workspace,'projects/Customers/B/private.mp4'),'sibling project');
     // The previous implementation invokes this broad walker before it reaches final files.
@@ -40,7 +42,9 @@ test('scoped Media/Studio list leads with exact current narrative movies and nev
     assert.ok(videos.filter(item=>item.tags?.includes('Narrative')).every(item=>item.path.includes(run)&&item.hasSubtitles));
     assert.ok(videos.some(item=>item.title.includes('Revision 01')&&item.hasSubtitles));
     assert.ok(videos.some(item=>item.path.endsWith('media/authored-source.mp4')));
-    assert.equal(videos.length,5);
+    assert.ok(videos.some(item=>item.path.endsWith('renders/legacy-edition/briefing.mp4')));
+    assert.ok(!videos.some(item=>item.path.endsWith('release/duplicate-legacy.mp4')),'loose authored render history wins over a duplicate release copy');
+    assert.equal(videos.length,6);
     assert.ok(list.items.some(item=>item.kind==='studio'&&item.path===`projects/${id}/release/outputs/remotion`));
     assert.ok(list.items.every(item=>item.path.startsWith(`projects/${id}/`)));
     assert.ok(list.items.every(item=>!item.path.includes(oldRun)&&!/cache|frames|internal-sample|diagnostic/.test(item.path)));

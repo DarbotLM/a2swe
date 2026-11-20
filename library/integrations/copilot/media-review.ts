@@ -114,7 +114,10 @@ export class MediaReviewService {
     const videosBySize = new Map<number, string[]>();
     // Revision renders are the reviewable history; local package archives, analysis frames and runtime bundles would only duplicate them.
     const excluded = /\/(qc\/revisions|qc\/releases|node_modules|build_production|qc\/analysis\/[^/]+\/[^/]+\/(frames|chunks)|outputs\/remotion\/public|public\/assets)\//;
-    const rank = (file: string) => labelFor(file)?.origin==='narrative'?0:labelFor(file)?.origin==='revision'?1:toRepoRelative(this.workspace, file).includes('/release/')?2:3;
+    const rank = (file: string) => {
+      const origin=labelFor(file)?.origin,relative=toRepoRelative(this.workspace,file);
+      return origin==='narrative'?0:origin==='revision'?1:origin==='legacy-render'||relative.includes('/renders/')?2:relative.includes('/release/')?3:4;
+    };
     for (const file of files.sort((a, b) => rank(a) - rank(b) || b.localeCompare(a))) {
       if (!metadata.has(file) && excluded.test(`/${toRepoRelative(this.workspace, file)}`)) continue;
       const extension = path.extname(file).toLowerCase();

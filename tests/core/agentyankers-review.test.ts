@@ -12,7 +12,9 @@ import { MediaReviewService } from '../../library/integrations/copilot/media-rev
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const cli = path.join(repoRoot, 'packages', 'core', 'src', 'cli.ts');
-const fixture = path.join(repoRoot, 'projects', 'agentyankers', 'episodes', 'ep-fixture-moonlight');
+// Repository-authored source fixtures travel with the curated framework archive;
+// tests never require customer projects or archived recordings in projects/.
+const fixtureSource = path.join(repoRoot, 'tests', 'fixtures', 'agentyankers');
 
 async function tempEpisode(): Promise<{ root: string; episode: string; cleanup: () => Promise<void> }> {
   const root = await mkdtemp(path.join(tmpdir(), 'agentyankers-'));
@@ -178,7 +180,7 @@ test('highlight plan keeps the disclosure and refuses a failed review', async ()
     assert.equal(plan.clips[0]?.bars.length, 48);
     assert.ok(plan.durationInFrames >= 30);
     assert.equal(JSON.stringify(plan).includes('agent:fixture-night-desk'), false);
-    const composition = await readFile(path.join(repoRoot, 'projects', 'agentyankers', 'remotion', 'src', 'index.tsx'), 'utf8');
+    const composition = await readFile(path.join(fixtureSource, 'remotion', 'src', 'index.tsx'), 'utf8');
     assert.ok(composition.includes('AgentYankersHighlight'));
     assert.ok(composition.includes(RECORDING_DISCLOSURE));
     const notes = await readFile(path.join(episode, 'show_notes.json'), 'utf8');
@@ -206,6 +208,8 @@ test('media review attaches episode findings and the disclosure cue', async () =
 });
 
 test('CLI review and highlight commands agree on the fixture episode', async () => {
+  const {episode:fixture,cleanup}=await tempEpisode();
+  try{
   const review = spawnSync(process.execPath, [cli, 'agentyankers-review', '--root', fixture], { encoding: 'utf8' });
   assert.equal(review.status, 0, review.stderr);
   const report = JSON.parse(review.stdout) as { passed: boolean; episodeId: string };
@@ -217,6 +221,7 @@ test('CLI review and highlight commands agree on the fixture episode', async () 
     assert.equal(highlights.status, 0, highlights.stderr);
     assert.equal(JSON.parse(highlights.stdout).compositionId, 'AgentYankersHighlight');
   } finally { await rm(out, { recursive: true, force: true }); }
+  }finally{await cleanup();}
 });
 
 test('project media and brand selections are isolated and list finished renders once', async () => {
@@ -248,7 +253,7 @@ test('project media and brand selections are isolated and list finished renders 
 });
 
 test('producer script exits when the darbot-vllm dependency is absent and does not print env secrets', () => {
-  const script = path.join(repoRoot, 'projects', 'agentyankers', 'scripts', 'produce_episode.py');
+  const script = path.join(fixtureSource, 'scripts', 'produce_episode.py');
   const source = readFileSync(script, 'utf8');
   assert.equal(source.includes('LIVEKIT_API_SECRET'), true);
   assert.equal(/os\.environ\[.LIVEKIT_API_SECRET.\]/.test(source), false);
