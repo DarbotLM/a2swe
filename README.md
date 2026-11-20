@@ -88,7 +88,19 @@ For an extracted framework source archive, start with
 [Source distribution setup](docs/source-distribution.md). It explains workspace
 registration, relocation and the external runtime/model requirements.
 
-Use Node.js 26 and the toolbox-managed Python 3.15 renderer.
+For a complete Windows node, download and run the repository toolbox:
+
+```powershell
+$toolbox = Join-Path $env:TEMP 'a2swe-toolbox.ps1'
+Invoke-WebRequest `
+  -Uri 'https://raw.githubusercontent.com/DarbotLM/a2swe/main/scripts/toolbox.ps1' `
+  -OutFile $toolbox
+pwsh -NoProfile -File $toolbox -Step Node -RepoRoot 'G:\a2swe' -NoUprev
+```
+
+See [the Windows node runbook](docs/NODE_RUNBOOK.md) for the full lifecycle,
+logs, resume steps, and the explicit interactive prerequisites. The direct
+developer install uses Node.js 26 and the toolbox-managed Python 3.15 renderer:
 
 ```powershell
 npm ci --ignore-scripts

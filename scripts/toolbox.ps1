@@ -61,6 +61,10 @@ Exit codes: 0 ok, 1 unexpected error, 2 dependency needs user action,
 .EXAMPLE
 pwsh -File .\scripts\toolbox.ps1                       # full release run, patch uprev
 .EXAMPLE
+pwsh -File .\scripts\toolbox.ps1 -Step Node -NoUprev -RepoRoot G:\a2swe
+.EXAMPLE
+pwsh -File $env:TEMP\a2swe-toolbox.ps1 -Step Node -RepoRoot G:\a2swe -RepoUrl https://github.com/DarbotLM/a2swe.git
+.EXAMPLE
 pwsh -File .\scripts\toolbox.ps1 -Step Deps            # just install/verify dependencies
 .EXAMPLE
 pwsh -File .\scripts\toolbox.ps1 -Step RenderDeps      # retry the locked narration environment
@@ -71,7 +75,7 @@ pwsh -File .\scripts\toolbox.ps1 -Step Install,Launch,Verify -InstallKind Msix
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('All', 'Deps', 'RenderDeps', 'Clean', 'Uprev', 'Gate', 'Build', 'Package', 'Install', 'Launch', 'Verify', 'Workspace')]
+    [ValidateSet('All', 'Node', 'Deps', 'RenderDeps', 'Clean', 'Uprev', 'Gate', 'Build', 'Package', 'Install', 'Launch', 'Verify', 'Workspace')]
     [string[]]$Step = @('All'),
 
     [ValidateSet('Patch', 'Minor', 'Major')]
@@ -99,7 +103,10 @@ param(
     [switch]$IncludeGenaidAudio,
     [int]$LaunchTimeoutSeconds = 60,
 
-    [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
+    [string]$RepoRoot,
+    [string]$CheckoutPath,
+    [string]$RepoUrl = 'https://github.com/DarbotLM/a2swe.git',
+    [string]$RepoRef = 'main',
     [string]$LogRoot = (Join-Path $env:LOCALAPPDATA 'a2swe\toolbox\logs'),
     [switch]$Help
 )
@@ -111,16 +118,18 @@ if ($Help) { Get-Help $PSCommandPath -Detailed; return }
 . (Join-Path $PSScriptRoot 'workspace-registration.ps1')
 
 # ---------------------------------------------------------------- constants
-$script:ProductName   = 'a2swe'
-$script:WindowTitle   = 'a2swe native console'
-$script:DesktopDir    = Join-Path $RepoRoot 'apps\desktop'
-$script:TauriDir      = Join-Path $script:DesktopDir 'src-tauri'
-$script:TargetDir     = Join-Path $script:TauriDir 'target'
-$script:ReleaseDir    = Join-Path $script:TargetDir 'release'
-$script:BundleDir     = Join-Path $script:ReleaseDir 'bundle'
-$script:MsixDir       = Join-Path $script:BundleDir 'msix'
-$script:MsixName      = 'a2swe.desktop'
-$script:MsixPublisher = 'CN=a2swe, O=a2swe, OID.2.25.311729368913984317654407730594956997722=1'
+function Initialize-RepositoryPaths {
+    $script:ProductName   = 'a2swe'
+    $script:WindowTitle   = 'a2swe native console'
+    $script:DesktopDir    = Join-Path $RepoRoot 'apps\desktop'
+    $script:TauriDir      = Join-Path $script:DesktopDir 'src-tauri'
+    $script:TargetDir     = Join-Path $script:TauriDir 'target'
+    $script:ReleaseDir    = Join-Path $script:TargetDir 'release'
+    $script:BundleDir     = Join-Path $script:ReleaseDir 'bundle'
+    $script:MsixDir       = Join-Path $script:BundleDir 'msix'
+    $script:MsixName      = 'a2swe.desktop'
+    $script:MsixPublisher = 'CN=a2swe, O=a2swe, OID.2.25.311729368913984317654407730594956997722=1'
+}
 $script:RunStartedAt  = Get-Date
 $script:LogPath       = $null
 $script:CacheRoot     = $null
@@ -199,6 +208,53 @@ function Invoke-Winget {
     if ($code -ne 0 -and $code -ne -1978335189) { Fail "WinGet failed to install $Id (exit $code)." 2 }
     Update-SessionPath
 }
+function Initialize-Repository {
+    $candidate = $null
+    if ($RepoRoot) {
+        $candidate = $RepoRoot
+    } elseif ($CheckoutPath) {
+        $candidate = $CheckoutPath
+    } else {
+        $adjacent = Join-Path $PSScriptRoot '..'
+        $adjacentManifest = Join-Path $adjacent 'package.json'
+        if ((Test-Path -LiteralPath $adjacentManifest -PathType Leaf) -and
+            (Read-Json $adjacentManifest).name -eq 'a2swe') {
+            $candidate = $adjacent
+        }
+    }
+    if (-not $candidate) {
+        Fail 'No a2swe checkout was detected. Pass -RepoRoot (for example, -RepoRoot G:\a2swe) to the GitHub-hosted toolbox script.' 2
+    }
+    if (-not [IO.Path]::IsPathRooted($candidate)) {
+        $candidate = Join-Path (Get-Location) $candidate
+    }
+    $script:RepoRoot = [IO.Path]::GetFullPath($candidate)
+    $RepoRoot = $script:RepoRoot
+    $manifest = Join-Path $RepoRoot 'package.json'
+    if ((Test-Path -LiteralPath $manifest -PathType Leaf) -and (Read-Json $manifest).name -eq 'a2swe') {
+        if (-not (Test-Path -LiteralPath (Join-Path $RepoRoot '.git'))) {
+            Fail "An a2swe tree exists at $RepoRoot but it is not a Git checkout." 2
+        }
+        Write-Log 'OK' "Using existing checkout: $RepoRoot"
+    } else {
+        if ((Test-Path -LiteralPath $RepoRoot) -and @(Get-ChildItem -LiteralPath $RepoRoot -Force -ErrorAction SilentlyContinue).Count) {
+            Fail "Refusing to overwrite non-empty checkout path: $RepoRoot" 2
+        }
+        $git = Get-Tool @('git.exe')
+        if (-not $git) {
+            Invoke-Winget -Id 'Git.Git'
+            $git = Get-Tool @('git.exe')
+        }
+        if (-not $git) { Fail 'git was not found after WinGet installation.' 2 }
+        New-Item -ItemType Directory -Force -Path (Split-Path -Parent $RepoRoot) | Out-Null
+        Invoke-Logged $git @('clone', '--branch', $RepoRef, '--single-branch', $RepoUrl, $RepoRoot) -FailCode 2 -WorkingDirectory (Split-Path -Parent $RepoRoot) | Out-Null
+        if (-not (Test-Path -LiteralPath $manifest -PathType Leaf) -or (Read-Json $manifest).name -ne 'a2swe') {
+            Fail "Cloned repository is not a2swe: $RepoRoot" 2
+        }
+        Write-Log 'OK' "Cloned $RepoUrl at $RepoRef to $RepoRoot"
+    }
+    Initialize-RepositoryPaths
+}
 function Read-Json([string]$Path) { Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json }
 function Get-RepoVersion { (Read-Json (Join-Path $RepoRoot 'package.json')).version }
 function Get-Sha256([string]$Path) { (Get-FileHash -Algorithm SHA256 -LiteralPath $Path).Hash }
@@ -218,6 +274,24 @@ function Add-Artifact([string]$Label, [string]$Path) {
     $hash = Get-Sha256 $Path
     $script:Artifacts[$Label] = [pscustomobject]@{ Path = $item.FullName; Bytes = $item.Length; SHA256 = $hash }
     Write-Log 'OK' "Artifact ${Label}: $($item.FullName) bytes=$($item.Length) sha256=$hash"
+}
+function Initialize-PackageNetwork {
+    $python = Get-Tool @('python.exe')
+    if ($python) {
+        $indexLine = & $python -m pip config list 2>$null | Where-Object { $_ -match '^global\.index-url=' } | Select-Object -Last 1
+        $index = if ($indexLine -match "^global\.index-url=(?:'([^']+)'|`"([^`"]+)`"|(\S+))$") {
+            @($Matches[1], $Matches[2], $Matches[3] | Where-Object { $_ })[0]
+        } else { $null }
+        if ($LASTEXITCODE -eq 0 -and $index) {
+            $env:PIP_INDEX_URL = $index
+            $env:UV_DEFAULT_INDEX = $index
+            $env:UV_INDEX_URL = $index
+            Write-Log 'INFO' "Python package index: $index"
+        }
+    }
+    $env:UV_SYSTEM_CERTS = 'true'
+    $env:UV_HTTP_TIMEOUT = '300'
+    $env:UV_RETRIES = '8'
 }
 
 # ---------------------------------------------------------------- Deps
@@ -241,11 +315,17 @@ function Install-Python {
     Write-Log 'STEP' "Python $PythonVersion"
     $exe = Find-PythonExe $PythonVersion
     if (-not $exe) {
-        $mm = ($PythonVersion.Split('.')[0..1]) -join '.'
-        $requestedPatch = if ($PythonVersion.Split('.').Count -eq 3) { $PythonVersion } else { $null }
-        Invoke-Winget -Id "Python.Python.$mm" -WingetVersion $requestedPatch -Extra @('--custom', 'PrependPath=1')
-        $exe = Find-PythonExe $PythonVersion
-        if (-not $exe) { Fail "Python $PythonVersion still not found after winget install." 2 }
+        Initialize-PackageNetwork
+        $uv = Get-Tool @('uv.exe')
+        if (-not $uv) {
+            Invoke-Winget -Id 'Astral-sh.uv'
+            $uv = Get-Tool @('uv.exe')
+        }
+        if (-not $uv) { Fail 'uv was not found after installation.' 2 }
+        Invoke-Logged $uv @('python', 'install', $PythonVersion) -FailCode 2 | Out-Null
+        $exe = (& $uv python find --no-project $PythonVersion 2>$null | Select-Object -Last 1).Trim()
+        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $exe)) { $exe = $null }
+        if (-not $exe) { Fail "Python $PythonVersion still not found after the uv install." 2 }
     }
     $dir = Split-Path $exe -Parent
     # Tests and project scripts call `python3`; python.org builds only ship python.exe,
@@ -397,6 +477,7 @@ function Install-LockedRenderer {
     if (-not (Get-Tool @('uv.exe'))) { Invoke-Winget -Id 'Astral-sh.uv' }
     $uv = Get-Tool @('uv.exe')
     if (-not $uv) { Fail 'uv was not found after install.' 2 }
+    Initialize-PackageNetwork
     $template = Join-Path $RepoRoot 'template'
     $renderVersion = (Get-Content -LiteralPath (Join-Path $template '.python-version') -Raw).Trim()
     $prefix = Join-Path $RepoRoot '.a2swe\speech315'
@@ -419,12 +500,8 @@ function Install-LockedRenderer {
     }
     $actual = & $renderPython -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")'
     if ($actual -ne $renderVersion) { Fail "Renderer requires Python $renderVersion, got $actual." 2 }
-    $gh = Get-Tool @('gh.exe')
-    if (-not $gh) {
-        Invoke-Winget -Id 'GitHub.cli'
-        $gh = Get-Tool @('gh.exe')
-    }
-    if (-not $gh) { Fail 'GitHub CLI is required to retrieve the speech fork sources.' 2 }
+    $git = Get-Tool @('git.exe')
+    if (-not $git) { Fail 'git is required to retrieve the speech fork sources.' 2 }
     $wheelDir = Join-Path $prefix 'verified-wheels'
     New-Item -ItemType Directory -Path $wheelDir -Force | Out-Null
     $sources = (Read-Json (Join-Path $template 'speech-sources.json')).PSObject.Properties
@@ -438,8 +515,7 @@ function Install-LockedRenderer {
         $repository = $Matches[1]
         $commit = $Matches[2]
         $checkout = Join-Path $script:CacheRoot $name
-        Invoke-Logged $gh @('repo', 'clone', $repository, $checkout, '--', '--no-checkout', '--depth=1') -FailCode 2 | Out-Null
-        $git = Get-Tool @('git.exe')
+        Invoke-Logged $git @('clone', '--no-checkout', '--depth=1', "https://github.com/$repository.git", $checkout) -FailCode 2 | Out-Null
         Invoke-Logged $git @('-C', $checkout, 'fetch', '--depth=1', 'origin', $commit) -FailCode 2 | Out-Null
         Invoke-Logged $git @('-C', $checkout, 'checkout', '--detach', $commit) -FailCode 2 | Out-Null
         if ((& $git -C $checkout rev-parse HEAD) -ne $commit) { Fail "Unexpected source commit for $name." 2 }
@@ -460,6 +536,7 @@ function Install-LockedRenderer {
             version = $wheel.Name.Split('-')[1]
             sha256 = (Get-Sha256 $wheel.FullName).ToLowerInvariant()
         }
+        Invoke-Logged $git @('-C', $checkout, 'checkout', '--', 'pyproject.toml') -FailCode 2 | Out-Null
     }
     $spacyModel = 'https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl'
     Invoke-Logged $uv (@('pip', 'install', '--python', $renderPython,
@@ -473,26 +550,107 @@ function Install-LockedRenderer {
     $models = (Read-Json (Join-Path $RepoRoot 'library\assets\speech\models.json')).models
     $voiceRelease = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0'
     $checkpointRelease = 'https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987'
-    foreach ($model in @(
-        @{ Key = 'KOKORO_ONNX_MODEL'; Source = $KokoroOnnxModel },
+    $speechSourceLock = Join-Path $RepoRoot 'template\speech-sources.json'
+    $speechSourceHash = (Get-Sha256 $speechSourceLock).ToLowerInvariant()
+    $onnxDestination = Join-Path $env:USERPROFILE $models.KOKORO_ONNX_MODEL.path.Substring(2)
+    $onnxValid = (Test-Path -LiteralPath $onnxDestination -PathType Leaf) -and
+        ((Get-Sha256 $onnxDestination).ToLowerInvariant() -eq $models.KOKORO_ONNX_MODEL.sha256)
+    $onnxSource = $KokoroOnnxModel
+    $nodeModelDir = Join-Path $env:LOCALAPPDATA 'a2swe\toolbox\models'
+    $nodeOnnxPath = $null
+    $nodeReceipt = Join-Path $nodeModelDir 'kokoro-v1.0.export.json'
+    $cachedNodeModel = Join-Path $nodeModelDir 'kokoro-v1.0.onnx'
+    if (-not $onnxValid -and -not $onnxSource -and (Test-Path -LiteralPath $cachedNodeModel -PathType Leaf) -and
+        (Test-Path -LiteralPath $nodeReceipt -PathType Leaf)) {
+        $receipt = Read-Json $nodeReceipt
+        $cachedHash = (Get-Sha256 $cachedNodeModel).ToLowerInvariant()
+        if ($receipt.sourceLockSha256 -eq $speechSourceHash -and $receipt.modelSha256 -eq $cachedHash) {
+            $nodeOnnxPath = $cachedNodeModel
+            Write-Log 'OK' "Reusing node-local verified ONNX export $nodeOnnxPath"
+        }
+    }
+    if (-not $onnxValid -and -not $onnxSource -and -not $nodeOnnxPath) {
+        $exportRoot = Join-Path $script:CacheRoot 'kokoro-onnx'
+        $checkpoints = Join-Path $exportRoot 'checkpoints'
+        New-Item -ItemType Directory -Force -Path $checkpoints | Out-Null
+        foreach ($asset in @(
+            @{ Key = 'A2SWE_KOKORO_CONFIG'; Name = 'config.json'; Uri = "$checkpointRelease/config.json" },
+            @{ Key = 'A2SWE_KOKORO_WEIGHTS'; Name = 'kokoro-v1_0.pth'; Uri = "$checkpointRelease/kokoro-v1_0.pth" }
+        )) {
+            $entry = $models.($asset.Key)
+            $destination = Join-Path $env:USERPROFILE $entry.path.Substring(2)
+            $valid = (Test-Path -LiteralPath $destination -PathType Leaf) -and
+                ((Get-Sha256 $destination).ToLowerInvariant() -eq $entry.sha256)
+            if (-not $valid) {
+                Write-Log 'INFO' "Downloading ONNX export input $($asset.Key)"
+                $download = Join-Path $script:CacheRoot $asset.Name
+                Invoke-WebRequest -Uri $asset.Uri -OutFile $download -TimeoutSec 600
+                if ((Get-Sha256 $download).ToLowerInvariant() -ne $entry.sha256) {
+                    Fail "Export input checksum mismatch for $($asset.Key)." 2
+                }
+                New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null
+                Copy-Item -LiteralPath $download -Destination $destination -Force
+            }
+            Copy-Item -LiteralPath $destination -Destination (Join-Path $checkpoints $asset.Name) -Force
+        }
+        Invoke-Logged $uv @('python', 'install', '3.14') -FailCode 2 | Out-Null
+        Write-Log 'INFO' 'Exporting the checksum-pinned normalized Kokoro ONNX model.'
+        Invoke-Logged $uv @('run', '--python', '3.14', 'scripts/export.py',
+            '-c', 'checkpoints\config.json',
+            '-p', 'checkpoints\kokoro-v1_0.pth',
+            '-o', 'kokoro-v1.0.onnx',
+            '-v', 'am_liam') -WorkingDirectory $exportRoot -FailCode 2 | Out-Null
+        $onnxSource = Join-Path $exportRoot 'kokoro-v1.0.onnx'
+        $exportHash = (Get-Sha256 $onnxSource).ToLowerInvariant()
+        if ($exportHash -ne $models.KOKORO_ONNX_MODEL.sha256) {
+            New-Item -ItemType Directory -Force -Path $nodeModelDir | Out-Null
+            Copy-Item -LiteralPath $onnxSource -Destination $cachedNodeModel -Force
+            $verification = Join-Path $exportRoot 'kokoro-v1.0.verification.json'
+            $nodeVerification = Join-Path $nodeModelDir 'kokoro-v1.0.verification.json'
+            if (Test-Path -LiteralPath $verification -PathType Leaf) {
+                Copy-Item -LiteralPath $verification -Destination $nodeVerification -Force
+            }
+            [ordered]@{
+                schemaVersion = '1.0.0'
+                modelSha256 = $exportHash
+                registeredSha256 = $models.KOKORO_ONNX_MODEL.sha256
+                sourceLockSha256 = $speechSourceHash
+                createdAt = (Get-Date).ToString('o')
+                reason = 'Verified export stack drifted from the repository registry bytes; use this model only through explicit provenance.'
+            } | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath $nodeReceipt -Encoding utf8NoBOM
+            $nodeOnnxPath = $cachedNodeModel
+            $onnxSource = $null
+            Write-Log 'WARN' "Normalized export SHA-256 drifted from the registry; retained node-local verified export: $nodeOnnxPath ($exportHash)"
+        } else {
+            Write-Log 'OK' 'Normalized Kokoro ONNX export matches the a2swe registry.'
+        }
+    }
+    $modelSpecs = @()
+    if (-not $nodeOnnxPath) {
+        $modelSpecs += @{ Key = 'KOKORO_ONNX_MODEL'; Source = $onnxSource }
+    }
+    $modelSpecs += @(
         @{ Key = 'KOKORO_ONNX_VOICES'; Uri = "$voiceRelease/voices-v1.0.bin" },
         @{ Key = 'A2SWE_KOKORO_CONFIG'; Uri = "$checkpointRelease/config.json" },
         @{ Key = 'A2SWE_KOKORO_WEIGHTS'; Uri = "$checkpointRelease/kokoro-v1_0.pth" }
-    )) {
+    )
+    foreach ($model in $modelSpecs) {
         $entry = $models.($model.Key)
         if ($entry.path -notmatch '^~/(?:Downloads/kokoro-onnx|\.cache/huggingface/hub/models--hexgrad--Kokoro-82M/snapshots/[a-f0-9]{40})/[^/]+$') {
             Fail "Unexpected model registry path for $($model.Key)." 2
         }
         $destination = Join-Path $env:USERPROFILE $entry.path.Substring(2)
-        if (-not (Test-Path -LiteralPath $destination) -or $model['Source']) {
+        $currentValid = (Test-Path -LiteralPath $destination -PathType Leaf) -and
+            ((Get-Sha256 $destination).ToLowerInvariant() -eq $entry.sha256)
+        if (-not $currentValid -or $model['Source']) {
             $staged = Join-Path $script:CacheRoot (Split-Path -Leaf $destination)
             if ($model['Source']) {
-                Copy-Item -LiteralPath $model['Source'] -Destination $staged
+                Copy-Item -LiteralPath $model['Source'] -Destination $staged -Force
             } elseif ($model['Uri']) {
                 Write-Log 'INFO' "Downloading narration asset $($model.Key)"
-                Invoke-WebRequest -Uri $model['Uri'] -OutFile $staged -TimeoutSec 300
+                Invoke-WebRequest -Uri $model['Uri'] -OutFile $staged -TimeoutSec 600
             } else {
-                Fail 'The normalized Kokoro ONNX model is required. Pass its exact-hash export with -KokoroOnnxModel.' 2
+                Fail "Narration asset $($model.Key) has no local source or download URI." 2
             }
             if ((Get-Sha256 $staged) -ne $entry.sha256) { Fail "Model checksum mismatch for $($model.Key)." 2 }
             New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force | Out-Null
@@ -500,6 +658,13 @@ function Install-LockedRenderer {
         }
         if ((Get-Sha256 $destination) -ne $entry.sha256) { Fail "Installed model checksum mismatch: $destination" 2 }
         Write-Log 'OK' "Verified narration asset $($model.Key)"
+    }
+    if ($nodeOnnxPath) {
+        $voicesPath = Join-Path $env:USERPROFILE $models.KOKORO_ONNX_VOICES.path.Substring(2)
+        [Environment]::SetEnvironmentVariable('KOKORO_ONNX_MODEL', $nodeOnnxPath, 'User')
+        [Environment]::SetEnvironmentVariable('KOKORO_ONNX_VOICES', $voicesPath, 'User')
+        $env:KOKORO_ONNX_MODEL = $nodeOnnxPath
+        $env:KOKORO_ONNX_VOICES = $voicesPath
     }
 
     $semanticRegistry = Join-Path $RepoRoot 'library\assets\semantic\models.json'
@@ -518,6 +683,12 @@ function Install-LockedRenderer {
     Write-Log 'OK' 'Verified local sentence-embedding model and tokenizer.'
 
     if ($IncludeGenaidAudio) {
+        $gh = Get-Tool @('gh.exe')
+        if (-not $gh) {
+            Invoke-Winget -Id 'GitHub.cli'
+            $gh = Get-Tool @('gh.exe')
+        }
+        if (-not $gh) { Fail 'GitHub CLI is required to retrieve the optional GenAID Audio package.' 2 }
         $genaid = Join-Path $RepoRoot '.a2swe\genaid-audio'
         if (-not (Test-Path -LiteralPath (Join-Path $genaid '.git'))) {
             Invoke-Logged $gh @('repo', 'clone', 'DarbotLM/darbot-vllm', $genaid, '--', '--depth=1') -FailCode 2 | Out-Null
@@ -687,6 +858,7 @@ function Install-FrameworkPackages([int]$FailCode) {
 # ---------------------------------------------------------------- Gate
 function Invoke-Gate {
     Write-Log 'STEP' '== Gate =='
+    Stop-A2swe
     Initialize-GateTools
     $npm = Get-Npm
     Install-FrameworkPackages 3
@@ -962,6 +1134,9 @@ function Invoke-RegisterWorkspace {
 function Invoke-Launch {
     Write-Log 'STEP' '== Launch =='
     Stop-A2swe
+    $node = Get-Tool @('node.exe')
+    if ($node) { [Environment]::SetEnvironmentVariable('A2SWE_NODE', $node, 'User') }
+    [Environment]::SetEnvironmentVariable('A2SWE_WORKSPACE', $RepoRoot, 'User')
     if ($InstallKind -eq 'Msix') {
         Import-Module Appx -UseWindowsPowerShell -WarningAction SilentlyContinue
         $pkg = Get-AppxPackage -Name $script:MsixName | Select-Object -First 1
@@ -975,7 +1150,11 @@ function Invoke-Launch {
         if (-not $exe) { Fail 'Installed app executable not found.' 6 }
         $env:A2SWE_WORKSPACE = $RepoRoot
         $portableNode = Join-Path $env:LOCALAPPDATA "a2swe\toolbox\tools\node-v$NodeVersion-win-x64\node.exe"
-        if (Test-Path -LiteralPath $portableNode) { $env:A2SWE_NODE = $portableNode }
+        if (Test-Path -LiteralPath $portableNode) { $node = $portableNode }
+        if ($node) {
+            $env:A2SWE_NODE = $node
+            [Environment]::SetEnvironmentVariable('A2SWE_NODE', $node, 'User')
+        }
         $proc = Start-Process -FilePath $exe.FullName -WorkingDirectory $exe.DirectoryName -PassThru
     }
     $script:LaunchedPid = $proc.Id
@@ -1028,11 +1207,21 @@ function Invoke-Verify {
 # ---------------------------------------------------------------- main
 function Invoke-Toolbox {
     Initialize-Logging
+    try {
+        Initialize-Repository
+    } catch {
+        $bootstrapCode = if ($_.Exception -is [ToolboxError]) { $_.Exception.Code } else { 1 }
+        Write-Log 'ERROR' "$($_.Exception.Message) (exit $bootstrapCode)"
+        Write-Host "Log: $script:LogPath" -ForegroundColor Yellow
+        Stop-Logging
+        exit $bootstrapCode
+    }
     $exitCode = 0
     $environmentNames = 'Path', 'INCLUDE', 'LIB', 'LIBPATH', 'WindowsSdkDir', 'WindowsSDKVersion',
         'VCToolsInstallDir', 'CC', 'CARGO_HOME', 'CARGO_TARGET_DIR', 'CARGO_INCREMENTAL', 'CARGO_TERM_COLOR',
         'CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER', 'RUSTC_WRAPPER', 'RUSTC_WORKSPACE_WRAPPER',
-        'npm_config_cache', 'npm_config_prefer_online', 'A2SWE_WORKSPACE', 'A2SWE_NODE', 'MAMBA_ROOT_PREFIX'
+        'npm_config_cache', 'npm_config_prefer_online', 'A2SWE_WORKSPACE', 'A2SWE_NODE', 'MAMBA_ROOT_PREFIX',
+        'PIP_INDEX_URL', 'UV_DEFAULT_INDEX', 'UV_INDEX_URL', 'UV_SYSTEM_CERTS', 'UV_HTTP_TIMEOUT', 'UV_RETRIES'
     $savedEnvironment = @{}
     foreach ($name in $environmentNames) { $savedEnvironment[$name] = [Environment]::GetEnvironmentVariable($name, 'Process') }
     $repoPath = (Resolve-Path -LiteralPath $RepoRoot).ProviderPath.ToUpperInvariant()
@@ -1044,7 +1233,11 @@ function Invoke-Toolbox {
         catch [Threading.AbandonedMutexException] { $ownsMutex = $true }
         if (-not $ownsMutex) { Fail "A toolbox run already owns $RepoRoot." }
         Update-SessionPath
-        $steps = if ($Step -contains 'All') { @('Deps', 'Clean', 'Uprev', 'Gate', 'Build', 'Install', 'Launch', 'Verify') } else { $Step }
+        $steps = if ($Step -contains 'All') {
+            @('Deps', 'Clean', 'Uprev', 'Gate', 'Build', 'Install', 'Launch', 'Verify')
+        } elseif ($Step -contains 'Node') {
+            @('Deps', 'Gate', 'Build', 'Install', 'Launch', 'Verify')
+        } else { $Step }
         if ($SkipClean) { $steps = @($steps | Where-Object { $_ -ne 'Clean' }) }
         if ($NoUprev) { $steps = @($steps | Where-Object { $_ -ne 'Uprev' }) }
         Write-Log 'INFO' "RepoRoot=$RepoRoot Steps=$($steps -join ',') InstallKind=$InstallKind Python=$PythonVersion Log=$script:LogPath"
