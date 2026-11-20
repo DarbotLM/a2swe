@@ -443,8 +443,9 @@ function Install-LockedRenderer {
         Invoke-Logged $git @('-C', $checkout, 'checkout', '--detach', $commit) -FailCode 2 | Out-Null
         if ((& $git -C $checkout rev-parse HEAD) -ne $commit) { Fail "Unexpected source commit for $name." 2 }
         $spec = Join-Path $checkout 'pyproject.toml'
-        $content = [IO.File]::ReadAllText($spec).Replace('Python :: 3.14', 'Python :: 3.15').Replace('py314.1', 'py315.1')
-        $content = [regex]::Replace($content, '(?m)^requires-python = "[^"]+"', 'requires-python = ">=3.15,<3.16"')
+        $pyTag = 'py' + ($renderVersion -replace '\.', '')
+        $content = [IO.File]::ReadAllText($spec).Replace('Python :: 3.14', "Python :: $renderVersion").Replace('py314.1', "$pyTag.1")
+        $content = [regex]::Replace($content, '(?m)^requires-python = "[^"]+"', 'requires-python = ">=3.14"')
         [IO.File]::WriteAllText($spec, $content, [Text.UTF8Encoding]::new($false))
         $wheelStage = Join-Path $script:CacheRoot "$name-wheel"
         Invoke-Logged $uv @('build', '--wheel', '--python', $renderPython, '--out-dir', $wheelStage,

@@ -7,7 +7,7 @@ description: Repository speech-stack rules for the shared Python 3.15 environmen
 
 The Windows renderer uses Python 3.15 in `.a2swe/speech315`. The toolbox
 provisions native ONNX Runtime and builds Kokoro, Kokoro ONNX, and Misaki
-from the verified source commits in `template/speech-sources.json`.
+from the verified source commits in `template/speech-sources.json`. Python 3.14 or later is accepted.
 The generated release records the speech dependencies and build provenance.
 
 ## Install

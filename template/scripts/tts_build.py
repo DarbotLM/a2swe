@@ -45,15 +45,15 @@ KOKORO_ONNX_VOICES = os.environ.get('KOKORO_ONNX_VOICES', '')
 KOKORO_ONNX_VOICE = os.environ.get('KOKORO_ONNX_VOICE', 'am_michael')
 KOKORO_ONNX_LANG = os.environ.get('KOKORO_ONNX_LANG', 'en-us')
 CHUNK_PAD = float(os.environ.get('CHUNK_PAD', 0.06))  
-REQUIRED_PYTHON = (3, 15)
+MIN_PYTHON = (3, 14)
 
 
-def require_python315():
+def require_supported_python():
     version = sys.version_info
-    if version[:2] != REQUIRED_PYTHON:
+    if version[:2] < MIN_PYTHON:
         actual = f'{version[0]}.{version[1]}.{version[2]}'
         raise SystemExit(
-            f'Python {REQUIRED_PYTHON[0]}.{REQUIRED_PYTHON[1]} is required for the Kokoro speech stack; '
+            f'Python {MIN_PYTHON[0]}.{MIN_PYTHON[1]} or later is required for the Kokoro speech stack; '
             f'got {actual}. Run toolbox.ps1 -Step RenderDeps.'
         )
 
@@ -438,7 +438,7 @@ def registered_onnx_path(key):
 
 async def main(narr):
     global ENGINE, KOKORO_ONNX_MODEL, KOKORO_ONNX_VOICES
-    require_python315()
+    require_supported_python()
     items = parse(narr)
     if not any(item['type'] == 'sent' and item['raw'].replace('|', '').strip() for item in items):
         raise SystemExit('Narration must contain at least one English sentence')

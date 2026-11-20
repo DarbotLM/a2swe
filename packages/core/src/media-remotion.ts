@@ -289,7 +289,7 @@ import { spawnSync } from 'node:child_process';
 const root = process.cwd();
 let python = process.env.A2SWE_PYTHON;
 if (python && !isAbsolute(python)) {
-  throw new Error('A2SWE_MP4_AUDIO_FAILED: A2SWE_PYTHON must be an absolute Python 3.15 interpreter path');
+  throw new Error('A2SWE_MP4_AUDIO_FAILED: A2SWE_PYTHON must be an absolute Python 3.14+ interpreter path');
 }
 if (!python) {
   for (let dir = root; ; dir = dirname(dir)) {
@@ -301,10 +301,10 @@ if (!python) {
 if (!python || !existsSync(python)) {
   throw new Error('A2SWE_MP4_AUDIO_FAILED: provision the Python 3.15 renderer with toolbox.ps1 -Step RenderDeps, or set absolute A2SWE_PYTHON');
 }
-const version = spawnSync(python, ['-c', 'import sys; print(sys.version.split()[0]); sys.exit(sys.version_info[:2] != (3, 15))'], { cwd: root, encoding: 'utf8', windowsHide: true });
+const version = spawnSync(python, ['-c', 'import sys; print(sys.version.split()[0]); sys.exit(sys.version_info[:2] < (3, 14))'], { cwd: root, encoding: 'utf8', windowsHide: true });
 if (version.error) throw new Error(\`A2SWE_MP4_AUDIO_FAILED: Python version check failed: \${version.error.message}\`);
 if (version.status !== 0) {
-  throw new Error(\`A2SWE_MP4_AUDIO_FAILED: Python 3.15 required; got \${version.stdout.trim() || version.stderr.trim() || 'unknown'}\`);
+  throw new Error(\`A2SWE_MP4_AUDIO_FAILED: Python 3.14 or later required; got \${version.stdout.trim() || version.stderr.trim() || 'unknown'}\`);
 }
 const result = spawnSync(python, [resolve(root, 'scripts/synthesize-audio.py'), 'speech/narration-manifest.json'], {
   cwd: root,
@@ -335,7 +335,7 @@ from urllib.parse import unquote, urldefrag, urlparse
 
 from speech_runtime import configure_native_libraries, fork_provenance
 
-REQUIRED_PYTHON = (3, 15)
+MIN_PYTHON = (3, 14)
 KOKORO_REPO = 'hexgrad/Kokoro-82M'
 OFFLINE_ENV = {
     'HF_HUB_OFFLINE': '1',
@@ -370,9 +370,9 @@ def write_json_atomic(path: Path, value: object) -> None:
         temporary.unlink(missing_ok=True)
 
 
-def require_python315() -> None:
-    if sys.version_info[:2] != REQUIRED_PYTHON:
-        fail(f'Python {REQUIRED_PYTHON[0]}.{REQUIRED_PYTHON[1]} is required; got {sys.version.split()[0]}')
+def require_supported_python() -> None:
+    if sys.version_info[:2] < MIN_PYTHON:
+        fail(f'Python {MIN_PYTHON[0]}.{MIN_PYTHON[1]} or later is required; got {sys.version.split()[0]}')
 
 
 def require_file_env(name: str, suffixes: tuple[str, ...] = ()) -> Path:
@@ -854,7 +854,7 @@ def probe_duration(path: Path) -> float:
 
 
 def main() -> None:
-    require_python315()
+    require_supported_python()
     configure_native_libraries()
     np, _, _ = import_audio_deps()
     root = Path(__file__).resolve().parents[1]

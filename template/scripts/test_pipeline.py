@@ -216,11 +216,13 @@ class PipelineTests(unittest.TestCase):
             for engine in ('kokoro', 'kokoro_onnx'):
                 self.assertEqual(module.resolve_engine(engine), engine)
 
-    def test_tts_requires_python315(self):
+    def test_tts_requires_python314_or_later(self):
         module = self.load_tts()
         with patch.object(module.sys, 'version_info', (3, 13, 0)):
-            with self.assertRaisesRegex(SystemExit, 'Python 3.15 is required'):
-                module.require_python315()
+            with self.assertRaisesRegex(SystemExit, 'Python 3.14 or later is required'):
+                module.require_supported_python()
+        with patch.object(module.sys, 'version_info', (3, 14, 0)):
+            module.require_supported_python()
 
     def test_piper_requires_model(self):
         module = self.load_tts()

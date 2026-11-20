@@ -21,6 +21,9 @@ The template package pins:
 The Windows renderer uses Python 3.15 in `.a2swe/speech315`. The toolbox
 provisions native ONNX Runtime and builds Kokoro, Kokoro ONNX, and Misaki
 from the verified source commits in `template/speech-sources.json`.
+The renderer accepts Python 3.14 or later: `-PythonVersion 3.14` builds the
+same forks for 3.14, and `A2SWE_PYTHON` may name any 3.14+ interpreter that
+holds the toolbox-verified fork wheels.
 The generated release records the speech dependencies and build provenance.
 
 ## System dependencies

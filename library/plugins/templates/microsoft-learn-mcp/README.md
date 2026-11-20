@@ -11,7 +11,7 @@ The server at `https://learn.microsoft.com/api/mcp` is free, uses streamable HTT
 
 You need:
 
-- Node.js 24 or later
+- Node.js 26 or later
 - `wiqd` v0.13.1 or later installed and signed in
 - Access to Copilot Cowork
 - Permission to provision and share an app in your Microsoft 365 development tenant
