@@ -1,0 +1,83 @@
+In this article
+Note
+This article describes features used in agents or agent flows powered by the standard harness .
+Note
+This article applies to makers with a standalone Copilot Studio subscription. If you have a Teams plan, available in select Microsoft 365 subscriptions, see Quickstart: Create a classic agent and publish it to Microsoft Teams .
+By using Copilot Studio, you can quickly and easily create powerful agents through a guided, no-code graphical experience. You don't need data scientists or developers.
+This quickstart shows you how to create an agent for the first time. Learn how to:
+Add knowledge to your agent.
+Test content changes in real time.
+Publish your agent to a demo website you can share with others.
+Create an agent
+When you create an agent, you can describe what you want your agent to do in your own words.
+The example scenario in this quickstart creates an agent called Copilot Studio Guide to help users learn about Copilot Studio based on knowledge from the official Copilot Studio documentation.
+Sign in to Copilot Studio, or sign up . You land on the Home page.
+Turn off New experience and select Submit to dismiss the Feedback panel. The Home page for agents powered by the standard harness appears.
+Note
+If you don't see the box prompting you to describe what your agent needs to do, your environment doesn't support agent creation by using natural language. For more options, see Create an agent .
+Optionally, change the primary language, solution, and schema name for your agent.
+Enter a brief description of what you want your agent to do. For example, "Help users learn how to create agents with Copilot Studio." The description can have up to 1,024 characters.
+The Overview page for your agent appears.
+When you start with a description in your own words, the AI generates the name, description, and instructions for your agent. In addition, the AI suggests triggers and channels, knowledge sources, and tools. You can ignore, accept, or dismiss these suggestions . They don't persist beyond the current session.
+Once Copilot Studio finishes provisioning your agent, you can change its name, description, and instructions. You can add triggers, knowledge sources, tools, and suggested prompts. Remember to test your changes as you go. For example, add the official Copilot Studio documentation as a knowledge source:
+In the Knowledge section, select Add next to the suggestion for https://learn.microsoft.com/microsoft-copilot-studio .
+Select Add , and then select Add to agent .
+Test and improve your agent .
+Improve your agent
+Now that you have an agent, you can test how changing your agent's instructions affects its behavior and improve it.
+Test changes to your agent
+The best way to improve your agent? Test it. Make some changes. Test it again. Repeat.
+Let's see how changing your agent's instructions affects how your agent responds to users.
+Start by testing how your agent currently responds in the test chat. Ask your agent a question. For example, ask: "How do I add a knowledge source?"
+Go to the Overview page, and update the instructions for your agent to use a different tone, like talk to users like Jane Austen.
+Test your agent's new instructions by asking the same question. How has the response changed?
+Change your agent's introduction
+Help your agent make a great first impression by replacing the default introductory message with a new one. This message lets users know what your agent does and encourages them to interact with your agent.
+In the Test your agent chat, select your agent's introductory message. The Conversation Start topic opens, and the Message node for your introductory message is in focus.
+Tip
+If you can't see the introductory message in the test panel, select the Start new test session
+icon at the top of the panel to restart the conversation.
+On the Message node, select the text of the message.
+Replace the default message with your own. In the introductory message, your agent should greet users, tell them what it does, and how to start interacting with it. You can also give users an example question or prompt.
+For Copilot Studio Guide, update the introductory message to say:
+Hello, I'm here to help you learn how to use Microsoft Copilot Studio. You can ask me all about agents: "What is an agent?" "How do I make an agent?" "How do agents work?"
+Select Save .
+To test this change, select the Start new test session
+icon at the top of the Test your agent chat panel.
+Suggest ways to start conversations
+If you're creating an agent for use in Teams or Microsoft 365, you can configure up to 10 suggested prompts that customers can choose from to start a conversation with the agent.
+To add or update suggested prompts:
+On the Overview page, go to the Suggested prompts section and select Add suggested prompts (if you don't have any suggested prompts yet) or the Edit
+icon.
+Revise or add titles and prompts, and select Save when you're done.
+Note
+Suggested prompts are meant for Teams and Microsoft Copilot. They appear on the agent's welcome page, before you start a new chat. You can't see or use them when you test your agent in Copilot Studio.
+Make your agent unique with a distinctive icon
+Select the agent icon in the top bar.
+Select Change icon .
+Choose an image from your device. The image file must be in PNG format and less than 72 KB in size, with a maximum resolution of 192 × 192 pixels.
+Select Save .
+Publish your agent
+Note
+The trial license gives you access to Copilot Studio to create agents. You can test your agents using the test chat panel. However, you can't publish the agent.
+When you're satisfied with your agent, publish it to a live or demo website. This step depends on the platforms and channels you can access. You might need to change the authentication for your demo website, depending on who you want to access your agent. Learn more in Key concepts - Publish and deploy your agent and Publish an agent to a live or demo website .
+At the top of the page, select Publish , and then select Publish again in the Publish this agent confirmation message. If the operation is successful, you see a green banner at the top of the page.
+At the top of the page, select the three dots ( … ) and select Go to demo website .
+Send the URL to others to demonstrate it.
+What's next?
+You created an agent, tested it, and published it to a demo site. Congratulations! Your agent has many more capabilities, so try it out and explore the advanced features.
+For questions not covered in the documentation or for feature ideas, visit our community and post questions.
+We'd love to hear your ideas on Copilot Studio. Visit our Ideas board and post your ideas.
+Feedback
+Was this page helpful?
+Yes
+No
+No
+Need help with this topic?
+Want to try using Ask Learn to clarify or guide you through this topic?
+Ask Learn
+Ask Learn
+Suggest a fix?
+Additional resources
+Last updated on
+2026-09-22

@@ -1,0 +1,338 @@
+{
+  "schemaVersion": "1.0.0",
+  "audience": {
+    "schemaVersion": "1.0.0",
+    "profile": "technical-operations",
+    "label": "Makers, solution architects and Power Platform administrators",
+    "context": "general"
+  },
+  "provenance": {
+    "contentId": "copilot-studio-build-to-copilot",
+    "contentDigest": "e61bf0d1cb12da328a92c9cf4c14a146eb574c10191546866ead799703ba7ceb",
+    "domainDigest": "9d0ec21651d565168374e63e9822e1320a2f0dbfc406cfb1d0d5dce8415a7d6c",
+    "canonicalFacts": "canonical/content-ir.json",
+    "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
+  },
+  "authoringInstructions": "Target audience: Makers, solution architects and Power Platform administrators. Context: General project. Address technical leaders and tenant owners together. Connect architecture, integration and security boundaries to tenant prerequisites, policy, rollout, monitoring and rollback; preserve the evidence and flag unknowns. Decision focus: Agree architectural fit and tenant readiness, name engineering and administration owners, and define a shared validation gate. Keep research and canonical claim wording/evidence unchanged across audiences. Store perspective in agent/audience-perspective.json; use the overlay for narrative, questions and implications, never as a source of facts. EBC uses Present slides, humans use the wiki and agents use agent cards. Read release/outputs/audience/technical-operations/generation-handoff.json when adapting future video scripts, narration or presentations.",
+  "decision": {
+    "canonical": "Adopt a repeatable build-publish-surface path for workflows, apps and agents.",
+    "perspective": "Agree architectural fit and tenant readiness, name engineering and administration owners, and define a shared validation gate."
+  },
+  "title": "Copilot Studio to Microsoft 365 Copilot: a step-by-step build guide",
+  "summary": "Build in Copilot Studio, surface in Copilot. This guide walks through building a workflow, an app and an agent, then publishing the agent so people can find and use it inside Microsoft 365 Copilot.",
+  "videoScript": {
+    "narrativeGuidance": "Address technical leaders and tenant owners together. Connect architecture, integration and security boundaries to tenant prerequisites, policy, rollout, monitoring and rollback; preserve the evidence and flag unknowns.",
+    "canonicalNarration": "Build in Copilot Studio, surface in Copilot. This guide walks through building a workflow, an app and an agent, then publishing the agent so people can find and use it inside Microsoft 365 Copilot.\n\nStart by mapping the job. Use an agent for conversation and judgment, a workflow for repeatable steps, and an app for structured data entry. Reasoning-heavy work runs on the Microsoft Copilot harness; rule-based classic agents and agent flows run on the standard harness.\n\nIn Copilot Studio select Workflows, then New workflow. Add a trigger and at least one action in the visual designer. To let an agent use it, start the workflow with the When an agent calls the workflow trigger. Classic agents use deterministic agent flows instead.\n\nDescribe the app in plain language. Copilot Studio may ask clarifying questions, then generates an interactive preview you refine through conversation. Publish and share it with selected people. Sharing never grants data access a user did not already have. App creation is still in preview.\n\nCreate the agent by describing it in your own words; Copilot Studio drafts its name, description and instructions. Add knowledge, then add your workflow as a tool so the agent can act. Test in the test chat, change instructions, and test again until answers are right.\n\nSelect Publish and confirm. Publishing updates every channel connected to the agent, so republish after each change. Keep the default Authenticate with Microsoft option, which uses Microsoft Entra ID for Teams and Microsoft Copilot with no manual setup.\n\nOpen the Teams and Microsoft Copilot channel panel. Keep Make agent available in Microsoft Copilot selected, or the agent only reaches Teams. Select Add channel, then See agent in Teams and Add. In Copilot, type @, pick the agent, and ask.\n\nConnected agents join the Microsoft plugin registry. Share them and they appear under Shared with you in the Microsoft 365 Agent Store. Submit for admin approval to appear in Built by your org. Content updates then need only a republish. Workflows surface through the agents that call them.",
+    "scenes": [
+      {
+        "sectionId": "pick-blocks",
+        "title": "Pick the building blocks and harness",
+        "sourceNarration": "Start by mapping the job. Use an agent for conversation and judgment, a workflow for repeatable steps, and an app for structured data entry. Reasoning-heavy work runs on the Microsoft Copilot harness; rule-based classic agents and agent flows run on the standard harness.",
+        "speakerNotes": "Evidence: overview and harness articles. Interpretation: harness choice drives billing and capability, so decide it before building.",
+        "claimIds": [
+          "c1",
+          "c2"
+        ],
+        "perspective": {
+          "decisionFocus": "Agree architectural fit and tenant readiness, name engineering and administration owners, and define a shared validation gate.",
+          "questions": [
+            "Pick the building blocks and harness: How do integration and security boundaries map to tenant permissions and policies?",
+            "Pick the building blocks and harness: Which engineering and tenant administration owners must validate prerequisites?",
+            "Pick the building blocks and harness: What technical acceptance, monitoring and rollback criteria govern rollout?"
+          ],
+          "implications": [
+            "Evaluate architecture and tenant governance together using the cited facts.",
+            "Resolve handoffs between technical leadership and tenant administration before expanding rollout."
+          ]
+        }
+      },
+      {
+        "sectionId": "build-workflow",
+        "title": "Build the workflow",
+        "sourceNarration": "In Copilot Studio select Workflows, then New workflow. Add a trigger and at least one action in the visual designer. To let an agent use it, start the workflow with the When an agent calls the workflow trigger. Classic agents use deterministic agent flows instead.",
+        "speakerNotes": "Evidence: workflows overview create steps and the agent-tool trigger; agent flows overview for the standard harness. Interpretation: the trigger choice is what makes a workflow reusable by agents.",
+        "claimIds": [
+          "c2",
+          "c3"
+        ],
+        "perspective": {
+          "decisionFocus": "Agree architectural fit and tenant readiness, name engineering and administration owners, and define a shared validation gate.",
+          "questions": [
+            "Build the workflow: How do integration and security boundaries map to tenant permissions and policies?",
+            "Build the workflow: Which engineering and tenant administration owners must validate prerequisites?",
+            "Build the workflow: What technical acceptance, monitoring and rollback criteria govern rollout?"
+          ],
+          "implications": [
+            "Evaluate architecture and tenant governance together using the cited facts.",
+            "Resolve handoffs between technical leadership and tenant administration before expanding rollout."
+          ]
+        }
+      },
+      {
+        "sectionId": "build-app",
+        "title": "Build the app",
+        "sourceNarration": "Describe the app in plain language. Copilot Studio may ask clarifying questions, then generates an interactive preview you refine through conversation. Publish and share it with selected people. Sharing never grants data access a user did not already have. App creation is still in preview.",
+        "speakerNotes": "Evidence: apps overview and overview preview note. Interpretation: treat apps as a companion surface for structured input, governed by user identity.",
+        "claimIds": [
+          "c4"
+        ],
+        "perspective": {
+          "decisionFocus": "Agree architectural fit and tenant readiness, name engineering and administration owners, and define a shared validation gate.",
+          "questions": [
+            "Build the app: How do integration and security boundaries map to tenant permissions and policies?",
+            "Build the app: Which engineering and tenant administration owners must validate prerequisites?",
+            "Build the app: What technical acceptance, monitoring and rollback criteria govern rollout?"
+          ],
+          "implications": [
+            "Evaluate architecture and tenant governance together using the cited facts.",
+            "Resolve handoffs between technical leadership and tenant administration before expanding rollout."
+          ]
+        }
+      },
+      {
+        "sectionId": "build-agent",
+        "title": "Build the agent",
+        "sourceNarration": "Create the agent by describing it in your own words; Copilot Studio drafts its name, description and instructions. Add knowledge, then add your workflow as a tool so the agent can act. Test in the test chat, change instructions, and test again until answers are right.",
+        "speakerNotes": "Evidence: quickstart and agents overview. Interpretation: wiring the workflow in as a tool is the bridge from conversation to action.",
+        "claimIds": [
+          "c1",
+          "c5"
+        ],
+        "perspective": {
+          "decisionFocus": "Agree architectural fit and tenant readiness, name engineering and administration owners, and define a shared validation gate.",
+          "questions": [
+            "Build the agent: How do integration and security boundaries map to tenant permissions and policies?",
+            "Build the agent: Which engineering and tenant administration owners must validate prerequisites?",
+            "Build the agent: What technical acceptance, monitoring and rollback criteria govern rollout?"
+          ],
+          "implications": [
+            "Evaluate architecture and tenant governance together using the cited facts.",
+            "Resolve handoffs between technical leadership and tenant administration before expanding rollout."
+          ]
+        }
+      },
+      {
+        "sectionId": "publish",
+        "title": "Publish the agent",
+        "sourceNarration": "Select Publish and confirm. Publishing updates every channel connected to the agent, so republish after each change. Keep the default Authenticate with Microsoft option, which uses Microsoft Entra ID for Teams and Microsoft Copilot with no manual setup.",
+        "speakerNotes": "Evidence: publish fundamentals. Interpretation: one publish action fans out to all channels, so treat it as a release.",
+        "claimIds": [
+          "c6"
+        ],
+        "perspective": {
+          "decisionFocus": "Agree architectural fit and tenant readiness, name engineering and administration owners, and define a shared validation gate.",
+          "questions": [
+            "Publish the agent: How do integration and security boundaries map to tenant permissions and policies?",
+            "Publish the agent: Which engineering and tenant administration owners must validate prerequisites?",
+            "Publish the agent: What technical acceptance, monitoring and rollback criteria govern rollout?"
+          ],
+          "implications": [
+            "Evaluate architecture and tenant governance together using the cited facts.",
+            "Resolve handoffs between technical leadership and tenant administration before expanding rollout."
+          ]
+        }
+      },
+      {
+        "sectionId": "connect-copilot",
+        "title": "Connect to Microsoft 365 Copilot",
+        "sourceNarration": "Open the Teams and Microsoft Copilot channel panel. Keep Make agent available in Microsoft Copilot selected, or the agent only reaches Teams. Select Add channel, then See agent in Teams and Add. In Copilot, type @, pick the agent, and ask.",
+        "speakerNotes": "Evidence: Teams and Microsoft Copilot channel article. Interpretation: the Microsoft Copilot checkbox is the single switch that decides whether the agent surfaces in Copilot.",
+        "claimIds": [
+          "c7"
+        ],
+        "perspective": {
+          "decisionFocus": "Agree architectural fit and tenant readiness, name engineering and administration owners, and define a shared validation gate.",
+          "questions": [
+            "Connect to Microsoft 365 Copilot: How do integration and security boundaries map to tenant permissions and policies?",
+            "Connect to Microsoft 365 Copilot: Which engineering and tenant administration owners must validate prerequisites?",
+            "Connect to Microsoft 365 Copilot: What technical acceptance, monitoring and rollback criteria govern rollout?"
+          ],
+          "implications": [
+            "Evaluate architecture and tenant governance together using the cited facts.",
+            "Resolve handoffs between technical leadership and tenant administration before expanding rollout."
+          ]
+        }
+      },
+      {
+        "sectionId": "surface-copilot",
+        "title": "How it surfaces in Copilot",
+        "sourceNarration": "Connected agents join the Microsoft plugin registry. Share them and they appear under Shared with you in the Microsoft 365 Agent Store. Submit for admin approval to appear in Built by your org. Content updates then need only a republish. Workflows surface through the agents that call them.",
+        "speakerNotes": "Evidence: channel article on the plugin registry, Agent Store sections and re-approval rules. Interpretation: workflows are invisible to users directly; they surface as agent actions inside Copilot.",
+        "claimIds": [
+          "c3",
+          "c8"
+        ],
+        "perspective": {
+          "decisionFocus": "Agree architectural fit and tenant readiness, name engineering and administration owners, and define a shared validation gate.",
+          "questions": [
+            "How it surfaces in Copilot: How do integration and security boundaries map to tenant permissions and policies?",
+            "How it surfaces in Copilot: Which engineering and tenant administration owners must validate prerequisites?",
+            "How it surfaces in Copilot: What technical acceptance, monitoring and rollback criteria govern rollout?"
+          ],
+          "implications": [
+            "Evaluate architecture and tenant governance together using the cited facts.",
+            "Resolve handoffs between technical leadership and tenant administration before expanding rollout."
+          ]
+        }
+      }
+    ]
+  },
+  "presentation": {
+    "view": "present.html",
+    "slideOrder": [
+      "pick-blocks",
+      "build-workflow",
+      "build-app",
+      "build-agent",
+      "publish",
+      "connect-copilot",
+      "surface-copilot"
+    ]
+  },
+  "citations": [
+    {
+      "evidenceId": "ev-01",
+      "sourceTitle": "Overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-02",
+      "sourceTitle": "Overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-03",
+      "sourceTitle": "Overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-04",
+      "sourceTitle": "Harnesses in Copilot Studio - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-05",
+      "sourceTitle": "Harnesses in Copilot Studio - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-06",
+      "sourceTitle": "Workflows overview (Microsoft Copilot) - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-07",
+      "sourceTitle": "Workflows overview (Microsoft Copilot) - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-08",
+      "sourceTitle": "Workflows overview (Microsoft Copilot) - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-09",
+      "sourceTitle": "Agent flows overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-10",
+      "sourceTitle": "Agent flows overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-11",
+      "sourceTitle": "Apps overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/apps-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-12",
+      "sourceTitle": "Apps overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/apps-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-13",
+      "sourceTitle": "Agents overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-14",
+      "sourceTitle": "Quickstart: Create and deploy an agent with the standard harness - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-get-started",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-15",
+      "sourceTitle": "Quickstart: Create and deploy an agent with the standard harness - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-get-started",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-16",
+      "sourceTitle": "Key concepts - Publish and deploy your agent - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-fundamentals-publish-channels",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-17",
+      "sourceTitle": "Key concepts - Publish and deploy your agent - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-fundamentals-publish-channels",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-18",
+      "sourceTitle": "Connect and configure an agent for Teams and Microsoft Copilot - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-19",
+      "sourceTitle": "Connect and configure an agent for Teams and Microsoft Copilot - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-20",
+      "sourceTitle": "Connect and configure an agent for Teams and Microsoft Copilot - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-21",
+      "sourceTitle": "Connect and configure an agent for Teams and Microsoft Copilot - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-22",
+      "sourceTitle": "Connect and configure an agent for Teams and Microsoft Copilot - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-23",
+      "sourceTitle": "Connect and configure an agent for Teams and Microsoft Copilot - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-24",
+      "sourceTitle": "Connect and configure an agent for Teams and Microsoft Copilot - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    }
+  ]
+}

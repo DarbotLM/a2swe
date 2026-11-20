@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentId": "copilot-studio-build-to-copilot",
+  "contentDigest": "e61bf0d1cb12da328a92c9cf4c14a146eb574c10191546866ead799703ba7ceb",
+  "text": "Build in Copilot Studio, surface in Copilot. This guide walks through building a workflow, an app and an agent, then publishing the agent so people can find and use it inside Microsoft 365 Copilot.\n\nStart by mapping the job. Use an agent for conversation and judgment, a workflow for repeatable steps, and an app for structured data entry. Reasoning-heavy work runs on the Microsoft Copilot harness; rule-based classic agents and agent flows run on the standard harness.\n\nIn Copilot Studio select Workflows, then New workflow. Add a trigger and at least one action in the visual designer. To let an agent use it, start the workflow with the When an agent calls the workflow trigger. Classic agents use deterministic agent flows instead.\n\nDescribe the app in plain language. Copilot Studio may ask clarifying questions, then generates an interactive preview you refine through conversation. Publish and share it with selected people. Sharing never grants data access a user did not already have. App creation is still in preview.\n\nCreate the agent by describing it in your own words; Copilot Studio drafts its name, description and instructions. Add knowledge, then add your workflow as a tool so the agent can act. Test in the test chat, change instructions, and test again until answers are right.\n\nSelect Publish and confirm. Publishing updates every channel connected to the agent, so republish after each change. Keep the default Authenticate with Microsoft option, which uses Microsoft Entra ID for Teams and Microsoft Copilot with no manual setup.\n\nOpen the Teams and Microsoft Copilot channel panel. Keep Make agent available in Microsoft Copilot selected, or the agent only reaches Teams. Select Add channel, then See agent in Teams and Add. In Copilot, type @, pick the agent, and ask.\n\nConnected agents join the Microsoft plugin registry. Share them and they appear under Shared with you in the Microsoft 365 Agent Store. Submit for admin approval to appear in Built by your org. Content updates then need only a republish. Workflows surface through the agents that call them.",
+  "segments": [
+    {
+      "text": "Build in Copilot Studio, surface in Copilot. This guide walks through building a workflow, an app and an agent, then publishing the agent so people can find and use it inside Microsoft 365 Copilot.",
+      "sceneId": "title"
+    },
+    {
+      "text": "Start by mapping the job. Use an agent for conversation and judgment, a workflow for repeatable steps, and an app for structured data entry. Reasoning-heavy work runs on the Microsoft Copilot harness; rule-based classic agents and agent flows run on the standard harness.",
+      "sceneId": "pick-blocks"
+    },
+    {
+      "text": "In Copilot Studio select Workflows, then New workflow. Add a trigger and at least one action in the visual designer. To let an agent use it, start the workflow with the When an agent calls the workflow trigger. Classic agents use deterministic agent flows instead.",
+      "sceneId": "build-workflow"
+    },
+    {
+      "text": "Describe the app in plain language. Copilot Studio may ask clarifying questions, then generates an interactive preview you refine through conversation. Publish and share it with selected people. Sharing never grants data access a user did not already have. App creation is still in preview.",
+      "sceneId": "build-app"
+    },
+    {
+      "text": "Create the agent by describing it in your own words; Copilot Studio drafts its name, description and instructions. Add knowledge, then add your workflow as a tool so the agent can act. Test in the test chat, change instructions, and test again until answers are right.",
+      "sceneId": "build-agent"
+    },
+    {
+      "text": "Select Publish and confirm. Publishing updates every channel connected to the agent, so republish after each change. Keep the default Authenticate with Microsoft option, which uses Microsoft Entra ID for Teams and Microsoft Copilot with no manual setup.",
+      "sceneId": "publish"
+    },
+    {
+      "text": "Open the Teams and Microsoft Copilot channel panel. Keep Make agent available in Microsoft Copilot selected, or the agent only reaches Teams. Select Add channel, then See agent in Teams and Add. In Copilot, type @, pick the agent, and ask.",
+      "sceneId": "connect-copilot"
+    },
+    {
+      "text": "Connected agents join the Microsoft plugin registry. Share them and they appear under Shared with you in the Microsoft 365 Agent Store. Submit for admin approval to appear in Built by your org. Content updates then need only a republish. Workflows surface through the agents that call them.",
+      "sceneId": "surface-copilot"
+    }
+  ],
+  "narrationSha256": "98114395b5c89cf04c8b76270a3e9fa6b24a9834a33510f2ca3dd73b09dfdfef",
+  "language": "en",
+  "externalTransfer": false,
+  "voiceProfile": {
+    "id": "am_michael",
+    "name": "Michael (stock, US)",
+    "language": "a",
+    "speed": 1,
+    "kind": "stock",
+    "description": "Stock Kokoro English style pack.",
+    "pronunciations": {
+      "Cowork": "co-work",
+      "Microsoft 365": "Microsoft three sixty five",
+      "MCP": "M C P",
+      "API": "A P I",
+      "APIs": "A P I s",
+      "Entra ID": "Entra I D",
+      "@": "at"
+    }
+  },
+  "outputWav": "public/assets/copilot-studio-build-to-copilot/audio.wav",
+  "metadataPath": "audio/narration-metadata.json",
+  "sampleRate": 48000,
+  "channels": 2,
+  "expectedDurationSeconds": 141,
+  "maxDurationDriftSeconds": 0.06666666666666667,
+  "allowedEngines": [
+    "kokoro",
+    "kokoro_onnx"
+  ],
+  "modelPathContract": {
+    "kokoro": [
+      "A2SWE_KOKORO_CONFIG",
+      "A2SWE_KOKORO_WEIGHTS",
+      "KOKORO_ONNX_VOICES"
+    ],
+    "kokoro_onnx": [
+      "KOKORO_ONNX_MODEL",
+      "KOKORO_ONNX_VOICES"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+flowchart LR
+  t["TRIGGER<br/>When an agent calls"] --> a1["ACTION<br/>connector"]
+  a1 --> a2["ACTION<br/>AI prompt"]
+  a2 --> a3["HUMAN<br/>approval"]
+  a3 --> r["RETURN<br/>to agent"]

@@ -1,0 +1,359 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentId": "copilot-studio-build-to-copilot",
+  "domainDigest": "9d0ec21651d565168374e63e9822e1320a2f0dbfc406cfb1d0d5dce8415a7d6c",
+  "title": "Copilot Studio to Microsoft 365 Copilot: a step-by-step build guide",
+  "audience": "Makers, solution architects and Power Platform administrators",
+  "decision": "Adopt a repeatable build-publish-surface path for workflows, apps and agents.",
+  "language": "en",
+  "summary": "Build in Copilot Studio, surface in Copilot. This guide walks through building a workflow, an app and an agent, then publishing the agent so people can find and use it inside Microsoft 365 Copilot.",
+  "claims": [
+    {
+      "claimId": "c1",
+      "text": "Copilot Studio builds agents, workflows and agent flows, and those building blocks can be combined so a workflow calls an agent or an agent calls a workflow.",
+      "evidenceIds": [
+        "ev-01",
+        "ev-02",
+        "ev-13"
+      ]
+    },
+    {
+      "claimId": "c2",
+      "text": "Choose the harness first: the Microsoft Copilot harness runs reasoning-heavy agents and workflows; the standard harness runs rule-based classic agents and deterministic agent flows.",
+      "evidenceIds": [
+        "ev-04",
+        "ev-05",
+        "ev-06",
+        "ev-09",
+        "ev-10"
+      ]
+    },
+    {
+      "claimId": "c3",
+      "text": "A workflow is a trigger plus at least one action, and a workflow with the When an agent calls the workflow trigger becomes a tool an agent can use.",
+      "evidenceIds": [
+        "ev-06",
+        "ev-07",
+        "ev-08"
+      ]
+    },
+    {
+      "claimId": "c4",
+      "text": "Apps are created from a natural-language description, refined in an interactive preview, then published and shared, while data access stays bound to each signed-in user. App creation is in preview.",
+      "evidenceIds": [
+        "ev-03",
+        "ev-11",
+        "ev-12"
+      ]
+    },
+    {
+      "claimId": "c5",
+      "text": "An agent starts from a plain-language description that generates its name, description and instructions, then improves through a repeated test loop.",
+      "evidenceIds": [
+        "ev-14",
+        "ev-15"
+      ]
+    },
+    {
+      "claimId": "c6",
+      "text": "Publishing updates every connected channel, and agents use Microsoft Entra ID authentication for Teams and Microsoft Copilot by default.",
+      "evidenceIds": [
+        "ev-16",
+        "ev-17"
+      ]
+    },
+    {
+      "claimId": "c7",
+      "text": "An agent reaches Microsoft 365 Copilot only after it is published and the Teams and Microsoft Copilot channel is added with Make agent available in Microsoft Copilot selected; users then invoke it with @.",
+      "evidenceIds": [
+        "ev-18",
+        "ev-19",
+        "ev-20"
+      ]
+    },
+    {
+      "claimId": "c8",
+      "text": "Distribution in Copilot runs through the Microsoft plugin registry: shared users see it under Shared with you in the Microsoft 365 Agent Store, and admin approval places it in Built by your org without re-approval for content updates.",
+      "evidenceIds": [
+        "ev-21",
+        "ev-22",
+        "ev-23",
+        "ev-24"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "evidenceId": "ev-01",
+      "sourceTitle": "Overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-02",
+      "sourceTitle": "Overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-03",
+      "sourceTitle": "Overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-04",
+      "sourceTitle": "Harnesses in Copilot Studio - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-05",
+      "sourceTitle": "Harnesses in Copilot Studio - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-06",
+      "sourceTitle": "Workflows overview (Microsoft Copilot) - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-07",
+      "sourceTitle": "Workflows overview (Microsoft Copilot) - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-08",
+      "sourceTitle": "Workflows overview (Microsoft Copilot) - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-09",
+      "sourceTitle": "Agent flows overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-10",
+      "sourceTitle": "Agent flows overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-11",
+      "sourceTitle": "Apps overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/apps-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-12",
+      "sourceTitle": "Apps overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/apps-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-13",
+      "sourceTitle": "Agents overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-overview",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-14",
+      "sourceTitle": "Quickstart: Create and deploy an agent with the standard harness - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-get-started",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-15",
+      "sourceTitle": "Quickstart: Create and deploy an agent with the standard harness - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-get-started",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-16",
+      "sourceTitle": "Key concepts - Publish and deploy your agent - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-fundamentals-publish-channels",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-17",
+      "sourceTitle": "Key concepts - Publish and deploy your agent - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-fundamentals-publish-channels",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-18",
+      "sourceTitle": "Connect and configure an agent for Teams and Microsoft Copilot - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-19",
+      "sourceTitle": "Connect and configure an agent for Teams and Microsoft Copilot - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-20",
+      "sourceTitle": "Connect and configure an agent for Teams and Microsoft Copilot - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-21",
+      "sourceTitle": "Connect and configure an agent for Teams and Microsoft Copilot - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-22",
+      "sourceTitle": "Connect and configure an agent for Teams and Microsoft Copilot - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-23",
+      "sourceTitle": "Connect and configure an agent for Teams and Microsoft Copilot - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    },
+    {
+      "evidenceId": "ev-24",
+      "sourceTitle": "Connect and configure an agent for Teams and Microsoft Copilot - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams",
+      "retrievedAt": "2026-11-20T12:50:00.000Z"
+    }
+  ],
+  "assets": [],
+  "sections": [
+    {
+      "sectionId": "pick-blocks",
+      "title": "Pick the building blocks and harness",
+      "body": "Start by mapping the job. Use an agent for conversation and judgment, a workflow for repeatable steps, and an app for structured data entry. Reasoning-heavy work runs on the Microsoft Copilot harness; rule-based classic agents and agent flows run on the standard harness.",
+      "claimIds": [
+        "c1",
+        "c2"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Evidence: overview and harness articles. Interpretation: harness choice drives billing and capability, so decide it before building.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  job[\"BUSINESS<br/>JOB\"] --> agent[\"AGENT<br/>converse + decide\"]\n  job --> wf[\"WORKFLOW<br/>repeatable steps\"]\n  job --> app[\"APP<br/>structured UI\"]\n  agent --> h1[\"COPILOT<br/>HARNESS\"]\n  wf --> h1\n  agent -.classic.-> h2[\"STANDARD<br/>HARNESS\"]",
+        "caption": "Map each part of the job to a building block, then to a harness."
+      }
+    },
+    {
+      "sectionId": "build-workflow",
+      "title": "Build the workflow",
+      "body": "In Copilot Studio select Workflows, then New workflow. Add a trigger and at least one action in the visual designer. To let an agent use it, start the workflow with the When an agent calls the workflow trigger. Classic agents use deterministic agent flows instead.",
+      "claimIds": [
+        "c2",
+        "c3"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Evidence: workflows overview create steps and the agent-tool trigger; agent flows overview for the standard harness. Interpretation: the trigger choice is what makes a workflow reusable by agents.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  t[\"TRIGGER<br/>When an agent calls\"] --> a1[\"ACTION<br/>connector\"]\n  a1 --> a2[\"ACTION<br/>AI prompt\"]\n  a2 --> a3[\"HUMAN<br/>approval\"]\n  a3 --> r[\"RETURN<br/>to agent\"]",
+        "caption": "A workflow is a trigger plus actions; the agent-call trigger turns it into a tool."
+      }
+    },
+    {
+      "sectionId": "build-app",
+      "title": "Build the app",
+      "body": "Describe the app in plain language. Copilot Studio may ask clarifying questions, then generates an interactive preview you refine through conversation. Publish and share it with selected people. Sharing never grants data access a user did not already have. App creation is still in preview.",
+      "claimIds": [
+        "c4"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Evidence: apps overview and overview preview note. Interpretation: treat apps as a companion surface for structured input, governed by user identity.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  d[\"DESCRIBE\"] --> q[\"CLARIFY\"] --> p[\"PREVIEW\"] --> r[\"REFINE\"] --> s[\"PUBLISH<br/>+ SHARE\"]",
+        "caption": "App creation is a conversational loop from description to a shared, published app."
+      }
+    },
+    {
+      "sectionId": "build-agent",
+      "title": "Build the agent",
+      "body": "Create the agent by describing it in your own words; Copilot Studio drafts its name, description and instructions. Add knowledge, then add your workflow as a tool so the agent can act. Test in the test chat, change instructions, and test again until answers are right.",
+      "claimIds": [
+        "c1",
+        "c5"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Evidence: quickstart and agents overview. Interpretation: wiring the workflow in as a tool is the bridge from conversation to action.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  desc[\"DESCRIBE\"] --> inst[\"INSTRUCTIONS\"]\n  inst --> know[\"KNOWLEDGE\"]\n  inst --> tool[\"WORKFLOW<br/>AS TOOL\"]\n  know --> test[\"TEST<br/>LOOP\"]\n  tool --> test",
+        "caption": "An agent combines instructions, knowledge and workflow tools, proven in a test loop."
+      }
+    },
+    {
+      "sectionId": "publish",
+      "title": "Publish the agent",
+      "body": "Select Publish and confirm. Publishing updates every channel connected to the agent, so republish after each change. Keep the default Authenticate with Microsoft option, which uses Microsoft Entra ID for Teams and Microsoft Copilot with no manual setup.",
+      "claimIds": [
+        "c6"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Evidence: publish fundamentals. Interpretation: one publish action fans out to all channels, so treat it as a release.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  pub[\"PUBLISH\"] --> c1[\"TEAMS\"]\n  pub --> c2[\"MICROSOFT 365<br/>COPILOT\"]\n  pub --> c3[\"WEB + OTHER<br/>CHANNELS\"]\n  id[\"ENTRA ID<br/>default auth\"] -.-> pub",
+        "caption": "Publishing fans out to every connected channel under Entra ID authentication."
+      }
+    },
+    {
+      "sectionId": "connect-copilot",
+      "title": "Connect to Microsoft 365 Copilot",
+      "body": "Open the Teams and Microsoft Copilot channel panel. Keep Make agent available in Microsoft Copilot selected, or the agent only reaches Teams. Select Add channel, then See agent in Teams and Add. In Copilot, type @, pick the agent, and ask.",
+      "claimIds": [
+        "c7"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Evidence: Teams and Microsoft Copilot channel article. Interpretation: the Microsoft Copilot checkbox is the single switch that decides whether the agent surfaces in Copilot.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  ch[\"CHANNEL<br/>Teams + Copilot\"] --> chk[\"MAKE AVAILABLE IN<br/>MICROSOFT COPILOT\"]\n  chk --> add[\"ADD CHANNEL\"] --> inst[\"SEE AGENT<br/>IN TEAMS: ADD\"] --> at[\"@ AGENT<br/>in Copilot\"]",
+        "caption": "One checkbox decides whether the agent appears in Microsoft 365 Copilot."
+      }
+    },
+    {
+      "sectionId": "surface-copilot",
+      "title": "How it surfaces in Copilot",
+      "body": "Connected agents join the Microsoft plugin registry. Share them and they appear under Shared with you in the Microsoft 365 Agent Store. Submit for admin approval to appear in Built by your org. Content updates then need only a republish. Workflows surface through the agents that call them.",
+      "claimIds": [
+        "c3",
+        "c8"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Evidence: channel article on the plugin registry, Agent Store sections and re-approval rules. Interpretation: workflows are invisible to users directly; they surface as agent actions inside Copilot.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  reg[\"PLUGIN<br/>REGISTRY\"] --> sw[\"AGENT STORE<br/>Shared with you\"]\n  reg --> org[\"ADMIN APPROVAL<br/>Built by your org\"]\n  sw --> cop[\"MICROSOFT 365<br/>COPILOT\"]\n  org --> cop\n  wf[\"WORKFLOW\"] -->|called by| ag[\"AGENT\"] --> reg",
+        "caption": "Agents surface in Copilot through the registry and Agent Store; workflows surface through agents."
+      }
+    }
+  ],
+  "voice": {
+    "style": "clear, practical maker walkthrough",
+    "profileId": "am_michael",
+    "speed": 1,
+    "pronunciations": {
+      "Microsoft 365": "Microsoft three sixty five",
+      "MCP": "M C P",
+      "API": "A P I",
+      "APIs": "A P I s",
+      "Entra ID": "Entra I D",
+      "@": "at"
+    },
+    "narration": "Build in Copilot Studio, surface in Copilot. This guide walks through building a workflow, an app and an agent, then publishing the agent so people can find and use it inside Microsoft 365 Copilot.\n\nStart by mapping the job. Use an agent for conversation and judgment, a workflow for repeatable steps, and an app for structured data entry. Reasoning-heavy work runs on the Microsoft Copilot harness; rule-based classic agents and agent flows run on the standard harness.\n\nIn Copilot Studio select Workflows, then New workflow. Add a trigger and at least one action in the visual designer. To let an agent use it, start the workflow with the When an agent calls the workflow trigger. Classic agents use deterministic agent flows instead.\n\nDescribe the app in plain language. Copilot Studio may ask clarifying questions, then generates an interactive preview you refine through conversation. Publish and share it with selected people. Sharing never grants data access a user did not already have. App creation is still in preview.\n\nCreate the agent by describing it in your own words; Copilot Studio drafts its name, description and instructions. Add knowledge, then add your workflow as a tool so the agent can act. Test in the test chat, change instructions, and test again until answers are right.\n\nSelect Publish and confirm. Publishing updates every channel connected to the agent, so republish after each change. Keep the default Authenticate with Microsoft option, which uses Microsoft Entra ID for Teams and Microsoft Copilot with no manual setup.\n\nOpen the Teams and Microsoft Copilot channel panel. Keep Make agent available in Microsoft Copilot selected, or the agent only reaches Teams. Select Add channel, then See agent in Teams and Add. In Copilot, type @, pick the agent, and ask.\n\nConnected agents join the Microsoft plugin registry. Share them and they appear under Shared with you in the Microsoft 365 Agent Store. Submit for admin approval to appear in Built by your org. Content updates then need only a republish. Workflows surface through the agents that call them.",
+    "externalTransfer": false
+  },
+  "distribution": "external"
+}

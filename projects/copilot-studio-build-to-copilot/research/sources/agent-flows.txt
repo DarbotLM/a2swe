@@ -1,0 +1,69 @@
+In this article
+Note
+This article describes features used in agents or agent flows powered by the standard harness .
+Agent flows are part of the standard harness experience in Copilot Studio. You create and manage them as classic agents.
+Flows in Copilot Studio automate repetitive tasks and integrate your apps and services. You can trigger a flow manually, based on other automated events or agents, or on a schedule.
+Flows consume Copilot Studio capacity for each action they execute.
+Benefits of agent flows
+Agent flows offer several benefits.
+Consistent execution : Agent flows are deterministic. They execute actions or tasks following a rule-based path. The same input always produces the same output, making them reliable and predictable.
+Simple flow creation : You can design, edit, and automate agent flows directly in Copilot Studio, using AI-driven suggestions for triggers, actions, and automation steps.
+End-to-end process visibility : Design agent flows, monitor their performance, and get actionable insights to improve your automation projects, all in Copilot Studio's unified interface. You can also view details of an agent flow, such as the flow name, description, and status.
+Triggers and actions in agent flows
+An agent flow consists of a trigger and at least one action.
+Triggers
+A trigger is an event that starts an agent flow. Triggers can be instant (manually run on demand), based on a schedule, or triggered by other events.
+Actions
+An action is a task that an agent flow performs. For example, you want to get a notification in Microsoft Teams when your manager sends you an email. Receiving an email from your manager is the trigger that starts this agent flow. Sending a message in Microsoft Teams is the action that happens in response.
+There are different types of actions you can use in agent flows:
+AI capabilities: AI-driven actions that leverage large language models (LLMs) to generate text, process documents, run a prompt on a model, call an agent, and create a natural language reply to a calling agent.
+Human in the loop: Actions that require human intervention, such as approval requests or providing information.
+Built-in tools: Control structures for looping and branching, data operations, date and time functions, and child flows.
+Connectors: Connect to various services to perform tasks and retrieve data. Connectors include Microsoft 365 services, third-party services, and custom connectors.
+Work with agent flows in solutions
+Agent flows are included in solutions, where you have access to advanced capabilities, such as drafts and versioning, export, import, and customization. You can manage solutions in the Power Platform admin center.
+Manage agent flow capacity usage
+Every action your agent flow executes consumes Copilot Studio capacity .
+Important
+When an environment has no Copilot Credits available, new agent flow runs are blocked until credits are available. Agent flow runs that are in progress complete normally. Agent flow runs that an agent starts while a user who is authenticated with a Microsoft 365 Copilot license is interacting with it aren't affected, and neither are test runs from the flow designer or the agent's test chat. Agent flow runs that an agent starts while it runs autonomously, for example after an event trigger or a Power Automate flow starts it, are charged and can be blocked, even if the users in your organization have Microsoft 365 Copilot licenses. To avoid interruption, monitor capacity usage and consider enabling pay-as-you-go billing . Learn more about agent flow enforcement .
+In the Power Platform admin center > Licensing > Copilot Studio , review the Agent flow actions used by each agent flow.
+Testing an agent flow in the flow designer or from the agent's test chat doesn't consume Copilot Studio capacity.
+Here's how to calculate the capacity that's used when an agent flow is run as an action in an agent:
+When you run an agent flow from a topic, you consume one Classic answer plus the agent flow actions.
+When you run an agent flow using generative orchestration , you consume one Autonomous action plus the agent flow actions.
+When you run agent flows from the agent's embedded test chat, either from a topic or as a generative action, you don't consume agent flow capacity.
+Create agent flows
+You can create an agent flow in Copilot Studio in the Designer . Build an agent flow by dragging and dropping components on a canvas in the visual designer. You can add actions, conditions, and loops to create sophisticated automation scenarios. Learn more in Edit and manage your agent flow in the designer .
+To get started with the standard harness, go to the Workflows page, select More create options next to New workflow , and under Build with standard orchestration , select Agent flows .
+If you're currently using the Microsoft Copilot harness, creating or editing an agent flow with the standard harness opens that in a new browser tab.
+Agent flows that have the When an agent calls the flow trigger can be added as tools in agents. Learn more in Add an agent flow to an agent .
+Convert a Power Automate flow to an agent flow
+If you already have a Power Automate cloud flow that does what you want, you can convert it to an agent flow. By converting it, you can manage the flow in Copilot Studio and use Copilot Studio capacity instead of Power Automate billing. You can still access the flow from Power Automate.
+To convert the flow, you need available Copilot Studio capacity, either prepaid or pay-as-you-go, in the environment. Conversion is a one-way operation. You can't reverse it because the flow's billing changes.
+Open the cloud flow's detail page in the Power Automate portal .
+Ensure that the flow is in a solution.
+If the Solutions tile appears on the right side of the detail page, the flow is in a solution. If the Solutions tile doesn't appear, add the flow to a solution before continuing.
+Ensure that the flow is in the Power Platform environment that you want to consume Copilot Studio capacity from.
+If Copilot Studio capacity isn't allocated to the environment yet, contact your Power Platform administrator for assistance.
+Select Edit .
+Change the flow's plan to Copilot Studio .
+Select Save .
+When prompted, confirm that you want to convert the flow.
+Note
+You can only convert a Power Automate flow to an agent flow. You can't convert a Power Automate flow to the new workflow format.
+Related information
+Edit and manage your agent flow in the designer
+FAQ for Copilot in cloud flows
+Feedback
+Was this page helpful?
+Yes
+No
+No
+Need help with this topic?
+Want to try using Ask Learn to clarify or guide you through this topic?
+Ask Learn
+Ask Learn
+Suggest a fix?
+Additional resources
+Last updated on
+2026-11-04

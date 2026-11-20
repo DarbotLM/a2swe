@@ -1,0 +1,6 @@
+flowchart LR
+  reg["PLUGIN<br/>REGISTRY"] --> sw["AGENT STORE<br/>Shared with you"]
+  reg --> org["ADMIN APPROVAL<br/>Built by your org"]
+  sw --> cop["MICROSOFT 365<br/>COPILOT"]
+  org --> cop
+  wf["WORKFLOW"] -->|called by| ag["AGENT"] --> reg

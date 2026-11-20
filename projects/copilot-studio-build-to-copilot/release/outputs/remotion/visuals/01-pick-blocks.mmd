@@ -1,0 +1,7 @@
+flowchart LR
+  job["BUSINESS<br/>JOB"] --> agent["AGENT<br/>converse + decide"]
+  job --> wf["WORKFLOW<br/>repeatable steps"]
+  job --> app["APP<br/>structured UI"]
+  agent --> h1["COPILOT<br/>HARNESS"]
+  wf --> h1
+  agent -.classic.-> h2["STANDARD<br/>HARNESS"]

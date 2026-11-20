@@ -1,0 +1,75 @@
+{
+  "design": {
+    "schemaVersion": "1.0.0",
+    "method": "reference-recomposition",
+    "style": "editorial",
+    "sourceDigest": "ce9cbd472f1399233814f2fd80c606e550dbc127caa0da960475d0d407461597",
+    "title": "Copilot Studio: Build Workflows, Apps and Agents That Surface in Microsoft 365 Copilot",
+    "revision": "copilot-studio-build-to-copilot-2026-01",
+    "palette": {
+      "primary": "#30796D",
+      "header": "#1A433C",
+      "deep": "#112C27",
+      "accent": "#5EEAD4",
+      "paper": "#FFFFFF",
+      "canvas": "#F6F9F8",
+      "line": "#CCD8D6",
+      "text": "#153630",
+      "muted": "#62716F",
+      "soft": "#EAF2F0",
+      "danger": "#B42318"
+    },
+    "geometry": {
+      "x": 112,
+      "y": 112,
+      "width": 1696,
+      "height": 954
+    },
+    "frame": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 157.1
+    },
+    "preservation": {
+      "originalPicture": "contained-without-crop",
+      "audio": "codec-copy",
+      "timing": "unchanged"
+    },
+    "engine": {
+      "name": "ffmpeg-canvas-recomposition",
+      "version": "1",
+      "preset": "veryfast",
+      "crf": 21,
+      "fontDigest": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da"
+    }
+  },
+  "brandEvidence": {
+    "basis": "installed-project-theme",
+    "path": "canonical/render-theme.json",
+    "sha256": "ccffc4966bc575bbd31ad1369784d6d5c90ba052a572b269547845a10c651ae5",
+    "source": {
+      "kind": "manual",
+      "reference": "a2swe default executive theme",
+      "basis": "Neutral default until a kit, site or manual brand theme is installed with brand-theme."
+    },
+    "applicability": "Shared project brand context; historical picture and audio stay intact."
+  },
+  "generator": {
+    "regenerations.ts": "15c76f727cfb5552d97efbdb80a3c489472c55049170d119bf372587b0b0e805",
+    "regeneration-render.ts": "4e1047cfcfe1dd1b5bffcfe590a1f54e95f5f8fb1e77819bf7881783e59c685c",
+    "regeneration-review.ts": "05a25b12a82a8953558b00bf3f6c8d38f05eb965d54a49abd53ea6db23b859c0",
+    "visual-fingerprint.ts": "4747023ed8f3cb0e77fc7f93d3a9cac64902c2144d72d06ded4d621b860ba50f"
+  },
+  "referenceMethods": {
+    "repository": "https://github.com/edenfunf/reelmimic",
+    "commit": "d445b23f404dc6f577b8fdff50255fdbf85d1e97",
+    "adopted": [
+      "reference appearance measurement",
+      "explicit versioned design plan",
+      "render-then-measure comparison",
+      "same-time before/after evidence"
+    ],
+    "scope": "Reference recomposition; no Motion Score/CMA-ES or learned critic is used."
+  }
+}
