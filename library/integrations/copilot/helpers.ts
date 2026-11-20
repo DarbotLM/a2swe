@@ -115,12 +115,93 @@ export async function discoverLibrary(workspace: string) {
   const [agents, skills, plugins, resources] = await Promise.all([
     discoverMarkdownItems(workspace, path.join(library, 'agents'), 'agent'),
     discoverDirectoryItems(workspace, await listSkillDirectories(path.join(library, 'skills')), 'skill'),
-    discoverDirectoryItems(workspace, await listImmediateDirectories(path.join(library, 'plugins')), 'plugin'),
+    discoverPlugins(workspace),
     discoverLibraryResources(workspace)
   ]);
   const catalog = await loadKnowledgeCatalog(workspace);
   const profiles = await discoverVoiceProfiles(workspace);
   return { agents, skills, plugins, assets: catalog.assets, documents: catalog.documents, profiles, resources };
+}
+
+export type PluginManifest = {
+  name: string;
+  version: string;
+  description?: string;
+  agents?: string;
+  skills?: string[];
+  assets?: string[];
+};
+
+export type DiscoveredPlugin = {
+  id: string;
+  name: string;
+  version: string;
+  path: string;
+  description?: string;
+  resourceUri?: string;
+  manifest: PluginManifest;
+  type: 'plugin';
+};
+
+async function pluginManifest(directory: string): Promise<PluginManifest> {
+  const manifestFile = path.join(directory, 'plugin.json');
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(await readFile(manifestFile, 'utf8'));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') throw new Error(`plugin_manifest_missing: ${manifestFile}`);
+    if (error instanceof SyntaxError) throw new Error(`plugin_manifest_invalid_json: ${manifestFile}`);
+    throw error;
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error(`plugin_manifest_not_object: ${manifestFile}`);
+  const manifest = parsed as Record<string, unknown>;
+  if (typeof manifest.name !== 'string' || !manifest.name.trim()) throw new Error(`plugin_manifest_name_missing: ${manifestFile}`);
+  if (typeof manifest.version !== 'string' || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(manifest.version)) {
+    throw new Error(`plugin_manifest_version_invalid: ${manifestFile}`);
+  }
+  if (manifest.description !== undefined && typeof manifest.description !== 'string') throw new Error(`plugin_manifest_description_invalid: ${manifestFile}`);
+  for (const key of ['agents', 'skills', 'assets'] as const) {
+    const value = manifest[key];
+    const entries = key === 'agents' ? (value === undefined ? [] : [value]) : (value === undefined ? [] : value);
+    if (!Array.isArray(entries) || entries.some((entry) => typeof entry !== 'string' || !entry.trim())) {
+      throw new Error(`plugin_manifest_${key}_invalid: ${manifestFile}`);
+    }
+    for (const entry of entries) {
+      const target = path.resolve(directory, entry as string);
+      const relative = path.relative(directory, target);
+      if (relative.startsWith('..') || path.isAbsolute(relative)) throw new Error(`plugin_manifest_path_escapes: ${manifestFile}: ${entry}`);
+      let physical: string;
+      try { physical = await realpath(target); } catch { throw new Error(`plugin_manifest_path_missing: ${manifestFile}: ${entry}`); }
+      const root = await realpath(directory);
+      const physicalRelative = path.relative(root, physical);
+      if (physicalRelative.startsWith('..') || path.isAbsolute(physicalRelative)) throw new Error(`plugin_manifest_symlink_escapes: ${manifestFile}: ${entry}`);
+    }
+  }
+  return manifest as PluginManifest;
+}
+
+export async function discoverPlugins(workspace: string): Promise<DiscoveredPlugin[]> {
+  const root = path.join(workspace, 'library', 'plugins');
+  const directories = (await listImmediateDirectories(root)).filter((directory) => path.basename(directory) !== 'templates');
+  return Promise.all(directories.map(async (directory) => {
+    const manifest = await pluginManifest(directory);
+    const relative = toRepoRelative(workspace, directory);
+    const resourceFile = await firstExistingMarkdown(directory);
+    return {
+      id: path.basename(directory),
+      name: manifest.name,
+      version: manifest.version,
+      path: relative,
+      ...(resourceFile ? { resourceUri: `a2swe:///${toRepoRelative(workspace, resourceFile)}` } : {}),
+      ...(manifest.description ? { description: manifest.description } : {}),
+      manifest,
+      type: 'plugin' as const
+    };
+  }));
+}
+
+export async function discoverPluginDirectories(workspace: string): Promise<string[]> {
+  return (await discoverPlugins(workspace)).map((plugin) => path.join(workspace, ...plugin.path.split('/')));
 }
 
 export type VoiceProfile = { id: string; name: string; language: string; speed: number };

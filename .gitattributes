@@ -1,12 +1,15 @@
-# Line endings: every text file is LF in the index and in the working tree on
-# every OS (git's autocrlf no longer decides), so digests, byte-equality tests
-# and generated contracts agree between Windows and CI. cmd/bat need CRLF.
+# Line endings: every text file is LF in the index and working tree on every OS;
+# native cmd/bat scripts retain CRLF.
 * text=auto eol=lf
 *.cmd text eol=crlf
 *.bat text eol=crlf
 *.ps1 text eol=lf
 *.psm1 text eol=lf
 *.psd1 text eol=lf
+*.sln text eol=crlf
+*.csproj text eol=lf
+*.json text eol=lf
+*.md text eol=lf
 # Binary payloads are never converted or diffed as text.
 *.png binary
 *.jpg binary

@@ -111,6 +111,18 @@ test(
       assert.equal(result.status, 0, result.stdout + result.stderr);
       assert.equal(await realpath(JSON.parse(await readFile(path.join(local, 'a2swe', 'workspace.json'), 'utf8')).workspace), await realpath(source));
       assert.doesNotMatch(result.stdout, /Stopping PID|Installing|== Launch ==|Temporary npm and Cargo downloads/);
+      const lease = path.join(source, '.a2swe', 'runtime', 'repository-lease');
+      await mkdir(lease, { recursive: true });
+      await writeFile(path.join(lease, 'owner.json'), JSON.stringify({
+        pid: process.pid, instanceId: 'active-acp-fixture', acquiredAt: new Date().toISOString()
+      }));
+      const blocked = spawnSync(
+        'pwsh', ['-NoLogo', '-NoProfile', '-File', toolbox, '-Step', 'Workspace', '-RepoRoot', source,
+          '-LogRoot', path.join(temporary, 'blocked-logs')],
+        { windowsHide: true, encoding: 'utf8', timeout: 30000, env: { ...process.env, LOCALAPPDATA: local } }
+      );
+      assert.notEqual(blocked.status, 0);
+      assert.equal(JSON.parse(await readFile(path.join(local, 'a2swe', 'workspace.json'), 'utf8')).workspace, source);
     } finally {
       await rm(temporary, { recursive: true, force: true });
     }

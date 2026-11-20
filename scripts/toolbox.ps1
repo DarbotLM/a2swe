@@ -1339,6 +1339,52 @@ function Invoke-Verify {
 }
 
 # ---------------------------------------------------------------- main
+function Enter-RepositoryLease([string]$Repository,[int]$TimeoutSeconds=30) {
+    $lock=Join-Path $Repository '.a2swe\runtime\repository-lease'
+    $ownerFile=Join-Path $lock 'owner.json'
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $lock)|Out-Null
+    $owner=[ordered]@{pid=$PID;instanceId=[guid]::NewGuid().ToString();acquiredAt=(Get-Date).ToUniversalTime().ToString('o')}
+    $deadline=[DateTime]::UtcNow.AddSeconds($TimeoutSeconds)
+    while($true){
+        try {
+            New-Item -ItemType Directory -Path $lock -ErrorAction Stop|Out-Null
+            try { [IO.File]::WriteAllText($ownerFile,($owner|ConvertTo-Json -Compress)) }
+            catch { Remove-Item -LiteralPath $lock -Recurse -Force; throw }
+            return [pscustomobject]@{Path=$lock;InstanceId=$owner.instanceId;Pid=$owner.pid}
+        } catch {
+            if(-not (Test-Path -LiteralPath $lock -PathType Container)){throw}
+            $observed=$null
+            try {$observed=Get-Content -LiteralPath $ownerFile -Raw|ConvertFrom-Json} catch {}
+            $stale=$false
+            if($observed){
+                $alive=$false
+                try {Get-Process -Id ([int]$observed.pid) -ErrorAction Stop|Out-Null;$alive=$true} catch {}
+                $age=[DateTime]::UtcNow-[DateTime]::Parse($observed.acquiredAt).ToUniversalTime()
+                $stale=(-not $alive -and $age.TotalSeconds -gt 1) -or $age.TotalDays -gt 1
+            } else {$stale=((Get-Date)-((Get-Item -LiteralPath $lock).LastWriteTimeUtc)).TotalSeconds -gt 10}
+            if($stale){
+                $claimed="$lock.stale-$PID-$([guid]::NewGuid().ToString('N'))"
+                try {Rename-Item -LiteralPath $lock -NewName (Split-Path -Leaf $claimed) -ErrorAction Stop}catch{continue}
+                $claimedOwner=$null
+                try {$claimedOwner=Get-Content -LiteralPath (Join-Path $claimed 'owner.json') -Raw|ConvertFrom-Json}catch{}
+                $same=($null -eq $observed -and $null -eq $claimedOwner) -or
+                    ($observed -and $claimedOwner -and $observed.instanceId -eq $claimedOwner.instanceId -and [int]$observed.pid -eq [int]$claimedOwner.pid -and $observed.acquiredAt -eq $claimedOwner.acquiredAt)
+                if($same){Remove-Item -LiteralPath $claimed -Recurse -Force;continue}
+                try {Rename-Item -LiteralPath $claimed -NewName (Split-Path -Leaf $lock) -ErrorAction Stop}catch{}
+            }
+            if([DateTime]::UtcNow -ge $deadline){throw "A Toolbox, native acceptance, or ACP run owns $Repository."}
+            Start-Sleep -Milliseconds 25
+        }
+    }
+}
+function Exit-RepositoryLease($Lease) {
+    if(-not $Lease -or -not (Test-Path -LiteralPath $Lease.Path -PathType Container)){return}
+    try {
+        $owner=Get-Content -LiteralPath (Join-Path $Lease.Path 'owner.json') -Raw|ConvertFrom-Json
+        if($owner.instanceId -eq $Lease.InstanceId -and [int]$owner.pid -eq [int]$Lease.Pid){Remove-Item -LiteralPath $Lease.Path -Recurse -Force}
+    } catch {if(-not (Test-Path -LiteralPath $Lease.Path)){return};throw}
+}
+
 function Invoke-Toolbox {
     Initialize-Logging
     try {
@@ -1362,10 +1408,12 @@ function Invoke-Toolbox {
     $digest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($repoPath)))
     $mutex = [Threading.Mutex]::new($false, "Local\a2swe-toolbox-$digest")
     $ownsMutex = $false
+    $repositoryLease=$null
     try {
         try { $ownsMutex = $mutex.WaitOne(0) }
         catch [Threading.AbandonedMutexException] { $ownsMutex = $true }
         if (-not $ownsMutex) { Fail "A toolbox run already owns $RepoRoot." }
+        $repositoryLease=Enter-RepositoryLease -Repository $RepoRoot -TimeoutSeconds 0
         Update-SessionPath
         $steps = if ($Step -contains 'All') {
             @('Deps', 'Clean', 'Uprev', 'Gate', 'Build', 'Install', 'Launch', 'Verify')
@@ -1405,6 +1453,7 @@ function Invoke-Toolbox {
             } catch { Write-Log 'WARN' "Temporary cache cleanup failed: $($_.Exception.Message)" }
         }
         foreach ($name in $environmentNames) { [Environment]::SetEnvironmentVariable($name, $savedEnvironment[$name], 'Process') }
+        if ($repositoryLease) { Exit-RepositoryLease $repositoryLease }
         if ($ownsMutex) { $mutex.ReleaseMutex() }
         $mutex.Dispose()
         Write-Host "Log: $script:LogPath" -ForegroundColor $(if ($exitCode -eq 0) { 'Green' } else { 'Yellow' })

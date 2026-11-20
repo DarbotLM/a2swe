@@ -1,5 +1,6 @@
 import http from 'node:http';
 import { randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
+import { mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +24,11 @@ import type { JsonObject } from './helpers.ts';
 export const ACP_PROTOCOL_VERSION = 1;
 export const ACP_PATH = '/acp';
 export const SESSION_HEADER = 'acp-session-id';
+/** Default ACP port. gen-audio-mcp owns 8765 on the same machine. */
+export const DEFAULT_ACP_PORT = 8766;
+export const GEN_AUDIO_MCP_PORT = 8765;
+export const ACP_DESCRIPTOR_RELATIVE = path.join('.a2swe', 'desktop', 'acp-connection.json');
+export type AcpDescriptor = { endpoint: string; token: string; pid: number; instanceId?: string };
 const MAX_BODY_BYTES = 4 * 1024 * 1024;
 const HISTORY_LIMIT = 1000;
 const KEEPALIVE_MS = 15000;
@@ -56,8 +62,163 @@ export type JsonRpcMessage = {
   error?: { code: number; message: string; data?: unknown };
 };
 
-export type AcpServerOptions = { bridge: AcpBridge; token: string; host?: string; port?: number; allowRemote?: boolean; version?: string };
-export type AcpServer = { url: string; close(): Promise<void> };
+export type AcpServerOptions = {
+  bridge: AcpBridge;
+  token: string;
+  host?: string;
+  port?: number;
+  allowRemote?: boolean;
+  version?: string;
+  descriptor?: string;
+  workspace?: string;
+};
+export type AcpServer = { url: string; descriptor?: string; close(): Promise<void> };
+
+export function parseAcpPort(value: string | number | undefined): number {
+  if (value === undefined || value === '') return DEFAULT_ACP_PORT;
+  const port = Number(value);
+  if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('ACP port must be an integer from 0 to 65535');
+  return port;
+}
+
+export type AcpDescriptorLease = { pid: number; instanceId: string; acquiredAt: string };
+
+function descriptorProcessAlive(pid: number): boolean {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try { process.kill(pid, 0); return true; }
+  catch (error) { return (error as NodeJS.ErrnoException).code === 'EPERM'; }
+}
+
+export async function claimStaleAcpLease(lock: string, observed: AcpDescriptorLease): Promise<boolean> {
+  const claimed = `${lock}.stale-${process.pid}-${randomUUID()}`;
+  try { await rename(lock, claimed); }
+  catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false;
+    throw error;
+  }
+  let retained: Partial<AcpDescriptorLease> | undefined;
+  try { retained = JSON.parse(await readFile(path.join(claimed, 'owner.json'), 'utf8')); }
+  catch { retained = undefined; }
+  const sameOwner = retained?.instanceId === observed.instanceId
+    && retained.pid === observed.pid
+    && retained.acquiredAt === observed.acquiredAt;
+  if (sameOwner || !retained) {
+    await rm(claimed, { recursive: true, force: true });
+    return true;
+  }
+  try { await rename(claimed, lock); }
+  catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'EEXIST') {
+      throw new AggregateError([error], `Unable to restore replaced ACP lease ${lock}`);
+    }
+  }
+  return false;
+}
+
+async function acquireAcpLease(lock: string, waitMilliseconds = 30000): Promise<{ release(): Promise<void> }> {
+  const ownerFile = path.join(lock, 'owner.json');
+  const owner: AcpDescriptorLease = { pid: process.pid, instanceId: randomUUID(), acquiredAt: new Date().toISOString() };
+  await mkdir(path.dirname(lock), { recursive: true });
+  const deadline = Date.now() + waitMilliseconds;
+  for (;;) {
+    try {
+      await mkdir(lock);
+      try { await writeFile(ownerFile, JSON.stringify(owner), { flag: 'wx', mode: 0o600 }); }
+      catch (error) { await rm(lock, { recursive: true, force: true }); throw error; }
+      return { release: async () => {
+        try {
+          const retained = JSON.parse(await readFile(ownerFile, 'utf8')) as Partial<AcpDescriptorLease>;
+          if (retained.instanceId === owner.instanceId && retained.pid === owner.pid) {
+            await rm(lock, { recursive: true, force: true });
+          }
+        } catch (error) {
+          if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+        }
+      } };
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
+      let observed: AcpDescriptorLease | undefined;
+      let stale = false;
+      try {
+        const retained = JSON.parse(await readFile(ownerFile, 'utf8')) as AcpDescriptorLease;
+        const acquired = Date.parse(retained.acquiredAt);
+        observed = retained;
+        stale = Number.isFinite(acquired)
+          && Date.now() - acquired > 1000
+          && (typeof retained.pid !== 'number' || !descriptorProcessAlive(retained.pid));
+        if (!stale && Date.now() - acquired > 24 * 60 * 60 * 1000) stale = true;
+      } catch {
+        const age = Date.now() - (await stat(lock).catch(() => ({ mtimeMs: Date.now() }))).mtimeMs;
+        stale = age > 10000;
+      }
+      if (stale && observed && await claimStaleAcpLease(lock, observed)) continue;
+      if (stale && !observed) {
+        const unknown = { pid: -1, instanceId: randomUUID(), acquiredAt: '' };
+        if (await claimStaleAcpLease(lock, unknown)) continue;
+      }
+      if (Date.now() >= deadline) throw new Error(`Timed out waiting for ACP lease: ${lock}`);
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    }
+  }
+}
+
+async function withAcpDescriptorLease<Value>(file: string, operation: () => Promise<Value>): Promise<Value> {
+  const lease = await acquireAcpLease(`${file}.lease`);
+  try { return await operation(); }
+  finally { await lease.release(); }
+}
+
+export async function writeAcpDescriptor(file: string, descriptor: AcpDescriptor): Promise<void> {
+  await withAcpDescriptorLease(file, async () => {
+    const temporary = `${file}.${process.pid}.${randomUUID()}`;
+    try {
+      await writeFile(temporary, `${JSON.stringify(descriptor)}\n`, { mode: 0o600 });
+      await rename(temporary, file);
+    } catch (error) {
+      try { await rm(temporary, { force: true }); }
+      catch (cleanupError) { throw new AggregateError([error, cleanupError], `Unable to persist or clean ACP descriptor ${file}`); }
+      throw error;
+    }
+  });
+}
+
+async function removeOwnedAcpDescriptor(file: string, instanceId: string): Promise<void> {
+  await withAcpDescriptorLease(file, async () => {
+    const present = await stat(file).then(() => true, (error: NodeJS.ErrnoException) => {
+      if (error.code === 'ENOENT') return false;
+      throw error;
+    });
+    if (present && (await readAcpDescriptor(file)).instanceId === instanceId) {
+      await rm(file, { force: true });
+    }
+  });
+}
+
+export async function readAcpDescriptor(file: string): Promise<AcpDescriptor> {
+  let parsed: unknown;
+  try { parsed = JSON.parse(await readFile(file, 'utf8')); }
+  catch (error) {
+    throw new Error(`Unable to read ACP descriptor ${file}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error(`Invalid ACP descriptor: ${file}`);
+  const value = parsed as Record<string, unknown>;
+  if (typeof value.endpoint !== 'string' || typeof value.token !== 'string' || typeof value.pid !== 'number'
+    || (value.instanceId !== undefined && typeof value.instanceId !== 'string')) {
+    throw new Error(`Invalid ACP descriptor fields: ${file}`);
+  }
+  const endpoint = new URL(value.endpoint);
+  const hostname = endpoint.hostname.replace(/^\[|\]$/g, '');
+  if (endpoint.protocol !== 'http:' || endpoint.pathname !== ACP_PATH || !LOOPBACK_HOSTS.has(hostname)) {
+    throw new Error(`Invalid ACP descriptor endpoint: ${file}`);
+  }
+  if (value.token.length < 16 || !Number.isInteger(value.pid) || value.pid <= 0) {
+    throw new Error(`Invalid ACP descriptor credentials: ${file}`);
+  }
+  return {
+    endpoint: endpoint.toString(), token: value.token, pid: value.pid,
+    ...(typeof value.instanceId === 'string' ? { instanceId: value.instanceId } : {})
+  };
+}
 
 class RpcError extends Error {
   readonly code: number;
@@ -185,12 +346,33 @@ export class AcpHttpServer {
     const address = server.address();
     if (!address || typeof address === 'string') throw new Error('acp_listen_failed');
     const urlHost = address.family === 'IPv6' ? `[${address.address}]` : address.address;
+    const endpoint = `http://${urlHost}:${address.port}${ACP_PATH}`;
+    const descriptor = this.options.descriptor ? path.resolve(this.options.descriptor) : undefined;
+    const repositoryLease = this.options.workspace
+      ? await acquireAcpLease(path.join(path.resolve(this.options.workspace), '.a2swe', 'runtime', 'repository-lease'), 0)
+          .catch(async (error) => { await new Promise<void>((resolve) => server.close(() => resolve())); throw error; })
+      : undefined;
+    const instanceId = randomUUID();
+    if (descriptor) {
+      try { await writeAcpDescriptor(descriptor, { endpoint, token: this.options.token, pid: process.pid, instanceId }); }
+      catch (error) {
+        await new Promise<void>((resolve) => server.close(() => resolve()));
+        await repositoryLease?.release().catch(() => undefined);
+        throw error;
+      }
+    }
     return {
-      url: `http://${urlHost}:${address.port}${ACP_PATH}`,
+      url: endpoint,
+      ...(descriptor ? { descriptor } : {}),
       close: async () => {
         for (const transport of this.transports.values()) this.endTransport(transport);
         server.closeAllConnections();
         await new Promise<void>((resolve) => server.close(() => resolve()));
+        try {
+          if (descriptor) await removeOwnedAcpDescriptor(descriptor, instanceId);
+        } finally {
+          if (repositoryLease) await repositoryLease.release();
+        }
       }
     };
   }
@@ -246,8 +428,12 @@ export class AcpHttpServer {
       return;
     }
     if (message.id === undefined || message.id === null) {
-      response.writeHead(202).end();
-      await this.notify(transport, message.method, objectParams(message.params)).catch(() => undefined);
+      try {
+        await this.notify(transport, message.method, objectParams(message.params));
+        response.writeHead(202).end();
+      } catch (error) {
+        sendJson(response, 500, { error: error instanceof Error ? error.message : String(error) });
+      }
       return;
     }
 
@@ -440,10 +626,14 @@ export class AcpHttpServer {
               break;
             }
             case 'agent.permission':
-              void this.requestPermission(transport, sessionId, data, sink);
+              void this.requestPermission(transport, sessionId, data, sink).catch((error: unknown) => {
+                sink({ jsonrpc: '2.0', method: '_a2swe/event', params: { name: 'agent.permission.error', data: { sessionId, message: error instanceof Error ? error.message : String(error) } } });
+              });
               break;
             case 'agent.input':
-              void this.requestInput(transport, sessionId, data, sink);
+              void this.requestInput(transport, sessionId, data, sink).catch((error: unknown) => {
+                sink({ jsonrpc: '2.0', method: '_a2swe/event', params: { name: 'agent.input.error', data: { sessionId, message: error instanceof Error ? error.message : String(error) } } });
+              });
               break;
             case 'agent.status': {
               const state = String(data.state ?? '');
@@ -487,7 +677,7 @@ export class AcpHttpServer {
     });
     const outcome = objectParams(objectParams(reply.result).outcome);
     const approved = outcome.outcome === 'selected' && outcome.optionId === 'allow_once';
-    await this.bridgeCall('agent.permission', { requestId, approved }).catch(() => undefined);
+    await this.bridgeCall('agent.permission', { requestId, approved });
   }
 
   private async requestInput(transport: Transport, sessionId: string, data: JsonObject, sink: Sink) {
@@ -495,7 +685,7 @@ export class AcpHttpServer {
     if (!requestId) return;
     const reply = await this.serverRequest(transport, sink, '_a2swe/input', { sessionId, requestId, question: data.question, choices: data.choices });
     const answer = objectParams(reply.result).answer;
-    await this.bridgeCall('agent.input', { requestId, answer: typeof answer === 'string' ? answer : '' }).catch(() => undefined);
+    await this.bridgeCall('agent.input', { requestId, answer: typeof answer === 'string' ? answer : '' });
   }
 }
 
@@ -503,17 +693,13 @@ export async function startAcpServer(options: AcpServerOptions): Promise<AcpServ
   return new AcpHttpServer(options).listen();
 }
 
-/** Default ACP port. gen-audio-mcp owns 8765 on the same machine. */
-export const DEFAULT_ACP_PORT = 8766;
-export const GEN_AUDIO_MCP_PORT = 8765;
-
 async function main() {
   const { values } = parseArgs({ options: {
-    workspace: { type: 'string' }, host: { type: 'string' }, port: { type: 'string' },
+    workspace: { type: 'string' }, host: { type: 'string' }, port: { type: 'string' }, descriptor: { type: 'string' },
     'allow-remote': { type: 'boolean' }, help: { type: 'boolean' }
   } });
   if (values.help) {
-    process.stderr.write('a2swe ACP server (streamable HTTP + SSE): --workspace PATH [--host 127.0.0.1] [--port 8766] [--allow-remote]\nToken: A2SWE_ACP_TOKEN or a random token printed on stdout.\n');
+    process.stderr.write('a2swe ACP server (streamable HTTP + SSE): --workspace PATH [--host 127.0.0.1] [--port 8766] [--descriptor FILE] [--allow-remote]\nThe default avoids gen-audio-mcp on 8765 and falls back to an OS-assigned port if occupied. The connection descriptor defaults to .a2swe/desktop/acp-connection.json beneath the workspace.\nToken: A2SWE_ACP_TOKEN or a random token printed on stdout.\n');
     return;
   }
   const workspace = path.resolve(values.workspace ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..'));
@@ -523,23 +709,24 @@ async function main() {
   const token = process.env.A2SWE_ACP_TOKEN?.trim() || randomBytes(24).toString('base64url');
   const { readFile } = await import('node:fs/promises');
   const version = (JSON.parse(await readFile(path.join(workspace, 'package.json'), 'utf8')) as { version?: string }).version;
-  const explicitPort = values.port !== undefined;
-  const port = explicitPort ? Number(values.port) : DEFAULT_ACP_PORT;
-  if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error(`--port must be 0-65535, got ${values.port}`);
+  const descriptor = path.resolve(workspace, values.descriptor ?? process.env.A2SWE_ACP_DESCRIPTOR ?? ACP_DESCRIPTOR_RELATIVE);
+  const explicitPort = values.port !== undefined || process.env.A2SWE_ACP_PORT !== undefined;
   const options = {
     bridge: { handle: (envelope: Parameters<AcpBridge['handle']>[0]) => bridge.handle(envelope), onEvent: desktop.onBridgeEvent, shutdown: () => bridge.shutdown() },
-    token, host: values.host ?? '127.0.0.1', port, allowRemote: values['allow-remote'] === true, version
+    token, host: values.host ?? process.env.A2SWE_ACP_HOST ?? '127.0.0.1',
+    port: parseAcpPort(values.port ?? process.env.A2SWE_ACP_PORT),
+    allowRemote: values['allow-remote'] === true, version, descriptor, workspace
   };
   let server: Awaited<ReturnType<typeof startAcpServer>>;
   try {
     server = await startAcpServer(options);
   } catch (error) {
-    // An explicit --port is a contract; only the default may move. The printed url is the source of truth.
+    // Explicit CLI/environment ports are contracts; only the occupied default may move.
     if (explicitPort || (error as NodeJS.ErrnoException).code !== 'EADDRINUSE') throw error;
     process.stderr.write(`${(error as Error).message} Falling back to an OS-assigned port.\n`);
     server = await startAcpServer({ ...options, port: 0 });
   }
-  process.stdout.write(`${JSON.stringify({ url: server.url, token, workspace })}\n`);
+  process.stdout.write(`${JSON.stringify({ url: server.url, token, workspace, descriptor })}\n`);
   const close = async () => { await server.close(); await bridge.shutdown(); };
   process.on('SIGINT', () => { void close().finally(() => process.exit(130)); });
   process.on('SIGTERM', () => { void close().finally(() => process.exit(143)); });

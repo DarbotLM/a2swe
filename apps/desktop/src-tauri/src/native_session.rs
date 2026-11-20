@@ -30,27 +30,24 @@ impl NativeSession {
             .as_str()
             .map(str::to_owned)
             .or_else(|| self.state.lock().unwrap().project.clone());
-        let (agent, session, flag) = {
-            let mut s = self.state.lock().unwrap();
+        let (agent, session, flag, generation) = {
+            let s = self.state.lock().unwrap();
             let same = s.project == target;
-            let flag = target.as_ref().and_then(|id| s.aborts.get(id)).cloned();
-            if same {
-                s.busy = false;
-                s.phase = "aborted".into();
-                s.pending.clear();
-                s.inputs.clear();
-            }
             (
                 if same { s.agent.clone() } else { None },
                 if same { s.session.clone() } else { None },
-                flag,
+                target.as_ref().and_then(|id| s.aborts.get(id)).cloned(),
+                target
+                    .as_ref()
+                    .and_then(|id| s.generations.get(id))
+                    .cloned(),
             )
         };
-        if let Some(flag) = flag {
-            flag.store(true, Ordering::SeqCst);
-        } else if let Some(id) = &target {
+        let mut generation_aborted = false;
+        if let (Some(id), Some(_)) = (&target, &generation) {
             let state = self.inspect_generation(root, id)?;
-            if state["state"] == "running" {
+            let generation_cancellable = state["state"] == "running" || state["state"] == "queued";
+            if generation_cancellable {
                 let pid = state["workerPid"].as_u64().ok_or(
                     "This running worker has no verified process ownership; retained status only",
                 )? as u32;
@@ -66,17 +63,47 @@ impl NativeSession {
                             .into(),
                     );
                 }
-                kill_pid(pid).await;
-                self.generation_event(root,id,json!({"state":"aborted","phase":"aborted","error":"User stopped this native project worker"}));
+                if let Some(flag) = &flag {
+                    flag.store(true, Ordering::SeqCst);
+                }
+                kill_pid(pid).await?;
+                let deadline = std::time::Instant::now() + Duration::from_secs(5);
+                while process_stamp(pid) == Some(stamp) && std::time::Instant::now() < deadline {
+                    tokio::time::sleep(Duration::from_millis(50)).await;
+                }
+                if process_stamp(pid) == Some(stamp) {
+                    return Err(
+                        "Native worker cancellation did not terminate the verified process".into(),
+                    );
+                }
+                self.generation_event(root,id,json!({"state":"aborted","phase":"aborted","error":"User stopped this native project worker"}))?;
+                generation_aborted = true;
             }
         }
+        let mut chat_aborted = false;
         if let (Some(agent), Some(id)) = (agent, session) {
             agent
                 .send(json!({"jsonrpc":"2.0","method":"session/cancel","params":{"sessionId":id}}))
                 .await?;
+            {
+                let mut s = self.state.lock().unwrap();
+                s.busy = false;
+                s.phase = "aborted".into();
+                s.pending.clear();
+                s.inputs.clear();
+                Self::persist(root, &s)?;
+            }
             self.event("agent.status", json!({"state":"aborted"}));
+            chat_aborted = true;
         }
-        Ok(json!({"aborted":true,"projectId":target}))
+        if !generation_aborted && !chat_aborted {
+            return Err(
+                "No active native chat or project generation is bound to this abort request".into(),
+            );
+        }
+        Ok(
+            json!({"aborted":true,"generationAborted":generation_aborted,"chatAborted":chat_aborted,"projectId":target}),
+        )
     }
     async fn generate(&self, root: &Path, p: &Value) -> Result<Value, String> {
         validate_generation(p)?;
@@ -164,7 +191,7 @@ impl NativeSession {
                     Err(e) => json!({"sessionId":null,"attached":false,"chatAttachmentError":e}),
                 }
             } else {
-                json!({"sessionId":null,"attached":false})
+                json!({"sessionId":null,"attached":false,"chatAttachmentError":"No active ACP agent is available while the existing chat is busy"})
             }
         } else {
             self.start(root,&json!({"projectId":id,"permissions":p["permissions"].as_str().unwrap_or("ask"),"new":true})).await?
@@ -205,10 +232,10 @@ impl NativeSession {
         {
             let mut s = self.state.lock().unwrap();
             s.aborts.insert(id.clone(), abort.clone());
-            s.generations.insert(id.clone(),json!({"projectId":id,"state":"running","phase":"starting","attempts":1,"startedAt":now(),"sessionId":started["sessionId"],"workerPid":pid,"workerCreated":created,"runtime":"native-acp","statusLine":"Independent native source and production worker started; one-hour maximum."}));
+            s.generations.insert(id.clone(),json!({"projectId":id,"state":"running","phase":"starting","attempts":1,"startedAt":now(),"sessionId":started["sessionId"],"chatAttached":started["attached"],"chatAttachmentError":started["chatAttachmentError"],"workerPid":pid,"workerCreated":created,"runtime":"native-acp","statusLine":"Independent native source and production worker started; one-hour maximum."}));
             Self::persist(root, &s)?;
         }
-        self.generation_event(root, &id, json!({"state":"running","phase":"starting"}));
+        self.generation_event(root, &id, json!({"state":"running","phase":"starting"}))?;
         let this = self.clone();
         let root = root.to_path_buf();
         let project_id = id.clone();
@@ -218,9 +245,9 @@ impl NativeSession {
                 loop {
                     if abort.load(Ordering::SeqCst) || began.elapsed() > Duration::from_secs(3600) {
                         if created.is_some() && process_stamp(pid) == created {
-                            kill_pid(pid).await;
+                            kill_pid(pid).await?;
                         }
-                        let _ = child.wait().await;
+                        child.wait().await.map_err(|e| e.to_string())?;
                         return Err(if abort.load(Ordering::SeqCst) {
                             "Native worker aborted; intake evidence retained"
                         } else {
@@ -228,12 +255,16 @@ impl NativeSession {
                         }
                         .into());
                     }
-                    let _ = this.inspect_generation(&root, &project_id);
+                    this.inspect_generation(&root, &project_id)?;
                     if let Some(status) = child.try_wait().map_err(|e| e.to_string())? {
                         if !status.success() {
+                            let detail = fs::read_to_string(&err_file).map_err(|e| {
+                                format!(
+                                    "Native worker failed and its error log could not be read: {e}"
+                                )
+                            })?;
                             return Err(format!(
-                                "Native author/production worker failed: {}",
-                                fs::read_to_string(&err_file).unwrap_or_default()
+                                "Native author/production worker failed: {detail}"
                             ));
                         }
                         break;
@@ -251,7 +282,12 @@ impl NativeSession {
                     json!({"state":if abort.load(Ordering::SeqCst){"aborted"}else{"failed"},"phase":"finished","error":e})
                 }
             };
-            this.generation_event(&root, &project_id, update);
+            if let Err(error) = this.generation_event(&root, &project_id, update) {
+                this.event(
+                    "project.generation.persistence-error",
+                    json!({"projectId":project_id.clone(),"error":error}),
+                );
+            }
             {
                 let mut s = this.state.lock().unwrap();
                 if s.root.as_deref() == Some(root.as_path()) {
@@ -260,14 +296,14 @@ impl NativeSession {
             }
         });
         Ok(
-            json!({"projectId":id,"path":format!("projects/{id}"),"sessionId":started["sessionId"],"chatAttached":started["attached"].as_bool().unwrap_or(true),"state":"running","requestPath":format!("projects/{id}/canonical/generation-request.json"),"native":true,"workerPid":pid}),
+            json!({"projectId":id,"path":format!("projects/{id}"),"sessionId":started["sessionId"],"chatAttached":started["attached"].as_bool().unwrap_or(false),"chatAttachmentError":started["chatAttachmentError"],"state":"running","requestPath":format!("projects/{id}/canonical/generation-request.json"),"native":true,"workerPid":pid}),
         )
     }
-    fn generation_event(&self, root: &Path, id: &str, update: Value) {
+    fn generation_event(&self, root: &Path, id: &str, update: Value) -> Result<Value, String> {
         let value = {
             let mut s = self.state.lock().unwrap();
             if s.root.as_deref() != Some(root) {
-                return;
+                return Err("Native workspace changed while updating generation status".into());
             }
             let state = s
                 .generations
@@ -284,10 +320,11 @@ impl NativeSession {
             if let Some(session) = s.sessions.get(id) {
                 value["sessionId"] = json!(session);
             }
-            let _ = Self::persist(root, &s);
+            Self::persist(root, &s)?;
             value
         };
-        self.event("project.generation.status", value);
+        self.event("project.generation.status", value.clone());
+        Ok(value)
     }
     fn inspect_generation(&self, root: &Path, id: &str) -> Result<Value, String> {
         if self.state.lock().unwrap().root.as_deref() != Some(root) {
@@ -302,42 +339,53 @@ impl NativeSession {
             .get(id)
             .cloned()
             .unwrap_or(json!({"projectId":id}));
-        let status =
-            match safe(&project, "intake/native-author-status.json", true).and_then(|p| read(&p)) {
-                Ok(v) => v,
-                Err(_) => {
-                    if matches!(old["state"].as_str(), Some("queued" | "running")) {
-                        let pid = old["workerPid"].as_u64().unwrap_or(0) as u32;
-                        let stamp = old["workerCreated"].as_u64().unwrap_or(0);
-                        if pid == 0 || process_stamp(pid) != Some(stamp) {
-                            let detail = fs::read_to_string(
-                                project.join("intake/native-controller-worker-errors.log"),
-                            )
-                            .unwrap_or_else(|_| {
-                                "Native worker exited before publishing intake status".into()
-                            });
-                            self.generation_event(
-                                root,
-                                id,
-                                json!({"state":"failed","phase":"startup","error":detail}),
-                            );
-                            return Ok(self
-                                .state
-                                .lock()
-                                .unwrap()
-                                .generations
-                                .get(id)
-                                .cloned()
-                                .unwrap_or(Value::Null));
+        let status_path = safe(&project, "intake/native-author-status.json", false)?;
+        let status = if status_path.exists() {
+            read(&status_path)?
+        } else {
+            if matches!(old["state"].as_str(), Some("queued" | "running")) {
+                let running = verified_worker_running(&old)
+                    .map_err(|error| format!("Native startup status unavailable: {error}"))?;
+                if !running {
+                    let detail = match fs::read_to_string(
+                        project.join("intake/native-controller-worker-errors.log"),
+                    ) {
+                        Ok(value) if !value.trim().is_empty() => value,
+                        Ok(_) => "Native worker exited before publishing intake status".into(),
+                        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                            "Native worker exited before publishing intake status or an error log"
+                                .into()
                         }
-                    }
-                    return Ok(if old.get("state").is_some() {
-                        old
-                    } else {
-                        Value::Null
-                    });
+                        Err(error) => {
+                            return Err(format!("Unable to read native worker error log: {error}"))
+                        }
+                    };
+                    self.generation_event(
+                        root,
+                        id,
+                        json!({"state":"failed","phase":"startup","error":detail}),
+                    )?;
+                } else {
+                    self.generation_event(
+                        root,
+                        id,
+                        json!({"state":"running","phase":"startup","statusLine":"Native worker is running; waiting for its first durable intake status"}),
+                    )?;
                 }
-            };
+            }
+            return Ok(self
+                .state
+                .lock()
+                .unwrap()
+                .generations
+                .get(id)
+                .cloned()
+                .unwrap_or(if old.get("state").is_some() {
+                    old
+                } else {
+                    Value::Null
+                }));
+        };
         let mut update = json!({"state":"running","phase":status["phase"],"statusLine":status["detail"],"workerStatus":status});
         if status["phase"] == "completed" || status["status"] == "completed" {
             if let Some(path) = status["manifestPath"].as_str() {
@@ -391,7 +439,7 @@ impl NativeSession {
             .iter()
             .any(|(k, v)| old.get(k) != Some(v));
         if changed {
-            self.generation_event(root, id, update);
+            self.generation_event(root, id, update)?;
         }
         Ok(self
             .state
@@ -823,35 +871,61 @@ fn process_stamp(pid: u32) -> Option<u64> {
 fn process_stamp(_pid: u32) -> Option<u64> {
     None
 }
-async fn kill_pid(pid: u32) {
+fn verified_worker_running(state: &Value) -> Result<bool, String> {
+    let pid = state["workerPid"]
+        .as_u64()
+        .ok_or("This running worker has no verified process ownership; retained status only")?
+        as u32;
+    let stamp = state["workerCreated"]
+        .as_u64()
+        .ok_or("Worker creation receipt absent")?;
+    Ok(pid != 0 && process_stamp(pid) == Some(stamp))
+}
+#[cfg(windows)]
+fn windows_system_tool(relative: &str, fallback: &str) -> PathBuf {
+    std::env::var_os("SystemRoot")
+        .or_else(|| std::env::var_os("WINDIR"))
+        .map(PathBuf::from)
+        .map(|root| root.join(relative))
+        .filter(|candidate| candidate.is_file())
+        .unwrap_or_else(|| PathBuf::from(fallback))
+}
+async fn kill_pid(pid: u32) -> Result<(), String> {
     #[cfg(windows)]
-    {
-        let exe = std::env::var_os("SystemRoot")
-            .map(PathBuf::from)
-            .unwrap_or(PathBuf::from("C:/Windows"))
-            .join("System32/taskkill.exe");
-        let mut command = Command::new(exe);
+    let mut command = {
+        let mut command =
+            Command::new(windows_system_tool("System32/taskkill.exe", "taskkill.exe"));
         command
             .args(["/PID", &pid.to_string(), "/T", "/F"])
             .stdout(std::process::Stdio::null())
             .stderr(std::process::Stdio::null());
         command.creation_flags(0x08000000);
-        let _ = command.status().await;
-    }
+        command
+    };
     #[cfg(not(windows))]
-    {
-        let _ = Command::new("kill")
-            .args(["-TERM", &pid.to_string()])
-            .status()
-            .await;
+    let mut command = {
+        let mut command = Command::new("kill");
+        command.args(["-TERM", &pid.to_string()]);
+        command
+    };
+    let status = command
+        .status()
+        .await
+        .map_err(|e| format!("Native worker cancellation failed to launch: {e}"))?;
+    if !status.success() {
+        return Err(format!(
+            "Native worker cancellation command failed with {status}"
+        ));
     }
+    Ok(())
 }
 fn discover_worker(root: &Path, id: &str) -> Option<(u32, u64)> {
     #[cfg(windows)]
     {
-        let exe = std::env::var_os("SystemRoot")
-            .map(PathBuf::from)?
-            .join("System32/WindowsPowerShell/v1.0/powershell.exe");
+        let exe = windows_system_tool(
+            "System32/WindowsPowerShell/v1.0/powershell.exe",
+            "powershell.exe",
+        );
         let script = r#"$r=$env:A2SWE_DISCOVER_ROOT.Replace('\','/'); $p=[regex]::Escape($env:A2SWE_DISCOVER_PROJECT); @(Get-CimInstance Win32_Process -Filter "Name='A2swe.Production.exe'" | Where-Object { $c=$_.CommandLine.Replace('\','/'); $c -match ('--project\s+"?'+$p+'"?(?:\s|$)') -and $c -match ('--workspace\s+"?'+[regex]::Escape($r)+'"?(?:\s|$)') } | Select-Object ProcessId,ExecutablePath) | ConvertTo-Json -Compress"#;
         let mut command = std::process::Command::new(exe);
         use std::os::windows::process::CommandExt;
@@ -971,6 +1045,90 @@ mod tests {
         }
     }
     #[test]
+    fn load_installs_persisted_state_only_after_every_field_validates() {
+        let root = std::env::current_dir()
+            .unwrap()
+            .join("target")
+            .join(format!(
+                "native-load-state-{}",
+                uuid::Uuid::new_v4().simple()
+            ));
+        let state_dir = root.join(".a2swe/desktop");
+        fs::create_dir_all(&state_dir).unwrap();
+        fs::write(
+            state_dir.join("native-session.json"),
+            json!({
+                "sessionId":"new-session",
+                "activeProjectId":"new-project",
+                "projectSessions":{"new-project":"new-project-session"},
+                "transcript":{}
+            })
+            .to_string(),
+        )
+        .unwrap();
+        let events = DesktopEvents {
+            window: None,
+            events: tokio::sync::broadcast::channel(8).0,
+            view: Arc::new(Mutex::new(Value::Null)),
+            form: Arc::default(),
+        };
+        let controller = NativeSession::new(events);
+        let previous_root = root.join("previous");
+        {
+            let mut state = controller.state.lock().unwrap();
+            state.root = Some(previous_root.clone());
+            state.saved = Some("previous-session".into());
+            state.project = Some("previous-project".into());
+            state
+                .sessions
+                .insert("previous-project".into(), "previous-session".into());
+        }
+        assert!(controller.load(&root.canonicalize().unwrap()).is_err());
+        {
+            let state = controller.state.lock().unwrap();
+            assert_eq!(state.root.as_deref(), Some(previous_root.as_path()));
+            assert_eq!(state.saved.as_deref(), Some("previous-session"));
+            assert_eq!(state.project.as_deref(), Some("previous-project"));
+            assert_eq!(
+                state.sessions.get("previous-project").map(String::as_str),
+                Some("previous-session")
+            );
+            assert!(!state.sessions.contains_key("new-project"));
+        }
+        fs::write(
+            state_dir.join("native-session.json"),
+            json!({
+                "sessionId":"new-session",
+                "activeProjectId":"new-project",
+                "projectSessions":{"new-project":"new-project-session"},
+                "transcript":[],
+                "generations":{}
+            })
+            .to_string(),
+        )
+        .unwrap();
+        controller.load(&root.canonicalize().unwrap()).unwrap();
+        assert_eq!(
+            controller.state.lock().unwrap().saved.as_deref(),
+            Some("new-session")
+        );
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn absent_status_accepts_only_a_live_pid_with_matching_creation_stamp() {
+        let stamp = process_stamp(std::process::id()).unwrap();
+        let live = json!({"state":"running","workerPid":std::process::id(),"workerCreated":stamp});
+        assert!(verified_worker_running(&live).unwrap());
+        assert!(!verified_worker_running(
+            &json!({"state":"running","workerPid":std::process::id(),"workerCreated":stamp + 1})
+        )
+        .unwrap());
+        assert!(verified_worker_running(&json!({"state":"running"})).is_err());
+    }
+
+    #[test]
     fn timestamps_ids_and_process_ownership_are_real() {
         assert!(now().ends_with('Z'));
         assert_eq!(now().len(), 20);
@@ -1072,24 +1230,52 @@ impl NativeSession {
             return Err("Stop the active chat before switching workspaces".into());
         }
         let next_epoch = s.epoch + 1;
-        *s = State {
+        let mut next = State {
             epoch: next_epoch,
             root: Some(root.into()),
             phase: "idle".into(),
             permissions: "ask".into(),
             ..State::default()
         };
-        if let Ok(path) = safe(root, ".a2swe/desktop/native-session.json", true) {
-            if let Ok(v) = read(&path) {
-                s.saved = v["sessionId"].as_str().map(str::to_owned);
-                s.project = v["activeProjectId"].as_str().map(str::to_owned);
-                s.sessions =
-                    serde_json::from_value(v["projectSessions"].clone()).unwrap_or_default();
-                s.transcript = v["transcript"].as_array().cloned().unwrap_or_default();
-                s.generations =
-                    serde_json::from_value(v["generations"].clone()).unwrap_or_default();
+        let path = safe(root, ".a2swe/desktop/native-session.json", false)?;
+        if path.exists() {
+            let v = read(&path)
+                .map_err(|error| format!("Unable to load native session state: {error}"))?;
+            if !v.is_object() {
+                return Err("Invalid native session state: expected object".into());
+            }
+            if !v["sessionId"].is_null() {
+                next.saved = Some(
+                    v["sessionId"]
+                        .as_str()
+                        .ok_or("Invalid native session ID state")?
+                        .to_owned(),
+                );
+            }
+            if !v["activeProjectId"].is_null() {
+                next.project = Some(
+                    v["activeProjectId"]
+                        .as_str()
+                        .ok_or("Invalid native active project state")?
+                        .to_owned(),
+                );
+            }
+            if !v["projectSessions"].is_null() {
+                next.sessions = serde_json::from_value(v["projectSessions"].clone())
+                    .map_err(|error| format!("Invalid native project sessions state: {error}"))?;
+            }
+            if !v["transcript"].is_null() {
+                next.transcript = v["transcript"]
+                    .as_array()
+                    .cloned()
+                    .ok_or("Invalid native transcript state")?;
+            }
+            if !v["generations"].is_null() {
+                next.generations = serde_json::from_value(v["generations"].clone())
+                    .map_err(|error| format!("Invalid native generations state: {error}"))?;
             }
         }
+        *s = next;
         Ok(())
     }
     fn persist(root: &Path, s: &State) -> Result<(), String> {
@@ -1134,7 +1320,7 @@ impl NativeSession {
                     native_workspace::dispatch(&root, "projects", &json!({})).unwrap()?;
                 let s = self.state.lock().unwrap();
                 Ok(
-                    json!({"workspace":root,"projects":projects["projects"],"tools":super::native_catalog::catalog()["tools"],"library":{"agents":[],"skills":[],"profiles":[],"plugins":[]},"activeProjectId":s.project,"sessionState":{"currentSessionId":s.session,"savedSessionId":s.saved,"lastState":s.phase,"canResume":s.saved.is_some()},"refreshedAt":now()}),
+                    json!({"workspace":root,"projects":projects["projects"],"tools":super::native_catalog::catalog()["tools"],"library":super::native_media::framework_library(&root)?,"activeProjectId":s.project,"sessionState":{"currentSessionId":s.session,"savedSessionId":s.saved,"lastState":s.phase,"canResume":s.saved.is_some()},"refreshedAt":now()}),
                 )
             }
             "agent.snapshot" => {
@@ -1382,9 +1568,11 @@ impl NativeSession {
                 tokio::time::sleep(Duration::from_millis(10)).await;
             }
             if result.is_err() {
-                let _=agent.send(json!({"jsonrpc":"2.0","method":"session/cancel","params":{"sessionId":session}})).await;
+                if let Err(error) = agent.send(json!({"jsonrpc":"2.0","method":"session/cancel","params":{"sessionId":session}})).await {
+                    this.scoped_event("agent.error", &session, epoch, json!({"message":format!("Failed to cancel native ACP session: {error}")}));
+                }
             }
-            {
+            let persistence_error = {
                 let mut s = this.state.lock().unwrap();
                 if s.epoch != epoch
                     || s.session.as_deref() != Some(&session)
@@ -1394,7 +1582,15 @@ impl NativeSession {
                 }
                 s.busy = false;
                 s.phase = if result.is_ok() { "idle" } else { "failed" }.into();
-                let _ = Self::persist(&root, &s);
+                Self::persist(&root, &s).err()
+            };
+            if let Some(error) = persistence_error {
+                this.scoped_event(
+                    "agent.persistence-error",
+                    &session,
+                    epoch,
+                    json!({"message":error}),
+                );
             }
             if let Err(e) = result {
                 this.scoped_event("agent.error", &session, epoch, json!({"message":e}));
@@ -1410,14 +1606,17 @@ impl NativeSession {
         }
         let method = v["method"].as_str().unwrap_or("");
         if method == "_a2swe/agentExited" {
-            {
+            let persistence_error = {
                 let mut s = self.state.lock().unwrap();
                 s.agent = None;
                 s.busy = false;
                 s.phase = "failed".into();
                 s.pending.clear();
                 s.inputs.clear();
-                let _ = Self::persist(root, &s);
+                Self::persist(root, &s).err()
+            };
+            if let Some(error) = persistence_error {
+                self.event("agent.persistence-error", json!({"message":error}));
             }
             self.event(
                 "agent.error",
@@ -1434,7 +1633,7 @@ impl NativeSession {
             match update["sessionUpdate"].as_str().unwrap_or("") {
                 "agent_message_chunk" => {
                     if let Some(text) = update["content"]["text"].as_str() {
-                        {
+                        let persistence_error = {
                             let mut s = self.state.lock().unwrap();
                             s.assistant.push_str(text);
                             let full = s.assistant.clone();
@@ -1449,7 +1648,10 @@ impl NativeSession {
                                 s.transcript.push(json!({"id":uuid::Uuid::new_v4().to_string(),"type":"assistant.message","content":full,"projectId":project,"sessionId":sid}));
                             }
                             trim(&mut s.transcript);
-                            let _ = Self::persist(root, &s);
+                            Self::persist(root, &s).err()
+                        };
+                        if let Some(error) = persistence_error {
+                            self.event("agent.persistence-error", json!({"message":error}));
                         }
                         if let Some(session) = v["params"]["sessionId"].as_str() {
                             self.scoped_event(

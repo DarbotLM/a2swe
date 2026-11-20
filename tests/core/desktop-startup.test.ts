@@ -24,6 +24,45 @@ function session(id: string, send: () => Promise<string> = async () => 'message'
   };
 }
 
+test('concurrent Copilot startup shares ownership and failed candidates are force-stopped', async () => {
+  const workspace = await mkdtemp(path.join(tmpdir(), 'a2swe-client-startup-'));
+  const bridge = new DesktopBridge(workspace) as any;
+  try {
+    let release!: () => void;
+    const started = new Promise<void>((resolve) => { release = resolve; });
+    let clients = 0;
+    const candidate = {
+      start: async () => { await started; },
+      stop: async () => [],
+      forceStop: async () => []
+    };
+    bridge.plugins = async () => ({});
+    bridge.createClient = () => { clients++; return candidate; };
+    const first = bridge.ensureClient();
+    const second = bridge.ensureClient();
+    await Promise.resolve();
+    await Promise.resolve();
+    assert.equal(clients, 1);
+    release();
+    assert.equal(await first, candidate);
+    assert.equal(await second, candidate);
+    assert.equal(clients, 1);
+
+    bridge.client = undefined;
+    bridge.connected = false;
+    let forceStops = 0;
+    const rejected = {
+      start: async () => { throw new Error('startup failed'); },
+      stop: async () => [],
+      forceStop: async () => { forceStops++; return []; }
+    };
+    bridge.createClient = () => rejected;
+    await assert.rejects(Promise.all([bridge.ensureClient(), bridge.ensureClient()]), /startup failed/);
+    assert.equal(forceStops, 1);
+    assert.equal(bridge.client, undefined);
+  } finally { await rm(workspace, { recursive: true, force: true }); }
+});
+
 test('a manual SDK idle clears busy and permits a later project generation; old sessions cannot clear a new live turn', async (t) => {
   const workspace = await mkdtemp(path.join(tmpdir(), 'a2swe-startup-'));
   const output: string[] = [];

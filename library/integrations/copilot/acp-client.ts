@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
+import { ACP_DESCRIPTOR_RELATIVE, readAcpDescriptor } from './acp-server.ts';
 import type { JsonRpcMessage } from './acp-server.ts';
 
 type ServerRequestHandler = (message: JsonRpcMessage) => Promise<unknown> | unknown;
@@ -10,12 +11,12 @@ type NotificationHandler = (message: JsonRpcMessage) => void;
 export async function* sseMessages(body: ReadableStream<Uint8Array>): AsyncGenerator<{ id?: string; message: JsonRpcMessage }> {
   const decoder = new TextDecoder();
   let buffer = '';
-  for await (const chunk of body) {
-    buffer += decoder.decode(chunk, { stream: true }).replace(/\r\n/g, '\n');
-    let boundary = buffer.indexOf('\n\n');
-    while (boundary >= 0) {
-      const block = buffer.slice(0, boundary);
-      buffer = buffer.slice(boundary + 2);
+  const drain = function* (): Generator<{ id?: string; message: JsonRpcMessage }> {
+    for (;;) {
+      const match = /\r?\n\r?\n/.exec(buffer);
+      if (!match) return;
+      const block = buffer.slice(0, match.index).replace(/\r\n/g, '\n');
+      buffer = buffer.slice(match.index + match[0].length);
       let id: string | undefined;
       const data: string[] = [];
       for (const line of block.split('\n')) {
@@ -23,9 +24,15 @@ export async function* sseMessages(body: ReadableStream<Uint8Array>): AsyncGener
         else if (line.startsWith('data:')) data.push(line.slice(5).replace(/^ /, ''));
       }
       if (data.length) yield { id, message: JSON.parse(data.join('\n')) as JsonRpcMessage };
-      boundary = buffer.indexOf('\n\n');
     }
+  };
+  for await (const chunk of body) {
+    buffer += decoder.decode(chunk, { stream: true });
+    yield* drain();
   }
+  buffer += decoder.decode();
+  yield* drain();
+  if (buffer.trim()) throw new Error('acp_stream_ended_with_incomplete_event');
 }
 
 /** Minimal ACP client for a2swe's streamable HTTP + SSE transport. */
@@ -88,7 +95,8 @@ export class AcpHttpClient {
 
   async close() {
     if (!this.sessionHeader) return;
-    await fetch(this.url, { method: 'DELETE', headers: this.headers() });
+    const response = await fetch(this.url, { method: 'DELETE', headers: this.headers() });
+    if (!response.ok) throw new Error(`acp_close_${response.status}: ${await response.text()}`);
     this.sessionHeader = undefined;
   }
 
@@ -115,16 +123,25 @@ function unwrap(message: JsonRpcMessage): unknown {
 
 /** `--smoke`: initialize, then read status, tools, projects and wikis through `_a2swe/bridge`. */
 async function main() {
-  const { values } = parseArgs({ options: { url: { type: 'string' }, token: { type: 'string' }, smoke: { type: 'boolean' } } });
-  const url = values.url ?? 'http://127.0.0.1:8766/acp';
-  const token = values.token ?? process.env.A2SWE_ACP_TOKEN;
-  if (!token) throw new Error('pass --token or set A2SWE_ACP_TOKEN');
+  const { values } = parseArgs({ options: {
+    url: { type: 'string' }, token: { type: 'string' }, descriptor: { type: 'string' }, workspace: { type: 'string' }, smoke: { type: 'boolean' }
+  } });
+  const workspace = path.resolve(values.workspace ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..'));
+  const descriptorFile = values.descriptor ?? process.env.A2SWE_ACP_DESCRIPTOR ?? (values.url ? undefined : path.join(workspace, ACP_DESCRIPTOR_RELATIVE));
+  const descriptor = descriptorFile ? await readAcpDescriptor(path.resolve(workspace, descriptorFile))
+    .catch((error: unknown) => {
+      if (values.descriptor || process.env.A2SWE_ACP_DESCRIPTOR) throw error;
+      return undefined;
+    }) : undefined;
+  const url = values.url ?? process.env.A2SWE_ACP_URL ?? descriptor?.endpoint ?? 'http://127.0.0.1:8766/acp';
+  const token = values.token ?? process.env.A2SWE_ACP_TOKEN ?? descriptor?.token;
+  if (!token) throw new Error('pass --token or use --descriptor/ A2SWE_ACP_TOKEN');
   const client = new AcpHttpClient(url, token);
   const events: string[] = [];
   client.onNotification = (message) => { events.push(String((message.params as { name?: string } | undefined)?.name ?? message.method)); };
   const init = await client.request('initialize', { protocolVersion: 1, clientCapabilities: { fs: { readTextFile: false, writeTextFile: false } } }) as { protocolVersion: number; agentInfo: unknown; _meta: { a2swe: { bridgeMethods: string[] } } };
   const listening = new AbortController();
-  const stream = client.listen(listening.signal).catch(() => undefined);
+  const stream = client.listen(listening.signal);
   const status = await client.request('_a2swe/bridge', { method: 'status' }) as Record<string, unknown>;
   const tools = await client.request('_a2swe/tools/list') as { tools?: unknown[] };
   const projects = await client.request('_a2swe/bridge', { method: 'projects' }) as { projects?: unknown[] };

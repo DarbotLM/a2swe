@@ -784,39 +784,82 @@ impl NativeMedia {
         )
     }
     fn framework_library(&self) -> Result<Value, String> {
-        let mut result =
-            json!({"agents":[],"skills":[],"plugins":[],"assets":[],"documents":[],"profiles":[]});
-        for category in [
-            "agents",
-            "skills",
-            "plugins",
-            "assets",
-            "documents",
-            "profiles",
-        ] {
-            let directory = self.root().join("library").join(category);
-            let mut rows = Vec::new();
-            for entry in fs::read_dir(&directory)
-                .into_iter()
-                .flatten()
-                .take(500)
-                .flatten()
-            {
-                let name = entry.file_name().to_string_lossy().to_string();
-                if name.starts_with('.') || entry.file_type().map_err(err)?.is_symlink() {
-                    continue;
-                }
-                let relative = format!("library/{category}/{name}");
-                let physical = entry.path().canonicalize().map_err(err)?;
-                if physical != entry.path() {
-                    continue;
-                }
-                rows.push(json!({"id":format!("{category}:{name}"),"name":name,"path":relative,"description":"Framework source item · native inventory"}));
-            }
-            result[category] = json!(rows);
-        }
-        Ok(result)
+        framework_library(&self.root())
     }
+}
+
+pub(crate) fn framework_library(root: &Path) -> Result<Value, String> {
+    let mut result =
+        json!({"agents":[],"skills":[],"plugins":[],"assets":[],"documents":[],"profiles":[]});
+    for category in [
+        "agents",
+        "skills",
+        "plugins",
+        "assets",
+        "documents",
+        "profiles",
+    ] {
+        let directory = root.join("library").join(category);
+        let entries = match fs::read_dir(&directory) {
+            Ok(entries) => entries,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                result[category] = json!([]);
+                continue;
+            }
+            Err(error) => return Err(err(error)),
+        };
+        let mut rows = Vec::new();
+        for entry in entries.take(500) {
+            let entry = entry.map_err(err)?;
+            let name = entry.file_name().to_string_lossy().to_string();
+            let kind = entry.file_type().map_err(err)?;
+            if name.starts_with('.')
+                || (category == "plugins" && name == "templates")
+                || kind.is_symlink()
+            {
+                continue;
+            }
+            let physical = entry.path().canonicalize().map_err(err)?;
+            if physical != entry.path() {
+                continue;
+            }
+            let relative = format!("library/{category}/{name}");
+            let mut row = json!({"id":format!("{category}:{name}"),"name":name,"path":relative});
+            if category == "plugins" {
+                if !kind.is_dir() {
+                    continue;
+                }
+                let manifest_path = entry.path().join("plugin.json");
+                let manifest: Value =
+                    serde_json::from_str(&fs::read_to_string(&manifest_path).map_err(err)?)
+                        .map_err(|error| {
+                            format!("Invalid plugin manifest {relative}/plugin.json: {error}")
+                        })?;
+                let plugin_name = manifest["name"]
+                    .as_str()
+                    .filter(|value| !value.trim().is_empty())
+                    .ok_or_else(|| {
+                        format!("Plugin manifest name missing: {relative}/plugin.json")
+                    })?;
+                let version = manifest["version"]
+                    .as_str()
+                    .filter(|value| !value.trim().is_empty())
+                    .ok_or_else(|| {
+                        format!("Plugin manifest version missing: {relative}/plugin.json")
+                    })?;
+                row["id"] = json!(name);
+                row["name"] = json!(plugin_name);
+                row["version"] = json!(version);
+                if let Some(description) = manifest["description"].as_str() {
+                    row["description"] = json!(description);
+                }
+                row["manifest"] = manifest;
+            }
+            rows.push(row);
+        }
+        result[category] = json!(rows);
+    }
+    Ok(result)
 }
 
 pub fn router(media: Arc<NativeMedia>) -> Router {
@@ -1434,6 +1477,34 @@ fn open_file(_path: &Path) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn framework_plugin_inventory_skips_templates_and_non_directories() {
+        let root = std::env::current_dir()
+            .unwrap()
+            .join("target")
+            .join(format!(
+                "native-plugin-inventory-{}",
+                Uuid::new_v4().simple()
+            ));
+        let plugins = root.join("library/plugins");
+        fs::create_dir_all(plugins.join("templates")).unwrap();
+        fs::write(plugins.join("templates/example.json"), "{}").unwrap();
+        fs::write(plugins.join("README.md"), "not a plugin").unwrap();
+        fs::create_dir_all(plugins.join("actual")).unwrap();
+        fs::write(
+            plugins.join("actual/plugin.json"),
+            json!({"name":"actual","version":"1.2.3"}).to_string(),
+        )
+        .unwrap();
+        let library = framework_library(&root.canonicalize().unwrap()).unwrap();
+        let rows = library["plugins"].as_array().unwrap();
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0]["name"], "actual");
+        assert_eq!(rows[0]["version"], "1.2.3");
+        fs::remove_dir_all(root).unwrap();
+    }
+
     #[test]
     #[ignore = "requires an explicitly selected real native production fixture and installed FFmpeg"]
     fn actual_native_fixture_http_controls_extraction_and_relocation() {

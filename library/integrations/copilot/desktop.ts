@@ -16,7 +16,8 @@ import { projectAudience,projectRoot } from './project-audience.ts';
 import {resolveGenerationSpec,writeGenerationSpec} from '../../../packages/core/src/bob-narrative.ts';
 import {ensureNarrativeVariants} from './narrative-orchestration.ts';
 import { audienceAuthoringInstructions, resolveAudienceSettings, saveProjectAudience } from '../../../packages/core/src/audience-perspective.ts';
-import { deadline, permissionMode, profileClient, profilePermissions, profileSession } from './profile.ts';
+import { deadline, permissionMode, pluginConfiguration, profileClient, profilePermissions, profileSession } from './profile.ts';
+import type { CopilotPluginConfiguration } from './profile.ts';
 import { inspectRuntime, resolveRuntime, sdkRuntimeCapabilities } from './runtime.ts';
 import { readProjectGenerationDefaults, resolveGenerationProfile } from '../../../packages/core/src/generation-profile.ts';
 import type { EffectiveGenerationProfile } from '../../../packages/core/src/generation-profile.ts';
@@ -35,6 +36,7 @@ import {
   INTEGRATION_ROOT,
   digestText,
   discoverLibrary,
+  discoverPluginDirectories,
   discoverProjects,
   discoverVoiceProfiles,
   intake,
@@ -160,6 +162,7 @@ export class DesktopBridge {
   private readonly workspace: string;
   private readonly runtime: ReturnType<typeof resolveRuntime>;
   private client?: CopilotClient;
+  private clientStartup?: Promise<CopilotClient>;
   private session?: CopilotSession;
   private sessionModel?: string;
   private activeProjectId?: string;
@@ -180,6 +183,7 @@ export class DesktopBridge {
   private activeRun?: ActiveRun;
   private generationTimedOut?: string;
   private completionCheck?: Promise<void>;
+  private pluginProfile?: Promise<CopilotPluginConfiguration>;
   private stateWrites: Promise<void> = Promise.resolve();
   private desktopStateWrites: Promise<void> = Promise.resolve();
   private narrativeProductions=new Map<string,{projectId:string;state:'running'|'ready'|'failed'|'partial';variant?:string;startedAt:string;message:string;error?:string}>();
@@ -330,19 +334,44 @@ export class DesktopBridge {
     }
   }
 
-  private async ensureClient() {
+  private plugins(): Promise<CopilotPluginConfiguration> {
+    this.pluginProfile ??= discoverPluginDirectories(this.workspace).then(pluginConfiguration);
+    return this.pluginProfile;
+  }
+
+  private createClient(options: ReturnType<typeof profileClient>): CopilotClient {
+    return new CopilotClient(options);
+  }
+
+  private async ensureClient(): Promise<CopilotClient> {
     if (this.client && this.connected) return this.client;
-    this.client = new CopilotClient(profileClient(this.runtime));
-    try {
-      await deadline(this.client.start(), 30000);
-      this.connected = true;
-      this.startFailure = undefined;
-      return this.client;
-    } catch (error) {
-      this.connected = false;
-      this.startFailure = errorMessage(error);
-      throw error;
-    }
+    if (this.clientStartup) return this.clientStartup;
+    const startup = (async () => {
+      const plugins = await this.plugins();
+      const candidate = this.createClient(profileClient(this.runtime, plugins.client));
+      try {
+        await deadline(candidate.start(), 30000);
+        if (this.client && this.client !== candidate) {
+          await deadline(candidate.stop(), 5000).catch(() => deadline(candidate.forceStop(), 5000));
+          throw new Error('copilot_client_replaced_during_startup');
+        }
+        this.client = candidate;
+        this.connected = true;
+        this.startFailure = undefined;
+        return candidate;
+      } catch (error) {
+        if (this.client === candidate) this.client = undefined;
+        this.connected = false;
+        this.startFailure = errorMessage(error);
+        await deadline(candidate.forceStop(), 5000).catch((cleanupError) => {
+          this.startFailure = `${this.startFailure}; cleanup: ${errorMessage(cleanupError)}`;
+        });
+        throw error;
+      }
+    })();
+    this.clientStartup = startup;
+    try { return await startup; }
+    finally { if (this.clientStartup === startup) this.clientStartup = undefined; }
   }
 
   private async status() {
@@ -1356,7 +1385,11 @@ export class DesktopBridge {
       event('agent.permission', { requestId, request });
       return promise;
     } : profilePermissions(permissions);
-    const config = profileSession(this.workspace, permissionHandler, this.sessionModel ? { model: this.sessionModel } : {});
+    const plugins = await this.plugins();
+    const config = profileSession(this.workspace, permissionHandler, {
+      ...(this.sessionModel ? { model: this.sessionModel } : {}),
+      plugins: plugins.session
+    });
     const mediaReview = await this.ensureMediaReview();
     const context = await this.agentSystemContext();
     config.clientName = 'a2swe-tauri-widget';
@@ -1374,7 +1407,6 @@ export class DesktopBridge {
       }
     }};
     config.skills = {...config.skills,directories:[path.join(this.workspace,'library','skills')]};
-    config.plugins = {directories:[path.join(this.workspace,'library','plugins')]};
     config.instructions = {...config.instructions,directories:[path.join(this.workspace,'library','agents')]};
     // Burn-down reaches the agent on every tool call through SDK hooks; past the deadline further tool calls are denied.
     config.hooks = {...config.hooks,handlers:{
@@ -1538,6 +1570,7 @@ export class DesktopBridge {
     }
     await this.disconnectSession();
     this.rejectPending(new Error('bridge_shutdown'));
+    if (this.clientStartup) await this.clientStartup.catch(() => undefined);
     if (this.client) {
       try {
         const running = await deadline(this.client.stop(), 5000);

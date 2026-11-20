@@ -1,8 +1,24 @@
+import path from 'node:path';
 import { approveAll, RuntimeConnection } from '@microsoft/copilot-sdk';
-import type { CopilotClientOptions, PermissionHandler, CreateSessionOptions } from '@microsoft/copilot-sdk';
+import type {
+  ClientPluginOptions,
+  CopilotClientOptions,
+  CreateSessionOptions,
+  PermissionHandler,
+  SessionPluginOptions
+} from '@microsoft/copilot-sdk';
 import type { resolveRuntime } from './runtime.ts';
 
 export type PermissionMode = 'auto' | 'ask' | 'deny';
+export type CopilotPluginConfiguration = {
+  client?: ClientPluginOptions;
+  session?: SessionPluginOptions;
+};
+export type SessionProfileOptions = {
+  model?: string;
+  agent?: string;
+  plugins?: SessionPluginOptions;
+};
 
 export function permissionMode(value: string = 'auto'): PermissionMode {
   if (value !== 'auto' && value !== 'ask' && value !== 'deny') throw new Error('permissions must be auto, ask or deny');
@@ -23,19 +39,33 @@ export function profilePermissions(mode: PermissionMode = 'auto', ask?: Permissi
   };
 }
 
-export function profileClient(runtime: ReturnType<typeof resolveRuntime>): CopilotClientOptions {
+export function profileClient(runtime: ReturnType<typeof resolveRuntime>, plugins?: ClientPluginOptions): CopilotClientOptions {
   if (runtime.runtime !== 'copilot') throw new Error('Agency injects --session-id and cannot launch SDK --headless mode. Use npm run agency:copilot for Agency, or --cli with a Copilot executable for SDK sessions.');
   return {runtime:RuntimeConnection.forSpawnedStdio({...(runtime.cli?{path:runtime.cli,args:runtime.args}:{}),
     baseDirectory:runtime.baseDirectory,workingDirectory:runtime.workingDirectory}),mode:'coding-agent',
-    github:{useLoggedInUser:true},observability:{logLevel:'error'}};
+    github:{useLoggedInUser:true},observability:{logLevel:'error'},...(plugins ? { plugins } : {})};
 }
 
 export function profileSession(workingDirectory: string, onPermissionRequest: PermissionHandler,
-  options: { model?: string; agent?: string } = {}): CreateSessionOptions {
+  options: SessionProfileOptions = {}): CreateSessionOptions {
   return {workingDirectory,model:options.model,...(options.agent?{agents:{selected:options.agent}}:{}),
     enableConfigDiscovery:true,instructions:{onDemandDiscovery:true,skipCustomInstructions:false},
     skills:{enabled:true},state:{enableCrossSessionStore:true},hooks:{enableRepositoryHooks:true},
-    mcp:{oauthTokenStorage:'persistent'},permissions:{onRequest:onPermissionRequest}};
+    mcp:{oauthTokenStorage:'persistent'},permissions:{onRequest:onPermissionRequest},
+    ...(options.plugins ? { plugins: options.plugins } : {})};
+}
+
+export function pluginConfiguration(directories: readonly string[]): CopilotPluginConfiguration {
+  const validated = directories.map((directory) => {
+    if (typeof directory !== 'string' || !directory.trim() || !path.isAbsolute(directory)) {
+      throw new Error('plugin directory must be an absolute non-empty path');
+    }
+    return path.resolve(directory);
+  });
+  return {
+    client: { builtinDirectories: validated },
+    session: { directories: validated }
+  };
 }
 
 export async function deadline<Value>(operation: Promise<Value>, milliseconds: number): Promise<Value> {

@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { BRIDGE_METHODS, DEFAULT_ACP_PORT, GEN_AUDIO_MCP_PORT, startAcpServer } from '../../library/integrations/copilot/acp-server.ts';
+import { BRIDGE_METHODS, DEFAULT_ACP_PORT, GEN_AUDIO_MCP_PORT, claimStaleAcpLease, readAcpDescriptor, startAcpServer } from '../../library/integrations/copilot/acp-server.ts';
 import type { AcpBridge, JsonRpcMessage } from '../../library/integrations/copilot/acp-server.ts';
-import { AcpHttpClient } from '../../library/integrations/copilot/acp-client.ts';
+import { AcpHttpClient, sseMessages } from '../../library/integrations/copilot/acp-client.ts';
 
 type JsonObject = Record<string, unknown>;
 const workspace = path.resolve(import.meta.dirname, '..', '..');
@@ -73,6 +74,86 @@ async function withServer(run: (url: string, bridge: FakeBridge) => Promise<void
   const server = await startAcpServer({ bridge, token: TOKEN, port: 0, version: '9.9.9' });
   try { await run(server.url, bridge); } finally { await server.close(); }
 }
+
+test('ACP uses a dynamic port and an atomically readable connection descriptor', async () => {
+  assert.equal(DEFAULT_ACP_PORT, 8766);
+  const directory = await mkdtemp(path.join(tmpdir(), 'a2swe-acp-descriptor-'));
+  const descriptor = path.join(directory, 'nested', 'connection.json');
+  const server = await startAcpServer({ bridge: new FakeBridge(), token: TOKEN, descriptor });
+  try {
+    const record = await readAcpDescriptor(descriptor);
+    assert.equal(record.endpoint, server.url);
+    assert.equal(record.token, TOKEN);
+    assert.ok(Number(new URL(record.endpoint).port) > 0);
+  } finally {
+    await server.close();
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('stale lease claimant restores and preserves a replacement owner', async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), 'a2swe-acp-lease-claim-'));
+  const lock = path.join(directory, 'repository-lease');
+  const observed = { pid: 99999999, instanceId: 'observed-stale', acquiredAt: '2000-01-01T00:00:00.000Z' };
+  const replacement = { pid: process.pid, instanceId: 'replacement-active', acquiredAt: new Date().toISOString() };
+  try {
+    await mkdir(lock);
+    await writeFile(path.join(lock, 'owner.json'), JSON.stringify(replacement));
+    assert.equal(await claimStaleAcpLease(lock, observed), false);
+    assert.deepEqual(JSON.parse(await readFile(path.join(lock, 'owner.json'), 'utf8')), replacement);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test('active ACP repository lease excludes another ACP server', async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), 'a2swe-acp-repository-lease-'));
+  const first = await startAcpServer({ bridge: new FakeBridge(), token: TOKEN, workspace: directory });
+  try {
+    await assert.rejects(
+      startAcpServer({ bridge: new FakeBridge(), token: 'second-token-0123456789', workspace: directory }),
+      /ACP lease/
+    );
+  } finally {
+    await first.close();
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('stale overlapping server cleanup cannot remove the active workspace descriptor', async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), 'a2swe-acp-overlap-'));
+  const descriptor = path.join(directory, 'connection.json');
+  let first: Awaited<ReturnType<typeof startAcpServer>> | undefined;
+  let second: Awaited<ReturnType<typeof startAcpServer>> | undefined;
+  try {
+    first = await startAcpServer({ bridge: new FakeBridge(), token: TOKEN, descriptor });
+    second = await startAcpServer({ bridge: new FakeBridge(), token: 'replacement-token-0123456789', descriptor });
+    const active = await readAcpDescriptor(descriptor);
+    assert.equal(active.endpoint, second.url);
+    assert.ok(active.instanceId);
+    await first.close();
+    first = undefined;
+    assert.deepEqual(await readAcpDescriptor(descriptor), active, 'older cleanup must retain the replacement descriptor');
+    await second.close();
+    second = undefined;
+    await assert.rejects(readAcpDescriptor(descriptor), /ENOENT|no such file/i);
+  } finally {
+    await first?.close();
+    await second?.close();
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('SSE parsing handles CRLF boundaries split across byte chunks', async () => {
+  const bytes = Buffer.from('id: 7\r\ndata: {"jsonrpc":"2.0","method":"fixture"}\r\n\r\n');
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      for (const part of [bytes.subarray(0, 8), bytes.subarray(8, 27), bytes.subarray(27)]) controller.enqueue(part);
+      controller.close();
+    }
+  });
+  const messages = [];
+  for await (const entry of sseMessages(stream)) messages.push(entry);
+  assert.deepEqual(messages, [{ id: '7', message: { jsonrpc: '2.0', method: 'fixture' } }]);
+});
 
 test('ACP bridge allowlist matches the Tauri shell allowlist', async () => {
   const main = await readFile(path.join(workspace, 'apps', 'desktop', 'src-tauri', 'src', 'main.rs'), 'utf8');

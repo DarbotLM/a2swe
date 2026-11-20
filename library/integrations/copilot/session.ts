@@ -3,7 +3,9 @@ import { parseArgs } from 'node:util';
 import { CopilotClient } from '@microsoft/copilot-sdk';
 import type { CopilotSession, PermissionHandler } from '@microsoft/copilot-sdk';
 import { inspectRuntime, resolveRuntime, sdkRuntimeCapabilities } from './runtime.ts';
-import { deadline, permissionMode, profileClient, profilePermissions, profileSession } from './profile.ts';
+import { deadline, permissionMode, pluginConfiguration, profileClient, profilePermissions, profileSession } from './profile.ts';
+import type { CopilotPluginConfiguration } from './profile.ts';
+import { discoverPluginDirectories } from './helpers.ts';
 
 async function main() {
   const { values } = parseArgs({ options: { runtime: { type: 'string' }, cli: { type: 'string' },
@@ -23,11 +25,15 @@ async function main() {
     console.log(JSON.stringify(runtime.cli ? await inspectRuntime(runtime) : sdkRuntimeCapabilities(runtime), null, 2));
     return;
   }
-  const client = new CopilotClient(profileClient(runtime));
+  const plugins: CopilotPluginConfiguration = pluginConfiguration(
+    await discoverPluginDirectories(runtime.workingDirectory)
+  );
+  const client = new CopilotClient(profileClient(runtime, plugins.client));
   let session: CopilotSession | undefined;
   let terminal: ReturnType<typeof createInterface> | undefined;
   let promptQueue = Promise.resolve();
   let phase = 'runtime_start';
+  let operationError: unknown;
   const ask = (question: string): Promise<string> => {
     if (!process.stdin.isTTY || !process.stderr.isTTY) return Promise.resolve('');
     const answer = promptQueue.then(async () => {
@@ -60,8 +66,11 @@ async function main() {
       return;
     }
     phase = values.resume ? 'session_resume' : 'session_create';
-    const config = profileSession(runtime.workingDirectory, profilePermissions(permissions, interactivePermission), { ...(values.model ? { model: values.model } : {}),
-      ...(values.agent ? { agent: values.agent } : {}) });
+    const config = profileSession(runtime.workingDirectory, profilePermissions(permissions, interactivePermission), {
+      ...(values.model ? { model: values.model } : {}),
+      ...(values.agent ? { agent: values.agent } : {}),
+      plugins: plugins.session
+    });
     config.interaction = {onUserInputRequest:async (request) => {
       if (!process.stdin.isTTY) throw new Error('Interactive user input requires a terminal');
       const answer = await ask(`${request.question}\n${(request.choices ?? []).join(' / ')}\n> `);
@@ -84,16 +93,26 @@ async function main() {
     if (!response?.data.content) throw new Error('copilot_no_answer');
     console.log(response.data.content);
   } catch (error) {
-    throw new Error(`${phase}: ${error instanceof Error ? error.message : 'unknown_error'}`);
+    operationError = new Error(`${phase}: ${error instanceof Error ? error.message : 'unknown_error'}`, { cause: error });
   } finally {
     terminal?.close();
+    const cleanupErrors: unknown[] = [];
     if (session) {
-      await deadline(session.abort(), 5000).catch(() => undefined);
-      await deadline(session.disconnect(), 5000).catch(() => undefined);
+      try { await deadline(session.abort(), 5000); } catch (error) { cleanupErrors.push(error); }
+      try { await deadline(session.disconnect(), 5000); } catch (error) { cleanupErrors.push(error); }
     }
-    try { if ((await deadline(client.stop(), 5000)).length) await deadline(client.forceStop(), 5000); }
-    catch { await deadline(client.forceStop(), 5000); }
+    try {
+      if ((await deadline(client.stop(), 5000)).length) await deadline(client.forceStop(), 5000);
+    } catch (error) {
+      cleanupErrors.push(error);
+      try { await deadline(client.forceStop(), 5000); } catch (forceError) { cleanupErrors.push(forceError); }
+    }
+    if (cleanupErrors.length) {
+      const cleanup = new AggregateError(cleanupErrors, 'Copilot cleanup failed');
+      throw operationError ? new AggregateError([operationError, cleanup], 'Copilot operation and cleanup failed') : cleanup;
+    }
   }
+  if (operationError) throw operationError;
 }
 
 main().catch((error: unknown) => {

@@ -8,31 +8,37 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import type { PermissionRequest } from '@microsoft/copilot-sdk';
-import { permissionMode, profileClient, profilePermissions, profileSession } from './profile.ts';
+import { permissionMode, pluginConfiguration, profileClient, profilePermissions, profileSession } from './profile.ts';
 
 test('profile mode preserves keychain auth, native catalogs and persistent sessions', () => {
-  const runtime = { runtime: 'copilot' as const, cli: '/existing/copilot', args: [], baseDirectory: '/home/user/.copilot', workingDirectory: '/repo', source: 'explicit' as const };
-  const client = profileClient(runtime);
+  const root = path.resolve('profile-fixture');
+  const executable = path.join(root, process.platform === 'win32' ? 'copilot.exe' : 'copilot');
+  const runtime = { runtime: 'copilot' as const, cli: executable, args: [], baseDirectory: path.join(root, '.copilot'), workingDirectory: root, source: 'explicit' as const };
+  const clientPlugins = pluginConfiguration([path.join(root, 'library', 'plugins', 'a2swe')]);
+  const client = profileClient(runtime, clientPlugins.client);
   assert.throws(() => profileClient({ ...runtime, runtime: 'agency', args: ['copilot'] }), /cannot launch SDK/);
   assert.equal(client.mode, 'coding-agent');
   assert.equal(client.github?.useLoggedInUser, true);
   assert.equal(client.runtime?.kind, 'spawned-stdio');
   assert.ok(client.runtime?.kind==='spawned-stdio');
-  assert.equal(client.runtime.baseDirectory, '/home/user/.copilot');
-  assert.equal(client.runtime.path,'/existing/copilot');
+  assert.equal(client.runtime.baseDirectory, runtime.baseDirectory);
+  assert.equal(client.runtime.path, executable);
   assert.deepEqual(client.runtime.args,[]);
+  assert.deepEqual(client.plugins?.builtinDirectories, clientPlugins.client?.builtinDirectories);
   const sdkDefault = profileClient({ ...runtime, cli: undefined, source: 'sdk-default' });
   assert.ok(sdkDefault.runtime?.kind==='spawned-stdio' && !sdkDefault.runtime.path, 'SDK uses its bundled executable by default');
   const permission = () => ({ kind: 'reject' as const, feedback: 'test' });
-  const session = profileSession('/repo', permission, { agent: 'existing-agent' });
+  const session = profileSession(root, permission, { agent: 'existing-agent', plugins: clientPlugins.session });
   assert.equal(session.agents?.selected, 'existing-agent');
   assert.equal(session.enableConfigDiscovery, true);
   assert.equal(session.state?.enableCrossSessionStore,true);
   assert.equal(session.skills?.enabled,true);
   assert.equal(session.permissions?.onRequest,permission);
+  assert.deepEqual(session.plugins?.directories, clientPlugins.session?.directories);
   for (const key of ['availableTools', 'excludedTools', 'customAgents', 'mcpServers', 'pluginDirectories', 'skillDirectories']) {
     assert.equal(Object.hasOwn(session, key), false, `${key} must not override native discovery`);
   }
+  assert.throws(() => pluginConfiguration(['relative/plugin']), /absolute/);
 });
 
 test('automatic permissions approve without prompting and never override managed policy', async () => {

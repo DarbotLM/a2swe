@@ -3,7 +3,7 @@ import {mkdtemp,mkdir,readFile,writeFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import {discoverProjects} from '../../library/integrations/copilot/helpers.ts';
+import {discoverPluginDirectories, discoverPlugins, discoverProjects} from '../../library/integrations/copilot/helpers.ts';
 
 test('project discovery preserves the requested Contoso transformation title independently of its canonical company and brand',async()=>{
   const workspace=await mkdtemp(path.join(tmpdir(),'a2swe-project-discovery-'));
@@ -31,5 +31,23 @@ test('project discovery preserves the requested Contoso transformation title ind
     }
     await writeFile(path.join(root,'domain-pack.json'),'{}');
     assert.equal((await discoverProjects(workspace)).projects[0].name,id);
+  }finally{await rm(workspace,{recursive:true,force:true});}
+});
+
+test('plugin discovery validates manifests and every advertised component path',async()=>{
+  const workspace=await mkdtemp(path.join(tmpdir(),'a2swe-plugin-discovery-'));
+  const plugin=path.join(workspace,'library','plugins','example');
+  try{
+    await mkdir(path.join(plugin,'agents'),{recursive:true});
+    await mkdir(path.join(plugin,'skills'),{recursive:true});
+    await writeFile(path.join(plugin,'plugin.json'),JSON.stringify({name:'example',version:'1.2.3',description:'Fixture plugin',agents:'agents',skills:['skills']}));
+    const discovered=await discoverPlugins(workspace);
+    assert.equal(discovered[0]?.name,'example');
+    assert.equal(discovered[0]?.version,'1.2.3');
+    assert.deepEqual(await discoverPluginDirectories(workspace),[plugin]);
+    await writeFile(path.join(plugin,'plugin.json'),JSON.stringify({name:'example',version:'1.2.3',agents:'../outside'}));
+    await assert.rejects(discoverPlugins(workspace),/path_escapes/);
+    await writeFile(path.join(plugin,'plugin.json'),'{bad json');
+    await assert.rejects(discoverPlugins(workspace),/invalid_json/);
   }finally{await rm(workspace,{recursive:true,force:true});}
 });

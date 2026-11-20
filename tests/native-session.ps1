@@ -30,6 +30,12 @@ function StopHost {
  # Workers are intentionally excluded from cancellation, including in finally.
  if($script:hostProcess -and -not $script:hostProcess.HasExited){$script:hostProcess.Kill();$script:hostProcess.WaitForExit()}
 }
+$repoPath=$Workspace.ToUpperInvariant()
+$repoDigest=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($repoPath)))
+$toolboxMutex=[Threading.Mutex]::new($false,"Local\a2swe-toolbox-$repoDigest")
+$ownsToolboxMutex=$false
+$repositoryLease=Join-Path $Workspace '.a2swe/runtime/repository-lease'
+$ownsRepositoryLease=$false
 $oldPath=$env:PATH
 $oldNative=$env:A2SWE_NATIVE_ONLY
 $oldWorker=$env:A2SWE_NATIVE_PRODUCTION_WORKER
@@ -39,6 +45,11 @@ $oldFfprobe=$env:FFPROBE_PATH
 $ffmpeg=(Get-Command ffmpeg).Source
 $ffprobe=(Get-Command ffprobe).Source
 try {
+ try {$ownsToolboxMutex=$toolboxMutex.WaitOne(0)} catch [Threading.AbandonedMutexException] {$ownsToolboxMutex=$true}
+ Assert $ownsToolboxMutex "A toolbox or native acceptance run already owns $Workspace"
+ New-Item -ItemType Directory -Force -Path (Split-Path -Parent $repositoryLease)|Out-Null
+ try {New-Item -ItemType Directory -Path $repositoryLease -ErrorAction Stop|Out-Null;$ownsRepositoryLease=$true}catch{throw "A toolbox or ACP run owns $Workspace"}
+ try {[IO.File]::WriteAllText((Join-Path $repositoryLease 'owner.json'),(@{pid=$PID;instanceId=[guid]::NewGuid().ToString();acquiredAt=(Get-Date).ToUniversalTime().ToString('o')}|ConvertTo-Json -Compress))}catch{Remove-Item -LiteralPath $repositoryLease -Recurse -Force;throw}
  $env:A2SWE_NATIVE_ONLY='1'
  $env:A2SWE_NATIVE_PRODUCTION_WORKER=$WorkerExecutable
  if(-not $ManagedPython){throw 'Pass -ManagedPython pointing to the provisioned Python3.15 interpreter'};$env:A2SWE_PYTHON=(Resolve-Path -LiteralPath $ManagedPython).Path
@@ -89,4 +100,10 @@ try {
  Assert ($first.completion.outputs.Count -eq 8 -and $second.completion.outputs.Count -eq 8) 'Controller accepted completion without eight outputs'
  @{passed=$true;nodeMasked=$true;actualACPChat=$true;actualAuthenticatedSSE=$true;busyChatPreserved=$true;independentWorkerPids=@($one.workerPid,$two.workerPid);workersSurvivedHostExit=$true;recoveredAfterRestart=$true;first=$first;second=$second} | ConvertTo-Json -Depth 50 | Set-Content "$Workspace/native-session-acceptance.json" -Encoding utf8NoBOM
  Write-Output "Native session acceptance passed: $Workspace/native-session-acceptance.json"
-} finally {StopHost;$env:PATH=$oldPath;$env:A2SWE_NATIVE_ONLY=$oldNative;$env:A2SWE_NATIVE_PRODUCTION_WORKER=$oldWorker;$env:A2SWE_PYTHON=$oldPython;$env:FFMPEG_PATH=$oldFfmpeg;$env:FFPROBE_PATH=$oldFfprobe}
+} finally {
+ StopHost
+ $env:PATH=$oldPath;$env:A2SWE_NATIVE_ONLY=$oldNative;$env:A2SWE_NATIVE_PRODUCTION_WORKER=$oldWorker;$env:A2SWE_PYTHON=$oldPython;$env:FFMPEG_PATH=$oldFfmpeg;$env:FFPROBE_PATH=$oldFfprobe
+ if($ownsRepositoryLease -and (Test-Path -LiteralPath $repositoryLease)){Remove-Item -LiteralPath $repositoryLease -Recurse -Force}
+ if($ownsToolboxMutex){$toolboxMutex.ReleaseMutex()}
+ $toolboxMutex.Dispose()
+}
