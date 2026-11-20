@@ -22,6 +22,8 @@
     "copilot:sdk": "node library/integrations/copilot/session.ts",
     "copilot:desktop": "node library/integrations/copilot/desktop.ts",
     "mcp": "node library/integrations/copilot/mcp-server.ts",
+    "acp": "node library/integrations/copilot/acp-server.ts",
+    "acp:smoke": "node library/integrations/copilot/acp-client.ts --smoke",
     "desktop": "npm --prefix apps/desktop run tauri:dev",
     "desktop:build": "npm --prefix apps/desktop run tauri:build",
     "desktop:check": "npm --prefix apps/desktop run build && cargo check --locked --manifest-path apps/desktop/src-tauri/Cargo.toml",

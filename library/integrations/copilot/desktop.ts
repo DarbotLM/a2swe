@@ -51,7 +51,7 @@ import {
 } from './helpers.ts';
 import type { JsonObject } from './helpers.ts';
 
-type RequestEnvelope = { id: string; method: string; params?: JsonObject };
+export type RequestEnvelope = { id: string; method: string; params?: JsonObject };
 type PendingPermission = {
   createdAt: number;
   request: unknown;
@@ -97,12 +97,30 @@ type GenerationState = {
 };
 type ActiveRun = { stateFile: string; projectId: string; budget: RunBudget; heartbeat?: ReturnType<typeof setInterval>; deadline?: ReturnType<typeof setTimeout>; lastPersist: number; pendingCues: string[] };
 
+export type BridgeEventListener = (name: string, data: JsonObject) => void;
+const eventListeners = new Set<BridgeEventListener>();
+let stdoutEnabled = true;
+
+/** Other transports (the ACP HTTP server) observe the same UI events the Tauri shell reads from stdout. */
+export function onBridgeEvent(listener: BridgeEventListener): () => void {
+  eventListeners.add(listener);
+  return () => { eventListeners.delete(listener); };
+}
+
+/** Stops JSONL output when the bridge is hosted by a transport other than the Tauri shell. */
+export function setBridgeStdout(enabled: boolean) {
+  stdoutEnabled = enabled;
+}
+
 function sendLine(payload: unknown) {
-  process.stdout.write(`${JSON.stringify(payload)}\n`);
+  if (stdoutEnabled) process.stdout.write(`${JSON.stringify(payload)}\n`);
 }
 
 function event(name: string, data: JsonObject = {}) {
   sendLine({ event: name, data });
+  for (const listener of eventListeners) {
+    try { listener(name, data); } catch { /* a transport listener must not break the bridge */ }
+  }
 }
 
 function errorMessage(error: unknown): string {

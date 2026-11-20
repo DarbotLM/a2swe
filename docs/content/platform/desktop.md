@@ -65,6 +65,38 @@ library discovery, knowledge search, and intake. Agent and skill markdown is
 available as source resources; these files are instructions, not independently
 running tools.
 
+## Agent Client Protocol over HTTP
+
+Editors and orchestrators that speak the Agent Client Protocol (ACP) can drive
+a2swe over streamable HTTP with Server-Sent Events. The server wraps the same
+bridge the desktop app uses, so prompts, tool calls, permissions, projects,
+wiki and studio state behave the same as in the native UI.
+
+```powershell
+$env:A2SWE_ACP_TOKEN = '<at least 16 characters>'
+node library/integrations/copilot/acp-server.ts --workspace C:\path\to\a2swe --port 8765
+node library/integrations/copilot/acp-client.ts --url http://127.0.0.1:8765/acp --token $env:A2SWE_ACP_TOKEN --smoke
+```
+
+The server prints its URL and token as JSON; it generates a random token when
+`A2SWE_ACP_TOKEN` is not set. `npm run acp` and `npm run acp:smoke` are
+shortcuts for the same entry points.
+
+- One endpoint, `/acp`. `POST` carries JSON-RPC requests, notifications and
+  responses; `GET` opens the session's event stream (`Last-Event-ID` replays
+  missed events); `DELETE` ends the session.
+- Every request needs `Authorization: Bearer <token>`. Requests with a
+  non-loopback `Origin` are refused, and the server binds to loopback unless
+  `--allow-remote` is passed.
+- `initialize` returns the `acp-session-id` header that later requests must send.
+- `session/new`, `session/load`, `session/prompt` and `session/cancel` map to
+  the bridge's agent run. Prompt turns stream `session/update` notifications
+  (`agent_message_chunk`, `tool_call`, `tool_call_update`) and ask the client
+  with `session/request_permission` before gated actions.
+- `_a2swe/tools/list` and `_a2swe/tools/call` expose the workspace tools.
+  `_a2swe/bridge` calls any method on the desktop bridge allowlist, and every
+  bridge event is forwarded as an `_a2swe/event` notification for UI clients.
+
 ## Workspace and agent context
 
 Use **New project** to generate from a prompt, or **New project with this** on a
