@@ -2,7 +2,7 @@
 <#
 .SYNOPSIS
 a2swe Windows toolbox: dependencies, uprev, clean no-cache production Tauri build
-(native NSIS .exe + MSIX), install, launch and verify, with full logging.
+(native NSIS .exe, MSI, MSIX and NuGet), install, launch and verify, with full logging.
 
 .DESCRIPTION
 One entry point for the Windows release workflow of the a2swe desktop app
@@ -35,12 +35,12 @@ Steps (run in this order when -Step All, the default):
            npm ci, contracts:check, build (typecheck), npm test, Copilot
            integration ci/typecheck/test, docs ci/typecheck/build (skip with
            -SkipDocs). Fails on any red step.
-  Build    npm ci for apps/desktop, then `tauri build --ci --bundles nsis`
-           (release, custom-protocol) -> NSIS setup .exe, then runs Package.
+  Build    npm ci for apps/desktop, then `tauri build --ci --bundles nsis,msi`
+           (release, custom-protocol) -> NSIS setup .exe and MSI, then runs Package.
   Package  Packs a native MSIX (makeappx) and a tools NuGet package
            (A2swe.Desktop.<version>.nupkg) from the current release binary.
            The MSIX and NuGet package are signed with
-           signtool alongside the NSIS installer when -CertificateThumbprint
+           signtool alongside the NSIS and MSI installers when -CertificateThumbprint
            is given (an existing cert
            in your store); otherwise it is an unsigned package whose publisher
            carries the Windows unsigned-package OID, installable with
@@ -788,7 +788,7 @@ function Invoke-MsixPack([string]$Ver) {
 }
 function Invoke-NugetPack([string]$Ver) {
     # A tools-only NuGet package (nuget install / Chocolatey style) carrying the
-    # same release binary as the NSIS and MSIX packages.
+    # same release binary as the NSIS, MSI and MSIX packages.
     $exe = Get-ReleaseExe
     $id = 'A2swe.Desktop'
     $dir = Join-Path $script:BundleDir 'nuget'
@@ -804,7 +804,7 @@ function Invoke-NugetPack([string]$Ver) {
     <version>$Ver</version>
     <title>a2swe</title>
     <authors>a2swe</authors>
-    <description>$(& $esc 'Native a2swe agent console for Windows x64 (tools/ holds the release executable; the same binary ships in the NSIS and MSIX packages).')</description>
+    <description>$(& $esc 'Native a2swe agent console for Windows x64 (tools/ holds the release executable; the same binary ships in the NSIS, MSI and MSIX packages).')</description>
     <projectUrl>https://github.com/DarbotLM/a2swe</projectUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <tags>a2swe tauri desktop agent windows</tags>
@@ -859,7 +859,8 @@ function Invoke-NugetPack([string]$Ver) {
         Write-Log 'WARN' 'NuGet package left unsigned (no -CertificateThumbprint).'
     }
     Add-Artifact 'nupkg' $out
-}function Invoke-Build {
+}
+function Invoke-Build {
     Write-Log 'STEP' '== Build =='
     Initialize-GateTools
     if (-not $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER -and -not (Initialize-Msvc)) { Fail 'No x64 MSVC desktop toolchain found. Run -Step Deps.' 2 }
@@ -872,7 +873,7 @@ function Invoke-NugetPack([string]$Ver) {
     Invoke-Logged $npm @('--prefix', 'apps/desktop', 'ci') -FailCode 4 | Out-Null
     Remove-IfExists $script:BundleDir
     $env:CARGO_TERM_COLOR = 'never'
-    Invoke-Logged $npm @('run', 'tauri', '--', 'build', '--ci', '--bundles', 'nsis', '--', '--locked') -WorkingDirectory $script:DesktopDir -FailCode 4 | Out-Null
+    Invoke-Logged $npm @('run', 'tauri', '--', 'build', '--ci', '--bundles', 'nsis,msi', '--', '--locked') -WorkingDirectory $script:DesktopDir -FailCode 4 | Out-Null
     Invoke-Package
 }
 function Invoke-Package {
@@ -883,16 +884,21 @@ function Invoke-Package {
     if ($fileVer -notin @($ver, "$ver.0")) { Fail "Release exe ProductVersion '$fileVer' does not match repo version $ver." 4 }
     $setup = Get-ChildItem -Path (Join-Path $script:BundleDir 'nsis') -Filter "*_$($ver)_*-setup.exe" -File -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if (-not $setup) { Fail "NSIS setup for $ver not found under $(Join-Path $script:BundleDir 'nsis')." 4 }
+    # The MSI comes from the same tauri build; a Package run against an older NSIS-only build warns instead.
+    $msi = Get-ChildItem -Path (Join-Path $script:BundleDir 'msi') -Filter "*_$($ver)_*.msi" -File -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if ($CertificateThumbprint) {
-        $signer = (Get-AuthenticodeSignature -LiteralPath $setup.FullName).SignerCertificate
-        if (-not $signer -or $signer.Thumbprint -ne $CertificateThumbprint) {
-            $signtool = Get-SdkTool 'signtool.exe'
-            Invoke-Logged $signtool @('sign', '/fd', 'SHA256', '/sha1', $CertificateThumbprint,
-                '/tr', $TimestampUrl, '/td', 'SHA256', $setup.FullName) -FailCode 4 | Out-Null
+        foreach ($installer in @($setup) + @($msi | Where-Object { $_ })) {
+            $signer = (Get-AuthenticodeSignature -LiteralPath $installer.FullName).SignerCertificate
+            if (-not $signer -or $signer.Thumbprint -ne $CertificateThumbprint) {
+                $signtool = Get-SdkTool 'signtool.exe'
+                Invoke-Logged $signtool @('sign', '/fd', 'SHA256', '/sha1', $CertificateThumbprint,
+                    '/tr', $TimestampUrl, '/td', 'SHA256', $installer.FullName) -FailCode 4 | Out-Null
+            }
         }
     }
     Add-Artifact 'release-exe' $exe.FullName
     Add-Artifact 'nsis-setup' $setup.FullName
+    if ($msi) { Add-Artifact 'msi' $msi.FullName } else { Write-Log 'WARN' "MSI for $ver not found under $(Join-Path $script:BundleDir 'msi'); run -Step Build to produce it." }
     Invoke-MsixPack $ver
     Invoke-NugetPack $ver
 }
