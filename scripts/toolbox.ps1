@@ -13,7 +13,7 @@ deterministic stop of running instances before install/launch, and a final
 verification of the installed, running build.
 
 Steps (run in this order when -Step All, the default):
-  Deps     Install/verify Git, Node (>= 26.13), Python (3.15 by default,
+  Deps     Install/verify Git, Node (>= 26.13), Python (>= 3.14 by default,
            with a python3 alias), FFmpeg/FFprobe, Rust/cargo, the MSVC desktop toolchain and the
            Windows SDK packaging tools (makeappx, signtool). The toolbox uses
            official Node archives and WinGet for missing system tools. The renderer
@@ -90,7 +90,7 @@ param(
     [switch]$NoUprev,
 
     [ValidatePattern('^\d+\.\d+(\.\d+)?$')]
-    [string]$PythonVersion = '3.15',
+    [string]$PythonVersion = '3.14',
     [ValidatePattern('^26\.\d+\.\d+$')]
     [string]$NodeVersion = '26.13.0',
 
@@ -305,18 +305,26 @@ function Initialize-PackageNetwork {
 }
 
 # ---------------------------------------------------------------- Deps
+# $Ver is a minimum: '3.14' accepts 3.14.x and any newer 3.x. Newest install wins.
 function Find-PythonExe([string]$Ver) {
-    $mm = ($Ver.Split('.')[0..1]) -join ''
-    $candidates = @(
-        (Join-Path $env:LOCALAPPDATA "Programs\Python\Python$mm\python.exe"),
-        (Join-Path $env:ProgramFiles "Python$mm\python.exe"),
+    $parts = $Ver.Split('.')
+    $min = [version]("$($parts[0]).$($parts[1])" + $(if ($parts.Count -gt 2) { ".$($parts[2])" } else { '' }))
+    $candidates = foreach ($minor in ([int]$parts[1] + 6)..([int]$parts[1])) {
+        $mm = "$($parts[0])$minor"
+        (Join-Path $env:LOCALAPPDATA "Programs\Python\Python$mm\python.exe")
+        (Join-Path $env:ProgramFiles "Python$mm\python.exe")
         "C:\Python$mm\python.exe"
-    )
+    }
+    $uv = Get-Tool @('uv.exe')
+    if ($uv) {
+        $found = (& $uv python find --no-project ">=$Ver" 2>$null | Select-Object -Last 1)
+        if ($LASTEXITCODE -eq 0 -and $found) { $candidates = @($candidates) + $found.Trim() }
+    }
     foreach ($c in $candidates) {
-        if (Test-Path $c) {
+        if (Test-Path -LiteralPath $c) {
             $v = (& $c -c "import platform;print(platform.python_version())" 2>$null)
-            if ($v -eq $Ver -or ($Ver.Split('.').Count -eq 2 -and $v -match ('^' + [regex]::Escape($Ver) + '\.\d+$'))) { return $c }
-            Write-Log 'INFO' "Found $c but version is '$v' (want $Ver)."
+            if ($v -match '^(\d+\.\d+\.\d+)' -and [version]$Matches[1] -ge $min) { return $c }
+            Write-Log 'INFO' "Found $c but version is '$v' (want >= $Ver)."
         }
     }
     return $null
