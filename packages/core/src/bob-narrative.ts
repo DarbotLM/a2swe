@@ -10,6 +10,8 @@ import { voiceProfiles } from './media-remotion.ts';
 import { probeMedia } from './media-analysis.ts';
 import type { ProjectAudienceSettings } from './audience-types.ts';
 import { audiencePerspectiveLens, resolveAudienceSettings } from './audience-perspective.ts';
+import { bindAuthoredTurns } from './authored-story.ts';
+import type { AuthoredStory, AuthoredTurn } from './authored-story.ts';
 
 export type NarrativeVariantId = 'classic' | 'character' | 'hybrid';
 export interface CharacterDefinition {
@@ -212,6 +214,7 @@ export interface NarrativeCompilation {
   warnings: string[];
 }
 export interface BobCompileInput {
+  authoredStory?: AuthoredStory;
   content: ContentIR;
   renderSpec: RenderSpec;
   approval: ApprovalManifest;
@@ -517,6 +520,8 @@ function allocateFrames(beats: NarrativeBeat[], fps: number, target: number, dem
       : 0;
   });
   const flexible = beats.map((beat, i) => (fixed[i] ? 0 : Math.max(1, countWords(beat.text))));
+  // An all-footage edit has no flexible frames to trim or pad. Preserve the authored source cuts.
+  if (fixed.length && fixed.every(frames => frames > 0)) return fixed;
   const available = total - fixed.reduce((a, b) => a + b, 0),
     minimum = flexible.filter(Boolean).length;
   if (available < minimum) throw new Error('narrative_duration_too_short_for_authentic_demo_and_story');
@@ -525,7 +530,6 @@ function allocateFrames(beats: NarrativeBeat[], fps: number, target: number, dem
   let delta = total - durations.reduce((a, b) => a + b, 0);
   const last = flexible.findLastIndex((n) => n > 0);
   if (last >= 0) durations[last] += delta;
-  else if (delta !== 0) throw new Error('demo_only_duration_target_mismatch');
   if (durations.some((n) => n <= 0)) throw new Error('invalid_narrative_frame_allocation');
   return durations;
 }
@@ -579,7 +583,8 @@ export async function compileBobNarrative(input: BobCompileInput): Promise<Narra
       speech: { provider: 'kokoro_onnx' },
       warnings: []
     };
-  if(settings.characterPackId&&settings.characterPackId!=='a2swe-original-office-v1')throw new Error('unsupported_character_pack: only a2swe-original-office-v1 is rendered');
+  if(settings.characterPackId && !['a2swe-original-office-v1', 'claims-conversation-v1'].includes(settings.characterPackId))
+    throw new Error('unsupported_character_pack: ' + settings.characterPackId);
   const assets = validateNarrativeAssets(clone(input.assets ?? []), approval, content);
   if(settings.music){const music=assets.find(asset=>asset.assetId===settings.music!.assetId);if(!music||music.kind!=='music'||music.approval!=='approved'||!['original','licensed'].includes(music.rights)||!music.path||!music.sha256)throw new Error('narrative_music_requires_approved_original_or_licensed_asset');}
   await verifyNarrativeAssetFiles(assets, input.projectRoot);
@@ -624,13 +629,13 @@ export async function compileBobNarrative(input: BobCompileInput): Promise<Narra
       .filter((claim) => ids.includes(claim.claimId))
       .map((claim) => claim.text)
       .join(' ');
-  const storyArc = {
+  let storyArc = {
     setup: `An illustrated conversation for ${audience}. ${lead.name} has a question.`,
     friction: tonePreset==='warm'?`Let us explore this together. ${question}`:tonePreset==='curious'?`I have a question: ${question}`:tonePreset==='neutral'?`Question for review: ${question}`:`Before we decide, let me ask: ${question}`,
     intervention: factsFor(content.sections[0].claimIds),
     outcome: `Then here is the proposal to evaluate: ${content.decision}`
   };
-  const beats: NarrativeBeat[] = [
+  let beats: NarrativeBeat[] = [
     {
       beatId: 'story-setup',
       kind: 'setup',
@@ -711,7 +716,7 @@ export async function compileBobNarrative(input: BobCompileInput): Promise<Narra
       sourceSectionId: null,
       disclosure: 'Original dialogue; factual sentence retained verbatim.'
     });
-  const hybridBeats: NarrativeBeat[] = [
+  let hybridBeats: NarrativeBeat[] = [
     {
       beatId: 'hybrid-decision-opener',
       kind: 'setup',
@@ -768,21 +773,63 @@ export async function compileBobNarrative(input: BobCompileInput): Promise<Narra
     sourceSectionId: null,
     disclosure: 'Original fictional payoff and audience questions; no additional factual claims.'
   });
+  const directions = new Map<string, AuthoredTurn>();
+  if (input.authoredStory !== undefined) {
+    const story = validateBobContract('AuthoredStory', input.authoredStory);
+    const explicitClips = Object.values(story.variants).some(turns => turns.some(turn => turn.demoClipId));
+    const usedClips = new Set<string>();
+    const authored = (id: 'character' | 'hybrid', defaults: NarrativeBeat[]) => {
+      const turns = story.variants[id];
+      const branch = bindAuthoredTurns(turns, content, cast, id);
+      const branchClips = new Set<string>();
+      const lastFrame = new Map<string, number>();
+      turns.forEach((turn, index) => {
+        const beat = branch[index];
+        directions.set(id + '-' + beat.beatId, turn);
+        if (!turn.demoClipId) return;
+        const clip = clips.find(item => item.clipId === turn.demoClipId);
+        if (!clip || branchClips.has(clip.clipId)) throw new Error('unknown_or_duplicate_authored_clip: ' + turn.demoClipId);
+        if (clip.inFrame < (lastFrame.get(clip.sourceSha256) ?? 0)) throw new Error('authored_demo_order_changed: ' + clip.clipId);
+        lastFrame.set(clip.sourceSha256, clip.outFrame);
+        branchClips.add(clip.clipId);
+        usedClips.add(clip.clipId);
+        demos.set(id + '-' + beat.beatId, clip);
+        beat.evidenceRefs = unique([...beat.evidenceRefs, ...clip.evidenceRefs]);
+      });
+      if (!explicitClips) branch.splice(Math.max(0, branch.length - 1), 0, ...defaults.filter(beat => beat.kind === 'demo'));
+      return branch;
+    };
+    beats = authored('character', beats);
+    hybridBeats = authored('hybrid', hybridBeats);
+    if (explicitClips && usedClips.size !== clips.length) throw new Error('authored_story_has_unassigned_demo_clips');
+    const storyText = (kind: NarrativeBeat['kind'], position: number) =>
+      (beats.find(beat => beat.kind === kind) ?? beats[position]).text;
+    storyArc = {
+      setup: storyText('setup', 0), friction: storyText('friction', 0),
+      intervention: storyText('intervention', 0), outcome: storyText('outcome', beats.length - 1)
+    };
+  }
   const scenes: SceneIR[] = [],
     performances: PerformanceIR[] = [],
     demoTrack: DemoTrackEntry[] = [];
   const fps = spec.video.fps;
   const compileBranch = (variantId: NarrativeVariantId, branchBeats: NarrativeBeat[]) => {
+    const selectedDemos = new Map<string, DemoClip>();
+    if (variantId !== 'classic') for (const beat of branchBeats) {
+      const clip = demos.get(variantId + '-' + beat.beatId) ?? demos.get(beat.beatId);
+      if (clip) selectedDemos.set(beat.beatId, clip);
+    }
     const durations = allocateFrames(
       branchBeats,
       fps,
       settings.durationTargetSeconds,
-      variantId === 'classic' ? new Map() : demos
+      selectedDemos
     );
     let startFrame = 0;
     for (const [index, beat] of branchBeats.entries()) {
       const sceneId = `${variantId}-${beat.beatId}`,
-        clip = variantId === 'classic' ? undefined : demos.get(beat.beatId),
+        direction = directions.get(sceneId),
+        clip = selectedDemos.get(beat.beatId),
         durationFrames = durations[index];
       const boardShot=variantId==='character'&&settings.storyboardStyle==='evidence-board'&&['intervention','evidence'].includes(beat.kind);
       const scene: SceneIR = {
@@ -826,9 +873,9 @@ export async function compileBobNarrative(input: BobCompileInput): Promise<Narra
         evidenceRefs: clone(beat.evidenceRefs),
         overlayRefs: clone(beat.claimRefs),
         transition: index ? 'cut' : 'fade',
-        label: beat.sourceSectionId
+        label: direction?.title ?? (beat.sourceSectionId
           ? content.sections.find((section) => section.sectionId === beat.sourceSectionId)!.title
-          : beat.kind,
+          : beat.kind),
         disclosure: clip
           ? beat.disclosure
           : variantId === 'classic'
@@ -867,8 +914,8 @@ export async function compileBobNarrative(input: BobCompileInput): Promise<Narra
           startFrame,
           durationFrames,
           phonemeTimingRef: null,
-          emotionHint: variantId!=='classic'&&tonePreset?tonePreset:beat.kind === 'friction' ? 'curious' : beat.kind === 'outcome' ? 'warm' : 'dry',
-          pace,
+          emotionHint: direction?.emotionHint ?? (variantId!=='classic'&&tonePreset?tonePreset:beat.kind === 'friction' ? 'curious' : beat.kind === 'outcome' ? 'warm' : 'dry'),
+          pace: direction?.pace ?? pace,
           pitchSemitones: variantId==='classic'?0:(role?.pitchSemitones??0),
           gestureCues: [{ frame: 0, gesture: beat.kind === 'friction' ? 'rest' : 'present' }],
           evidenceRefs: clone(beat.evidenceRefs)
@@ -1018,7 +1065,10 @@ export function adaptContentForVariant(
   const branchBeats = narrative.variantBeats?.[variantId] ?? narrative.beats;
   const sections = branchBeats.map((beat, index) => {
     const original = content.sections.find((section) => section.sectionId === beat.sourceSectionId);
-    const title =
+    const authoredLabel = beat.beatId.startsWith('turn-')
+      ? compiled.scenes.find(scene => scene.variantId === variantId && scene.beatId === beat.beatId)?.label
+      : undefined;
+    const title = authoredLabel ??
       original?.title ??
       (
         {

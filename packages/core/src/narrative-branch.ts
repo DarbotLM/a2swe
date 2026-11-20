@@ -188,7 +188,8 @@ export async function produceBranch(project: string, run: string, id: NarrativeV
         fps,
         compiled.speech,
         content.voice,
-        settings.music?{music:compiled.assets.find(asset=>asset.assetId===settings.music!.assetId),gainDb:settings.music.gainDb,distribution:content.distribution??'internal'}:undefined
+        {conversation:settings.characterPackId === 'claims-conversation-v1',
+          ...(settings.music ? {music:compiled.assets.find(asset=>asset.assetId===settings.music!.assetId),gainDb:settings.music.gainDb,distribution:content.distribution??'internal'} : {})}
       );
       motionScenes=avatarVideoQcScenes(timed.scenes,timed.performances,fps,project,settings.demoClips??[]);
       captionPerformances=timed.performances;

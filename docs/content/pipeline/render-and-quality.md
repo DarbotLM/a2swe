@@ -80,7 +80,7 @@ The generated project enforces:
 - 1920x1080 video
 - 30 fps
 - 48 kHz stereo audio
-- local Python 3.14 speech dependencies
+- local Python 3.15 speech dependencies
 - local model paths
 - local Remotion dependencies
 - FFmpeg and ffprobe

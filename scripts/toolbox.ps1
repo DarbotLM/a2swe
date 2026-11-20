@@ -37,15 +37,21 @@ Steps (run in this order when -Step All, the default):
            -SkipDocs). Fails on any red step.
   Build    npm ci for apps/desktop, then `tauri build --ci --bundles nsis,msi`
            (release, custom-protocol) -> NSIS setup .exe and MSI, then runs Package.
-  Package  Packs a native MSIX (makeappx) and a tools NuGet package
-           (A2swe.Desktop.<version>.nupkg) from the current release binary.
-           The MSIX and NuGet package are signed with
-           signtool alongside the NSIS and MSI installers when -CertificateThumbprint
+  NativeBuild Builds the same React frontend using verified standalone esbuild,
+           publishes the native .NET worker and uses pinned official cargo-tauri
+           to create NSIS, MSIX and NuGet without Node/npm or cached dist.
+           Does not install, launch or stop apps.
+  Package  Packs a native MSIX plus the A2swe.Agent.Client and A2swe.Desktop
+           NuGet packages from the current release binary. The installers and
+           packages are signed alongside the NSIS and MSI installers when
+           -CertificateThumbprint
            is given (an existing cert
            in your store); otherwise it is an unsigned package whose publisher
            carries the Windows unsigned-package OID, installable with
            Add-AppxPackage -AllowUnsigned (Developer Mode). The toolbox never
            creates, imports or trusts certificates.
+  NuGet    Packs the actual .NET 10 native protocol client, matching desktop
+           executable, contracts and integrity manifest; no publication or install.
   Install  Installs the NSIS .exe silently per-user (default) or the MSIX
            (-InstallKind Msix). Upgrades in place; no side-by-side copies.
   Launch   Starts the installed app.
@@ -75,7 +81,7 @@ pwsh -File .\scripts\toolbox.ps1 -Step Install,Launch,Verify -InstallKind Msix
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('All', 'Node', 'Deps', 'RenderDeps', 'Clean', 'Uprev', 'Gate', 'Build', 'Package', 'Install', 'Launch', 'Verify', 'Workspace')]
+    [ValidateSet('All', 'Node', 'Deps', 'RenderDeps', 'Clean', 'Uprev', 'Gate', 'Build', 'NativeBuild', 'Package', 'NuGet', 'Install', 'Launch', 'Verify', 'Workspace')]
     [string[]]$Step = @('All'),
 
     [ValidateSet('Patch', 'Minor', 'Major')]
@@ -136,6 +142,9 @@ $script:CacheRoot     = $null
 $script:Artifacts     = [ordered]@{}
 $script:LaunchedPid   = $null
 $script:GateToolsReady = $false
+$script:NativePayloadDirectory = $null
+$script:NativePayloadConfig = $null
+$script:NativePayloadManifest = $null
 
 class ToolboxError : System.Exception {
     [int]$Code
@@ -691,9 +700,15 @@ function Install-LockedRenderer {
         }
         if (-not $gh) { Fail 'GitHub CLI is required to retrieve the optional GenAID Audio package.' 2 }
         $genaid = Join-Path $RepoRoot '.a2swe\genaid-audio'
+        # Owned main verified at release preparation. Never execute a moving default branch.
+        $genaidCommit = '7a0c6e2d8d59605a1999d76bf9337a97c16f2623'
+        $genaidGit = Get-Tool @('git.exe')
         if (-not (Test-Path -LiteralPath (Join-Path $genaid '.git'))) {
-            Invoke-Logged $gh @('repo', 'clone', 'DarbotLM/darbot-vllm', $genaid, '--', '--depth=1') -FailCode 2 | Out-Null
+            Invoke-Logged $gh @('repo', 'clone', 'DarbotLM/darbot-vllm', $genaid, '--', '--no-checkout', '--depth=1') -FailCode 2 | Out-Null
+            Invoke-Logged $genaidGit @('-C', $genaid, 'fetch', '--depth=1', 'origin', $genaidCommit) -FailCode 2 | Out-Null
+            Invoke-Logged $genaidGit @('-C', $genaid, 'checkout', '--detach', $genaidCommit) -FailCode 2 | Out-Null
         }
+        if ((& $genaidGit -C $genaid rev-parse HEAD) -ne $genaidCommit) { Fail "GenAID Audio must use verified source commit $genaidCommit. Preserve local changes and provision a separate clean checkout." 2 }
         $sitePackages = & $renderPython -c 'import sysconfig; print(sysconfig.get_path("purelib"))'
         $linkPath = Join-Path $sitePackages 'a2swe_genaid_audio.pth'
         Set-Content -LiteralPath $linkPath -Value @($genaid, (Join-Path $template 'scripts'),
@@ -813,6 +828,8 @@ function Get-VersionSources {
         @{ File = 'apps\desktop\src-tauri\Cargo.toml'; Pattern = '(name = "a2swe-desktop"\r?\nversion = ")' + $v + '"'; Count = 1 },
         @{ File = 'apps\desktop\src-tauri\Cargo.lock'; Pattern = '(name = "a2swe-desktop"\r?\nversion = ")' + $v + '"'; Count = 1 },
         @{ File = 'apps\desktop\src-tauri\tauri.conf.json'; Pattern = '("productName": "a2swe",\s*\r?\n\s*"version": ")' + $v + '"'; Count = 1 },
+        @{ File = 'apps\native\A2swe.Agent.Client\A2swe.Agent.Client.csproj'; Pattern = '(<Version>)' + $v + '</Version>'; Count = 1 },
+        @{ File = 'apps\native\A2swe.Production\A2swe.Production.csproj'; Pattern = '(<Version>)' + $v + '</Version>'; Count = 1 },
         @{ File = 'library\plugins\a2swe\plugin.json'; Pattern = '^(\{\s*\r?\n\s*"name": "[^"]+",\s*\r?\n\s*"version": ")' + $v + '"'; Count = 1 },
         @{ File = 'library\integrations\copilot\mcp-server.ts'; Pattern = "(name: 'a2swe-core', version: ')" + $v + "'"; Count = 1 }
     )
@@ -838,7 +855,7 @@ function Invoke-Uprev {
     foreach ($group in (Get-VersionSources | Group-Object { $_.File })) {
         $path = Join-Path $RepoRoot $group.Name
         $text = [IO.File]::ReadAllText($path)
-        foreach ($s in $group.Group) { $text = [regex]::Replace($text, $s.Pattern, ('${1}' + $next + $(if ($s.File -like '*.ts') { "'" } else { '"' })), 'Multiline') }
+        foreach ($s in $group.Group) { $text = [regex]::Replace($text, $s.Pattern, ('${1}' + $next + $(if ($s.File -like '*.ts') { "'" } elseif ($s.File -like '*.csproj') { '</Version>' } else { '"' })), 'Multiline') }
         [IO.File]::WriteAllText($path, $text, $utf8)
         Write-Log 'OK' "Updated $($group.Name)"
     }
@@ -902,7 +919,22 @@ function Get-ReleaseExe {
     foreach ($n in $names) { $p = Join-Path $script:ReleaseDir $n; if (Test-Path $p) { return (Get-Item $p) } }
     Fail "Release binary not found in $script:ReleaseDir" 4
 }
+function Initialize-NativePayload {
+    if ($script:NativePayloadDirectory) { return }
+    $configuration = Join-Path $script:BundleDir 'native-configuration'
+    $shell = (Get-Process -Id $PID).Path
+    Invoke-Logged $shell @('-NoProfile', '-File', (Join-Path $PSScriptRoot 'prepare-native-payload.ps1'), '-RepoRoot', $RepoRoot, '-OutDirectory', $configuration) -FailCode 4 | Out-Null
+    $script:NativePayloadDirectory = Join-Path $RepoRoot 'apps/native/A2swe.Production/bin/Release/net10.0-windows/win-x64/publish'
+    $script:NativePayloadConfig = Join-Path $configuration 'tauri-native-resources.json'
+    $script:NativePayloadManifest = Join-Path $configuration 'native-payload.json'
+    foreach ($file in (Get-Content -LiteralPath $script:NativePayloadManifest -Raw | ConvertFrom-Json).files) {
+        $source = Join-Path $script:NativePayloadDirectory $file.name
+        if ((Get-Sha256 $source).ToLowerInvariant() -ne $file.sha256) { Fail 'Native payload changed after publish.' 4 }
+        Copy-Item -LiteralPath $source -Destination (Join-Path $script:ReleaseDir $file.name) -Force
+    }
+}
 function Invoke-MsixPack([string]$Ver) {
+    Initialize-NativePayload
     $makeappx = Get-SdkTool 'makeappx.exe'
     if (-not $makeappx) { Fail 'makeappx.exe not found (Windows SDK).' 2 }
     $exe = Get-ReleaseExe
@@ -910,6 +942,9 @@ function Invoke-MsixPack([string]$Ver) {
     Remove-IfExists $script:MsixDir
     New-Item -ItemType Directory -Force -Path $layout | Out-Null
     Copy-Item -LiteralPath $exe.FullName -Destination (Join-Path $layout $exe.Name)
+    foreach ($file in (Get-Content -LiteralPath $script:NativePayloadManifest -Raw | ConvertFrom-Json).files) {
+        Copy-Item -LiteralPath (Join-Path $script:NativePayloadDirectory $file.name) -Destination (Join-Path $layout $file.name)
+    }
     New-MsixLogos $exe.FullName (Join-Path $layout 'Assets')
     $publisher = $script:MsixPublisher
     if ($CertificateThumbprint) {
@@ -958,6 +993,27 @@ function Invoke-MsixPack([string]$Ver) {
     }
     Remove-IfExists $layout
     Add-Artifact 'msix' $out
+}
+function Invoke-NuGetPackage {
+    Write-Log 'STEP' '== Native NuGet client package =='
+    if (-not (Get-Tool @('dotnet.exe'))) { Fail '.NET 10 SDK is required to package A2swe.Agent.Client.' 2 }
+    Initialize-NativePayload
+    $exe = Get-ReleaseExe
+    $out = Join-Path $script:BundleDir 'nuget'
+    New-Item -ItemType Directory -Force -Path $out | Out-Null
+    # Public artifact metadata contains names/hashes only, never local paths or connection descriptors.
+    $companions = @($script:Artifacts.GetEnumerator() | Where-Object Key -in @('release-exe', 'nsis-setup', 'msix') | ForEach-Object {
+        [ordered]@{ kind = $_.Key; name = [IO.Path]::GetFileName($_.Value.Path); bytes = $_.Value.Bytes; sha256 = $_.Value.SHA256.ToLowerInvariant() }
+    })
+    $companionPath = Join-Path $out 'companion-artifacts.json'
+    [IO.File]::WriteAllText($companionPath, (ConvertTo-Json -InputObject $companions -Depth 5), [Text.UTF8Encoding]::new($false))
+    $shell = (Get-Process -Id $PID).Path
+    Invoke-Logged $shell @('-NoProfile', '-File', (Join-Path $PSScriptRoot 'package-native-nuget.ps1'),
+        '-RepoRoot', $RepoRoot, '-DesktopExe', $exe.FullName, '-OutDirectory', $out, '-CompanionManifest', $companionPath,
+        '-NativePayloadDirectory', $script:NativePayloadDirectory) -FailCode 4 | Out-Null
+    $version = Get-RepoVersion
+    Add-Artifact 'nuget' (Join-Path $out "A2swe.Agent.Client.$version.nupkg")
+    Add-Artifact 'nuget-manifest' (Join-Path $out "A2swe.Agent.Client.$version.release-manifest.json")
 }
 function Invoke-NugetPack([string]$Ver) {
     # A tools-only NuGet package (nuget install / Chocolatey style) carrying the
@@ -1045,9 +1101,45 @@ function Invoke-Build {
     Install-FrameworkPackages 4
     Invoke-Logged $npm @('--prefix', 'apps/desktop', 'ci') -FailCode 4 | Out-Null
     Remove-IfExists $script:BundleDir
+    $script:NativePayloadDirectory = $null
+    $script:NativePayloadConfig = $null
+    $script:NativePayloadManifest = $null
+    Initialize-NativePayload
     $env:CARGO_TERM_COLOR = 'never'
-    Invoke-Logged $npm @('run', 'tauri', '--', 'build', '--ci', '--bundles', 'nsis,msi', '--', '--locked') -WorkingDirectory $script:DesktopDir -FailCode 4 | Out-Null
+    Invoke-Logged $npm @('run', 'tauri', '--', 'build', '--ci', '--config', $script:NativePayloadConfig, '--bundles', 'nsis,msi', '--', '--locked') -WorkingDirectory $script:DesktopDir -FailCode 4 | Out-Null
     Invoke-Package
+}
+function Invoke-NativeBuild {
+    Write-Log 'STEP' '== Node-independent native build =='
+    if (-not $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER -and -not (Initialize-Msvc)) { Fail 'No x64 MSVC desktop toolchain found.' 2 }
+    $version = Get-RepoVersion
+    if (@(Get-VersionReport | Where-Object Version -ne $version).Count -gt 0) { Fail 'Release version sources disagree.' 4 }
+    $shell = (Get-Process -Id $PID).Path
+    Invoke-Logged $shell @('-NoProfile', '-File', (Join-Path $PSScriptRoot 'build-native-webview.ps1'), '-RepoRoot', $RepoRoot) -FailCode 4 | Out-Null
+    if (-not (Test-Path -LiteralPath (Join-Path $script:DesktopDir 'dist/index.html'))) { Fail 'Native frontend authoring did not produce the application entrypoint.' 4 }
+    Ensure-CargoTauri
+    Initialize-NativePayload
+    $override = Get-Content -LiteralPath $script:NativePayloadConfig -Raw | ConvertFrom-Json -AsHashtable
+    $override['build'] = @{ beforeBuildCommand = $null }
+    [IO.File]::WriteAllText($script:NativePayloadConfig, ($override | ConvertTo-Json -Depth 8), [Text.UTF8Encoding]::new($false))
+    Invoke-Logged 'cargo' @('tauri', 'build', '--ci', '--config', $script:NativePayloadConfig, '--bundles', 'nsis', '--', '--locked') -WorkingDirectory $script:DesktopDir -FailCode 4 | Out-Null
+    Invoke-Package
+    Write-Log 'INFO' 'NativeBuild created the same application UI, native EXE, NSIS, MSIX and SDK package without Node/npm.'
+}
+function Ensure-CargoTauri {
+    $pin = '2.12.6'
+    $toolRoot = Join-Path $env:LOCALAPPDATA "a2swe/toolchains/tauri-cli/$pin"
+    $pinned = Join-Path $toolRoot 'bin/cargo-tauri.exe'
+    $candidate = if (Test-Path -LiteralPath $pinned) { $pinned } else { Get-Tool @('cargo-tauri.exe', 'cargo-tauri') }
+    if ($candidate) {
+        $detected = (& $candidate --version) -join "`n"
+        if ($LASTEXITCODE -eq 0 -and $detected.Trim() -eq "tauri-cli $pin") { Add-PathPrefix (Split-Path -Parent $candidate); Write-Log 'OK' "Official cargo-tauri ${pin}: $candidate"; return }
+    }
+    Write-Log 'INFO' "Installing exact stable tauri-cli $pin from official crates.io with its lockfile."
+    Invoke-Logged 'cargo' @('install', 'tauri-cli', '--version', "=$pin", '--locked', '--root', $toolRoot) -FailCode 4 | Out-Null
+    Add-PathPrefix (Join-Path $toolRoot 'bin')
+    $actual = (& cargo tauri --version) -join "`n"
+    if ($LASTEXITCODE -ne 0 -or $actual.Trim() -ne "tauri-cli $pin") { Fail 'The exact pinned official cargo-tauri is not available.' 4 }
 }
 function Invoke-Package {
     Write-Log 'STEP' '== Package =='
@@ -1073,6 +1165,7 @@ function Invoke-Package {
     Add-Artifact 'nsis-setup' $setup.FullName
     if ($msi) { Add-Artifact 'msi' $msi.FullName } else { Write-Log 'WARN' "MSI for $ver not found under $(Join-Path $script:BundleDir 'msi'); run -Step Build to produce it." }
     Invoke-MsixPack $ver
+    Invoke-NuGetPackage
     Invoke-NugetPack $ver
 }
 
@@ -1252,7 +1345,7 @@ function Invoke-Toolbox {
             switch ($s) {
                 'Deps' { Invoke-Deps } 'RenderDeps' { Install-RenderDependencies }
                 'Clean' { Invoke-Clean } 'Uprev' { Invoke-Uprev } 'Gate' { Invoke-Gate }
-                'Build' { Invoke-Build } 'Package' { Invoke-Package } 'Install' { Invoke-Install } 'Launch' { Invoke-Launch } 'Verify' { Invoke-Verify } 'Workspace' { Invoke-RegisterWorkspace }
+                'Build' { Invoke-Build } 'NativeBuild' { Invoke-NativeBuild } 'Package' { Invoke-Package } 'NuGet' { Invoke-NuGetPackage } 'Install' { Invoke-Install } 'Launch' { Invoke-Launch } 'Verify' { Invoke-Verify } 'Workspace' { Invoke-RegisterWorkspace }
             }
         }
         if ($script:Artifacts.Count -gt 0) { $script:Artifacts.GetEnumerator() | ForEach-Object { Write-Log 'OK' ("{0}: {1} ({2} bytes) SHA256 {3}" -f $_.Key, $_.Value.Path, $_.Value.Bytes, $_.Value.SHA256) } }

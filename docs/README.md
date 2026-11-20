@@ -21,7 +21,7 @@ GitHub Pages deployment is defined in `../.github/workflows/docs-pages.yml`.
 
 - the local core under `packages/core/src`
 - the digest-bound release workflow
-- the repository `.venv` Python 3.14 speech stack
+- the repository `.venv` Python 3.15 speech stack
 - section visuals rendered through Remotion
 - the older 720p template path as a retained legacy workflow
 

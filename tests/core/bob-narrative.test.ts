@@ -20,6 +20,28 @@ import {
   dependentSceneIds
 } from '../../packages/core/src/bob-narrative.ts';
 import type { BobCompileInput, NarrativeAsset, DemoClip } from '../../packages/core/src/bob-narrative.ts';
+import type {AuthoredStory} from '../../packages/core/src/authored-story.ts';
+
+test('authored turns reach video and document treatments with independently validated evidence', async () => {
+  const input=fixture();
+  const turn={id:'report',title:'A report reaches its owner',kind:'setup' as const,sectionId:'01-report',speakerId:'rae',text:'Has the report reached you?',claimIds:['claim-1'],disclosure:'Fictional demonstration.',pace:0.99};
+  input.content.sections[0].sectionId='01-report';
+  input.renderSpec.contentDigest=input.approval.contentDigest=digest(input.content);
+  const story:AuthoredStory={schemaVersion:'1.0.0',variants:{character:[turn],hybrid:[{...turn,speakerId:'quinn',text:'Review the report with the owner.'}]}};
+  const result=await compileBobNarrative({...input,authoredStory:story});
+  assert.equal(result.variants.character?.sections[0].title,turn.title);
+  assert.equal(result.variants.character?.voice.narration,turn.text);
+  assert.equal(result.variants.hybrid?.voice.narration,story.variants.hybrid[0].text);
+  assert.deepEqual(result.variants.classic,input.content);
+  const performance=result.performances.find(row=>row.variantId==='character')!;
+  assert.equal(performance.pace,0.99);
+  assert.deepEqual(performance.evidenceRefs,['evidence-1']);
+  const changed=structuredClone(story);
+  changed.variants.character[0].claimIds=['external-claim'];
+  await assert.rejects(compileBobNarrative({...input,authoredStory:changed}),/authored_claim_outside_section/);
+  changed.variants.character[0].claimIds=[];
+  await assert.rejects(compileBobNarrative({...input,authoredStory:changed}),/authored_claim_coverage_incomplete/);
+});
 
 test('rejecting one scene leaves the other treatment independently producible', async () => {
   const input = fixture();

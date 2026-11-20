@@ -12,6 +12,9 @@ import {
   writeNarrativeSidecars
 } from './bob-narrative.ts';
 import type { NarrativeVariantId, NarrativeAsset } from './bob-narrative.ts';
+import type { AuthoredStory } from './authored-story.ts';
+import { containedNarrativePath } from './narrative-paths.ts';
+import { validateBobContract } from './bob-narrative.ts';
 import { digest, sha256File } from './canonical.ts';
 import { validate, validateContentAgainstDomain } from './contracts.ts';
 import { blankVariant } from './narrative-branch.ts';
@@ -66,9 +69,34 @@ async function loadInputs(project: string, mode?: Options['mode']): Promise<Narr
     ...(audiencePerspective ? { audiencePerspective } : {})
   };
 }
-async function compilation(project: string, inputs: NarrativeInputs, frozenAssets?: NarrativeAsset[]) {
+async function authoredStoryPath(project: string) {
+  return containedNarrativePath(project, path.join(project, 'narrative', 'authored-story.json'), 'authored_story_outside_project');
+}
+async function readStoryText(project: string) {
+  const file = await authoredStoryPath(project);
+  try {
+    if ((await stat(file)).size > 512_000) throw new Error('authored_story_exceeds_512000_bytes');
+    return await readFile(file, 'utf8');
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
+    throw error;
+  }
+}
+async function compilation(project: string, inputs: NarrativeInputs, frozenAssets?: NarrativeAsset[], frozenStory?: string | null) {
   const assets = frozenAssets ?? await optionalJson<NarrativeAsset[]>(path.join(project, 'narrative', 'assets.json'));
-  return compileBobNarrative({ ...inputs, assets, projectRoot: project });
+  const raw = inputs.generationSpec.narrativeVariants.enabled
+    ? (frozenStory === undefined ? await readStoryText(project) : frozenStory) : null;
+  const authoredStory = raw === null ? undefined : validateBobContract<AuthoredStory>('AuthoredStory', JSON.parse(raw));
+  return compileBobNarrative({ ...inputs, assets, authoredStory, projectRoot: project });
+}
+export async function importAuthoredStory(project: string, value: unknown) {
+  const raw = JSON.stringify(value);
+  if (!raw || Buffer.byteLength(raw) > 512_000) throw new Error('authored_story_exceeds_512000_bytes');
+  const story = validateBobContract('AuthoredStory', value) as AuthoredStory;
+  const inputs = await loadInputs(project, 'all');
+  await compilation(project, inputs, undefined, raw);
+  await atomicJson(await authoredStoryPath(project), story);
+  return { path: 'narrative/authored-story.json', digest: digest(story), characterTurns: story.variants.character.length, hybridTurns: story.variants.hybrid.length };
 }
 export async function planNarrative(project: string, options: Options = {}) {
   const inputs = await loadInputs(project, options.mode),
@@ -231,10 +259,17 @@ export async function produceNarrativeVariants(root: string, options: Options = 
     } catch (error) {
       assetIssue = `Invalid narrative asset manifest: ${(error as Error).message}`;
     }
+    let storyText: string | null = null;
+    let storyIssue: string | undefined;
+    try { storyText = await readStoryText(project); }
+    catch (error) { storyIssue = (error as Error).message; }
     const code = await Promise.all(
       [
         'avatar-production.ts',
+        'avatar-claims-art.ts',
+        'narrative-performance.ts',
         'bob-narrative.ts',
+        'authored-story.ts',
         'audience-perspective.ts',
         'narrative-branch.ts',
         'narrative-speech.ts',
@@ -248,14 +283,16 @@ export async function produceNarrativeVariants(root: string, options: Options = 
         'media-remotion.ts'
       ].map((file) => sha256File(fileURLToPath(new URL(file, import.meta.url))))
     );
-    const runId = digest({ inputs, assets: assetIssue ? {issue: assetIssue, fileDigest: await sha256File(assetPath).catch(() => null)} : assets, code, version: AVATAR_ADAPTER_VERSION });
+    const runId = digest({ inputs, story: storyIssue ?? storyText, assets: assetIssue ? {issue: assetIssue, fileDigest: await sha256File(assetPath).catch(() => null)} : assets, code, version: AVATAR_ADAPTER_VERSION });
     const base = path.join(project, 'narrative', 'runs', runId),
       index = path.join(project, 'release', 'variant-parity.json');
     await atomicJson(path.join(base, 'inputs.json'), inputs);
     async function prepareDerivedInputs() {
       options.signal?.throwIfAborted();
       if (assetIssue) throw new Error(assetIssue);
-      const compiled = await compilation(project, inputs, assets);
+      if (storyIssue) throw new Error(storyIssue);
+      const compiled = await compilation(project, inputs, assets, storyText);
+      if (storyText !== null) await atomicJson(path.join(base, 'authored-story.json'), JSON.parse(storyText));
       await writeNarrativeSidecars(project, compiled);
       await atomicJson(path.join(base, 'compilation.json'), compiled);
       await atomicJson(path.join(base, 'avatar-kit.json'), await buildKitFromSnapshot(project, inputs, compiled));

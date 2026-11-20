@@ -33,6 +33,7 @@ const sidebars: SidebarsConfig = {
         'pipeline/audience-alignment',
         'pipeline/narrative-production',
         'pipeline/narrative-review',
+        'pipeline/video-contexts',
         'pipeline/bakeoff',
         'pipeline/revisions-and-follow-ups',
       ],
@@ -42,6 +43,7 @@ const sidebars: SidebarsConfig = {
       label: 'SDK',
       items: [
         'sdk/overview',
+        'sdk/native-agent-client',
         'sdk/typescript',
         'sdk/python',
         'sdk/extension-points',

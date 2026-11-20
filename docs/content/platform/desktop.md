@@ -21,7 +21,7 @@ the widget. These checks use the native WebView2 bridge, not browser mocks.
 
 This is a local developer application. It requires an a2swe checkout, Node 26,
 the integration dependencies, and an authenticated Copilot runtime. Generating
-media also requires the existing Python 3.14 speech environment and local
+media also requires the existing Python 3.15 speech environment and local
 models. Installing the desktop application does not install models or grant
 Copilot access automatically.
 

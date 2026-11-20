@@ -6,10 +6,12 @@ empty `projects/` directory. Customer projects, source attachments, credentials,
 generated movies, dependency caches and local logs are excluded. See
 `SOURCE_MANIFEST.json` for the file inventory and SHA-256 hashes.
 
-The Windows installer contains the native shell and frontend. The shell launches
-the Node backend from a registered source workspace. Node, npm dependencies, the
-Python environment, trained model files, FFmpeg and browser runtimes are separate
-dependencies; they are not embedded in the installer or source archive.
+The Windows installer contains the Rust desktop shell and frontend. Its native
+local protocol and the `net10.0` client in `A2swe.Agent.Client` require no installed
+Node or npm. Source authoring, rendering and the compatibility TypeScript bridge
+have separate toolchain requirements. Node/npm packages, the Python environment,
+trained model files, FFmpeg and browser runtimes are not embedded in this source
+archive or installed by NuGet restore.
 
 ## Prepare another Windows machine
 
@@ -19,15 +21,17 @@ or newer. Keep the extracted source after installing the desktop app.
 
 | Dependency | Use and provisioning |
 | --- | --- |
-| Node 26.0+ within major version 26 | Core, SDK bridge, tests and rendering orchestration. Toolbox installs a verified official Node archive when needed. |
+| Node 26.0+ within major version 26 | TypeScript core, compatibility bridge, tests and Remotion authoring. NativeBuild and the native protocol do not need it. Toolbox installs a verified official Node archive for the compatibility workflow when needed. |
 | Public npm registry | Install locked root, desktop, integration and optional docs packages. The integration `.npmrc` pins the public `@microsoft` scope to `https://registry.npmjs.org/`. |
 | Copilot SDK/account | The integration pins public `@microsoft/copilot-sdk` 2.0.1 and its bundled compatible runtime. Account sign-in is separate from package installation. |
+| Native Copilot CLI/account | Install the native Windows CLI separately, for example `winget install GitHub.Copilot`, following the [official quickstart](https://docs.github.com/en/copilot/get-started/cli-quickstart). Native ACP connections use that executable and account access; NuGet restore supplies neither. `A2SWE_COPILOT_EXE` can select its absolute path. |
 | Git and GitHub CLI | Toolbox retrieves the pinned Kokoro/Misaki fork commits in `template/speech-sources.json`. Provide GitHub access to those repositories. |
 | Python 3.15 renderer | Toolbox provisions `.a2swe/speech315`, CPU ONNX Runtime, speech forks, Torch, NumPy/SciPy, SoundFile, Pillow, PyMuPDF and spaCy. |
 | Speech/semantic model files | External hash-verified assets from the speech and semantic registries. The normalized ONNX export must be supplied explicitly to toolbox. |
 | FFmpeg and ffprobe | Encoding, mixing, probing and media QC. Toolbox installs them when missing. |
 | Chromium/headless shell | Remotion rendering. Provision the browser explicitly or allow the declared render tooling to fetch its browser on first use. |
 | Rust/MSVC/Windows SDK/WebView2 | Native source builds and packaging. Toolbox checks these dependencies. Signing uses your existing certificate, supplied separately. |
+| .NET 10 SDK/runtime | Build/package the native protocol client or compile a consumer; a framework-dependent .NET consumer needs its runtime. No Node/npm dependency for the native client transport. |
 | Word and PowerPoint | Required for native Office proof/preview gates when requested. Core file generation itself authors editable DOCX/PPTX without these applications. |
 
 The checked normalized ONNX export is 325,508,191 bytes (about 310 MiB), with
@@ -103,6 +107,53 @@ node library/integrations/copilot/desktop.ts --doctor
 model-hash checks. It does not install packages, download models, authenticate or
 run inference. Read each result; a timeout or missing module is a failed check.
 The bridge doctor separately reports connection/authentication readiness.
+
+## Native SDK and package parity
+
+`pwsh -File scripts/toolbox.ps1 -Step Package` creates EXE/MSIX companions and
+`A2swe.Agent.Client.<version>.nupkg`. `-Step NuGet` packages an already built
+desktop without installing, launching or stopping an application. The package
+contains the actual client DLL/XML, the exact release desktop and self-contained
+native production worker bytes, schemas,
+MSBuild asset properties and an integrity manifest. It never publishes to a feed.
+Packaging requires the .NET 10 SDK and the versions of the framework, client and
+desktop must agree.
+
+`-Step NativeBuild` authors the same React frontend with the standalone verified
+esbuild tool and pinned browser libraries, then uses .NET and the official stable
+`tauri-cli` 2.12.6 through cargo to produce EXE, NSIS, MSIX and SDK packages without
+Node/npm or cached frontend assets. Cargo installs that exact CLI with `--locked`
+when needed; it never selects the unqualified alpha release. `-Step Build` retains
+the Node26 authoring workflow. The pin was checked against
+[official Tauri release notes](https://tauri.app/release/tauri-cli/all-versions/)
+and `cargo info tauri-cli@2.12.6` on the release host. Native production assets are
+published first and passed to Tauri through a generated per-build resource
+override; the base development configuration does not reference absent workers.
+MSIX and NuGet place the same worker inventory beside the desktop executable.
+
+```powershell
+dotnet add package A2swe.Agent.Client --version 0.5.0 --source D:\A2sweFeed
+pwsh -File scripts/test-native-nuget.ps1 `
+  -Package D:\A2sweFeed\A2swe.Agent.Client.0.5.0.nupkg -OutDirectory .\work\consumer
+```
+
+The consumer check uses a fresh local-only feed/cache, compiles and loads the real
+client and verifies restored desktop/contracts bytes. An explicit
+`-StartDedicatedHost -Workspace <path> -MaskNode` additionally starts only its
+packaged headless native endpoint, calls read-only project/tool methods and stops
+that owned process. The private connection descriptor/token is never printed.
+See `scripts/packaging/NUGET-README.md` for the client API and manifest contract.
+
+Native Windows production outputs use the same Library flipcards and project
+video selector in Studio/Media. The native adapter inventories only completed
+`qc/native-production/<run-id>/manifest.json` packages whose project identity,
+canonical snapshots, required eight files, measured captions and receipts match
+their hashes. Page previews are exact receipt-bound images. HTTP grants name one
+verified file, support bounded ranges and expire; workspace relocation revokes
+old grants/review state. Local FFmpeg supplies actual frame/spectrogram captures
+with source-bound receipts. Native canonical films do not imply an editable
+Remotion scene, final editorial approval or a promoted release. In a normal
+Node-capable workspace the compatibility inventory retains its legacy artifacts.
 
 ## Produce and review the three treatments
 

@@ -20,7 +20,7 @@ export function videoMetadataUrl(url: URL): URL | undefined {
 }
 
 export function videoMetadataDocument(rawUrl: string, metadataUrl: URL, value: unknown) {
-  const metadata = value as { title?: unknown; author_name?: unknown } | null;
+  const metadata = value as { title?: unknown; author_name?: unknown;thumbnail_url?:unknown } | null;
   if (
     !metadata ||
     typeof metadata.title !== 'string' ||
@@ -35,6 +35,8 @@ export function videoMetadataDocument(rawUrl: string, metadataUrl: URL, value: u
     publisher: metadata.author_name,
     url: rawUrl,
     metadataUrl: metadataUrl.href,
+    embedUrl: `https://www.youtube.com/embed/${new URL(metadataUrl.searchParams.get('url')!).searchParams.get('v')}`,
+    ...(typeof metadata.thumbnail_url==='string'&&/^https:\/\/(?:i\.ytimg\.com|img\.youtube\.com)\//.test(metadata.thumbnail_url)?{thumbnailUrl:metadata.thumbnail_url}:{}),
     coverage: 'Publisher metadata only. Cite a transcript for spoken claims.'
   };
 }

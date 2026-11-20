@@ -30,7 +30,8 @@ const KEEPALIVE_MS = 15000;
 /** Desktop bridge methods a client may call through `_a2swe/bridge`; the same list the Tauri shell allows. */
 export const BRIDGE_METHODS = [
   'status', 'context', 'context.refresh', 'projects', 'project.generate', 'project.generation.status',
-  'project.audience.get', 'project.audience.set', 'narrative.review', 'narrative.decide', 'narrative.produce',
+  'project.audience.get', 'project.audience.set', 'project.videoContext.review', 'project.videoContext.list',
+  'narrative.review', 'narrative.story.import', 'narrative.decide', 'narrative.produce',
   'library', 'library.project', 'library.open', 'wiki.list', 'knowledge.search',
   'agent.start', 'agent.send', 'agent.abort', 'agent.permission', 'agent.input', 'agent.snapshot',
   'tools.list', 'tools.call', 'tools.cancel', 'intake', 'brand.project',

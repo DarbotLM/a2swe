@@ -45,7 +45,7 @@ function asObject(value: unknown): JsonObject {
 }
 
 export async function createA2sweMcpServer(workspace: string) {
-  const server = new McpServer({ name: 'a2swe-core', version: '0.5.0' });
+  const server = new McpServer({ name: 'a2swe-core', version: '0.5.1' });
   const mediaReview = mediaReviewClientFromEnv();
   server.registerResource('project-output-card-schema', projectCardSchema, {
     title: 'Project output live tile schema', mimeType: 'application/schema+json'
@@ -158,7 +158,9 @@ export async function createA2sweMcpServer(workspace: string) {
   server.registerTool('a2swe.intake', {
     title: 'Intake source or draft domain query',
     description: 'Store URL/company/product/document intake with provenance. URL intake is read-only public fetch with SSRF guards; free-text intake stores a draft query with no invented claims.',
-    inputSchema: z.object({ input: z.string(), projectId: z.string().optional(), name: z.string().optional(), kind: z.string().optional(), sources: z.array(z.string()).optional() }),
+    inputSchema: z.object({ input: z.string(), projectId: z.string().optional(), name: z.string().optional(), kind: z.string().optional(), sources: z.array(z.string()).optional(),
+      videoAnalysis:z.object({enabled:z.boolean().optional(),captionsPath:z.string().optional(),sampleEverySeconds:z.number().min(2).max(120).optional(),maxFrames:z.number().int().min(1).max(120).optional()}).strict().optional(),
+      rights:z.object({basis:z.enum(['user-provided','licensed','public-reference']),usage:z.enum(['analysis-only','reference-only','reusable-owned']),note:z.string().max(2000).optional()}).strict().optional() }),
     annotations: MUTATING_TOOL
   }, async (args) => jsonContent(await intake(workspace, args)));
 
@@ -270,7 +272,7 @@ export async function callLocalTool(workspace: string, name: string, args: JsonO
     case 'knowledge.search':
       return searchKnowledge(workspace, asString(args.query, 'query'), typeof args.limit === 'number' ? args.limit : 10);
     case 'intake':
-      return intake(workspace, { input: asString(args.input, 'input'), projectId: args.projectId as string | undefined, name: args.name as string | undefined, kind: args.kind as string | undefined, sources: Array.isArray(args.sources) ? args.sources.filter((source): source is string => typeof source === 'string') : undefined });
+      return intake(workspace, { input: asString(args.input, 'input'), projectId: args.projectId as string | undefined, name: args.name as string | undefined, kind: args.kind as string | undefined, sources: Array.isArray(args.sources) ? args.sources.filter((source): source is string => typeof source === 'string') : undefined,videoAnalysis:args.videoAnalysis as import('./video-context.types.ts').VideoAnalysisOptions|undefined,rights:args.rights as import('./video-context.types.ts').VideoRights|undefined });
     case 'workspace.list':
       return workspaceList(workspace, typeof args.path === 'string' ? args.path : '.', typeof args.depth === 'number' ? args.depth : 2);
     case 'workspace.read':

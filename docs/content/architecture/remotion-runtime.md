@@ -26,7 +26,7 @@ The generated project requires:
 - 48 kHz stereo audio
 - local Remotion dependencies
 - FFmpeg and ffprobe
-- local Python 3.14 speech dependencies
+- local Python 3.15 speech dependencies
 
 ## Scene timing
 

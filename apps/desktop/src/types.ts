@@ -51,6 +51,8 @@ export type AppSettings = {
 };
 
 export type RuntimeStatus = {
+  nativeOnly?: boolean;
+  capabilities?: {narrativeVariants?: boolean; adversarialBakeoff?: boolean; libraryAttachments?: boolean; parallelJobs?: boolean};
   connected?: boolean;
   node?: string;
   workspace?: string;

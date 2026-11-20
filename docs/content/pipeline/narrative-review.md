@@ -30,13 +30,6 @@ pause control; the selected treatment supplies the audible track. Contact sheets
 and caption comparison make timing differences visible. The evidence inspector
 shows exact canonical claims, project source links, digests and downloadable files.
 
-For an unproduced project, **Generate three treatments** explicitly opts that run
-into all three treatments, including a historical Classic-only project. It does
-not rewrite saved project defaults. Partial sets expose **Retry incomplete
-treatments** and a retry control for each pending or failed branch. Existing
-outputs remain available. Refresh follows project-scoped production and branch
-states; switching projects ignores late responses from the previous project.
-
 Enter a reviewer name to annotate, approve, reject or promote a treatment. Variant
 approval and promotion always use `scope: "variant"`. Scene controls appear for
 actual scene IDs. Decisions bind to the current evidence digest. A decision for
