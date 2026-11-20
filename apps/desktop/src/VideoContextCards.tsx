@@ -10,12 +10,31 @@ function ContextCard({context}: {context: VideoContextManifest}) {
   const [review, setReview]=useState(context.review);
   const [message,setMessage]=useState('');
   const [saving,setSaving]=useState(false);
+  const [tag,setTag]=useState('all');
+  const [selectedOnly,setSelectedOnly]=useState(true);
   const frame = context.frames[frameIndex];
   const sourceUrl = context.source.url;
   return <article className="video-context-card">
     <header><h4>{context.title}</h4><span>{context.coverage.status}</span></header>
     <p>{context.source.publisher || context.source.path} · {context.rights.usage}</p>
     <p>{context.coverage.frameCount} sampled frames · {context.coverage.ocrFrameCount} OCR frames · {context.coverage.captionCueCount} caption cues</p>
+    {context.evaluationIssue && <p role="alert">Evaluation needs rebuilding: {context.evaluationIssue}</p>}
+    {context.evaluation && <section className="semantic-agentcard" aria-label="Semantic review">
+      <header><h4>Evidence review</h4><span>{context.evaluation.reviewStatus}</span></header>
+      <p>{context.evaluation.metrics.selectedCount} selected moments from {context.evaluation.metrics.sourceSegmentCount} segments · {context.evaluation.metrics.uncertainSegmentCount} need transcription checks</p>
+      <p>Machine transcript and observed-term tags. Selection coverage does not certify factual accuracy.</p>
+      <label>Topic<select aria-label="Topic" value={tag} onChange={e=>setTag(e.target.value)}><option value="all">All topics</option>
+        {[...new Set(context.evaluation.segments.flatMap(s=>s.tags))].sort().map(t=><option key={t}>{t}</option>)}</select></label>
+      <label><input type="checkbox" checked={selectedOnly} onChange={e=>setSelectedOnly(e.target.checked)}/> Selected moments only</label>
+      <div className="semantic-gates">{context.evaluation.gates.map(g=><span key={g.id} data-status={g.status}>{g.id}: {g.status}</span>)}</div>
+      <div className="semantic-moments">{context.evaluation.segments.filter(s=>(!selectedOnly||s.selected)&&(tag==='all'||s.tags.includes(tag))).map(s=><details key={s.id}>
+        <summary>{clock(s.startSeconds)}–{clock(s.endSeconds)} · {s.tags.join(', ')||'Unclassified'}{s.reviewRequired?' · Check transcription':''}</summary>
+        <p><strong>Machine transcript:</strong> {s.text}</p>
+        {s.visualEvidence?.map(v=><p key={v.frameSha256}><strong>Visible text at {clock(v.timestampSeconds)}:</strong> {v.text}</p>)}
+        <button type="button" className="secondary-button" onClick={()=>{const i=context.frames.findIndex(f=>f.sha256===s.nearestFrameSha256);if(i>=0)setFrameIndex(i);}}>Show nearest sampled frame</button>
+        {s.frameDistanceSeconds!==undefined&&<small>Frame is {Math.round(s.frameDistanceSeconds)} seconds from the segment midpoint; it may show a different slide.</small>}
+      </details>)}</div>
+    </section>}
     {frame && <figure>
       {frame.previewUrl && <img src={frame.previewUrl} loading="lazy" alt={`Sample from ${context.title} at ${clock(frame.timestampSeconds)}`}/>}
       <figcaption>Sample {frameIndex + 1} of {context.frames.length} · {clock(frame.timestampSeconds)}
@@ -48,6 +67,9 @@ function ContextCard({context}: {context: VideoContextManifest}) {
         finally{setSaving(false);}
       }}>
         <label>Reviewer<input name="reviewer" maxLength={100} required defaultValue={review?.reviewer}/></label>
+        {context.evaluation&&<label>Review scope<select aria-label="Review scope" name="segmentId" defaultValue={review?.segmentId??''}>
+          <option value="">Whole recording context</option>{context.evaluation.segments.map(s=><option key={s.id} value={s.id}>{clock(s.startSeconds)} · {s.tags.join(', ')||s.id}</option>)}
+        </select></label>}
         {([['appearance','Look and composition'],['tone','Tone and delivery'],['roles','Roles shown or credited']] as const).map(([key,label])=><label key={key}>{label}
           <textarea name={key} maxLength={2000} rows={2} defaultValue={review?.[key]}/></label>)}
         <small>{frame ? 'These notes cite the selected frame at '+clock(frame.timestampSeconds)+'.' : 'These notes cite the available source evidence.'}</small>

@@ -1,10 +1,11 @@
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
-import {sha256File} from '../../../packages/core/src/canonical.ts';
+import {sha256File,digest} from '../../../packages/core/src/canonical.ts';
 import {containedNarrativePath} from '../../../packages/core/src/narrative-paths.ts';
 import {safePath, writeJsonAtomic} from './helpers.ts';
 import {projectRoot} from './project-audience.ts';
 import {readProjectVideoContexts} from './video-context.ts';
+import {readVideoEvaluation} from './video-evaluation-view.ts';
 import type {VideoDesignReview, VideoContextManifest} from './video-context.types.ts';
 
 async function reviewFile(root: string, id: string) {
@@ -16,6 +17,11 @@ export async function readDesignReview(root:string, context:VideoContextManifest
   try {
     const review = JSON.parse(await readFile(file,'utf8')) as VideoDesignReview;
     const manifest = await safePath(root, context.artifacts.manifest, {mustExist:true});
+    if(review.evaluationSha256){
+      try { if(!await readVideoEvaluation(root,context))return; } catch { return; }
+      const evaluation=await containedNarrativePath(root,path.join(root,'intake/video-context',context.contextId,'evaluation.json'),'video_review_outside_project');
+      if(await sha256File(evaluation)!==review.evaluationSha256)return;
+    }
     if (review.contextId===context.contextId && review.projectId===context.projectId && review.manifestSha256===await sha256File(manifest)) return review;
   } catch(error) { if((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
 }
@@ -35,7 +41,17 @@ export async function saveDesignReview(workspace:string, projectId:string, conte
   if(frameSha256!==null && (typeof frameSha256!=='string' || ![...context.frames,context.thumbnail].some(frame=>frame?.sha256===frameSha256)))
     throw new Error('Selected image is outside this video context');
   const manifest=await safePath(root,context.artifacts.manifest,{mustExist:true});
-  const review:VideoDesignReview={projectId,contextId,manifestSha256:await sha256File(manifest),frameSha256,reviewer,appearance,tone,roles,reviewedAt:new Date().toISOString()};
+  if(value.segmentId!==undefined&&value.segmentId!==null&&typeof value.segmentId!=='string')throw new Error('Invalid review segment');
+  const segmentId=typeof value.segmentId==='string'?value.segmentId.trim()||null:null;
+  let evaluationSha256:string|null=null;
+  if(segmentId){
+    if(!context.evaluation?.segments.some(s=>s.id===segmentId))throw new Error('Selected segment is absent or its evaluation is stale');
+    const evaluation=await containedNarrativePath(root,path.join(root,'intake/video-context',contextId,'evaluation.json'),'video_review_outside_project');
+    evaluationSha256=await sha256File(evaluation);
+  }
+  const review:VideoDesignReview={projectId,contextId,manifestSha256:await sha256File(manifest),frameSha256,reviewer,appearance,tone,roles,reviewedAt:new Date().toISOString(),segmentId,evaluationSha256};
+  const history=await containedNarrativePath(root,path.join(root,'agent/research/video-context-notes',contextId,digest(review)+'.json'),'video_review_outside_project');
+  await writeJsonAtomic(history,review);
   await writeJsonAtomic(file,review);
   return review;
 }

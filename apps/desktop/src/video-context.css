@@ -13,3 +13,13 @@
 .video-review-fields label { display:grid; gap:.28rem; }
 .video-review-fields button { justify-self:start; }
 .sample-palette span { width:2rem; height:.65rem; border-radius:2px; border:1px solid var(--line); }
+.semantic-agentcard { margin: 1rem 0; padding: 1rem; border: 1px solid var(--border, #334155); border-radius: 16px; background: var(--surface, #111827); color: var(--text, #f8fafc); }
+.semantic-agentcard label { display: inline-flex; gap: .5rem; align-items: center; margin: .5rem 1rem .5rem 0; }
+.semantic-gates { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+.semantic-gates span { border: 1px solid currentColor; border-radius: 1rem; padding: .2rem .6rem; font-size: .8rem; }
+.semantic-gates [data-status="passed"] { color: #5eead4; }
+.semantic-gates [data-status="pending"] { color: #fcd34d; }
+.semantic-moments { max-height: 420px; overflow: auto; }
+.semantic-moments details { padding: .65rem 0; border-bottom: 1px solid #334155; }
+.semantic-moments summary { cursor: pointer; }
+.semantic-moments small { display: block; margin-top: .5rem; }

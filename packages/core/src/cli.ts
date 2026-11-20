@@ -48,6 +48,7 @@ async function main(): Promise<void> {
     content: { type: 'string' }, render: { type: 'string' }, approval: { type: 'string' }, assets: { type: 'string' },
     engine: { type: 'string' }, voice: { type: 'string' }, variants: { type: 'string' }, 'promote-variant': { type: 'string' }, force: { type: 'boolean' }, 'keep-release': { type: 'boolean' }, 'defer-visual-variations': { type: 'boolean' },
     'skip-media-probe': { type: 'boolean' }, install: { type: 'boolean' }, canonical: { type: 'boolean' }, audience: { type: 'string' }, scope: { type: 'string' },
+    duration: {type:'string'}, 'frame-rate': {type:'string'}, resolution: {type:'string'}, audio: {type:'string'},
     marks: { type: 'string' }, variant: {type:'string'}, 'narrative-variants': {type:'string'}, 'dry-run': {type:'boolean'}
   } });
   const namedWorkflow = positionals[0]?.replace(/^a2swe_(bob|avatar)$/, 'a2swe-$1');
@@ -61,6 +62,9 @@ async function main(): Promise<void> {
     console.log([
       'a2swe local CLI', '', 'Commands:',
       '  capabilities',
+      '  media-presets',
+      '  media-plan --duration 3m --frame-rate 30 --resolution 1080p --audio video-48k-stereo',
+      '  video-evaluate --root PROJECT --file CONTEXT_JSON --source TRANSCRIPT_JSON',
       '  inventory --root PATH --source ALIAS --kind repository|installed --out FILE',
       '  snapshot --root PATH --out FILE',
       '  validate --schema DomainPack|SourceDocument|WorkItem|TaskResult|LibraryEntry|AssetRequest|AssetRecord|ApprovalManifest|ContentIR|RenderSpec|RenderTheme|AssetInventory|FormatParityManifest|ReleasePlan|Runbook|GenerationRequest --file FILE',
@@ -472,6 +476,17 @@ async function main(): Promise<void> {
       throw error;
     }
     return;
+  }
+  if (command === 'video-evaluate') {
+    const {evaluateProjectVideo}=await import('./video-evaluation.ts');
+    console.log(JSON.stringify(await evaluateProjectVideo(required('root'),required('file'),required('source')),null,2));return;
+  }
+  if (command === 'media-plan') {
+    const {mediaPresetPlan}=await import('./media-presets.ts');
+    console.log(JSON.stringify(mediaPresetPlan(values.duration,values['frame-rate'],values.resolution,values.audio),null,2));return;
+  }
+  if (command === 'media-presets') {
+    console.log(await readFile(new URL('../../../library/media-presets.json',import.meta.url),'utf8'));return;
   }
   if (command === 'domain-init') {
     const id = required('id');

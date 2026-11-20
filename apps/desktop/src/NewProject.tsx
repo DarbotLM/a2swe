@@ -1,3 +1,4 @@
+import mediaPresets from "../../../library/media-presets.json";
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {listen} from '@tauri-apps/api/event';
 import {invoke} from '@tauri-apps/api/core';
@@ -143,7 +144,7 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
       ...(precisionPreset !== 'standard' ? {precisionPreset} : {})
     };
     if(narrativeEnabled){
-      if(!Number.isInteger(narrativeDuration)||narrativeDuration<10||narrativeDuration>900){setError('Choose a narrative duration from 10 to 900 seconds.');return;}
+      if(!Number.isInteger(narrativeDuration)||narrativeDuration<5||narrativeDuration>7200){setError('Choose a narrative duration from 5 to 7200 seconds.');return;}
       if(speechProvider==='azure-speech'&&(!azureConsent||!azureApprover.trim()||!/^[A-Z_][A-Z0-9_]{2,99}$/.test(azureCredentialRef.trim())||!azureRegion.trim()||!Number.isFinite(azureUnitCost)||azureUnitCost<=0||!Number.isFinite(azureBudget)||azureBudget<=0)){
         setError('Azure Speech requires explicit text-only consent, an approver, a region, an environment-secret name, configured character pricing and a positive cost budget.');return;}
       try{
@@ -204,7 +205,7 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
       </select></label><label>Speech speed<input aria-label="Speech speed" type="number" min={0.5} max={2} step={0.05} value={speed} onChange={event => setSpeed(Number(event.target.value))}/></label></div>
       {narrativeEnabled&&<fieldset className="narrative-advanced"><legend>Character story + hybrid settings</legend>
         <label>Narrative tone<select aria-label="Narrative tone" value={narrativeTone} onChange={event=>setNarrativeTone(event.target.value as typeof narrativeTone)}>{NARRATIVE_TONE_OPTIONS.map(tone=><option key={tone.id} value={tone.id}>{tone.label}</option>)}</select></label>
-        <div className="form-row"><label>Target duration (seconds)<input aria-label="Narrative duration" type="number" min={10} max={900} step={1} value={narrativeDuration} onChange={event=>setNarrativeDuration(Number(event.target.value))}/></label>
+        <div className="form-row"><label>Duration preset<select aria-label="Duration preset" value={mediaPresets.durationPresets.some(p=>p.seconds===narrativeDuration)?narrativeDuration:"custom"} onChange={event=>{if(event.target.value!=="custom")setNarrativeDuration(Number(event.target.value));}}><option value="custom">Custom</option>{mediaPresets.durationPresets.map(p=><option key={p.id} value={p.seconds}>{p.label}</option>)}</select></label><label>Target duration (seconds)<input aria-label="Narrative duration" type="number" min={5} max={7200} step={1} value={narrativeDuration} onChange={event=>setNarrativeDuration(Number(event.target.value))}/></label>
           <label>Storyboard style<select aria-label="Narrative storyboard style" value={storyboardStyle} onChange={event=>setStoryboardStyle(event.target.value as typeof storyboardStyle)}><option value="cutout-office">Original workplace characters</option><option value="evidence-board">Evidence board</option></select></label></div>
         <label>Character pack<select aria-label="Narrative character pack" value={characterPack} onChange={event => {
           const pack = event.target.value;

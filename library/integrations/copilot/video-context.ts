@@ -14,6 +14,8 @@ import {
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import {frameSelectionExpression, MAX_VIDEO_DURATION_SECONDS} from "./video-sampling.ts";
+import {readVideoEvaluation} from "./video-evaluation-view.ts";
 import { guardedFetch, safePath } from "./helpers.ts";
 import { projectRoot } from "./project-audience.ts";
 import { videoMetadataUrl } from "./intake-documents.ts";
@@ -390,7 +392,7 @@ export async function intakeLocalVideo(
     fps > 120 ||
     !Number.isFinite(duration) ||
     duration <= 0 ||
-    duration > 1800 ||
+    duration > MAX_VIDEO_DURATION_SECONDS ||
     video.width * video.height > 16 * 1024 * 1024
   )
     throw new Error("unsupported_video_geometry_or_duration");
@@ -419,17 +421,18 @@ export async function intakeLocalVideo(
   const framesDir = path.join(dir, "frames");
   await mkdir(framesDir, { recursive: true });
   const decoded = await run(process.env.FFMPEG_PATH || "ffmpeg", [
+    "-threads", "2", "-filter_threads", "1",
     "-hide_banner",
     "-y",
     "-i",
     source,
     "-an",
     "-vf",
-    `select='${indices.map((index) => `eq(n,${index})`).join("+")}',scale=960:-2,showinfo`,
+    `select='${frameSelectionExpression(indices)}',scale=960:-2,showinfo`,
     "-fps_mode",
     "passthrough",
     path.join(framesDir, "frame-%04d.png"),
-  ]);
+  ], 15 * 60 * 1000);
   const times = [
     ...decoded.stderr.matchAll(
       /showinfo[^\n]*\bn:\s*\d+[^\n]*?pts_time:([0-9.eE+-]+)/g,
@@ -1039,6 +1042,10 @@ export async function readProjectVideoContexts(
       ] as const)
         if (value.source[key])
           value.source[key] = publicLink(value.source[key]);
+      delete value.evaluation;
+      delete value.evaluationIssue;
+      try { value.evaluation=await readVideoEvaluation(root,value); }
+      catch(error) { value.evaluationIssue=error instanceof Error?error.message:String(error); }
       contexts.push(value);
     } catch {
       /* Incomplete/corrupt optional context does not hide other research. */

@@ -23,6 +23,8 @@ export interface VideoContextFrame {
   ocr: { provider: string; available: boolean; text: string; issue?: string };
 }
 export interface VideoContextManifest {
+  evaluation?: VideoEvaluationView;
+  evaluationIssue?: string;
   review?: VideoDesignReview;
   schemaVersion: "1.0.0";
   contextId: string;
@@ -89,9 +91,17 @@ export interface VideoContextManifest {
   cardUrl?: string;
   manifestUrl?: string;
 }
+export interface VideoEvaluationView {
+  manifestSha256:string; transcriptSha256:string; sourceSha256:string; contextId:string; projectId:string;
+  transcriptPath:string; reviewStatus:string;
+  metrics:{sourceSegmentCount:number;selectedCount:number;reductionFraction:number;tagCoverage:number|null;maxSelectionGapSeconds:number;uncertainSegmentCount:number};
+  gates:Array<{id:string;status:string}>;
+  segments:Array<{id:string;startSeconds:number;endSeconds:number;text:string;tags:string[];selected:boolean;reviewRequired:boolean;nearestFrameSha256?:string;frameDistanceSeconds?:number;visualEvidence?:Array<{frameSha256:string;timestampSeconds:number;text:string}>}>;
+}
 export interface VideoDesignReview {
   projectId:string; contextId:string; manifestSha256:string; frameSha256:string|null;
   reviewer:string; appearance:string; tone:string; roles:string; reviewedAt:string;
+  segmentId?:string|null; evaluationSha256?:string|null;
 }
 export interface ProjectVideoContexts {
   projectId: string;

@@ -79,11 +79,14 @@ function validateInstant(value: string): void {
   if (!Number.isFinite(Date.parse(value)) || new Date(value).toISOString() !== normalized) throw new Error('invalid_instant');
 }
 
-function validateSource(source: SourceDocument): void {
+function validateSource(source: SourceDocument, citationOnly = false): void {
   if (source.publicationDate) parseDate(source.publicationDate);
   if (source.modifiedDate) parseDate(source.modifiedDate);
   const url = new URL(source.canonicalUrl);
-  if (url.protocol !== 'https:' || url.username || url.password) throw new Error('invalid_source_url');
+  const local = /^urn:sha256:[a-f0-9]{64}$/.test(source.canonicalUrl);
+  if ((!local && url.protocol !== 'https:') || url.username || url.password) throw new Error('invalid_source_url');
+  if (local && source.distribution !== 'internal') throw new Error('local_source_requires_internal_distribution');
+  if (local && !citationOnly && source.canonicalUrl !== `urn:sha256:${source.contentHash}`) throw new Error('local_source_digest_mismatch');
   if (!Number.isFinite(Date.parse(source.retrievedAt))) throw new Error('invalid_retrieval_date');
   validateInstant(source.retrievedAt);
   if (source.publicationDate && !source.dateEvidence.trim()) throw new Error('missing_date_evidence');
@@ -124,7 +127,7 @@ function validateContent(content: ContentIR): void {
   for (const citation of content.citations) {
     validateSource({ schemaVersion: '1.0.0', sourceId: citation.evidenceId, domainId: content.contentId,
       canonicalUrl: citation.canonicalUrl, publisher: 'content-citation', title: citation.sourceTitle,
-      publicationDate: null, modifiedDate: null, retrievedAt: citation.retrievedAt, dateEvidence: '', contentHash: sha256(citation.sourceTitle) });
+      publicationDate: null, modifiedDate: null, retrievedAt: citation.retrievedAt, dateEvidence: '', contentHash: sha256(citation.sourceTitle), distribution: content.distribution === 'internal' ? 'internal' : undefined }, true);
   }
   for (const asset of content.assets) validateAltText(asset.alt);
   for (const claim of content.claims) {
@@ -199,6 +202,7 @@ const INTERNAL_HOSTS = [/(^|\.)crm\d*\.dynamics\.com$/, /successhub/, /(^|\.)out
   /(^|\.)dev\.azure\.com$/, /\.visualstudio\.com$/, /(^|\.)office\.com$/];
 
 export function sourceDistribution(source: Pick<DomainPack['sources'][number], 'canonicalUrl' | 'distribution'>): 'public' | 'customer' | 'internal' {
+  if (source.canonicalUrl.startsWith('urn:sha256:')) return 'internal';
   if (source.distribution) return source.distribution;
   const host = new URL(source.canonicalUrl).hostname.toLowerCase();
   return INTERNAL_HOSTS.some((pattern) => pattern.test(host)) ? 'internal' : 'public';
