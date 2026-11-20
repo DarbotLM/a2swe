@@ -431,7 +431,7 @@ function Install-LockedRenderer {
     $wheels = @()
     foreach ($entry in $sources) {
         $name = $entry.Name
-        if ($entry.Value -notmatch '^https://github\.com/(dayour/(?:kokoro|kokoro-onnx|misaki))/commit/([a-f0-9]{40})$') {
+        if ($entry.Value -notmatch '^https://github\.com/(DarbotLM/(?:kokoro|kokoro-onnx|misaki))/commit/([a-f0-9]{40})$') {
             Fail "Invalid speech source reference for $name." 2
         }
         $repository = $Matches[1]

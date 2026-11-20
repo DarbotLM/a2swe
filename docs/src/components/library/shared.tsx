@@ -22,7 +22,7 @@ export type Template = Omit<(typeof catalog.templates)[number], 'image'> & {
 };
 export const videos = catalog.projects.flatMap((project) => project.revisions).filter((video) => video.movie);
 export const sourceUrl = (source: string) =>
-  `https://github.com/dayour/a2swe/blob/main/${source.split('/').map(encodeURIComponent).join('/')}`;
+  `https://github.com/DarbotLM/a2swe/blob/main/${source.split('/').map(encodeURIComponent).join('/')}`;
 export const minutes = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, '0')}`;
 
 export function LibraryShell({title, description, children}: {title: string; description: string; children: ReactNode}) {

@@ -27,7 +27,7 @@ const config: Config = {
           path: 'content',
           routeBasePath: 'docs',
           sidebarPath: './sidebars.ts',
-          editUrl: 'https://github.com/dayour/a2swe/edit/main/docs/',
+          editUrl: 'https://github.com/DarbotLM/a2swe/edit/main/docs/',
           showLastUpdateAuthor: true,
           showLastUpdateTime: true,
         },
@@ -57,7 +57,7 @@ const config: Config = {
         {to: '/video-library', label: 'Video Library', position: 'left'},
         {to: '/templates', label: 'Templates', position: 'left'},
         {to: '/tagging', label: 'Tagging', position: 'left'},
-        {href: 'https://github.com/dayour/a2swe', label: 'GitHub', position: 'right'},
+        {href: 'https://github.com/DarbotLM/a2swe', label: 'GitHub', position: 'right'},
       ],
     },
     footer: {
@@ -74,8 +74,8 @@ const config: Config = {
         {
           title: 'Project',
           items: [
-            {label: 'GitHub', href: 'https://github.com/dayour/a2swe'},
-            {label: 'Issue tracker', href: 'https://github.com/dayour/a2swe/issues'},
+            {label: 'GitHub', href: 'https://github.com/DarbotLM/a2swe'},
+            {label: 'Issue tracker', href: 'https://github.com/DarbotLM/a2swe/issues'},
           ],
         },
       ],
