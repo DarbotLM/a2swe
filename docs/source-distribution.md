@@ -84,7 +84,7 @@ settings or set the process environment to select a different valid checkout.
 
 ```powershell
 $env:A2SWE_WORKSPACE = 'D:\Tools\a2swe'
-$env:A2SWE_NODE = 'C:\Path\To\Node24\node.exe'
+$env:A2SWE_NODE = 'C:\Path\To\Node26\node.exe'
 ```
 
 ## Verify the runtime and source

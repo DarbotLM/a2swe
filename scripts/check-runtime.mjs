@@ -16,7 +16,7 @@ if(process.argv.includes('--help')){
 }
 if(process.argv.slice(2).some(arg=>arg!=='--models'))throw new Error('unsupported_runtime_check_option');
 const verifyModels=process.argv.includes('--models');
-const report={schemaVersion:'1.0.0',node:{version:process.version,pass:Number(process.versions.node.split('.')[0])===24&&Number(process.versions.node.split('.')[1])>=8},
+const report={schemaVersion:'1.0.0',node:{version:process.version,pass:Number(process.versions.node.split('.')[0])===26},
   modules:[],sdk:{pass:false},tools:[],renderer:{pass:false},models:[],authenticationChecked:false};
 for(const name of ['yaml','ajv','sharp','@napi-rs/canvas']){
   try{await import(name);report.modules.push({name,pass:true});}catch{report.modules.push({name,pass:false,error:'import_failed'});}

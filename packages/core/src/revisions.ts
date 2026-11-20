@@ -1,9 +1,9 @@
 import { existsSync } from 'node:fs';
-import { copyFile, cp, mkdir, mkdtemp, open, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, mkdtemp, open, readdir, readFile, realpath, rename, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { digest, sha256 } from './canonical.ts';
+import { digest, sha256, sha256File, safeRelativePath } from './canonical.ts';
 import { revisionTitle, validate } from './contracts.ts';
 import type { ContentIR, RenderRevision } from './contracts.ts';
 import { readImage, writeImage } from './image-io.ts';
@@ -48,7 +48,61 @@ export async function listRevisions(projectDirectory: string): Promise<RenderRev
       revisions.push(revision);
     }
   }
-  return revisions.sort((a, b) => a.year - b.year || a.number - b.number);
+  revisions.sort((a, b) => a.year - b.year || a.number - b.number);
+  const project=path.resolve(projectDirectory);
+  const releaseDigest=await json<{releaseDigest?:string}>(path.join(project,'release/parity-manifest.json')).then(value=>value.releaseDigest,()=>undefined);
+  for(const revision of revisions){
+    for(const output of revision.outputs){
+      if(output.role!=='video'||output.visualRegeneration||output.package!=='release')continue;
+      if(revision.status==='current'&&output.releaseDigest&&output.releaseDigest===releaseDigest)continue;
+      // Enumeration is not a package-quality gate. Unavailable old packages remain visible;
+      // promotion and other package consumers must verify identity before using their bytes.
+      try{output.package=await resolveRevisionPackage(project,revision,output);}catch{}
+    }
+    // Historical manifests remain untouched on disk: decision-time metadata may itself be a receipt.
+    if(revision.source==='release'&&!revision.outputs.some(output=>output.package==='release')){
+      const original=revision.outputs.find(output=>output.role==='video'&&!output.visualRegeneration&&output.package);
+      if(original?.package)revision.source=original.package;
+    }
+  }
+  return revisions;
+}
+
+/** Resolve only an edition's own identity-bound package; never borrow the current winner's mutable release alias. */
+export async function resolveRevisionPackage(projectDirectory:string,revision:RenderRevision,output:RevisionOutput):Promise<string>{
+  const project=await realpath(path.resolve(projectDirectory));
+  const archived=(value:string|undefined):value is string=>Boolean(value&&safeRelativePath(value)&&/^(?:qc\/revisions|qc\/releases)\//.test(value));
+  const slug=output.voice?.profileId?`${output.voice.profileId}-${output.voice.engine}`:undefined;
+  const roots=[...new Set([...(archived(revision.source)?[revision.source]:[]),`qc/revisions/${revision.title}`])];
+  const candidates=[...new Set([
+    ...(output.package&&output.package!=='release'?[output.package]:[]),
+    ...(revision.status==='current'&&output.package==='release'?['release']:[]),
+    ...roots.flatMap(root=>[...(slug?[`${root}/${slug}`]:[]),root]),
+    ...(output.package==='release'?['release']:[])
+  ])];
+  for(const candidate of candidates){
+    if(!safeRelativePath(candidate))continue;
+    try{
+      const root=await realpath(path.join(project,candidate)),scope=path.relative(project,root);
+      if(scope==='..'||scope.startsWith('..'+path.sep)||path.isAbsolute(scope))continue;
+      const parity=validate('FormatParityManifest',await json(path.join(root,'parity-manifest.json')));
+      if(output.releaseDigest&&parity.releaseDigest!==output.releaseDigest)continue;
+      const content=validate('ContentIR',await json(path.join(root,'content-ir.json')));
+      if(digest(content)!==parity.contentDigest||!output.releaseDigest&&revision.contentDigest&&digest(content)!==revision.contentDigest)continue;
+      const expected=createReleasePlan(content,await json(path.join(root,'render-spec.json')),await json(path.join(root,'approval-manifest.json')));
+      const plan=validate('ReleasePlan',await json(path.join(root,'release-plan.json')));
+      if(expected.releaseDigest!==parity.releaseDigest||digest(plan)!==digest(expected))continue;
+      if(output.voice?.profileId&&content.voice.profileId!==output.voice.profileId)continue;
+      const movie=path.join(root,'outputs/remotion/dist/render.mp4');
+      if((await stat(movie)).size!==output.byteSize||await sha256File(movie)!==output.digest)continue;
+      const boundMovie=parity.outputs.find(item=>item.path==='outputs/remotion/dist/render.mp4');
+      if(boundMovie&&(boundMovie.digest!==output.digest||boundMovie.byteSize!==output.byteSize))continue;
+      const details=await packageDetails(root);
+      if(details.voice&&output.voice&&(details.voice.engine!==output.voice.engine||details.voice.profileId!==output.voice.profileId))continue;
+      return candidate;
+    }catch{ /* Missing, stale or tampered candidates cannot establish package identity. */ }
+  }
+  throw new Error(`revision_package_identity_mismatch: ${revision.title} ${output.path}`);
 }
 
 async function saveRevision(projectDirectory: string, revision: RenderRevision): Promise<void> {
@@ -256,7 +310,7 @@ export async function organizeRevisions(projectDirectory: string) {
   }
   const all = await listRevisions(project);
   // The promoted package in release/ is current; without one, the newest accepted revision is current.
-  const newest = all.find((revision) => revision.source === 'release' || revision.outputs.some((output) => output.package === 'release'))
+  const newest = await verifiedReleaseOwner(project,all)
     ?? all.filter((revision) => revision.status !== 'rejected').at(-1);
   for (const revision of all) {
     const status = revision === newest ? 'current' : revision.status === 'rejected' ? 'rejected' : 'superseded';
@@ -524,6 +578,12 @@ export async function annotateCurrentRevision(projectDirectory: string, notes: s
 
 const voiceSlug = (voice: RevisionVoice) => `${voice.profileId}-${voice.engine}`;
 const ownsRelease = (revision: RenderRevision) => revision.source === 'release' || revision.outputs.some((output) => output.package === 'release');
+async function verifiedReleaseOwner(project:string,revisions:RenderRevision[]):Promise<RenderRevision|undefined>{
+  const candidates=revisions.filter(ownsRelease).sort((a,b)=>Number(b.status==='current')-Number(a.status==='current'));
+  for(const revision of candidates)for(const output of revision.outputs.filter(output=>output.role==='video'&&!output.visualRegeneration&&output.package==='release')){
+    try{if(await resolveRevisionPackage(project,revision,output)==='release')return revision;}catch{ /* An unavailable historical archive cannot claim the current package. */ }
+  }
+}
 const videoSummary = (revision: RenderRevision) => revision.outputs.filter((output) => output.role === 'video').map((output) => ({
   path: `renders/${revision.title}/${output.path}`, voice: output.voice, durationSeconds: output.durationSeconds, releaseDigest: output.releaseDigest, package: output.package }));
 
@@ -587,6 +647,7 @@ export async function promoteRevision(projectDirectory: string, title: string, v
   const videos = target.outputs.filter((output) => output.role === 'video' && !output.visualRegeneration && output.voice && output.package);
   const chosen = variant ? videos.find((output) => voiceSlug(output.voice!) === variant) : videos[0];
   if (!chosen) throw new Error(`unknown_revision_variant: ${variant ?? title}`);
+  chosen.package=await resolveRevisionPackage(project,target,chosen);
   const slug = voiceSlug(chosen.voice!);
   const release = path.join(project, 'release');
   if (chosen.package !== 'release') {
@@ -595,7 +656,7 @@ export async function promoteRevision(projectDirectory: string, title: string, v
     await assertMovable(release, project);
     await assertMovable(source, project);
     if (existsSync(release)) {
-      const owner = revisions.find(ownsRelease);
+      const owner = await verifiedReleaseOwner(project,revisions);
       const current = owner?.outputs.find((output) => output.package === 'release' && output.voice);
       // A variant promoted out of a multi-variant revision returns to that revision's staging folder; a single-package revision archives under its title.
       const archive = !owner ? path.join(project, 'qc', 'revisions', `release-before-${title}`)
@@ -609,7 +670,8 @@ export async function promoteRevision(projectDirectory: string, title: string, v
           ...(owner.title !== title && owner.status === 'current' ? { status: 'superseded' as const } : {}),
           outputs: owner.outputs.map((output) => (output.package === 'release' ? { ...output, package: moved } : output)) as RenderRevision['outputs'] };
         await saveRevision(project, archived);
-        if (owner.title === title) Object.assign(target, archived);
+        // The later status loop must use the archived metadata, not overwrite it with the old release alias.
+        Object.assign(owner, archived);
       }
     }
     await moveTree(source, release);
