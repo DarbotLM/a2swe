@@ -1,5 +1,5 @@
 import {Fragment, useCallback, useEffect, useState} from 'react';
-import {ArrowUpRight, Bot, CircleAlert, Film, FolderOpen, FolderPlus, Library, MessageSquare, Search, Send, Settings2, ShieldCheck, Sparkles, Square, Waves, Wrench, X} from 'lucide-react';
+import {ArrowUpRight, BookOpen, Bot, CircleAlert, Film, FolderOpen, FolderPlus, Library, MessageSquare, Search, Send, Settings2, ShieldCheck, Sparkles, Square, Waves, Wrench, X} from 'lucide-react';
 import {invoke} from '@tauri-apps/api/core';
 import {getCurrentWindow} from '@tauri-apps/api/window';
 import {bridgeRequest, focusMain, hideWidget, imageData, isNative, readSettings, saveSettings, showWidget} from './bridge';
@@ -9,6 +9,7 @@ import {ProjectLibrary} from './ProjectLibrary';
 import {selectedProjectAgent} from './agent-scope';
 import {NarrativeReview} from './NarrativeReview';
 import {NewProject} from './NewProject';
+import {Wiki} from './Wiki';
 import {MediaWorkspace, StudioWorkspace} from './MediaWorkspace';
 import type {AppSettings, LibraryItem, PermissionMode, Project, RuntimeStatus} from './types';
 
@@ -174,13 +175,14 @@ function Console() {
         </details>}
         {earlierFailure && !recovering && <button className="secondary-button" onClick={() => setActiveTab('chat')}>Continue with agent</button>}
       </section>}
-      <div className={`console-grid ${['studio', 'review', 'library','narrative'].includes(activeTab) ? 'review-expanded' : ''}`}><section className="chat-panel panel">
-        <nav className="panel-tabs">{[['chat', 'Agent chat', MessageSquare], ['studio', 'Studio', Film], ['review', 'Media review', Waves], ['narrative','Narrative review',Film], ['library', 'Library', Library], ['intake', 'Brand intake', FolderOpen], ['tools', 'Tools', Wrench]].map(([id, label, Icon]) =>
+      <div className={`console-grid ${['studio', 'review', 'library','narrative','wiki'].includes(activeTab) ? 'review-expanded' : ''}`}><section className="chat-panel panel">
+        <nav className="panel-tabs">{[['chat', 'Agent chat', MessageSquare], ['studio', 'Studio', Film], ['review', 'Media review', Waves], ['narrative','Narrative review',Film], ['library', 'Library', Library], ['wiki', 'Wiki', BookOpen], ['intake', 'Brand intake', FolderOpen], ['tools', 'Tools', Wrench]].map(([id, label, Icon]) =>
           <button key={String(id)} className={activeTab === id ? 'active' : ''} onClick={() => setActiveTab(String(id))}>{typeof Icon !== 'string' && <Icon size={15}/>} {String(label)}</button>)}</nav>
         <StudioWorkspace key={`studio-${selectedProject}`} active={activeTab === 'studio'} projectId={selectedProject} onActivate={activateStudio} reportError={agent.reportError}/>
         <MediaWorkspace key={`media-${selectedProject}`} active={activeTab === 'review'} projectId={selectedProject} onActivate={activateReview} reportError={agent.reportError}/>
         {activeTab === 'chat' && <Conversation key={selectedProject} agent={scopedAgent} disabled={selectedProject !== agent.activeProjectId}/>}
         {activeTab==='narrative'&&<NarrativeReview key={selectedProject} projectId={selectedProject}/>}
+        {activeTab==='wiki'&&<Wiki/>}
         {activeTab === 'library' && <ProjectLibrary key={selectedProject} projectId={selectedProject}>
           <form className="library-search" onSubmit={event => { event.preventDefault(); void action(async () => {
             const result = await bridgeRequest<{items?: LibraryItem[]; results?: LibraryItem[]}>('knowledge.search', {query: search, limit: 30});
@@ -226,7 +228,7 @@ function Console() {
           <p>Run tool executes the selected local operation as your OS user. Review write and render arguments before running.</p>
           <button className="primary-button" disabled={!toolName || busy || !isNative}>Run tool</button>{toolOutput !== undefined && <pre>{JSON.stringify(toolOutput, null, 2)}</pre>}
         </form>}
-      </section><aside className="activity-panel panel" hidden={['studio', 'review', 'library','narrative'].includes(activeTab)}><div className="activity-header"><Wrench size={15}/><h2>Tool activity</h2></div><Requests agent={scopedAgent}/>{scopedAgent.activities.map(activity =>
+      </section><aside className="activity-panel panel" hidden={['studio', 'review', 'library','narrative','wiki'].includes(activeTab)}><div className="activity-header"><Wrench size={15}/><h2>Tool activity</h2></div><Requests agent={scopedAgent}/>{scopedAgent.activities.map(activity =>
         <div key={activity.id} className="activity-item"><strong>{activity.name}</strong><span>{activity.status}</span>{activity.details && <details><summary>Details</summary><pre>{activity.details}</pre></details>}</div>)}</aside></div>
     </main></div>
     {newProjectOpen && <NewProject library={library} profiles={profiles} selected={projectContext} busyAgent={agent.state === 'running' || agent.generation?.state === 'running'}
