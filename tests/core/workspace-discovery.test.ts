@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, writeFile, readFile, rename, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, realpath, rename, rm } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -109,7 +109,7 @@ test(
         { windowsHide: true, encoding: 'utf8', timeout: 30000, env: { ...process.env, LOCALAPPDATA: local } }
       );
       assert.equal(result.status, 0, result.stdout + result.stderr);
-      assert.equal(JSON.parse(await readFile(path.join(local, 'a2swe', 'workspace.json'), 'utf8')).workspace, source);
+      assert.equal(await realpath(JSON.parse(await readFile(path.join(local, 'a2swe', 'workspace.json'), 'utf8')).workspace), await realpath(source));
       assert.doesNotMatch(result.stdout, /Stopping PID|Installing|== Launch ==|Temporary npm and Cargo downloads/);
     } finally {
       await rm(temporary, { recursive: true, force: true });

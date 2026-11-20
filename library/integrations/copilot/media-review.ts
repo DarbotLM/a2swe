@@ -869,10 +869,11 @@ export class MediaReviewService {
   private async nativeRunForFile(projectId:string|undefined,file:string) {
     const id=projectId??projectIdFromPath(this.workspace,file);
     if(!id)return undefined;
-    const relative=path.relative(path.join(this.workspace,'projects',id),file).replaceAll('\\','/');
+    const physicalWorkspace=await realpath(this.workspace),physicalFile=await realpath(file);
+    const relative=path.relative(path.join(physicalWorkspace,'projects',id),physicalFile).replaceAll('\\','/');
     if(!/^qc\/native-production\//.test(relative))return undefined;
     const {readNativeProductionRuns}=await import('./native-production-library.ts');
-    return (await readNativeProductionRuns(this.workspace,id)).find(run=>run.files.some(artifact=>artifact.absolute===file))??null;
+    return (await readNativeProductionRuns(this.workspace,id)).find(run=>run.files.some(artifact=>!path.relative(artifact.absolute,physicalFile)))??null;
   }
 
   private async parseSubtitleFile(file: string): Promise<ReviewSubtitleCue[]> {
