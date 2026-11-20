@@ -74,8 +74,8 @@ wiki and studio state behave the same as in the native UI.
 
 ```powershell
 $env:A2SWE_ACP_TOKEN = '<at least 16 characters>'
-node library/integrations/copilot/acp-server.ts --workspace C:\path\to\a2swe --port 8765
-node library/integrations/copilot/acp-client.ts --url http://127.0.0.1:8765/acp --token $env:A2SWE_ACP_TOKEN --smoke
+node library/integrations/copilot/acp-server.ts --workspace C:\path\to\a2swe --port 8766
+node library/integrations/copilot/acp-client.ts --url http://127.0.0.1:8766/acp --token $env:A2SWE_ACP_TOKEN --smoke
 ```
 
 The server prints its URL and token as JSON; it generates a random token when

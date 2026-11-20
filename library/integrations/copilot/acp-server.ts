@@ -174,9 +174,13 @@ export class AcpHttpServer {
         else response.end();
       });
     });
+    const port = this.options.port ?? 0;
     await new Promise<void>((resolve, reject) => {
-      server.once('error', reject);
-      server.listen(this.options.port ?? 0, host, () => resolve());
+      server.once('error', (error: NodeJS.ErrnoException) => {
+        if (error.code !== 'EADDRINUSE') { reject(error); return; }
+        reject(Object.assign(new Error(`acp_port_in_use: ${host}:${port} is already in use (gen-audio-mcp defaults to ${GEN_AUDIO_MCP_PORT}). Stop that listener or pass --port <free port>.`), { code: 'EADDRINUSE' }));
+      });
+      server.listen(port, host, () => resolve());
     });
     const address = server.address();
     if (!address || typeof address === 'string') throw new Error('acp_listen_failed');
@@ -499,13 +503,17 @@ export async function startAcpServer(options: AcpServerOptions): Promise<AcpServ
   return new AcpHttpServer(options).listen();
 }
 
+/** Default ACP port. gen-audio-mcp owns 8765 on the same machine. */
+export const DEFAULT_ACP_PORT = 8766;
+export const GEN_AUDIO_MCP_PORT = 8765;
+
 async function main() {
   const { values } = parseArgs({ options: {
     workspace: { type: 'string' }, host: { type: 'string' }, port: { type: 'string' },
     'allow-remote': { type: 'boolean' }, help: { type: 'boolean' }
   } });
   if (values.help) {
-    process.stderr.write('a2swe ACP server (streamable HTTP + SSE): --workspace PATH [--host 127.0.0.1] [--port 8765] [--allow-remote]\nToken: A2SWE_ACP_TOKEN or a random token printed on stdout.\n');
+    process.stderr.write('a2swe ACP server (streamable HTTP + SSE): --workspace PATH [--host 127.0.0.1] [--port 8766] [--allow-remote]\nToken: A2SWE_ACP_TOKEN or a random token printed on stdout.\n');
     return;
   }
   const workspace = path.resolve(values.workspace ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..'));
@@ -515,11 +523,22 @@ async function main() {
   const token = process.env.A2SWE_ACP_TOKEN?.trim() || randomBytes(24).toString('base64url');
   const { readFile } = await import('node:fs/promises');
   const version = (JSON.parse(await readFile(path.join(workspace, 'package.json'), 'utf8')) as { version?: string }).version;
-  const server = await startAcpServer({
-    bridge: { handle: (envelope) => bridge.handle(envelope), onEvent: desktop.onBridgeEvent, shutdown: () => bridge.shutdown() },
-    token, host: values.host ?? '127.0.0.1', port: values.port ? Number(values.port) : 8765,
-    allowRemote: values['allow-remote'] === true, version
-  });
+  const explicitPort = values.port !== undefined;
+  const port = explicitPort ? Number(values.port) : DEFAULT_ACP_PORT;
+  if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error(`--port must be 0-65535, got ${values.port}`);
+  const options = {
+    bridge: { handle: (envelope: Parameters<AcpBridge['handle']>[0]) => bridge.handle(envelope), onEvent: desktop.onBridgeEvent, shutdown: () => bridge.shutdown() },
+    token, host: values.host ?? '127.0.0.1', port, allowRemote: values['allow-remote'] === true, version
+  };
+  let server: Awaited<ReturnType<typeof startAcpServer>>;
+  try {
+    server = await startAcpServer(options);
+  } catch (error) {
+    // An explicit --port is a contract; only the default may move. The printed url is the source of truth.
+    if (explicitPort || (error as NodeJS.ErrnoException).code !== 'EADDRINUSE') throw error;
+    process.stderr.write(`${(error as Error).message} Falling back to an OS-assigned port.\n`);
+    server = await startAcpServer({ ...options, port: 0 });
+  }
   process.stdout.write(`${JSON.stringify({ url: server.url, token, workspace })}\n`);
   const close = async () => { await server.close(); await bridge.shutdown(); };
   process.on('SIGINT', () => { void close().finally(() => process.exit(130)); });

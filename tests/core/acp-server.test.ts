@@ -2,13 +2,28 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
-import { BRIDGE_METHODS, startAcpServer } from '../../library/integrations/copilot/acp-server.ts';
+import { BRIDGE_METHODS, DEFAULT_ACP_PORT, GEN_AUDIO_MCP_PORT, startAcpServer } from '../../library/integrations/copilot/acp-server.ts';
 import type { AcpBridge, JsonRpcMessage } from '../../library/integrations/copilot/acp-server.ts';
 import { AcpHttpClient } from '../../library/integrations/copilot/acp-client.ts';
 
 type JsonObject = Record<string, unknown>;
 const workspace = path.resolve(import.meta.dirname, '..', '..');
 const TOKEN = 'test-token-0123456789abcdef';
+
+test('ACP server names a port conflict instead of a bare EADDRINUSE', async () => {
+  const idle: AcpBridge = { handle: async () => ({}), shutdown: async () => {} } as unknown as AcpBridge;
+  const first = await startAcpServer({ bridge: idle, token: TOKEN, port: 0, version: '9.9.9' });
+  try {
+    const port = Number(new URL(first.url).port);
+    await assert.rejects(startAcpServer({ bridge: idle, token: TOKEN, port, version: '9.9.9' }),
+      (error: NodeJS.ErrnoException) => error.code === 'EADDRINUSE' && /acp_port_in_use: 127\.0\.0\.1:\d+ is already in use/.test(error.message));
+  } finally { await first.close(); }
+});
+
+test('ACP default port does not collide with gen-audio-mcp', () => {
+  assert.equal(DEFAULT_ACP_PORT, 8766);
+  assert.notEqual(DEFAULT_ACP_PORT, GEN_AUDIO_MCP_PORT);
+});
 
 /** A scripted desktop bridge: one Copilot-like turn with a delta stream, a tool call and a permission prompt. */
 class FakeBridge implements AcpBridge {

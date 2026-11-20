@@ -116,7 +116,7 @@ function unwrap(message: JsonRpcMessage): unknown {
 /** `--smoke`: initialize, then read status, tools, projects and wikis through `_a2swe/bridge`. */
 async function main() {
   const { values } = parseArgs({ options: { url: { type: 'string' }, token: { type: 'string' }, smoke: { type: 'boolean' } } });
-  const url = values.url ?? 'http://127.0.0.1:8765/acp';
+  const url = values.url ?? 'http://127.0.0.1:8766/acp';
   const token = values.token ?? process.env.A2SWE_ACP_TOKEN;
   if (!token) throw new Error('pass --token or set A2SWE_ACP_TOKEN');
   const client = new AcpHttpClient(url, token);
