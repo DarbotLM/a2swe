@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 const root = process.cwd();
 let python = process.env.A2SWE_PYTHON;
 if (python && !isAbsolute(python)) {
-  throw new Error('A2SWE_MP4_AUDIO_FAILED: A2SWE_PYTHON must be an absolute Python 3.15 interpreter path');
+  throw new Error('A2SWE_MP4_AUDIO_FAILED: A2SWE_PYTHON must be an absolute Python 3.14+ interpreter path');
 }
 if (!python) {
   for (let dir = root; ; dir = dirname(dir)) {
@@ -17,10 +17,10 @@ if (!python) {
 if (!python || !existsSync(python)) {
   throw new Error('A2SWE_MP4_AUDIO_FAILED: provision the Python 3.15 renderer with toolbox.ps1 -Step RenderDeps, or set absolute A2SWE_PYTHON');
 }
-const version = spawnSync(python, ['-c', 'import sys; print(sys.version.split()[0]); sys.exit(sys.version_info[:2] != (3, 15))'], { cwd: root, encoding: 'utf8', windowsHide: true });
+const version = spawnSync(python, ['-c', 'import sys; print(sys.version.split()[0]); sys.exit(sys.version_info[:2] < (3, 14))'], { cwd: root, encoding: 'utf8', windowsHide: true });
 if (version.error) throw new Error(`A2SWE_MP4_AUDIO_FAILED: Python version check failed: ${version.error.message}`);
 if (version.status !== 0) {
-  throw new Error(`A2SWE_MP4_AUDIO_FAILED: Python 3.15 required; got ${version.stdout.trim() || version.stderr.trim() || 'unknown'}`);
+  throw new Error(`A2SWE_MP4_AUDIO_FAILED: Python 3.14 or later required; got ${version.stdout.trim() || version.stderr.trim() || 'unknown'}`);
 }
 const result = spawnSync(python, [resolve(root, 'scripts/synthesize-audio.py'), 'speech/narration-manifest.json'], {
   cwd: root,

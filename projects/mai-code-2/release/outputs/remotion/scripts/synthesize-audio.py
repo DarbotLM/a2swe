@@ -15,7 +15,7 @@ from urllib.parse import unquote, urldefrag, urlparse
 
 from speech_runtime import configure_native_libraries, fork_provenance
 
-REQUIRED_PYTHON = (3, 15)
+MIN_PYTHON = (3, 14)
 KOKORO_REPO = 'hexgrad/Kokoro-82M'
 OFFLINE_ENV = {
     'HF_HUB_OFFLINE': '1',
@@ -50,9 +50,9 @@ def write_json_atomic(path: Path, value: object) -> None:
         temporary.unlink(missing_ok=True)
 
 
-def require_python315() -> None:
-    if sys.version_info[:2] != REQUIRED_PYTHON:
-        fail(f'Python {REQUIRED_PYTHON[0]}.{REQUIRED_PYTHON[1]} is required; got {sys.version.split()[0]}')
+def require_supported_python() -> None:
+    if sys.version_info[:2] < MIN_PYTHON:
+        fail(f'Python {MIN_PYTHON[0]}.{MIN_PYTHON[1]} or later is required; got {sys.version.split()[0]}')
 
 
 def require_file_env(name: str, suffixes: tuple[str, ...] = ()) -> Path:
@@ -534,7 +534,7 @@ def probe_duration(path: Path) -> float:
 
 
 def main() -> None:
-    require_python315()
+    require_supported_python()
     configure_native_libraries()
     np, _, _ = import_audio_deps()
     root = Path(__file__).resolve().parents[1]
