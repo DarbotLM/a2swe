@@ -54,6 +54,12 @@ speech stack. It does not make narration/model-dependent gates pass. The toolbox
 does not provide a replacement for the normalized ONNX export or your account
 credentials.
 
+`scripts/build-native-webview.ps1` accepts an optional `-Registry` HTTPS base
+URL ending in `/` for an explicit npm mirror. It still checks the locked SHA-512
+for every archive, so changing the download host cannot substitute package bytes.
+The mirror must contain every pinned package version. Omitting this option uses
+the lockfile's original URLs.
+
 For a source-only Node setup, install the locked packages using the public
 registry. Keep both the desktop and integration `.npmrc` files: they preserve
 the official integrity-pinned lockfile tarball URLs when your global npm

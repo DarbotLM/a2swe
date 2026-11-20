@@ -1,0 +1,1055 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-11-20",
+  "repository": "DarbotLM/a2swe",
+  "baseline": "93b7d47e9fe36166f9d8f78762cfa01111b2dd43",
+  "concurrentMainPreserved": "b8ee171",
+  "evidenceState": "Modified checkout based on 56185da1e557c842325767922febf3d30de3c817; lockfile hashes identify the assessed package state.",
+  "branchOrder": [
+    {
+      "branch": "origin/archive/local-node-2026-11-04/heads/main",
+      "head": "f877a5f315d41688c1cb9ce21a9c69c3836e6d98",
+      "lastWorkDate": "2026-10-06T11:40:38-07:00",
+      "lastWorkUnix": 1791312038,
+      "uniqueCommits": "1",
+      "includedInConsolidatedHistory": true
+    },
+    {
+      "branch": "origin/private-main",
+      "head": "f74b360388e9bdffd3b8a15dcafeeec2d43f9618",
+      "lastWorkDate": "2026-10-16T23:00:46-07:00",
+      "lastWorkUnix": 1792216846,
+      "uniqueCommits": "1",
+      "includedInConsolidatedHistory": true
+    },
+    {
+      "branch": "origin/codex/reference-regeneration",
+      "head": "b860192eed89d7a70d2ef67a3e96ec246e46f277",
+      "lastWorkDate": "2026-10-24T17:18:06-07:00",
+      "lastWorkUnix": 1792887486,
+      "uniqueCommits": "1",
+      "includedInConsolidatedHistory": true
+    },
+    {
+      "branch": "origin/feat/a2swe-run-governance-and-review-status",
+      "head": "21a2d48322d78c54b84a313c78d0fe53e637f88a",
+      "lastWorkDate": "2026-11-07T20:46:12-08:00",
+      "lastWorkUnix": 1794113172,
+      "uniqueCommits": "1",
+      "includedInConsolidatedHistory": true
+    },
+    {
+      "branch": "origin/a2swe/darbot-dev-integration-20261119",
+      "head": "686fd3f4fd634065b1c28b4a0ef470446fbd67bb",
+      "lastWorkDate": "2026-11-19T22:52:15-08:00",
+      "lastWorkUnix": 1795157535,
+      "uniqueCommits": "6",
+      "includedInConsolidatedHistory": true
+    }
+  ],
+  "customerHistory": {
+    "portfolio": "https://github.com/swe-swarm/library",
+    "method": "Compare every mapped path/blob version reachable from each original branch against the published per-customer history branches, processing branches in order of their last substantive commit before migration metadata. Check destination remote history refs against verified extraction SHAs.",
+    "results": [
+      {
+        "branch": "origin/archive/local-node-2026-11-04/heads/main",
+        "lastWorkDate": "2026-10-06T11:40:38-07:00",
+        "customerPathBlobVersions": {
+          "customer-d": 130,
+          "customer-d-context": 101
+        },
+        "missingVersions": 0,
+        "verified": true
+      },
+      {
+        "branch": "origin/private-main",
+        "lastWorkDate": "2026-10-16T23:00:46-07:00",
+        "customerPathBlobVersions": {
+          "customer-a": 515,
+          "customer-b": 513,
+          "customer-c": 505,
+          "customer-d": 747,
+          "customer-e": 520,
+          "customer-f": 536,
+          "customer-g": 528,
+          "customer-h": 543,
+          "customer-i": 482,
+          "customer-j": 488,
+          "library": 9,
+          "customer-d-context": 119
+        },
+        "missingVersions": 0,
+        "verified": true
+      },
+      {
+        "branch": "origin/codex/reference-regeneration",
+        "lastWorkDate": "2026-10-24T17:18:06-07:00",
+        "customerPathBlobVersions": {
+          "customer-d": 130,
+          "customer-d-context": 128
+        },
+        "missingVersions": 0,
+        "verified": true
+      },
+      {
+        "branch": "origin/feat/a2swe-run-governance-and-review-status",
+        "lastWorkDate": "2026-11-07T20:46:12-08:00",
+        "customerPathBlobVersions": {
+          "customer-d": 130,
+          "customer-d-context": 123
+        },
+        "missingVersions": 0,
+        "verified": true
+      },
+      {
+        "branch": "origin/a2swe/darbot-dev-integration-20261119",
+        "lastWorkDate": "2026-11-19T22:52:15-08:00",
+        "customerPathBlobVersions": {
+          "customer-a": 515,
+          "customer-b": 513,
+          "customer-c": 505,
+          "customer-d": 747,
+          "customer-e": 520,
+          "customer-f": 536,
+          "customer-g": 528,
+          "customer-h": 543,
+          "customer-i": 482,
+          "customer-j": 488,
+          "library": 9,
+          "customer-d-context": 131
+        },
+        "missingVersions": 0,
+        "verified": true
+      }
+    ],
+    "missingVersions": 0,
+    "originalBackup": "(local backup path removed)",
+    "githubServerPurge": "The prior migration left GitHub-managed PR #1 references for a GitHub Support follow-up; branch reconciliation does not purge server-managed references."
+  },
+  "npmDependencies": [
+    {
+      "package": "@napi-rs/canvas",
+      "manifest": "package.json",
+      "selected": "1.0.9",
+      "latestStableObserved": "1.1.1",
+      "source": "https://registry.npmjs.org/@napi-rs/canvas"
+    },
+    {
+      "package": "ajv",
+      "manifest": "package.json",
+      "selected": "8.20.0",
+      "latestStableObserved": "8.20.0",
+      "source": "https://registry.npmjs.org/ajv"
+    },
+    {
+      "package": "ipaddr.js",
+      "manifest": "package.json",
+      "selected": "2.5.0",
+      "latestStableObserved": "2.5.0",
+      "source": "https://registry.npmjs.org/ipaddr.js"
+    },
+    {
+      "package": "jpeg-js",
+      "manifest": "package.json",
+      "selected": "0.4.4",
+      "latestStableObserved": "0.4.4",
+      "source": "https://registry.npmjs.org/jpeg-js"
+    },
+    {
+      "package": "lucide-static",
+      "manifest": "package.json",
+      "selected": "1.77.0",
+      "latestStableObserved": "1.77.0",
+      "source": "https://registry.npmjs.org/lucide-static"
+    },
+    {
+      "package": "pngjs",
+      "manifest": "package.json",
+      "selected": "7.0.0",
+      "latestStableObserved": "7.0.0",
+      "source": "https://registry.npmjs.org/pngjs"
+    },
+    {
+      "package": "sharp",
+      "manifest": "package.json",
+      "selected": "0.35.5",
+      "latestStableObserved": "0.35.5",
+      "source": "https://registry.npmjs.org/sharp"
+    },
+    {
+      "package": "yaml",
+      "manifest": "package.json",
+      "selected": "2.9.1",
+      "latestStableObserved": "2.9.1",
+      "source": "https://registry.npmjs.org/yaml"
+    },
+    {
+      "package": "@types/node",
+      "manifest": "package.json",
+      "selected": "26.6.6",
+      "latestStableObserved": "26.6.6",
+      "source": "https://registry.npmjs.org/@types/node"
+    },
+    {
+      "package": "@types/pngjs",
+      "manifest": "package.json",
+      "selected": "6.0.5",
+      "latestStableObserved": "6.0.5",
+      "source": "https://registry.npmjs.org/@types/pngjs"
+    },
+    {
+      "package": "json-schema-to-typescript",
+      "manifest": "package.json",
+      "selected": "16.0.0",
+      "latestStableObserved": "16.0.0",
+      "source": "https://registry.npmjs.org/json-schema-to-typescript"
+    },
+    {
+      "package": "typescript",
+      "manifest": "package.json",
+      "selected": "7.0.2",
+      "latestStableObserved": "7.0.2",
+      "source": "https://registry.npmjs.org/typescript"
+    },
+    {
+      "package": "typescript",
+      "manifest": "apps/desktop/package.json",
+      "selected": "^7.0.2",
+      "latestStableObserved": "7.0.2",
+      "source": "https://registry.npmjs.org/typescript"
+    },
+    {
+      "package": "typescript",
+      "manifest": "docs/package.json",
+      "selected": "7.0.2",
+      "latestStableObserved": "7.0.2",
+      "source": "https://registry.npmjs.org/typescript"
+    },
+    {
+      "package": "typescript",
+      "manifest": "template/package.json",
+      "selected": "7.0.2",
+      "latestStableObserved": "7.0.2",
+      "source": "https://registry.npmjs.org/typescript"
+    },
+    {
+      "package": "@tauri-apps/api",
+      "manifest": "apps/desktop/package.json",
+      "selected": "^2.12.5",
+      "latestStableObserved": "2.12.5",
+      "source": "https://registry.npmjs.org/@tauri-apps/api"
+    },
+    {
+      "package": "lucide-react",
+      "manifest": "apps/desktop/package.json",
+      "selected": "^1.77.0",
+      "latestStableObserved": "1.77.0",
+      "source": "https://registry.npmjs.org/lucide-react"
+    },
+    {
+      "package": "react",
+      "manifest": "apps/desktop/package.json",
+      "selected": "^19.3.1",
+      "latestStableObserved": "19.3.1",
+      "source": "https://registry.npmjs.org/react"
+    },
+    {
+      "package": "react",
+      "manifest": "docs/package.json",
+      "selected": "19.3.1",
+      "latestStableObserved": "19.3.1",
+      "source": "https://registry.npmjs.org/react"
+    },
+    {
+      "package": "react",
+      "manifest": "template/package.json",
+      "selected": "19.3.1",
+      "latestStableObserved": "19.3.1",
+      "source": "https://registry.npmjs.org/react"
+    },
+    {
+      "package": "react-dom",
+      "manifest": "apps/desktop/package.json",
+      "selected": "^19.3.1",
+      "latestStableObserved": "19.3.1",
+      "source": "https://registry.npmjs.org/react-dom"
+    },
+    {
+      "package": "react-dom",
+      "manifest": "docs/package.json",
+      "selected": "19.3.1",
+      "latestStableObserved": "19.3.1",
+      "source": "https://registry.npmjs.org/react-dom"
+    },
+    {
+      "package": "react-dom",
+      "manifest": "template/package.json",
+      "selected": "19.3.1",
+      "latestStableObserved": "19.3.1",
+      "source": "https://registry.npmjs.org/react-dom"
+    },
+    {
+      "package": "@tauri-apps/cli",
+      "manifest": "apps/desktop/package.json",
+      "selected": "^2.12.6",
+      "latestStableObserved": "2.12.6",
+      "source": "https://registry.npmjs.org/@tauri-apps/cli"
+    },
+    {
+      "package": "@types/react",
+      "manifest": "apps/desktop/package.json",
+      "selected": "^19.3.0",
+      "latestStableObserved": "19.3.0",
+      "source": "https://registry.npmjs.org/@types/react"
+    },
+    {
+      "package": "@types/react",
+      "manifest": "template/package.json",
+      "selected": "19.3.0",
+      "latestStableObserved": "19.3.0",
+      "source": "https://registry.npmjs.org/@types/react"
+    },
+    {
+      "package": "@types/react-dom",
+      "manifest": "apps/desktop/package.json",
+      "selected": "^19.3.0",
+      "latestStableObserved": "19.3.0",
+      "source": "https://registry.npmjs.org/@types/react-dom"
+    },
+    {
+      "package": "@types/react-dom",
+      "manifest": "template/package.json",
+      "selected": "19.3.0",
+      "latestStableObserved": "19.3.0",
+      "source": "https://registry.npmjs.org/@types/react-dom"
+    },
+    {
+      "package": "@vitejs/plugin-react",
+      "manifest": "apps/desktop/package.json",
+      "selected": "^6.3.0",
+      "latestStableObserved": "6.3.0",
+      "source": "https://registry.npmjs.org/@vitejs/plugin-react"
+    },
+    {
+      "package": "vite",
+      "manifest": "apps/desktop/package.json",
+      "selected": "^8.3.8",
+      "latestStableObserved": "8.3.8",
+      "source": "https://registry.npmjs.org/vite"
+    },
+    {
+      "package": "@docusaurus/core",
+      "manifest": "docs/package.json",
+      "selected": "3.10.2",
+      "latestStableObserved": "3.10.2",
+      "source": "https://registry.npmjs.org/@docusaurus/core"
+    },
+    {
+      "package": "@docusaurus/preset-classic",
+      "manifest": "docs/package.json",
+      "selected": "3.10.2",
+      "latestStableObserved": "3.10.2",
+      "source": "https://registry.npmjs.org/@docusaurus/preset-classic"
+    },
+    {
+      "package": "@docusaurus/theme-mermaid",
+      "manifest": "docs/package.json",
+      "selected": "3.10.2",
+      "latestStableObserved": "3.10.2",
+      "source": "https://registry.npmjs.org/@docusaurus/theme-mermaid"
+    },
+    {
+      "package": "@mdx-js/react",
+      "manifest": "docs/package.json",
+      "selected": "3.1.1",
+      "latestStableObserved": "3.1.1",
+      "source": "https://registry.npmjs.org/@mdx-js/react"
+    },
+    {
+      "package": "@mermaid-js/layout-elk",
+      "manifest": "docs/package.json",
+      "selected": "0.1.9",
+      "latestStableObserved": "1.0.2",
+      "source": "https://registry.npmjs.org/@mermaid-js/layout-elk"
+    },
+    {
+      "package": "clsx",
+      "manifest": "docs/package.json",
+      "selected": "2.1.1",
+      "latestStableObserved": "2.1.1",
+      "source": "https://registry.npmjs.org/clsx"
+    },
+    {
+      "package": "prism-react-renderer",
+      "manifest": "docs/package.json",
+      "selected": "2.4.1",
+      "latestStableObserved": "2.4.1",
+      "source": "https://registry.npmjs.org/prism-react-renderer"
+    },
+    {
+      "package": "@docusaurus/module-type-aliases",
+      "manifest": "docs/package.json",
+      "selected": "3.10.2",
+      "latestStableObserved": "3.10.2",
+      "source": "https://registry.npmjs.org/@docusaurus/module-type-aliases"
+    },
+    {
+      "package": "@docusaurus/tsconfig",
+      "manifest": "docs/package.json",
+      "selected": "3.10.2",
+      "latestStableObserved": "3.10.2",
+      "source": "https://registry.npmjs.org/@docusaurus/tsconfig"
+    },
+    {
+      "package": "@docusaurus/types",
+      "manifest": "docs/package.json",
+      "selected": "3.10.2",
+      "latestStableObserved": "3.10.2",
+      "source": "https://registry.npmjs.org/@docusaurus/types"
+    },
+    {
+      "package": "@microsoft/copilot-sdk",
+      "manifest": "library/integrations/copilot/package.json",
+      "selected": "2.0.1",
+      "latestStableObserved": "2.0.1",
+      "source": "https://registry.npmjs.org/@microsoft/copilot-sdk"
+    },
+    {
+      "package": "@modelcontextprotocol/sdk",
+      "manifest": "library/integrations/copilot/package.json",
+      "selected": "^1.32.2",
+      "latestStableObserved": "1.32.2",
+      "source": "https://registry.npmjs.org/@modelcontextprotocol/sdk"
+    },
+    {
+      "package": "zod",
+      "manifest": "library/integrations/copilot/package.json",
+      "selected": "^4.6.7",
+      "latestStableObserved": "4.6.7",
+      "source": "https://registry.npmjs.org/zod"
+    },
+    {
+      "package": "@excalidraw/excalidraw",
+      "manifest": "template/package.json",
+      "selected": "0.18.1",
+      "latestStableObserved": "0.18.1",
+      "source": "https://registry.npmjs.org/@excalidraw/excalidraw"
+    },
+    {
+      "package": "@marp-team/marp-core",
+      "manifest": "template/package.json",
+      "selected": "5.0.2",
+      "latestStableObserved": "5.0.2",
+      "source": "https://registry.npmjs.org/@marp-team/marp-core"
+    },
+    {
+      "package": "@remotion/cli",
+      "manifest": "template/package.json",
+      "selected": "4.0.545",
+      "latestStableObserved": "4.0.545",
+      "source": "https://registry.npmjs.org/@remotion/cli"
+    },
+    {
+      "package": "@remotion/media",
+      "manifest": "template/package.json",
+      "selected": "4.0.545",
+      "latestStableObserved": "4.0.545",
+      "source": "https://registry.npmjs.org/@remotion/media"
+    },
+    {
+      "package": "mermaid",
+      "manifest": "template/package.json",
+      "selected": "12.3.0",
+      "latestStableObserved": "12.3.0",
+      "source": "https://registry.npmjs.org/mermaid"
+    },
+    {
+      "package": "remotion",
+      "manifest": "template/package.json",
+      "selected": "4.0.545",
+      "latestStableObserved": "4.0.545",
+      "source": "https://registry.npmjs.org/remotion"
+    }
+  ],
+  "pythonDependencies": {
+    "edge-tts": {
+      "locked": "7.3.1",
+      "latest": "7.3.1",
+      "requiresPython": ">=3.7",
+      "source": "https://pypi.org/project/edge-tts/"
+    },
+    "en-core-web-sm": {
+      "locked": "3.8.0",
+      "error": "HTTP Error 404: Not Found"
+    },
+    "kokoro": {
+      "locked": "0.9.4",
+      "latest": "0.9.4",
+      "requiresPython": "<3.13,>=3.10",
+      "source": "https://pypi.org/project/kokoro/"
+    },
+    "kokoro-onnx": {
+      "locked": "0.6.1",
+      "latest": "0.6.1",
+      "requiresPython": "<3.14,>=3.10",
+      "source": "https://pypi.org/project/kokoro-onnx/"
+    },
+    "misaki": {
+      "locked": "0.9.4+py315.1",
+      "latest": "0.9.4",
+      "requiresPython": "<3.13,>=3.8",
+      "source": "https://pypi.org/project/misaki/"
+    },
+    "numpy": {
+      "locked": "2.5.5",
+      "latest": "2.5.5",
+      "requiresPython": ">=3.12",
+      "source": "https://pypi.org/project/numpy/"
+    },
+    "onnxruntime": {
+      "locked": "1.32.0",
+      "latest": "1.32.0",
+      "requiresPython": ">=3.11",
+      "source": "https://pypi.org/project/onnxruntime/"
+    },
+    "pillow": {
+      "locked": "13.0.0",
+      "latest": "13.0.0",
+      "requiresPython": ">=3.11",
+      "source": "https://pypi.org/project/pillow/"
+    },
+    "piper-tts": {
+      "locked": "1.8.0",
+      "latest": "1.8.0",
+      "requiresPython": ">=3.9",
+      "source": "https://pypi.org/project/piper-tts/"
+    },
+    "pycparser": {
+      "locked": "3.12",
+      "latest": "3.12",
+      "requiresPython": ">=3.11",
+      "source": "https://pypi.org/project/pycparser/"
+    },
+    "scipy": {
+      "locked": "1.18.1",
+      "latest": "1.18.1",
+      "requiresPython": ">=3.12",
+      "source": "https://pypi.org/project/scipy/"
+    },
+    "soundfile": {
+      "locked": "0.14.0",
+      "latest": "0.14.0",
+      "requiresPython": ">=3.10",
+      "source": "https://pypi.org/project/soundfile/"
+    },
+    "spacy": {
+      "locked": "3.8.18",
+      "latest": "3.8.18",
+      "requiresPython": "<3.16,>=3.10",
+      "source": "https://pypi.org/project/spacy/"
+    },
+    "torch": {
+      "locked": "2.15.0",
+      "latest": "2.15.0",
+      "requiresPython": ">=3.11",
+      "source": "https://pypi.org/project/torch/"
+    }
+  },
+  "actions": {
+    "actions/checkout": {
+      "version": "v7.0.1",
+      "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "url": "https://github.com/actions/checkout/releases/tag/v7.0.1"
+    },
+    "actions/setup-node": {
+      "version": "v7.1.0",
+      "sha": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+      "url": "https://github.com/actions/setup-node/releases/tag/v7.1.0"
+    },
+    "actions/setup-dotnet": {
+      "version": "v6.1.0",
+      "sha": "0f4a354dd5547a28c70b7853dbd95d5b67886e73",
+      "url": "https://github.com/actions/setup-dotnet/releases/tag/v6.1.0"
+    },
+    "actions/upload-artifact": {
+      "version": "v7.0.2",
+      "sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "url": "https://github.com/actions/upload-artifact/releases/tag/v7.0.2"
+    },
+    "actions/github-script": {
+      "version": "v9.0.0",
+      "sha": "3a2844b7e9c422d3c10d287c895573f7108da1b3",
+      "url": "https://github.com/actions/github-script/releases/tag/v9.0.0"
+    },
+    "actions/configure-pages": {
+      "version": "v6.0.0",
+      "sha": "45bfe0192ca1faeb007ade9deae92b16b8254a0d",
+      "url": "https://github.com/actions/configure-pages/releases/tag/v6.0.0"
+    },
+    "actions/upload-pages-artifact": {
+      "version": "v5.0.0",
+      "sha": "fc324d3547104276b827a68afc52ff2a11cc49c9",
+      "url": "https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.0"
+    },
+    "actions/deploy-pages": {
+      "version": "v5.0.1",
+      "sha": "368f82528645a54fb793d4d04e342629a3f51346",
+      "url": "https://github.com/actions/deploy-pages/releases/tag/v5.0.1"
+    }
+  },
+  "lockfiles": [
+    {
+      "path": "package-lock.json",
+      "sha256": "6d4685adcc548d6642146b1e215cbaba43e866b8094a8ab24be2983af1cccb49"
+    },
+    {
+      "path": "apps/desktop/package-lock.json",
+      "sha256": "e1b83c9094b1820cc96d54a3145b7cd0dc0e576f1d52be8165f2dc681fe6796f"
+    },
+    {
+      "path": "docs/package-lock.json",
+      "sha256": "d7095b7cbda4d725f906b758677ec6de764cf4b366b83f1ba0fa1501fffbe68b"
+    },
+    {
+      "path": "library/integrations/copilot/package-lock.json",
+      "sha256": "8a80ec026be375af33be72b7598b7a41d2978ffff0e4e829bcaa81ec061c1470"
+    },
+    {
+      "path": "template/package-lock.json",
+      "sha256": "7c627ca96e21efdf6a7a044349f7e90132d362d14848586cf7f609b66a4cf339"
+    },
+    {
+      "path": "apps/desktop/src-tauri/Cargo.lock",
+      "sha256": "adb4bb6e418b72e6d76c59512c55f5019803520492e7a22b32e2a1c9d9ed7b47"
+    },
+    {
+      "path": "template/requirements.lock.txt",
+      "sha256": "7870202261aad2a7f9d53e968752c507f88bbb071ddf26c0c844d08da34dfb72"
+    }
+  ],
+  "decisions": [
+    {
+      "package": "@napi-rs/canvas",
+      "selected": "1.0.9",
+      "rejected": "1.1.1",
+      "evidence": "Same bundled Noto Sans SC font and sample: 348.220001 px with 1.0.9, 386.387512 px with 1.1.1. Preserve the existing caption geometry gate; do not silently rebaseline layouts."
+    },
+    {
+      "package": "@mermaid-js/layout-elk",
+      "selected": "0.1.9",
+      "rejected": "1.0.2",
+      "evidence": "Docusaurus theme-mermaid 3.10.2 requires ^0.1.9; npm rejected 1.0.2 with ERESOLVE. Associated upstream advisories remain open."
+    },
+    {
+      "package": "Tauri and Remotion",
+      "evidence": "Some latest tags point at alpha versions. Select highest stable versions, keep Remotion CLI/media/runtime aligned, and verify persistent-profile patch anchors."
+    },
+    {
+      "package": "Python speech runtime",
+      "evidence": "Direct runtime packages match current PyPI releases. Preserve the verified Python 3.14+/3.15 forks because upstream Kokoro/Misaki wheel Python constraints exclude those interpreters. en-core-web-sm is distributed as a spaCy model rather than a PyPI package; its pinned model was not changed."
+    },
+    {
+      "package": "Rust sha2/base64",
+      "selected": "sha2 0.11.1; base64 0.23.1",
+      "evidence": "Update direct dependencies; replace removed digest LowerHex formatting with explicit lowercase hex encoding, verified with a standard SHA-256 vector and leading-zero bytes."
+    },
+    {
+      "package": "Generated release provenance",
+      "evidence": "MP4 adapter 15 uses template package version pins. Existing authored releases and their digest-bound package manifests are preserved."
+    }
+  ],
+  "validation": {
+    "core": {
+      "passed": 168,
+      "skipped": 3
+    },
+    "bridge": {
+      "passed": 3,
+      "skipped": 1
+    },
+    "documentation": {
+      "passed": 13,
+      "productionBuild": "passed",
+      "typescript7": "passed"
+    },
+    "rust": {
+      "passed": 16,
+      "ignored": 1,
+      "ignoredReason": "Requires explicitly selected real native media fixture and FFmpeg"
+    },
+    "nativeAuthoring": {
+      "passed": 23
+    },
+    "pythonPipeline": {
+      "passed": 21
+    },
+    "sourcePackaging": {
+      "passed": 4
+    },
+    "nativeDotnetBuilds": "Agent client and production worker built without warnings or errors",
+    "desktopViteBuild": "passed",
+    "nativeWebview": "Source compilation passed using exact npm-cached archives, with the production builder verifying each SHA-512. PowerShell public-registry TLS failed on this host; default public download was not verified locally.",
+    "remotion": "Template typecheck, production bundle and persistent-browser-profile check passed",
+    "syntheticAssets": {
+      "images": 3,
+      "passed": true
+    },
+    "contracts": "passed",
+    "embeddedToolCatalog": "passed after normalizing CRLF for Windows checks",
+    "workflows": "YAML parsed successfully; current official action release SHAs pinned",
+    "hostedCI": "Pending audit-branch push"
+  },
+  "openDependencyAlerts": [
+    {
+      "area": "docs",
+      "scope": "Local documentation build dependencies",
+      "scannerCounts": {
+        "info": 0,
+        "low": 3,
+        "moderate": 6,
+        "high": 1,
+        "critical": 16,
+        "total": 26
+      },
+      "findings": [
+        {
+          "package": "katex",
+          "status": "open",
+          "scannerSeverity": "low",
+          "range": "0.11.0 - 0.18.1",
+          "advisories": [
+            {
+              "title": "KaTeX: Existing prototype pollution can bypass trust restrictions",
+              "url": "https://github.com/advisories/GHSA-238p-pmpm-9mq7",
+              "range": ">=0.11.0 <0.18.2",
+              "sourceId": 1241206
+            }
+          ],
+          "copies": [
+            {
+              "path": "node_modules/katex",
+              "version": "0.16.47",
+              "origin": "https://registry.npmjs.org/katex/-/katex-0.16.47.tgz",
+              "parents": [
+                {
+                  "path": "node_modules/mermaid",
+                  "constraint": "^0.16.47"
+                }
+              ]
+            }
+          ],
+          "scannerProposedFix": {
+            "name": "@mermaid-js/layout-elk",
+            "version": "1.0.2",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "package": "serialize-javascript",
+          "status": "open",
+          "scannerSeverity": "high",
+          "range": "<=7.1.2",
+          "advisories": [
+            {
+              "title": "Serialize JavaScript is Vulnerable to RCE via RegExp.flags and Date.prototype.toISOString()",
+              "url": "https://github.com/advisories/GHSA-5c6j-r48x-rmvq",
+              "range": "<=7.0.2",
+              "sourceId": 1113686
+            },
+            {
+              "title": "Serialize JavaScript has CPU Exhaustion Denial of Service via crafted array-like objects",
+              "url": "https://github.com/advisories/GHSA-qj8w-gfj5-8c6v",
+              "range": ">=5.0.0 <7.0.5",
+              "sourceId": 1119440
+            },
+            {
+              "title": "Serialize JavaScript: Cross-site scripting (XSS) via unescaped </script at the end of a serialized function body",
+              "url": "https://github.com/advisories/GHSA-m5mm-p8h7-m29v",
+              "range": "<7.1.3",
+              "sourceId": 1243082
+            }
+          ],
+          "copies": [
+            {
+              "path": "node_modules/serialize-javascript",
+              "version": "6.0.2",
+              "origin": "https://registry.npmjs.org/serialize-javascript/-/serialize-javascript-6.0.2.tgz",
+              "parents": [
+                {
+                  "path": "node_modules/copy-webpack-plugin",
+                  "constraint": "^6.0.0"
+                },
+                {
+                  "path": "node_modules/css-minimizer-webpack-plugin",
+                  "constraint": "^6.0.1"
+                }
+              ]
+            }
+          ],
+          "scannerProposedFix": {
+            "name": "@docusaurus/core",
+            "version": "3.7.0",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "package": "tinypool",
+          "status": "open",
+          "scannerSeverity": "critical",
+          "range": "<=2.1.1",
+          "advisories": [
+            {
+              "title": "Tinypool: Prototype Pollution gadget in worker options leads to Remote Code Execution",
+              "url": "https://github.com/advisories/GHSA-5gmw-xhrv-c9v3",
+              "range": "<=2.1.0",
+              "sourceId": 1241260
+            },
+            {
+              "title": "Tinypool: Prototype Pollution Gadget to RCE in run() options",
+              "url": "https://github.com/advisories/GHSA-85c8-ppgw-ccpr",
+              "range": "<2.1.2",
+              "sourceId": 1241261
+            }
+          ],
+          "copies": [
+            {
+              "path": "node_modules/tinypool",
+              "version": "1.1.1",
+              "origin": "https://registry.npmjs.org/tinypool/-/tinypool-1.1.1.tgz",
+              "parents": [
+                {
+                  "path": "node_modules/@docusaurus/core",
+                  "constraint": "^1.0.2"
+                }
+              ]
+            }
+          ],
+          "scannerProposedFix": {
+            "name": "@docusaurus/core",
+            "version": "3.7.0",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "package": "uuid",
+          "status": "open",
+          "scannerSeverity": "moderate",
+          "range": "<11.1.1",
+          "advisories": [
+            {
+              "title": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+              "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq",
+              "range": "<11.1.1",
+              "sourceId": 1119441
+            }
+          ],
+          "copies": [
+            {
+              "path": "node_modules/sockjs/node_modules/uuid",
+              "version": "8.3.2",
+              "origin": "https://registry.npmjs.org/uuid/-/uuid-8.3.2.tgz",
+              "parents": [
+                {
+                  "path": "node_modules/sockjs",
+                  "constraint": "^8.3.2"
+                }
+              ]
+            }
+          ],
+          "scannerProposedFix": {
+            "name": "@docusaurus/core",
+            "version": "3.7.0",
+            "isSemVerMajor": true
+          }
+        }
+      ],
+      "assessment": "Lockfile and parent-constraint assessment only; runtime exploitability was not assessed. These alerts remain open. No risk acceptance or dismissal is recorded. Automatic parent downgrades were not applied."
+    },
+    {
+      "area": "template",
+      "scope": "Local rendering and visual-authoring dependencies",
+      "scannerCounts": {
+        "info": 0,
+        "low": 2,
+        "moderate": 1,
+        "high": 9,
+        "critical": 0,
+        "total": 12
+      },
+      "findings": [
+        {
+          "package": "katex",
+          "status": "open",
+          "scannerSeverity": "low",
+          "range": "0.11.0 - 0.18.1",
+          "advisories": [
+            {
+              "title": "KaTeX: Existing prototype pollution can bypass trust restrictions",
+              "url": "https://github.com/advisories/GHSA-238p-pmpm-9mq7",
+              "range": ">=0.11.0 <0.18.2",
+              "sourceId": 1241206
+            }
+          ],
+          "copies": [
+            {
+              "path": "node_modules/@excalidraw/mermaid-to-excalidraw/node_modules/katex",
+              "version": "0.16.47",
+              "origin": "https://registry.npmjs.org/katex/-/katex-0.16.47.tgz",
+              "parents": [
+                {
+                  "path": "node_modules/@excalidraw/mermaid-to-excalidraw/node_modules/mermaid",
+                  "constraint": "^0.16.47"
+                }
+              ]
+            }
+          ],
+          "scannerProposedFix": {
+            "name": "@excalidraw/excalidraw",
+            "version": "0.17.6",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "package": "lodash-es",
+          "status": "open",
+          "scannerSeverity": "high",
+          "range": "4.0.0 - 4.17.23",
+          "advisories": [
+            {
+              "title": "lodash vulnerable to Code Injection via `_.template` imports key names",
+              "url": "https://github.com/advisories/GHSA-r5fr-rjxr-66jc",
+              "range": ">=4.0.0 <=4.17.23",
+              "sourceId": 1115805
+            },
+            {
+              "title": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
+              "url": "https://github.com/advisories/GHSA-xxjr-mmjv-4gpg",
+              "range": ">=4.0.0 <4.17.23",
+              "sourceId": 1244542
+            }
+          ],
+          "copies": [
+            {
+              "path": "node_modules/lodash-es",
+              "version": "4.17.21",
+              "origin": "https://registry.npmjs.org/lodash-es/-/lodash-es-4.17.21.tgz",
+              "parents": [
+                {
+                  "path": "node_modules/@chevrotain/cst-dts-gen",
+                  "constraint": "4.17.21"
+                },
+                {
+                  "path": "node_modules/@chevrotain/gast",
+                  "constraint": "4.17.21"
+                },
+                {
+                  "path": "node_modules/chevrotain",
+                  "constraint": "4.17.21"
+                },
+                {
+                  "path": "node_modules/chevrotain-allstar",
+                  "constraint": "^4.17.21"
+                },
+                {
+                  "path": "node_modules/dagre-d3-es",
+                  "constraint": "^4.17.21"
+                }
+              ]
+            }
+          ],
+          "scannerProposedFix": {
+            "name": "@excalidraw/excalidraw",
+            "version": "0.17.6",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "package": "nanoid",
+          "status": "open",
+          "scannerSeverity": "high",
+          "range": "<=3.3.17 || 4.0.0 - 5.1.15",
+          "advisories": [
+            {
+              "title": "Predictable results in nanoid generation when given non-integer values",
+              "url": "https://github.com/advisories/GHSA-mwcw-c2x4-8c55",
+              "range": "<3.3.8",
+              "sourceId": 1109563
+            },
+            {
+              "title": "Predictable results in nanoid generation when given non-integer values",
+              "url": "https://github.com/advisories/GHSA-mwcw-c2x4-8c55",
+              "range": ">=4.0.0 <5.0.9",
+              "sourceId": 1109564
+            },
+            {
+              "title": "nanoid: non-secure generators can loop indefinitely with negative size",
+              "url": "https://github.com/advisories/GHSA-28wg-ghj8-5hjv",
+              "range": ">=4.0.0 <5.1.16",
+              "sourceId": 1138810
+            },
+            {
+              "title": "nanoid: non-secure generators can loop indefinitely with negative size",
+              "url": "https://github.com/advisories/GHSA-28wg-ghj8-5hjv",
+              "range": "<3.3.16",
+              "sourceId": 1138811
+            },
+            {
+              "title": "nanoid: custom generators can loop indefinitely when size is zero",
+              "url": "https://github.com/advisories/GHSA-2v37-7h3g-55p8",
+              "range": "<3.3.18",
+              "sourceId": 1139427
+            },
+            {
+              "title": "nanoid: custom generators can loop indefinitely when size is zero",
+              "url": "https://github.com/advisories/GHSA-2v37-7h3g-55p8",
+              "range": ">=4.0.0 <5.1.6",
+              "sourceId": 1139455
+            },
+            {
+              "title": "nanoid: Integer Overflow or Wraparound",
+              "url": "https://github.com/advisories/GHSA-xwg4-73v4-xw9w",
+              "range": ">=4.0.0 <5.1.11",
+              "sourceId": 1153188
+            },
+            {
+              "title": "nanoid: Integer Overflow or Wraparound",
+              "url": "https://github.com/advisories/GHSA-xwg4-73v4-xw9w",
+              "range": "<3.3.12",
+              "sourceId": 1153189
+            }
+          ],
+          "copies": [
+            {
+              "path": "node_modules/@excalidraw/mermaid-to-excalidraw/node_modules/nanoid",
+              "version": "4.0.2",
+              "origin": "https://registry.npmjs.org/nanoid/-/nanoid-4.0.2.tgz",
+              "parents": [
+                {
+                  "path": "node_modules/@excalidraw/mermaid-to-excalidraw",
+                  "constraint": "4.0.2"
+                }
+              ]
+            },
+            {
+              "path": "node_modules/nanoid",
+              "version": "3.3.3",
+              "origin": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.3.tgz",
+              "parents": [
+                {
+                  "path": "node_modules/@excalidraw/excalidraw",
+                  "constraint": "3.3.3"
+                }
+              ]
+            }
+          ],
+          "scannerProposedFix": {
+            "name": "@excalidraw/excalidraw",
+            "version": "0.17.6",
+            "isSemVerMajor": true
+          }
+        }
+      ],
+      "assessment": "Lockfile and parent-constraint assessment only; runtime exploitability was not assessed. These alerts remain open. No risk acceptance or dismissal is recorded. Automatic parent downgrades were not applied."
+    }
+  ]
+}
