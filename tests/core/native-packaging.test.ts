@@ -1,12 +1,22 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
+test('standalone webview dependency pins match the desktop lockfile', async () => {
+  const pins = JSON.parse(await readFile(path.join(root, 'scripts/packaging/webview-sources.json'), 'utf8'));
+  const lock = JSON.parse(await readFile(path.join(root, 'apps/desktop/package-lock.json'), 'utf8'));
+  for (const pin of pins) {
+    const installed = lock.packages[`node_modules/${pin.name}`];
+    assert.ok(installed, `${pin.name} must be an explicit or transitive desktop build dependency`);
+    assert.equal(pin.version, installed.version, `${pin.name} version differs between native and npm builds`);
+    assert.equal(pin.integrity, installed.integrity, `${pin.name} integrity differs between native and npm builds`);
+  }
+});
 const available =
   spawnSync("pwsh", ["-NoProfile", "-Command", "exit 0"], {
     windowsHide: true,

@@ -21,6 +21,7 @@ use std::{
 };
 use tauri::{Emitter, Manager, RunEvent, State};
 mod agent_process;
+mod hash_encoding;
 mod native_catalog;
 mod native_media;
 mod native_session;

@@ -23,7 +23,7 @@ interface ResolvedAsset {
   filename?: string;
 }
 
-const REMOTION_MP4_ADAPTER = 'a2swe-remotion-mp4-adapter-14';
+const REMOTION_MP4_ADAPTER = 'a2swe-remotion-mp4-adapter-15';
 export const MP4_ADAPTER = REMOTION_MP4_ADAPTER;
 const REPOSITORY_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 interface VoiceProfile {
@@ -61,7 +61,17 @@ export function VisualPanel(_props: { visual: Visual; id: string; width: number;
   return null;
 }
 `;
-const VISUAL_DEPENDENCIES = { mermaid: '12.0.0', '@excalidraw/excalidraw': '0.18.1', '@marp-team/marp-core': '4.4.0' };
+// The installed template and generated production workspaces share one set of
+// version pins. Archived releases retain their own recorded package manifest.
+const RUNTIME_PACKAGE = JSON.parse(readTextInput('../../../template/package.json')) as {
+  dependencies: Record<string, string>; devDependencies: Record<string, string>;
+};
+const runtimeDependencies = (names: string[], development = false) => Object.fromEntries(names.map((name) => {
+  const version = (development ? RUNTIME_PACKAGE.devDependencies : RUNTIME_PACKAGE.dependencies)[name];
+  if (!version || !/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`mp4_runtime_version_unpinned: ${name}`);
+  return [name, version];
+}));
+const VISUAL_DEPENDENCIES = runtimeDependencies(['mermaid', '@excalidraw/excalidraw', '@marp-team/marp-core']);
 const VISUAL_EXTENSIONS = { mermaid: 'mmd', excalidraw: 'excalidraw.json', marp: 'marp.md' } as const;
 type SectionVisual = NonNullable<ContentIR['sections'][number]['visual']>;
 
@@ -1750,8 +1760,8 @@ export function remotion(content: ContentIR, spec: RenderSpec, options: AdapterR
   const packageJson = {
     type: 'module', private: true,
     scripts: { preview: 'remotion preview src/index.tsx', audio: 'node scripts/synthesize-audio.mjs', 'audio:qa': 'node scripts/audio-qa.mjs', render: 'node scripts/render-mp4.mjs', typecheck: 'tsc --noEmit', qc: 'node scripts/verify-mp4.mjs' },
-    dependencies: { '@remotion/cli': '4.0.523', remotion: '4.0.523', react: '19.3.0', 'react-dom': '19.3.0', ...(usesVisuals ? VISUAL_DEPENDENCIES : {}) },
-    devDependencies: { '@types/react': '19.3.0', '@types/react-dom': '19.3.0', typescript: '7.0.2' }
+    dependencies: { ...runtimeDependencies(['@remotion/cli', 'remotion', 'react', 'react-dom']), ...(usesVisuals ? VISUAL_DEPENDENCIES : {}) },
+    devDependencies: runtimeDependencies(['@types/react', '@types/react-dom', 'typescript'], true)
   };
   // The marking placeholder vanishes for undeclared and external content, so their generated Root.tsx is unchanged.
   const root = REMOTION_ROOT_TEMPLATE.replaceAll('__CONTENT_ID__', content.contentId).replaceAll('__MARKING__', content.distribution === 'internal' ? 'Internal · ' : '');

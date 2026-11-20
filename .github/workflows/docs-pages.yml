@@ -31,8 +31,8 @@ jobs:
     outputs:
       pages_enabled: ${{ steps.pages_probe.outputs.enabled }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 26
           cache: npm
@@ -54,7 +54,7 @@ jobs:
       # Validation and a downloadable build are required even without a Pages
       # entitlement/site. This artifact never publishes a website.
       - name: Upload built documentation
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: documentation-site
           path: docs/build
@@ -65,7 +65,7 @@ jobs:
       # in a private repository. This workflow never creates/enables a Pages site.
       - name: Check existing Pages deployment availability
         id: pages_probe
-        uses: actions/github-script@v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           PAGES_REQUIRED: ${{ vars.A2SWE_PAGES_REQUIRED }}
         with:
@@ -87,11 +87,11 @@ jobs:
               core.info(reason);
               await core.summary.addHeading('Documentation built; Pages not configured').addRaw(reason).write();
             }
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
         if: steps.pages_probe.outputs.enabled == 'true'
         with:
           enablement: false
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: steps.pages_probe.outputs.enabled == 'true'
         with:
           path: docs/build
@@ -105,4 +105,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

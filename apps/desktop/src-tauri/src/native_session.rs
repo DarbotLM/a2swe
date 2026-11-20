@@ -763,7 +763,7 @@ fn verify_completion(project: &Path, id: &str, result: &Value) -> Result<(), Str
             }
             hash.update(&buffer[..n]);
         }
-        if format!("{:x}", hash.finalize()) != text(file, "sha256")?
+        if crate::hash_encoding::hex_lower(&hash.finalize()) != text(file, "sha256")?
             || fs::metadata(path).map_err(|e| e.to_string())?.len()
                 != file["bytes"].as_u64().ok_or("Native file size absent")?
         {

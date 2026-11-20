@@ -1,3 +1,4 @@
+import '../helpers/isolated-desktop-environment.ts';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
 import path from 'node:path';

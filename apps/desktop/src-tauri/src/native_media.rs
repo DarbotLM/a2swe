@@ -931,7 +931,7 @@ async fn grant_response(
             }
             hash.update(&buffer[..count]);
         }
-        if format!("{:x}", hash.finalize()) != check.file.sha256 {
+        if crate::hash_encoding::hex_lower(&hash.finalize()) != check.file.sha256 {
             return Err("native_media_digest_changed".into());
         }
         file.seek(SeekFrom::Start(0)).map_err(err)?;
@@ -1108,7 +1108,7 @@ fn hex(value: &str, length: usize) -> bool {
             .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }
 fn hash(bytes: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(bytes))
+    crate::hash_encoding::hex_lower(&Sha256::digest(bytes))
 }
 fn file_hash(path: &Path) -> Result<String, String> {
     let mut file = fs::File::open(path).map_err(err)?;
@@ -1121,7 +1121,7 @@ fn file_hash(path: &Path) -> Result<String, String> {
         }
         hash.update(&buffer[..count]);
     }
-    Ok(format!("{:x}", hash.finalize()))
+    Ok(crate::hash_encoding::hex_lower(&hash.finalize()))
 }
 fn canonical(value: &Value) -> String {
     match value {

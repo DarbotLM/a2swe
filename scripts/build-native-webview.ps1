@@ -2,9 +2,13 @@
 [CmdletBinding()]
 param(
     [string]$RepoRoot = (Split-Path $PSScriptRoot),
-    [string]$OutputDirectory
+    [string]$OutputDirectory,
+    [uri]$Registry
 )
 $ErrorActionPreference = 'Stop'
+if ($Registry -and (!$Registry.IsAbsoluteUri -or $Registry.Scheme -ne 'https' -or $Registry.UserInfo -or $Registry.Query -or $Registry.Fragment -or !$Registry.AbsoluteUri.EndsWith('/'))) {
+    throw 'Registry must be an absolute HTTPS base URL ending in /, without credentials, query, or fragment.'
+}
 $root = (Resolve-Path -LiteralPath $RepoRoot).Path
 $desktop = Join-Path $root 'apps/desktop'
 $dist = if ($OutputDirectory) { [IO.Path]::GetFullPath($OutputDirectory) } else { Join-Path $desktop 'dist' }
@@ -25,6 +29,12 @@ try {
         if (!$entry -or $entry.version -cne $pin.version) { throw "Refresh the native browser dependency pin for $($pin.name)." }
         $source = [uri]$entry.resolved
         if ($source.Scheme -ne 'https' -or $source.UserInfo -or !$source.IsAbsoluteUri) { throw "Invalid registry URL for $($pin.name)" }
+        # An explicit mirror changes only the download location. The same pinned
+        # SHA-512 is verified before any archive is extracted or code executed.
+        if ($Registry) {
+            $tarball = $pin.name + '/-/' + ($pin.name.Split('/')[-1]) + '-' + $pin.version + '.tgz'
+            $source = [uri]::new($Registry, $tarball)
+        }
         $archive = Join-Path $stage 'package.tgz'
         Invoke-WebRequest -Uri $source -OutFile $archive -TimeoutSec 90
         $integrity = 'sha512-' + [Convert]::ToBase64String([Security.Cryptography.SHA512]::HashData([IO.File]::ReadAllBytes($archive)))

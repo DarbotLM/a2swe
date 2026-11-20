@@ -301,13 +301,14 @@ test('production output adapters meet canonical schema, OOXML, PDF, accessibilit
   assert.equal(remotionPlan.paths.rootComponent, 'src/Root.tsx');
   assert.equal(remotionPlan.paths.timeline, 'timeline.json');
   const remotionPackage = JSON.parse(files.find((file) => file.path.endsWith('package.json'))!.bytes.toString('utf8'));
-  assert.equal(remotionPackage.dependencies['@remotion/cli'], '4.0.523');
-  assert.equal(remotionPackage.dependencies.remotion, '4.0.523');
-  assert.equal(remotionPackage.dependencies.react, '19.3.0');
-  assert.equal(remotionPackage.dependencies['react-dom'], '19.3.0');
-  assert.equal(remotionPackage.devDependencies.typescript, '7.0.2');
-  assert.equal(remotionPackage.devDependencies['@types/react'], '19.3.0');
-  assert.equal(remotionPackage.devDependencies['@types/react-dom'], '19.3.0');
+  const templatePackage = JSON.parse(readFileSync(new URL('../../template/package.json', import.meta.url), 'utf8'));
+  for (const name of ['@remotion/cli', 'remotion', 'react', 'react-dom']) {
+    assert.equal(remotionPackage.dependencies[name], templatePackage.dependencies[name], `generated ${name} must match the installed renderer`);
+  }
+  for (const name of ['typescript', '@types/react', '@types/react-dom']) {
+    assert.equal(remotionPackage.devDependencies[name], templatePackage.devDependencies[name]);
+  }
+  assert.equal(remotionPackage.dependencies.remotion, remotionPackage.dependencies['@remotion/cli']);
   assert.match(remotionPackage.scripts.preview, /^remotion preview src\/index\.tsx$/);
   assert.equal(remotionPackage.scripts.render, 'node scripts/render-mp4.mjs');
   assert.equal(remotionPackage.scripts['audio:qa'], 'node scripts/audio-qa.mjs');

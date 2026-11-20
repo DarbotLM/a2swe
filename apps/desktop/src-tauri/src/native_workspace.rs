@@ -337,10 +337,10 @@ fn file_hash(path: &Path) -> Result<String, String> {
         }
         hash.update(&buffer[..n]);
     }
-    Ok(format!("{:x}", hash.finalize()))
+    Ok(crate::hash_encoding::hex_lower(&hash.finalize()))
 }
 fn text_hash(bytes: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(bytes))
+    crate::hash_encoding::hex_lower(&Sha256::digest(bytes))
 }
 // The canonical inputs use finite JSON and sorted object keys, matching core canonical.ts.
 fn canonical(value: &Value) -> Result<String, String> {
