@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "Copilot Plugins",
+  "kind": "topic",
+  "brief": "Create a new project named Copilot Plugins as of 2026-11-19, using the existing a2swe core pipeline end to end to produce a COMPLETE narrated 1920x1080 30fps video, around 2-3 minutes, 300-420 spoken words. Focus on the current Microsoft Copilot plugin registry and Ignite 2026 plugin concept: skills, tools including connectors/MCP, and agents; explain what users gain, what IT governs, how builders package capabilities, practical next actions and unresolved rollout/host boundaries. Explicitly distinguish this concept from GitHub Copilot plugin formats, Microsoft 365 declarative-agent API/MCP actions and Dataverse plugins; never imply universal package compatibility. This is an independent evidence-bound explainer, not a Microsoft advertisement. Use an approachable analytical tone, decision-first perspective, one clearly labeled hypothetical business workflow, and concise tradeoffs instead of hype or invented productivity metrics. Use the supplied official Microsoft sources for facts, and independent public blog sources for editorial context; label claims as announced vs observed rollout and source dates. Public sources only. Make ORIGINAL readable visual assets with five or six focused scenes, large short labels, meaningful architecture/workflow comparison, captions aligned to narration, clean transitions, visible citations and no decorative colored vertical accent rails, emojis or unlicensed imagery/music. Do not copy external videos or represent original diagrams as Microsoft product screenshots. Render only remotion, with original local Kokoro narration; no external publishing. Use explicit configured PyTorch Kokoro because the available default ONNX model does not match the repository pinned normalized model. A2SWE_PYTHON points to the correct installed Python 3.15 renderer and all speech weights/voice paths are configured on Q drive. Dependencies are installed under root/template/integration; preserve existing projects and all source. Produce release plus runbook evidence; record review rounds, real full-clip audio/video analysis, scene contact sheets and encoded media QC using existing commands. Do not fabricate passed gates, human approvals, subjective listening or playback acknowledgements. Gen-audio Python SDK is installed at Q:\\gen-audio\\.venv and may be used for additional measurement only if needed; do not mutate this SDK. Do not modify application source or create duplicate scripts/tests. Keep project files on Q:\\a2swe\\projects\\copilot-plugins-2026. Return actual MP4 and evidence paths and honest blockers.",
+  "audience": "Enterprise technology leaders, builders and administrators",
+  "sources": [
+    "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/plugins-at-microsoft-ignite-2026/4569951",
+    "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682",
+    "https://themicrosoftcloudblog.com/2026/10/microsoft-adds-a-plugin-registry-for-copilot/",
+    "https://petri.com/copilot-cowork-task-automation-microsoft-365/"
+  ],
+  "libraryPaths": [],
+  "voiceProfile": "am_michael",
+  "speed": 1,
+  "formats": [
+    "remotion"
+  ],
+  "mode": "auto",
+  "distribution": "external",
+  "timeout": "1h",
+  "precisionPreset": "standard",
+  "id": "copilot-plugins-2026"
+}

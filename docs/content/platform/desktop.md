@@ -65,6 +65,9 @@ library discovery, knowledge search, and intake. Agent and skill markdown is
 available as source resources; these files are instructions, not independently
 running tools.
 
+Plugin discovery loads installed packages from `library/plugins/`; the reserved
+`templates/` directory contains authoring recipes and is not a runnable plugin.
+
 ## Agent Client Protocol over HTTP
 
 Editors and orchestrators that speak the Agent Client Protocol (ACP) can drive
@@ -98,6 +101,12 @@ shortcuts for the same entry points.
   bridge event is forwarded as an `_a2swe/event` notification for UI clients.
 
 ## Workspace and agent context
+
+The sidepane has a checkout selector and one **Project / Workspace** list.
+All discovered projects appear in that list, including projects in nested
+directories; folder names do not create separate navigation sections.
+Selecting an entry preserves its full project identity and opens the same
+studio, media review, library, and agent context regardless of its location.
 
 Use **New project** to generate from a prompt, or **New project with this** on a
 library card to start with selected context. The default UI is one prompt and

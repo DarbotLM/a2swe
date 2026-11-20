@@ -37,6 +37,14 @@ details out of presentation and narration output.
 `ContentIR.voice.narration` is the authoritative narration text for the managed
 release path. Keep it English-only and separate paragraphs with blank lines.
 
+For canonical projects, `canonical-bind` rebuilds that field from `summary`
+followed by every section's `body`, separated by blank lines. Edit those source
+fields when repairing narration; a voice-only edit is overwritten by binding.
+After binding, inspect the resulting narration, then produce a new revision
+with the existing `revision-produce` command. Confirm the shipped
+`audio/narration-metadata.json` segment texts reflect the repair before marking
+it resolved. A changed MP4 or audio hash alone does not establish a script change.
+
 Each blank-line-separated paragraph becomes one speech segment. Captions are
 global cues built from the actual narration metadata, even when paragraph and
 scene counts differ. Scene IDs are attached only when transcript text proves

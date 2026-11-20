@@ -7,7 +7,8 @@ description: Create a minimal core-managed project and produce a verified releas
 
 ### Prompt from the native app
 
-Select **New project** in the desktop sidebar, or choose **New project with this**
+Existing projects appear in the sidebar's unified **Project / Workspace** list.
+To create one, select **New project**, or choose **New project with this**
 on a library card. Enter a prompt and select **Generate**. No other field is
 required: the default is autonomous creation of a domain SWE agent plus all
 eight presentation formats, including narrated video.
