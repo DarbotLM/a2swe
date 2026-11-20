@@ -262,7 +262,7 @@ export function NarrativeReview({ projectId }: { projectId: string }) {
       <p role="status">Loading the selected project's narrative review…</p>
     );
   return (
-    <section className="narrative-review" aria-label="Narrative variant review">
+    <section className="narrative-review tab-content" aria-label="Narrative variant review">
       <header>
         <div>
           <h2>Three narrative treatments</h2>
