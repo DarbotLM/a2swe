@@ -9,7 +9,7 @@ use std::{
     collections::HashMap,
     fs,
     io::{BufRead, BufReader, BufWriter, Write},
-    path::PathBuf,
+    path::{Path, PathBuf},
     process::{Child, ChildStdin, Command, Stdio},
     sync::{
         atomic::{AtomicU64, Ordering},
@@ -20,6 +20,59 @@ use std::{
     time::Duration,
 };
 use tauri::{Emitter, Manager, RunEvent, State};
+
+/// The bridge (desktop.ts) needs Node 26: it runs TypeScript directly.
+const MIN_NODE_MAJOR: u32 = 26;
+
+/// `node --version` major, or None when it does not run within 3 s.
+fn node_major(node: &Path) -> Option<u32> {
+    let mut command = Command::new(node);
+    command.arg("--version").stdout(Stdio::piped()).stderr(Stdio::null());
+    #[cfg(windows)]
+    command.creation_flags(0x08000000);
+    let mut child = command.spawn().ok()?;
+    let began = std::time::Instant::now();
+    loop {
+        match child.try_wait() {
+            Ok(Some(status)) => {
+                let mut version = String::new();
+                if let Some(mut out) = child.stdout.take() {
+                    use std::io::Read;
+                    let _ = out.read_to_string(&mut version);
+                }
+                return status.success().then(|| parse_node_major(&version)).flatten();
+            }
+            Ok(None) if began.elapsed() < Duration::from_secs(3) => thread::sleep(Duration::from_millis(25)),
+            _ => {
+                let _ = child.kill();
+                let _ = child.wait();
+                return None;
+            }
+        }
+    }
+}
+
+fn parse_node_major(version: &str) -> Option<u32> {
+    version.trim().strip_prefix('v')?.split('.').next()?.parse().ok()
+}
+
+/// A2SWE_NODE, then the saved setting, then PATH. A stale entry (for example a
+/// toolbox Node 24 left in A2SWE_NODE) is skipped, not used, and named in the error.
+fn resolve_node(saved: Option<&PathBuf>) -> Result<PathBuf, String> {
+    let candidates = [std::env::var_os("A2SWE_NODE").map(PathBuf::from), saved.cloned(), Some(PathBuf::from("node"))];
+    let mut rejected = Vec::new();
+    for node in candidates.into_iter().flatten() {
+        match node_major(&node) {
+            Some(major) if major >= MIN_NODE_MAJOR => return Ok(node),
+            Some(major) => rejected.push(format!("{} is Node {major}", node.display())),
+            None => rejected.push(format!("{} did not run", node.display())),
+        }
+    }
+    Err(format!(
+        "Node {MIN_NODE_MAJOR} or newer is required for the bridge ({}). Install Node 26 or point A2SWE_NODE at it.",
+        rejected.join("; ")
+    ))
+}
 mod agent_process;
 mod hash_encoding;
 mod native_catalog;
@@ -155,10 +208,7 @@ impl BridgeManager {
         if workspace::verified_workspace(&inner.workspace).is_none() {
             return Err("No valid a2swe workspace is configured. Run scripts/toolbox.ps1 -Step Workspace in the extracted source checkout, set A2SWE_WORKSPACE, or choose the checkout in Workspace settings.".to_string());
         }
-        let node = std::env::var_os("A2SWE_NODE")
-            .map(PathBuf::from)
-            .or_else(|| inner.node_path.clone())
-            .unwrap_or_else(|| PathBuf::from("node"));
+        let node = resolve_node(inner.node_path.as_ref())?;
         let script = inner
             .workspace
             .join("library/integrations/copilot/desktop.ts");
@@ -504,49 +554,7 @@ impl BridgeManager {
         if let Some(value) = inner.native_only {
             return value;
         }
-        let node = std::env::var_os("A2SWE_NODE")
-            .map(PathBuf::from)
-            .or_else(|| inner.node_path.clone())
-            .unwrap_or_else(|| PathBuf::from("node"));
-        let mut command = Command::new(node);
-        command
-            .arg("--version")
-            .stdout(Stdio::piped())
-            .stderr(Stdio::null());
-        #[cfg(windows)]
-        command.creation_flags(0x08000000);
-        let available = match command.spawn() {
-            Ok(mut child) => {
-                let began = std::time::Instant::now();
-                loop {
-                    match child.try_wait() {
-                        Ok(Some(status)) => {
-                            let mut version = String::new();
-                            if let Some(mut out) = child.stdout.take() {
-                                use std::io::Read;
-                                let _ = out.read_to_string(&mut version);
-                            }
-                            break status.success()
-                                && version
-                                    .trim()
-                                    .strip_prefix('v')
-                                    .and_then(|v| v.split('.').next())
-                                    .is_some_and(|v| v == "26");
-                        }
-                        Ok(None) if began.elapsed() < Duration::from_secs(3) => {
-                            thread::sleep(Duration::from_millis(25))
-                        }
-                        _ => {
-                            let _ = child.kill();
-                            let _ = child.wait();
-                            break false;
-                        }
-                    }
-                }
-            }
-            Err(_) => false,
-        };
-        inner.native_only = Some(!available);
+        let available = resolve_node(inner.node_path.as_ref()).is_ok();        inner.native_only = Some(!available);
         !available
     }
 
@@ -1055,5 +1063,16 @@ fn main() {
         }
     } else {
         run();
+    }
+}
+
+#[cfg(test)]
+mod node_tests {
+    #[test]
+    fn node_major_parses_and_rejects_garbage() {
+        assert_eq!(super::parse_node_major("v26.13.0\n"), Some(26));
+        assert_eq!(super::parse_node_major("v24.8.0"), Some(24));
+        assert_eq!(super::parse_node_major("26.1.0"), None);
+        assert_eq!(super::parse_node_major(""), None);
     }
 }
