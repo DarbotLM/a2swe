@@ -39,12 +39,12 @@ Copy-Item -LiteralPath $archive -Destination (Join-Path $feed ([IO.Path]::GetFil
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip=[IO.Compression.ZipFile]::OpenRead($archive)
 try{$entry=$zip.GetEntry('tools/release-manifest.json');if(-not $entry){throw 'Native package release manifest missing.'};$reader=[IO.StreamReader]::new($entry.Open());try{$release=$reader.ReadToEnd()|ConvertFrom-Json}finally{$reader.Dispose()}}finally{$zip.Dispose()}
-if($release.packageId -ne 'A2swe.Agent.Client' -or $release.targetFramework -ne 'net10.0'){throw 'Unexpected native client contract.'}
+if($release.packageId -ne 'A2swe.Agent.Client' -or $release.targetFramework -notmatch '^net\d+\.0$'){throw 'Unexpected native client contract.'}
 $version=[Security.SecurityElement]::Escape([string]$release.version)
 $csproj=@'
-<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><NuGetAudit>false</NuGetAudit></PropertyGroup><ItemGroup><PackageReference Include="A2swe.Agent.Client" Version="@VERSION@" /></ItemGroup><Target Name="RecordSdkPaths" AfterTargets="Build"><WriteLinesToFile File="$(MSBuildProjectDirectory)/sdk-paths.txt" Lines="$(A2sweDesktopExecutable);$(A2sweReleaseManifest);$(A2sweSchemaDirectory);$(A2sweProductionExecutable)" Overwrite="true" /></Target></Project>
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>@FRAMEWORK@</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><NuGetAudit>false</NuGetAudit></PropertyGroup><ItemGroup><PackageReference Include="A2swe.Agent.Client" Version="@VERSION@" /></ItemGroup><Target Name="RecordSdkPaths" AfterTargets="Build"><WriteLinesToFile File="$(MSBuildProjectDirectory)/sdk-paths.txt" Lines="$(A2sweDesktopExecutable);$(A2sweReleaseManifest);$(A2sweSchemaDirectory);$(A2sweProductionExecutable)" Overwrite="true" /></Target></Project>
 '@
-[IO.File]::WriteAllText((Join-Path $testRoot 'Consumer.csproj'),$csproj.Replace('@VERSION@',$version),[Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText((Join-Path $testRoot 'Consumer.csproj'),$csproj.Replace('@VERSION@',$version).Replace('@FRAMEWORK@',$release.targetFramework),[Text.UTF8Encoding]::new($false))
 $source=@'
 using A2swe.Agent.Client;
 using System.Text.Json;
@@ -86,7 +86,7 @@ try{
   $payloadPath=Join-Path (Split-Path -Parent $desktop) $file.name
   if($file.name -ne [IO.Path]::GetFileName([string]$file.name) -or -not(Test-Path -LiteralPath $payloadPath) -or (Get-FileHash -LiteralPath $payloadPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $file.sha256){throw 'Restored production payload bytes differ from release manifest.'}
  }
- $consumer=Join-Path $testRoot 'bin/Debug/net10.0/Consumer.dll'
+ $consumer=Join-Path $testRoot "bin\Debug\$($release.targetFramework)\Consumer.dll"
  & $dotnet $consumer
  if($LASTEXITCODE -ne 0){throw 'Restored client assembly could not be loaded.'}
  if($StartDedicatedHost){

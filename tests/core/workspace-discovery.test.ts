@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, writeFile, readFile, realpath, rename, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, realpath, rename, rm, copyFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -91,6 +91,8 @@ test(
     try {
       const source = path.join(temporary, 'extracted');
       await fixture(source);
+      const standaloneToolbox = path.join(temporary, 'standalone-toolbox.ps1');
+      await copyFile(toolbox, standaloneToolbox);
       const local = path.join(temporary, 'user-local');
       const result = spawnSync(
         'pwsh',
@@ -98,7 +100,7 @@ test(
           '-NoLogo',
           '-NoProfile',
           '-File',
-          toolbox,
+          standaloneToolbox,
           '-Step',
           'Workspace',
           '-RepoRoot',

@@ -7,14 +7,15 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
-test('standalone webview dependency pins match the desktop lockfile', async () => {
+test('standalone webview dependencies resolve version and integrity from the desktop lockfile', async () => {
   const pins = JSON.parse(await readFile(path.join(root, 'scripts/packaging/webview-sources.json'), 'utf8'));
   const lock = JSON.parse(await readFile(path.join(root, 'apps/desktop/package-lock.json'), 'utf8'));
   for (const pin of pins) {
     const installed = lock.packages[`node_modules/${pin.name}`];
     assert.ok(installed, `${pin.name} must be an explicit or transitive desktop build dependency`);
-    assert.equal(pin.version, installed.version, `${pin.name} version differs between native and npm builds`);
-    assert.equal(pin.integrity, installed.integrity, `${pin.name} integrity differs between native and npm builds`);
+    assert.match(installed.version, /^\d+\.\d+\.\d+/);
+    assert.match(installed.integrity, /^sha512-[A-Za-z0-9+/]+=*$/);
+    assert.equal('version' in pin, false, 'native builds must not carry a second version policy');
   }
 });
 const available =
@@ -51,6 +52,7 @@ test(
       function Write-Log([string]$Level,[string]$Message){}
       function Fail([string]$Message,[int]$Code=1){throw $Message}
       function Initialize-Msvc {return $true}
+      function Install-Dotnet {}
       function Get-RepoVersion {return '0.5.0'}
       function Get-VersionReport {return [pscustomobject]@{Version='0.5.0'}}
       function Ensure-CargoTauri {$script:calls.Add(@{stage='pinned-cargo-cli'})}

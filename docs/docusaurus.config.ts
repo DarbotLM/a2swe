@@ -1,6 +1,17 @@
-import type {Config} from '@docusaurus/types';
+import type {Config, Plugin} from '@docusaurus/types';
 import type {Options, ThemeConfig} from '@docusaurus/preset-classic';
 import {themes as prismThemes} from 'prism-react-renderer';
+
+function browserOnlyMermaid(): Plugin<unknown> {
+  return {
+    name: 'a2swe-browser-mermaid',
+    configureWebpack(_config, isServer, {currentBundler}) {
+      return {plugins: [new currentBundler.instance.DefinePlugin({
+        __A2SWE_BROWSER__: JSON.stringify(!isServer),
+      })]};
+    },
+  };
+}
 
 const config: Config = {
   title: 'a2swe Documentation',
@@ -11,6 +22,7 @@ const config: Config = {
   organizationName: 'dayour',
   projectName: 'a2swe',
   trailingSlash: false,
+  plugins: [browserOnlyMermaid],
   onBrokenLinks: 'throw',
   markdown: {
     mermaid: true,
@@ -18,7 +30,6 @@ const config: Config = {
       onBrokenMarkdownLinks: 'throw',
     },
   },
-  themes: ['@docusaurus/theme-mermaid'],
   presets: [
     [
       'classic',

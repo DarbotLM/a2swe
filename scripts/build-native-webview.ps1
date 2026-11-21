@@ -12,7 +12,9 @@ if ($Registry -and (!$Registry.IsAbsoluteUri -or $Registry.Scheme -ne 'https' -o
 $root = (Resolve-Path -LiteralPath $RepoRoot).Path
 $desktop = Join-Path $root 'apps/desktop'
 $dist = if ($OutputDirectory) { [IO.Path]::GetFullPath($OutputDirectory) } else { Join-Path $desktop 'dist' }
-$pins = Get-Content -LiteralPath (Join-Path $root 'scripts/packaging/webview-sources.json') -Raw | ConvertFrom-Json
+$sources = Get-Content -LiteralPath (Join-Path $root 'scripts/packaging/webview-sources.json') -Raw | ConvertFrom-Json
+$architecture = [Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString().ToLowerInvariant()
+if ($architecture -notin 'x64', 'arm64') { throw "Unsupported native WebView build architecture: $architecture" }
 $lock = (Get-Content -LiteralPath (Join-Path $desktop 'package-lock.json') -Raw | ConvertFrom-Json -AsHashtable).packages
 $stage = Join-Path ([IO.Path]::GetTempPath()) ('a2swe-webview-' + [Guid]::NewGuid().ToString('n'))
 $stage = [IO.Path]::GetFullPath($stage)
@@ -24,31 +26,47 @@ try {
     Copy-Item -LiteralPath (Join-Path $desktop 'src') -Destination $web -Recurse
     Copy-Item -LiteralPath (Join-Path $desktop 'tsconfig.json') -Destination $web
     Copy-Item -LiteralPath (Join-Path $root 'packages/core/src/audience-types.ts'),(Join-Path $root 'packages/core/src/project-output-card.ts') -Destination $core
-    foreach ($pin in $pins) {
-        $entry = $lock['node_modules/' + $pin.name]
-        if (!$entry -or $entry.version -cne $pin.version) { throw "Refresh the native browser dependency pin for $($pin.name)." }
+    foreach ($package in $sources) {
+        $name = $package.name.Replace('@esbuild/win32-x64', "@esbuild/win32-$architecture")
+        $entry = $lock['node_modules/' + $name]
+        if (!$entry -or !$entry.version -or $entry.integrity -notmatch '^sha512-') { throw "Verified desktop dependency missing for $name." }
         $source = [uri]$entry.resolved
-        if ($source.Scheme -ne 'https' -or $source.UserInfo -or !$source.IsAbsoluteUri) { throw "Invalid registry URL for $($pin.name)" }
-        # An explicit mirror changes only the download location. The same pinned
-        # SHA-512 is verified before any archive is extracted or code executed.
+        if ($source.Scheme -ne 'https' -or $source.UserInfo -or !$source.IsAbsoluteUri) { throw "Invalid registry URL for $name" }
+        # A mirror changes location, not the verified resolution shared with npm.
         if ($Registry) {
-            $tarball = $pin.name + '/-/' + ($pin.name.Split('/')[-1]) + '-' + $pin.version + '.tgz'
+            $tarball = $name + '/-/' + ($name.Split('/')[-1]) + '-' + $entry.version + '.tgz'
             $source = [uri]::new($Registry, $tarball)
         }
         $archive = Join-Path $stage 'package.tgz'
-        Invoke-WebRequest -Uri $source -OutFile $archive -TimeoutSec 90
+        try {
+            Invoke-WebRequest -Uri $source -OutFile $archive -TimeoutSec 90
+        } catch {
+            $node = $env:A2SWE_NODE
+            if (!$node) { $node = (Get-Command node.exe,node -ErrorAction SilentlyContinue | Select-Object -First 1).Source }
+            if (!$node -or !(Test-Path -LiteralPath $node)) { throw "Package HTTPS transport failed and no verified Node transport is available: $($_.Exception.Message)" }
+            $download = @'
+const { writeFileSync } = require('node:fs');
+const [url, target] = process.argv.slice(1);
+fetch(url, { redirect: 'follow' }).then(async response => {
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  writeFileSync(target, Buffer.from(await response.arrayBuffer()));
+}).catch(error => { console.error(error); process.exit(1); });
+'@
+            & $node -e $download $source $archive
+            if ($LASTEXITCODE -ne 0) { throw "Verified Node package transport failed: $source" }
+        }
         $integrity = 'sha512-' + [Convert]::ToBase64String([Security.Cryptography.SHA512]::HashData([IO.File]::ReadAllBytes($archive)))
-        if ($integrity -cne $pin.integrity) { throw "Browser dependency SHA-512 mismatch for $($pin.name)." }
+        if ($integrity -cne $entry.integrity) { throw "Browser dependency SHA-512 mismatch for $name." }
         $entries = @(& tar.exe -tzf $archive)
         if ($LASTEXITCODE -ne 0 -or !$entries.Count -or ($entries | Where-Object { $_ -notmatch '^package(/|$)' -or $_ -match '(^|/)\.\.(/|$)|[\\:]' })) { throw 'Unexpected browser archive path.' }
-        $packageDir = Join-Path $stage ('node_modules/' + $pin.name)
+        $packageDir = Join-Path $stage ('node_modules/' + $name)
         New-Item -ItemType Directory -Path $packageDir -Force | Out-Null
         & tar.exe -xzf $archive --strip-components=1 -C $packageDir
-        if ($LASTEXITCODE -ne 0) { throw "Cannot extract $($pin.name)" }
+        if ($LASTEXITCODE -ne 0) { throw "Cannot extract $name" }
     }
     $assets = Join-Path $stage 'out/assets'
     New-Item -ItemType Directory -Path $assets | Out-Null
-    $compiler = Join-Path $stage 'node_modules/@esbuild/win32-x64/esbuild.exe'
+    $compiler = Join-Path $stage "node_modules\@esbuild\win32-$architecture\esbuild.exe"
     & $compiler (Join-Path $web 'src/main.tsx') '--bundle' '--minify' '--format=esm' '--platform=browser' '--target=chrome120' '--jsx=automatic' '--define:process.env.NODE_ENV="production"' "--outdir=$assets" '--entry-names=app-[hash]' '--legal-comments=eof'
     if ($LASTEXITCODE -ne 0) { throw 'Native WebView compilation failed.' }
     $js = @(Get-ChildItem -LiteralPath $assets -Filter '*.js')

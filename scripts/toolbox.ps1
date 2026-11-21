@@ -13,7 +13,8 @@ deterministic stop of running instances before install/launch, and a final
 verification of the installed, running build.
 
 Steps (run in this order when -Step All, the default):
-  Deps     Install/verify Git, Node (>= 26.13), Python (>= 3.14 by default,
+  Deps     Install/upgrade latest stable PowerShell, uv, .NET SDK, Node and npm,
+           plus Git, Python (latest stable by default,
            with a python3 alias), FFmpeg/FFprobe, Rust/cargo, the MSVC desktop toolchain and the
            Windows SDK packaging tools (makeappx, signtool). The toolbox uses
            official Node archives and WinGet for missing system tools. The renderer
@@ -38,7 +39,7 @@ Steps (run in this order when -Step All, the default):
   Build    npm ci for apps/desktop, then `tauri build --ci --bundles nsis,msi`
            (release, custom-protocol) -> NSIS setup .exe and MSI, then runs Package.
   NativeBuild Builds the same React frontend using verified standalone esbuild,
-           publishes the native .NET worker and uses pinned official cargo-tauri
+           publishes the native .NET worker and uses latest stable official cargo-tauri
            to create NSIS, MSIX and NuGet without Node/npm or cached dist.
            Does not install, launch or stop apps.
   Package  Packs a native MSIX plus the A2swe.Agent.Client and A2swe.Desktop
@@ -50,11 +51,19 @@ Steps (run in this order when -Step All, the default):
            carries the Windows unsigned-package OID, installable with
            Add-AppxPackage -AllowUnsigned (Developer Mode). The toolbox never
            creates, imports or trusts certificates.
-  NuGet    Packs the actual .NET 10 native protocol client, matching desktop
+  NuGet    Packs the actual native .NET protocol client, matching desktop
            executable, contracts and integrity manifest; no publication or install.
   Install  Installs the NSIS .exe silently per-user (default) or the MSIX
            (-InstallKind Msix). Upgrades in place; no side-by-side copies.
-  Launch   Starts the installed app.
+  Launch   Starts the installed app; -NativeOnly selects the native backend without Node.
+  HostUpgrade Installs verified latest stable host tools side-by-side under LOCALAPPDATA.
+           Does not replace a shared machine installation or terminate existing shells.
+           A2SWE_PWSH, A2SWE_UV, A2SWE_DOTNET, A2SWE_NODE and A2SWE_NPM identify them.
+  FrameworkUpgrade Resolves current Mermaid, ELK, Tauri, canvas and .NET frameworks,
+           updates source manifests, then builds them. Marp follows -MarpChannel (next).
+           Installed versions/checksums are receipts, not fixed upgrade constraints.
+  AgentSync Fast-forwards .copilot\agents from DarbotLM/agents; preserves local changes
+           and divergent history. Deps includes it unless -SkipAgentSync is explicit.
   Workspace Registers this verified source workspace for installed Start-menu launches.
            Also runs automatically after a successful Install. No downloads or app restart.
   Verify   Process alive, main window "a2swe native console" visible and
@@ -81,7 +90,6 @@ pwsh -File .\scripts\toolbox.ps1 -Step Install,Launch,Verify -InstallKind Msix
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('All', 'Node', 'Deps', 'RenderDeps', 'Clean', 'Uprev', 'Gate', 'Build', 'NativeBuild', 'Package', 'NuGet', 'Install', 'Launch', 'Verify', 'Workspace')]
     [string[]]$Step = @('All'),
 
     [ValidateSet('Patch', 'Minor', 'Major')]
@@ -89,10 +97,10 @@ param(
     [string]$Version,
     [switch]$NoUprev,
 
-    [ValidatePattern('^\d+\.\d+(\.\d+)?$')]
-    [string]$PythonVersion = '3.14',
-    [ValidatePattern('^26\.\d+\.\d+$')]
-    [string]$NodeVersion = '26.13.0',
+    [ValidatePattern('^(latest|\d+\.\d+(\.\d+)?)$')]
+    [string]$PythonVersion = 'latest',
+    [ValidatePattern('^(latest|\d+\.\d+\.\d+)$')]
+    [string]$NodeVersion = 'latest',
 
     [ValidateSet('Nsis', 'Msix')]
     [string]$InstallKind = 'Nsis',
@@ -105,6 +113,7 @@ param(
     [switch]$SkipDocs,
     [switch]$SkipClean,
     [switch]$SkipRenderDeps,
+    [switch]$NativeOnly,
     [string]$KokoroOnnxModel,
     [switch]$IncludeGenaidAudio,
     [int]$LaunchTimeoutSeconds = 60,
@@ -113,6 +122,11 @@ param(
     [string]$CheckoutPath,
     [string]$RepoUrl = 'https://github.com/DarbotLM/a2swe.git',
     [string]$RepoRef = 'main',
+    [string]$AgentsRepoUrl = 'https://github.com/DarbotLM/agents.git',
+    [string]$AgentsPath = (Join-Path $env:USERPROFILE '.copilot\agents'),
+    [switch]$SkipAgentSync,
+    [ValidateSet('latest', 'next')]
+    [string]$MarpChannel = 'next',
     [string]$LogRoot = (Join-Path $env:LOCALAPPDATA 'a2swe\toolbox\logs'),
     [switch]$Help
 )
@@ -121,7 +135,63 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 Set-StrictMode -Version 3.0
 if ($Help) { Get-Help $PSCommandPath -Detailed; return }
-. (Join-Path $PSScriptRoot 'workspace-registration.ps1')
+
+function Register-A2sweWorkspace {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][string]$RepoRoot,
+        [string]$RegistrationPath,
+        [string]$NodePath
+    )
+    $root = (Resolve-Path -LiteralPath $RepoRoot -ErrorAction Stop).ProviderPath
+    $required = @('package.json', 'packages/core/bin/a2swe.mjs', 'packages/core/schemas/contracts.schema.json',
+        'library/integrations/copilot/desktop.ts', 'library/integrations/copilot/package.json',
+        'apps/desktop/src-tauri/tauri.conf.json', 'scripts/toolbox.ps1')
+    foreach ($relative in $required) {
+        if (-not (Test-Path -LiteralPath (Join-Path $root $relative) -PathType Leaf)) {
+            throw "Not an a2swe framework workspace: missing $relative"
+        }
+    }
+    $package = Get-Content -LiteralPath (Join-Path $root 'package.json') -Raw | ConvertFrom-Json
+    if ($package.name -ne 'a2swe') { throw 'Workspace package.json must identify the a2swe framework.' }
+    $record = [ordered]@{ schemaVersion = '1.0.0'; workspace = $root }
+    if ($NodePath) {
+        $node = (Resolve-Path -LiteralPath $NodePath -ErrorAction Stop).ProviderPath
+        if (-not (Test-Path -LiteralPath $node -PathType Leaf)) { throw 'NodePath must identify an executable file.' }
+        $version = (& $node --version).Trim()
+        if ($LASTEXITCODE -ne 0 -or $version -notmatch '^v(\d+)\.\d+\.\d+$' -or [int]$Matches[1] -lt 26) {
+            throw 'Workspace registration requires a stable Node runtime with built-in TypeScript support (26 or newer).'
+        }
+        $record['nodePath'] = $node
+    }
+    if (-not $RegistrationPath) {
+        if (-not $env:LOCALAPPDATA) { throw 'LOCALAPPDATA is unavailable; provide RegistrationPath explicitly.' }
+        $RegistrationPath = Join-Path $env:LOCALAPPDATA 'a2swe\workspace.json'
+    }
+    $target = [IO.Path]::GetFullPath($RegistrationPath)
+    [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target)) | Out-Null
+    $temporary = "$target.$([guid]::NewGuid().ToString('N')).tmp"
+    try {
+        [IO.File]::WriteAllText($temporary, ($record | ConvertTo-Json -Depth 4) + "`n", [Text.UTF8Encoding]::new($false))
+        Move-Item -LiteralPath $temporary -Destination $target -Force
+    } finally {
+        if (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary -Force }
+    }
+    [pscustomobject]@{ workspace = $root; registrationPath = $target; nodePath = $record['nodePath'] }
+}
+
+function Resolve-ToolboxSteps([string[]]$Requested) {
+    $allowed = 'All', 'Node', 'Deps', 'HostUpgrade', 'FrameworkUpgrade', 'AgentSync', 'RenderDeps',
+        'Clean', 'Uprev', 'Gate', 'Build', 'NativeBuild', 'Package', 'NuGet', 'Install', 'Launch', 'Verify', 'Workspace'
+    $expanded = @($Requested | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() })
+    foreach ($item in $expanded) {
+        if ($item -notin $allowed) { throw "Unknown toolbox step '$item'. Allowed: $($allowed -join ', ')" }
+    }
+    if (($expanded -contains 'All' -or $expanded -contains 'Node') -and $expanded.Count -ne 1) {
+        throw 'All and Node are complete step groups; do not combine them with individual steps.'
+    }
+    return $expanded
+}
 
 # ---------------------------------------------------------------- constants
 function Initialize-RepositoryPaths {
@@ -191,7 +261,11 @@ function Invoke-Logged {
 function Update-SessionPath {
     $machine = [Environment]::GetEnvironmentVariable('Path', 'Machine')
     $user = [Environment]::GetEnvironmentVariable('Path', 'User')
-    $paths = @($script:PathPrefix) + ($script:OriginalPath -split ';') + ($machine -split ';') + ($user -split ';')
+    $managed = foreach ($name in 'A2SWE_PWSH', 'A2SWE_UV', 'A2SWE_DOTNET', 'A2SWE_NPM', 'A2SWE_NODE') {
+        $exe = [Environment]::GetEnvironmentVariable($name, 'User')
+        if ($exe -and (Test-Path -LiteralPath $exe -PathType Leaf)) { Split-Path -Parent $exe }
+    }
+    $paths = @($script:PathPrefix) + @($managed) + ($script:OriginalPath -split ';') + ($machine -split ';') + ($user -split ';')
     $env:Path = ($paths | Where-Object { $_ } | Select-Object -Unique) -join ';'
 }
 $script:OriginalPath = $env:Path
@@ -205,6 +279,209 @@ function Get-Tool([string[]]$Names) {
     return $null
 }
 function Get-Npm { $n = Get-Tool @('npm.cmd'); if (-not $n) { Fail 'npm.cmd not found on PATH.' 2 }; return $n }
+function Get-HostArchitecture {
+    $architecture = [Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString().ToLowerInvariant()
+    if ($architecture -notin 'x64', 'arm64') { Fail "Unsupported Windows architecture: $architecture" 2 }
+    return $architecture
+}
+function Get-LatestGitHubRelease([string]$Repository) {
+    $latest = Invoke-RestMethod "https://api.github.com/repos/$Repository/releases/latest" -TimeoutSec 90
+    if ($latest.draft -or $latest.prerelease -or $latest.tag_name -notmatch '^v?\d+\.\d+\.\d+$') {
+        Fail "No stable release returned for $Repository." 2
+    }
+    return $latest
+}
+function Save-ToolReceipt([string]$Name, [string]$Version, [string]$Executable, [string]$Source) {
+    $directory = Join-Path $env:LOCALAPPDATA 'a2swe\toolbox\receipts'
+    [IO.Directory]::CreateDirectory($directory) | Out-Null
+    $record = [ordered]@{ name = $Name; version = $Version; executable = $Executable; source = $Source
+        architecture = Get-HostArchitecture; sha256 = Get-Sha256 $Executable; verifiedAt = [DateTimeOffset]::UtcNow.ToString('o') }
+    $target = Join-Path $directory "$Name.json"
+    $temporary = "$target.$([guid]::NewGuid().ToString('N')).tmp"
+    try {
+        [IO.File]::WriteAllText($temporary, ($record | ConvertTo-Json) + "`n", [Text.UTF8Encoding]::new($false))
+        Move-Item -LiteralPath $temporary -Destination $target -Force
+    } finally { if (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary -Force } }
+    Write-Log 'OK' "$Name $Version -> $Executable"
+}
+function Install-ReleaseArchive([string]$Name, [string]$Version, [string]$Url,
+        [string]$Hash, [ValidateSet('SHA256', 'SHA512')][string]$Algorithm, [string]$Executable) {
+    if (([uri]$Url).Scheme -ne 'https' -or $Hash -notmatch '^[a-fA-F0-9]+$' -or
+        $Hash.Length -ne $(if ($Algorithm -eq 'SHA512') { 128 } else { 64 })) { Fail "Invalid verified download metadata for $Name." 2 }
+    $architecture = Get-HostArchitecture
+    $target = Join-Path $env:LOCALAPPDATA "a2swe\toolbox\tools\$Name-$Version-$architecture"
+    $binary = Join-Path $target $Executable
+    if (-not (Test-Path -LiteralPath $binary -PathType Leaf)) {
+        $archive = Join-Path $script:CacheRoot "$Name-$Version-$architecture.zip"
+        Invoke-WebRequest $Url -OutFile $archive -TimeoutSec 600
+        if ((Get-FileHash -LiteralPath $archive -Algorithm $Algorithm).Hash -ine $Hash) { Fail "$Name archive checksum mismatch." 2 }
+        $stage = Join-Path $script:CacheRoot "$Name-$([guid]::NewGuid().ToString('N'))"
+        Expand-Archive -LiteralPath $archive -DestinationPath $stage
+        if (-not (Test-Path -LiteralPath (Join-Path $stage $Executable) -PathType Leaf)) { Fail "$Name archive is missing $Executable." 2 }
+        [IO.Directory]::CreateDirectory((Split-Path -Parent $target)) | Out-Null
+        if (Test-Path -LiteralPath $target) { Fail "Incomplete $Name installation retained for inspection: $target" 2 }
+        Move-Item -LiteralPath $stage -Destination $target
+    }
+    Add-PathPrefix (Split-Path -Parent $binary)
+    return $binary
+}
+function Install-HostRuntime([ValidateSet('powershell', 'uv')][string]$Name) {
+    $architecture = Get-HostArchitecture
+    $repository = if ($Name -eq 'powershell') { 'PowerShell/PowerShell' } else { 'astral-sh/uv' }
+    $release = Get-LatestGitHubRelease $repository
+    $latest = $release.tag_name -replace '^v', ''
+    $assetName = if ($Name -eq 'powershell') { "PowerShell-$latest-win-$architecture.zip" }
+        else { 'uv-' + $(if ($architecture -eq 'arm64') { 'aarch64' } else { 'x86_64' }) + '-pc-windows-msvc.zip' }
+    $asset = @($release.assets | Where-Object name -eq $assetName)
+    if ($asset.Count -ne 1 -or $asset[0].digest -notmatch '^sha256:([a-fA-F0-9]{64})$') { Fail "Verified $assetName asset unavailable." 2 }
+    $binaryName = if ($Name -eq 'powershell') { 'pwsh.exe' } else { 'uv.exe' }
+    $binary = Install-ReleaseArchive $Name $latest $asset[0].browser_download_url $Matches[1] 'SHA256' $binaryName
+    $actual = if ($Name -eq 'powershell') { (& $binary -NoLogo -NoProfile -Command '$PSVersionTable.PSVersion.ToString()') }
+        else { ((& $binary --version) -split ' ')[1] }
+    if ($LASTEXITCODE -ne 0 -or $actual.Trim() -ne $latest) { Fail "$Name failed latest-version verification: $actual (expected $latest)." 2 }
+    $variable = if ($Name -eq 'powershell') { 'A2SWE_PWSH' } else { 'A2SWE_UV' }
+    [Environment]::SetEnvironmentVariable($variable, $binary, 'User')
+    [Environment]::SetEnvironmentVariable($variable, $binary, 'Process')
+    Save-ToolReceipt $Name $latest $binary $asset[0].browser_download_url
+}
+function Get-LatestDotnetSdk {
+    $index = Invoke-RestMethod 'https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json' -TimeoutSec 90
+    $latest = $index.'releases-index' | Where-Object { $_.'latest-sdk' -match '^\d+\.\d+\.\d+$' -and
+        $_.'support-phase' -in 'active', 'maintenance' } | Sort-Object { [version]$_.'channel-version' } -Descending | Select-Object -First 1
+    if (-not $latest) { Fail 'No supported stable .NET SDK found in official release metadata.' 2 }
+    return $latest
+}
+function Install-Dotnet {
+    $channel = Get-LatestDotnetSdk
+    $latest = $channel.'latest-sdk'
+    $metadata = Invoke-RestMethod $channel.'releases.json' -TimeoutSec 90
+    $sdk = @($metadata.releases | ForEach-Object { $_.sdks } | Where-Object version -eq $latest | Select-Object -First 1)
+    if ($sdk.Count -ne 1) { Fail "No release metadata for .NET SDK $latest." 2 }
+    $rid = 'win-' + (Get-HostArchitecture)
+    $asset = @($sdk[0].files | Where-Object { $_.rid -eq $rid -and $_.name -like '*.zip' })
+    if ($asset.Count -ne 1) { Fail "No .NET SDK $latest archive for $rid." 2 }
+    $binary = Install-ReleaseArchive 'dotnet' $latest $asset[0].url $asset[0].hash 'SHA512' 'dotnet.exe'
+    $env:DOTNET_ROOT = Split-Path -Parent $binary
+    $actual = (& $binary --version).Trim()
+    if ($LASTEXITCODE -ne 0 -or $actual -ne $latest) { Fail ".NET SDK verification failed: $actual (expected $latest). Check global.json constraints." 2 }
+    [Environment]::SetEnvironmentVariable('A2SWE_DOTNET', $binary, 'User')
+    Save-ToolReceipt 'dotnet' $latest $binary $asset[0].url
+    return $latest
+}
+function Invoke-HostUpgrade {
+    Write-Log 'STEP' '== Latest stable user-local host tools =='
+    Install-HostRuntime 'powershell'
+    Install-HostRuntime 'uv'
+    Install-Dotnet | Out-Null
+    Install-Node
+    Install-Npm
+}
+function Install-Npm {
+    $npm = Get-Npm
+    $latest = (& $npm view npm dist-tags.latest --json | ConvertFrom-Json)
+    if ($LASTEXITCODE -ne 0 -or $latest -notmatch '^\d+\.\d+\.\d+$') { Fail 'Cannot resolve latest stable npm.' 2 }
+    $directory = Join-Path $env:LOCALAPPDATA "a2swe\toolbox\tools\npm-$latest"
+    $binary = Join-Path $directory 'npm.cmd'
+    if (-not (Test-Path -LiteralPath $binary)) {
+        Invoke-Logged $npm @('install', '--global', '--prefix', $directory, "npm@$latest", '--no-audit', '--no-fund') -FailCode 2 | Out-Null
+    }
+    if ((& $binary --version).Trim() -ne $latest -or $LASTEXITCODE -ne 0) { Fail 'npm version verification failed.' 2 }
+    Add-PathPrefix $directory
+    [Environment]::SetEnvironmentVariable('A2SWE_NPM', $binary, 'User')
+    Save-ToolReceipt 'npm' $latest $binary 'https://registry.npmjs.org/npm/latest'
+}
+function Get-LatestNpmVersion([string]$Name, [string]$Channel = 'latest') {
+    $raw = & (Get-Npm) view $Name dist-tags versions --json --prefer-online
+    if ($LASTEXITCODE -ne 0) { Fail "Cannot resolve $Name from the npm registry." 2 }
+    $metadata = $raw | ConvertFrom-Json
+    $latest = $metadata.'dist-tags'.$Channel
+    if ($Channel -eq 'latest' -and $latest -notmatch '^\d+\.\d+\.\d+$') {
+        $latest = $metadata.versions | Where-Object { $_ -match '^\d+\.\d+\.\d+$' } |
+            Sort-Object { [version]$_ } -Descending | Select-Object -First 1
+        Write-Log 'WARN' "$Name tags latest as a prerelease; selected highest stable version $latest."
+    }
+    if (-not $latest) { Fail "No $Channel release found for $Name." 2 }
+    return [string]$latest
+}
+function Invoke-FrameworkUpgrade {
+    Write-Log 'STEP' '== Latest framework dependencies =='
+    $latest = Install-Dotnet
+    $framework = 'net' + ([version]$latest).Major + '.0'
+    foreach ($name in 'A2swe.Agent.Client', 'A2swe.Production', 'A2swe.Production.Regression') {
+        $file = Join-Path $RepoRoot "apps\native\$name\$name.csproj"
+        $source = [IO.File]::ReadAllText($file)
+        $pattern = '<TargetFramework>net\d+\.0(?<platform>-windows)?</TargetFramework>'
+        if ([regex]::Matches($source, $pattern).Count -ne 1) { Fail "Unsupported target-framework declaration: $file" 2 }
+        $updated = [regex]::Replace($source, $pattern, "<TargetFramework>$framework`${platform}</TargetFramework>")
+        if ($updated -cne $source) { [IO.File]::WriteAllText($file, $updated, [Text.UTF8Encoding]::new($false)) }
+        Invoke-Logged 'dotnet' @('build', $file, '-c', 'Release', '--nologo') -FailCode 4 | Out-Null
+    }
+    Install-Node
+    Install-Npm
+    $npm = Get-Npm
+    $groups = @(
+        @{ Directory = '.'; Packages = @('@napi-rs/canvas') },
+        @{ Directory = 'docs'; Packages = @('mermaid', '@mermaid-js/layout-elk') },
+        @{ Directory = 'template'; Packages = @('mermaid', '@marp-team/marp-core') },
+        @{ Directory = 'apps\desktop'; Packages = @('@tauri-apps/api', '@tauri-apps/cli') }
+    )
+    foreach ($group in $groups) {
+        $arguments = foreach ($name in $group.Packages) {
+            $channel = if ($name -eq '@marp-team/marp-core') { $MarpChannel } else { 'latest' }
+            $latest = Get-LatestNpmVersion $name $channel
+            Write-Log 'INFO' "Resolved $name channel=$channel version=$latest"
+            "$name@$latest"
+        }
+        Invoke-Logged $npm (@('install', '--save-exact=false', '--no-audit', '--no-fund') + $arguments) -WorkingDirectory (Join-Path $RepoRoot $group.Directory) -FailCode 4 | Out-Null
+    }
+    foreach ($name in 'tauri', 'tauri-build') {
+        $metadata = Invoke-RestMethod "https://crates.io/api/v1/crates/$name" -Headers @{ 'User-Agent' = 'a2swe-toolbox' } -TimeoutSec 90
+        $latest = $metadata.crate.max_stable_version
+        if ($latest -notmatch '^\d+\.\d+\.\d+$') { Fail "No stable $name release returned." 2 }
+        $arguments = @('add', "$name@$latest", '--manifest-path', (Join-Path $script:TauriDir 'Cargo.toml'))
+        if ($name -eq 'tauri-build') { $arguments += '--build' }
+        Invoke-Logged 'cargo' $arguments -FailCode 4 | Out-Null
+    }
+    Ensure-CargoTauri
+    Invoke-Logged 'cargo' @('update', '--manifest-path', (Join-Path $script:TauriDir 'Cargo.toml'), '-p', 'tauri', '-p', 'tauri-build') -FailCode 4 | Out-Null
+    Invoke-Logged $npm @('run', 'typecheck') -FailCode 4 | Out-Null
+    Invoke-Logged $npm @('--prefix', 'template', 'run', 'typecheck') -FailCode 4 | Out-Null
+    Invoke-Logged $npm @('--prefix', 'apps\desktop', 'run', 'build') -FailCode 4 | Out-Null
+    Invoke-Logged $npm @('--prefix', 'docs', 'run', 'build') -FailCode 4 | Out-Null
+}
+function Sync-CopilotAgents {
+    Write-Log 'STEP' "== Agent sync: $AgentsRepoUrl =="
+    $git = Get-Tool @('git.exe')
+    if (-not $git) { Fail 'Git is required for agent synchronization.' 2 }
+    $remoteHead = & $git ls-remote --symref $AgentsRepoUrl HEAD 2>&1
+    if ($LASTEXITCODE -ne 0) { Fail "Cannot access $AgentsRepoUrl; existing agents remain untouched. Verify repository access. $($remoteHead -join ' ')" 2 }
+    $branch = ($remoteHead | Select-String '^ref: refs/heads/(.+)\s+HEAD$').Matches.Groups[1].Value
+    if (-not $branch) { Fail 'Agent repository does not advertise a default branch.' 2 }
+    if (-not (Test-Path -LiteralPath $AgentsPath)) {
+        Invoke-Logged $git @('clone', '--branch', $branch, $AgentsRepoUrl, $AgentsPath) -FailCode 2 | Out-Null
+    } else {
+        $root = & $git -C $AgentsPath rev-parse --show-toplevel 2>$null
+        if ($LASTEXITCODE -ne 0 -or [IO.Path]::GetFullPath($root) -ine [IO.Path]::GetFullPath($AgentsPath)) { Fail "AgentsPath is not a dedicated Git checkout: $AgentsPath" 2 }
+        $dirty = & $git -C $AgentsPath status --porcelain
+        if ($LASTEXITCODE -ne 0 -or $dirty) { Fail 'Agent checkout contains local changes; commit or move them before syncing. No files were replaced.' 2 }
+        $current = (& $git -C $AgentsPath branch --show-current).Trim()
+        if ($current -ne $branch) { Fail "Agent checkout is on '$current', expected default branch '$branch'; no branch was switched." 2 }
+        Invoke-Logged $git @('-C', $AgentsPath, 'fetch', $AgentsRepoUrl, $branch) -FailCode 2 | Out-Null
+        & $git -C $AgentsPath merge-base --is-ancestor HEAD FETCH_HEAD
+        if ($LASTEXITCODE -ne 0) { Fail 'Agent histories diverge; retained both histories without reset or merge. Reconcile before retrying.' 2 }
+        $origin = (& $git -C $AgentsPath remote get-url origin).Trim()
+        if ($LASTEXITCODE -ne 0) { Fail 'Agent checkout has no origin remote.' 2 }
+        if ($origin -ne $AgentsRepoUrl) {
+            $backup = 'previous-origin-' + [DateTime]::UtcNow.ToString('yyyyMMddHHmmss')
+            Invoke-Logged $git @('-C', $AgentsPath, 'remote', 'add', $backup, $origin) -FailCode 2 | Out-Null
+            Invoke-Logged $git @('-C', $AgentsPath, 'remote', 'set-url', 'origin', $AgentsRepoUrl) -FailCode 2 | Out-Null
+        }
+        Invoke-Logged $git @('-C', $AgentsPath, 'fetch', 'origin', $branch) -FailCode 2 | Out-Null
+        Invoke-Logged $git @('-C', $AgentsPath, 'merge', '--ff-only', "origin/$branch") -FailCode 2 | Out-Null
+        Invoke-Logged $git @('-C', $AgentsPath, 'branch', '--set-upstream-to', "origin/$branch", $branch) -FailCode 2 | Out-Null
+    }
+    Write-Log 'OK' "Agents synchronized without discarding local history: $AgentsPath"
+}
 function Invoke-Winget {
     param([string]$Id, [string]$WingetVersion, [string[]]$Extra = @(), [switch]$Machine)
     $winget = Get-Tool @('winget.exe')
@@ -330,6 +607,17 @@ function Find-PythonExe([string]$Ver) {
     return $null
 }
 function Install-Python {
+    if ($PythonVersion -eq 'latest') {
+        $uv = Get-Tool @('uv.exe')
+        if (-not $uv) { Install-HostRuntime 'uv'; $uv = Get-Tool @('uv.exe') }
+        $available = & $uv python list --only-downloads --output-format json
+        if ($LASTEXITCODE -ne 0) { Fail 'uv could not resolve downloadable Python versions.' 2 }
+        $latest = ($available | ConvertFrom-Json | Where-Object { $_.implementation -eq 'cpython' -and
+            $_.variant -eq 'default' -and $_.version -match '^\d+\.\d+\.\d+$' } |
+            Sort-Object { [version]$_.version } -Descending | Select-Object -First 1).version
+        if (-not $latest) { Fail 'uv returned no stable CPython download for this architecture.' 2 }
+        $script:PythonVersion = $latest
+    }
     Write-Log 'STEP' "Python $PythonVersion"
     $exe = Find-PythonExe $PythonVersion
     if (-not $exe) {
@@ -372,8 +660,8 @@ function Install-Ffmpeg {
 # The bridge runs desktop.ts with Node 26 type stripping. Returns the first Node 26+
 # among the toolbox copy and PATH, or $null. Older versions are never returned.
 function Get-Node26 {
-    $portable = Join-Path $env:LOCALAPPDATA "a2swe\toolbox\tools\node-v$NodeVersion-win-x64\node.exe"
-    foreach ($candidate in @($portable, (Get-Tool @('node.exe', 'node')))) {
+    $portable = [Environment]::GetEnvironmentVariable('A2SWE_NODE', 'User')
+    foreach ($candidate in @($env:A2SWE_NODE, $portable, (Get-Tool @('node.exe', 'node')))) {
         if (-not $candidate -or -not (Test-Path -LiteralPath $candidate -PathType Leaf)) { continue }
         $v = ((& $candidate --version 2>$null) -replace '^v', '').Trim()
         if ($v -match '^(\d+)\.\d+\.\d+$' -and [int]$Matches[1] -ge 26) { return $candidate }
@@ -392,31 +680,27 @@ function Sync-A2sweNodeEnv([string]$Node) {
         [Environment]::SetEnvironmentVariable('A2SWE_NODE', $null, 'User'); Remove-Item Env:A2SWE_NODE -ErrorAction SilentlyContinue
     }
 }
-# Toolbox Node archives other than the pinned 26.x are dead weight and a footgun.
-function Remove-StaleToolboxNode {
-    $toolDir = Join-Path $env:LOCALAPPDATA 'a2swe\toolbox\tools'
-    Get-ChildItem -LiteralPath $toolDir -Directory -Filter 'node-v*-win-x64' -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -ne "node-v$NodeVersion-win-x64" -and $_.Name -notmatch '^node-v26\.' } |
-        ForEach-Object {
-            $exe = Join-Path $_.FullName 'node.exe'
-            $busy = Get-Process node -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe }
-            if ($busy) { Write-Log 'WARN' "Stale $($_.Name) is in use by PID $($busy.Id -join ','); left in place."; return }
-            Remove-Item -LiteralPath $_.FullName -Recurse -Force
-            Write-Log 'OK' "Removed stale toolbox $($_.Name)."
-        }
-}
 function Install-Node {
-    Write-Log 'STEP' 'Node.js 26'
-    Remove-StaleToolboxNode
+    if ($NodeVersion -eq 'latest') {
+        $latest = Invoke-RestMethod 'https://nodejs.org/dist/index.json' -TimeoutSec 90 | ForEach-Object { $_ } |
+            Where-Object { $_.version -match '^v\d+\.\d+\.\d+$' } |
+            Sort-Object { [version]($_.version -replace '^v', '') } -Descending | Select-Object -First 1
+        if (-not $latest) { Fail 'No stable Node.js release returned.' 2 }
+        $script:NodeVersion = $latest.version -replace '^v', ''
+    }
+    if ([version]$NodeVersion -lt [version]'26.0.0') { Fail 'Node.js 26 or newer is required.' 2 }
+    $architecture = Get-HostArchitecture
+    Write-Log 'STEP' "Node.js $NodeVersion ($architecture)"
     $node = Get-Tool @('node.exe')
     $version = if ($node) { ((& $node --version) -replace '^v', '').Trim() }
-    if ($version -match '^26\.\d+\.\d+$' -and [version]$version -ge [version]$NodeVersion) {
+    if ($version -eq $NodeVersion -and (& $node -p 'process.arch') -eq $architecture) {
         Write-Log 'OK' "node -> $node (v$version); npm $((& (Get-Npm) --version))"
-        if ([Environment]::GetEnvironmentVariable('A2SWE_NODE', 'User')) { Sync-A2sweNodeEnv (Get-Node26) }
+        Sync-A2sweNodeEnv $node
+        Save-ToolReceipt 'node' $NodeVersion $node 'https://nodejs.org/dist/index.json'
         return
     }
 
-    $name = "node-v$NodeVersion-win-x64"
+    $name = "node-v$NodeVersion-win-$architecture"
     $toolDir = Join-Path $env:LOCALAPPDATA 'a2swe\toolbox\tools'
     $installDir = Join-Path $toolDir $name
     if (-not (Test-Path -LiteralPath (Join-Path $installDir 'node.exe'))) {
@@ -437,7 +721,8 @@ function Install-Node {
     $node = Get-Tool @('node.exe')
     if ((& $node --version) -ne "v$NodeVersion") { Fail "Node v$NodeVersion failed verification." 2 }
     Write-Log 'OK' "node -> $node (v$NodeVersion); npm $((& (Get-Npm) --version))"
-    if ([Environment]::GetEnvironmentVariable('A2SWE_NODE', 'User')) { Sync-A2sweNodeEnv (Get-Node26) }
+    Sync-A2sweNodeEnv $node
+    Save-ToolReceipt 'node' $NodeVersion $node "https://nodejs.org/dist/v$NodeVersion/$name.zip"
 }
 function Initialize-Msvc {
     $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
@@ -780,6 +1065,7 @@ function Initialize-GateTools {
 }
 function Invoke-Deps {
     Write-Log 'STEP' '== Deps =='
+    Invoke-HostUpgrade
     if (-not (Get-Tool @('git.exe'))) { Invoke-Winget -Id 'Git.Git' }
     Write-Log 'OK' "git -> $(Get-Tool @('git.exe')) ($((& git --version)))"
     Initialize-GateTools
@@ -797,21 +1083,45 @@ function Invoke-Deps {
     } else {
         Install-RenderDependencies
     }
+    if (-not $SkipAgentSync) { Sync-CopilotAgents }
 }
 
 # ---------------------------------------------------------------- Clean
 function Get-A2sweProcesses {
-    Get-Process -ErrorAction SilentlyContinue | Where-Object {
-        $_.ProcessName -in @('a2swe', 'a2swe-desktop') -or ($_.Path -and $_.Path -like "$($script:TargetDir)*")
+    $owner = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+    $installed = Get-InstalledExe
+    $registered = [Environment]::GetEnvironmentVariable('A2SWE_WORKSPACE', 'User')
+    $selectedInstall = $registered -and [IO.Path]::GetFullPath($registered).TrimEnd('\') -ieq [IO.Path]::GetFullPath($RepoRoot).TrimEnd('\')
+    $prefix = [IO.Path]::GetFullPath($script:TargetDir).TrimEnd('\') + '\'
+    foreach ($process in (Get-CimInstance Win32_Process -Filter "Name='a2swe.exe' OR Name='a2swe-desktop.exe'")) {
+        if (-not $process.ExecutablePath) { continue }
+        $selected = $process.ExecutablePath.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase) -or
+            ($selectedInstall -and $installed -and $process.ExecutablePath -ieq $installed.FullName)
+        if ($selected) {
+            $identity = Invoke-CimMethod -InputObject $process -MethodName GetOwnerSid
+            if ($identity.ReturnValue -ne 0) { Fail "Cannot establish ownership of application PID $($process.ProcessId); refusing to stop it." }
+            if ($identity.Sid -eq $owner) { Get-Process -Id $process.ProcessId -ErrorAction SilentlyContinue }
+        }
     }
 }
 function Stop-A2swe {
     foreach ($p in @(Get-A2sweProcesses)) {
         Write-Log 'INFO' "Stopping PID $($p.Id) $($p.ProcessName) $($p.Path)"
-        Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+        Stop-Process -Id $p.Id -Force -ErrorAction Stop
     }
-    $bridges = Get-CimInstance Win32_Process -Filter "Name='node.exe'" -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -match 'integrations[\\/]copilot[\\/]desktop\.ts' -and $_.CommandLine -match 'A2SWE|a2swe' }
-    foreach ($b in @($bridges)) { Write-Log 'INFO' "Stopping bridge PID $($b.ProcessId)"; Stop-Process -Id $b.ProcessId -Force -ErrorAction SilentlyContinue }
+    $scriptPath = (Join-Path $RepoRoot 'library\integrations\copilot\desktop.ts').Replace('\', '/')
+    $owner = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+    $bridges = Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object {
+        $_.CommandLine -and $_.CommandLine.Replace('\', '/').Contains($scriptPath, [StringComparison]::OrdinalIgnoreCase)
+    }
+    foreach ($bridge in @($bridges)) {
+        $identity = Invoke-CimMethod -InputObject $bridge -MethodName GetOwnerSid
+        if ($identity.ReturnValue -ne 0) { Fail "Cannot establish ownership of bridge PID $($bridge.ProcessId); refusing to stop it." }
+        if ($identity.Sid -eq $owner) {
+            Write-Log 'INFO' "Stopping selected-workspace bridge PID $($bridge.ProcessId)"
+            Stop-Process -Id $bridge.ProcessId -Force -ErrorAction Stop
+        }
+    }
 }
 function Remove-IfExists([string]$Path) {
     if (-not (Test-Path -LiteralPath $Path)) { return }
@@ -973,8 +1283,9 @@ function Initialize-NativePayload {
     if ($script:NativePayloadDirectory) { return }
     $configuration = Join-Path $script:BundleDir 'native-configuration'
     $shell = (Get-Process -Id $PID).Path
-    Invoke-Logged $shell @('-NoProfile', '-File', (Join-Path $PSScriptRoot 'prepare-native-payload.ps1'), '-RepoRoot', $RepoRoot, '-OutDirectory', $configuration) -FailCode 4 | Out-Null
-    $script:NativePayloadDirectory = Join-Path $RepoRoot 'apps/native/A2swe.Production/bin/Release/net10.0-windows/win-x64/publish'
+    Invoke-Logged $shell @('-NoProfile', '-File', (Join-Path $RepoRoot 'scripts\prepare-native-payload.ps1'), '-RepoRoot', $RepoRoot, '-OutDirectory', $configuration) -FailCode 4 | Out-Null
+    [xml]$project = Get-Content -LiteralPath (Join-Path $RepoRoot 'apps\native\A2swe.Production\A2swe.Production.csproj') -Raw
+    $script:NativePayloadDirectory = Join-Path $RepoRoot "apps\native\A2swe.Production\bin\Release\$($project.Project.PropertyGroup.TargetFramework)\$($project.Project.PropertyGroup.RuntimeIdentifier)\publish"
     $script:NativePayloadConfig = Join-Path $configuration 'tauri-native-resources.json'
     $script:NativePayloadManifest = Join-Path $configuration 'native-payload.json'
     foreach ($file in (Get-Content -LiteralPath $script:NativePayloadManifest -Raw | ConvertFrom-Json).files) {
@@ -1058,7 +1369,7 @@ function Invoke-NuGetPackage {
     $companionPath = Join-Path $out 'companion-artifacts.json'
     [IO.File]::WriteAllText($companionPath, (ConvertTo-Json -InputObject $companions -Depth 5), [Text.UTF8Encoding]::new($false))
     $shell = (Get-Process -Id $PID).Path
-    Invoke-Logged $shell @('-NoProfile', '-File', (Join-Path $PSScriptRoot 'package-native-nuget.ps1'),
+    Invoke-Logged $shell @('-NoProfile', '-File', (Join-Path $RepoRoot 'scripts\package-native-nuget.ps1'),
         '-RepoRoot', $RepoRoot, '-DesktopExe', $exe.FullName, '-OutDirectory', $out, '-CompanionManifest', $companionPath,
         '-NativePayloadDirectory', $script:NativePayloadDirectory) -FailCode 4 | Out-Null
     $version = Get-RepoVersion
@@ -1161,11 +1472,12 @@ function Invoke-Build {
 }
 function Invoke-NativeBuild {
     Write-Log 'STEP' '== Node-independent native build =='
+    Install-Dotnet | Out-Null
     if (-not $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER -and -not (Initialize-Msvc)) { Fail 'No x64 MSVC desktop toolchain found.' 2 }
     $version = Get-RepoVersion
     if (@(Get-VersionReport | Where-Object Version -ne $version).Count -gt 0) { Fail 'Release version sources disagree.' 4 }
     $shell = (Get-Process -Id $PID).Path
-    Invoke-Logged $shell @('-NoProfile', '-File', (Join-Path $PSScriptRoot 'build-native-webview.ps1'), '-RepoRoot', $RepoRoot) -FailCode 4 | Out-Null
+    Invoke-Logged $shell @('-NoProfile', '-File', (Join-Path $RepoRoot 'scripts\build-native-webview.ps1'), '-RepoRoot', $RepoRoot) -FailCode 4 | Out-Null
     if (-not (Test-Path -LiteralPath (Join-Path $script:DesktopDir 'dist/index.html'))) { Fail 'Native frontend authoring did not produce the application entrypoint.' 4 }
     Ensure-CargoTauri
     Initialize-NativePayload
@@ -1177,19 +1489,22 @@ function Invoke-NativeBuild {
     Write-Log 'INFO' 'NativeBuild created the same application UI, native EXE, NSIS, MSIX and SDK package without Node/npm.'
 }
 function Ensure-CargoTauri {
-    $pin = '2.12.6'
-    $toolRoot = Join-Path $env:LOCALAPPDATA "a2swe/toolchains/tauri-cli/$pin"
-    $pinned = Join-Path $toolRoot 'bin/cargo-tauri.exe'
-    $candidate = if (Test-Path -LiteralPath $pinned) { $pinned } else { Get-Tool @('cargo-tauri.exe', 'cargo-tauri') }
+    $metadata = Invoke-RestMethod 'https://crates.io/api/v1/crates/tauri-cli' -Headers @{ 'User-Agent' = 'a2swe-toolbox' } -TimeoutSec 90
+    $latest = $metadata.crate.max_stable_version
+    if ($latest -notmatch '^\d+\.\d+\.\d+$') { Fail 'No stable Tauri CLI version returned.' 2 }
+    $toolRoot = Join-Path $env:LOCALAPPDATA "a2swe\toolchains\tauri-cli\$latest"
+    $binary = Join-Path $toolRoot 'bin\cargo-tauri.exe'
+    $candidate = if (Test-Path -LiteralPath $binary) { $binary } else { Get-Tool @('cargo-tauri.exe', 'cargo-tauri') }
     if ($candidate) {
         $detected = (& $candidate --version) -join "`n"
-        if ($LASTEXITCODE -eq 0 -and $detected.Trim() -eq "tauri-cli $pin") { Add-PathPrefix (Split-Path -Parent $candidate); Write-Log 'OK' "Official cargo-tauri ${pin}: $candidate"; return }
+        if ($LASTEXITCODE -eq 0 -and $detected.Trim() -eq "tauri-cli $latest") { Add-PathPrefix (Split-Path -Parent $candidate); Save-ToolReceipt 'tauri-cli' $latest $candidate 'https://crates.io/crates/tauri-cli'; return }
     }
-    Write-Log 'INFO' "Installing exact stable tauri-cli $pin from official crates.io with its lockfile."
-    Invoke-Logged 'cargo' @('install', 'tauri-cli', '--version', "=$pin", '--locked', '--root', $toolRoot) -FailCode 4 | Out-Null
+    Write-Log 'INFO' "Installing latest stable tauri-cli $latest from crates.io."
+    Invoke-Logged 'cargo' @('install', 'tauri-cli', '--version', $latest, '--locked', '--root', $toolRoot) -FailCode 4 | Out-Null
     Add-PathPrefix (Join-Path $toolRoot 'bin')
     $actual = (& cargo tauri --version) -join "`n"
-    if ($LASTEXITCODE -ne 0 -or $actual.Trim() -ne "tauri-cli $pin") { Fail 'The exact pinned official cargo-tauri is not available.' 4 }
+    if ($LASTEXITCODE -ne 0 -or $actual.Trim() -ne "tauri-cli $latest") { Fail 'Latest stable cargo-tauri failed verification.' 4 }
+    Save-ToolReceipt 'tauri-cli' $latest $binary 'https://crates.io/crates/tauri-cli'
 }
 function Invoke-Package {
     Write-Log 'STEP' '== Package =='
@@ -1266,16 +1581,21 @@ function Invoke-Install {
     Write-Log 'OK' "Installed: $($exe.FullName)"
 }
 function Invoke-RegisterWorkspace {
-    $node = Get-Node26
+    $node = if (-not $NativeOnly) { Get-Node26 }
     $registration = Register-A2sweWorkspace -RepoRoot $RepoRoot -NodePath $node
     Write-Log 'OK' "Workspace registered: $($registration.workspace) -> $($registration.registrationPath)"
 }
 function Invoke-Launch {
     Write-Log 'STEP' '== Launch =='
     Stop-A2swe
-    $node = Get-Node26
-    Sync-A2sweNodeEnv $node
-    if (-not $node) { Fail 'Node 26 not found; run -Step Deps first. The desktop bridge will not start on older Node.' 6 }
+    if ($NativeOnly) {
+        $env:A2SWE_NATIVE_ONLY = '1'
+        Write-Log 'INFO' 'Launching the native backend without Node/npm/canvas. Unsupported legacy operations remain explicit errors.'
+    } else {
+        $node = Get-Node26
+        if ($node) { Sync-A2sweNodeEnv $node }
+        else { Write-Log 'INFO' 'Node is absent; the desktop will use its native backend.' }
+    }
     [Environment]::SetEnvironmentVariable('A2SWE_WORKSPACE', $RepoRoot, 'User')
     if ($InstallKind -eq 'Msix') {
         Import-Module Appx -UseWindowsPowerShell -WarningAction SilentlyContinue
@@ -1368,7 +1688,11 @@ function Enter-RepositoryLease([string]$Repository,[int]$TimeoutSeconds=30) {
                 $claimedOwner=$null
                 try {$claimedOwner=Get-Content -LiteralPath (Join-Path $claimed 'owner.json') -Raw|ConvertFrom-Json}catch{}
                 $same=($null -eq $observed -and $null -eq $claimedOwner) -or
-                    ($observed -and $claimedOwner -and $observed.instanceId -eq $claimedOwner.instanceId -and [int]$observed.pid -eq [int]$claimedOwner.pid -and $observed.acquiredAt -eq $claimedOwner.acquiredAt)
+                    ($observed -and $claimedOwner -and
+                    [string]$observed.instanceId -eq [string]$claimedOwner.instanceId -and
+                    [int]$observed.pid -eq [int]$claimedOwner.pid -and
+                    ([DateTime]$observed.acquiredAt).ToUniversalTime().Ticks -eq
+                    ([DateTime]$claimedOwner.acquiredAt).ToUniversalTime().Ticks)
                 if($same){Remove-Item -LiteralPath $claimed -Recurse -Force;continue}
                 try {Rename-Item -LiteralPath $claimed -NewName (Split-Path -Leaf $lock) -ErrorAction Stop}catch{}
             }
@@ -1388,6 +1712,7 @@ function Exit-RepositoryLease($Lease) {
 function Invoke-Toolbox {
     Initialize-Logging
     try {
+        $Step = @(Resolve-ToolboxSteps $Step)
         Initialize-Repository
     } catch {
         $bootstrapCode = if ($_.Exception -is [ToolboxError]) { $_.Exception.Code } else { 1 }
@@ -1401,18 +1726,23 @@ function Invoke-Toolbox {
         'VCToolsInstallDir', 'CC', 'CARGO_HOME', 'CARGO_TARGET_DIR', 'CARGO_INCREMENTAL', 'CARGO_TERM_COLOR',
         'CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER', 'RUSTC_WRAPPER', 'RUSTC_WORKSPACE_WRAPPER',
         'npm_config_cache', 'npm_config_prefer_online', 'A2SWE_WORKSPACE', 'A2SWE_NODE', 'MAMBA_ROOT_PREFIX',
-        'PIP_INDEX_URL', 'UV_DEFAULT_INDEX', 'UV_INDEX_URL', 'UV_SYSTEM_CERTS', 'UV_HTTP_TIMEOUT', 'UV_RETRIES'
+        'PIP_INDEX_URL', 'UV_DEFAULT_INDEX', 'UV_INDEX_URL', 'UV_SYSTEM_CERTS', 'UV_HTTP_TIMEOUT', 'UV_RETRIES',
+        'DOTNET_ROOT', 'A2SWE_PWSH', 'A2SWE_UV', 'A2SWE_NATIVE_ONLY'
     $savedEnvironment = @{}
     foreach ($name in $environmentNames) { $savedEnvironment[$name] = [Environment]::GetEnvironmentVariable($name, 'Process') }
     $repoPath = (Resolve-Path -LiteralPath $RepoRoot).ProviderPath.ToUpperInvariant()
     $digest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($repoPath)))
     $mutex = [Threading.Mutex]::new($false, "Local\a2swe-toolbox-$digest")
     $ownsMutex = $false
+    $toolsMutex = $null
+    $ownsToolsMutex = $false
     $repositoryLease=$null
     try {
-        try { $ownsMutex = $mutex.WaitOne(0) }
+        try { $ownsMutex = $mutex.WaitOne(1000) }
         catch [Threading.AbandonedMutexException] { $ownsMutex = $true }
-        if (-not $ownsMutex) { Fail "A toolbox run already owns $RepoRoot." }
+        if (-not $ownsMutex) {
+            Write-Log 'WARN' "The local PowerShell session mutex is held; the repository lease remains authoritative for $RepoRoot."
+        }
         $repositoryLease=Enter-RepositoryLease -Repository $RepoRoot -TimeoutSeconds 0
         Update-SessionPath
         $steps = if ($Step -contains 'All') {
@@ -1422,16 +1752,25 @@ function Invoke-Toolbox {
         } else { $Step }
         if ($SkipClean) { $steps = @($steps | Where-Object { $_ -ne 'Clean' }) }
         if ($NoUprev) { $steps = @($steps | Where-Object { $_ -ne 'Uprev' }) }
+        if ($steps | Where-Object { $_ -in 'Deps', 'HostUpgrade', 'FrameworkUpgrade', 'AgentSync', 'RenderDeps', 'Gate', 'Build', 'NativeBuild' }) {
+            $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+            $toolsMutex = [Threading.Mutex]::new($false, "Global\a2swe-user-tools-$sid")
+            try { $ownsToolsMutex = $toolsMutex.WaitOne(0) }
+            catch [Threading.AbandonedMutexException] { $ownsToolsMutex = $true }
+            if (-not $ownsToolsMutex) { Fail 'Another toolbox checkout is changing this user''s shared tool installations.' 2 }
+        }
         Write-Log 'INFO' "RepoRoot=$RepoRoot Steps=$($steps -join ',') InstallKind=$InstallKind Python=$PythonVersion Log=$script:LogPath"
         if ((Get-Tool @('git.exe')) -and (Test-Path -LiteralPath (Join-Path $RepoRoot '.git'))) {
             Write-Log 'INFO' "git HEAD $((git -C $RepoRoot rev-parse --short HEAD)) branch $((git -C $RepoRoot branch --show-current)); version $(Get-RepoVersion)"
         } else {
             Write-Log 'INFO' "Framework source distribution without Git metadata; version $(Get-RepoVersion)."
         }
-        if ($steps | Where-Object { $_ -in 'Deps', 'RenderDeps', 'Gate', 'Build' }) { Initialize-BuildCache $steps }
+        if ($steps | Where-Object { $_ -in 'Deps', 'HostUpgrade', 'FrameworkUpgrade', 'RenderDeps', 'Gate', 'Build', 'NativeBuild' }) { Initialize-BuildCache $steps }
         foreach ($s in $steps) {
             switch ($s) {
                 'Deps' { Invoke-Deps } 'RenderDeps' { Install-RenderDependencies }
+                'HostUpgrade' { Invoke-HostUpgrade } 'AgentSync' { Sync-CopilotAgents }
+                'FrameworkUpgrade' { Invoke-FrameworkUpgrade }
                 'Clean' { Invoke-Clean } 'Uprev' { Invoke-Uprev } 'Gate' { Invoke-Gate }
                 'Build' { Invoke-Build } 'NativeBuild' { Invoke-NativeBuild } 'Package' { Invoke-Package } 'NuGet' { Invoke-NuGetPackage } 'Install' { Invoke-Install } 'Launch' { Invoke-Launch } 'Verify' { Invoke-Verify } 'Workspace' { Invoke-RegisterWorkspace }
             }
@@ -1456,10 +1795,12 @@ function Invoke-Toolbox {
         if ($repositoryLease) { Exit-RepositoryLease $repositoryLease }
         if ($ownsMutex) { $mutex.ReleaseMutex() }
         $mutex.Dispose()
+        if ($ownsToolsMutex) { $toolsMutex.ReleaseMutex() }
+        if ($toolsMutex) { $toolsMutex.Dispose() }
         Write-Host "Log: $script:LogPath" -ForegroundColor $(if ($exitCode -eq 0) { 'Green' } else { 'Yellow' })
         Stop-Logging
     }
     exit $exitCode
 }
 
-Invoke-Toolbox
+if ($MyInvocation.InvocationName -ne '.') { Invoke-Toolbox }
