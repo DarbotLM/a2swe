@@ -22,10 +22,13 @@ New-Item -ItemType Directory -Path $stage | Out-Null
 try {
     $web = Join-Path $stage 'apps/desktop'
     $core = Join-Path $stage 'packages/core/src'
-    New-Item -ItemType Directory -Path $web,$core | Out-Null
+    $library = Join-Path $stage 'library'
+    New-Item -ItemType Directory -Path $web,$core,$library | Out-Null
     Copy-Item -LiteralPath (Join-Path $desktop 'src') -Destination $web -Recurse
     Copy-Item -LiteralPath (Join-Path $desktop 'tsconfig.json') -Destination $web
     Copy-Item -LiteralPath (Join-Path $root 'packages/core/src/audience-types.ts'),(Join-Path $root 'packages/core/src/project-output-card.ts') -Destination $core
+    # NewProject.tsx bundles the shared media preset catalog by value; keep its repo-relative path.
+    Copy-Item -LiteralPath (Join-Path $root 'library/media-presets.json') -Destination $library
     foreach ($package in $sources) {
         $name = $package.name.Replace('@esbuild/win32-x64', "@esbuild/win32-$architecture")
         $entry = $lock['node_modules/' + $name]
