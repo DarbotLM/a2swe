@@ -12,7 +12,7 @@ The embedded speech producer calls actual Misaki G2P and passes the resulting ph
 
 Native checks bind canonical digests/evidence and asset approvals; they do not implement the complete core JSON Schema or replace editorial review. `fullSchemaValidation:false`, `certifiedRelease:false` and `promoted:false` are explicit in the manifest. Equal-input reruns verify every retained file hash before using the package; mutated or incomplete caches fail closed.
 
-Run `pwsh -File tests/native-production.ps1 -Workspace <root> -Scratch <new empty test folder>` for the real isolated regression (actual speech/model inference and encode, no mocks). It masks Node from PATH and tests all eight primaries, editable OOXML, sibling movie target, original asset embedding, cache hashes and rejected/mutated assets.
+Run `pwsh -File tests/native-production.ps1 -Workspace <root> -Scratch <new empty test folder>` for the real isolated production verification (actual speech/model inference and encode, no mocks). It masks Node from PATH and tests all eight primaries, editable OOXML, sibling movie target, original asset embedding, cache hashes and rejected/mutated assets.
 
 ## Author a new project from its actual brief
 
@@ -26,4 +26,4 @@ Initial UI request/spec metadata is preserved. Existing authored canonical input
 
 `intake/native-author-status.json` is replaced atomically and `intake/native-author-events.jsonl` is appended with `{schemaVersion,sequence,at,projectId,phase,status,detail,pid,workerStartedAt,outputRoot,manifestPath}`. Phases include `starting`, optional `discovery`, `sources`, `model`, `validation`, `committing`, `production`, `completed` and `failed`. Source requests are bounded45seconds each, ACP turns600seconds by default, native production30minutes, and the author-job worker enforces a one-hour overall deadline independently of the desktop lifetime. A per-project exclusive lock prevents duplicate authoring workers.
 
-Run `dotnet run --project apps/native/A2swe.Production.Regression -- <framework-root>` for owned synthetic schema/quote/reference/private-address regressions. These are separate from a real Copilot/source/audio/movie acceptance run.
+Run `dotnet run --project apps/native/A2swe.Production -c Release -- --verify-authoring <framework-root>` for owned synthetic production validation of schema, quote, reference, and private-address behavior. This runs inside the shipping production executable; real Copilot/source/audio/movie acceptance remains a separate production run.

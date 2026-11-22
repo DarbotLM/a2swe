@@ -407,7 +407,7 @@ function Invoke-FrameworkUpgrade {
     Write-Log 'STEP' '== Latest framework dependencies =='
     $latest = Install-Dotnet
     $framework = 'net' + ([version]$latest).Major + '.0'
-    foreach ($name in 'A2swe.Agent.Client', 'A2swe.Production', 'A2swe.Production.Regression') {
+    foreach ($name in 'A2swe.Agent.Client', 'A2swe.Production') {
         $file = Join-Path $RepoRoot "apps\native\$name\$name.csproj"
         $source = [IO.File]::ReadAllText($file)
         $pattern = '<TargetFramework>net\d+\.0(?<platform>-windows)?</TargetFramework>'

@@ -107,7 +107,7 @@ jobs:
       - run: dotnet build apps/native/A2swe.Agent.Client -c Release -warnaserror
       - run: dotnet build apps/native/A2swe.Production -c Release -warnaserror
       - name: Test native authoring with offline fixtures
-        run: dotnet run --project apps/native/A2swe.Production.Regression -c Release
+        run: dotnet run --project apps/native/A2swe.Production -c Release -- --verify-authoring ${{ github.workspace }}
       - name: Build production webview with the standalone compiler
         run: ./scripts/build-native-webview.ps1
       - run: cargo test --locked --release --features custom-protocol --manifest-path apps/desktop/src-tauri/Cargo.toml
