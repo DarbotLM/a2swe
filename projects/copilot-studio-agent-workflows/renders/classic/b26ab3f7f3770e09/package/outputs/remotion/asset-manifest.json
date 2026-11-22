@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentDigest": "04afd34ae617b810dd7f739a5dd95f5e2c87baf1b4c3e173ef5137b41caa4c61",
+  "audio": {
+    "required": true,
+    "path": "public/assets/copilot-studio-agent-workflows/audio.wav",
+    "metadataPath": "audio/narration-metadata.json",
+    "narrationManifestPath": "speech/narration-manifest.json",
+    "narrationSha256": "39b233795963b5ea813bb7f6ae4b8f72531eb82176c21c0a17a308702e5c5341",
+    "expectedDurationSeconds": 92.45,
+    "maxDurationDriftSeconds": 0.06666666666666667,
+    "sampleRate": 48000,
+    "voiceProfile": {
+      "id": "am_michael",
+      "name": "Michael (stock, US)",
+      "language": "a",
+      "speed": 1,
+      "kind": "stock",
+      "description": "Stock Kokoro English style pack.",
+      "pronunciations": {
+        "Cowork": "co-work",
+        "MCP": "M C P",
+        "Raybot": "Ray bot",
+        "Claude Sonnet 4.6": "Claude Sonnet four point six"
+      }
+    },
+    "source": "Generated locally from digest-bound narration via Python 3.15 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
+    "digestBoundInContentIR": true,
+    "command": "npm run audio"
+  },
+  "assets": []
+}

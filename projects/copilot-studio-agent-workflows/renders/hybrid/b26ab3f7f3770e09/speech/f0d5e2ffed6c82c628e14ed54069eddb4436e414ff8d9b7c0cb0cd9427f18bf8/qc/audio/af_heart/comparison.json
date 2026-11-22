@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "profile": {
+    "id": "af_heart",
+    "name": "Heart (stock, US)",
+    "language": "a",
+    "speed": 0.94,
+    "kind": "stock",
+    "description": "Stock Kokoro English style pack.",
+    "pronunciations": {
+      "Cowork": "co-work",
+      "MCP": "M C P",
+      "Raybot": "Ray bot",
+      "Claude Sonnet 4.6": "Claude Sonnet four point six"
+    }
+  },
+  "narrationSha256": "40995e6cc7c64d126f2f06f45eccbe17045714aa95b67e7318a135b4525c7742",
+  "voiceTensorSha256": "d583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b",
+  "phonemesSha256": "63f1f73ba9fa4d1d8e03c3c48bdddd53324a6d1bb58a78b4fb9c91d750fcf55d",
+  "cleanup": "off",
+  "waveformParity": "not_expected_independent_stochastic_excitation",
+  "outputs": [
+    {
+      "engine": "kokoro_onnx",
+      "audio": "kokoro_onnx.wav",
+      "metadata": "kokoro_onnx.json",
+      "sha256": "709a350b857fc2f060f2f4c47f0f6b9dd9556cfeb5bf5c7df575ecca585573bd",
+      "durationSeconds": 68.125,
+      "rawAudio": {
+        "dc": 0.00000882737758339683,
+        "peak": 0.9133472442626953,
+        "rms": 0.05098212215913555
+      }
+    }
+  ]
+}

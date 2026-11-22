@@ -1,0 +1,294 @@
+{
+  "$schema": "https://darbotlm.github.io/adaptive-slide/schemas/deck.schema.json",
+  "type": "AdaptiveDeck",
+  "version": "1.0",
+  "metadata": {
+    "title": "Ignite Copilot: build, ground, evaluate",
+    "author": "a2swe-native",
+    "description": "Use the Ignite recap to build an evidence-first Copilot workflow: connect the work, version reusable skills, and evaluate before publishing. This internal briefing distinguishes observations in the recording from implementation recommendations.",
+    "contentDigest": "1fb6f8c3a1cd32324f770073fe6941b300c52684dc0f5278a71552a7d698465a"
+  },
+  "defaults": {
+    "layout": "stack",
+    "transition": "fade",
+    "padding": "large"
+  },
+  "slides": [
+    {
+      "id": "scene-1",
+      "type": "AdaptiveSlide",
+      "title": "Ignite Copilot: build, ground, evaluate",
+      "layout": {
+        "mode": "stack",
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Text",
+          "text": "Ignite Copilot: build, ground, evaluate",
+          "style": "heading",
+          "weight": "bolder"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "Use the Ignite recap to build an evidence-first Copilot workflow: connect the work, version reusable\nskills, and evaluate before publishing. This internal briefing distinguishes observations in the recording\nfrom implementation recommendations.",
+          "style": "body"
+        }
+      ],
+      "notes": "Build one representative workflow with source-linked review and measurable release gates before expanding its scope.\nClaims: \nSources: "
+    },
+    {
+      "id": "scene-2",
+      "type": "AdaptiveSlide",
+      "title": "One connected system",
+      "layout": {
+        "mode": "stack",
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Text",
+          "text": "One connected system",
+          "style": "heading",
+          "weight": "bolder"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "Treat the recap as an implementation agenda. Start with one business workflow and record its users,\nevidence, tools, permissions and expected outcomes.",
+          "style": "body"
+        }
+      ],
+      "notes": "Source observation: The recording presents Copilot, Copilot Studio and Power Platform as a connected system for engaging, reasoning, executing and optimizing work. Implementation actions are recommendations authored for this project, not additional product announcements.\nClaims: claim-connected-system\nSources: ignite-recording"
+    },
+    {
+      "id": "scene-3",
+      "type": "AdaptiveSlide",
+      "title": "Build in the flow of work",
+      "layout": {
+        "mode": "stack",
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Text",
+          "text": "Build in the flow of work",
+          "style": "heading",
+          "weight": "bolder"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "Separate a useful prototype from a deployable system. Keep environment configuration, source\ncontrol, data dependencies and rollback requirements explicit.",
+          "style": "body"
+        }
+      ],
+      "notes": "Source observation: A slide in the recording describes building apps with Cowork in Copilot and deploying them to a fully managed platform. Implementation actions are recommendations authored for this project, not additional product announcements.\nClaims: claim-managed-apps\nSources: ignite-recording"
+    },
+    {
+      "id": "scene-4",
+      "type": "AdaptiveSlide",
+      "title": "Describe the business goal",
+      "layout": {
+        "mode": "stack",
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Text",
+          "text": "Describe the business goal",
+          "style": "heading",
+          "weight": "bolder"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "Turn a business request into observable acceptance criteria. Keep the original brief, generated plan and\ntest evidence together so changes can be reviewed.",
+          "style": "body"
+        }
+      ],
+      "notes": "Source observation: The recording describes a maker experience that starts with a business goal and iteratively assembles a solution. Implementation actions are recommendations authored for this project, not additional product announcements.\nClaims: claim-goal-first\nSources: ignite-recording"
+    },
+    {
+      "id": "scene-5",
+      "type": "AdaptiveSlide",
+      "title": "Reusable skills, visible ownership",
+      "layout": {
+        "mode": "stack",
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Text",
+          "text": "Reusable skills, visible ownership",
+          "style": "heading",
+          "weight": "bolder"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "Define each skill by its inputs, outputs and allowed tools. Version the contract and test reuse across\nscenarios. The source slide is marked preview; this briefing does not independently verify availability.",
+          "style": "body"
+        }
+      ],
+      "notes": "Source observation: The recording shows a preview slide about creating, reusing, sharing and centrally governing skills. Implementation actions are recommendations authored for this project, not additional product announcements.\nClaims: claim-reusable-skills\nSources: ignite-recording"
+    },
+    {
+      "id": "scene-6",
+      "type": "AdaptiveSlide",
+      "title": "Evaluate before publishing",
+      "layout": {
+        "mode": "stack",
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Text",
+          "text": "Evaluate before publishing",
+          "style": "heading",
+          "weight": "bolder"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "Use source-integrity checks, transcript review, topic coverage, retrieval challenges and negative\ncontrols. Report pending editorial and speech-accuracy checks honestly; automated coverage is not\nfactual certification.",
+          "style": "body"
+        }
+      ],
+      "notes": "Source observation: The recording explicitly emphasizes evaluation, graders, safety tests and review blockers before publication. Implementation actions are recommendations authored for this project, not additional product announcements.\nClaims: claim-evaluate-first\nSources: ignite-recording"
+    },
+    {
+      "id": "scene-7",
+      "type": "AdaptiveSlide",
+      "title": "Evidence · claim-connected-system",
+      "layout": {
+        "mode": "stack",
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Text",
+          "text": "Evidence · claim-connected-system",
+          "style": "heading",
+          "weight": "bolder"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "The recording presents Copilot, Copilot Studio and Power Platform as a connected system for\nengaging, reasoning, executing and optimizing work.",
+          "style": "body"
+        }
+      ],
+      "notes": "Enterprise Al: Power Platform + Copilot Studio\nvideo t=564.562s; intake/video-context/77421c81618785f1fd67c27f3c362be2d43c35a1d0d4f08279c15b3f58536075/frames/frame-0019.png; frame sha256=5ab8f55ce848fa3184fc7ad419e5012ede6129a907e54443306698bbb70e7659; Windows OCR text (machine-extracted)\nClaims: claim-connected-system\nSources: ignite-recording"
+    },
+    {
+      "id": "scene-8",
+      "type": "AdaptiveSlide",
+      "title": "Evidence · claim-managed-apps",
+      "layout": {
+        "mode": "stack",
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Text",
+          "text": "Evidence · claim-managed-apps",
+          "style": "heading",
+          "weight": "bolder"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "A slide in the recording describes building apps with Cowork in Copilot and deploying them to a fully\nmanaged platform.",
+          "style": "body"
+        }
+      ],
+      "notes": "Build apps with Cowork in Copilot\nvideo t=1411.438s; intake/video-context/77421c81618785f1fd67c27f3c362be2d43c35a1d0d4f08279c15b3f58536075/frames/frame-0046.png; frame sha256=f891cbbc36bfa88861990b7891878668f2db75e48dbe91a430b1bdf378d65242; Windows OCR text (machine-extracted)\nClaims: claim-managed-apps\nSources: ignite-recording"
+    },
+    {
+      "id": "scene-9",
+      "type": "AdaptiveSlide",
+      "title": "Evidence · claim-goal-first",
+      "layout": {
+        "mode": "stack",
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Text",
+          "text": "Evidence · claim-goal-first",
+          "style": "heading",
+          "weight": "bolder"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "The recording describes a maker experience that starts with a business goal and iteratively assembles a\nsolution.",
+          "style": "body"
+        }
+      ],
+      "notes": "Describe the business goal;\nvideo t=1944.688s; intake/video-context/77421c81618785f1fd67c27f3c362be2d43c35a1d0d4f08279c15b3f58536075/frames/frame-0063.png; frame sha256=92662d40eefcbb53286367bdddc5d47fc075966a6e4f7c23869bf80894ab10cf; Windows OCR text (machine-extracted)\nClaims: claim-goal-first\nSources: ignite-recording"
+    },
+    {
+      "id": "scene-10",
+      "type": "AdaptiveSlide",
+      "title": "Evidence · claim-reusable-skills",
+      "layout": {
+        "mode": "stack",
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Text",
+          "text": "Evidence · claim-reusable-skills",
+          "style": "heading",
+          "weight": "bolder"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "The recording shows a preview slide about creating, reusing, sharing and centrally governing skills.",
+          "style": "body"
+        }
+      ],
+      "notes": "Skills: create, reuse, share and govern centrally\nvideo t=2132.875s; intake/video-context/77421c81618785f1fd67c27f3c362be2d43c35a1d0d4f08279c15b3f58536075/frames/frame-0069.png; frame sha256=4469f1ffa4cb65f5cdf34955addbb1214db6fa4d54e7ce6b226e041be9be48cb; Windows OCR text (machine-extracted)\nClaims: claim-reusable-skills\nSources: ignite-recording"
+    },
+    {
+      "id": "scene-11",
+      "type": "AdaptiveSlide",
+      "title": "Evidence · claim-evaluate-first",
+      "layout": {
+        "mode": "stack",
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Text",
+          "text": "Evidence · claim-evaluate-first",
+          "style": "heading",
+          "weight": "bolder"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "The recording explicitly emphasizes evaluation, graders, safety tests and review blockers before\npublication.",
+          "style": "body"
+        }
+      ],
+      "notes": "Evaluate before you publish\nvideo t=2352.438s; intake/video-context/77421c81618785f1fd67c27f3c362be2d43c35a1d0d4f08279c15b3f58536075/frames/frame-0076.png; frame sha256=a09237f44ce5b1fd1aa84636725e65baf8d03ebb51d1ebf25a9707cdb3f7dc84; Windows OCR text (machine-extracted)\nClaims: claim-evaluate-first\nSources: ignite-recording"
+    },
+    {
+      "id": "scene-12",
+      "type": "AdaptiveSlide",
+      "title": "Source · ignite-recording",
+      "layout": {
+        "mode": "stack",
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Text",
+          "text": "Source · ignite-recording",
+          "style": "heading",
+          "weight": "bolder"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "Fresh from Microsoft Ignite 2026 — supplied meeting recording\n\nurn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+          "style": "body"
+        }
+      ],
+      "notes": "Source content SHA256: 805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3\nClaims: \nSources: ignite-recording"
+    }
+  ]
+}

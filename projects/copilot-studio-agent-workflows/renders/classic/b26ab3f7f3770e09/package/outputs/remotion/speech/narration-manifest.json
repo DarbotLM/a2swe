@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentId": "copilot-studio-agent-workflows",
+  "contentDigest": "04afd34ae617b810dd7f739a5dd95f5e2c87baf1b4c3e173ef5137b41caa4c61",
+  "text": "Bottom line: let agent flows carry the predictable steps, let generative orchestration route the judgment calls, and add child agents, connected agents and MCP tools only where they earn their place.\n\nCopilot Studio now builds agents and workflows side by side. An agent flow starts from a trigger, runs at least one action, and can run prompts, call agents and pause for human review.\n\nWith generative orchestration the agent picks the best tools, knowledge, topics and other agents for each request or event. Admins can hold an environment to classic, trigger-phrase orchestration.\n\nAgents can hand work to each other. Child agents are lightweight agents inside the main agent; connected agents live outside it. Multi-agent orchestration is powerful, but only worth it when one agent is not enough.\n\nConnect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. External servers are on you: connect only the ones you trust.\n\nRaybot is a Ray expert agent built in the new Coral runtime on Claude Sonnet 4.6, entirely through Playwright MCP. Its tools include agent workflows, and its audit maps the new Workflows designer.",
+  "segments": [
+    {
+      "text": "Bottom line: let agent flows carry the predictable steps, let generative orchestration route the judgment calls, and add child agents, connected agents and MCP tools only where they earn their place.",
+      "sceneId": "title"
+    },
+    {
+      "text": "Copilot Studio now builds agents and workflows side by side. An agent flow starts from a trigger, runs at least one action, and can run prompts, call agents and pause for human review.",
+      "sceneId": "one-studio"
+    },
+    {
+      "text": "With generative orchestration the agent picks the best tools, knowledge, topics and other agents for each request or event. Admins can hold an environment to classic, trigger-phrase orchestration.",
+      "sceneId": "orchestrate"
+    },
+    {
+      "text": "Agents can hand work to each other. Child agents are lightweight agents inside the main agent; connected agents live outside it. Multi-agent orchestration is powerful, but only worth it when one agent is not enough.",
+      "sceneId": "connected-agents"
+    },
+    {
+      "text": "Connect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. External servers are on you: connect only the ones you trust.",
+      "sceneId": "mcp-tools"
+    },
+    {
+      "text": "Raybot is a Ray expert agent built in the new Coral runtime on Claude Sonnet 4.6, entirely through Playwright MCP. Its tools include agent workflows, and its audit maps the new Workflows designer.",
+      "sceneId": "raybot"
+    }
+  ],
+  "narrationSha256": "39b233795963b5ea813bb7f6ae4b8f72531eb82176c21c0a17a308702e5c5341",
+  "language": "en",
+  "externalTransfer": false,
+  "voiceProfile": {
+    "id": "am_michael",
+    "name": "Michael (stock, US)",
+    "language": "a",
+    "speed": 1,
+    "kind": "stock",
+    "description": "Stock Kokoro English style pack.",
+    "pronunciations": {
+      "Cowork": "co-work",
+      "MCP": "M C P",
+      "Raybot": "Ray bot",
+      "Claude Sonnet 4.6": "Claude Sonnet four point six"
+    }
+  },
+  "outputWav": "public/assets/copilot-studio-agent-workflows/audio.wav",
+  "metadataPath": "audio/narration-metadata.json",
+  "sampleRate": 48000,
+  "channels": 2,
+  "expectedDurationSeconds": 75,
+  "maxDurationDriftSeconds": 0.06666666666666667,
+  "allowedEngines": [
+    "kokoro",
+    "kokoro_onnx"
+  ],
+  "modelPathContract": {
+    "kokoro": [
+      "A2SWE_KOKORO_CONFIG",
+      "A2SWE_KOKORO_WEIGHTS",
+      "KOKORO_ONNX_VOICES"
+    ],
+    "kokoro_onnx": [
+      "KOKORO_ONNX_MODEL",
+      "KOKORO_ONNX_VOICES"
+    ]
+  }
+}

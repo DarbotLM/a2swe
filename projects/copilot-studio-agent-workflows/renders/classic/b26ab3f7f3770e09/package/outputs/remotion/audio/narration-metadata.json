@@ -1,0 +1,202 @@
+{
+  "audioCleanup": {
+    "actions": [
+      "speech_dc_highpass",
+      "speech_boundary_fade"
+    ],
+    "after": {
+      "dcOffset": -2.041622947090982e-12,
+      "highFrequencyRatio8k": 0.0018845845269773358,
+      "rmsDbfs": -27.870835391854282,
+      "spectralFlatness": 1.5964883450171586e-07
+    },
+    "before": {
+      "dcOffset": 1.3048984328634106e-05,
+      "highFrequencyRatio8k": 0.001884331811980501,
+      "rmsDbfs": -27.87020679798678,
+      "spectralFlatness": 1.4903268960784412e-07
+    },
+    "mode": "auto",
+    "policy": {
+      "lowpassHz": "11500",
+      "mode": "auto"
+    }
+  },
+  "audioFile": "public/assets/copilot-studio-agent-workflows/audio.wav",
+  "audioSha256": "b3cacf93bee4078bb2df3791bb3fd9de8685cf5a21ba40b30560aa3d2abdef6c",
+  "channels": 2,
+  "cleanupPolicy": {
+    "lowpassHz": "11500",
+    "mode": "auto"
+  },
+  "contentDigest": "04afd34ae617b810dd7f739a5dd95f5e2c87baf1b4c3e173ef5137b41caa4c61",
+  "durationSeconds": 92.45,
+  "engine": "kokoro_onnx",
+  "forks": {
+    "kokoro": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro-0.9.4-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "83098d9978ecda299c69205d76cc15e8faa053e5267296416c86f1989672e712",
+      "url": "https://github.com/DarbotLM/kokoro/commit/af3f19bff5ecc3cdba4a7be3cbb242ef59f632da",
+      "version": "0.9.4"
+    },
+    "kokoro-onnx": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro_onnx-0.6.1-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "cf3b08b2eabbe2843f57ad525c73072ff446c433dbb5e30b55a2d25803f8d4da",
+      "url": "https://github.com/DarbotLM/kokoro-onnx/commit/40906b172c7cecff3713f8ecae2e5c9a12687717",
+      "version": "0.6.1"
+    },
+    "misaki": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/misaki-0.9.4+py315.1-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "c0ae1243c9bf33ae033f1ad4b1df6a16646acbe4c4a41c4adf477d2b8e8f57e7",
+      "url": "https://github.com/DarbotLM/misaki/commit/71ce0f636d5ea3ce58dd9b94e35a99f519f2197c",
+      "version": "0.9.4+py315.1"
+    }
+  },
+  "inputSampleRate": 24000,
+  "interpreter": "G:\\a2swe\\.a2swe\\speech315\\python.exe",
+  "mastering": {
+    "gainDb": 8.67,
+    "inputLufs": -24.38,
+    "limitedSampleRatio": 0.02963,
+    "maxLimiterReductionDb": 5.52,
+    "outputLufs": -16.04,
+    "outputTruePeakDbtp": -1.5,
+    "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
+    "targetLufs": -16.0,
+    "truePeakCeilingDbtp": -1.5
+  },
+  "models": {
+    "voices": {
+      "path": "C:\\Users\\dayour\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
+      "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+    },
+    "weights": {
+      "path": "C:\\Users\\dayour\\Downloads\\kokoro-onnx\\kokoro-v1.0.onnx",
+      "sha256": "38d9b475042451924cfc9313cdf1e996da27228ab51ffa96a69e7ac7c6942bfa"
+    }
+  },
+  "narrationSha256": "39b233795963b5ea813bb7f6ae4b8f72531eb82176c21c0a17a308702e5c5341",
+  "producer": "scripts/synthesize-audio.py",
+  "producerSha256": "047e49e7d51cdc2cf04f58950b27d329f9c1ca61849bd7c3a5afa81338cfdea9",
+  "python": "3.15.2",
+  "rawAudio": {
+    "dc": 1.3048983885740213e-05,
+    "peak": 0.5819335579872131,
+    "rms": 0.040412589721979836
+  },
+  "requestedDurationSeconds": 75.0,
+  "requirementsLockSha256": "0dad9987e0adc0574ed09bfa475005edf2828c21ac06f168664384bb5fb58d8c",
+  "sampleRate": 48000,
+  "schemaVersion": "1.0.0",
+  "segments": [
+    {
+      "endSeconds": 15.175,
+      "index": 0,
+      "sceneId": "title",
+      "startSeconds": 0.25,
+      "text": "Bottom line: let agent flows carry the predictable steps, let generative orchestration route the judgment calls, and add child agents, connected agents and MCP tools only where they earn their place."
+    },
+    {
+      "endSeconds": 29.475,
+      "index": 1,
+      "sceneId": "one-studio",
+      "startSeconds": 15.725,
+      "text": "Copilot Studio now builds agents and workflows side by side. An agent flow starts from a trigger, runs at least one action, and can run prompts, call agents and pause for human review."
+    },
+    {
+      "endSeconds": 44.25,
+      "index": 2,
+      "sceneId": "orchestrate",
+      "startSeconds": 30.025,
+      "text": "With generative orchestration the agent picks the best tools, knowledge, topics and other agents for each request or event. Admins can hold an environment to classic, trigger-phrase orchestration."
+    },
+    {
+      "endSeconds": 60.3,
+      "index": 3,
+      "sceneId": "connected-agents",
+      "startSeconds": 44.8,
+      "text": "Agents can hand work to each other. Child agents are lightweight agents inside the main agent; connected agents live outside it. Multi-agent orchestration is powerful, but only worth it when one agent is not enough."
+    },
+    {
+      "endSeconds": 75.55,
+      "index": 4,
+      "sceneId": "mcp-tools",
+      "startSeconds": 60.85,
+      "text": "Connect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. External servers are on you: connect only the ones you trust."
+    },
+    {
+      "endSeconds": 91.95,
+      "index": 5,
+      "sceneId": "raybot",
+      "startSeconds": 76.1,
+      "text": "Raybot is a Ray expert agent built in the new Coral runtime on Claude Sonnet 4.6, entirely through Playwright MCP. Its tools include agent workflows, and its audit maps the new Workflows designer."
+    }
+  ],
+  "speechRuntimeSha256": "a9e6106191c935032636fc52d1b15feb26695b8c6ac0aefa59e96c1d783923a7",
+  "speechSourcesSha256": "99a2b9ae4160db8d625c38b32ad0ac488d4b3174170500ac88912f446ed3191a",
+  "voice": {
+    "lang": "a",
+    "phonemeSegments": [
+      [
+        "b\u02c8\u0251T\u0259m l\u02c8In: l\u02c8\u025bt \u02c8A\u02a4\u1d4ant fl\u02c8Oz k\u02c8\u025b\u0279i \u00f0\u0259 p\u0279id\u02c8\u026akt\u0259b\u1d4al st\u02c8\u025bps, l\u02c8\u025bt \u02a4\u02c8\u025bn\u0259\u0279\u0259T\u026av \u02cc\u0254\u0279k\u0259st\u0279\u02c8A\u0283\u0259n \u0279\u02c8ut \u00f0\u0259 \u02a4\u02c8\u028c\u02a4m\u0259nt k\u02c8\u0254lz, \u00e6nd \u02c8\u00e6d \u02a7\u02c8Ild \u02c8A\u02a4\u1d4ants, k\u0259n\u02c8\u025bkt\u1d7bd \u02c8A\u02a4\u1d4ants \u00e6nd \u02c8\u025bm s\u02c8i p\u02c8i t\u02c8ulz \u02c8Onli w\u02cc\u025b\u0279 \u00f0A \u02c8\u025c\u0279n \u00f0\u025b\u0279 pl\u02c8As."
+      ],
+      [
+        "k\u02c8Op\u02ccIl\u0259t st\u02c8udiO n\u02c8W b\u02c8\u026aldz \u02c8A\u02a4\u1d4ants \u00e6nd w\u02c8\u025c\u0279kfl\u02ccOz s\u02c8Id bI s\u02c8Id. \u0250n \u02c8A\u02a4\u1d4ant fl\u02c8O st\u02c8\u0251\u0279ts f\u0279\u028cm \u0250 t\u0279\u02c8\u026a\u0261\u0259\u0279, \u0279\u02c8\u028cnz \u00e6t l\u02c8ist w\u02c8\u028cn \u02c8\u00e6k\u0283\u0259n, \u00e6nd k\u00e6n \u0279\u02c8\u028cn p\u0279\u02c8\u0251mpts, k\u02c8\u0254l \u02c8A\u02a4\u1d4ants \u00e6nd p\u02c8\u0254z f\u0254\u0279 hj\u02c8um\u0259n \u0279\u0259vj\u02c8u."
+      ],
+      [
+        "w\u02cc\u026a\u00f0 \u02a4\u02c8\u025bn\u0259\u0279\u0259T\u026av \u02cc\u0254\u0279k\u0259st\u0279\u02c8A\u0283\u0259n \u00f0i \u02c8A\u02a4\u1d4ant p\u02c8\u026aks \u00f0\u0259 b\u02c8\u025bst t\u02c8ulz, n\u02c8\u0251l\u0259\u02a4, t\u02c8\u0251p\u026aks \u00e6nd \u02c8\u028c\u00f0\u0259\u0279 \u02c8A\u02a4\u1d4ants f\u0254\u0279 \u02c8i\u02a7 \u0279\u0259kw\u02c8\u025bst \u0254\u0279 \u0259v\u02c8\u025bnt. \u02c8\u00e6dm\u02cc\u026anz k\u00e6n h\u02c8Old \u0250n \u0259nv\u02c8I\u0279\u0259nm\u1d4ant t\u0259 kl\u02c8\u00e6s\u026ak, t\u0279\u02c8\u026a\u0261\u0259\u0279f\u0279\u02ccAz \u02cc\u0254\u0279k\u0259st\u0279\u02c8A\u0283\u0259n."
+      ],
+      [
+        "\u02c8A\u02a4\u1d4ants k\u00e6n h\u02c8\u00e6nd w\u02c8\u025c\u0279k t\u028a \u02c8i\u02a7 \u02c8\u028c\u00f0\u0259\u0279. \u02a7\u02c8Ild \u02c8A\u02a4\u1d4ants \u0251\u0279 l\u02c8Itw\u02ccAt \u02c8A\u02a4\u1d4ants \u026ans\u02c8Id \u00f0\u0259 m\u02c8An \u02c8A\u02a4\u1d4ant; k\u0259n\u02c8\u025bkt\u1d7bd \u02c8A\u02a4\u1d4ants l\u02c8\u026av \u02ccWts\u02c8Id \u026at. m\u02cc\u028clti\u02c8A\u02a4\u1d4ant \u02cc\u0254\u0279k\u0259st\u0279\u02c8A\u0283\u0259n \u026az p\u02c8W\u0259\u0279f\u1d4al, b\u02cc\u028ct \u02c8Onli w\u02c8\u025c\u0279\u03b8 \u026at w\u02cc\u025bn w\u02c8\u028cn \u02c8A\u02a4\u1d4ant \u026az n\u02cc\u0251t \u026an\u02c8\u028cf."
+      ],
+      [
+        "k\u0259n\u02c8\u025bkt \u0250n \u02c8\u025bm s\u02c8i p\u02c8i s\u02c8\u025c\u0279v\u0259\u0279 \u00e6nd \u02c8\u025bv\u0259\u0279i t\u02c8ul \u00e6nd \u0279\u02c8is\u02cc\u0254\u0279s \u026at p\u02c8\u028cbl\u026a\u0283\u1d7bz \u0283\u02c8Oz \u02cc\u028cp \u026an k\u02c8Op\u02ccIl\u0259t st\u02c8udiO, \u00e6nd st\u02c8Az k\u02c8\u025c\u0279\u0259nt \u00e6z \u00f0\u0259 s\u02c8\u025c\u0279v\u0259\u0279 \u02a7\u02c8An\u02a4\u1d7bz. \u026akst\u02c8\u025c\u0279n\u1d4al s\u02c8\u025c\u0279v\u0259\u0279z \u0251\u0279 \u02cc\u0254n ju: k\u0259n\u02c8\u025bkt \u02c8Onli \u00f0\u0259 w\u02c8\u028cnz ju t\u0279\u02c8\u028cst."
+      ],
+      [
+        "\u0279\u02c8A b\u02c8\u0251t \u026az \u0250 \u0279\u02c8A \u02c8\u025bksp\u02cc\u025c\u0279t \u02c8A\u02a4\u1d4ant b\u02c8\u026alt \u026an \u00f0\u0259 n\u02c8u k\u02c8\u0254\u0279\u0259l \u0279\u02c8\u028cntIm \u02cc\u0254n kl\u02c8\u0254d s\u02c8\u0251n\u0259t f\u02c8\u0254\u0279 p\u02c8Ynt s\u02c8\u026aks, \u0259nt\u02c8I\u0259\u0279li \u03b8\u0279u pl\u02c8A\u0279\u02ccIt \u02c8\u025bm s\u02c8i p\u02c8i \u02cc\u026ats t\u02c8ulz \u026ankl\u02c8ud \u02c8A\u02a4\u1d4ant w\u02c8\u025c\u0279kfl\u02ccOz, \u00e6nd \u026ats \u02c8\u0254d\u0259t m\u02c8\u00e6ps \u00f0\u0259 n\u02c8u w\u02c8\u025c\u0279kfl\u02ccOz d\u0259z\u02c8In\u0259\u0279."
+      ]
+    ],
+    "phonemesSha256": "56c8d901e23b934fb43e54c7ebeced0d521601eec4a4fc41b664e71ec2d77406",
+    "phonemizer": "misaki",
+    "profileId": "am_michael",
+    "recipe": [
+      {
+        "voiceId": "am_michael",
+        "weight": 1.0
+      }
+    ],
+    "speed": 1,
+    "spokenSegments": [
+      "Bottom line: let agent flows carry the predictable steps, let generative orchestration route the judgment calls, and add child agents, connected agents and M C P tools only where they earn their place.",
+      "Copilot Studio now builds agents and workflows side by side. An agent flow starts from a trigger, runs at least one action, and can run prompts, call agents and pause for human review.",
+      "With generative orchestration the agent picks the best tools, knowledge, topics and other agents for each request or event. Admins can hold an environment to classic, trigger-phrase orchestration.",
+      "Agents can hand work to each other. Child agents are lightweight agents inside the main agent; connected agents live outside it. Multi-agent orchestration is powerful, but only worth it when one agent is not enough.",
+      "Connect an M C P server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. External servers are on you: connect only the ones you trust.",
+      "Ray bot is a Ray expert agent built in the new Coral runtime on Claude Sonnet four point six, entirely through Playwright M C P. Its tools include agent workflows, and its audit maps the new Workflows designer."
+    ],
+    "voiceTensorSha256": "1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1"
+  },
+  "voiceProfile": {
+    "description": "Stock Kokoro English style pack.",
+    "id": "am_michael",
+    "kind": "stock",
+    "language": "a",
+    "name": "Michael (stock, US)",
+    "pronunciations": {
+      "Claude Sonnet 4.6": "Claude Sonnet four point six",
+      "Cowork": "co-work",
+      "MCP": "M C P",
+      "Raybot": "Ray bot"
+    },
+    "speed": 1
+  }
+}

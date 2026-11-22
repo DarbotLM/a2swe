@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "duration": {
+    "id": "120m",
+    "seconds": 7200,
+    "label": "120 minutes"
+  },
+  "frameRate": {
+    "id": "59.94",
+    "numerator": 60000,
+    "denominator": 1001
+  },
+  "resolution": {
+    "id": "portrait-1080p",
+    "width": 1080,
+    "height": 1920
+  },
+  "audio": {
+    "id": "video-48k-stereo",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "targetFrameCount": 431568,
+  "narrationWordBudget": {
+    "minimum": 12960,
+    "maximum": 18000,
+    "kind": "planning-estimate"
+  },
+  "ffmpegOutputArgs": [
+    "-t",
+    "7200",
+    "-vf",
+    "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1",
+    "-r",
+    "60000/1001",
+    "-ar",
+    "48000",
+    "-ac",
+    "2"
+  ],
+  "limitations": [
+    "Output arguments do not synthesize missing content.",
+    "Duration is a target; measure encoded duration.",
+    "Native a2swe production currently emits 1080p/30; use an explicit export conversion for other formats."
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentId": "ignite-copilot",
+  "domainDigest": "75def47d6868162023af14156d813b0ce4f728816612c571ba90066e0aa8ac81",
+  "title": "Ignite Copilot: build, ground, evaluate",
+  "audience": "Internal engineering leaders, Copilot champions and agent builders",
+  "decision": "Build one representative workflow with source-linked review and measurable release gates before expanding its scope.",
+  "language": "en",
+  "summary": "Use the Ignite recap to build an evidence-first Copilot workflow: connect the work, version reusable skills, and evaluate before publishing. This internal briefing distinguishes observations in the recording from implementation recommendations.",
+  "claims": [
+    {
+      "claimId": "claim-connected-system",
+      "text": "The recording presents Copilot, Copilot Studio and Power Platform as a connected system for engaging, reasoning, executing and optimizing work.",
+      "evidenceIds": [
+        "ev-connected-system"
+      ]
+    },
+    {
+      "claimId": "claim-managed-apps",
+      "text": "A slide in the recording describes building apps with Cowork in Copilot and deploying them to a fully managed platform.",
+      "evidenceIds": [
+        "ev-managed-apps"
+      ]
+    },
+    {
+      "claimId": "claim-goal-first",
+      "text": "The recording describes a maker experience that starts with a business goal and iteratively assembles a solution.",
+      "evidenceIds": [
+        "ev-goal-first"
+      ]
+    },
+    {
+      "claimId": "claim-reusable-skills",
+      "text": "The recording shows a preview slide about creating, reusing, sharing and centrally governing skills.",
+      "evidenceIds": [
+        "ev-reusable-skills"
+      ]
+    },
+    {
+      "claimId": "claim-evaluate-first",
+      "text": "The recording explicitly emphasizes evaluation, graders, safety tests and review blockers before publication.",
+      "evidenceIds": [
+        "ev-evaluate-first"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "evidenceId": "ev-connected-system",
+      "sourceTitle": "Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+      "canonicalUrl": "urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "retrievedAt": "2026-11-20T19:27:00.441Z"
+    },
+    {
+      "evidenceId": "ev-managed-apps",
+      "sourceTitle": "Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+      "canonicalUrl": "urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "retrievedAt": "2026-11-20T19:27:00.441Z"
+    },
+    {
+      "evidenceId": "ev-goal-first",
+      "sourceTitle": "Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+      "canonicalUrl": "urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "retrievedAt": "2026-11-20T19:27:00.441Z"
+    },
+    {
+      "evidenceId": "ev-reusable-skills",
+      "sourceTitle": "Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+      "canonicalUrl": "urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "retrievedAt": "2026-11-20T19:27:00.441Z"
+    },
+    {
+      "evidenceId": "ev-evaluate-first",
+      "sourceTitle": "Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+      "canonicalUrl": "urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "retrievedAt": "2026-11-20T19:27:00.441Z"
+    }
+  ],
+  "assets": [],
+  "sections": [
+    {
+      "sectionId": "connected-system",
+      "title": "One connected system",
+      "body": "Treat the recap as an implementation agenda. Start with one business workflow and record its users, evidence, tools, permissions and expected outcomes.",
+      "claimIds": [
+        "claim-connected-system"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Source observation: The recording presents Copilot, Copilot Studio and Power Platform as a connected system for engaging, reasoning, executing and optimizing work. Implementation actions are recommendations authored for this project, not additional product announcements."
+    },
+    {
+      "sectionId": "managed-apps",
+      "title": "Build in the flow of work",
+      "body": "Separate a useful prototype from a deployable system. Keep environment configuration, source control, data dependencies and rollback requirements explicit.",
+      "claimIds": [
+        "claim-managed-apps"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Source observation: A slide in the recording describes building apps with Cowork in Copilot and deploying them to a fully managed platform. Implementation actions are recommendations authored for this project, not additional product announcements."
+    },
+    {
+      "sectionId": "goal-first",
+      "title": "Describe the business goal",
+      "body": "Turn a business request into observable acceptance criteria. Keep the original brief, generated plan and test evidence together so changes can be reviewed.",
+      "claimIds": [
+        "claim-goal-first"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Source observation: The recording describes a maker experience that starts with a business goal and iteratively assembles a solution. Implementation actions are recommendations authored for this project, not additional product announcements."
+    },
+    {
+      "sectionId": "reusable-skills",
+      "title": "Reusable skills, visible ownership",
+      "body": "Define each skill by its inputs, outputs and allowed tools. Version the contract and test reuse across scenarios. The source slide is marked preview; this briefing does not independently verify availability.",
+      "claimIds": [
+        "claim-reusable-skills"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Source observation: The recording shows a preview slide about creating, reusing, sharing and centrally governing skills. Implementation actions are recommendations authored for this project, not additional product announcements."
+    },
+    {
+      "sectionId": "evaluate-first",
+      "title": "Evaluate before publishing",
+      "body": "Use source-integrity checks, transcript review, topic coverage, retrieval challenges and negative controls. Report pending editorial and speech-accuracy checks honestly; automated coverage is not factual certification.",
+      "claimIds": [
+        "claim-evaluate-first"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Source observation: The recording explicitly emphasizes evaluation, graders, safety tests and review blockers before publication. Implementation actions are recommendations authored for this project, not additional product announcements."
+    }
+  ],
+  "voice": {
+    "style": "clear, measured internal engineering briefing",
+    "profileId": "am_michael",
+    "speed": 1,
+    "pronunciations": {
+      "Copilot": "co pilot",
+      "ALM": "A L M"
+    },
+    "narration": "Use the Ignite recap to build an evidence-first Copilot workflow: connect the work, version reusable skills, and evaluate before publishing. This internal briefing distinguishes observations in the recording from implementation recommendations.\n\nTreat the recap as an implementation agenda. Start with one business workflow and record its users, evidence, tools, permissions and expected outcomes.\n\nSeparate a useful prototype from a deployable system. Keep environment configuration, source control, data dependencies and rollback requirements explicit.\n\nTurn a business request into observable acceptance criteria. Keep the original brief, generated plan and test evidence together so changes can be reviewed.\n\nDefine each skill by its inputs, outputs and allowed tools. Version the contract and test reuse across scenarios. The source slide is marked preview; this briefing does not independently verify availability.\n\nUse source-integrity checks, transcript review, topic coverage, retrieval challenges and negative controls. Report pending editorial and speech-accuracy checks honestly; automated coverage is not factual certification.",
+    "externalTransfer": false
+  },
+  "distribution": "internal"
+}

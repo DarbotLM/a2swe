@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "1.0.0",
+  "runbookId": "ignite-copilot",
+  "projectId": "ignite-copilot",
+  "updatedAt": "2026-11-20T19:56:02.414Z",
+  "domainDigest": "75def47d6868162023af14156d813b0ce4f728816612c571ba90066e0aa8ac81",
+  "contentDigest": "1fb6f8c3a1cd32324f770073fe6941b300c52684dc0f5278a71552a7d698465a",
+  "stage": "qc",
+  "gates": [
+    {
+      "name": "domain",
+      "status": "passed",
+      "evidencePath": "canonical/domain-pack.json",
+      "evidenceDigest": "5f1d272787b59f78027bf97af0d8d44c3edca8ded1f1d0eca415d45cb171a03e"
+    },
+    {
+      "name": "content",
+      "status": "passed",
+      "evidencePath": "qc/canonical-validation.json",
+      "evidenceDigest": "a8b9f3b0f20abee7c0389ab256ee857612e80960457642c30bca57205c28a70f"
+    },
+    {
+      "name": "release",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    }
+  ],
+  "stages": [
+    {
+      "name": "scaffold",
+      "status": "complete",
+      "owner": "Codex automated workflow",
+      "dependencies": [],
+      "evidencePaths": [
+        "canonical/domain-pack.json"
+      ]
+    },
+    {
+      "name": "research",
+      "status": "complete",
+      "owner": "Codex automated workflow",
+      "dependencies": [
+        "scaffold"
+      ],
+      "evidencePaths": [
+        "intake/video-context/77421c81618785f1fd67c27f3c362be2d43c35a1d0d4f08279c15b3f58536075/context.json",
+        "intake/video-context/77421c81618785f1fd67c27f3c362be2d43c35a1d0d4f08279c15b3f58536075/evaluation.json",
+        "intake/source/transcript.json"
+      ]
+    },
+    {
+      "name": "content",
+      "status": "complete",
+      "owner": "Codex automated workflow",
+      "dependencies": [
+        "research"
+      ],
+      "evidencePaths": [
+        "canonical/content-ir.json",
+        "canonical/render-spec.json",
+        "canonical/approval-manifest.json",
+        "qc/canonical-validation.json"
+      ]
+    },
+    {
+      "name": "render",
+      "status": "complete",
+      "owner": "Codex automated workflow",
+      "dependencies": [
+        "content"
+      ],
+      "evidencePaths": [
+        "qc/native-production/1f1574fd4527d02d19d2/manifest.json",
+        "qc/native-production/1f1574fd4527d02d19d2/video-acceptance.json",
+        "qc/gen-audio/ignite-briefing.json"
+      ]
+    },
+    {
+      "name": "qc",
+      "status": "in_progress",
+      "owner": "Codex automated workflow",
+      "dependencies": [
+        "render"
+      ],
+      "evidencePaths": [
+        "review/agentcard.json",
+        "evaluation/challenges.json",
+        "qc/preset-exports/5s-720p-2997.mp4.receipt.json"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "canonical/domain-pack.json",
+      "digest": "5f1d272787b59f78027bf97af0d8d44c3edca8ded1f1d0eca415d45cb171a03e",
+      "mediaType": "application/json",
+      "stage": "scaffold"
+    },
+    {
+      "path": "intake/video-context/77421c81618785f1fd67c27f3c362be2d43c35a1d0d4f08279c15b3f58536075/context.json",
+      "digest": "617db42f50f88685f2ed3a3100a61aa70f94f4b6b380b99f6e4eaea631590b65",
+      "mediaType": "application/json",
+      "stage": "research"
+    },
+    {
+      "path": "intake/video-context/77421c81618785f1fd67c27f3c362be2d43c35a1d0d4f08279c15b3f58536075/evaluation.json",
+      "digest": "154ab9e0eb224d25ed7c4e027b3f30a1f0eab70daea412a498eeb39b4bc5837e",
+      "mediaType": "application/json",
+      "stage": "research"
+    },
+    {
+      "path": "intake/source/transcript.json",
+      "digest": "004d11f45d2c4d1f966736a02fbb9a0b04fb215b272b290475db4d8ad4914e07",
+      "mediaType": "application/json",
+      "stage": "research"
+    },
+    {
+      "path": "canonical/content-ir.json",
+      "digest": "6e53b8d3a004edf83db932a4acd4e56d906488c0e1c382319c2b74f89e0cba06",
+      "mediaType": "application/json",
+      "stage": "content"
+    },
+    {
+      "path": "canonical/render-spec.json",
+      "digest": "7ca9e16f09cacd2f0f7e7a48866634b7164ef0fc7745e694c0995b4fadb99df9",
+      "mediaType": "application/json",
+      "stage": "content"
+    },
+    {
+      "path": "canonical/approval-manifest.json",
+      "digest": "a894b6971c5ac4017fc61e3e2d3caaba75fd50bfcfae2c792e8d09def28199ef",
+      "mediaType": "application/json",
+      "stage": "content"
+    },
+    {
+      "path": "qc/canonical-validation.json",
+      "digest": "a8b9f3b0f20abee7c0389ab256ee857612e80960457642c30bca57205c28a70f",
+      "mediaType": "application/json",
+      "stage": "content"
+    },
+    {
+      "path": "qc/native-production/1f1574fd4527d02d19d2/manifest.json",
+      "digest": "4805e395950900eb81fb3f54b9dd965edde16cc61fd4b09b0518dcf9463971ad",
+      "mediaType": "application/json",
+      "stage": "render"
+    },
+    {
+      "path": "qc/native-production/1f1574fd4527d02d19d2/video-acceptance.json",
+      "digest": "076d0d801d0cac1ea49775e06dfc421b3fee6e650529e7db9b9cae90db1e7810",
+      "mediaType": "application/json",
+      "stage": "render"
+    },
+    {
+      "path": "qc/gen-audio/ignite-briefing.json",
+      "digest": "a917cde4b3a3189fcbe08305f21d73ddb9d341cda4e6036070f5eab773381d9d",
+      "mediaType": "application/json",
+      "stage": "render"
+    },
+    {
+      "path": "review/agentcard.json",
+      "digest": "c0ca0f42b23c2ad4cac8dd4df7a6a76384c55d2a2022449a5e69b0cd76fc3291",
+      "mediaType": "application/json",
+      "stage": "qc"
+    },
+    {
+      "path": "evaluation/challenges.json",
+      "digest": "4365bad85fe74df022b89f0cf578b4fce1f634f1193c10ce1690403572475e21",
+      "mediaType": "application/json",
+      "stage": "qc"
+    },
+    {
+      "path": "qc/preset-exports/5s-720p-2997.mp4.receipt.json",
+      "digest": "07b4c52e80d04183480cf415e45211101519427d4ecaf7ac4243c02078370cd7",
+      "mediaType": "application/json",
+      "stage": "qc"
+    }
+  ],
+  "blockers": [
+    "Editorial review and human-reference speech accuracy remain pending. Native output is a review candidate, not a promoted core release."
+  ],
+  "nextAction": "Review selected segments and the native briefing, resolve ASR uncertainties, and record source-bound editorial observations in the native project Library."
+}

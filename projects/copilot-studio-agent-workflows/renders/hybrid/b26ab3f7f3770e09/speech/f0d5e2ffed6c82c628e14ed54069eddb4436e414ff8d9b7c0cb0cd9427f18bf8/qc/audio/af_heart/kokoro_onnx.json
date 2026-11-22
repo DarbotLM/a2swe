@@ -1,0 +1,184 @@
+{
+  "audioCleanup": {
+    "actions": [],
+    "after": {
+      "dcOffset": 0.000008827387318888213,
+      "highFrequencyRatio8k": 0.0023092503026550426,
+      "rmsDbfs": -25.856345583889247,
+      "spectralFlatness": 1.933021777717469e-7
+    },
+    "before": {
+      "dcOffset": 0.000008827387318888213,
+      "highFrequencyRatio8k": 0.0023092503026550426,
+      "rmsDbfs": -25.856345583889247,
+      "spectralFlatness": 1.933021777717469e-7
+    },
+    "mode": "off",
+    "policy": {
+      "lowpassHz": "11500",
+      "mode": "off"
+    }
+  },
+  "audioFile": "kokoro_onnx.wav",
+  "audioSha256": "709a350b857fc2f060f2f4c47f0f6b9dd9556cfeb5bf5c7df575ecca585573bd",
+  "channels": 2,
+  "cleanupPolicy": {
+    "lowpassHz": "11500",
+    "mode": "off"
+  },
+  "contentDigest": "40995e6cc7c64d126f2f06f45eccbe17045714aa95b67e7318a135b4525c7742",
+  "durationSeconds": 68.125,
+  "engine": "kokoro_onnx",
+  "forks": {
+    "kokoro": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro-0.9.4-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "83098d9978ecda299c69205d76cc15e8faa053e5267296416c86f1989672e712",
+      "url": "https://github.com/DarbotLM/kokoro/commit/af3f19bff5ecc3cdba4a7be3cbb242ef59f632da",
+      "version": "0.9.4"
+    },
+    "kokoro-onnx": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro_onnx-0.6.1-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "cf3b08b2eabbe2843f57ad525c73072ff446c433dbb5e30b55a2d25803f8d4da",
+      "url": "https://github.com/DarbotLM/kokoro-onnx/commit/40906b172c7cecff3713f8ecae2e5c9a12687717",
+      "version": "0.6.1"
+    },
+    "misaki": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/misaki-0.9.4+py315.1-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "c0ae1243c9bf33ae033f1ad4b1df6a16646acbe4c4a41c4adf477d2b8e8f57e7",
+      "url": "https://github.com/DarbotLM/misaki/commit/71ce0f636d5ea3ce58dd9b94e35a99f519f2197c",
+      "version": "0.9.4+py315.1"
+    }
+  },
+  "inputSampleRate": 24000,
+  "interpreter": "G:\\a2swe\\.a2swe\\speech315\\python.exe",
+  "mastering": {
+    "gainDb": 6.29,
+    "inputLufs": -22.29,
+    "limitedSampleRatio": 0.00511,
+    "maxLimiterReductionDb": 7.23,
+    "outputLufs": -16.03,
+    "outputTruePeakDbtp": -1.5,
+    "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
+    "targetLufs": -16,
+    "truePeakCeilingDbtp": -1.5
+  },
+  "models": {
+    "voices": {
+      "path": "C:\\Users\\dayour\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
+      "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+    },
+    "weights": {
+      "path": "C:\\Users\\dayour\\Downloads\\kokoro-onnx\\kokoro-v1.0.onnx",
+      "sha256": "38d9b475042451924cfc9313cdf1e996da27228ab51ffa96a69e7ac7c6942bfa"
+    }
+  },
+  "narrationSha256": "40995e6cc7c64d126f2f06f45eccbe17045714aa95b67e7318a135b4525c7742",
+  "producer": "../../../../../../../../../../packages/core/src/media-remotion.ts",
+  "producerSha256": "221b84743f287182c793a6def840141808dd470bee123ccb2e7b59ebbdecfba5",
+  "python": "3.15.2",
+  "rawAudio": {
+    "dc": 0.00000882737758339683,
+    "peak": 0.9133472442626953,
+    "rms": 0.05098212215913555
+  },
+  "requestedDurationSeconds": 57.6,
+  "requirementsLockSha256": "0dad9987e0adc0574ed09bfa475005edf2828c21ac06f168664384bb5fb58d8c",
+  "sampleRate": 48000,
+  "schemaVersion": "1.0.0",
+  "segments": [
+    {
+      "endSeconds": 13.025,
+      "index": 0,
+      "startSeconds": 0.25,
+      "text": "Evidence 1. Copilot Studio puts agents and workflows in one studio; agent flows start from a trigger, run actions, and can run prompts, call agents and include human review."
+    },
+    {
+      "endSeconds": 26.525,
+      "index": 1,
+      "startSeconds": 13.575,
+      "text": "Evidence 2. Generative orchestration chooses tools, knowledge, topics and other agents for a request or event trigger, and admins can restrict an environment to classic orchestration."
+    },
+    {
+      "endSeconds": 38.9,
+      "index": 2,
+      "startSeconds": 27.075,
+      "text": "Evidence 3. Agents can hand off to each other; child agents are lightweight agents inside the main agent, and multi-agent orchestration is a design choice, not a default."
+    },
+    {
+      "endSeconds": 51.3,
+      "index": 3,
+      "startSeconds": 39.45,
+      "text": "Evidence 4. MCP servers publish tools and resources that Copilot Studio picks up and keeps current, and the maker is responsible for trusting external servers."
+    },
+    {
+      "endSeconds": 67.625,
+      "index": 4,
+      "startSeconds": 51.85,
+      "text": "Evidence 5. The Raybot build shows the pattern end to end: a Coral-runtime agent on Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in its tools and an audit of the new Workflows designer."
+    }
+  ],
+  "speechRuntimeSha256": "a9e6106191c935032636fc52d1b15feb26695b8c6ac0aefa59e96c1d783923a7",
+  "speechSourcesSha256": "99a2b9ae4160db8d625c38b32ad0ac488d4b3174170500ac88912f446ed3191a",
+  "voice": {
+    "lang": "a",
+    "phonemeSegments": [
+      [
+        "ˈɛvədᵊns wˈʌn. kˈOpˌIlət stˈudiO pˌʊts ˈAʤᵊnts ænd wˈɜɹkflˌOz ɪn wˈʌn stˈudiO; ˈAʤᵊnt flˈOz stˈɑɹt fɹʌm ɐ tɹˈɪɡəɹ, ɹˈʌn ˈækʃənz, ænd kæn ɹˈʌn pɹˈɑmpts, kˈɔl ˈAʤᵊnts ænd ɪnklˈud hjˈumən ɹəvjˈu."
+      ],
+      [
+        "ˈɛvədᵊns tˈu. ʤˈɛnəɹəTɪv ˌɔɹkəstɹˈAʃən ʧˈuzᵻz tˈulz, nˈɑləʤ, tˈɑpɪks ænd ˈʌðəɹ ˈAʤᵊnts fɔɹ ɐ ɹəkwˈɛst ɔɹ əvˈɛnt tɹˈɪɡəɹ, ænd ˈædmˌɪnz kæn ɹəstɹˈɪkt ɐn ənvˈIɹənmᵊnt tə klˈæsɪk ˌɔɹkəstɹˈAʃən."
+      ],
+      [
+        "ˈɛvədᵊns θɹˈi. ˈAʤᵊnts kæn hˈænd ˈɔf tʊ ˈiʧ ˈʌðəɹ; ʧˈIld ˈAʤᵊnts ɑɹ lˈItwˌAt ˈAʤᵊnts ɪnsˈId ðə mˈAn ˈAʤᵊnt, ænd mˌʌltiˈAʤᵊnt ˌɔɹkəstɹˈAʃən ɪz ɐ dəzˈIn ʧˈYs, nˌɑt ɐ dəfˈɔlt."
+      ],
+      [
+        "ˈɛvədᵊns fˈɔɹ. ˈɛm sˈi pˈi sˈɜɹvəɹz pˈʌblɪʃ tˈulz ænd ɹˈisˌɔɹsᵻz ðæt kˈOpˌIlət stˈudiO pˈɪks ˌʌp ænd kˈips kˈɜɹənt, ænd ðə mˈAkəɹ ɪz ɹəspˈɑnsəbᵊl fɔɹ tɹˈʌstɪŋ ɪkstˈɜɹnᵊl sˈɜɹvəɹz."
+      ],
+      [
+        "ˈɛvədᵊns fˈIv. ðə ɹˈA bˈɑt bˈɪld ʃˈOz ðə pˈæTəɹn ˈɛnd tʊ ˈɛnd: ɐ kˌɔɹəlɹˈʌntIm ˈAʤᵊnt ˌɔn klˈɔd sˈɑnət fˈɔɹ pˈYnt sˈɪks, bˈɪlt θɹu plˈAɹˌIt ˈɛm sˈi pˈi, wɪð ˈAʤᵊnt wˈɜɹkflˌOz ɪn ɪts tˈulz ænd ɐn ˈɔdət ʌv ðə nˈu wˈɜɹkflˌOz dəzˈInəɹ."
+      ]
+    ],
+    "phonemesSha256": "63f1f73ba9fa4d1d8e03c3c48bdddd53324a6d1bb58a78b4fb9c91d750fcf55d",
+    "phonemizer": "misaki",
+    "profileId": "af_heart",
+    "recipe": [
+      {
+        "voiceId": "af_heart",
+        "weight": 1
+      }
+    ],
+    "speed": 0.94,
+    "spokenSegments": [
+      "Evidence 1. Copilot Studio puts agents and workflows in one studio; agent flows start from a trigger, run actions, and can run prompts, call agents and include human review.",
+      "Evidence 2. Generative orchestration chooses tools, knowledge, topics and other agents for a request or event trigger, and admins can restrict an environment to classic orchestration.",
+      "Evidence 3. Agents can hand off to each other; child agents are lightweight agents inside the main agent, and multi-agent orchestration is a design choice, not a default.",
+      "Evidence 4. M C P servers publish tools and resources that Copilot Studio picks up and keeps current, and the maker is responsible for trusting external servers.",
+      "Evidence 5. The Ray bot build shows the pattern end to end: a Coral-runtime agent on Claude Sonnet four point six, built through Playwright M C P, with agent workflows in its tools and an audit of the new Workflows designer."
+    ],
+    "voiceTensorSha256": "d583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b"
+  },
+  "voiceProfile": {
+    "description": "Stock Kokoro English style pack.",
+    "id": "af_heart",
+    "kind": "stock",
+    "language": "a",
+    "name": "Heart (stock, US)",
+    "pronunciations": {
+      "Claude Sonnet 4.6": "Claude Sonnet four point six",
+      "Cowork": "co-work",
+      "MCP": "M C P",
+      "Raybot": "Ray bot"
+    },
+    "speed": 0.94
+  },
+  "generatedProducerSha256": "047e49e7d51cdc2cf04f58950b27d329f9c1ca61849bd7c3a5afa81338cfdea9"
+}

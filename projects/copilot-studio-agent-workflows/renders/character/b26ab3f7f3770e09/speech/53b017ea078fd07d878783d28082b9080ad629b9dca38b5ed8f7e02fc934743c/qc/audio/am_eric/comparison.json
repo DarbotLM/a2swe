@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "profile": {
+    "id": "am_eric",
+    "name": "Eric (stock, US)",
+    "language": "a",
+    "speed": 1.03,
+    "kind": "stock",
+    "description": "Stock Kokoro English style pack.",
+    "pronunciations": {
+      "Cowork": "co-work",
+      "MCP": "M C P",
+      "Raybot": "Ray bot",
+      "Claude Sonnet 4.6": "Claude Sonnet four point six"
+    }
+  },
+  "narrationSha256": "26e1f28b1a86f96787f56614198ffff07714e6cb0c0341ef0f72c3d074716615",
+  "voiceTensorSha256": "e8b5be17edd1e3636901ce7598baafe2dc8dd8ff707a0c23bf9e461add7e2832",
+  "phonemesSha256": "1465ed05ff1c6c88d315185dac1b582de7bc8e48456e0232fa4eaaeac88d4063",
+  "cleanup": "off",
+  "waveformParity": "not_expected_independent_stochastic_excitation",
+  "outputs": [
+    {
+      "engine": "kokoro_onnx",
+      "audio": "kokoro_onnx.wav",
+      "metadata": "kokoro_onnx.json",
+      "sha256": "a9e4ace85f8b01ef9231415328e3730389079d1b3df6edbbf0e8dbaccaf5ee69",
+      "durationSeconds": 35.4,
+      "rawAudio": {
+        "dc": 0.000010470806477435345,
+        "peak": 0.39264726638793945,
+        "rms": 0.056082469134590855
+      }
+    }
+  ]
+}

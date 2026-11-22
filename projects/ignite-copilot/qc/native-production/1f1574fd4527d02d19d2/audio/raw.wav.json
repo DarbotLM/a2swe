@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "1.0.0",
+  "engine": "kokoro_onnx",
+  "phonemizer": "misaki",
+  "voiceId": "am_michael",
+  "speed": 1,
+  "voiceTensorSha256": "1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1",
+  "models": {
+    "KOKORO_ONNX_MODEL": {
+      "path": "C:\\Users\\dayour\\Downloads\\kokoro-onnx\\kokoro-v1.0.onnx",
+      "sha256": "38d9b475042451924cfc9313cdf1e996da27228ab51ffa96a69e7ac7c6942bfa"
+    },
+    "KOKORO_ONNX_VOICES": {
+      "path": "C:\\Users\\dayour\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
+      "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+    }
+  },
+  "sessions": [
+    {
+      "modelSha256": "38d9b475042451924cfc9313cdf1e996da27228ab51ffa96a69e7ac7c6942bfa",
+      "providers": [
+        "CPUExecutionProvider"
+      ]
+    }
+  ],
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "forks": {
+    "kokoro": {
+      "version": "0.9.4",
+      "url": "https://github.com/DarbotLM/kokoro/commit/af3f19bff5ecc3cdba4a7be3cbb242ef59f632da",
+      "locked_wheel_sha256": "83098d9978ecda299c69205d76cc15e8faa053e5267296416c86f1989672e712",
+      "installed_source": {
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro-0.9.4-py3-none-any.whl",
+        "archive_info": {}
+      }
+    },
+    "misaki": {
+      "version": "0.9.4+py315.1",
+      "url": "https://github.com/DarbotLM/misaki/commit/71ce0f636d5ea3ce58dd9b94e35a99f519f2197c",
+      "locked_wheel_sha256": "c0ae1243c9bf33ae033f1ad4b1df6a16646acbe4c4a41c4adf477d2b8e8f57e7",
+      "installed_source": {
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/misaki-0.9.4+py315.1-py3-none-any.whl",
+        "archive_info": {}
+      }
+    },
+    "kokoro-onnx": {
+      "version": "0.6.1",
+      "url": "https://github.com/DarbotLM/kokoro-onnx/commit/40906b172c7cecff3713f8ecae2e5c9a12687717",
+      "locked_wheel_sha256": "cf3b08b2eabbe2843f57ad525c73072ff446c433dbb5e30b55a2d25803f8d4da",
+      "installed_source": {
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro_onnx-0.6.1-py3-none-any.whl",
+        "archive_info": {}
+      }
+    }
+  },
+  "modules": {
+    "kokoro": {
+      "version": "0.9.4",
+      "path": "G:\\a2swe\\.a2swe\\speech315\\lib\\python\\site-packages\\kokoro\\__init__.py",
+      "sha256": "a0358d090dd175c989bc0d17188d17d88b392c76b4df02c3ca6cc27b3ed1cfe2"
+    },
+    "kokoro-onnx": {
+      "version": "0.6.1",
+      "path": "G:\\a2swe\\.a2swe\\speech315\\lib\\python\\site-packages\\kokoro_onnx\\__init__.py",
+      "sha256": "0eea469050d1f49c668d08e2a6f25a7be6b39d1500d1786c084369f05858c73c"
+    },
+    "misaki": {
+      "version": "0.9.4+py315.1",
+      "path": "G:\\a2swe\\.a2swe\\speech315\\lib\\python\\site-packages\\misaki\\__init__.py",
+      "sha256": "250aeae2d1c1b2198ed7f6d91ec0d6c09b2a87e2bcd023b49d055e1b6e26d113"
+    },
+    "onnxruntime": {
+      "version": "1.32.0",
+      "path": "G:\\a2swe\\.a2swe\\speech315\\lib\\python\\site-packages\\onnxruntime\\__init__.py",
+      "sha256": "25f83bf32090376b7eaa9df77a94b0417a4485cb1d3d380e906f88cc088ad9fa"
+    }
+  },
+  "actualMisakiCalls": [
+    {
+      "text": "Use the Ignite recap to build an evidence-first co pilot workflow: connect the work, version reusable skills, and evaluate before publishing. This internal briefing distinguishes observations in the recording from implementation recommendations.",
+      "phonemes": "j\u02c8uz \u00f0i \u026a\u0261n\u02c8It \u0279\u02c8ik\u02cc\u00e6p t\u0259 b\u02c8\u026ald \u0250n \u02c8\u025bv\u0259d\u1d4ansf\u02cc\u025c\u0279st k\u02c8O p\u02c8Il\u0259t w\u02c8\u025c\u0279kfl\u02ccO: k\u0259n\u02c8\u025bkt \u00f0\u0259 w\u02c8\u025c\u0279k, v\u02c8\u025c\u0279\u0292\u0259n \u0279ij\u02c8uz\u0259b\u1d4al sk\u02c8\u026alz, \u00e6nd \u0259v\u02c8\u00e6lj\u028a\u02ccAt b\u0259f\u02c8\u0254\u0279 p\u02c8\u028cbl\u026a\u0283\u026a\u014b. \u00f0\u02cc\u026as \u026ant\u02c8\u025c\u0279n\u0259l b\u0279\u02c8if\u026a\u014b d\u0259st\u02c8\u026a\u014b\u0261w\u026a\u0283\u1d7bz \u02cc\u0251bz\u0259\u0279v\u02c8A\u0283\u0259nz \u026an \u00f0\u0259 \u0279\u0259k\u02c8\u0254\u0279d\u026a\u014b f\u0279\u028cm \u02cc\u026ampl\u0259m\u0259nt\u02c8A\u0283\u0259n \u0279\u02cc\u025bk\u0259m\u0259nd\u02c8A\u0283\u0259nz."
+    },
+    {
+      "text": "Treat the recap as an implementation agenda. Start with one business workflow and record its users, evidence, tools, permissions and expected outcomes.",
+      "phonemes": "t\u0279\u02c8it \u00f0\u0259 \u0279\u02c8ik\u02cc\u00e6p \u00e6z \u0250n \u02cc\u026ampl\u0259m\u0259nt\u02c8A\u0283\u0259n \u0259\u02a4\u02c8\u025bnd\u0259. st\u02c8\u0251\u0279t w\u026a\u00f0 w\u02c8\u028cn b\u02c8\u026azn\u0259s w\u02c8\u025c\u0279kfl\u02ccO \u00e6nd \u0279\u0259k\u02c8\u0254\u0279d \u026ats j\u02c8uz\u0259\u0279z, \u02c8\u025bv\u0259d\u1d4ans, t\u02c8ulz, p\u0259\u0279m\u02c8\u026a\u0283\u0259nz \u00e6nd \u026aksp\u02c8\u025bkt\u1d7bd \u02c8Wtk\u02cc\u028cmz."
+    },
+    {
+      "text": "Separate a useful prototype from a deployable system. Keep environment configuration, source control, data dependencies and rollback requirements explicit.",
+      "phonemes": "s\u02c8\u025bp\u0259\u0279\u02ccAt \u0250 j\u02c8usf\u1d4al p\u0279\u02c8OT\u0259t\u02ccIp f\u0279\u028cm \u0250 d\u1d7bpl\u02c8Y\u0259b\u1d4al s\u02c8\u026ast\u0259m. k\u02c8ip \u0259nv\u02c8I\u0279\u0259nm\u1d4ant k\u0259nf\u02cc\u026a\u0261j\u0259\u0279\u02c8A\u0283\u0259n, s\u02c8\u0254\u0279s k\u0259nt\u0279\u02c8Ol, d\u02c8AT\u0259 d\u0259p\u02c8\u025bnd\u1d4ansiz \u00e6nd \u0279\u02c8Olb\u02cc\u00e6k \u0279\u0259kw\u02c8I\u0259\u0279m\u1d4ants \u026akspl\u02c8\u026as\u0259t."
+    },
+    {
+      "text": "Turn a business request into observable acceptance criteria. Keep the original brief, generated plan and test evidence together so changes can be reviewed.",
+      "phonemes": "t\u02c8\u025c\u0279n \u0250 b\u02c8\u026azn\u0259s \u0279\u0259kw\u02c8\u025bst \u02c8\u026antu \u0259bz\u02c8\u025c\u0279v\u0259b\u1d4al \u0259ks\u02c8\u025bpt\u1d4ans k\u0279It\u02c8\u026a\u0279i\u0259. k\u02c8ip \u00f0i \u0259\u0279\u02c8\u026a\u02a4\u0259n\u1d4al b\u0279\u02c8if, \u02a4\u02c8\u025bn\u0259\u0279\u02ccAT\u1d7bd pl\u02c8\u00e6n \u00e6nd t\u02c8\u025bst \u02c8\u025bv\u0259d\u1d4ans t\u0259\u0261\u02c8\u025b\u00f0\u0259\u0279 s\u02ccO \u02a7\u02c8An\u02a4\u1d7bz k\u00e6n bi \u0279\u0259vj\u02c8ud."
+    },
+    {
+      "text": "Define each skill by its inputs, outputs and allowed tools. Version the contract and test reuse across scenarios. The source slide is marked preview; this briefing does not independently verify availability.",
+      "phonemes": "d\u0259f\u02c8In \u02c8i\u02a7 sk\u02c8\u026al bI \u026ats \u02c8\u026anp\u02cc\u028ats, \u02c8Wtp\u02cc\u028ats \u00e6nd \u0259l\u02c8Wd t\u02c8ulz. v\u02c8\u025c\u0279\u0292\u0259n \u00f0\u0259 k\u02c8\u0251nt\u0279\u02cc\u00e6kt \u00e6nd t\u02c8\u025bst \u0279ij\u02c8us \u0259k\u0279\u02c8\u0254s s\u0259n\u02c8\u025b\u0279iOz. \u00f0\u0259 s\u02c8\u0254\u0279s sl\u02c8Id \u026az m\u02c8\u0251\u0279kt p\u0279\u02c8ivj\u02ccu; \u00f0\u026as b\u0279\u02c8if\u026a\u014b d\u02c8\u028cz n\u02cc\u0251t \u02cc\u026and\u0259p\u02c8\u025bnd\u0259ntli v\u02c8\u025b\u0279\u0259f\u02ccI \u0259v\u02ccAl\u0259b\u02c8\u026al\u0259Ti."
+    },
+    {
+      "text": "Use source-integrity checks, transcript review, topic coverage, retrieval challenges and negative controls. Report pending editorial and speech-accuracy checks honestly; automated coverage is not factual certification.",
+      "phonemes": "j\u02c8uz s\u02cc\u0254\u0279s\u026ant\u02c8\u025b\u0261\u0279\u0259Ti \u02a7\u02c8\u025bks, t\u0279\u02c8\u00e6nzk\u0279\u02cc\u026apt \u0279\u0259vj\u02c8u, t\u02c8\u0251p\u026ak k\u02c8\u028cv\u0259\u0279\u026a\u02a4, \u0279\u0259t\u0279\u02c8iv\u1d4al \u02a7\u02c8\u00e6l\u0259n\u02a4\u1d7bz \u00e6nd n\u02c8\u025b\u0261\u0259T\u026av k\u0259nt\u0279\u02c8Olz. \u0279\u0259p\u02c8\u0254\u0279t p\u02c8\u025bnd\u026a\u014b \u02cc\u025bd\u0259t\u02c8\u0254\u0279i\u0259l \u00e6nd sp\u02cci\u02a7\u02c8\u00e6kj\u0259\u0279\u0259si \u02a7\u02c8\u025bks \u02c8\u0251n\u0259stli; \u02c8\u0254T\u0259m\u02ccAT\u1d7bd k\u02c8\u028cv\u0259\u0279\u026a\u02a4 \u026az n\u02cc\u0251t f\u02c8\u00e6k\u02a7\u0259w\u0259l s\u02cc\u025c\u0279T\u0259f\u0259k\u02c8A\u0283\u0259n."
+    }
+  ],
+  "actualInferenceCalls": [
+    {
+      "inputSha256": {
+        "input_ids": "ec537f45a56acfafdd35710c06540e28e9ae7aae04b9b1afc00ce69eb215590a",
+        "style": "e255ce619df224ac3dc5e138a50b1e587f0812fa4b7e0640d1203cf9e0bf3715",
+        "speed": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c"
+      },
+      "outputSha256": [
+        "1b1a559018ba51e1bd0c317b9664d9b6f60bac7da2d03e7086e3962e4bb1214a",
+        "caa98e029254dbc9393364d93d802a7826ac228715ca74ad02cef7d0c529a127"
+      ]
+    },
+    {
+      "inputSha256": {
+        "input_ids": "a108ae509c1201ede71287c157fd0c7a61b1baebcf694a3d98baab21afe22dc7",
+        "style": "f28d665dc8084ce5b13b59f6465ab45559d9a3eab25660bed69bdc6ea3b1199c",
+        "speed": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c"
+      },
+      "outputSha256": [
+        "80dd15e787785437788407dbcf3b60869cfe5a9b232d63cdcdce4726b865cddf",
+        "b96201964cf2fe03672e538dcfa3394c161fc2d3a96cc0a7c75f4246144a65fd"
+      ]
+    },
+    {
+      "inputSha256": {
+        "input_ids": "aaf1657c6ef3e614bcd0d17e521c1b91c98da25c7f6aba99e652ce536065a735",
+        "style": "948481b4d5c67ad8e863c01f2d47c1dbd0d9e985995bcfffe33a718665536de2",
+        "speed": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c"
+      },
+      "outputSha256": [
+        "5278f5c6a1e3b4edff768288a58e8f581696a8a520e120d4625e32176b4901eb",
+        "f07fcb4863f392b371c47f9fba5983909f2f49dbe15aa9714f57a4e93ecb3a25"
+      ]
+    },
+    {
+      "inputSha256": {
+        "input_ids": "ac71b8ee2bfb4e386a15271d0d62d425100fc7d4bf6bc7ec8957c68bdf2d8a21",
+        "style": "9bc56dcd1237fda4a1474ec5284a52576a0ce1f6b4027c4ddf1e07af1a8d19eb",
+        "speed": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c"
+      },
+      "outputSha256": [
+        "df4efc1d74ca8c3909a00a50ade4e1e24f47906ad6dcbacedc9eb24d42362494",
+        "13a68f1d83358a4fbc8df94bf65dd06561ae4904b876e72b8aeac97634c3ce06"
+      ]
+    },
+    {
+      "inputSha256": {
+        "input_ids": "5176f8741e73c74c090990247b8917401050c506b15eb0b2c4150e2160529e0f",
+        "style": "c40d6512ca4073c328be174737e5170b65e8f3088f0e22e6b69f5344e47222f4",
+        "speed": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c"
+      },
+      "outputSha256": [
+        "d558bbacf7f92d2a2040b91a1757e1cd4d29b4aae8e51ca5c0a02a35cd51ae35",
+        "2360f18e18acff96ed7f4ad471acb6a488a8906e97a7d1c2a5fa46656e2e8d4c"
+      ]
+    },
+    {
+      "inputSha256": {
+        "input_ids": "c8d0167ee344b8352ad9d12830a3b7a5b56c4ad0f7aee48273fc5456fd98f4a1",
+        "style": "2b8fd5272ace1a2d4e6d0919be0fba96f017914a5e6505eafcd7ee19ef649ad7",
+        "speed": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c"
+      },
+      "outputSha256": [
+        "e8ceb210a204e65d710da1b6841af7ba25b708959732c4b2d00e861d408e8e50",
+        "8ca14878008e4c9982fb43c46d7f649fd656db99141a723e35b6c5f87dfed2c2"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "text": "Use the Ignite recap to build an evidence-first Copilot workflow: connect the work, version reusable skills, and evaluate before publishing. This internal briefing distinguishes observations in the recording from implementation recommendations.",
+      "sceneIndex": 0,
+      "spokenText": "Use the Ignite recap to build an evidence-first co pilot workflow: connect the work, version reusable skills, and evaluate before publishing. This internal briefing distinguishes observations in the recording from implementation recommendations.",
+      "startSeconds": 0.1,
+      "endSeconds": 17.12,
+      "phonemes": [
+        "j\u02c8uz \u00f0i \u026a\u0261n\u02c8It \u0279\u02c8ik\u02cc\u00e6p t\u0259 b\u02c8\u026ald \u0250n \u02c8\u025bv\u0259d\u1d4ansf\u02cc\u025c\u0279st k\u02c8O p\u02c8Il\u0259t w\u02c8\u025c\u0279kfl\u02ccO: k\u0259n\u02c8\u025bkt \u00f0\u0259 w\u02c8\u025c\u0279k, v\u02c8\u025c\u0279\u0292\u0259n \u0279ij\u02c8uz\u0259b\u1d4al sk\u02c8\u026alz, \u00e6nd \u0259v\u02c8\u00e6lj\u028a\u02ccAt b\u0259f\u02c8\u0254\u0279 p\u02c8\u028cbl\u026a\u0283\u026a\u014b. \u00f0\u02cc\u026as \u026ant\u02c8\u025c\u0279n\u0259l b\u0279\u02c8if\u026a\u014b d\u0259st\u02c8\u026a\u014b\u0261w\u026a\u0283\u1d7bz \u02cc\u0251bz\u0259\u0279v\u02c8A\u0283\u0259nz \u026an \u00f0\u0259 \u0279\u0259k\u02c8\u0254\u0279d\u026a\u014b f\u0279\u028cm \u02cc\u026ampl\u0259m\u0259nt\u02c8A\u0283\u0259n \u0279\u02cc\u025bk\u0259m\u0259nd\u02c8A\u0283\u0259nz."
+      ],
+      "isPhonemes": true,
+      "trimStartSeconds": 0.35
+    },
+    {
+      "text": "Treat the recap as an implementation agenda. Start with one business workflow and record its users, evidence, tools, permissions and expected outcomes.",
+      "sceneIndex": 1,
+      "spokenText": "Treat the recap as an implementation agenda. Start with one business workflow and record its users, evidence, tools, permissions and expected outcomes.",
+      "startSeconds": 17.34,
+      "endSeconds": 27.75,
+      "phonemes": [
+        "t\u0279\u02c8it \u00f0\u0259 \u0279\u02c8ik\u02cc\u00e6p \u00e6z \u0250n \u02cc\u026ampl\u0259m\u0259nt\u02c8A\u0283\u0259n \u0259\u02a4\u02c8\u025bnd\u0259. st\u02c8\u0251\u0279t w\u026a\u00f0 w\u02c8\u028cn b\u02c8\u026azn\u0259s w\u02c8\u025c\u0279kfl\u02ccO \u00e6nd \u0279\u0259k\u02c8\u0254\u0279d \u026ats j\u02c8uz\u0259\u0279z, \u02c8\u025bv\u0259d\u1d4ans, t\u02c8ulz, p\u0259\u0279m\u02c8\u026a\u0283\u0259nz \u00e6nd \u026aksp\u02c8\u025bkt\u1d7bd \u02c8Wtk\u02cc\u028cmz."
+      ],
+      "isPhonemes": true,
+      "trimStartSeconds": 0.29
+    },
+    {
+      "text": "Separate a useful prototype from a deployable system. Keep environment configuration, source control, data dependencies and rollback requirements explicit.",
+      "sceneIndex": 2,
+      "spokenText": "Separate a useful prototype from a deployable system. Keep environment configuration, source control, data dependencies and rollback requirements explicit.",
+      "startSeconds": 27.97,
+      "endSeconds": 38.79,
+      "phonemes": [
+        "s\u02c8\u025bp\u0259\u0279\u02ccAt \u0250 j\u02c8usf\u1d4al p\u0279\u02c8OT\u0259t\u02ccIp f\u0279\u028cm \u0250 d\u1d7bpl\u02c8Y\u0259b\u1d4al s\u02c8\u026ast\u0259m. k\u02c8ip \u0259nv\u02c8I\u0279\u0259nm\u1d4ant k\u0259nf\u02cc\u026a\u0261j\u0259\u0279\u02c8A\u0283\u0259n, s\u02c8\u0254\u0279s k\u0259nt\u0279\u02c8Ol, d\u02c8AT\u0259 d\u0259p\u02c8\u025bnd\u1d4ansiz \u00e6nd \u0279\u02c8Olb\u02cc\u00e6k \u0279\u0259kw\u02c8I\u0259\u0279m\u1d4ants \u026akspl\u02c8\u026as\u0259t."
+      ],
+      "isPhonemes": true,
+      "trimStartSeconds": 0.33
+    },
+    {
+      "text": "Turn a business request into observable acceptance criteria. Keep the original brief, generated plan and test evidence together so changes can be reviewed.",
+      "sceneIndex": 3,
+      "spokenText": "Turn a business request into observable acceptance criteria. Keep the original brief, generated plan and test evidence together so changes can be reviewed.",
+      "startSeconds": 39.01,
+      "endSeconds": 49.78,
+      "phonemes": [
+        "t\u02c8\u025c\u0279n \u0250 b\u02c8\u026azn\u0259s \u0279\u0259kw\u02c8\u025bst \u02c8\u026antu \u0259bz\u02c8\u025c\u0279v\u0259b\u1d4al \u0259ks\u02c8\u025bpt\u1d4ans k\u0279It\u02c8\u026a\u0279i\u0259. k\u02c8ip \u00f0i \u0259\u0279\u02c8\u026a\u02a4\u0259n\u1d4al b\u0279\u02c8if, \u02a4\u02c8\u025bn\u0259\u0279\u02ccAT\u1d7bd pl\u02c8\u00e6n \u00e6nd t\u02c8\u025bst \u02c8\u025bv\u0259d\u1d4ans t\u0259\u0261\u02c8\u025b\u00f0\u0259\u0279 s\u02ccO \u02a7\u02c8An\u02a4\u1d7bz k\u00e6n bi \u0279\u0259vj\u02c8ud."
+      ],
+      "isPhonemes": true,
+      "trimStartSeconds": 0.31
+    },
+    {
+      "text": "Define each skill by its inputs, outputs and allowed tools. Version the contract and test reuse across scenarios. The source slide is marked preview; this briefing does not independently verify availability.",
+      "sceneIndex": 4,
+      "spokenText": "Define each skill by its inputs, outputs and allowed tools. Version the contract and test reuse across scenarios. The source slide is marked preview; this briefing does not independently verify availability.",
+      "startSeconds": 50.0,
+      "endSeconds": 64.79,
+      "phonemes": [
+        "d\u0259f\u02c8In \u02c8i\u02a7 sk\u02c8\u026al bI \u026ats \u02c8\u026anp\u02cc\u028ats, \u02c8Wtp\u02cc\u028ats \u00e6nd \u0259l\u02c8Wd t\u02c8ulz. v\u02c8\u025c\u0279\u0292\u0259n \u00f0\u0259 k\u02c8\u0251nt\u0279\u02cc\u00e6kt \u00e6nd t\u02c8\u025bst \u0279ij\u02c8us \u0259k\u0279\u02c8\u0254s s\u0259n\u02c8\u025b\u0279iOz. \u00f0\u0259 s\u02c8\u0254\u0279s sl\u02c8Id \u026az m\u02c8\u0251\u0279kt p\u0279\u02c8ivj\u02ccu; \u00f0\u026as b\u0279\u02c8if\u026a\u014b d\u02c8\u028cz n\u02cc\u0251t \u02cc\u026and\u0259p\u02c8\u025bnd\u0259ntli v\u02c8\u025b\u0279\u0259f\u02ccI \u0259v\u02ccAl\u0259b\u02c8\u026al\u0259Ti."
+      ],
+      "isPhonemes": true,
+      "trimStartSeconds": 0.34
+    },
+    {
+      "text": "Use source-integrity checks, transcript review, topic coverage, retrieval challenges and negative controls. Report pending editorial and speech-accuracy checks honestly; automated coverage is not factual certification.",
+      "sceneIndex": 5,
+      "spokenText": "Use source-integrity checks, transcript review, topic coverage, retrieval challenges and negative controls. Report pending editorial and speech-accuracy checks honestly; automated coverage is not factual certification.",
+      "startSeconds": 65.01,
+      "endSeconds": 80.53,
+      "phonemes": [
+        "j\u02c8uz s\u02cc\u0254\u0279s\u026ant\u02c8\u025b\u0261\u0279\u0259Ti \u02a7\u02c8\u025bks, t\u0279\u02c8\u00e6nzk\u0279\u02cc\u026apt \u0279\u0259vj\u02c8u, t\u02c8\u0251p\u026ak k\u02c8\u028cv\u0259\u0279\u026a\u02a4, \u0279\u0259t\u0279\u02c8iv\u1d4al \u02a7\u02c8\u00e6l\u0259n\u02a4\u1d7bz \u00e6nd n\u02c8\u025b\u0261\u0259T\u026av k\u0259nt\u0279\u02c8Olz. \u0279\u0259p\u02c8\u0254\u0279t p\u02c8\u025bnd\u026a\u014b \u02cc\u025bd\u0259t\u02c8\u0254\u0279i\u0259l \u00e6nd sp\u02cci\u02a7\u02c8\u00e6kj\u0259\u0279\u0259si \u02a7\u02c8\u025bks \u02c8\u0251n\u0259stli; \u02c8\u0254T\u0259m\u02ccAT\u1d7bd k\u02c8\u028cv\u0259\u0279\u026a\u02a4 \u026az n\u02cc\u0251t f\u02c8\u00e6k\u02a7\u0259w\u0259l s\u02cc\u025c\u0279T\u0259f\u0259k\u02c8A\u0283\u0259n."
+      ],
+      "isPhonemes": true,
+      "trimStartSeconds": 0.35
+    }
+  ],
+  "durationSeconds": 80.75,
+  "rawAudioSha256": "94038e9c59308c61e35464f0eaf7dc497a6fce12b426cd9b392f8337c55dc445",
+  "producerSha256": "482ac4a091f4cd100469a0141cadc9239a43eab10602bb667d14ec2f3a82b6e3",
+  "pythonVersion": "3.15.2 | packaged by conda-forge | (main, Oct 26 2026, 11:40:03) [MSC v.1944 64 bit (AMD64)]",
+  "noEngineFallback": true,
+  "captionAlignment": "utterance timing; proportional chunk subdivision, not forced word alignment"
+}

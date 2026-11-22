@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0.0",
+  "domainId": "ignite-copilot",
+  "kind": "topic",
+  "canonicalName": "Ignite_copilot",
+  "asOf": "2026-11-20",
+  "windowStart": "2026-02-20",
+  "timezone": "UTC",
+  "state": "ready",
+  "sources": [
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "ignite-recording",
+      "domainId": "ignite-copilot",
+      "canonicalUrl": "urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "publisher": "User-provided Microsoft Ignite recap recording",
+      "title": "Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+      "publicationDate": null,
+      "modifiedDate": null,
+      "retrievedAt": "2026-11-20T19:27:00.441Z",
+      "dateEvidence": "Filename identifies a 2026-11-19 meeting recording. Public publication date is not established.",
+      "contentHash": "805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "distribution": "internal"
+    }
+  ],
+  "evidence": [
+    {
+      "evidenceId": "ev-connected-system",
+      "sourceId": "ignite-recording",
+      "sourceDigest": "805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "locator": "video t=564.562s; intake/video-context/77421c81618785f1fd67c27f3c362be2d43c35a1d0d4f08279c15b3f58536075/frames/frame-0019.png; frame sha256=5ab8f55ce848fa3184fc7ad419e5012ede6129a907e54443306698bbb70e7659; Windows OCR text (machine-extracted)",
+      "quote": "Enterprise Al: Power Platform + Copilot Studio",
+      "quoteDigest": "6df09704702ad2b3a0cf89895b13dcf0f6fae50d96340e220a56a7711d91cb26"
+    },
+    {
+      "evidenceId": "ev-managed-apps",
+      "sourceId": "ignite-recording",
+      "sourceDigest": "805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "locator": "video t=1411.438s; intake/video-context/77421c81618785f1fd67c27f3c362be2d43c35a1d0d4f08279c15b3f58536075/frames/frame-0046.png; frame sha256=f891cbbc36bfa88861990b7891878668f2db75e48dbe91a430b1bdf378d65242; Windows OCR text (machine-extracted)",
+      "quote": "Build apps with Cowork in Copilot",
+      "quoteDigest": "06e1b08941d4ce7e81cd2028c0f19917aaf87fdd837ded9266e7f6bd69cd35cb"
+    },
+    {
+      "evidenceId": "ev-goal-first",
+      "sourceId": "ignite-recording",
+      "sourceDigest": "805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "locator": "video t=1944.688s; intake/video-context/77421c81618785f1fd67c27f3c362be2d43c35a1d0d4f08279c15b3f58536075/frames/frame-0063.png; frame sha256=92662d40eefcbb53286367bdddc5d47fc075966a6e4f7c23869bf80894ab10cf; Windows OCR text (machine-extracted)",
+      "quote": "Describe the business goal;",
+      "quoteDigest": "80e4467ac97d383712fb16b2a1ab46821cc53a1cd41c6343b2e3562d2e5e5184"
+    },
+    {
+      "evidenceId": "ev-reusable-skills",
+      "sourceId": "ignite-recording",
+      "sourceDigest": "805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "locator": "video t=2132.875s; intake/video-context/77421c81618785f1fd67c27f3c362be2d43c35a1d0d4f08279c15b3f58536075/frames/frame-0069.png; frame sha256=4469f1ffa4cb65f5cdf34955addbb1214db6fa4d54e7ce6b226e041be9be48cb; Windows OCR text (machine-extracted)",
+      "quote": "Skills: create, reuse, share and govern centrally",
+      "quoteDigest": "a187e39b276c6afde9aaa742434a115157487687cd84a829683b9114368ef236"
+    },
+    {
+      "evidenceId": "ev-evaluate-first",
+      "sourceId": "ignite-recording",
+      "sourceDigest": "805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "locator": "video t=2352.438s; intake/video-context/77421c81618785f1fd67c27f3c362be2d43c35a1d0d4f08279c15b3f58536075/frames/frame-0076.png; frame sha256=a09237f44ce5b1fd1aa84636725e65baf8d03ebb51d1ebf25a9707cdb3f7dc84; Windows OCR text (machine-extracted)",
+      "quote": "Evaluate before you publish",
+      "quoteDigest": "22ad9e029bf0ef67c6b98f95bf46fb737691fabc1e66927ad6ff28e68f13fe95"
+    }
+  ],
+  "claims": [
+    {
+      "claimId": "claim-connected-system",
+      "wording": "The recording presents Copilot, Copilot Studio and Power Platform as a connected system for engaging, reasoning, executing and optimizing work.",
+      "evidenceIds": [
+        "ev-connected-system"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "claim-managed-apps",
+      "wording": "A slide in the recording describes building apps with Cowork in Copilot and deploying them to a fully managed platform.",
+      "evidenceIds": [
+        "ev-managed-apps"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "claim-goal-first",
+      "wording": "The recording describes a maker experience that starts with a business goal and iteratively assembles a solution.",
+      "evidenceIds": [
+        "ev-goal-first"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "claim-reusable-skills",
+      "wording": "The recording shows a preview slide about creating, reusing, sharing and centrally governing skills.",
+      "evidenceIds": [
+        "ev-reusable-skills"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "claim-evaluate-first",
+      "wording": "The recording explicitly emphasizes evaluation, graders, safety tests and review blockers before publication.",
+      "evidenceIds": [
+        "ev-evaluate-first"
+      ],
+      "disposition": "supported"
+    }
+  ],
+  "knownGaps": [
+    "Internal source only; no independently verified public availability or licensing claims.",
+    "ASR is tiny.en machine transcription; human WER reference is not available.",
+    "Sparse samples do not cover every slide; nearest frame can differ from the spoken topic.",
+    "Editorial review remains pending."
+  ]
+}

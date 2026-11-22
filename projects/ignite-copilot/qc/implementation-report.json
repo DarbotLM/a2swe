@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "createdAt": "2026-11-20T19:56:51.522Z",
+  "commits": {
+    "a2swe": "8323ccd",
+    "genAudio": "a5892bb",
+    "yumlog": "c0ef9e9"
+  },
+  "nativeRun": "1f1574fd4527d02d19d2",
+  "bundle": "G:/a2swe-deliverables/ignite-copilot-native-20261120",
+  "reviewLinksVerified": 17,
+  "validation": {
+    "core": {
+      "passed": 186,
+      "skipped": 2,
+      "failed": 0
+    },
+    "finalVideoTargeted": {
+      "passed": 13,
+      "skipped": 1,
+      "failed": 0
+    },
+    "nativeSynthetic": 23,
+    "nativeActualAcceptance": true,
+    "genAudioUi": 80,
+    "genAudioPresets": 4,
+    "yumlogPresetAssertions": 17,
+    "realExport": "5s / 720p / 30000/1001 fps",
+    "reactInteractionChecks": 6,
+    "runbookArtifacts": 14
+  },
+  "limits": [
+    "Project-specific retrieval cases are Codex-authored, not independent gold references.",
+    "Editorial review and reference-transcript WER remain pending.",
+    "Gen-Audio narration measures 79.562125 seconds against a 120-second target; speech is not silently padded.",
+    "Native capture/output limitations require explicit preset exports where documented."
+  ],
+  "publication": "Local branches and artifacts only; no remote push."
+}

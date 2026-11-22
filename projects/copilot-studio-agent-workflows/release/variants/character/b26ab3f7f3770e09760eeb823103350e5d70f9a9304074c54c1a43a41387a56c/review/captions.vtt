@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.167 --> 00:00:05.967
+An illustrated conversation for Makers and solution architects. Rae has a question.
+
+00:00:06.300 --> 00:00:09.933
+Before we decide, let me ask: Which documented
+
+00:00:09.933 --> 00:00:13.167
+points matter to makers and solution architects?
+
+00:00:13.500 --> 00:00:17.367
+I want to understand this first. Copilot Studio puts agents
+
+00:00:17.367 --> 00:00:21.233
+and workflows in one studio; agent flows start from a
+
+00:00:21.233 --> 00:00:24.733
+trigger, run actions, and can run prompts, call agents
+
+00:00:24.733 --> 00:00:28.233
+and include human review. What should we check next?
+
+00:00:28.567 --> 00:00:32.933
+Here is the documented point. Generative orchestration chooses tools, knowledge, topics and
+
+00:00:32.933 --> 00:00:37.300
+other agents for a request or event trigger, and admins can restrict
+
+00:00:37.300 --> 00:00:41.667
+an environment to classic orchestration. Let us connect that to our decision.
+
+00:00:42.000 --> 00:00:45.733
+I want to understand this first. Agents can hand off
+
+00:00:45.733 --> 00:00:49.133
+to each other; child agents are lightweight agents inside
+
+00:00:49.133 --> 00:00:52.533
+the main agent, and multi-agent orchestration is a design
+
+00:00:52.533 --> 00:00:55.933
+choice, not a default. What should we check next?
+
+00:00:56.267 --> 00:01:00.533
+Here is the documented point. MCP servers publish tools and resources that
+
+00:01:00.533 --> 00:01:04.833
+Copilot Studio picks up and keeps current, and the maker is responsible
+
+00:01:04.833 --> 00:01:08.800
+for trusting external servers. Let us connect that to our decision.
+
+00:01:09.133 --> 00:01:13.767
+I want to understand this first. The Raybot build shows the pattern
+
+00:01:13.767 --> 00:01:18.000
+end to end: a Coral-runtime agent on Claude Sonnet 4.6, built
+
+00:01:18.000 --> 00:01:22.267
+through Playwright MCP, with agent workflows in its tools and an
+
+00:01:22.267 --> 00:01:26.533
+audit of the new Workflows designer. What should we check next?
+
+00:01:26.867 --> 00:01:31.000
+Then here is the proposal to evaluate: Build with agent flows for
+
+00:01:31.000 --> 00:01:34.833
+the deterministic spine and add agents only where judgment is needed.

@@ -1,0 +1,112 @@
+{
+  "font": {
+    "family": "A2SWE Caption Noto Sans SC",
+    "path": "template/public/fonts/NotoSansSC.ttf",
+    "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+    "license": "SIL Open Font License 1.1",
+    "licensePath": "template/public/fonts/LICENSE.md"
+  },
+  "caption": {
+    "size": 32,
+    "weight": 600,
+    "safeWidth": 1690,
+    "maximumLines": 2
+  },
+  "label": {
+    "text": "outcome",
+    "pages": [
+      [
+        "outcome"
+      ]
+    ]
+  },
+  "disclosure": {
+    "text": "Proposed decision, not a claim of achieved results.",
+    "pages": [
+      [
+        "Proposed decision, not a claim of achieved results."
+      ]
+    ]
+  },
+  "evidence": {
+    "kind": "source-index",
+    "width": 1030,
+    "fullWidth": false,
+    "cards": [
+      {
+        "claimId": "c1",
+        "text": "Copilot Studio puts agents and workflows in one studio; agent flows start from a trigger, run actions, and can run prompts, call agents and include human review.",
+        "evidenceIds": [
+          "ev-01",
+          "ev-02",
+          "ev-03",
+          "ev-04"
+        ],
+        "sourceTitle": "Overview - Microsoft Copilot Studio"
+      },
+      {
+        "claimId": "c2",
+        "text": "Generative orchestration chooses tools, knowledge, topics and other agents for a request or event trigger, and admins can restrict an environment to classic orchestration.",
+        "evidenceIds": [
+          "ev-05",
+          "ev-06"
+        ],
+        "sourceTitle": "Orchestrate agent behavior with generative AI - Microsoft Copilot Studio"
+      },
+      {
+        "claimId": "c3",
+        "text": "Agents can hand off to each other; child agents are lightweight agents inside the main agent, and multi-agent orchestration is a design choice, not a default.",
+        "evidenceIds": [
+          "ev-07",
+          "ev-08",
+          "ev-09"
+        ],
+        "sourceTitle": "Add other agents overview - Microsoft Copilot Studio"
+      },
+      {
+        "claimId": "c4",
+        "text": "MCP servers publish tools and resources that Copilot Studio picks up and keeps current, and the maker is responsible for trusting external servers.",
+        "evidenceIds": [
+          "ev-10",
+          "ev-11",
+          "ev-12"
+        ],
+        "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio"
+      },
+      {
+        "claimId": "c5",
+        "text": "The Raybot build shows the pattern end to end: a Coral-runtime agent on Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in its tools and an audit of the new Workflows designer.",
+        "evidenceIds": [
+          "ev-13",
+          "ev-14",
+          "ev-15",
+          "ev-16"
+        ],
+        "sourceTitle": "Raybot README.md (Copilot Studio Coral build runbook)"
+      }
+    ],
+    "pages": [
+      {
+        "lines": [
+          "c1 · Overview - Microsoft Copilot Studio",
+          "c2 · Orchestrate agent behavior with generative AI - Microsoft Copilot Studio",
+          "c3 · Add other agents overview - Microsoft Copilot Studio",
+          "c4 · Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+          "c5 · Raybot README.md (Copilot Studio Coral build runbook)"
+        ],
+        "claimIds": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5"
+        ],
+        "text": "c1 · Overview - Microsoft Copilot Studio\nc2 · Orchestrate agent behavior with generative AI - Microsoft Copilot Studio\nc3 · Add other agents overview - Microsoft Copilot Studio\nc4 · Extend your agent with Model Context Protocol - Microsoft Copilot Studio\nc5 · Raybot README.md (Copilot Studio Coral build runbook)",
+        "startFrame": 0,
+        "endFrame": 249
+      }
+    ],
+    "readingRateLimitWordsPerMinute": 300,
+    "minimumReadingSeconds": 0
+  }
+}

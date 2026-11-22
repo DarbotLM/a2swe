@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.167 --> 00:00:04.267
+Decision under review: Build with agent flows for the
+
+00:00:04.267 --> 00:00:07.933
+deterministic spine and add agents only where judgment
+
+00:00:07.933 --> 00:00:11.600
+is needed. First, let us examine the evidence.
+
+00:00:11.933 --> 00:00:16.333
+Evidence 1. Copilot Studio puts agents and workflows in one
+
+00:00:16.333 --> 00:00:20.733
+studio; agent flows start from a trigger, run actions, and
+
+00:00:20.733 --> 00:00:24.733
+can run prompts, call agents and include human review.
+
+00:00:25.067 --> 00:00:29.533
+Evidence 2. Generative orchestration chooses tools, knowledge, topics and
+
+00:00:29.533 --> 00:00:34.033
+other agents for a request or event trigger, and
+
+00:00:34.033 --> 00:00:38.033
+admins can restrict an environment to classic orchestration.
+
+00:00:38.367 --> 00:00:42.567
+Evidence 3. Agents can hand off to each other; child
+
+00:00:42.567 --> 00:00:46.367
+agents are lightweight agents inside the main agent, and
+
+00:00:46.367 --> 00:00:50.200
+multi-agent orchestration is a design choice, not a default.
+
+00:00:50.533 --> 00:00:54.800
+Evidence 4. MCP servers publish tools and resources that
+
+00:00:54.800 --> 00:00:58.600
+Copilot Studio picks up and keeps current, and
+
+00:00:58.600 --> 00:01:02.400
+the maker is responsible for trusting external servers.
+
+00:01:02.733 --> 00:01:08.000
+Evidence 5. The Raybot build shows the pattern end to end: a
+
+00:01:08.000 --> 00:01:13.267
+Coral-runtime agent on Claude Sonnet 4.6, built through Playwright MCP, with agent
+
+00:01:13.267 --> 00:01:18.533
+workflows in its tools and an audit of the new Workflows designer.
+
+00:01:18.867 --> 00:01:22.000
+The evidence is on the table. For Makers and
+
+00:01:22.000 --> 00:01:24.800
+solution architects, what would justify the next step?
+
+00:01:24.800 --> 00:01:27.600
+We are reviewing a proposal, not promising results.

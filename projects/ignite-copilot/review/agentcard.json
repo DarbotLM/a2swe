@@ -1,0 +1,299 @@
+{
+  "schemaVersion": "1.0.0",
+  "type": "a2swe-project-review-card",
+  "projectId": "ignite-copilot",
+  "title": "Ignite_copilot",
+  "distribution": "internal",
+  "reviewStatus": "needs-editorial-review",
+  "sourceSha256": "805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+  "domainDigest": "75def47d6868162023af14156d813b0ce4f728816612c571ba90066e0aa8ac81",
+  "contentDigest": "1fb6f8c3a1cd32324f770073fe6941b300c52684dc0f5278a71552a7d698465a",
+  "nativeRunId": "1f1574fd4527d02d19d204760daa1834d70ecc58a2a78caa04348b7d8723b1a4",
+  "outputs": [
+    {
+      "format": "pptx",
+      "path": "../qc/native-production/1f1574fd4527d02d19d2/presentation.pptx"
+    },
+    {
+      "format": "docx",
+      "path": "../qc/native-production/1f1574fd4527d02d19d2/document.docx"
+    },
+    {
+      "format": "pdf",
+      "path": "../qc/native-production/1f1574fd4527d02d19d2/document.pdf"
+    },
+    {
+      "format": "html",
+      "path": "../qc/native-production/1f1574fd4527d02d19d2/index.html"
+    },
+    {
+      "format": "adaptiveDeck",
+      "path": "../qc/native-production/1f1574fd4527d02d19d2/deck.json"
+    },
+    {
+      "format": "png",
+      "path": "../qc/native-production/1f1574fd4527d02d19d2/poster.png"
+    },
+    {
+      "format": "jpeg",
+      "path": "../qc/native-production/1f1574fd4527d02d19d2/poster.jpg"
+    },
+    {
+      "format": "mp4",
+      "path": "../qc/native-production/1f1574fd4527d02d19d2/movie.mp4"
+    }
+  ],
+  "evaluation": {
+    "path": "../intake/video-context/77421c81618785f1fd67c27f3c362be2d43c35a1d0d4f08279c15b3f58536075/evaluation.json",
+    "sha256": "154ab9e0eb224d25ed7c4e027b3f30a1f0eab70daea412a498eeb39b4bc5837e",
+    "metrics": {
+      "sourceSegmentCount": 89,
+      "selectedCount": 36,
+      "reductionFraction": 0.5955056179775281,
+      "transcriptTemporalCoverage": 0.9811217228785515,
+      "tagCoverage": 1,
+      "missingTags": [],
+      "maxSelectionGapSeconds": 282,
+      "uncertainSegmentCount": 23,
+      "semanticAccuracy": {
+        "status": "pending",
+        "reason": "Requires an independently reviewed reference set; diversity and tag coverage are not accuracy."
+      },
+      "speechAccuracy": {
+        "status": "pending",
+        "reason": "No human reference transcript supplied; WER cannot be established."
+      }
+    },
+    "challengeEvaluation": {
+      "status": "measured",
+      "referenceSha256": "4365bad85fe74df022b89f0cf578b4fce1f634f1193c10ce1690403572475e21",
+      "annotationBasis": "Codex-authored timestamp windows after reading the supplied machine transcript and selected source slides; not human gold labels.",
+      "retrievalMethod": "Reciprocal rank fusion of pinned sentence embeddings and BM25 (k=60)",
+      "recallAt3": 1,
+      "cases": [
+        {
+          "id": "review-before-publish",
+          "query": "What evaluations, graders, safety tests and review blockers should be checked before publishing an agent?",
+          "expectedWindowSeconds": [
+            2300,
+            2410
+          ],
+          "answerability": "recording-discusses",
+          "top": [
+            {
+              "segmentId": "segment-0056",
+              "startSeconds": 2306.59,
+              "endSeconds": 2342.11,
+              "score": 0.03278688524590164,
+              "semanticScore": 0.6895991846247144,
+              "lexicalScore": 31.482767939269035
+            },
+            {
+              "segmentId": "segment-0057",
+              "startSeconds": 2342.61,
+              "endSeconds": 2386.15,
+              "score": 0.03225806451612903,
+              "semanticScore": 0.5896735442513346,
+              "lexicalScore": 24.825954672907283
+            },
+            {
+              "segmentId": "segment-0060",
+              "startSeconds": 2473.55,
+              "endSeconds": 2517.49,
+              "score": 0.031746031746031744,
+              "semanticScore": 0.4506161969957206,
+              "lexicalScore": 10.313163372551887
+            }
+          ],
+          "hitAt3": true
+        },
+        {
+          "id": "reusable-skills",
+          "query": "How can skills be reused across agents and governed through the plugin registry?",
+          "expectedWindowSeconds": [
+            2085,
+            2190
+          ],
+          "answerability": "recording-discusses",
+          "top": [
+            {
+              "segmentId": "segment-0051",
+              "startSeconds": 2091.23,
+              "endSeconds": 2136.15,
+              "score": 0.03278688524590164,
+              "semanticScore": 0.7237651222995409,
+              "lexicalScore": 16.887418314573672
+            },
+            {
+              "segmentId": "segment-0052",
+              "startSeconds": 2136.41,
+              "endSeconds": 2178.83,
+              "score": 0.03225806451612903,
+              "semanticScore": 0.7046988301540169,
+              "lexicalScore": 12.907118223736592
+            },
+            {
+              "segmentId": "segment-0041",
+              "startSeconds": 1669.41,
+              "endSeconds": 1710.93,
+              "score": 0.03125763125763126,
+              "semanticScore": 0.46779228083855956,
+              "lexicalScore": 6.511233440567963
+            }
+          ],
+          "hitAt3": true
+        },
+        {
+          "id": "business-goal",
+          "query": "How can makers describe a business goal and iteratively build the right solution in Copilot Studio?",
+          "expectedWindowSeconds": [
+            1900,
+            2010
+          ],
+          "answerability": "recording-discusses",
+          "top": [
+            {
+              "segmentId": "segment-0046",
+              "startSeconds": 1884.21,
+              "endSeconds": 1928.03,
+              "score": 0.03278688524590164,
+              "semanticScore": 0.6213037274511554,
+              "lexicalScore": 15.87204667006493
+            },
+            {
+              "segmentId": "segment-0042",
+              "startSeconds": 1711.17,
+              "endSeconds": 1755.63,
+              "score": 0.03200204813108039,
+              "semanticScore": 0.5915645254847222,
+              "lexicalScore": 11.338589421117515
+            },
+            {
+              "segmentId": "segment-0047",
+              "startSeconds": 1928.23,
+              "endSeconds": 1969.91,
+              "score": 0.03200204813108039,
+              "semanticScore": 0.5428468214046763,
+              "lexicalScore": 15.447919914682362
+            }
+          ],
+          "hitAt3": true
+        },
+        {
+          "id": "work-context",
+          "query": "How does Work IQ connect organizational context and data to agents?",
+          "expectedWindowSeconds": [
+            2510,
+            2710
+          ],
+          "answerability": "recording-discusses",
+          "top": [
+            {
+              "segmentId": "segment-0029",
+              "startSeconds": 1154.83,
+              "endSeconds": 1198.71,
+              "score": 0.031754032258064516,
+              "semanticScore": 0.5528212748674238,
+              "lexicalScore": 9.267651926585987
+            },
+            {
+              "segmentId": "segment-0014",
+              "startSeconds": 539.81,
+              "endSeconds": 584.29,
+              "score": 0.031746031746031744,
+              "semanticScore": 0.5598849154348032,
+              "lexicalScore": 7.909525898859259
+            },
+            {
+              "segmentId": "segment-0062",
+              "startSeconds": 2561.05,
+              "endSeconds": 2604.51,
+              "score": 0.030886196246139225,
+              "semanticScore": 0.6006019459252534,
+              "lexicalScore": 6.19813986554434
+            }
+          ],
+          "hitAt3": true
+        },
+        {
+          "id": "alm-followup",
+          "query": "What questions remain about separating development and production environments for managed apps?",
+          "expectedWindowSeconds": [
+            3150,
+            3250
+          ],
+          "answerability": "follow-up-required",
+          "top": [
+            {
+              "segmentId": "segment-0077",
+              "startSeconds": 3190.59,
+              "endSeconds": 3230.19,
+              "score": 0.03225806451612903,
+              "semanticScore": 0.5017168309962915,
+              "lexicalScore": 7.579485319655467
+            },
+            {
+              "segmentId": "segment-0076",
+              "startSeconds": 3151.81,
+              "endSeconds": 3190.59,
+              "score": 0.03177805800756621,
+              "semanticScore": 0.44816626602095166,
+              "lexicalScore": 10.626854027086173
+            },
+            {
+              "segmentId": "segment-0032",
+              "startSeconds": 1287.51,
+              "endSeconds": 1326.19,
+              "score": 0.03028233151183971,
+              "semanticScore": 0.5068907435405301,
+              "lexicalScore": 4.68240005853214
+            }
+          ],
+          "hitAt3": true
+        },
+        {
+          "id": "harness-roadmap",
+          "query": "Will the standard or classic harness be retired, and when?",
+          "expectedWindowSeconds": [
+            3260,
+            3335
+          ],
+          "answerability": "not-established-in-recording",
+          "top": [
+            {
+              "segmentId": "segment-0079",
+              "startSeconds": 3275.98,
+              "endSeconds": 3306.7,
+              "score": 0.03278688524590164,
+              "semanticScore": 0.5909005608116091,
+              "lexicalScore": 11.789777119672436
+            },
+            {
+              "segmentId": "segment-0049",
+              "startSeconds": 2006.09,
+              "endSeconds": 2049.81,
+              "score": 0.030798389007344232,
+              "semanticScore": 0.11915089868703606,
+              "lexicalScore": 8.24383691117143
+            },
+            {
+              "segmentId": "segment-0048",
+              "startSeconds": 1970.29,
+              "endSeconds": 2005.55,
+              "score": 0.03076923076923077,
+              "semanticScore": 0.12684515919266348,
+              "lexicalScore": 6.2612766761630825
+            }
+          ],
+          "hitAt3": true
+        }
+      ],
+      "limitation": "Project-specific retrieval checks; not independently reviewed semantic accuracy or answer correctness."
+    }
+  },
+  "genAudio": {
+    "path": "../qc/gen-audio/ignite-briefing.wav",
+    "receipt": "../qc/gen-audio/ignite-briefing.json"
+  },
+  "presets": "../../../library/media-presets.json"
+}

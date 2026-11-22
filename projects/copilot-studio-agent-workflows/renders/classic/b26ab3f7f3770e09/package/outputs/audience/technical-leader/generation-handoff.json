@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "1.0.0",
+  "audience": {
+    "schemaVersion": "1.0.0",
+    "profile": "technical-leader",
+    "label": "Makers and solution architects",
+    "context": "general"
+  },
+  "provenance": {
+    "contentId": "copilot-studio-agent-workflows",
+    "contentDigest": "04afd34ae617b810dd7f739a5dd95f5e2c87baf1b4c3e173ef5137b41caa4c61",
+    "domainDigest": "6e022cfd2d652b58006b886cdd9835f8c4d49aff6b7c2b9c5966f2264fbfba2b",
+    "canonicalFacts": "canonical/content-ir.json",
+    "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
+  },
+  "authoringInstructions": "Target audience: Makers and solution architects. Context: General project. Lead with architectural fit and the engineering decision. Explain integration boundaries, dependencies, validation criteria and failure modes with source-backed detail. Decision focus: Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate. Keep research and canonical claim wording/evidence unchanged across audiences. Store perspective in agent/audience-perspective.json; use the overlay for narrative, questions and implications, never as a source of facts. EBC uses Present slides, humans use the wiki and agents use agent cards. Read release/outputs/audience/technical-leader/generation-handoff.json when adapting future video scripts, narration or presentations.",
+  "decision": {
+    "canonical": "Build with agent flows for the deterministic spine and add agents only where judgment is needed.",
+    "perspective": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate."
+  },
+  "title": "Copilot Studio agent workflows: flows, agents and MCP",
+  "summary": "Bottom line: let agent flows carry the predictable steps, let generative orchestration route the judgment calls, and add child agents, connected agents and MCP tools only where they earn their place.",
+  "videoScript": {
+    "narrativeGuidance": "Lead with architectural fit and the engineering decision. Explain integration boundaries, dependencies, validation criteria and failure modes with source-backed detail.",
+    "canonicalNarration": "Bottom line: let agent flows carry the predictable steps, let generative orchestration route the judgment calls, and add child agents, connected agents and MCP tools only where they earn their place.\n\nCopilot Studio now builds agents and workflows side by side. An agent flow starts from a trigger, runs at least one action, and can run prompts, call agents and pause for human review.\n\nWith generative orchestration the agent picks the best tools, knowledge, topics and other agents for each request or event. Admins can hold an environment to classic, trigger-phrase orchestration.\n\nAgents can hand work to each other. Child agents are lightweight agents inside the main agent; connected agents live outside it. Multi-agent orchestration is powerful, but only worth it when one agent is not enough.\n\nConnect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. External servers are on you: connect only the ones you trust.\n\nRaybot is a Ray expert agent built in the new Coral runtime on Claude Sonnet 4.6, entirely through Playwright MCP. Its tools include agent workflows, and its audit maps the new Workflows designer.",
+    "scenes": [
+      {
+        "sectionId": "one-studio",
+        "title": "1. Agents and workflows, one studio",
+        "sourceNarration": "Copilot Studio now builds agents and workflows side by side. An agent flow starts from a trigger, runs at least one action, and can run prompts, call agents and pause for human review.",
+        "speakerNotes": "Evidence: Microsoft Learn overview and agent flows overview, November 2026. Interpretation: treat flows as the deterministic spine an agent can call.",
+        "claimIds": [
+          "c1"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "1. Agents and workflows, one studio: What architecture and integration assumptions need validation?",
+            "1. Agents and workflows, one studio: Which dependencies, failure modes and security boundaries affect adoption?",
+            "1. Agents and workflows, one studio: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      },
+      {
+        "sectionId": "orchestrate",
+        "title": "2. Generative orchestration routes the work",
+        "sourceNarration": "With generative orchestration the agent picks the best tools, knowledge, topics and other agents for each request or event. Admins can hold an environment to classic, trigger-phrase orchestration.",
+        "speakerNotes": "Evidence: orchestration article updated November 2026. Interpretation: descriptions of tools and agents become routing metadata, so write them carefully.",
+        "claimIds": [
+          "c2"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "2. Generative orchestration routes the work: What architecture and integration assumptions need validation?",
+            "2. Generative orchestration routes the work: Which dependencies, failure modes and security boundaries affect adoption?",
+            "2. Generative orchestration routes the work: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      },
+      {
+        "sectionId": "connected-agents",
+        "title": "3. Child and connected agents",
+        "sourceNarration": "Agents can hand work to each other. Child agents are lightweight agents inside the main agent; connected agents live outside it. Multi-agent orchestration is powerful, but only worth it when one agent is not enough.",
+        "speakerNotes": "Evidence: Add other agents overview, updated November 18 2026. Interpretation: default to child agents for single intents; connect separate agents when ownership or lifecycle differs.",
+        "claimIds": [
+          "c3"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "3. Child and connected agents: What architecture and integration assumptions need validation?",
+            "3. Child and connected agents: Which dependencies, failure modes and security boundaries affect adoption?",
+            "3. Child and connected agents: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      },
+      {
+        "sectionId": "mcp-tools",
+        "title": "4. MCP keeps tools current",
+        "sourceNarration": "Connect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. External servers are on you: connect only the ones you trust.",
+        "speakerNotes": "Evidence: MCP article updated November 20 2026. Interpretation: an MCP server is a supply chain; review it like one.",
+        "claimIds": [
+          "c4"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "4. MCP keeps tools current: What architecture and integration assumptions need validation?",
+            "4. MCP keeps tools current: Which dependencies, failure modes and security boundaries affect adoption?",
+            "4. MCP keeps tools current: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      },
+      {
+        "sectionId": "raybot",
+        "title": "5. Raybot: the pattern, built",
+        "sourceNarration": "Raybot is a Ray expert agent built in the new Coral runtime on Claude Sonnet 4.6, entirely through Playwright MCP. Its tools include agent workflows, and its audit maps the new Workflows designer.",
+        "speakerNotes": "Evidence: DarbotLM raybot README and runbook at d18c852. Interpretation: a working reference build for the workflow-plus-agents pattern, from a dev environment.",
+        "claimIds": [
+          "c5"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "5. Raybot: the pattern, built: What architecture and integration assumptions need validation?",
+            "5. Raybot: the pattern, built: Which dependencies, failure modes and security boundaries affect adoption?",
+            "5. Raybot: the pattern, built: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      }
+    ]
+  },
+  "presentation": {
+    "view": "present.html",
+    "slideOrder": [
+      "one-studio",
+      "orchestrate",
+      "connected-agents",
+      "mcp-tools",
+      "raybot"
+    ]
+  },
+  "citations": [
+    {
+      "evidenceId": "ev-01",
+      "sourceTitle": "Overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-02",
+      "sourceTitle": "Overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-03",
+      "sourceTitle": "Agent flows overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-04",
+      "sourceTitle": "Agent flows overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-05",
+      "sourceTitle": "Orchestrate agent behavior with generative AI - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-06",
+      "sourceTitle": "Orchestrate agent behavior with generative AI - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-07",
+      "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-08",
+      "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-09",
+      "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-10",
+      "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-11",
+      "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-12",
+      "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-13",
+      "sourceTitle": "Raybot README.md (Copilot Studio Coral build runbook)",
+      "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/README.md",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-14",
+      "sourceTitle": "Raybot README.md (Copilot Studio Coral build runbook)",
+      "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/README.md",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-15",
+      "sourceTitle": "Raybot RUNBOOK.md (Copilot Studio Coral build runbook)",
+      "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/RUNBOOK.md",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    },
+    {
+      "evidenceId": "ev-16",
+      "sourceTitle": "Raybot RUNBOOK.md (Copilot Studio Coral build runbook)",
+      "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/RUNBOOK.md",
+      "retrievedAt": "2026-11-20T12:36:25.624Z"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "engine": "kokoro_onnx",
+  "sample_rate": 24000,
+  "samples": 1909491,
+  "seconds": 79.562125,
+  "gap_s": 0.35,
+  "improved": true,
+  "speakers": [
+    {
+      "idx": 0,
+      "persona": "Alice",
+      "voice": "af_heart",
+      "engine": "kokoro_onnx"
+    },
+    {
+      "idx": 1,
+      "persona": "Frank",
+      "voice": "am_michael",
+      "engine": "kokoro_onnx"
+    }
+  ],
+  "segments": [
+    {
+      "speaker_idx": 0,
+      "start_s": 0.0,
+      "end_s": 16.035708333333332
+    },
+    {
+      "speaker_idx": 1,
+      "start_s": 16.385708333333334,
+      "end_s": 27.133041666666667
+    },
+    {
+      "speaker_idx": 0,
+      "start_s": 27.483041666666665,
+      "end_s": 37.625708333333336
+    },
+    {
+      "speaker_idx": 1,
+      "start_s": 37.97570833333333,
+      "end_s": 49.42104166666667
+    },
+    {
+      "speaker_idx": 0,
+      "start_s": 49.77104166666667,
+      "end_s": 63.573
+    },
+    {
+      "speaker_idx": 1,
+      "start_s": 63.923,
+      "end_s": 79.562125
+    }
+  ],
+  "turns": [
+    {
+      "speaker_id": "1",
+      "name": "Alice",
+      "voice": "af_heart",
+      "lang": "en-us",
+      "speed": 1.0,
+      "text": "Use the Ignite recap to build an evidence-first Copilot workflow: connect the work, version reusable skills, and evaluate before publishing. This internal briefing distinguishes observations in the recording from implementation recommendations.",
+      "samples": 384976,
+      "sample_rate": 24000
+    },
+    {
+      "speaker_id": "2",
+      "name": "Frank",
+      "voice": "am_michael",
+      "lang": "en-us",
+      "speed": 1.0,
+      "text": "Treat the recap as an implementation agenda. Start with one business workflow and record its users, evidence, tools, permissions and expected outcomes.",
+      "samples": 257936,
+      "sample_rate": 24000
+    },
+    {
+      "speaker_id": "1",
+      "name": "Alice",
+      "voice": "af_heart",
+      "lang": "en-us",
+      "speed": 1.0,
+      "text": "Separate a useful prototype from a deployable system. Keep environment configuration, source control, data dependencies and rollback requirements explicit.",
+      "samples": 243424,
+      "sample_rate": 24000
+    },
+    {
+      "speaker_id": "2",
+      "name": "Frank",
+      "voice": "am_michael",
+      "lang": "en-us",
+      "speed": 1.0,
+      "text": "Turn a business request into observable acceptance criteria. Keep the original brief, generated plan and test evidence together so changes can be reviewed.",
+      "samples": 274688,
+      "sample_rate": 24000
+    },
+    {
+      "speaker_id": "1",
+      "name": "Alice",
+      "voice": "af_heart",
+      "lang": "en-us",
+      "speed": 1.0,
+      "text": "Define each skill by its inputs, outputs and allowed tools. Version the contract and test reuse across scenarios. The source slide is marked preview; this briefing does not independently verify availability.",
+      "samples": 331247,
+      "sample_rate": 24000
+    },
+    {
+      "speaker_id": "2",
+      "name": "Frank",
+      "voice": "am_michael",
+      "lang": "en-us",
+      "speed": 1.0,
+      "text": "Use source-integrity checks, transcript review, topic coverage, retrieval challenges and negative controls. Report pending editorial and speech-accuracy checks honestly; automated coverage is not factual certification.",
+      "samples": 381664,
+      "sample_rate": 24000
+    }
+  ],
+  "wav_subtype": "PCM_16",
+  "inputs": {
+    "script": "<outside-repo>/a2swe/projects/ignite-copilot/qc/gen-audio/script.txt",
+    "cast_map": "<outside-repo>/a2swe/projects/ignite-copilot/qc/gen-audio/cast.json",
+    "model": "<outside-repo>/kokoro-v1.0.onnx",
+    "voices": "<outside-repo>/voices-v1.0.bin",
+    "output": "<outside-repo>/a2swe/projects/ignite-copilot/qc/gen-audio/ignite-briefing.wav"
+  },
+  "outside_repo": {
+    "<outside-repo>/a2swe/projects/ignite-copilot/qc/gen-audio/cast.json": {
+      "sha256": "be070069e592c04316499356cac33b712c8660c7065425da903affef048f11b6",
+      "bytes": 250
+    },
+    "<outside-repo>/a2swe/projects/ignite-copilot/qc/gen-audio/ignite-briefing.wav": {
+      "sha256": "59d36da470f0bb746a5ccabbdddf9582bd77a09115ebe9f7e8ca9113f74bace9",
+      "bytes": 3819026
+    },
+    "<outside-repo>/a2swe/projects/ignite-copilot/qc/gen-audio/script.txt": {
+      "sha256": "4cf1ee589d2309a99524b0e8e167ed486b3b6cc370adadb90202ab1c33f506b8",
+      "bytes": 1216
+    },
+    "<outside-repo>/kokoro-v1.0.onnx": {
+      "sha256": "38d9b475042451924cfc9313cdf1e996da27228ab51ffa96a69e7ac7c6942bfa",
+      "bytes": 325508191
+    },
+    "<outside-repo>/voices-v1.0.bin": {
+      "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+      "bytes": 28214398
+    }
+  },
+  "duration_preset": {
+    "id": "2m",
+    "seconds": 120,
+    "label": "2 minutes"
+  },
+  "duration_evaluation": {
+    "actualSeconds": 79.562125,
+    "targetSeconds": 120,
+    "errorSeconds": -40.437875000000005,
+    "speechAltered": false
+  }
+}

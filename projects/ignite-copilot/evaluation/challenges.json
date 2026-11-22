@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceSha256": "805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+  "annotationBasis": "Codex-authored timestamp windows after reading the supplied machine transcript and selected source slides; not human gold labels.",
+  "cases": [
+    {
+      "id": "review-before-publish",
+      "query": "What evaluations, graders, safety tests and review blockers should be checked before publishing an agent?",
+      "expectedWindowSeconds": [
+        2300,
+        2410
+      ],
+      "answerability": "recording-discusses"
+    },
+    {
+      "id": "reusable-skills",
+      "query": "How can skills be reused across agents and governed through the plugin registry?",
+      "expectedWindowSeconds": [
+        2085,
+        2190
+      ],
+      "answerability": "recording-discusses"
+    },
+    {
+      "id": "business-goal",
+      "query": "How can makers describe a business goal and iteratively build the right solution in Copilot Studio?",
+      "expectedWindowSeconds": [
+        1900,
+        2010
+      ],
+      "answerability": "recording-discusses"
+    },
+    {
+      "id": "work-context",
+      "query": "How does Work IQ connect organizational context and data to agents?",
+      "expectedWindowSeconds": [
+        2510,
+        2710
+      ],
+      "answerability": "recording-discusses"
+    },
+    {
+      "id": "alm-followup",
+      "query": "What questions remain about separating development and production environments for managed apps?",
+      "expectedWindowSeconds": [
+        3150,
+        3250
+      ],
+      "answerability": "follow-up-required"
+    },
+    {
+      "id": "harness-roadmap",
+      "query": "Will the standard or classic harness be retired, and when?",
+      "expectedWindowSeconds": [
+        3260,
+        3335
+      ],
+      "answerability": "not-established-in-recording"
+    }
+  ]
+}
