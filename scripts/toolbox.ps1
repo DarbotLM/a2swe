@@ -482,16 +482,36 @@ function Sync-CopilotAgents {
     }
     Write-Log 'OK' "Agents synchronized without discarding local history: $AgentsPath"
 }
+# The one supported source of the MSVC linker and Windows SDK libraries that the
+# Tauri host and Rust need. Machine scope, so it needs an elevated (UAC) prompt.
+$script:MsvcBuildToolsInstallCommand = 'winget install --id Microsoft.VisualStudio.2022.BuildTools --exact --source winget --override "--quiet --wait --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"'
+# ERROR_INSTALL_USEREXIT (1602) and ERROR_CANCELLED (1223): a declined, timed-out or
+# unattended UAC prompt.
+$script:InstallerCancelledCodes = @(1602, 1223)
+function Test-ToolboxElevated {
+    $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+    return ([Security.Principal.WindowsPrincipal]$identity).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+}
 function Invoke-Winget {
     param([string]$Id, [string]$WingetVersion, [string[]]$Extra = @(), [switch]$Machine)
     $winget = Get-Tool @('winget.exe')
     if (-not $winget) { Fail "winget not available; install $Id manually." 2 }
     $scope = if ($Machine) { 'machine' } else { 'user' }
+    $manual = "winget install --id $Id --exact --source winget --scope $scope"
+    if ($Id -eq 'Microsoft.VisualStudio.2022.BuildTools') { $manual = $script:MsvcBuildToolsInstallCommand }
+    if ($Machine -and -not (Test-ToolboxElevated)) {
+        # An unelevated machine-scope install raises a UAC prompt that an unattended
+        # run cannot answer; it ends in 1602 minutes later. Stop now with the command.
+        Fail "$Id needs a machine-scope (UAC) install and this session is not elevated. From an elevated prompt run: $manual" 2
+    }
     $wargs = @('install', '--id', $Id, '--exact', '--source', 'winget', '--scope', $scope,
         '--silent', '--disable-interactivity', '--accept-package-agreements', '--accept-source-agreements') + $Extra
     if ($WingetVersion) { $wargs += @('--version', $WingetVersion) }
     $code = Invoke-Logged -FilePath $winget -Arguments $wargs -AllowFailure
-    if ($code -ne 0 -and $code -ne -1978335189) { Fail "WinGet failed to install $Id (exit $code)." 2 }
+    if ($script:InstallerCancelledCodes -contains $code) {
+        Fail "$Id was not installed: the installer was cancelled (exit $code), usually a declined or unattended UAC prompt. From an elevated prompt run: $manual" 2
+    }
+    if ($code -ne 0 -and $code -ne -1978335189) { Fail "WinGet failed to install $Id (exit $code). Manual install: $manual" 2 }
     Update-SessionPath
 }
 function Initialize-Repository {
@@ -1065,6 +1085,11 @@ function Initialize-GateTools {
 }
 function Invoke-Deps {
     Write-Log 'STEP' '== Deps =='
+    # VS 2022 Build Tools are the only dependency that needs elevation. Check them
+    # before any download so an unelevated run without them stops in seconds.
+    if (-not (Initialize-Msvc) -and -not (Test-ToolboxElevated)) {
+        Fail "Visual Studio 2022 Build Tools (C++ workload) are not installed and this session is not elevated. From an elevated prompt run: $script:MsvcBuildToolsInstallCommand, then rerun -Step Deps." 2
+    }
     Invoke-HostUpgrade
     if (-not (Get-Tool @('git.exe'))) { Invoke-Winget -Id 'Git.Git' }
     Write-Log 'OK' "git -> $(Get-Tool @('git.exe')) ($((& git --version)))"
@@ -1455,7 +1480,7 @@ function Invoke-Build {
     # npm ci replaces native modules the running app's Copilot bridge has loaded (EPERM on Windows).
     Stop-A2swe
     Initialize-GateTools
-    if (-not $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER -and -not (Initialize-Msvc)) { Fail 'No x64 MSVC desktop toolchain found. Run -Step Deps.' 2 }
+    if (-not $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER -and -not (Initialize-Msvc)) { Fail "No x64 MSVC desktop toolchain found. From an elevated prompt run: $script:MsvcBuildToolsInstallCommand, or run -Step Deps elevated." 2 }
     $npm = Get-Npm
     $ver = Get-RepoVersion
     if (@(Get-VersionReport | Where-Object Version -ne $ver).Count -gt 0) {
@@ -1475,7 +1500,7 @@ function Invoke-Build {
 function Invoke-NativeBuild {
     Write-Log 'STEP' '== Node-independent native build =='
     Install-Dotnet | Out-Null
-    if (-not $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER -and -not (Initialize-Msvc)) { Fail 'No x64 MSVC desktop toolchain found.' 2 }
+    if (-not $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER -and -not (Initialize-Msvc)) { Fail "No x64 MSVC desktop toolchain found. From an elevated prompt run: $script:MsvcBuildToolsInstallCommand" 2 }
     $version = Get-RepoVersion
     if (@(Get-VersionReport | Where-Object Version -ne $version).Count -gt 0) { Fail 'Release version sources disagree.' 4 }
     $shell = (Get-Process -Id $PID).Path
