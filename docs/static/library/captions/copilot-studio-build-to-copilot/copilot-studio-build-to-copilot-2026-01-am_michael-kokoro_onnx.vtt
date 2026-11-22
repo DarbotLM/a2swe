@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.267 --> 00:00:03.833
+Build in Copilot Studio, surface in Copilot.
+
+00:00:03.833 --> 00:00:16.100
+This guide walks through building a workflow, an app and an agent, then publishing the agent so people can find and use it inside Microsoft 365 Copilot.
+
+00:00:16.633 --> 00:00:18.433
+Start by mapping the job.
+
+00:00:18.433 --> 00:00:26.667
+Use an agent for conversation and judgment, a workflow for repeatable steps, and an app for structured data entry.
+
+00:00:26.667 --> 00:00:36.067
+Reasoning-heavy work runs on the Microsoft Copilot harness; rule-based classic agents and agent flows run on the standard harness.
+
+00:00:36.633 --> 00:00:40.567
+In Copilot Studio select Workflows, then New workflow.
+
+00:00:40.567 --> 00:00:45.000
+Add a trigger and at least one action in the visual designer.
+
+00:00:45.000 --> 00:00:51.767
+To let an agent use it, start the workflow with the When an agent calls the workflow trigger.
+
+00:00:51.767 --> 00:00:55.633
+Classic agents use deterministic agent flows instead.
+
+00:00:56.167 --> 00:00:58.733
+Describe the app in plain language.
+
+00:00:58.733 --> 00:01:07.233
+Copilot Studio may ask clarifying questions, then generates an interactive preview you refine through conversation.
+
+00:01:07.233 --> 00:01:10.333
+Publish and share it with selected people.
+
+00:01:10.333 --> 00:01:14.833
+Sharing never grants data access a user did not already have.
+
+00:01:14.833 --> 00:01:17.267
+App creation is still in preview.
+
+00:01:17.800 --> 00:01:25.900
+Create the agent by describing it in your own words; Copilot Studio drafts its name, description and instructions.
+
+00:01:25.900 --> 00:01:30.800
+Add knowledge, then add your workflow as a tool so the agent can act.
+
+00:01:30.800 --> 00:01:36.667
+Test in the test chat, change instructions, and test again until answers are right.
+
+00:01:37.233 --> 00:01:39.267
+Select Publish and confirm.
+
+00:01:39.267 --> 00:01:45.867
+Publishing updates every channel connected to the agent, so republish after each change.
+
+00:01:45.867 --> 00:01:56.067
+Keep the default Authenticate with Microsoft option, which uses Microsoft Entra ID for Teams and Microsoft Copilot with no manual setup.
+
+00:01:56.633 --> 00:02:00.633
+Open the Teams and Microsoft Copilot channel panel.
+
+00:02:00.633 --> 00:02:07.633
+Keep Make agent available in Microsoft Copilot selected, or the agent only reaches Teams.
+
+00:02:07.633 --> 00:02:11.733
+Select Add channel, then See agent in Teams and Add.
+
+00:02:11.733 --> 00:02:15.167
+In Copilot, type @, pick the agent, and ask.
+
+00:02:15.700 --> 00:02:19.500
+Connected agents join the Microsoft plugin registry.
+
+00:02:19.500 --> 00:02:25.467
+Share them and they appear under Shared with you in the Microsoft 365 Agent Store.
+
+00:02:25.467 --> 00:02:29.633
+Submit for admin approval to appear in Built by your org.
+
+00:02:29.633 --> 00:02:32.767
+Content updates then need only a republish.
+
+00:02:32.767 --> 00:02:36.567
+Workflows surface through the agents that call them.
