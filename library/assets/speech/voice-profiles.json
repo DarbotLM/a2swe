@@ -340,6 +340,120 @@
       ],
       "description": "Bright, friendly, brisk American commercial delivery. Original stock-voice blend; not Flo, Stephanie Courtney, or Progressive audio. Similarity is an artistic direction, not a verified voice match.",
       "source": "a2swe recipe; Gen-Audio weighted Kokoro style-vector mixing"
+    },
+    {
+      "id": "agent-darbot-devbox1",
+      "name": "Darbot Devbox1 (node agent)",
+      "language": "a",
+      "speed": 0.95,
+      "kind": "synthetic",
+      "blend": [
+        {
+          "voiceId": "am_michael",
+          "weight": 0.7
+        },
+        {
+          "voiceId": "am_adam",
+          "weight": 0.3
+        }
+      ],
+      "description": "Calm, clear, mid-tempo US male for the darbot-dev node agent. Original stock-voice blend; matches gen-audio voices/agents/darbot_devbox1.json.",
+      "source": "Gen-Audio weighted Kokoro style-vector mixing; blend authored by Copilot (mai-code-2) on darbotlm"
+    },
+    {
+      "id": "agent-darbot-devbox2",
+      "name": "Darbot Devbox2 (node agent)",
+      "language": "a",
+      "speed": 1.05,
+      "kind": "synthetic",
+      "blend": [
+        {
+          "voiceId": "af_nicole",
+          "weight": 0.6
+        },
+        {
+          "voiceId": "af_bella",
+          "weight": 0.4
+        }
+      ],
+      "description": "Light, quick US female for the darbot-code (devbox2) node agent. Original stock-voice blend; matches gen-audio voices/agents/darbot-devbox2.json.",
+      "source": "Gen-Audio weighted Kokoro style-vector mixing; blend authored by Copilot (mai-code-2) on darbotlm"
+    },
+    {
+      "id": "agent-devbox3-agentworkshop-hub",
+      "name": "Agent Workshop Hub (node agent)",
+      "language": "a",
+      "speed": 1.0,
+      "kind": "synthetic",
+      "blend": [
+        {
+          "voiceId": "am_eric",
+          "weight": 0.55
+        },
+        {
+          "voiceId": "am_liam",
+          "weight": 0.45
+        }
+      ],
+      "description": "Even, conversational US male for the workshop-hub node agent. Original stock-voice blend; matches gen-audio voices/agents/devbox3-agentworkshop-hub.json.",
+      "source": "Gen-Audio weighted Kokoro style-vector mixing; blend authored by Copilot (mai-code-2) on darbotlm"
+    },
+    {
+      "id": "agent-devbox4-poweragent",
+      "name": "Power Agent (node agent)",
+      "language": "a",
+      "speed": 0.9,
+      "kind": "synthetic",
+      "blend": [
+        {
+          "voiceId": "am_onyx",
+          "weight": 0.65
+        },
+        {
+          "voiceId": "am_michael",
+          "weight": 0.35
+        }
+      ],
+      "description": "Calm, neutral, lower-register US male for the poweragent node agent. Original stock-voice blend; matches gen-audio voices/agents/devbox4-poweragent.json.",
+      "source": "Gen-Audio weighted Kokoro style-vector mixing; blend authored by Copilot (mai-code-2) on darbotlm"
+    },
+    {
+      "id": "agent-darbotlm",
+      "name": "DarbotLM (node agent)",
+      "language": "a",
+      "speed": 1.08,
+      "kind": "synthetic",
+      "blend": [
+        {
+          "voiceId": "af_heart",
+          "weight": 0.4
+        },
+        {
+          "voiceId": "am_echo",
+          "weight": 0.6
+        }
+      ],
+      "description": "Brisk mixed-timbre voice for the darbotlm node agent. Original stock-voice blend; matches gen-audio voices/agents/darbotlm.json.",
+      "source": "Gen-Audio weighted Kokoro style-vector mixing; blend authored by Copilot (mai-code-2) on darbotlm"
+    },
+    {
+      "id": "agent-darbotlabs",
+      "name": "DarbotLabs (node agent)",
+      "language": "a",
+      "speed": 0.97,
+      "kind": "synthetic",
+      "blend": [
+        {
+          "voiceId": "af_sky",
+          "weight": 0.75
+        },
+        {
+          "voiceId": "af_kore",
+          "weight": 0.25
+        }
+      ],
+      "description": "Bright, steady US female for the darbotlabs node agent. Original stock-voice blend; matches gen-audio voices/agents/darbotlabs.json.",
+      "source": "Gen-Audio weighted Kokoro style-vector mixing; blend authored by Copilot (mai-code-2) on darbotlm"
     }
   ],
   "catalogSource": "Gen-Audio crates/gen-audio-core/src/catalog.rs persona names; a2swe stock Kokoro recipes",
@@ -405,6 +519,36 @@
     "quinn": {
       "voiceName": "Quinn",
       "profileId": "am_eric",
+      "engine": "kokoro_onnx"
+    },
+    "darbot_devbox1": {
+      "voiceName": "Darbot Devbox1",
+      "profileId": "agent-darbot-devbox1",
+      "engine": "kokoro_onnx"
+    },
+    "darbot-devbox2": {
+      "voiceName": "Darbot Devbox2",
+      "profileId": "agent-darbot-devbox2",
+      "engine": "kokoro_onnx"
+    },
+    "devbox3-agentworkshop-hub": {
+      "voiceName": "Agent Workshop Hub",
+      "profileId": "agent-devbox3-agentworkshop-hub",
+      "engine": "kokoro_onnx"
+    },
+    "devbox4-poweragent": {
+      "voiceName": "Power Agent",
+      "profileId": "agent-devbox4-poweragent",
+      "engine": "kokoro_onnx"
+    },
+    "darbotlm": {
+      "voiceName": "DarbotLM",
+      "profileId": "agent-darbotlm",
+      "engine": "kokoro_onnx"
+    },
+    "darbotlabs": {
+      "voiceName": "DarbotLabs",
+      "profileId": "agent-darbotlabs",
       "engine": "kokoro_onnx"
     }
   },

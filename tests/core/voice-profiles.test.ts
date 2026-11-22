@@ -66,7 +66,17 @@ test('stock and Gen-Audio personas include a production-bound synthetic spokespe
     registry.profiles.filter((p) => p.kind === 'persona').map((p) => p.id),
     ['anton', 'alice', 'khortana', 'rocky', 'optimus', 'frank', 'nova', 'ivo', 'sable']
   );
-  assert.equal(new Set(registry.profiles.map((p) => p.id)).size, 38);
+  assert.equal(new Set(registry.profiles.map((p) => p.id)).size, 44);
+  const nodeAgents = ['darbot_devbox1', 'darbot-devbox2', 'devbox3-agentworkshop-hub', 'devbox4-poweragent', 'darbotlm', 'darbotlabs'];
+  const nodeProfiles = nodeAgents.map((name) => {
+    const agent = registry.agents[name];
+    assert.ok(agent, `${name} has a registered voice`);
+    assert.equal(agent.engine, 'kokoro_onnx');
+    const profile = registry.profiles.find((p) => p.id === agent.profileId)!;
+    assert.equal(profile.kind, 'synthetic', `${name} uses its own blend`);
+    return JSON.stringify([profile.speed, profile.blend]);
+  });
+  assert.equal(new Set(nodeProfiles).size, nodeAgents.length, 'node agent voices are distinct');
   const flo = registry.profiles.find((p) => p.id === 'flo_voice')!;
   assert.match(flo.description!, /not Flo/);
   const manifest = JSON.parse(
