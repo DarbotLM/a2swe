@@ -7,6 +7,7 @@ import { digest, sha256, sha256File, safeRelativePath } from './canonical.ts';
 import { validate, validateContentAgainstDomain } from './contracts.ts';
 import type { ContentIR, RenderSpec, ApprovalManifest, DomainPack } from './contracts.ts';
 import { voiceProfiles } from './media-remotion.ts';
+import { resolveAgentVoice } from './voice-registry.ts';
 import { probeMedia } from './media-analysis.ts';
 import type { ProjectAudienceSettings } from './audience-types.ts';
 import { audiencePerspectiveLens, resolveAudienceSettings } from './audience-perspective.ts';
@@ -84,6 +85,8 @@ export interface NarrativeVariantSettings {
   durationTargetSeconds: number;
   characterPackId: string | null;
   tone?: 'deadpan-corporate'|'dry'|'warm'|'curious'|'neutral';
+  /** Opt-in only: accept deterministic template dialogue when no authored story exists. Default false fails loudly. */
+  allowTemplateFallback?: boolean;
   cast?: CharacterDefinition[];
   storyboardStyle?: 'cutout-office' | 'evidence-board';
   speech?: SpeechConfig;
@@ -212,7 +215,19 @@ export interface NarrativeCompilation {
   assets: NarrativeAsset[];
   speech: SpeechConfig;
   warnings: string[];
+  /** Where character/hybrid dialogue came from. template is only possible with narrativeVariants.allowTemplateFallback. */
+  storySource?: { kind: 'authored' | 'template'; fallback: boolean; fallbackAttempted: boolean };
 }
+/** Thrown when character/hybrid variants are requested without an authored story and template fallback is not opted in. */
+export class AuthoredStoryRequiredError extends Error {
+  readonly code = 'authored_story_required';
+  constructor() {
+    super('authored_story_required: Character and Hybrid need narrative/authored-story.json written by the authoring agent. ' +
+      'No template dialogue was used and no variant was produced. Author the story, or set narrativeVariants.allowTemplateFallback=true to accept labeled template dialogue.');
+  }
+}
+export const TEMPLATE_FALLBACK_WARNING =
+  'TEMPLATE FALLBACK: Character and Hybrid dialogue is deterministic template text, not an authored script (narrativeVariants.allowTemplateFallback=true).';
 export interface BobCompileInput {
   authoredStory?: AuthoredStory;
   content: ContentIR;
@@ -245,12 +260,14 @@ const slug = (value: string) =>
     .slice(0, 85) || 'item';
 const countWords = (value: string) => (value.match(/\S+/g) ?? []).length;
 const clone = <T>(value: T): T => structuredClone(value);
+/** Cast voices resolve by agent name (the character id) through the voice registry; no voice literal lives in code. */
+const castVoice = (agentName: string) => resolveAgentVoice({ agentName }).profileId;
 export const ORIGINAL_CHARACTER_CAST: CharacterDefinition[] = [
   {
     characterId: 'narrator',
     name: 'Narrator',
     role: 'narrator',
-    voiceProfileId: 'af_heart',
+    voiceProfileId: castVoice('narrator'),
     wardrobeLabel: 'Narrator',
     designOrigin: 'original',
     designAssetId: null
@@ -259,7 +276,7 @@ export const ORIGINAL_CHARACTER_CAST: CharacterDefinition[] = [
     characterId: 'rae',
     name: 'Rae',
     role: 'lead',
-    voiceProfileId: 'af_sarah',
+    voiceProfileId: castVoice('rae'),
     wardrobeLabel: 'Team',
     designOrigin: 'original',
     designAssetId: null
@@ -268,7 +285,7 @@ export const ORIGINAL_CHARACTER_CAST: CharacterDefinition[] = [
     characterId: 'quinn',
     name: 'Quinn',
     role: 'guide',
-    voiceProfileId: 'am_eric',
+    voiceProfileId: castVoice('quinn'),
     wardrobeLabel: 'Guide',
     designOrigin: 'original',
     designAssetId: null
@@ -774,6 +791,8 @@ export async function compileBobNarrative(input: BobCompileInput): Promise<Narra
     disclosure: 'Original fictional payoff and audience questions; no additional factual claims.'
   });
   const directions = new Map<string, AuthoredTurn>();
+  // Template beats above are a last resort only: without an authored story the run fails unless explicitly opted in.
+  if (input.authoredStory === undefined && settings.allowTemplateFallback !== true) throw new AuthoredStoryRequiredError();
   if (input.authoredStory !== undefined) {
     const story = validateBobContract('AuthoredStory', input.authoredStory);
     const explicitClips = Object.values(story.variants).some(turns => turns.some(turn => turn.demoClipId));
@@ -887,7 +906,7 @@ export async function compileBobNarrative(input: BobCompileInput): Promise<Narra
       const role = speech.roleVoices?.find((role) => role.speakerId === character.characterId);
       const voiceProfileId =
         variantId === 'classic'
-          ? (content.voice.profileId ?? voiceProfiles().defaultProfileId)
+          ? resolveAgentVoice({ profileId: content.voice.profileId, agentName: content.voice.agentName }).profileId
           : (role?.voiceProfileId ?? character.voiceProfileId);
       const basePace = role?.pace ?? voiceProfiles().profiles.find((profile) => profile.id === voiceProfileId)?.speed ?? 1;
       const pace =
@@ -1043,9 +1062,13 @@ export async function compileBobNarrative(input: BobCompileInput): Promise<Narra
     variants: { classic: clone(content) },
     assets,
     speech,
-    warnings: clips.length
-      ? []
-      : ['Authentic demo footage absent; all new scenes use clearly labeled illustrated framing.']
+    warnings: [
+      ...(input.authoredStory === undefined ? [TEMPLATE_FALLBACK_WARNING] : []),
+      ...(clips.length ? [] : ['Authentic demo footage absent; all new scenes use clearly labeled illustrated framing.'])
+    ],
+    storySource: input.authoredStory === undefined
+      ? { kind: 'template', fallback: true, fallbackAttempted: true }
+      : { kind: 'authored', fallback: false, fallbackAttempted: false }
   };
   compiled.variants.character = adaptContentForVariant(content, compiled, 'character');
   compiled.variants.hybrid = adaptContentForVariant(content, compiled, 'hybrid');
@@ -1131,6 +1154,12 @@ export async function writeNarrativeSidecars(
     validateBobContract(contracts[index], value);
     const result = await atomicJson(path.join(path.resolve(projectDirectory), 'narrative', name), value);
     files[`narrative/${name}`] = result.sha256;
+  }
+  if (compiled.storySource) {
+    const receipt = await atomicJson(path.join(path.resolve(projectDirectory), 'narrative', 'story-receipt.json'), {
+      schemaVersion: '1.0.0', contentDigest: compiled.narrative.contentDigest, ...compiled.storySource,
+      warnings: compiled.warnings.filter((warning) => warning === TEMPLATE_FALLBACK_WARNING) });
+    files['narrative/story-receipt.json'] = receipt.sha256;
   }
   return { files };
 }

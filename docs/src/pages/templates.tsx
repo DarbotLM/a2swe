@@ -31,6 +31,10 @@ function TemplateCard({item, selected, onToggle}: {item: Template; selected: boo
   </article>;
 }
 
+// The page's starting voice is the registry's default agent voice; no voice literal lives in the page.
+const registryAgents = voiceProfiles.agents as Record<string, { profileId: string }>;
+const registryAgentVoice = registryAgents[voiceProfiles.selectionPolicy.defaultAgentName]?.profileId ?? '';
+
 export default function Templates() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
@@ -39,7 +43,7 @@ export default function Templates() {
   const [audience, setAudience] = useState('Engineering leaders');
   const [duration, setDuration] = useState('30');
   const [output, setOutput] = useState('video');
-  const [voiceProfile, setVoiceProfile] = useState(voiceProfiles.defaultProfileId);
+  const [voiceProfile, setVoiceProfile] = useState(registryAgentVoice);
   const [exemplar, setExemplar] = useState('');
   const [intent, setIntent] = useState('All');
   const [density, setDensity] = useState('All');

@@ -209,7 +209,7 @@ export function classifyTool(toolName: string, toolArgs: unknown, current: Modul
 
 export const REVIEW_LENSES = [
   { id: 'source-grounding', title: 'Source accuracy and grounding', focus: 'every claim, number and date in every format traces to a cited evidence span in the domain pack; no unsupported or stale facts; citations identical across formats' },
-  { id: 'audience-narrative', title: 'Audience and executive narrative', focus: 'bottom line first, decision and business impact clear, sequencing fits the audience, no feature walkthrough; grade narration tone fit (confident, clear, not salesy) as toneFit 0-100' },
+  { id: 'audience-narrative', title: 'Audience and executive narrative', focus: 'decision stated first in plain words with an opening that is not a stock label or filler phrase (fail "Bottom line:", "In short" and the other library/assets/narration-style.json openers) and is not copied from other projects, decision and business impact clear, sequencing fits the audience, no feature walkthrough; grade narration tone fit (confident, clear, not salesy) as toneFit 0-100' },
   { id: 'brand-theme', title: 'Brand and theme fidelity', focus: 'every format renders from canonical/render-theme.json: colors, header band, highlight rule, fonts and marks match, with no hand-picked tokens' },
   { id: 'media-technical', title: 'Media and technical QC', focus: 'frames, captions, audio, speech and video spectrograms, flicker, black or frozen frames, loudness, clipping and audio/video sync of the shipped MP4' },
   { id: 'accessibility-readability', title: 'Accessibility and readability', focus: 'contrast, font sizes, line clamps and overflow, alt text, caption legibility, reading order in HTML, PDF, DOCX and PPTX' },

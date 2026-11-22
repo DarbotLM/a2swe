@@ -1095,7 +1095,7 @@
       }
     },
     "revision-produce": {
-      "description": "Render a new revision, promote the first release, and produce Editorial and Studio visual variations unless deferred.",
+      "description": "Render a new revision, promote the release.promoteVariant voice (the agent voice by default), and produce Editorial and Studio visual variations unless deferred.",
       "required": [
         "root"
       ],
@@ -1126,7 +1126,7 @@
       "options": {
         "root": "Project directory",
         "id": "Revision title, for example project-2026-04",
-        "voice": "Variant PROFILE-ENGINE, for example af_heart-kokoro_onnx (default: first variant)"
+        "voice": "Variant PROFILE-ENGINE (default: release.promoteVariant from the generation request or voice registry, normally the agent voice)"
       }
     },
     "account-import": {

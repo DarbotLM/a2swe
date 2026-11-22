@@ -10,6 +10,8 @@ import { readImage, writeImage } from './image-io.ts';
 import { analyzeMedia, probeMedia } from './media-analysis.ts';
 import type { AnalysisScene, MediaAnalysisReport } from './media-analysis.ts';
 import { voiceProfiles } from './media-remotion.ts';
+import { configuredRevisionVariants, promotedVariantSlug, resolveAgentVoice } from './voice-registry.ts';
+import type { PromoteVariantSetting } from './voice-registry.ts';
 import { createReleasePlan, indexProjectQc, projectIdOf, verifyRelease, writeRelease } from './release.ts';
 import { projectRunbook } from './runbook.ts';
 
@@ -447,8 +449,9 @@ export async function analyzeRevisions(projectDirectory: string, options: { forc
 
 export interface RevisionVariant { voice: string; engine: Engine }
 
-export function parseVariants(value: string | undefined): RevisionVariant[] {
-  const text = value?.trim() || 'am_michael:kokoro_onnx,af_heart:kokoro_onnx,af_bella:kokoro_onnx,am_michael:kokoro';
+/** Parses PROFILE:ENGINE variants. Without a value the registry's revisionVariants apply, with "agent" bound to the resolved agent voice. */
+export function parseVariants(value: string | undefined, voice: { agentName?: string; profileId?: string; projectId?: string } = {}): RevisionVariant[] {
+  const text = value?.trim() || configuredRevisionVariants(resolveAgentVoice(voice));
   const variants = text.split(',').map((item) => {
     const [voice, engine = 'kokoro_onnx'] = item.trim().split(':');
     if (engine !== 'kokoro_onnx' && engine !== 'kokoro') throw new Error(`invalid_variant_engine: ${item}`);
@@ -459,8 +462,11 @@ export function parseVariants(value: string | undefined): RevisionVariant[] {
   return variants;
 }
 
-/** Renders a new revision with one full core release per voice/engine variant, then promotes the first variant to release/. */
-export async function produceRevision(projectDirectory: string, options: { variants?: RevisionVariant[]; promote?: boolean; regenerate?: boolean; notes?: string[] }) {
+/**
+ * Renders a new revision with one full core release per voice/engine variant, then promotes the variant chosen by
+ * release.promoteVariant (canonical/generation-request.json, else voice-profiles.json): the agent voice, the first, or a slug.
+ */
+export async function produceRevision(projectDirectory: string, options: { variants?: RevisionVariant[]; promote?: boolean; regenerate?: boolean; notes?: string[]; promoteVariant?: PromoteVariantSetting }) {
   const project = path.resolve(projectDirectory);
   const projectId = projectIdOf(project);
   if (options.promote !== false) await assertMovable(path.join(project, 'release'), project);
@@ -469,7 +475,12 @@ export async function produceRevision(projectDirectory: string, options: { varia
   const domain = await json(path.join(canonical, 'domain-pack.json'));
   const base = await json<ContentIR>(path.join(canonical, 'content-ir.json'));
   const registry = voiceProfiles();
-  const variants = options.variants ?? [{ voice: base.voice.profileId ?? registry.defaultProfileId, engine: 'kokoro_onnx' as const }];
+  const requestFile = path.join(canonical, 'generation-request.json');
+  const request = existsSync(requestFile)
+    ? await json<{ agentName?: string; release?: { promoteVariant?: PromoteVariantSetting } }>(requestFile) : {};
+  const agentVoice = resolveAgentVoice({ profileId: base.voice.profileId, agentName: base.voice.agentName ?? request.agentName, projectId });
+  const variants = options.variants ?? parseVariants(undefined, { profileId: agentVoice.profileId });
+  const promoteSetting = options.promoteVariant ?? request.release?.promoteVariant ?? registry.release.promoteVariant;
   if (!variants.length) throw new Error('revision_requires_variants');
   for (const variant of variants) if (!registry.profiles.some((profile) => profile.id === variant.voice)) throw new Error(`unknown_voice_profile: ${variant.voice}`);
   const render = await json<Record<string, unknown>>(path.join(canonical, 'render-spec.json'));
@@ -550,7 +561,7 @@ export async function produceRevision(projectDirectory: string, options: { varia
   await saveRevision(project, revision);
   for (const previous of existing) if (previous.status === 'current') await saveRevision(project, { ...previous, status: 'superseded' });
   const result = options.promote !== false
-    ? await promoteRevision(project, title, `${variants[0].voice}-${variants[0].engine}`)
+    ? await promoteRevision(project, title, promotedVariantSlug(variants, promoteSetting, agentVoice.profileId))
     : { projectId, title, outputs: videoSummary(revision), runbook: null };
   if (options.regenerate === false) {
     await indexProjectQc(project);
@@ -639,13 +650,27 @@ async function removeTree(directory: string): Promise<void> {
 }
 
 /** Moves a rendered variant package into release/, archiving the previous release under the revision that produced it. Safe to rerun. */
+async function defaultPromotedSlug(project: string, slugs: string[]) {
+  const canonical = path.join(project, 'canonical');
+  const requestFile = path.join(canonical, 'generation-request.json');
+  const request = existsSync(requestFile)
+    ? await json<{ agentName?: string; release?: { promoteVariant?: PromoteVariantSetting } }>(requestFile) : {};
+  const setting = request.release?.promoteVariant ?? voiceProfiles().release.promoteVariant;
+  const base = existsSync(path.join(canonical, 'content-ir.json')) ? await json<ContentIR>(path.join(canonical, 'content-ir.json')) : undefined;
+  const agentVoice = resolveAgentVoice({ profileId: base?.voice.profileId, agentName: base?.voice.agentName ?? request.agentName, projectId: projectIdOf(project) });
+  const variants = slugs.map((slug) => ({ voice: slug.slice(0, slug.lastIndexOf('-')), engine: slug.slice(slug.lastIndexOf('-') + 1) }));
+  return promotedVariantSlug(variants, setting, agentVoice.profileId);
+}
+
 export async function promoteRevision(projectDirectory: string, title: string, variant?: string) {
   const project = path.resolve(projectDirectory);
   const revisions = await listRevisions(project);
   const target = revisions.find((revision) => revision.title === title);
   if (!target) throw new Error(`unknown_revision: ${title}`);
   const videos = target.outputs.filter((output) => output.role === 'video' && !output.visualRegeneration && output.voice && output.package);
-  const chosen = variant ? videos.find((output) => voiceSlug(output.voice!) === variant) : videos[0];
+  // Without an explicit variant the release.promoteVariant setting chooses (normally the agent's own voice), never an implicit first video.
+  const wanted = variant ?? (videos.length === 1 ? voiceSlug(videos[0].voice!) : videos.length ? await defaultPromotedSlug(project, videos.map((output) => voiceSlug(output.voice!))) : undefined);
+  const chosen = videos.find((output) => voiceSlug(output.voice!) === wanted);
   if (!chosen) throw new Error(`unknown_revision_variant: ${variant ?? title}`);
   chosen.package=await resolveRevisionPackage(project,target,chosen);
   const slug = voiceSlug(chosen.voice!);

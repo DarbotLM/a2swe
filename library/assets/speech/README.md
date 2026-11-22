@@ -3,7 +3,9 @@
 `voice-profiles.json` is the shared registry consumed by the desktop voice menu,
 CLI and core production narration. It contains every English stock pack in the
 pinned Kokoro v1 bank (20 US, 8 UK), all nine Gen-Audio agent personas, and
-`flo_voice`. The default remains `am_michael`.
+`flo_voice`. There is no default voice: `agents` maps each agent name to its own
+profile and `selectionPolicy` (default agent, `onUnmapped`, `derivePool`) decides
+the rest. See docs/content/pipeline/research-and-narration.md.
 
 Gen-Audio supplies persona names and descriptions in
 `crates/gen-audio-core/src/catalog.rs`. Alice (`af_heart`) and Frank

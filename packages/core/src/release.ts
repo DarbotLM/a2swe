@@ -10,6 +10,8 @@ import { readRasterFile, verifyAssetBundle } from './assets.ts';
 import { renderEncodedMp4, renderVisualStills, verifyEncodedMp4, visualStem } from './media-remotion.ts';
 import { applyRenderProfile, projectGenerationProfile } from './generation-profile.ts';
 import { materializeAudienceViews } from './audience-perspective.ts';
+import { lintNarrationOpening } from './narration-style.ts';
+import type { NarrationStyleRequest } from './narration-style.ts';
 
 function styleDigest(spec: RenderSpec): string {
   return digest(spec.theme);
@@ -39,6 +41,11 @@ export async function bindCanonicalInputs(directory: string) {
   const content = await read('content-ir.json');
   content.domainDigest = digest(domain);
   content.voice.narration = [content.summary, ...content.sections.map((section: { body: string }) => section.body)].join('\n\n');
+  const requestFile = path.join(canonical, 'generation-request.json');
+  const request: NarrationStyleRequest = existsSync(requestFile) ? await read('generation-request.json') : {};
+  const openerLint = lintNarrationOpening(content.voice.narration, request);
+  for (const warning of openerLint.warnings) console.warn(`WARNING: ${warning}`);
+  if (openerLint.errors.length) throw new Error(openerLint.errors.join('\n'));
   // An undeclared audience becomes explicit: anything citing internal-only evidence is internal (and marked), otherwise external.
   if (!content.distribution) {
     const spans = new Map(domain.evidence.map((span) => [span.evidenceId, span]));
@@ -68,7 +75,7 @@ export async function bindCanonicalInputs(directory: string) {
   for (const [name, value] of [['content-ir.json', content], ['render-spec.json', renderSpec], ['approval-manifest.json', approval]] as const) {
     await writeFile(path.join(canonical, name), `${JSON.stringify(value, null, 2)}\n`);
   }
-  return { projectId: domain.domainId, domainDigest: digest(domain), contentDigest, releaseDigest: plan.releaseDigest, narrationWords: words, renderProfile: quality };
+  return { projectId: domain.domainId, domainDigest: digest(domain), contentDigest, releaseDigest: plan.releaseDigest, narrationWords: words, renderProfile: quality, warnings: openerLint.warnings };
 }
 
 export async function indexProjectQc(directory: string) {

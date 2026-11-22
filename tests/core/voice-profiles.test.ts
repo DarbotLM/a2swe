@@ -59,7 +59,8 @@ const files = () => remotion(content, spec, {});
 
 test('stock and Gen-Audio personas include a production-bound synthetic spokesperson recipe', () => {
   const registry = voiceProfiles();
-  assert.equal(registry.defaultProfileId, 'am_michael');
+  assert.equal('defaultProfileId' in registry, false);
+  assert.ok(registry.agents[registry.selectionPolicy.defaultAgentName], 'the default agent has a registered voice');
   assert.equal(registry.profiles.filter((p) => p.kind === 'stock').length, 28);
   assert.deepEqual(
     registry.profiles.filter((p) => p.kind === 'persona').map((p) => p.id),

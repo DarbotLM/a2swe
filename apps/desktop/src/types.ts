@@ -12,6 +12,8 @@ export type Project = {
 
 export type LibraryItem = {
   id: string;
+  /** Voice profiles only: registry agent names mapped to this voice (voice-profiles.json agents). */
+  agents?: string[];
   name?: string;
   title?: string;
   path?: string;

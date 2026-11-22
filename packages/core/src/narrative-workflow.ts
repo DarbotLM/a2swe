@@ -14,7 +14,7 @@ import {
 import type { NarrativeVariantId, NarrativeAsset } from './bob-narrative.ts';
 import type { AuthoredStory } from './authored-story.ts';
 import { containedNarrativePath } from './narrative-paths.ts';
-import { validateBobContract } from './bob-narrative.ts';
+import { AuthoredStoryRequiredError, validateBobContract } from './bob-narrative.ts';
 import { digest, sha256File } from './canonical.ts';
 import { validate, validateContentAgainstDomain } from './contracts.ts';
 import { blankVariant } from './narrative-branch.ts';
@@ -82,12 +82,20 @@ async function readStoryText(project: string) {
     throw error;
   }
 }
-async function compilation(project: string, inputs: NarrativeInputs, frozenAssets?: NarrativeAsset[], frozenStory?: string | null) {
+async function compilation(project: string, inputs: NarrativeInputs, frozenAssets?: NarrativeAsset[], frozenStory?: string | null, dryRun = false) {
   const assets = frozenAssets ?? await optionalJson<NarrativeAsset[]>(path.join(project, 'narrative', 'assets.json'));
   const raw = inputs.generationSpec.narrativeVariants.enabled
     ? (frozenStory === undefined ? await readStoryText(project) : frozenStory) : null;
   const authoredStory = raw === null ? undefined : validateBobContract<AuthoredStory>('AuthoredStory', JSON.parse(raw));
-  return compileBobNarrative({ ...inputs, assets, authoredStory, projectRoot: project });
+  try {
+    return await compileBobNarrative({ ...inputs, assets, authoredStory, projectRoot: project });
+  } catch (error) {
+    // Fail loudly: record why no Character/Hybrid branch exists, without attempting template dialogue.
+    if (error instanceof AuthoredStoryRequiredError && !dryRun)
+      await atomicJson(path.join(project, 'narrative', 'failure.json'), { schemaVersion: '1.0.0', failedAt: new Date().toISOString(),
+        code: error.code, error: error.message, fallbackAttempted: false, fallback: false, shipped: false });
+    throw error;
+  }
 }
 export async function importAuthoredStory(project: string, value: unknown) {
   const raw = JSON.stringify(value);
@@ -100,7 +108,7 @@ export async function importAuthoredStory(project: string, value: unknown) {
 }
 export async function planNarrative(project: string, options: Options = {}) {
   const inputs = await loadInputs(project, options.mode),
-    compiled = await compilation(project, inputs);
+    compiled = await compilation(project, inputs, undefined, undefined, options.dryRun === true);
   if (!options.dryRun) await writeNarrativeSidecars(project, compiled);
   return compiled;
 }

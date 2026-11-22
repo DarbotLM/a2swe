@@ -24,6 +24,9 @@ import type { EffectiveGenerationProfile } from '../../../packages/core/src/gene
 import { gradeRelease } from '../../../packages/core/src/grading.ts';
 import {generationBakeoffInstructions, isVideoBakeoff, verifyPromotedBakeoff} from '../../../packages/core/src/generation-bakeoff.ts';
 import { annotateCurrentRevision } from '../../../packages/core/src/revisions.ts';
+import { resolveAgentVoice, validateVoiceRegistry } from '../../../packages/core/src/voice-registry.ts';
+import { narrationStyle } from '../../../packages/core/src/narration-style.ts';
+import type { AgentCardVoiceSource } from '../../../packages/core/src/voice-registry.ts';
 import {
   DEADLINE_GRACE_MS, HEARTBEAT_INTERVAL_MS, HEARTBEAT_STALE_MS, LEGACY_RUNNING_STALE_MS, MODULE_TABLE,
   agentBudgetContext, burnDown, classifyTool, clock, createRunBudget, enterModule, gradeBonus, lensForRound, parseReviewRecord,
@@ -548,7 +551,8 @@ export class DesktopBridge {
       const requestPath = await safePath(this.workspace, requestRelative, { forWrite: true });
       await mkdir(path.dirname(requestPath), { recursive: true, mode: 0o700 });
       await this.writeGenerationRequest(requestPath, request, requestDigest);
-      if(request.narrativeVariants!==undefined) await writeGenerationSpec(projectPath,resolveGenerationSpec({narrativeVariants:request.narrativeVariants}));
+      if(request.narrativeVariants!==undefined) await writeGenerationSpec(projectPath,resolveGenerationSpec({narrativeVariants:{...request.narrativeVariants,
+        ...(request.narrative?.allowTemplateFallback===undefined?{}:{allowTemplateFallback:request.narrative.allowTemplateFallback})}}));
       // Audience is a project overlay, independent of research, canonical facts and release hashes.
       // Preserve an existing user-selected overlay on resumed generation.
       const audiencePath = path.join(projectPath, 'agent', 'audience-perspective.json');
@@ -981,12 +985,15 @@ export class DesktopBridge {
 
   private async buildGenerationRequest(params: JsonObject): Promise<GenerationRequest> {
     const allowed = new Set(['id', 'name', 'kind', 'brief', 'audience', 'sources', 'libraryPaths', 'voiceProfile', 'speed', 'formats', 'mode', 'brandUrl', 'distribution',
-      'timeout', 'quality', 'precision', 'precisionPreset', 'pointsBudget', 'evaluation','narrativeVariants']);
+      'timeout', 'quality', 'precision', 'precisionPreset', 'pointsBudget', 'evaluation','narrativeVariants', 'agentName', 'agentCard', 'narrative', 'release']);
     for (const key of Object.keys(params)) if (!allowed.has(key)) throw new Error(`unknown_generation_option: ${key}`);
     const brief = stringParam(params, 'brief')!.trim();
-    const registry: unknown = JSON.parse(await readFile(path.join(this.workspace, 'library', 'assets', 'speech', 'voice-profiles.json'), 'utf8'));
-    if (!registry || typeof registry !== 'object' || !('defaultProfileId' in registry)
-      || typeof registry.defaultProfileId !== 'string' || !registry.defaultProfileId.trim()) throw new Error('missing_default_voice_profile');
+    // The voice is a variable of the agent: agentName (or an ac3.1 agent card) resolves through the workspace voice registry.
+    const registry = validateVoiceRegistry(JSON.parse(await readFile(path.join(this.workspace, 'library', 'assets', 'speech', 'voice-profiles.json'), 'utf8')));
+    const agentCard = params.agentCard === undefined ? undefined : params.agentCard as AgentCardVoiceSource;
+    const voice = resolveAgentVoice({ agentName: params.agentName === undefined ? undefined : stringParam(params, 'agentName')!.trim(),
+      profileId: params.voiceProfile === undefined ? undefined : stringParam(params, 'voiceProfile')!, agentCard }, registry);
+    const namedAgent = params.agentName !== undefined || agentCard !== undefined;
     const inferredName = brief.split(/\r?\n/)[0].replace(/^(?:create|generate|make|build|produce|explain)\s+(?:an?\s+|the\s+)?/i, '').trim().slice(0, 120);
     const inferredAudience = resolveAudienceSettings({ brief });
     // Keep the historical default spelling in GenerationRequest identities; the overlay carries the richer label.
@@ -1002,7 +1009,8 @@ export class DesktopBridge {
         ? [...new Set((brief.match(/https?:\/\/[^\s<>"`]+/g) ?? []).map(url => url.replace(/[.,;!?)\]]+$/, '')))]
         : stringArrayParam(params, 'sources'),
       libraryPaths: params.libraryPaths === undefined ? [] : stringArrayParam(params, 'libraryPaths'),
-      voiceProfile: params.voiceProfile === undefined ? registry.defaultProfileId : stringParam(params, 'voiceProfile')!,
+      voiceProfile: voice.profileId,
+      ...(namedAgent ? { agentName: voice.agentName, voiceName: voice.voiceName } : {}),
       speed: params.speed === undefined ? 1 : params.speed,
       formats: params.formats === undefined ? ['html', 'adaptiveDeck', 'pptx', 'docx', 'pdf', 'png', 'jpeg', 'remotion'] : params.formats,
       mode: params.mode === undefined ? 'auto' : params.mode,
@@ -1010,6 +1018,9 @@ export class DesktopBridge {
       ...(params.distribution === undefined ? {} : { distribution: params.distribution }),
       ...(params.evaluation === undefined ? {} : { evaluation: params.evaluation }),
       ...(params.narrativeVariants === undefined ? {} : {narrativeVariants:params.narrativeVariants}),
+      // New requests always carry an opening style, so canonical-bind enforces the stock-opener lint for newly authored narration.
+      narrative: { openingStyle: narrationStyle.defaultOpeningStyle, ...(params.narrative === undefined ? {} : params.narrative as object) },
+      ...(params.release === undefined ? {} : { release: params.release }),
       // Run options are persisted only when requested, so existing request digests (and their project-generation states) stay valid.
       ...(params.timeout === undefined ? {} : { timeout: params.timeout }),
       ...(params.quality === undefined ? {} : { quality: params.quality }),
@@ -1297,8 +1308,8 @@ export class DesktopBridge {
     }
     const content = await readJsonFile<{ voice?: { profileId?: string; speed?: number } } | undefined>(path.join(releasePath, 'content-ir.json'), undefined);
     if (!content?.voice) return 'content-ir voice spec missing';
-    const registry = await readJsonFile<{ defaultProfileId?: string }>(path.join(this.workspace, 'library', 'assets', 'speech', 'voice-profiles.json'), {});
-    const actualProfile = content.voice.profileId ?? registry.defaultProfileId;
+    const registry = validateVoiceRegistry(await readJsonFile<unknown>(path.join(this.workspace, 'library', 'assets', 'speech', 'voice-profiles.json'), {}));
+    const actualProfile = resolveAgentVoice({ profileId: content.voice.profileId, agentName: request.agentName }, registry).profileId;
     const actualSpeed = content.voice.speed ?? 1;
     if (actualProfile !== request.voiceProfile) return `voice profile mismatch: requested ${request.voiceProfile}, content has ${actualProfile ?? 'none'}`;
     if (actualSpeed !== request.speed) return `voice speed mismatch: requested ${request.speed}, content has ${actualSpeed}`;
@@ -1331,7 +1342,7 @@ export class DesktopBridge {
         ? 'Triple narrative production is enabled in canonical/generation-spec.json. Keep the regular Classic A2SWE release path unchanged. After the evidence-bound Classic release exists, run core.command variant-produce for this project, then variants-verify. Produce Classic, Character Story and Hybrid for every requested output format. They share one evidence snapshot and their own isolated outputs/QC. Record partial branch failures honestly and preserve Classic. Use the original or explicitly licensed cast, authentic demo media only, and configured speech consent/budget. Do not auto-approve editorial decisions or promote a variant; the in-app Narrative review records those independently.'
         : 'The character story/hybrid workflow is OFF for this request. Preserve the existing Classic production path and do not schedule character or hybrid branches.',
       'Read the current agent/audience-perspective.json before authoring or adapting any script, narration, slides, wiki or agent cards; the persisted overlay takes precedence over a historical GenerationRequest audience. Canonical claims and their evidence stay invariant. The target audience changes narrative framing, decision focus, questions, implications and level of explanation. Preserve customer/company identity, company kind, brand URL and source URLs from this project only. release-produce also materializes the full Present, human wiki and machine agent-card views from the same shared content.',
-      ...(request.narrativeVariants?.enabled ? ['Before variant-produce, author narrative/authored-story.json in the project. See the AuthoredStory definition in packages/core/schemas/a2swe_bob.schema.json. Write each Character conversation turn in the voice of the original cast and each Hybrid turn for a different viewpoint, using this project’s research and audience. Use exact section and claim IDs from ContentIR, keep fictional characters and proposed workflow clearly identified, and cover every approved claim in each treatment. Preserve an existing authored story during refinement.'] : []),
+      ...(request.narrativeVariants?.enabled ? ['Before variant-produce, author narrative/authored-story.json in the project. See the AuthoredStory definition in packages/core/schemas/a2swe_bob.schema.json. Write each Character conversation turn in the voice of the original cast and each Hybrid turn for a different viewpoint, using this project’s research and audience. Use exact section and claim IDs from ContentIR, keep fictional characters and proposed workflow clearly identified, and cover every approved claim in each treatment. Preserve an existing authored story during refinement. If you cannot author it, stop and report the failure: without it variant-produce fails by design and no Character or Hybrid output ships. Template dialogue is used only when the request sets narrative.allowTemplateFallback.'] : []),
       'Apply library/agents/a2swe-executive-engagement.agent.md. Use its identity, source-access, record-attribution and coverage rules when gathering customer, product, market or industry evidence.',
       'Prefer existing authorized read-only connectors when enterprise context is requested. Inspect actual tool schemas and connection status first. Never invent connector access, record identifiers, dates, metrics or customer matches.',
       JSON.stringify({

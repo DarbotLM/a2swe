@@ -28,13 +28,19 @@ export const NEW_NARRATIVE_DEFAULTS = {
   storyboardStyle: "cutout-office",
 } satisfies BobNarrativeVariantInput;
 
-export function originalNarrativeCast(): BobCharacterDefinition[] {
+/** A voice profile as listed by the backend; agents names the registry agents (voice-profiles.json agents) mapped to it. */
+export type AgentVoiceProfile = { id: string; agents?: string[] };
+/** Resolves an agent's registered voice from the listed profiles. Empty when the registry maps no voice to that agent. */
+export function agentVoiceProfileId(profiles: AgentVoiceProfile[], agentName: string): string {
+  return profiles.find((profile) => profile.agents?.includes(agentName))?.id ?? "";
+}
+export function originalNarrativeCast(profiles: AgentVoiceProfile[] = []): BobCharacterDefinition[] {
   return [
     {
       characterId: "narrator",
       name: "Narrator",
       role: "narrator",
-      voiceProfileId: "af_heart",
+      voiceProfileId: agentVoiceProfileId(profiles, "narrator"),
       wardrobeLabel: "Narrator",
       designOrigin: "original",
       designAssetId: null,
@@ -43,7 +49,7 @@ export function originalNarrativeCast(): BobCharacterDefinition[] {
       characterId: "rae",
       name: "Rae",
       role: "lead",
-      voiceProfileId: "af_sarah",
+      voiceProfileId: agentVoiceProfileId(profiles, "rae"),
       wardrobeLabel: "Team",
       designOrigin: "original",
       designAssetId: null,
@@ -52,7 +58,7 @@ export function originalNarrativeCast(): BobCharacterDefinition[] {
       characterId: "quinn",
       name: "Quinn",
       role: "guide",
-      voiceProfileId: "am_eric",
+      voiceProfileId: agentVoiceProfileId(profiles, "quinn"),
       wardrobeLabel: "Guide",
       designOrigin: "original",
       designAssetId: null,
@@ -72,9 +78,12 @@ type NarrativeRequestDraft = Omit<
 };
 export function newProjectNarrativeRequest(
   overrides: NarrativeRequestDraft = {},
+  profiles: AgentVoiceProfile[] = [],
 ): BobNarrativeVariantInput {
   if (overrides.enabled === false) return { enabled: false, mode: "classic" };
-  const cast = overrides.cast ?? originalNarrativeCast();
+  const cast = overrides.cast ?? originalNarrativeCast(profiles);
+  const unmapped = cast.filter((character) => !character.voiceProfileId).map((character) => character.characterId);
+  if (unmapped.length) throw new Error(`unmapped_agent_voice: ${unmapped.join(", ")}`);
   return {
     ...NEW_NARRATIVE_DEFAULTS,
     ...overrides,

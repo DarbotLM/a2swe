@@ -450,6 +450,48 @@
         },
         "narrativeVariants": {
           "$ref": "#/$defs/BobNarrativeVariantInput"
+        },
+        "agentName": {
+          "description": "Agent whose registered voice narrates this project (library/assets/speech/voice-profiles.json agents[agentName]); also read from an ac3.1 agent card agent_name.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "voiceName": {
+          "description": "Display name of the resolved agent voice; recorded with voiceProfile at request time.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "narrative": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "openingStyle": {
+              "description": "How narration opens. decision-first states the decision in plain words; stock openers listed in library/assets/narration-style.json are rejected.",
+              "enum": [
+                "decision-first",
+                "question",
+                "context-first",
+                "story"
+              ]
+            },
+            "allowTemplateFallback": {
+              "description": "Opt in to deterministic character/hybrid template dialogue when no authored story exists. Default false: a missing story fails loudly.",
+              "type": "boolean"
+            }
+          }
+        },
+        "release": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "promoteVariant": {
+              "description": "Revision variant promoted to release/: agent (the resolved agent voice), first, or an explicit PROFILE-ENGINE slug. Defaults to voice-profiles.json release.promoteVariant.",
+              "type": "string",
+              "pattern": "^(agent|first|[a-z][a-z0-9_]+-(kokoro_onnx|kokoro))$"
+            }
+          }
         }
       }
     },
@@ -1862,6 +1904,12 @@
           "pattern": "^[a-z][a-z0-9_]+$",
           "maxLength": 80
         },
+        "agentName": {
+          "description": "Agent whose registry voice narrates when profileId is absent.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
         "speed": {
           "type": "number",
           "minimum": 0.5,
@@ -2443,6 +2491,10 @@
               "maximum": -6
             }
           }
+        },
+        "allowTemplateFallback": {
+          "description": "Opt in to template dialogue when no authored story exists; default false fails loudly.",
+          "type": "boolean"
         }
       }
     },

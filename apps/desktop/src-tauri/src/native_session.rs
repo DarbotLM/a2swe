@@ -144,7 +144,9 @@ impl NativeSession {
         for directory in ["canonical", "agent", "intake"] {
             fs::create_dir_all(project.join(directory)).map_err(|e| e.to_string())?;
         }
-        let mut request = json!({"schemaVersion":"1.0.0","id":id,"name":name,"kind":p["kind"].as_str().unwrap_or("topic"),"brief":brief,"sources":p["sources"].as_array().cloned().unwrap_or_default(),"libraryPaths":[],"voiceProfile":p["voiceProfile"].as_str().unwrap_or("am_michael"),"speed":p["speed"].as_f64().unwrap_or(1.0),"formats":p["formats"].as_array().cloned().unwrap_or(vec![json!("html"),json!("adaptiveDeck"),json!("pptx"),json!("docx"),json!("pdf"),json!("png"),json!("jpeg"),json!("remotion")]),"mode":p["mode"].as_str().unwrap_or("auto")});
+        // The narration voice is a variable of the agent, resolved through the shared voice registry.
+        let voice = super::voice_registry::resolve(root, p, &id)?;
+        let mut request = json!({"schemaVersion":"1.0.0","id":id,"name":name,"kind":p["kind"].as_str().unwrap_or("topic"),"brief":brief,"sources":p["sources"].as_array().cloned().unwrap_or_default(),"libraryPaths":[],"voiceProfile":voice.profile_id,"agentName":voice.agent_name,"voiceName":voice.voice_name,"speed":p["speed"].as_f64().unwrap_or(1.0),"formats":p["formats"].as_array().cloned().unwrap_or(vec![json!("html"),json!("adaptiveDeck"),json!("pptx"),json!("docx"),json!("pdf"),json!("png"),json!("jpeg"),json!("remotion")]),"mode":p["mode"].as_str().unwrap_or("auto")});
         for key in [
             "audience",
             "brandUrl",
@@ -196,7 +198,7 @@ impl NativeSession {
         } else {
             self.start(root,&json!({"projectId":id,"permissions":p["permissions"].as_str().unwrap_or("ask"),"new":true})).await?
         };
-        let job = json!({"schemaVersion":"1.0.0","request":{"name":name,"brief":brief,"audience":p["audience"].as_str().unwrap_or("Executive decision-makers"),"companyName":p["companyName"].as_str().unwrap_or(&name),"brandUrl":p["brandUrl"].as_str().unwrap_or(""),"sources":p["sources"].as_array().cloned().unwrap_or_default(),"voiceProfile":p["voiceProfile"].as_str().unwrap_or("am_michael"),"speed":p["speed"].as_f64().unwrap_or(1.0)}});
+        let job = json!({"schemaVersion":"1.0.0","request":{"name":name,"brief":brief,"audience":p["audience"].as_str().unwrap_or("Executive decision-makers"),"companyName":p["companyName"].as_str().unwrap_or(&name),"brandUrl":p["brandUrl"].as_str().unwrap_or(""),"sources":p["sources"].as_array().cloned().unwrap_or_default(),"voiceProfile":voice.profile_id,"speed":p["speed"].as_f64().unwrap_or(1.0)}});
         let job_file = project.join("intake/native-author-job.json");
         atomic(&job_file, &job)?;
         let out_file = project.join("intake/native-controller-worker-out.json");
@@ -499,6 +501,8 @@ fn validate_generation(p: &Value) -> Result<(), String> {
         "narrativeVariants",
         "permissions",
         "companyName",
+        "agentName",
+        "agentCard",
     ];
     if let Some(key) = p
         .as_object()

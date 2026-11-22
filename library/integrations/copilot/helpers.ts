@@ -204,19 +204,20 @@ export async function discoverPluginDirectories(workspace: string): Promise<stri
   return (await discoverPlugins(workspace)).map((plugin) => path.join(workspace, ...plugin.path.split('/')));
 }
 
-export type VoiceProfile = { id: string; name: string; language: string; speed: number };
+export type VoiceProfile = { id: string; name: string; language: string; speed: number; agents: string[] };
 
 export async function discoverVoiceProfiles(workspace: string): Promise<VoiceProfile[]> {
-  const registry = await readJsonFile<{ profiles?: Array<Partial<VoiceProfile>> }>(
+  const registry = await readJsonFile<{ profiles?: Array<Partial<VoiceProfile>>; agents?: Record<string, { profileId?: string }> }>(
     path.join(workspace, 'library', 'assets', 'speech', 'voice-profiles.json'),
     { profiles: [] }
   );
+  const agentsFor = (id: string) => Object.entries(registry.agents ?? {}).filter(([, agent]) => agent?.profileId === id).map(([name]) => name);
   return (registry.profiles ?? [])
     .filter((profile): profile is VoiceProfile => typeof profile.id === 'string'
       && typeof profile.name === 'string'
       && typeof profile.language === 'string'
       && typeof profile.speed === 'number')
-    .map((profile) => ({ id: profile.id, name: profile.name, language: profile.language, speed: profile.speed }));
+    .map((profile) => ({ id: profile.id, name: profile.name, language: profile.language, speed: profile.speed, agents: agentsFor(profile.id) }));
 }
 
 async function discoverMarkdownItems(workspace: string, directory: string, type: string) {
@@ -617,9 +618,9 @@ export const CORE_COMMAND_SCHEMAS: Record<(typeof CORE_COMMANDS)[number], { desc
   'agentyankers-highlights': { description: 'Write a Remotion audiogram plan for AgentYankers call clips after the episode review passes.', required: ['root', 'out'], options: { root: 'Episode directory', out: 'Highlight plan directory', marks: 'Optional mark index JSON' } },
   'revisions-organize': { description: 'Import existing renders and release packages into renders/<project>-<year>-<NN>/ with RenderRevision manifests.', required: ['root'], options: { root: 'Project directory' } },
   'revisions-analyze': { description: 'Analyze every revision video and write qc/analysis comparison evidence and report: audio spectrograms and loudness, video spectrograms (per-layer temporal frequency and flicker), spatial detail spectrograms, layer activity and frames.', required: ['root'], options: { root: 'Project directory', force: 'true to re-analyze cached digests' } },
-  'revision-produce': { description: 'Render a new revision, promote the first release, and produce Editorial and Studio visual variations unless deferred.', required: ['root'], options: { root: 'Project directory with canonical inputs', variants: 'Comma list of PROFILE:ENGINE (kokoro_onnx|kokoro)', 'keep-release': 'true to skip promotion', 'defer-visual-variations': 'true to retain the original now and create variations separately after revisions are ready' } },
+  'revision-produce': { description: 'Render a new revision, promote the release.promoteVariant voice (the agent voice by default), and produce Editorial and Studio visual variations unless deferred.', required: ['root'], options: { root: 'Project directory with canonical inputs', variants: 'Comma list of PROFILE:ENGINE (kokoro_onnx|kokoro)', 'keep-release': 'true to skip promotion', 'defer-visual-variations': 'true to retain the original now and create variations separately after revisions are ready' } },
   'revisions-regenerate': { description: 'Retain archived original videos and add Editorial and Studio brand recompositions with original audio, visual fingerprints and independent machine review. Does not promote or rewrite release packages.', required: ['root'], options: { root: 'Project, projects collection or repository directory', id: 'Optional existing revision title', scope: 'primary (default): two per revision; all: two per original voice video' } },
-  'revision-promote': { description: 'Promote one rendered revision variant into release/, archiving the previous release; resumes a promotion blocked by a locked file.', required: ['root', 'id'], options: { root: 'Project directory', id: 'Revision title, for example project-2026-04', voice: 'Variant PROFILE-ENGINE, for example af_heart-kokoro_onnx (default: first variant)' } },
+  'revision-promote': { description: 'Promote one rendered revision variant into release/, archiving the previous release; resumes a promotion blocked by a locked file.', required: ['root', 'id'], options: { root: 'Project directory', id: 'Revision title, for example project-2026-04', voice: 'Variant PROFILE-ENGINE (default: release.promoteVariant from the generation request or voice registry, normally the agent voice)' } },
   'account-import': { description: 'Import a LayeredCards customer intake into canonical sources, a ready DomainPack with verbatim evidence, the kit brand render theme and the project VS Code workspace.', required: ['source', 'root'], options: { source: 'LayeredCards customer directory', root: 'Project directory to create or refresh' } },
   'brand-theme': { description: 'Install canonical/render-theme.json from exactly one of an official brand site (colors and fonts extracted from its stylesheets, evidence in qc/brand), a LayeredCards kit theme, or a manual RenderTheme file; rebinds canonical inputs when content exists. Weak site evidence fails instead of misbranding.', required: ['root'], options: { root: 'Project directory', url: 'Official HTTPS brand site', source: 'Kit theme JSON file', file: 'RenderTheme JSON file', name: 'Optional brand display name' } },
   'workspace-init': { description: 'Write PROJECT/<projectId>.code-workspace with VS Code tasks for every a2swe pipeline stage and recommended Mermaid, Marp and Excalidraw extensions.', required: ['root'], options: { root: 'Project directory' } },

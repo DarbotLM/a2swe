@@ -13,6 +13,8 @@ import { validate } from './contracts.ts';
 import type { AdapterFile, AdapterRenderOptions } from './adapters.ts';
 import { normalizeRaster } from './assets.ts';
 import { QUICK_RENDER_PROFILE } from './generation-profile.ts';
+import { resolveAgentVoice, voiceRegistry } from './voice-registry.ts';
+import type { VoiceRegistry } from './voice-registry.ts';
 
 type SupportedImageMediaType = 'image/png' | 'image/jpeg';
 
@@ -34,15 +36,14 @@ interface VoiceProfile {
   description?: string;
   source?: string;
 }
-const VOICE_PROFILES: { defaultProfileId: string; pronunciations: Record<string, string>; profiles: VoiceProfile[] } =
-  JSON.parse(readFileSync(new URL('../../../library/assets/speech/voice-profiles.json', import.meta.url), 'utf8'));
+const VOICE_PROFILES: VoiceRegistry = voiceRegistry();
 
 export function voiceProfiles() {
   return VOICE_PROFILES;
 }
 
 function speechProfile(voice: ContentIR['voice']) {
-  const id = voice.profileId ?? VOICE_PROFILES.defaultProfileId;
+  const id = resolveAgentVoice({ profileId: voice.profileId, agentName: voice.agentName }).profileId;
   const profile = VOICE_PROFILES.profiles.find((entry) => entry.id === id);
   if (!profile) throw new Error(`unknown_voice_profile: ${id}`);
   return { ...profile, speed: voice.speed ?? profile.speed,

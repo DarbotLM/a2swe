@@ -5,12 +5,13 @@ import {FolderPlus, Sparkles, X} from 'lucide-react';
 import {bridgeRequest, isNative} from './bridge';
 import type {GenerationRequest,BobCharacterDefinition as CharacterDefinition,BobSpeechConfig as SpeechConfig} from '../../../packages/core/src/contracts.generated';
 import type {LibraryItem, RuntimeStatus} from './types';
-import {NARRATIVE_TONE_OPTIONS, NEW_NARRATIVE_DEFAULTS, ORIGINAL_NARRATIVE_PACK, newProjectNarrativeRequest, originalNarrativeCast} from './narrative-request';
+import {NARRATIVE_TONE_OPTIONS, NEW_NARRATIVE_DEFAULTS, ORIGINAL_NARRATIVE_PACK, agentVoiceProfileId, newProjectNarrativeRequest, originalNarrativeCast} from './narrative-request';
+import type {AgentVoiceProfile} from './narrative-request';
 
 export type GenerationLaunch = {projectId: string; path: string; sessionId: string; state: string; requestPath: string};
 export type ProjectFormDraft = {draftId:string; name:string; id:string; brief:string; audience?:string; brandUrl?:string; sources?:string[]; claimsCast?:boolean; durationSeconds?:number; adversarialBakeoff?:boolean};
-function castForPack(claims: boolean): CharacterDefinition[] {
-  return originalNarrativeCast().map(character => {
+function castForPack(claims: boolean, profiles: AgentVoiceProfile[]): CharacterDefinition[] {
+  return originalNarrativeCast(profiles).map(character => {
     if (claims && character.role === 'lead') return {...character, name:'Maya', wardrobeLabel:'Driver'};
     if (claims && character.role === 'guide') return {...character, name:'Jordan', wardrobeLabel:'Claims adjuster'};
     return character;
@@ -44,7 +45,8 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
   const [distribution, setDistribution] = useState<'' | 'internal' | 'external'>('');
   const [paths, setPaths] = useState(selected);
   const [query, setQuery] = useState('');
-  const [voiceProfile, setVoiceProfile] = useState(profiles.find(p => p.id === 'am_michael')?.id ?? profiles[0]?.id ?? '');
+  // Empty means the agent's registered voice (voice-profiles.json agents); the backend resolves it from agentName.
+  const [voiceProfile, setVoiceProfile] = useState('');
   const [voiceEdited, setVoiceEdited] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [outputs, setOutputs] = useState<OutputFormat[]>(formats.map(f => f.id));
@@ -58,7 +60,7 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
   const [narrativeDuration,setNarrativeDuration]=useState(draft?.durationSeconds ?? NEW_NARRATIVE_DEFAULTS.durationTargetSeconds);
   const [storyboardStyle,setStoryboardStyle]=useState<'cutout-office'|'evidence-board'>('cutout-office');
   const [speechProvider,setSpeechProvider]=useState<SpeechConfig['provider']>('kokoro_onnx');
-  const [cast,setCast]=useState<CharacterDefinition[]>(() => castForPack(!!draft?.claimsCast));
+  const [cast,setCast]=useState<CharacterDefinition[]>(() => castForPack(!!draft?.claimsCast, profiles as AgentVoiceProfile[]));
   const [characterPack,setCharacterPack]=useState(draft?.claimsCast ? 'claims-conversation-v1' : ORIGINAL_NARRATIVE_PACK);
   const [demoManifest,setDemoManifest]=useState('');const [sceneApprovalManifest,setSceneApprovalManifest]=useState('');
   const [azureConsent,setAzureConsent]=useState(false);const [azureApprover,setAzureApprover]=useState('');
@@ -70,8 +72,10 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState('');
   useEffect(() => {
-    if (!voiceProfile && profiles.length) setVoiceProfile(profiles.find(p => p.id === 'am_michael')?.id ?? profiles[0].id);
-  }, [profiles, voiceProfile]);
+    // Cast voices resolve by agent name once the registry's profiles load.
+    setCast(current => current.map(character => character.voiceProfileId ? character
+      : {...character, voiceProfileId: agentVoiceProfileId(profiles as AgentVoiceProfile[], character.characterId)}));
+  }, [profiles]);
   const candidates = useMemo(() => {
     const seen = new Set<string>();
     return library.filter(item => item.path?.startsWith('library/') && !item.extractionStatus?.startsWith('protected'))
@@ -97,7 +101,7 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
     }
     const sources = [...new Set(sourceText.split(/\r?\n/).map(value => value.trim()).filter(Boolean))];
     if (!brief.trim()) { setError('Tell a2swe what you want to create.'); return; }
-    if ((id && !/^[a-z0-9][a-z0-9-]{0,79}$/.test(id)) || !outputs.length || (voiceEdited && !voiceProfile)) {
+    if ((id && !/^[a-z0-9][a-z0-9-]{0,79}$/.test(id)) || !outputs.length) {
       setError('Check the optional project ID, voice and output choices in Pro mode.'); return;
     }
     for (const source of sources) {
@@ -123,7 +127,7 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
       ...(brand ? {brandUrl: brand} : {}),
       ...(distribution ? {distribution} : {}),
       ...(paths.length ? {libraryPaths: paths} : {}),
-      ...(voiceEdited ? {voiceProfile} : {}),
+      ...(voiceEdited && voiceProfile ? {voiceProfile} : {}),
       ...(speed !== 1 ? {speed} : {}),
       ...(outputs.length !== formats.length ? {formats: outputs} : {}),
       ...(mode !== 'auto' ? {mode} : {}),
@@ -195,7 +199,7 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
         <option value="external">External: public or customer-shared sources only</option>
       </select></label>
       <div className="form-row"><label>Voice<select aria-label="Project voice" value={voiceProfile} onChange={event => {setVoiceEdited(true);setVoiceProfile(event.target.value);}}>
-        {!profiles.length && <option value="">No voice profiles loaded</option>}
+        <option value="">Agent voice (from the voice registry)</option>
         {profiles.map(profile => <option key={profile.id} value={profile.id}>{profile.name ?? profile.title ?? profile.id}</option>)}
       </select></label><label>Speech speed<input aria-label="Speech speed" type="number" min={0.5} max={2} step={0.05} value={speed} onChange={event => setSpeed(Number(event.target.value))}/></label></div>
       {narrativeEnabled&&<fieldset className="narrative-advanced"><legend>Character story + hybrid settings</legend>
@@ -205,7 +209,7 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
         <label>Character pack<select aria-label="Narrative character pack" value={characterPack} onChange={event => {
           const pack = event.target.value;
           setCharacterPack(pack);
-          setCast(castForPack(pack === 'claims-conversation-v1'));
+          setCast(castForPack(pack === 'claims-conversation-v1', profiles as AgentVoiceProfile[]));
         }}><option value={ORIGINAL_NARRATIVE_PACK}>Original office · Rae and Quinn</option>
           <option value="claims-conversation-v1">Claims conversation · Maya and Jordan</option></select></label>
         {cast.map((character,index)=><div key={character.characterId} className="form-row"><label>{character.characterId} name<input aria-label={`${character.characterId} name`} maxLength={100} value={character.name} onChange={event=>setCast(current=>current.map((item,i)=>i===index?{...item,name:event.target.value}:item))}/></label>

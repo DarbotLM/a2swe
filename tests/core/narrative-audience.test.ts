@@ -105,7 +105,8 @@ function fixture(): BobCompileInput {
       reviewedAt: '2026-11-19T00:00:00Z',
       selectedAssets: []
     },
-    generationSpec: resolveGenerationSpec(undefined, { newProject: true })
+    // These fixtures exercise the template beats, so they opt into the labeled fallback explicitly.
+    generationSpec: resolveGenerationSpec({ narrativeVariants: { enabled: true, mode: 'all', allowTemplateFallback: true } }, { newProject: true })
   } as unknown as BobCompileInput;
 }
 async function writeInputs(project: string, input: BobCompileInput) {

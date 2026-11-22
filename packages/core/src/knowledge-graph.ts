@@ -569,9 +569,10 @@ async function addFormatsAndAdapters(repository: Repository, graph: GraphBuilder
     }
   }
   if (repository.has(VOICE_REGISTRY_PATH)) {
-    const registry = await repository.json<{ defaultProfileId?: string; profiles?: Array<{ id: string; name: string; language: string; speed: number }> }>(VOICE_REGISTRY_PATH);
+    const registry = await repository.json<{ agents?: Record<string, { profileId: string }>; profiles?: Array<{ id: string; name: string; language: string; speed: number }> }>(VOICE_REGISTRY_PATH);
     for (const profile of registry.profiles ?? []) {
-      graph.node(`voice:${profile.id}`, 'voice', VOICE_REGISTRY_PATH, { name: profile.name, language: profile.language, speed: profile.speed, default: profile.id === registry.defaultProfileId });
+      const agents = Object.entries(registry.agents ?? {}).filter(([, agent]) => agent.profileId === profile.id).map(([name]) => name);
+      graph.node(`voice:${profile.id}`, 'voice', VOICE_REGISTRY_PATH, { name: profile.name, language: profile.language, speed: profile.speed, agents });
     }
   }
   const voiceDefaults: string[] = [];
@@ -580,8 +581,8 @@ async function addFormatsAndAdapters(repository: Repository, graph: GraphBuilder
       voiceDefaults.push(`${module.file}:${lineOf(module.source, match.index ?? 0)} ${match[1]}`);
     }
   }
-  if (unique(voiceDefaults.map((entry) => entry.split(' ').at(-1))).length > 1) {
-    graph.gap('voice-defaults-diverge', 'medium', 'voice', 'Different code paths hard-code different default voices instead of resolving the shared registry default.', voiceDefaults);
+  if (voiceDefaults.length) {
+    graph.gap('voice-literal-in-code', 'medium', 'voice', 'Code hard-codes a voice instead of resolving agentName through the voice registry (library/assets/speech/voice-profiles.json).', voiceDefaults);
   }
 }
 

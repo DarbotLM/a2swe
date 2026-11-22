@@ -377,6 +377,10 @@ export interface SectionVisual {
 export interface VoiceSpec {
   style: string;
   profileId?: string;
+  /**
+   * Agent whose registry voice narrates when profileId is absent.
+   */
+  agentName?: string;
   speed?: number;
   pronunciations?: {
     [k: string]: string;
@@ -1283,6 +1287,30 @@ export interface GenerationRequest {
    */
   pointsBudget?: number;
   narrativeVariants?: BobNarrativeVariantInput;
+  /**
+   * Agent whose registered voice narrates this project (library/assets/speech/voice-profiles.json agents[agentName]); also read from an ac3.1 agent card agent_name.
+   */
+  agentName?: string;
+  /**
+   * Display name of the resolved agent voice; recorded with voiceProfile at request time.
+   */
+  voiceName?: string;
+  narrative?: {
+    /**
+     * How narration opens. decision-first states the decision in plain words; stock openers listed in library/assets/narration-style.json are rejected.
+     */
+    openingStyle?: "decision-first" | "question" | "context-first" | "story";
+    /**
+     * Opt in to deterministic character/hybrid template dialogue when no authored story exists. Default false: a missing story fails loudly.
+     */
+    allowTemplateFallback?: boolean;
+  };
+  release?: {
+    /**
+     * Revision variant promoted to release/: agent (the resolved agent voice), first, or an explicit PROFILE-ENGINE slug. Defaults to voice-profiles.json release.promoteVariant.
+     */
+    promoteVariant?: string;
+  };
 }
 export interface BobNarrativeVariantInput {
   enabled?: boolean;
@@ -1373,6 +1401,10 @@ export interface BobNarrativeVariantInput {
     assetId: string;
     gainDb?: number;
   };
+  /**
+   * Opt in to template dialogue when no authored story exists; default false fails loudly.
+   */
+  allowTemplateFallback?: boolean;
 }
 export interface BobCharacterDefinition {
   characterId: string;

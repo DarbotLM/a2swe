@@ -17,7 +17,7 @@ FPS = 30
 SR = 48000
 PROFILE_PATH = Path(ROOT) / 'script/speech.json'
 PROFILE = json.loads(PROFILE_PATH.read_text(encoding='utf-8')) if PROFILE_PATH.exists() else {}
-PROFILE_KEYS = {'TTS_ENGINE', 'KOKORO_VOICE', 'KOKORO_SPEED', 'LEAD', 'GAP', 'CHAPTER_GAP', 'TAIL'}
+PROFILE_KEYS = {'TTS_ENGINE', 'KOKORO_VOICE', 'KOKORO_SPEED', 'LEAD', 'GAP', 'CHAPTER_GAP', 'TAIL', 'AGENT_NAME'}
 if not isinstance(PROFILE, dict) or PROFILE.keys() - PROFILE_KEYS:
     raise SystemExit('Invalid script/speech.json settings')
 
@@ -26,10 +26,35 @@ def setting(name, default):
     return os.environ.get(name, PROFILE.get(name, default))
 
 
+def agent_voice():
+    """Resolves the Kokoro voice from the agent name through the shared voice registry; never a fixed voice."""
+    import hashlib
+    registry_path = os.environ.get('A2SWE_VOICE_REGISTRY')
+    if not registry_path:
+        registry_path = next((str(parent / 'library/assets/speech/voice-profiles.json') for parent in Path(ROOT).resolve().parents
+                              if (parent / 'library/assets/speech/voice-profiles.json').is_file()), '')
+    if not registry_path or not os.path.isfile(registry_path):
+        return None
+    registry = json.loads(Path(registry_path).read_text(encoding='utf-8'))
+    policy = registry['selectionPolicy']
+    name = str(setting('A2SWE_AGENT_NAME', PROFILE.get('AGENT_NAME', policy['defaultAgentName']))).strip()
+    key = re.sub(r'^-+|-+$', '', re.sub(r'[^a-z0-9_-]+', '-', name.lower()))
+    mapped = registry['agents'].get(key) or registry['agents'].get(name)
+    if policy['mode'] == 'fixed':
+        return policy['fixedProfileId']
+    if mapped and policy['mode'] == 'agent':
+        return mapped['profileId']
+    if policy['onUnmapped'] == 'fail' and policy['mode'] == 'agent':
+        raise SystemExit(f'unmapped_agent_voice: {name}')
+    pool = policy['derivePool']
+    seed = key if policy['mode'] == 'agent' else SLUG
+    return pool[int.from_bytes(hashlib.sha256(seed.encode()).digest()[:4], 'big') % len(pool)]
+
+
 ENGINE = setting('TTS_ENGINE', 'auto')
-VOICE = os.environ.get('VOICE', 'en-US-AndrewNeural')
+VOICE = os.environ.get('VOICE', '')  # Edge neural voice; required only for TTS_ENGINE=edge
 RATE = os.environ.get('RATE', '+0%')
-KOKORO_VOICE = setting('KOKORO_VOICE', 'am_liam')
+KOKORO_VOICE = setting('KOKORO_VOICE', '') or agent_voice()
 KOKORO_LANG = os.environ.get('KOKORO_LANG', 'a')       # a=American English, b=British
 KOKORO_SPEED = float(setting('KOKORO_SPEED', 1.0))
 KOKORO_SR = 24000
@@ -42,7 +67,7 @@ PIPER_VOICE_NAME = os.path.basename(PIPER_MODEL).replace('.onnx', '') if PIPER_M
 
 KOKORO_ONNX_MODEL = os.environ.get('KOKORO_ONNX_MODEL', '')     
 KOKORO_ONNX_VOICES = os.environ.get('KOKORO_ONNX_VOICES', '')  
-KOKORO_ONNX_VOICE = os.environ.get('KOKORO_ONNX_VOICE', 'am_michael')
+KOKORO_ONNX_VOICE = os.environ.get('KOKORO_ONNX_VOICE', '') or KOKORO_VOICE
 KOKORO_ONNX_LANG = os.environ.get('KOKORO_ONNX_LANG', 'en-us')
 CHUNK_PAD = float(os.environ.get('CHUNK_PAD', 0.06))  
 MIN_PYTHON = (3, 14)
@@ -456,6 +481,8 @@ async def main(narr):
         MODELS.update({name: {'path': str(Path(path).resolve()), 'sha256': sha256(path)}
                        for name, path in {'weights': KOKORO_ONNX_MODEL, 'voices': KOKORO_ONNX_VOICES}.items()})
     runtime_fingerprint.cache_clear()
+    if ENGINE == 'edge' and not VOICE:
+        raise SystemExit('TTS_ENGINE=edge requires VOICE (an Edge neural voice name); no voice is assumed')
     if ENGINE == 'edge' and not VOICE.lower().startswith('en-'):
         raise SystemExit('An English Edge voice is required')
     lang = 'en'

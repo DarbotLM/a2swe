@@ -1,6 +1,6 @@
 import '../helpers/isolated-desktop-environment.ts';
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, realpath, writeFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, realpath, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -15,6 +15,7 @@ import {
 } from "../../apps/desktop/src/narrative-review-model.ts";
 import { ProjectLibraryService } from "../../library/integrations/copilot/project-library.ts";
 import { DesktopBridge } from "../../library/integrations/copilot/desktop.ts";
+import { discoverVoiceProfiles } from "../../library/integrations/copilot/helpers.ts";
 import { resolveGenerationProfile } from "../../packages/core/src/generation-profile.ts";
 import { validate } from "../../packages/core/src/contracts.ts";
 import {
@@ -55,15 +56,12 @@ test("normal bridge authoring preserves legacy omission, accepts explicit new-pr
   try {
     const speech = path.join(workspace, "library", "assets", "speech");
     await mkdir(speech, { recursive: true });
+    // The fixture workspace uses the shipped voice registry: voices resolve by agent name, not a fixture default.
     await writeFile(
       path.join(speech, "voice-profiles.json"),
-      JSON.stringify({
-        defaultProfileId: "am_michael",
-        profiles: [
-          { id: "am_michael", name: "Michael", language: "en", speed: 1 },
-        ],
-      }),
+      await readFile(new URL("../../library/assets/speech/voice-profiles.json", import.meta.url), "utf8"),
     );
+    const profiles = await discoverVoiceProfiles(workspace);
     const bridge = new DesktopBridge(workspace) as any;
     const legacy = await bridge.buildGenerationRequest({
       id: "legacy",
@@ -71,7 +69,7 @@ test("normal bridge authoring preserves legacy omission, accepts explicit new-pr
     });
     assert.equal("narrativeVariants" in legacy, false);
     // NewProject uses this same factory and these exact defaults, rather than a test-only copy.
-    const defaultSettings = newProjectNarrativeRequest();
+    const defaultSettings = newProjectNarrativeRequest({}, profiles);
     const uiDefault = await bridge.buildGenerationRequest({
       id: "ui-default",
       brief: "Explain the documented product",
@@ -97,7 +95,7 @@ test("normal bridge authoring preserves legacy omission, accepts explicit new-pr
       const request = await bridge.buildGenerationRequest({
         id: `tone-${tone.id}`,
         brief: "Explain the documented product",
-        narrativeVariants: newProjectNarrativeRequest({ tone: tone.id }),
+        narrativeVariants: newProjectNarrativeRequest({ tone: tone.id }, profiles),
       });
       assert.doesNotThrow(() => validate("GenerationRequest", request));
       assert.doesNotThrow(() =>
@@ -105,7 +103,7 @@ test("normal bridge authoring preserves legacy omission, accepts explicit new-pr
       );
     }
     assert.deepEqual(
-      newProjectNarrativeRequest({ enabled: false, tone: "warm" }),
+      newProjectNarrativeRequest({ enabled: false, tone: "warm" }, profiles),
       { enabled: false, mode: "classic" },
     );
     const enabled = await bridge.buildGenerationRequest({

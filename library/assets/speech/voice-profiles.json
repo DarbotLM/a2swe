@@ -1,6 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
-  "defaultProfileId": "am_michael",
+  "schemaVersion": "2.0.0",
   "pronunciations": {
     "Cowork": "co-work"
   },
@@ -344,5 +343,75 @@
     }
   ],
   "catalogSource": "Gen-Audio crates/gen-audio-core/src/catalog.rs persona names; a2swe stock Kokoro recipes",
-  "note": "28 English Kokoro stock packs plus all 9 Gen-Audio personas and one synthetic spokesperson recipe. Personas other than Alice and Frank are a2swe interpretations, not upstream voice assets. No cloned or reference-person audio."
+  "note": "28 English Kokoro stock packs plus all 9 Gen-Audio personas and one synthetic spokesperson recipe. Personas other than Alice and Frank are a2swe interpretations, not upstream voice assets. No cloned or reference-person audio.",
+  "selectionPolicy": {
+    "mode": "agent",
+    "defaultAgentName": "a2swe-executive-engagement",
+    "onUnmapped": "derive",
+    "derivePool": [
+      "af_heart",
+      "af_bella",
+      "af_nicole",
+      "af_sarah",
+      "af_sky",
+      "af_nova",
+      "af_kore",
+      "af_river",
+      "bf_emma",
+      "bf_isabella",
+      "bf_lily",
+      "am_eric",
+      "am_liam",
+      "am_adam",
+      "am_onyx",
+      "am_echo",
+      "bm_george",
+      "bm_daniel",
+      "bm_lewis",
+      "bm_fable"
+    ]
+  },
+  "agents": {
+    "a2swe-executive-engagement": {
+      "voiceName": "Executive Engagement",
+      "profileId": "bf_emma",
+      "engine": "kokoro_onnx"
+    },
+    "a2swe-conductor": {
+      "voiceName": "Conductor",
+      "profileId": "am_liam",
+      "engine": "kokoro_onnx"
+    },
+    "a2swe-account-weekly": {
+      "voiceName": "Account Weekly",
+      "profileId": "af_nicole",
+      "engine": "kokoro_onnx"
+    },
+    "a2swe-audio-qa": {
+      "voiceName": "Audio QA",
+      "profileId": "bm_george",
+      "engine": "kokoro_onnx"
+    },
+    "narrator": {
+      "voiceName": "Narrator",
+      "profileId": "af_heart",
+      "engine": "kokoro_onnx"
+    },
+    "rae": {
+      "voiceName": "Rae",
+      "profileId": "af_sarah",
+      "engine": "kokoro_onnx"
+    },
+    "quinn": {
+      "voiceName": "Quinn",
+      "profileId": "am_eric",
+      "engine": "kokoro_onnx"
+    }
+  },
+  "revisionVariants": [
+    "agent:kokoro_onnx"
+  ],
+  "release": {
+    "promoteVariant": "agent"
+  }
 }

@@ -11,7 +11,7 @@ import {produceNarrativeVariants} from '../../packages/core/src/narrative-workfl
 
 const cli=fileURLToPath(new URL('../../packages/core/src/cli.ts',import.meta.url));
 const run=(...args:string[])=>spawnSync(process.execPath,[cli,...args],{encoding:'utf8',windowsHide:true,timeout:30000});
-async function populate(root:string){
+async function populate(root:string,templateFallback=true){
   const quote='The supplied source defines the evaluation boundary.';
   const domain={schemaVersion:'1.0.0',domainId:'cli-fixture',kind:'topic',canonicalName:'CLI fixture',asOf:'2026-11-19',windowStart:windowStart('2026-11-19'),timezone:'UTC',state:'ready',
     sources:[{schemaVersion:'1.0.0',sourceId:'source',domainId:'cli-fixture',canonicalUrl:'https://example.com/evidence',publisher:'Fixture',title:'Fixture evidence',publicationDate:null,modifiedDate:null,retrievedAt:'2026-11-19T00:00:00Z',dateEvidence:'',contentHash:sha256(quote),distribution:'public'}],
@@ -22,6 +22,9 @@ async function populate(root:string){
   const render={schemaVersion:'1.0.0',renderId:'cli-render',contentDigest:digest(content),formats:['html','adaptiveDeck','pptx','docx','pdf','png','jpeg','remotion'],theme:{name:'Fixture',background:'#ffffff',foreground:'#111111',accent:'#0055aa',fontFamily:'Arial'},viewport:{width:1920,height:1080},video:{width:1920,height:1080,fps:30,durationSeconds:30,sampleRate:48000}};
   const approval={schemaVersion:'1.0.0',manifestId:'cli-approval',domainDigest:digest(domain),contentDigest:digest(content),reviewedAt:'2026-11-19T00:00:00Z',selectedAssets:[]};
   for(const [name,value]of Object.entries({'domain-pack':domain,'content-ir':content,'render-spec':render,'approval-manifest':approval}))await writeFile(path.join(root,'canonical',name+'.json'),JSON.stringify(value));
+  // The fixture has no authored story; it exercises template beats, so it opts into the labeled fallback explicitly.
+  const specFile=path.join(root,'canonical','generation-spec.json');
+  if(templateFallback&&existsSync(specFile)){const spec=JSON.parse(await readFile(specFile,'utf8'));spec.narrativeVariants.allowTemplateFallback=true;await writeFile(specFile,JSON.stringify(spec));}
 }
 
 test('real project-init and narrative CLI contracts keep new defaults ON, explicit Classic OFF and dry runs free of production side effects',async()=>{
@@ -83,5 +86,23 @@ test('CLI GenerationRequest schema accepts the additive settings and rejects und
     const valid=run('validate','--schema','GenerationRequest','--file',file);assert.equal(valid.status,0,valid.stderr);
     await writeFile(file,JSON.stringify({...request,narrativeVariants:{...request.narrativeVariants,speech:{provider:'kokoro_onnx',apiKey:'not-a-real-secret'}}}));
     const invalid=run('validate','--schema','GenerationRequest','--file',file);assert.notEqual(invalid.status,0);assert.match(invalid.stderr,/additional properties|validation|invalid/i);
+  }finally{await rm(temporary,{recursive:true,force:true});}
+});
+
+test('without an authored story Character/Hybrid fail loudly: failure receipt, no template attempt, nothing shipped',async()=>{
+  const temporary=await mkdtemp(path.join(tmpdir(),'a2swe-narrative-story-'));
+  try{
+    const root=path.join(temporary,'project');
+    assert.equal(run('project-init','--id','story-fixture','--name','Story fixture','--kind','topic','--as-of','2026-11-19','--out',root).status,0);
+    await populate(root,false);
+    const dry=run('narrative-plan','--root',root,'--dry-run');
+    assert.notEqual(dry.status,0);assert.match(dry.stderr,/authored_story_required/);
+    assert.equal(existsSync(path.join(root,'narrative')),false,'a dry run records no failure receipt');
+    const planned=run('narrative-plan','--root',root);
+    assert.notEqual(planned.status,0);assert.match(planned.stderr,/authored_story_required/);
+    const failure=JSON.parse(await readFile(path.join(root,'narrative/failure.json'),'utf8'));
+    assert.deepEqual([failure.code,failure.fallbackAttempted,failure.fallback,failure.shipped],['authored_story_required',false,false,false]);
+    for(const file of ['narrative/narrative-ir.json','narrative/story-receipt.json','release','renders'])
+      assert.equal(existsSync(path.join(root,file)),false,`${file} exists after a failed story`);
   }finally{await rm(temporary,{recursive:true,force:true});}
 });

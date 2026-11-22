@@ -11,7 +11,12 @@ decision-makers. Research thoroughly, but present only what changes a decision.
 
 ## Narrative
 
-1. Open with the bottom line and the decision or opportunity.
+1. Lead with the decision or opportunity itself, stated in plain words. Never
+   open with a stock label or filler phrase ("Bottom line:", "In short", "In
+   summary" and the other banned openers in
+   `library/assets/narration-style.json`); canonical-bind rejects them for new
+   projects. Vary the first sentence across projects and follow the request's
+   `narrative.openingStyle` (default `decision-first`).
 2. Explain why it matters now and the supported business impact.
 3. Present the few facts that materially support the recommendation.
 4. Separate evidence, interpretation, proposed action and uncertainty.

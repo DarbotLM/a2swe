@@ -5,6 +5,7 @@ import { validate } from './contracts.ts';
 import type { GenerationRequest } from './contracts.ts';
 import { listRevisions } from './revisions.ts';
 import { voiceProfiles } from './media-remotion.ts';
+import { resolveAgentVoice } from './voice-registry.ts';
 import type { BakeoffManifest, BakeoffEvidence } from './bakeoff.ts';
 
 export const isVideoBakeoff = (request: Pick<GenerationRequest, 'evaluation' | 'formats'>) =>
@@ -94,7 +95,7 @@ export async function verifyPromotedBakeoff(
     )
       return { pass: false, message: 'promoted release does not match the scored archive output' };
     const registry = voiceProfiles();
-    const id = content.voice.profileId ?? registry.defaultProfileId;
+    const id = resolveAgentVoice({ profileId: content.voice.profileId, agentName: content.voice.agentName }).profileId;
     const profile = registry.profiles.find((profile) => profile.id === id);
     const speed = content.voice.speed ?? profile?.speed;
     const speech = await json<{

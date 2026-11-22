@@ -3,9 +3,9 @@ import { readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { projectIdOf } from './release.ts';
+import { configuredRevisionVariants, resolveAgentVoice } from './voice-registry.ts';
 
 const REPOSITORY_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
-const DEFAULT_VARIANTS = 'am_michael:kokoro_onnx,af_heart:kokoro_onnx,af_bella:kokoro_onnx,am_michael:kokoro';
 
 /**
  * Writes <project>/<projectId>.code-workspace: one VS Code workspace per project whose tasks run each a2swe pipeline stage
@@ -16,6 +16,9 @@ export async function writeProjectWorkspace(projectDirectory: string): Promise<{
   const project = path.resolve(projectDirectory);
   if (!existsSync(path.join(project, 'canonical', 'domain-pack.json'))) throw new Error('workspace_requires_project_domain_pack');
   const projectId = projectIdOf(project);
+  const content = JSON.parse(await readFile(path.join(project, 'canonical', 'content-ir.json'), 'utf8').catch(() => '{}')) as { voice?: { profileId?: string; agentName?: string } };
+  const voice = resolveAgentVoice({ profileId: content.voice?.profileId, agentName: content.voice?.agentName, projectId });
+  const variants = configuredRevisionVariants(voice);
   // Projects inside the checkout use a relative engine path so the committed workspace is portable; projects scaffolded elsewhere
   // (another folder or drive) are never committed here, so they point at this checkout's absolute path.
   const fromRoot = path.relative(REPOSITORY_ROOT, project);
@@ -57,8 +60,8 @@ export async function writeProjectWorkspace(projectDirectory: string): Promise<{
       inputs: [
         { id: 'brandUrl', type: 'promptString', description: 'Official brand site URL (https://...)' },
         { id: 'audience', type: 'pickString', description: 'Audience to align for', default: 'internal', options: ['internal', 'external'] },
-        { id: 'variants', type: 'pickString', description: 'Voice variants (PROFILE:ENGINE, comma separated)', default: DEFAULT_VARIANTS,
-          options: [DEFAULT_VARIANTS, 'am_michael:kokoro_onnx', 'af_heart:kokoro_onnx'] }
+        { id: 'variants', type: 'pickString', description: 'Voice variants (PROFILE:ENGINE, comma separated)', default: variants,
+          options: [...new Set([variants, `${voice.profileId}:${voice.engine}`])] }
       ]
     },
     extensions: { recommendations: ['bierner.markdown-mermaid', 'marp-team.marp-vscode', 'pomdtr.excalidraw-editor', 'ms-vscode.live-server'] }

@@ -146,7 +146,8 @@ function fixture(): BobCompileInput {
       reviewedAt: '2026-11-19T00:00:00Z',
       selectedAssets: []
     },
-    generationSpec: resolveGenerationSpec(undefined, { newProject: true })
+    // These fixtures exercise the template beats, so they opt into the labeled fallback explicitly.
+    generationSpec: resolveGenerationSpec({ narrativeVariants: { enabled: true, mode: 'all', allowTemplateFallback: true } }, { newProject: true })
   } as unknown as BobCompileInput;
 }
 
@@ -427,7 +428,11 @@ test(
         /unsupported_demo_callout/
       );
       const files = await writeNarrativeSidecars(root, compiled);
-      assert.equal(Object.keys(files.files).length, 4);
+      assert.equal(Object.keys(files.files).length, 5);
+      const receipt = JSON.parse(await readFile(path.join(root, 'narrative/story-receipt.json'), 'utf8'));
+      assert.deepEqual([receipt.kind, receipt.fallback, receipt.fallbackAttempted], ['template', true, true]);
+      assert.match(receipt.warnings[0], /^TEMPLATE FALLBACK/);
+      assert.ok(compiled.warnings.some((warning) => warning.startsWith('TEMPLATE FALLBACK')), 'template use is a visible warning');
       assert.ok((await readFile(path.join(root, 'narrative/scene-ir.json'), 'utf8')).includes('source'));
       await writeFile(source, 'changed footage');
       await assert.rejects(compileBobNarrative(input), /file_hash_mismatch/);

@@ -586,6 +586,10 @@
             }
           ]
         },
+        "allowTemplateFallback": {
+          "description": "Opt in to template dialogue when no authored story exists; default false fails loudly.",
+          "type": "boolean"
+        },
         "tone": {
           "enum": [
             "deadpan-corporate",
@@ -687,6 +691,10 @@
               "type": "null"
             }
           ]
+        },
+        "allowTemplateFallback": {
+          "description": "Opt in to template dialogue when no authored story exists; default false fails loudly.",
+          "type": "boolean"
         },
         "tone": {
           "enum": [

@@ -80,6 +80,7 @@ mod native_media;
 mod native_session;
 mod native_workspace;
 mod protocol;
+mod voice_registry;
 mod workspace;
 
 const BRIDGE_TIMEOUT: Duration = Duration::from_secs(45);
