@@ -23,7 +23,7 @@ The toolbox performs this production path:
 
 1. Clones the selected Git ref into `-RepoRoot`, or verifies the existing
    checkout without resetting, stashing, or discarding local work.
-2. Installs or verifies Git, Node 24, Python 3.15, `uv`, FFmpeg, Rust, the
+2. Installs or verifies Git, Node 26, Python 3.15, `uv`, FFmpeg, Rust, the
    Windows SDK, Visual Studio C++ build tools, and WebView2.
 3. Builds the pinned Kokoro, Kokoro ONNX, and Misaki wheels from their locked
    source commits.
