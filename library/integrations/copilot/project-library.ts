@@ -43,8 +43,8 @@ const kinds: Record<string, Kind> = {
 };
 
 function kindOf(name: string): Kind | undefined {
-  if(/^qc\/native-production\/[a-f0-9]{20}\/deck\.json$/.test(name))return ['adaptiveDeck','application/vnd.adaptive-deck+json'];
-  if(/^qc\/native-production\/[a-f0-9]{20}\/(?:manifest|caption-cues|video-acceptance|scene-notes|audio\/(?:raw\.wav|normalization-receipt))\.json$/.test(name))return ['json','application/json; charset=utf-8'];
+  if(/^qc\/native-plugin\/[a-f0-9]{20}\/deck\.json$/.test(name))return ['adaptiveDeck','application/vnd.adaptive-deck+json'];
+  if(/^qc\/native-plugin\/[a-f0-9]{20}\/(?:manifest|caption-cues|video-acceptance|scene-notes|audio\/(?:raw\.wav|normalization-receipt))\.json$/.test(name))return ['json','application/json; charset=utf-8'];
   if(/^intake\/video-context\/[a-f0-9]{64}\/context\.json$/.test(name))return ['json','application/json; charset=utf-8'];
   if (/(?:release\/variant-parity|review\/decisions)\.json$/i.test(name))
     return ['json', 'application/json; charset=utf-8'];
@@ -329,8 +329,8 @@ export class ProjectLibraryService {
       }
     }
     const revisionLabels = await projectRevisionLabels(this.workspace, projectId);
-    const {readNativeProductionRuns}=await import('./native-production-library.ts');
-    for(const native of await readNativeProductionRuns(this.workspace,projectId)){
+    const {readNativePluginRuns}=await import('./native-plugin-library.ts');
+    for(const native of await readNativePluginRuns(this.workspace,projectId)){
       for(const file of native.files){
         const name=path.posix.basename(file.relative),label=name==='movie.mp4'?'Movie':name==='deck.json'?'AdaptiveDeck':name==='captions.vtt'?'Measured captions':name==='manifest.json'?'Production receipt':name;
         add(file.relative,{digest:file.sha256,title:`${native.title} · Native · ${label}`,tags:['Native production','Review',native.current?'Current canonical':'Archived canonical'],detail:'Native Windows canonical engine · separate editorial review required'});
@@ -371,7 +371,7 @@ export class ProjectLibraryService {
       // Old revisions sometimes have an extra alias of the named render without a receipt entry.
       const fileDigest = digest ?? (media && mediaSizes.has(sizeKey) ? await sha256File(physical) : undefined);
       const dedupKey =
-        media && fileDigest && /^[\da-f]{64}$/i.test(fileDigest) ? `${sizeKey}-${fileDigest}${relative.startsWith('qc/native-production/')?'-'+relative:''}` : undefined;
+        media && fileDigest && /^[\da-f]{64}$/i.test(fileDigest) ? `${sizeKey}-${fileDigest}${relative.startsWith('qc/native-plugin/')?'-'+relative:''}` : undefined;
       const existing = dedupKey && mediaDigests.get(dedupKey);
       if (existing) {
         if (candidate.title && !existing.tags)

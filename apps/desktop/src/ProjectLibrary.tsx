@@ -318,7 +318,7 @@ function ProjectOutputs({ projectId }: { projectId: string }) {
     if (producing || !projectId) return;
     setProducing(true);setProductionResult('Building Windows outputs…');
     try {
-      const result=await bridgeRequest<{projectId:string;primaryFormats:string[];cached:boolean}>('native.project.produce',{projectId});
+      const result=await bridgeRequest<{projectId:string;primaryFormats:string[];cached:boolean}>('native.plugin.produce',{projectId});
       if (result.projectId !== projectId) throw new Error('Unexpected production project');
       setProductionResult(`${result.primaryFormats.length} Windows formats ${result.cached ? 'verified' : 'built'}.`);
       requestRefresh.current();

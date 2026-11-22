@@ -1,7 +1,58 @@
 {
-  "name": "a2swe-local",
-  "version": "0.5.2",
-  "description": "Local a2swe runbook and agent-first production guidance; no automatic authority, renderer, model, approval, or remote service.",
+  "$schema": "a2swe:///schemas/plugin-1.0.schema.json",
+  "type": "A2swePlugin",
+  "id": "a2swe.plugin",
+  "title": "a2swe local plugin",
+  "productVersion": "0.6.0",
+  "version": "1.0",
+  "description": "Local a2swe runbook and agent-first native plugin runtime guidance; no automatic authority, renderer, model, approval, or remote service.",
+  "protocols": [
+    { "name": "agent-plugins", "version": "1.0", "status": "supported" },
+    { "name": "agent-client-protocol", "version": "1", "status": "supported" },
+    { "name": "activity-protocol", "version": "1.0", "status": "mapped" },
+    { "name": "yumlog-studio-card", "version": "1.0", "status": "supported" }
+  ],
+  "capabilities": [
+    {
+      "id": "a2swe.plugin",
+      "title": "a2swe agent-first plugin",
+      "inputs": ["brief", "project", "activity"],
+      "outputs": ["artifact", "activity", "receipt"],
+      "actions": ["inspect", "invoke", "run", "export"]
+    }
+  ],
+  "components": [
+    { "id": "a2swe.plugin.desktop", "assembly": "A2swe.Plugin.Desktop.dll", "targetFramework": "net11.0", "kind": "adapter" },
+    { "id": "a2swe.plugin.copilot", "assembly": "A2swe.Plugin.Copilot.dll", "targetFramework": "net11.0", "kind": "capability" },
+    { "id": "a2swe.plugin.winforms", "assembly": "A2swe.Plugin.WinForms.dll", "targetFramework": "net11.0-windows", "kind": "adapter" },
+    { "id": "a2swe.plugin.wingpu", "assembly": "A2swe.Plugin.WinGpu.dll", "targetFramework": "net11.0-windows", "kind": "capability" },
+    { "id": "a2swe.plugin.genaudio", "assembly": "A2swe.Plugin.GenAudio.dll", "targetFramework": "net11.0", "kind": "capability" },
+    { "id": "a2swe.plugin.yumlog", "assembly": "A2swe.Plugin.Yumlog.dll", "targetFramework": "net11.0", "kind": "adapter" },
+    { "id": "a2swe.protocol", "assembly": "A2swe.Protocol.dll", "targetFramework": "net11.0", "kind": "protocol" },
+    { "id": "a2swe.pipeline", "assembly": "A2swe.Pipeline.dll", "targetFramework": "net11.0", "kind": "pipeline" },
+    { "id": "a2swe.runtime", "assembly": "A2swe.Runtime.dll", "targetFramework": "net11.0", "kind": "runtime" },
+    { "id": "a2swe.codecs", "assembly": "A2swe.Codecs.dll", "targetFramework": "net11.0", "kind": "codec" }
+  ],
+  "studioCard": {
+    "schema": "a2swe:///schemas/plugin-1.0.schema.json",
+    "type": "A2swePluginCard",
+    "version": "1.0",
+    "size": "studio",
+    "sizes": ["compact", "studio", "wide"],
+    "front": { "title": "a2swe plugin", "detail": "Native agent plugin runtime" },
+    "back": { "title": "Contract", "schema": "a2swe:///schemas/plugin-1.0.schema.json" },
+    "faces": ["front", "back"],
+    "tabs": [
+      { "key": "pipeline", "label": "Pipeline", "role": "plugin-pipeline", "actions": ["run", "inspect"] },
+      { "key": "copilot", "label": "Copilot", "role": "agent-client-protocol", "actions": ["author", "prompt"] },
+      { "key": "media", "label": "Media", "role": "native-media", "actions": ["render", "transcribe"] },
+      { "key": "runtime", "label": "Runtime", "role": "runtime-observability", "actions": ["status", "events"] },
+      { "key": "settings", "label": "Settings", "role": "local-configuration", "actions": ["configure"] }
+    ],
+    "refresh": { "method": "plugin.status", "intervalMs": 1000 },
+    "actions": ["open", "inspect", "download"]
+  },
+  "runtime": { "framework": ".NET 11", "runtimeIdentifier": "win-x64", "executable": "A2swe.Plugin.exe" },
   "agents": "agents/",
   "skills": ["skills/"],
   "assets": ["assets/"]

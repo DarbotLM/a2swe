@@ -93,7 +93,7 @@ jobs:
         id: native-framework
         shell: pwsh
         run: |
-          [xml]$project = Get-Content apps/native/A2swe.Agent.Client/A2swe.Agent.Client.csproj -Raw
+          [xml]$project = Get-Content apps/native/A2swe.Protocol/A2swe.Protocol.csproj -Raw
           if ($project.Project.PropertyGroup.TargetFramework -notmatch '^net(\d+)\.0$') { throw 'Unsupported native target framework' }
           "sdk=$($Matches[1]).0.x" >> $env:GITHUB_OUTPUT
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
@@ -104,10 +104,9 @@ jobs:
       - run: npm --prefix apps/desktop ci
       - run: npm --prefix library/integrations/copilot run typecheck
       - run: npm --prefix apps/desktop run build
-      - run: dotnet build apps/native/A2swe.Agent.Client -c Release -warnaserror
-      - run: dotnet build apps/native/A2swe.Production -c Release -warnaserror
+      - run: dotnet build apps/native/A2swe.Plugin -c Release -warnaserror
       - name: Test native authoring with offline fixtures
-        run: dotnet run --project apps/native/A2swe.Production -c Release -- --verify-authoring ${{ github.workspace }}
+        run: dotnet run --project apps/native/A2swe.Plugin -c Release --no-build -- --verify-authoring ${{ github.workspace }}
       - name: Build production webview with the standalone compiler
         run: ./scripts/build-native-webview.ps1
       - run: cargo test --locked --release --features custom-protocol --manifest-path apps/desktop/src-tauri/Cargo.toml

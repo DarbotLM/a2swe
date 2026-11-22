@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>A2swe.Plugin</id>
+    <version>@VERSION@</version>
+    <authors>DarbotLabs</authors>
+    <description>Native .NET 11 open-source agent-first plugin SDK, including Agent Plugins 1.0, ACP, Activity protocol, Yumlog Studio cards, desktop payload and the self-contained A2swe.Plugin worker.</description>
+    <readme>README.md</readme>
+    <repository type="git" url="https://github.com/DarbotLM/a2swe" commit="@REVISION@" />
+    <tags>a2swe native agent plugin protocol activity acp desktop sdk runtime pipeline codecs</tags>
+    <dependencies><group targetFramework="net11.0" /><group targetFramework="@FRAMEWORK@" /></dependencies>
+  </metadata>
+  <files>
+    @PORTABLE_SDK_FILES@
+    @WINDOWS_SDK_FILES@
+    <file src="@DESKTOP_EXE@" target="tools/win-x64/a2swe.exe" />
+    <file src="@MANIFEST@" target="tools/release-manifest.json" />
+    <file src="@PROPS@" target="build/A2swe.Plugin.props" />
+    <file src="@README@" target="README.md" />
+    <file src="@NOTICES@" target="THIRD_PARTY_NOTICES.md" />
+    @SCHEMA_FILES@
+    @NATIVE_PAYLOAD_FILES@
+  </files>
+</package>

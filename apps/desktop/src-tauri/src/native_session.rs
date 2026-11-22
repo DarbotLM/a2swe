@@ -161,7 +161,7 @@ impl NativeSession {
         atomic(&project.join("canonical/generation-request.json"), &request)?;
         atomic(
             &project.join("agent/runbook.json"),
-            &json!({"schemaVersion":"1.0.0","runbookId":id,"projectId":id,"updatedAt":now(),"domainDigest":null,"contentDigest":null,"stage":"intake","gates":[],"stages":[{"name":"intake","status":"in_progress","owner":"native-copilot","dependencies":[],"evidencePaths":["canonical/generation-request.json"]}],"artifacts":[],"blockers":[],"nextAction":"Capture requested sources, author and validate canonical content with actual Copilot ACP, then produce an unpromoted native review package."}),
+            &json!({"schemaVersion":"1.0.0","runbookId":id,"projectId":id,"updatedAt":now(),"domainDigest":null,"contentDigest":null,"stage":"intake","gates":[],"stages":[{"name":"intake","status":"in_progress","owner":"native-copilot","dependencies":[],"evidencePaths":["canonical/generation-request.json"]}],"artifacts":[],"blockers":[],"nextAction":"Capture requested sources, author and validate canonical content with actual Copilot ACP, then run an unpromoted native plugin review package."}),
         )?;
         let busy_chat = self.state.lock().unwrap().busy;
         let started = if busy_chat {
@@ -234,7 +234,7 @@ impl NativeSession {
         {
             let mut s = self.state.lock().unwrap();
             s.aborts.insert(id.clone(), abort.clone());
-            s.generations.insert(id.clone(),json!({"projectId":id,"state":"running","phase":"starting","attempts":1,"startedAt":now(),"sessionId":started["sessionId"],"chatAttached":started["attached"],"chatAttachmentError":started["chatAttachmentError"],"workerPid":pid,"workerCreated":created,"runtime":"native-acp","statusLine":"Independent native source and production worker started; one-hour maximum."}));
+            s.generations.insert(id.clone(),json!({"projectId":id,"state":"running","phase":"starting","attempts":1,"startedAt":now(),"sessionId":started["sessionId"],"chatAttached":started["attached"],"chatAttachmentError":started["chatAttachmentError"],"workerPid":pid,"workerCreated":created,"runtime":"native-acp","statusLine":"Independent native source and plugin worker started; one-hour maximum."}));
             Self::persist(root, &s)?;
         }
         self.generation_event(root, &id, json!({"state":"running","phase":"starting"}))?;
@@ -266,7 +266,7 @@ impl NativeSession {
                                 )
                             })?;
                             return Err(format!(
-                                "Native author/production worker failed: {detail}"
+                                "Native author/plugin worker failed: {detail}"
                             ));
                         }
                         break;
@@ -470,7 +470,7 @@ impl NativeSession {
 }
 fn completion(id: &str, manifest: &Value) -> Value {
     let prefix = format!(
-        "projects/{id}/qc/native-production/{}",
+        "projects/{id}/qc/native-plugin/{}",
         &manifest["runId"].as_str().unwrap()[..20]
     );
     let outputs=[("html","index.html"),("adaptiveDeck","deck.json"),("pptx","presentation.pptx"),("docx","document.docx"),("pdf","document.pdf"),("png","poster.png"),("jpeg","poster.jpg"),("mp4","movie.mp4")].iter().map(|(format,path)|json!({"format":format,"path":format!("{prefix}/{path}"),"engine":"native"})).collect::<Vec<_>>();
@@ -699,7 +699,7 @@ fn safe(root: &Path, relative: &str, must_exist: bool) -> Result<PathBuf, String
 }
 fn worker(root: &Path) -> Result<PathBuf, String> {
     let mut paths = vec![];
-    if let Some(path) = std::env::var_os("A2SWE_NATIVE_PRODUCTION_WORKER") {
+    if let Some(path) = std::env::var_os("A2SWE_PLUGIN_WORKER") {
         let p = PathBuf::from(path);
         if !p.is_absolute() {
             return Err("Native worker override must be absolute".into());
@@ -708,15 +708,15 @@ fn worker(root: &Path) -> Result<PathBuf, String> {
     }
     if let Ok(exe) = std::env::current_exe() {
         if let Some(p) = exe.parent() {
-            paths.push(p.join("A2swe.Production.exe"));
-            paths.push(p.join("native-production/A2swe.Production.exe"));
+            paths.push(p.join("A2swe.Plugin.exe"));
+            paths.push(p.join("native-plugin/A2swe.Plugin.exe"));
         }
     }
-    paths.push(root.join("apps/native/A2swe.Production/bin/Release/net10.0-windows/win-x64/publish/A2swe.Production.exe"));
+    paths.push(root.join("apps/native/A2swe.Plugin/bin/Release/net11.0-windows/win-x64/publish/A2swe.Plugin.exe"));
     paths
         .into_iter()
         .find(|p| p.is_file())
-        .ok_or("Native Windows production worker unavailable".into())
+        .ok_or("Native Windows plugin host unavailable".into())
 }
 async fn rpc(
     agent: &Arc<AgentProcess>,
@@ -773,14 +773,14 @@ fn verify_completion(project: &Path, id: &str, result: &Value) -> Result<(), Str
             .bytes()
             .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
         || result["projectId"] != id
-        || result["engine"] != "a2swe-native-windows-1"
+        || result["engine"] != "a2swe-plugin-windows-1"
         || result["promoted"] != false
     {
         return Err("Native final manifest identity mismatch".into());
     }
     let dir = safe(
         project,
-        &format!("qc/native-production/{}", &run[..20]),
+        &format!("qc/native-plugin/{}", &run[..20]),
         true,
     )?;
     let files = result["files"]
@@ -930,7 +930,7 @@ fn discover_worker(root: &Path, id: &str) -> Option<(u32, u64)> {
             "System32/WindowsPowerShell/v1.0/powershell.exe",
             "powershell.exe",
         );
-        let script = r#"$r=$env:A2SWE_DISCOVER_ROOT.Replace('\','/'); $p=[regex]::Escape($env:A2SWE_DISCOVER_PROJECT); @(Get-CimInstance Win32_Process -Filter "Name='A2swe.Production.exe'" | Where-Object { $c=$_.CommandLine.Replace('\','/'); $c -match ('--project\s+"?'+$p+'"?(?:\s|$)') -and $c -match ('--workspace\s+"?'+[regex]::Escape($r)+'"?(?:\s|$)') } | Select-Object ProcessId,ExecutablePath) | ConvertTo-Json -Compress"#;
+        let script = r#"$r=$env:A2SWE_DISCOVER_ROOT.Replace('\','/'); $p=[regex]::Escape($env:A2SWE_DISCOVER_PROJECT); @(Get-CimInstance Win32_Process -Filter "Name='A2swe.Plugin.exe'" | Where-Object { $c=$_.CommandLine.Replace('\','/'); $c -match ('--project\s+"?'+$p+'"?(?:\s|$)') -and $c -match ('--workspace\s+"?'+[regex]::Escape($r)+'"?(?:\s|$)') } | Select-Object ProcessId,ExecutablePath) | ConvertTo-Json -Compress"#;
         let mut command = std::process::Command::new(exe);
         use std::os::windows::process::CommandExt;
         command.creation_flags(0x08000000);

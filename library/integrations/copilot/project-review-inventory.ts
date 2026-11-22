@@ -44,8 +44,8 @@ export async function projectReviewInventory(workspace:string,projectId:string,r
     }
   }
   const labels=await projectRevisionLabels(workspace,projectId);
-  const {readNativeProductionRuns}=await import('./native-production-library.ts');
-  const nativeRuns=await readNativeProductionRuns(workspace,projectId);
+  const {readNativePluginRuns}=await import('./native-plugin-library.ts');
+  const nativeRuns=await readNativePluginRuns(workspace,projectId);
   for(const run of nativeRuns)for(const file of run.files)add(file.relative,{origin:'native',title:`${run.title} — Native ${file.relative.endsWith('movie.mp4')?'movie':path.posix.basename(file.relative)}`,tags:['Native production','Review',run.current?'Current canonical':'Archived canonical'],captions:run.captions});
   for(const [relative,label]of labels)add(relative,{origin:'revision',title:label.title,tags:label.tags});
   const release=await json<{outputs?:Array<{path?:string;format?:string}>}>('release/parity-manifest.json');

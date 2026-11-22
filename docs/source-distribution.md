@@ -7,7 +7,7 @@ generated movies, dependency caches and local logs are excluded. See
 `SOURCE_MANIFEST.json` for the file inventory and SHA-256 hashes.
 
 The Windows installer contains the Rust desktop shell and frontend. Its native
-local protocol and the `net10.0` client in `A2swe.Agent.Client` require no installed
+local protocol and the `net11.0` plugin SDK in `A2swe.Protocol` require no installed
 Node or npm. Source authoring, rendering and the compatibility TypeScript bridge
 have separate toolchain requirements. Node/npm packages, the Python environment,
 trained model files, FFmpeg and browser runtimes are not embedded in this source
@@ -31,7 +31,7 @@ or newer. Keep the extracted source after installing the desktop app.
 | FFmpeg and ffprobe | Encoding, mixing, probing and media QC. Toolbox installs them when missing. |
 | Chromium/headless shell | Remotion rendering. Provision the browser explicitly or allow the declared render tooling to fetch its browser on first use. |
 | Rust/MSVC/Windows SDK/WebView2 | Native source builds and packaging. Toolbox checks these dependencies. Signing uses your existing certificate, supplied separately. |
-| .NET 10 SDK/runtime | Build/package the native protocol client or compile a consumer; a framework-dependent .NET consumer needs its runtime. No Node/npm dependency for the native client transport. |
+| .NET 11 SDK/runtime | Build/package the complete native plugin graph or compile a consumer. Framework-dependent .NET consumers need the runtime; no Node/npm dependency is used by ACP, Activity, codecs, pipeline, runtime or plugin adapters. |
 | Word and PowerPoint | Required for native Office proof/preview gates when requested. Core file generation itself authors editable DOCX/PPTX without these applications. |
 
 The checked normalized ONNX export is 325,508,191 bytes (about 310 MiB), with
@@ -117,12 +117,13 @@ The bridge doctor separately reports connection/authentication readiness.
 ## Native SDK and package parity
 
 `pwsh -File scripts/toolbox.ps1 -Step Package` creates EXE/MSIX companions and
-`A2swe.Agent.Client.<version>.nupkg`. `-Step NuGet` packages an already built
+`A2swe.Plugin.<version>.nupkg`. `-Step NuGet` packages an already built
 desktop without installing, launching or stopping an application. The package
-contains the actual client DLL/XML, the exact release desktop and self-contained
-native production worker bytes, schemas,
+contains the actual Protocol, Runtime, Pipeline, Codecs and plugin adapter assemblies,
+the exact release desktop and self-contained
+native plugin worker bytes, schemas,
 MSBuild asset properties and an integrity manifest. It never publishes to a feed.
-Packaging requires the .NET 10 SDK and the versions of the framework, client and
+Packaging requires the .NET 11 SDK and the versions of the framework, plugin SDK and
 desktop must agree.
 
 `-Step NativeBuild` authors the same React frontend with the standalone verified
@@ -138,13 +139,13 @@ override; the base development configuration does not reference absent workers.
 MSIX and NuGet place the same worker inventory beside the desktop executable.
 
 ```powershell
-dotnet add package A2swe.Agent.Client --version 0.5.0 --source D:\A2sweFeed
-pwsh -File scripts/test-native-nuget.ps1 `
-  -Package D:\A2sweFeed\A2swe.Agent.Client.0.5.0.nupkg -OutDirectory .\work\consumer
+dotnet add package A2swe.Plugin --version 0.5.2 --source D:\A2sweFeed
+pwsh -File scripts/test-plugin-nuget.ps1 `
+  -Package D:\A2sweFeed\A2swe.Plugin.0.5.2.nupkg -OutDirectory .\work\consumer
 ```
 
 The consumer check uses a fresh local-only feed/cache, compiles and loads the real
-client and verifies restored desktop/contracts bytes. An explicit
+protocol SDK and verifies restored desktop/contracts bytes. An explicit
 `-StartDedicatedHost -Workspace <path> -MaskNode` additionally starts only its
 packaged headless native endpoint, calls read-only project/tool methods and stops
 that owned process. The private connection descriptor/token is never printed.
@@ -152,7 +153,7 @@ See `scripts/packaging/NUGET-README.md` for the client API and manifest contract
 
 Native Windows production outputs use the same Library flipcards and project
 video selector in Studio/Media. The native adapter inventories only completed
-`qc/native-production/<run-id>/manifest.json` packages whose project identity,
+`qc/native-plugin/<run-id>/manifest.json` packages whose project identity,
 canonical snapshots, required eight files, measured captions and receipts match
 their hashes. Page previews are exact receipt-bound images. HTTP grants name one
 verified file, support bounded ranges and expire; workspace relocation revokes

@@ -42,7 +42,7 @@ Steps (run in this order when -Step All, the default):
            publishes the native .NET worker and uses latest stable official cargo-tauri
            to create NSIS, MSIX and NuGet without Node/npm or cached dist.
            Does not install, launch or stop apps.
-  Package  Packs a native MSIX plus the A2swe.Agent.Client and A2swe.Desktop
+  Package  Packs a native MSIX plus the A2swe.Plugin SDK and A2swe.Desktop
            NuGet packages from the current release binary. The installers and
            packages are signed alongside the NSIS and MSI installers when
            -CertificateThumbprint
@@ -212,9 +212,9 @@ $script:CacheRoot     = $null
 $script:Artifacts     = [ordered]@{}
 $script:LaunchedPid   = $null
 $script:GateToolsReady = $false
-$script:NativePayloadDirectory = $null
-$script:NativePayloadConfig = $null
-$script:NativePayloadManifest = $null
+$script:PluginPayloadDirectory = $null
+$script:PluginPayloadConfig = $null
+$script:PluginPayloadManifest = $null
 
 class ToolboxError : System.Exception {
     [int]$Code
@@ -407,8 +407,12 @@ function Invoke-FrameworkUpgrade {
     Write-Log 'STEP' '== Latest framework dependencies =='
     $latest = Install-Dotnet
     $framework = 'net' + ([version]$latest).Major + '.0'
-    foreach ($name in 'A2swe.Agent.Client', 'A2swe.Production') {
-        $file = Join-Path $RepoRoot "apps\native\$name\$name.csproj"
+    foreach ($name in 'A2swe.Protocol', 'A2swe.Runtime', 'A2swe.Pipeline', 'A2swe.Codecs',
+        'A2swe.Plugin.Copilot', 'A2swe.Plugin.Desktop', 'A2swe.Plugin.GenAudio',
+        'A2swe.Plugin.WinForms', 'A2swe.Plugin.WinGpu', 'A2swe.Plugin.Yumlog', 'A2swe.Plugin') {
+        $file = Get-ChildItem -LiteralPath (Join-Path $RepoRoot "apps\native\$name") -File -Filter "$name.*proj" -ErrorAction Stop |
+            Select-Object -First 1 -ExpandProperty FullName
+        if (-not $file) { Fail "Native project file is missing for $name." 4 }
         $source = [IO.File]::ReadAllText($file)
         $pattern = '<TargetFramework>net\d+\.0(?<platform>-windows)?</TargetFramework>'
         if ([regex]::Matches($source, $pattern).Count -ne 1) { Fail "Unsupported target-framework declaration: $file" 2 }
@@ -1213,9 +1217,18 @@ function Get-VersionSources {
         @{ File = 'apps\desktop\src-tauri\Cargo.toml'; Pattern = '(name = "a2swe-desktop"\r?\nversion = ")' + $v + '"'; Count = 1 },
         @{ File = 'apps\desktop\src-tauri\Cargo.lock'; Pattern = '(name = "a2swe-desktop"\r?\nversion = ")' + $v + '"'; Count = 1 },
         @{ File = 'apps\desktop\src-tauri\tauri.conf.json'; Pattern = '("productName": "a2swe",\s*\r?\n\s*"version": ")' + $v + '"'; Count = 1 },
-        @{ File = 'apps\native\A2swe.Agent.Client\A2swe.Agent.Client.csproj'; Pattern = '(<Version>)' + $v + '</Version>'; Count = 1 },
-        @{ File = 'apps\native\A2swe.Production\A2swe.Production.csproj'; Pattern = '(<Version>)' + $v + '</Version>'; Count = 1 },
-        @{ File = 'library\plugins\a2swe\plugin.json'; Pattern = '^(\{\s*\r?\n\s*"name": "[^"]+",\s*\r?\n\s*"version": ")' + $v + '"'; Count = 1 },
+        @{ File = 'apps\native\A2swe.Protocol\A2swe.Protocol.csproj'; Pattern = '(<Version>)' + $v + '</Version>'; Count = 1 },
+        @{ File = 'apps\native\A2swe.Runtime\A2swe.Runtime.csproj'; Pattern = '(<Version>)' + $v + '</Version>'; Count = 1 },
+        @{ File = 'apps\native\A2swe.Pipeline\A2swe.Pipeline.csproj'; Pattern = '(<Version>)' + $v + '</Version>'; Count = 1 },
+        @{ File = 'apps\native\A2swe.Codecs\A2swe.Codecs.csproj'; Pattern = '(<Version>)' + $v + '</Version>'; Count = 1 },
+        @{ File = 'apps\native\A2swe.Plugin.Copilot\A2swe.Plugin.Copilot.csproj'; Pattern = '(<Version>)' + $v + '</Version>'; Count = 1 },
+        @{ File = 'apps\native\A2swe.Plugin.Desktop\A2swe.Plugin.Desktop.csproj'; Pattern = '(<Version>)' + $v + '</Version>'; Count = 1 },
+        @{ File = 'apps\native\A2swe.Plugin.GenAudio\A2swe.Plugin.GenAudio.csproj'; Pattern = '(<Version>)' + $v + '</Version>'; Count = 1 },
+        @{ File = 'apps\native\A2swe.Plugin.WinForms\A2swe.Plugin.WinForms.csproj'; Pattern = '(<Version>)' + $v + '</Version>'; Count = 1 },
+        @{ File = 'apps\native\A2swe.Plugin.WinGpu\A2swe.Plugin.WinGpu.csproj'; Pattern = '(<Version>)' + $v + '</Version>'; Count = 1 },
+        @{ File = 'apps\native\A2swe.Plugin.Yumlog\A2swe.Plugin.Yumlog.fsproj'; Pattern = '(<Version>)' + $v + '</Version>'; Count = 1 },
+        @{ File = 'apps\native\A2swe.Plugin\A2swe.Plugin.csproj'; Pattern = '(<Version>)' + $v + '</Version>'; Count = 1 },
+        @{ File = 'library\plugins\a2swe\plugin.json'; Pattern = '("productVersion": ")' + $v + '"'; Count = 1 },
         @{ File = 'library\integrations\copilot\mcp-server.ts'; Pattern = "(name: 'a2swe-core', version: ')" + $v + "'"; Count = 1 }
     )
 }
@@ -1240,7 +1253,7 @@ function Invoke-Uprev {
     foreach ($group in (Get-VersionSources | Group-Object { $_.File })) {
         $path = Join-Path $RepoRoot $group.Name
         $text = [IO.File]::ReadAllText($path)
-        foreach ($s in $group.Group) { $text = [regex]::Replace($text, $s.Pattern, ('${1}' + $next + $(if ($s.File -like '*.ts') { "'" } elseif ($s.File -like '*.csproj') { '</Version>' } else { '"' })), 'Multiline') }
+        foreach ($s in $group.Group) { $text = [regex]::Replace($text, $s.Pattern, ('${1}' + $next + $(if ($s.File -like '*.ts') { "'" } elseif ($s.File -match '\.[cf]sproj$') { '</Version>' } else { '"' })), 'Multiline') }
         [IO.File]::WriteAllText($path, $text, $utf8)
         Write-Log 'OK' "Updated $($group.Name)"
     }
@@ -1304,23 +1317,23 @@ function Get-ReleaseExe {
     foreach ($n in $names) { $p = Join-Path $script:ReleaseDir $n; if (Test-Path $p) { return (Get-Item $p) } }
     Fail "Release binary not found in $script:ReleaseDir" 4
 }
-function Initialize-NativePayload {
-    if ($script:NativePayloadDirectory) { return }
+function Initialize-PluginPayload {
+    if ($script:PluginPayloadDirectory) { return }
     $configuration = Join-Path $script:BundleDir 'native-configuration'
     $shell = (Get-Process -Id $PID).Path
-    Invoke-Logged $shell @('-NoProfile', '-File', (Join-Path $RepoRoot 'scripts\prepare-native-payload.ps1'), '-RepoRoot', $RepoRoot, '-OutDirectory', $configuration) -FailCode 4 | Out-Null
-    [xml]$project = Get-Content -LiteralPath (Join-Path $RepoRoot 'apps\native\A2swe.Production\A2swe.Production.csproj') -Raw
-    $script:NativePayloadDirectory = Join-Path $RepoRoot "apps\native\A2swe.Production\bin\Release\$($project.Project.PropertyGroup.TargetFramework)\$($project.Project.PropertyGroup.RuntimeIdentifier)\publish"
-    $script:NativePayloadConfig = Join-Path $configuration 'tauri-native-resources.json'
-    $script:NativePayloadManifest = Join-Path $configuration 'native-payload.json'
-    foreach ($file in (Get-Content -LiteralPath $script:NativePayloadManifest -Raw | ConvertFrom-Json).files) {
-        $source = Join-Path $script:NativePayloadDirectory $file.name
+    Invoke-Logged $shell @('-NoProfile', '-File', (Join-Path $RepoRoot 'scripts\prepare-plugin-payload.ps1'), '-RepoRoot', $RepoRoot, '-OutDirectory', $configuration) -FailCode 4 | Out-Null
+    [xml]$project = Get-Content -LiteralPath (Join-Path $RepoRoot 'apps\native\A2swe.Plugin\A2swe.Plugin.csproj') -Raw
+    $script:PluginPayloadDirectory = Join-Path $RepoRoot "apps\native\A2swe.Plugin\bin\Release\$($project.Project.PropertyGroup.TargetFramework)\$($project.Project.PropertyGroup.RuntimeIdentifier)\publish"
+    $script:PluginPayloadConfig = Join-Path $configuration 'tauri-native-resources.json'
+    $script:PluginPayloadManifest = Join-Path $configuration 'plugin-payload.json'
+    foreach ($file in (Get-Content -LiteralPath $script:PluginPayloadManifest -Raw | ConvertFrom-Json).files) {
+        $source = Join-Path $script:PluginPayloadDirectory $file.name
         if ((Get-Sha256 $source).ToLowerInvariant() -ne $file.sha256) { Fail 'Native payload changed after publish.' 4 }
         Copy-Item -LiteralPath $source -Destination (Join-Path $script:ReleaseDir $file.name) -Force
     }
 }
 function Invoke-MsixPack([string]$Ver) {
-    Initialize-NativePayload
+    Initialize-PluginPayload
     $makeappx = Get-SdkTool 'makeappx.exe'
     if (-not $makeappx) { Fail 'makeappx.exe not found (Windows SDK).' 2 }
     $exe = Get-ReleaseExe
@@ -1328,8 +1341,8 @@ function Invoke-MsixPack([string]$Ver) {
     Remove-IfExists $script:MsixDir
     New-Item -ItemType Directory -Force -Path $layout | Out-Null
     Copy-Item -LiteralPath $exe.FullName -Destination (Join-Path $layout $exe.Name)
-    foreach ($file in (Get-Content -LiteralPath $script:NativePayloadManifest -Raw | ConvertFrom-Json).files) {
-        Copy-Item -LiteralPath (Join-Path $script:NativePayloadDirectory $file.name) -Destination (Join-Path $layout $file.name)
+    foreach ($file in (Get-Content -LiteralPath $script:PluginPayloadManifest -Raw | ConvertFrom-Json).files) {
+        Copy-Item -LiteralPath (Join-Path $script:PluginPayloadDirectory $file.name) -Destination (Join-Path $layout $file.name)
     }
     New-MsixLogos $exe.FullName (Join-Path $layout 'Assets')
     $publisher = $script:MsixPublisher
@@ -1381,9 +1394,9 @@ function Invoke-MsixPack([string]$Ver) {
     Add-Artifact 'msix' $out
 }
 function Invoke-NuGetPackage {
-    Write-Log 'STEP' '== Native NuGet client package =='
-    if (-not (Get-Tool @('dotnet.exe'))) { Fail '.NET 10 SDK is required to package A2swe.Agent.Client.' 2 }
-    Initialize-NativePayload
+    Write-Log 'STEP' '== A2swe.Plugin NuGet SDK package =='
+    if (-not (Get-Tool @('dotnet.exe'))) { Fail '.NET 11 SDK is required to package A2swe.Plugin.' 2 }
+    Initialize-PluginPayload
     $exe = Get-ReleaseExe
     $out = Join-Path $script:BundleDir 'nuget'
     New-Item -ItemType Directory -Force -Path $out | Out-Null
@@ -1394,12 +1407,12 @@ function Invoke-NuGetPackage {
     $companionPath = Join-Path $out 'companion-artifacts.json'
     [IO.File]::WriteAllText($companionPath, (ConvertTo-Json -InputObject $companions -Depth 5), [Text.UTF8Encoding]::new($false))
     $shell = (Get-Process -Id $PID).Path
-    Invoke-Logged $shell @('-NoProfile', '-File', (Join-Path $RepoRoot 'scripts\package-native-nuget.ps1'),
+    Invoke-Logged $shell @('-NoProfile', '-File', (Join-Path $RepoRoot 'scripts\package-plugin-nuget.ps1'),
         '-RepoRoot', $RepoRoot, '-DesktopExe', $exe.FullName, '-OutDirectory', $out, '-CompanionManifest', $companionPath,
-        '-NativePayloadDirectory', $script:NativePayloadDirectory) -FailCode 4 | Out-Null
+        '-PluginPayloadDirectory', $script:PluginPayloadDirectory) -FailCode 4 | Out-Null
     $version = Get-RepoVersion
-    Add-Artifact 'nuget' (Join-Path $out "A2swe.Agent.Client.$version.nupkg")
-    Add-Artifact 'nuget-manifest' (Join-Path $out "A2swe.Agent.Client.$version.release-manifest.json")
+    Add-Artifact 'nuget' (Join-Path $out "A2swe.Plugin.$version.nupkg")
+    Add-Artifact 'nuget-manifest' (Join-Path $out "A2swe.Plugin.$version.release-manifest.json")
 }
 function Invoke-NugetPack([string]$Ver) {
     # A tools-only NuGet package (nuget install / Chocolatey style) carrying the
@@ -1407,9 +1420,9 @@ function Invoke-NugetPack([string]$Ver) {
     $exe = Get-ReleaseExe
     $id = 'A2swe.Desktop'
     $dir = Join-Path $script:BundleDir 'nuget'
-    Remove-IfExists $dir
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
     $out = Join-Path $dir "$id.$Ver.nupkg"
+    if (Test-Path -LiteralPath $out) { Remove-Item -LiteralPath $out -Force }
     $esc = { param($s) [Security.SecurityElement]::Escape([string]$s) }
     $nuspec = @"
 <?xml version="1.0" encoding="utf-8"?>
@@ -1489,12 +1502,12 @@ function Invoke-Build {
     Install-FrameworkPackages 4
     Invoke-Logged $npm @('--prefix', 'apps/desktop', 'ci') -FailCode 4 | Out-Null
     Remove-IfExists $script:BundleDir
-    $script:NativePayloadDirectory = $null
-    $script:NativePayloadConfig = $null
-    $script:NativePayloadManifest = $null
-    Initialize-NativePayload
+    $script:PluginPayloadDirectory = $null
+    $script:PluginPayloadConfig = $null
+    $script:PluginPayloadManifest = $null
+    Initialize-PluginPayload
     $env:CARGO_TERM_COLOR = 'never'
-    Invoke-Logged $npm @('run', 'tauri', '--', 'build', '--ci', '--config', $script:NativePayloadConfig, '--bundles', 'nsis,msi', '--', '--locked') -WorkingDirectory $script:DesktopDir -FailCode 4 | Out-Null
+    Invoke-Logged $npm @('run', 'tauri', '--', 'build', '--ci', '--config', $script:PluginPayloadConfig, '--bundles', 'nsis,msi', '--', '--locked') -WorkingDirectory $script:DesktopDir -FailCode 4 | Out-Null
     Invoke-Package
 }
 function Invoke-NativeBuild {
@@ -1507,11 +1520,11 @@ function Invoke-NativeBuild {
     Invoke-Logged $shell @('-NoProfile', '-File', (Join-Path $RepoRoot 'scripts\build-native-webview.ps1'), '-RepoRoot', $RepoRoot) -FailCode 4 | Out-Null
     if (-not (Test-Path -LiteralPath (Join-Path $script:DesktopDir 'dist/index.html'))) { Fail 'Native frontend authoring did not produce the application entrypoint.' 4 }
     Ensure-CargoTauri
-    Initialize-NativePayload
-    $override = Get-Content -LiteralPath $script:NativePayloadConfig -Raw | ConvertFrom-Json -AsHashtable
+    Initialize-PluginPayload
+    $override = Get-Content -LiteralPath $script:PluginPayloadConfig -Raw | ConvertFrom-Json -AsHashtable
     $override['build'] = @{ beforeBuildCommand = $null }
-    [IO.File]::WriteAllText($script:NativePayloadConfig, ($override | ConvertTo-Json -Depth 8), [Text.UTF8Encoding]::new($false))
-    Invoke-Logged 'cargo' @('tauri', 'build', '--ci', '--config', $script:NativePayloadConfig, '--bundles', 'nsis', '--', '--locked') -WorkingDirectory $script:DesktopDir -FailCode 4 | Out-Null
+    [IO.File]::WriteAllText($script:PluginPayloadConfig, ($override | ConvertTo-Json -Depth 8), [Text.UTF8Encoding]::new($false))
+    Invoke-Logged 'cargo' @('tauri', 'build', '--ci', '--config', $script:PluginPayloadConfig, '--bundles', 'nsis', '--', '--locked') -WorkingDirectory $script:DesktopDir -FailCode 4 | Out-Null
     Invoke-Package
     Write-Log 'INFO' 'NativeBuild created the same application UI, native EXE, NSIS, MSIX and SDK package without Node/npm.'
 }
@@ -1779,7 +1792,7 @@ function Invoke-Toolbox {
         } else { $Step }
         if ($SkipClean) { $steps = @($steps | Where-Object { $_ -ne 'Clean' }) }
         if ($NoUprev) { $steps = @($steps | Where-Object { $_ -ne 'Uprev' }) }
-        if ($steps | Where-Object { $_ -in 'Deps', 'HostUpgrade', 'FrameworkUpgrade', 'AgentSync', 'RenderDeps', 'Gate', 'Build', 'NativeBuild' }) {
+        if ($steps | Where-Object { $_ -in 'Deps', 'HostUpgrade', 'FrameworkUpgrade', 'AgentSync', 'RenderDeps' }) {
             $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
             $toolsMutex = [Threading.Mutex]::new($false, "Global\a2swe-user-tools-$sid")
             try { $ownsToolsMutex = $toolsMutex.WaitOne(0) }

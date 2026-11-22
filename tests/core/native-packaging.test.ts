@@ -42,7 +42,7 @@ test(
       $RepoRoot=$env:A2SWE_PACKAGING_FIXTURE
       $script:TestScriptRoot=Join-Path $env:A2SWE_PACKAGING_SOURCE 'scripts'
       $script:DesktopDir=Join-Path $RepoRoot 'apps/desktop'
-      $script:NativePayloadConfig=Join-Path $RepoRoot 'generated-tauri.json'
+      $script:PluginPayloadConfig=Join-Path $RepoRoot 'generated-tauri.json'
       $script:calls=[Collections.Generic.List[object]]::new()
       $errors=$null
       $ast=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path $env:A2SWE_PACKAGING_SOURCE 'scripts/toolbox.ps1'),[ref]$null,[ref]$errors)
@@ -56,8 +56,8 @@ test(
       function Get-RepoVersion {return '0.5.0'}
       function Get-VersionReport {return [pscustomobject]@{Version='0.5.0'}}
       function Ensure-CargoTauri {$script:calls.Add(@{stage='pinned-cargo-cli'})}
-      function Initialize-NativePayload {
-        [IO.File]::WriteAllText($script:NativePayloadConfig,'{"bundle":{"resources":{"worker.exe":"./worker.exe"}}}')
+      function Initialize-PluginPayload {
+        [IO.File]::WriteAllText($script:PluginPayloadConfig,'{"bundle":{"resources":{"worker.exe":"./worker.exe"}}}')
       }
       function Invoke-Logged {
         param([string]$FilePath,[string[]]$Arguments,[string]$WorkingDirectory,[int]$FailCode)
@@ -69,7 +69,7 @@ test(
       }
       function Invoke-Package {$script:calls.Add(@{stage='normal-package'})}
       Invoke-NativeBuild
-      @{calls=@($script:calls.ToArray());config=(Get-Content -LiteralPath $script:NativePayloadConfig -Raw|ConvertFrom-Json)}|ConvertTo-Json -Depth 8 -Compress
+      @{calls=@($script:calls.ToArray());config=(Get-Content -LiteralPath $script:PluginPayloadConfig -Raw|ConvertFrom-Json)}|ConvertTo-Json -Depth 8 -Compress
     `,
         ],
         {
@@ -113,7 +113,7 @@ test(
 );
 
 test(
-  "toolbox uprev keeps native SDK and production worker aligned without touching the source checkout",
+  "toolbox uprev keeps the native plugin SDK and worker aligned without touching the source checkout",
   { skip: !available },
   async () => {
     const temporary = await mkdtemp(
@@ -151,8 +151,8 @@ test(
       $next=Get-NextVersion $current[0]
       Invoke-Uprev
       $after=@(Get-VersionReport)
-      [xml]$client=Get-Content -LiteralPath (Join-Path $RepoRoot 'apps/native/A2swe.Agent.Client/A2swe.Agent.Client.csproj') -Raw
-      [xml]$worker=Get-Content -LiteralPath (Join-Path $RepoRoot 'apps/native/A2swe.Production/A2swe.Production.csproj') -Raw
+      [xml]$client=Get-Content -LiteralPath (Join-Path $RepoRoot 'apps/native/A2swe.Protocol/A2swe.Protocol.csproj') -Raw
+      [xml]$worker=Get-Content -LiteralPath (Join-Path $RepoRoot 'apps/native/A2swe.Plugin/A2swe.Plugin.csproj') -Raw
       [ordered]@{expected=$next;versions=@($after.Version|Sort-Object -Unique);client=[string]$client.Project.PropertyGroup.Version;worker=[string]$worker.Project.PropertyGroup.Version}|ConvertTo-Json -Compress
     `,
         ],

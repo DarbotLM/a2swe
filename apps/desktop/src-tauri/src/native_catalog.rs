@@ -12,7 +12,7 @@ pub fn catalog() -> Value {
             ("native.project.verify","Verify canonical digest bindings and local asset bytes."),
             ("native.project.review","Inspect deliverables available for the selected project."),
             ("native.project.export","Export a verified project review to Markdown, HTML and JSON."),
-            ("native.project.produce","Build all eight presentation formats from the project's canonical inputs with the Windows production worker."),
+            ("native.plugin.produce","Build all eight presentation formats from the project's canonical inputs with the A2swe Windows plugin host."),
             ("native.asset.digest","Hash a project-relative file and optionally compare it to an expected SHA-256.")
         ]{
             let mut schema=json!({"type":"object","additionalProperties":false,"properties":{},"required":[]});

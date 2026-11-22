@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "a2swe:///schemas/plugin-1.0.schema.json",
+  "title": "a2swe Agent Plugin 1.0",
+  "description": "Native Agent Plugin manifest combining Agent Plugins, ACP, Activity protocol, and the Yumlog Studio card container.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "type", "version", "id", "title", "description", "protocols", "capabilities", "components", "studioCard", "runtime"],
+  "properties": {
+    "$schema": { "const": "a2swe:///schemas/plugin-1.0.schema.json" },
+    "type": { "const": "A2swePlugin" },
+    "version": { "const": "1.0" },
+    "productVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "id": { "type": "string", "pattern": "^a2swe\\.plugin(\\.[a-z0-9-]+)?$" },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "protocols": {
+      "type": "array", "minItems": 4, "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["name", "version", "status"],
+        "properties": {
+          "name": { "enum": ["agent-plugins", "agent-client-protocol", "activity-protocol", "yumlog-studio-card"] },
+          "version": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["supported", "mapped"] }
+        }
+      },
+      "allOf": [
+        { "contains": { "properties": { "name": { "const": "agent-plugins" } }, "required": ["name"] } },
+        { "contains": { "properties": { "name": { "const": "agent-client-protocol" } }, "required": ["name"] } },
+        { "contains": { "properties": { "name": { "const": "activity-protocol" } }, "required": ["name"] } },
+        { "contains": { "properties": { "name": { "const": "yumlog-studio-card" } }, "required": ["name"] } }
+      ]
+    },
+    "capabilities": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "title", "inputs", "outputs", "actions"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^a2swe\\.plugin(\\.[a-z0-9-]+)?$" },
+          "title": { "type": "string", "minLength": 1 },
+          "inputs": { "$ref": "#/$defs/names" },
+          "outputs": { "$ref": "#/$defs/names" },
+          "actions": { "$ref": "#/$defs/names" }
+        }
+      }
+    },
+    "components": {
+      "type": "array", "minItems": 10, "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "assembly", "targetFramework", "kind"],
+        "properties": {
+          "id": { "enum": [
+            "a2swe.plugin.desktop", "a2swe.plugin.copilot", "a2swe.plugin.winforms",
+            "a2swe.plugin.wingpu", "a2swe.plugin.genaudio", "a2swe.plugin.yumlog",
+            "a2swe.protocol", "a2swe.pipeline", "a2swe.runtime", "a2swe.codecs"
+          ] },
+          "assembly": { "type": "string", "pattern": "^A2swe\\.[A-Za-z.]+\\.dll$" },
+          "targetFramework": { "enum": ["net11.0", "net11.0-windows"] },
+          "kind": { "enum": ["adapter", "capability", "protocol", "pipeline", "runtime", "codec"] }
+        }
+      }
+    },
+    "studioCard": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "type", "version", "size", "sizes", "front", "back", "faces", "tabs", "refresh", "actions"],
+      "properties": {
+        "schema": { "const": "a2swe:///schemas/plugin-1.0.schema.json" },
+        "type": { "const": "A2swePluginCard" },
+        "version": { "const": "1.0" },
+        "size": { "enum": ["compact", "studio", "wide"] },
+        "sizes": { "const": ["compact", "studio", "wide"] },
+        "front": {
+          "type": "object", "additionalProperties": false, "required": ["title"],
+          "properties": { "title": { "type": "string", "minLength": 1 }, "detail": { "type": "string" } }
+        },
+        "back": {
+          "type": "object", "additionalProperties": false, "required": ["title", "schema"],
+          "properties": {
+            "title": { "type": "string", "minLength": 1 },
+            "schema": { "const": "a2swe:///schemas/plugin-1.0.schema.json" }
+          }
+        },
+        "faces": { "const": ["front", "back"] },
+        "tabs": {
+          "type": "array", "minItems": 5, "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["key", "label", "role", "actions"],
+            "properties": {
+              "key": { "type": "string", "minLength": 1 },
+              "label": { "type": "string", "minLength": 1 },
+              "role": { "type": "string", "minLength": 1 },
+              "actions": { "$ref": "#/$defs/names" }
+            }
+          }
+        },
+        "refresh": {
+          "type": "object", "additionalProperties": false, "required": ["method", "intervalMs"],
+          "properties": {
+            "method": { "const": "plugin.status" },
+            "intervalMs": { "type": "integer", "minimum": 1000 }
+          }
+        },
+        "actions": {
+          "type": "array", "uniqueItems": true,
+          "items": { "enum": ["open", "inspect", "download"] },
+          "contains": { "const": "open" }
+        }
+      }
+    },
+    "runtime": {
+      "type": "object", "additionalProperties": false,
+      "required": ["framework", "runtimeIdentifier", "executable"],
+      "properties": {
+        "framework": { "const": ".NET 11" },
+        "runtimeIdentifier": { "enum": ["win-x64", "win-arm64"] },
+        "executable": { "type": "string", "minLength": 1 }
+      }
+    },
+    "name": { "type": "string" },
+    "agents": { "type": "string" },
+    "skills": { "type": "array", "items": { "type": "string" } },
+    "assets": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "names": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }
+  }
+}

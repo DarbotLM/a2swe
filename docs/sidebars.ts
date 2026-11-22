@@ -43,7 +43,7 @@ const sidebars: SidebarsConfig = {
       label: 'SDK',
       items: [
         'sdk/overview',
-        'sdk/native-agent-client',
+        'sdk/native-plugin-sdk',
         'sdk/typescript',
         'sdk/python',
         'sdk/extension-points',

@@ -33,14 +33,12 @@ EXCLUDED_PARTS = {
 EXCLUDED_PREFIXES = (
     'docs/audit/', 'docs/static/library/', 'apps/desktop/src-tauri/gen/',
     'library/assets/knowledge/', 'library/assets/product_knowledgebase/',
-    'apps/native/A2swe.Agent.Client/bin/',
-    'apps/native/A2swe.Production/bin/',
 )
 TEXT_EXTENSIONS = {
     '.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.json', '.yaml', '.yml', '.md',
     '.mdx', '.txt', '.toml', '.lock', '.rs', '.py', '.ps1', '.sh', '.css', '.html',
     '.svg', '.xml', '.cff', '.csv', '.ini', '.cfg', '.example', '.template', '.sql',
-    '.cs', '.csproj', '.props', '.targets', '.nuspec', '.sln', '.slnx', '.resx',
+    '.cs', '.csproj', '.fs', '.fsproj', '.props', '.targets', '.nuspec', '.sln', '.slnx', '.resx',
 }
 ASSET_EXTENSIONS = {'.woff', '.woff2', '.ttf', '.otf', '.ico', '.png', '.jpg', '.jpeg', '.webp'}
 SPECIAL_NAMES = {'.gitignore', '.gitattributes', '.python-version', '.npmrc', 'LICENSE', 'NOTICE', 'COPYING'}

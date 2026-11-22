@@ -22,7 +22,7 @@ const METHODS: [&str; 8] = [
     "native.asset.digest",
     "native.project.review",
     "native.project.export",
-    "native.project.produce",
+    "native.plugin.produce",
 ];
 
 pub fn dispatch(root: &Path, method: &str, params: &Value) -> Option<Result<Value, String>> {
@@ -41,8 +41,8 @@ pub fn dispatch(root: &Path, method: &str, params: &Value) -> Option<Result<Valu
             return Ok(
                 json!({"runtime":"rust", "nodeRequired":false, "workspace":root,
                 "methods":METHODS, "projects":discover(&root)?["projects"],
-                "capabilities":{"discovery":true,"canonicalVerification":true,"sha256":true,"editableReviewExport":true,"inProcessMediaRendering":false,"windowsProduction":cfg!(windows),"productionWorkerRequired":true},
-                "limitations":["Verification is structural and digest-based; it does not replace core schema validation, editorial approval or source freshness review.","Windows production requires its separate worker, provisioned Python 3.15 speech environment and local model files. Native outputs remain unpromoted review packages."]}),
+                "capabilities":{"discovery":true,"canonicalVerification":true,"sha256":true,"editableReviewExport":true,"inProcessMediaRendering":false,"windowsPlugin":cfg!(windows),"pluginHostRequired":true},
+                "limitations":["Verification is structural and digest-based; it does not replace core schema validation, editorial approval or source freshness review.","Windows plugin execution requires the provisioned Python 3.15 gen-audio environment and local model files. Native outputs remain unpromoted review packages."]}),
             );
         }
         let id = string(params, "projectId")?;
@@ -64,7 +64,7 @@ pub fn dispatch(root: &Path, method: &str, params: &Value) -> Option<Result<Valu
             "native.project.verify" => verify(&project, id),
             "native.project.review" => review(&project, id),
             "native.project.export" => export(&project, id),
-            "native.project.produce" => produce(&root, &project, id),
+            "native.plugin.produce" => produce(&root, &project, id),
             _ => unreachable!(),
         }
     })())
@@ -73,12 +73,12 @@ fn produce(workspace: &Path, project: &Path, id: &str) -> Result<Value, String> 
     let verification = verify(project, id)?;
     if verification["ok"] != true {
         return Err(format!(
-            "native_production_input_verification_failed: {}",
+            "native_plugin_input_verification_failed: {}",
             verification["issues"]
         ));
     }
     let mut candidates = Vec::new();
-    if let Some(exe) = std::env::var_os("A2SWE_NATIVE_PRODUCTION_WORKER") {
+    if let Some(exe) = std::env::var_os("A2SWE_PLUGIN_WORKER") {
         let path = PathBuf::from(exe);
         if !path.is_absolute() {
             return Err("native_worker_override_must_be_absolute".into());
@@ -87,12 +87,12 @@ fn produce(workspace: &Path, project: &Path, id: &str) -> Result<Value, String> 
     }
     if let Ok(exe) = std::env::current_exe() {
         if let Some(parent) = exe.parent() {
-            candidates.push(parent.join("A2swe.Production.exe"));
-            candidates.push(parent.join("native-production/A2swe.Production.exe"));
+            candidates.push(parent.join("A2swe.Plugin.exe"));
+            candidates.push(parent.join("native-plugin/A2swe.Plugin.exe"));
         }
     }
-    candidates.push(workspace.join("apps/native/A2swe.Production/bin/Release/net10.0-windows/win-x64/publish/A2swe.Production.exe"));
-    let worker=candidates.into_iter().find(|p|p.is_file()).ok_or("native_production_worker_unavailable: install the Windows production payload or publish apps/native/A2swe.Production")?;
+    candidates.push(workspace.join("apps/native/A2swe.Plugin/bin/Release/net11.0-windows/win-x64/publish/A2swe.Plugin.exe"));
+    let worker=candidates.into_iter().find(|p|p.is_file()).ok_or("native_plugin_worker_unavailable: install the Windows plugin payload or publish apps/native/A2swe.Plugin")?;
     let mut command = std::process::Command::new(&worker);
     command
         .args(["--workspace"])
@@ -128,7 +128,7 @@ fn produce(workspace: &Path, project: &Path, id: &str) -> Result<Value, String> 
             let _ = child.kill();
             let _ = child.wait();
             return Err(
-                "native_production_timeout: retained partial package for inspection".into(),
+                "native_plugin_timeout: retained partial package for inspection".into(),
             );
         }
         std::thread::sleep(std::time::Duration::from_millis(100));
@@ -141,7 +141,7 @@ fn produce(workspace: &Path, project: &Path, id: &str) -> Result<Value, String> 
         .join()
         .map_err(|_| "native_worker_error_thread")?;
     if !status.success() {
-        return Err(format!("native_production_failed: {errors}"));
+        return Err(format!("native_plugin_failed: {errors}"));
     }
     let result: Value = serde_json::from_str(out.trim())
         .map_err(|e| format!("native_invalid_worker_receipt: {e}"))?;
@@ -152,7 +152,7 @@ fn produce(workspace: &Path, project: &Path, id: &str) -> Result<Value, String> 
             .map(|a| a.is_empty())
             .unwrap_or(true)
     {
-        return Err("native_invalid_production_binding".into());
+        return Err("native_invalid_plugin_binding".into());
     }
     Ok(result)
 }

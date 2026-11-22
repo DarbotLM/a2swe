@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>A2swe.Plugin</AssemblyName>
+    <PackageId>A2swe.Plugin</PackageId>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Version>0.6.0</Version>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\A2swe.Codecs\A2swe.Codecs.csproj" />
+    <ProjectReference Include="..\A2swe.Pipeline\A2swe.Pipeline.csproj" />
+    <ProjectReference Include="..\A2swe.Protocol\A2swe.Protocol.csproj" />
+    <ProjectReference Include="..\A2swe.Runtime\A2swe.Runtime.csproj" />
+    <ProjectReference Include="..\A2swe.Plugin.Copilot\A2swe.Plugin.Copilot.csproj" />
+    <ProjectReference Include="..\A2swe.Plugin.Desktop\A2swe.Plugin.Desktop.csproj" />
+    <ProjectReference Include="..\A2swe.Plugin.GenAudio\A2swe.Plugin.GenAudio.csproj" />
+    <ProjectReference Include="..\A2swe.Plugin.WinForms\A2swe.Plugin.WinForms.csproj" />
+    <ProjectReference Include="..\A2swe.Plugin.WinGpu\A2swe.Plugin.WinGpu.csproj" />
+    <ProjectReference Include="..\A2swe.Plugin.Yumlog\A2swe.Plugin.Yumlog.fsproj" />
+  </ItemGroup>
+</Project>

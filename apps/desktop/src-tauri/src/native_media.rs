@@ -1,4 +1,4 @@
-//! Exact, receipt-bound native production inventory and opaque localhost media grants.
+//! Exact, receipt-bound native plugin inventory and opaque localhost media grants.
 //! Compatibility inventory remains owned by the TypeScript bridge when it is available.
 use axum::{
     body::Body,
@@ -233,7 +233,7 @@ impl NativeMedia {
     }
     fn runs(&self, id: &str) -> Result<Vec<Run>, String> {
         let project = self.project(id)?;
-        let directory = project.join("qc/native-production");
+        let directory = project.join("qc/native-plugin");
         let mut runs = Vec::new();
         if !directory.exists() {
             return Ok(runs);
@@ -269,11 +269,11 @@ impl NativeMedia {
         name: &str,
         current: Option<&str>,
     ) -> Result<Run, String> {
-        let prefix = format!("qc/native-production/{name}/");
+        let prefix = format!("qc/native-plugin/{name}/");
         let manifest = read_json(project, &format!("{prefix}manifest.json"))?;
         let run_id = string(&manifest, "runId")?.to_owned();
-        if manifest["schemaVersion"] != "1.0.0"
-            || manifest["engine"] != "a2swe-native-windows-1"
+        if manifest["schemaVersion"] != "2.0.0"
+            || manifest["engine"] != "a2swe-plugin-windows-1"
             || manifest["projectId"] != id
             || !hex(&run_id, 64)
             || !run_id.starts_with(name)
@@ -1506,7 +1506,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "requires an explicitly selected real native production fixture and installed FFmpeg"]
+    #[ignore = "requires an explicitly selected real native plugin fixture and installed FFmpeg"]
     fn actual_native_fixture_http_controls_extraction_and_relocation() {
         use std::io::Write;
         use std::net::TcpStream;

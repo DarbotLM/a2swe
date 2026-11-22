@@ -1056,6 +1056,7 @@ fn run_protocol(args: &[String]) -> Result<(), String> {
     result
 }
 fn main() {
+    remove_legacy_plugin_worker();
     let args = std::env::args().skip(1).collect::<Vec<_>>();
     if args.first().is_some_and(|arg| arg == "--protocol-only") {
         if let Err(error) = run_protocol(&args) {
@@ -1064,6 +1065,24 @@ fn main() {
         }
     } else {
         run();
+    }
+}
+
+fn remove_legacy_plugin_worker() {
+    let Ok(executable) = std::env::current_exe() else {
+        return;
+    };
+    let Some(directory) = executable.parent() else {
+        return;
+    };
+    let legacy = directory.join("A2swe.Production.exe");
+    let Ok(metadata) = fs::metadata(&legacy) else {
+        return;
+    };
+    if metadata.is_file() && !fs::symlink_metadata(&legacy).is_ok_and(|value| value.file_type().is_symlink()) {
+        if let Err(error) = fs::remove_file(&legacy) {
+            eprintln!("Could not remove legacy A2swe.Production.exe: {error}");
+        }
     }
 }
 
