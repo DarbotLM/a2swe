@@ -155,6 +155,24 @@ internal static class PluginVerification
             });
         }
 
+        // Repository projects: every canonical voice resolves in the native path, and no two projects share a narrator.
+        var registry = Program.Read(Program.Scoped(workspace, "library/assets/speech/voice-profiles.json"));
+        var projectRoot = Program.Scoped(workspace, "projects");
+        var projects = Directory.GetDirectories(projectRoot).Where(d => File.Exists(Path.Combine(d, "canonical", "content-ir.json"))).Order().ToArray();
+        var narrators = new Dictionary<string, string>();
+        foreach (var project in projects)
+        {
+            var id = Path.GetFileName(project);
+            Verify("native-voice-" + id, () =>
+            {
+                var voice = A2swe.Pipeline.NativeVoice.Resolve(Program.Read(Path.Combine(project, "canonical", "content-ir.json"))["voice"], registry);
+                if (narrators.TryGetValue(voice.ProfileId, out var other)) throw new InvalidOperationException($"{id} shares voice {voice.ProfileId} with {other}");
+                narrators[voice.ProfileId] = id;
+            });
+        }
+        Verify("native-voice-unnamed-rejected", () => A2swe.Pipeline.NativeVoice.Resolve(new JsonObject { ["narration"] = "x" }, registry), true);
+        Verify("native-voice-unmapped-agent-rejected", () => A2swe.Pipeline.NativeVoice.Resolve(new JsonObject { ["agentName"] = "no-such-agent" }, registry), true);
+
         return JsonSerializer.SerializeToNode(new
         {
             schemaVersion = "1.0.0",
