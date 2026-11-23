@@ -40,3 +40,30 @@ Use `ContentIR.voice.profileId: "flo_voice"` for video production. The same
 resolver is used by audio auditions and core-generated MP4 narration. Select a
 voice under the new project's Pro controls. No Gen-Audio checkout or additional
 runtime install is required after the catalog integration.
+
+## Project narrators
+
+Each project names its narrator in `projects/<id>/canonical/content-ir.json`:
+`voice.profileId` for a stock pack or persona, or `voice.agentName` for a node-agent
+blend (profile ids with hyphens are reached through the agent registry). No two projects
+share a resolved voice; `tests/core/voice-profiles.test.ts` enforces it. A project without
+either field falls back to `selectionPolicy` (the default agent voice), so give every new
+project its own voice.
+
+| Project | Voice field | Profile | Why |
+| --- | --- | --- | --- |
+| agent-365 | agentName `darbotlabs` | `agent-darbotlabs` | bright, steady executive voice for a governance control-plane briefing |
+| copilot | profileId `alice` | `alice` | warm onboarding guide for the choose-the-right-Copilot explainer |
+| copilot-code | agentName `darbot-devbox2` | `agent-darbot-devbox2` | the darbot-code node agent's light, quick voice for a coding product |
+| copilot-plugins-2026 | agentName `darbotlm` | `agent-darbotlm` | brisk mixed-timbre explainer for the plugins and connectors analysis |
+| copilot-studio-2026 | agentName `devbox3-agentworkshop-hub` | `agent-devbox3-agentworkshop-hub` | workshop-hub maker voice for the Copilot Studio platform briefing |
+| copilot-studio-agent-workflows | profileId `nova` | `nova` | clear status-reader cadence for a step-by-step agent-flow briefing |
+| copilot-studio-build-to-copilot | profileId `af_river` | `af_river` | calm walkthrough voice for the build-and-publish guide |
+| datadog-cowork-plugin | profileId `am_adam` | `am_adam` | plain engineering voice for the Datadog connector briefing |
+| ignite-copilot | agentName `darbot_devbox1` | `agent-darbot-devbox1` | calm mid-tempo node-agent voice for the internal Ignite engineering recap |
+| mai-code-2 | profileId `optimus` | `optimus` | assertive product-review voice for a model routing comparison |
+| microsoft | profileId `bf_isabella` | `bf_isabella` | poised British voice for the Microsoft portfolio map |
+| microsoft-autopilot-agents | profileId `bm_george` | `bm_george` | formal British voice for a bounded standing-role briefing |
+| microsoft-plugin-architecture | profileId `bm_daniel` | `bm_daniel` | measured British voice for the architecture standard |
+| power-platform-2026 | agentName `devbox4-poweragent` | `agent-devbox4-poweragent` | the poweragent node agent's calm low-register voice for Power Platform ALM |
+| power-platform-community-conference | profileId `khortana` | `khortana` | bright, energetic voice for the PPCC conference pitch |

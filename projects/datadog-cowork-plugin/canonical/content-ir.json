@@ -268,7 +268,9 @@
   ],
   "voice": {
     "style": "clear, calm engineering briefing",
+    "profileId": "am_adam",
     "narration": "The Datadog plugin and connector let Claude query Datadog logs, metrics, traces, dashboards and monitors through the Datadog MCP Server.\n\nThe Datadog MCP Server links your observability data to any agent that speaks the Model Context Protocol, so you ask instead of clicking through screens.\n\nClaude, including Cowork, uses the official connector. Claude Code installs the plugin from the official Anthropic marketplace.\n\nChoose your Datadog site and sign in with OAuth. Keys are supported, and older manual servers or custom connectors should be removed first.\n\nYou need Datadog permissions for the resources you query, and no Datadog credentials are sent to the model provider.\n\nEnable or disable groups of MCP tools so the agent sees only the Datadog products your team needs.\n\nThe plugin is in Preview. The server is HIPAA-eligible, but you own compliance for connected tools, and the government sites are unsupported.",
     "externalTransfer": false
-  }
+  },
+  "distribution": "external"
 }
