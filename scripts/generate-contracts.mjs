@@ -1,5 +1,9 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { compile } from 'json-schema-to-typescript';
+import { mediaPresets, validateMediaPresetCatalog } from '../packages/core/src/media-presets.ts';
+
+// The shared media preset catalog is a contract too: every value, cross reference and agent blend must validate.
+validateMediaPresetCatalog(mediaPresets);
 
 const schemaUrl = new URL('../packages/core/schemas/contracts.schema.json', import.meta.url);
 const outputUrl = new URL('../packages/core/src/contracts.generated.d.ts', import.meta.url);

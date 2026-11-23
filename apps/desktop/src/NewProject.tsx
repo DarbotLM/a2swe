@@ -22,6 +22,23 @@ type OutputFormat = GenerationRequest['formats'][number];
 type GenerationDraft = Partial<Omit<GenerationRequest, 'schemaVersion' | 'sources' | 'libraryPaths' | 'formats'>> & {
   brief: string; sources?: string[]; libraryPaths?: string[]; formats?: OutputFormat[];
 };
+// Agent presets mirror the Gen-Audio blends; only those mapped to a voice-profiles.json agent render in a2swe.
+const renderableAgentPresets = mediaPresets.agentPresets.flatMap(preset => 'a2sweAgent' in preset && preset.a2sweAgent ? [{...preset, a2sweAgent: preset.a2sweAgent}] : []);
+const presetLabel = (list: {id: string; label: string}[], id: unknown) => list.find(item => item.id === id)?.label ?? String(id ?? 'none');
+function pipelineSummary(pipelineId: string) {
+  const pipeline = mediaPresets.pipelinePresets.find(item => item.id === pipelineId) ?? mediaPresets.pipelinePresets[0];
+  const field = (stage: string, key: string) => {
+    const found = pipeline.stages.find(item => item.stage === stage) as Record<string, unknown> | undefined;
+    return found?.[key];
+  };
+  const agents = (field('voice', 'agents') as string[] | undefined) ?? [];
+  return {pipeline, agents, seconds: mediaPresets.durationPresets.find(item => item.id === pipeline.defaultDuration)?.seconds,
+    text: [field('render', 'resolution') ? `${field('render', 'resolution')} at ${field('render', 'frameRate')} fps` : 'Audio only',
+      field('encode', 'videoProfile') ? presetLabel(mediaPresets.videoProfiles, field('encode', 'videoProfile')) : null,
+      presetLabel(mediaPresets.audioProfiles, field('encode', 'audioProfile')),
+      field('encode', 'captionStyle') ? presetLabel(mediaPresets.captionStyles, field('encode', 'captionStyle')) : null,
+      `Review: ${presetLabel(mediaPresets.reviewWorkflows, field('review', 'workflow'))}`].filter(Boolean).join(' · ')};
+}
 const formats: {id: GenerationRequest['formats'][number]; name: string}[] = [
   {id: 'remotion', name: 'Video + narration'}, {id: 'pptx', name: 'PowerPoint'}, {id: 'pdf', name: 'PDF'},
   {id: 'docx', name: 'Word'}, {id: 'html', name: 'HTML'}, {id: 'adaptiveDeck', name: 'AdaptiveDeck'},
@@ -50,6 +67,10 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
   const [voiceProfile, setVoiceProfile] = useState('');
   const [voiceEdited, setVoiceEdited] = useState(false);
   const [speed, setSpeed] = useState(1);
+  // Empty keeps the registry's default agent; a preset sends its voice-profiles.json agent as agentName.
+  const [agentPreset, setAgentPreset] = useState('');
+  const [mediaPipeline, setMediaPipeline] = useState<string>(mediaPresets.defaults.pipeline);
+  const pipelineInfo = useMemo(() => pipelineSummary(mediaPipeline), [mediaPipeline]);
   const [outputs, setOutputs] = useState<OutputFormat[]>(formats.map(f => f.id));
   const [mode, setMode] = useState<'guided' | 'auto'>('auto');
   const [timeout, setRunTimeout] = useState<NonNullable<GenerationRequest['timeout']>>('1h');
@@ -129,6 +150,7 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
       ...(distribution ? {distribution} : {}),
       ...(paths.length ? {libraryPaths: paths} : {}),
       ...(voiceEdited && voiceProfile ? {voiceProfile} : {}),
+      ...(agentPreset ? {agentName: renderableAgentPresets.find(preset => preset.id === agentPreset)!.a2sweAgent} : {}),
       ...(speed !== 1 ? {speed} : {}),
       ...(outputs.length !== formats.length ? {formats: outputs} : {}),
       ...(mode !== 'auto' ? {mode} : {}),
@@ -203,6 +225,18 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
         <option value="">Agent voice (from the voice registry)</option>
         {profiles.map(profile => <option key={profile.id} value={profile.id}>{profile.name ?? profile.title ?? profile.id}</option>)}
       </select></label><label>Speech speed<input aria-label="Speech speed" type="number" min={0.5} max={2} step={0.05} value={speed} onChange={event => setSpeed(Number(event.target.value))}/></label></div>
+      <div className="form-row"><label>Media pipeline preset<select aria-label="Media pipeline preset" value={mediaPipeline} onChange={event => {
+        const next = pipelineSummary(event.target.value);
+        setMediaPipeline(next.pipeline.id);
+        if (next.seconds) setNarrativeDuration(next.seconds);
+        const lead = renderableAgentPresets.find(preset => preset.id === next.agents[0]);
+        setAgentPreset(lead ? lead.id : '');
+      }}>{mediaPresets.pipelinePresets.map(preset => <option key={preset.id} value={preset.id}>{preset.label}</option>)}</select></label>
+      <label>Agent voice preset<select aria-label="Agent voice preset" value={agentPreset} onChange={event => setAgentPreset(event.target.value)}>
+        <option value="">Registry default agent</option>
+        {renderableAgentPresets.map(preset => <option key={preset.id} value={preset.id}>{preset.displayName} · {preset.blend.map(part => `${part.voiceId} ${Math.round(part.weight * 100)}%`).join(' + ')}</option>)}
+      </select></label></div>
+      <small>{pipelineInfo.text}. The pipeline sets the duration target and lead agent voice; delivery encode and review use scripts/export-media-preset.ps1 and a2swe media-review. A voice picked above overrides the agent preset.</small>
       {narrativeEnabled&&<fieldset className="narrative-advanced"><legend>Character story + hybrid settings</legend>
         <label>Narrative tone<select aria-label="Narrative tone" value={narrativeTone} onChange={event=>setNarrativeTone(event.target.value as typeof narrativeTone)}>{NARRATIVE_TONE_OPTIONS.map(tone=><option key={tone.id} value={tone.id}>{tone.label}</option>)}</select></label>
         <div className="form-row"><label>Duration preset<select aria-label="Duration preset" value={mediaPresets.durationPresets.some(p=>p.seconds===narrativeDuration)?narrativeDuration:"custom"} onChange={event=>{if(event.target.value!=="custom")setNarrativeDuration(Number(event.target.value));}}><option value="custom">Custom</option>{mediaPresets.durationPresets.map(p=><option key={p.id} value={p.seconds}>{p.label}</option>)}</select></label><label>Target duration (seconds)<input aria-label="Narrative duration" type="number" min={5} max={7200} step={1} value={narrativeDuration} onChange={event=>setNarrativeDuration(Number(event.target.value))}/></label>
