@@ -143,6 +143,26 @@ export type DiscoveredPlugin = {
   type: 'plugin';
 };
 
+// a2swe Agent Plugin 1.0 manifests (packages/core/schemas/plugin-1.0.schema.json) identify the
+// plugin by id and carry the release in productVersion; that schema forbids the legacy name and
+// semver version fields. Component folders keep the conventional agents/, skills/ and assets/ layout.
+async function agentPluginManifest(directory: string, manifest: Record<string, unknown>, manifestFile: string): Promise<PluginManifest> {
+  if (typeof manifest.id !== 'string' || !manifest.id.trim()) throw new Error(`plugin_manifest_name_missing: ${manifestFile}`);
+  const version = manifest.productVersion ?? manifest.version;
+  if (manifest.version !== '1.0' || typeof version !== 'string' || !/^\d+\.\d+(?:\.\d+)?$/.test(version)) {
+    throw new Error(`plugin_manifest_version_invalid: ${manifestFile}`);
+  }
+  if (manifest.description !== undefined && typeof manifest.description !== 'string') throw new Error(`plugin_manifest_description_invalid: ${manifestFile}`);
+  const present = async (name: string) => { try { return (await stat(path.join(directory, name))).isDirectory(); } catch { return false; } };
+  return {
+    name: manifest.id,
+    version,
+    ...(typeof manifest.description === 'string' ? { description: manifest.description } : {}),
+    ...(await present('agents') ? { agents: 'agents/' } : {}),
+    ...(await present('skills') ? { skills: ['skills/'] } : {}),
+    ...(await present('assets') ? { assets: ['assets/'] } : {})
+  };
+}
 async function pluginManifest(directory: string): Promise<PluginManifest> {
   const manifestFile = path.join(directory, 'plugin.json');
   let parsed: unknown;
@@ -155,6 +175,7 @@ async function pluginManifest(directory: string): Promise<PluginManifest> {
   }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error(`plugin_manifest_not_object: ${manifestFile}`);
   const manifest = parsed as Record<string, unknown>;
+  if (manifest.type === 'A2swePlugin') return agentPluginManifest(directory, manifest, manifestFile);
   if (typeof manifest.name !== 'string' || !manifest.name.trim()) throw new Error(`plugin_manifest_name_missing: ${manifestFile}`);
   if (typeof manifest.version !== 'string' || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(manifest.version)) {
     throw new Error(`plugin_manifest_version_invalid: ${manifestFile}`);

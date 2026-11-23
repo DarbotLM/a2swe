@@ -51,3 +51,25 @@ test('plugin discovery validates manifests and every advertised component path',
     await assert.rejects(discoverPlugins(workspace),/invalid_json/);
   }finally{await rm(workspace,{recursive:true,force:true});}
 });
+
+test('plugin discovery reads a2swe Agent Plugin 1.0 manifests, including the shipped plugin',async()=>{
+  const workspace=await mkdtemp(path.join(tmpdir(),'a2swe-agent-plugin-discovery-'));
+  const plugin=path.join(workspace,'library','plugins','a2swe');
+  try{
+    await mkdir(path.join(plugin,'skills'),{recursive:true});
+    const manifest={$schema:'a2swe:///schemas/plugin-1.0.schema.json',type:'A2swePlugin',id:'a2swe.plugin',title:'a2swe local plugin',productVersion:'0.6.0',version:'1.0',description:'Fixture'};
+    await writeFile(path.join(plugin,'plugin.json'),JSON.stringify(manifest));
+    const discovered=await discoverPlugins(workspace);
+    assert.equal(discovered[0]?.name,'a2swe.plugin');
+    assert.equal(discovered[0]?.version,'0.6.0');
+    assert.deepEqual(discovered[0]?.manifest.skills,['skills/']);
+    assert.equal(discovered[0]?.manifest.agents,undefined);
+    await writeFile(path.join(plugin,'plugin.json'),JSON.stringify({...manifest,id:''}));
+    await assert.rejects(discoverPlugins(workspace),/plugin_manifest_name_missing/);
+    await writeFile(path.join(plugin,'plugin.json'),JSON.stringify({...manifest,version:'2'}));
+    await assert.rejects(discoverPlugins(workspace),/plugin_manifest_version_invalid/);
+  }finally{await rm(workspace,{recursive:true,force:true});}
+  const shipped=(await discoverPlugins(path.resolve(import.meta.dirname,'..','..'))).find((entry)=>entry.id==='a2swe');
+  assert.equal(shipped?.name,'a2swe.plugin');
+  assert.match(shipped?.version ?? '',/^\d+\.\d+\.\d+$/);
+});
