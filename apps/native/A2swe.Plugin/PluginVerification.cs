@@ -173,6 +173,32 @@ internal static class PluginVerification
         Verify("native-voice-unnamed-rejected", () => A2swe.Pipeline.NativeVoice.Resolve(new JsonObject { ["narration"] = "x" }, registry), true);
         Verify("native-voice-unmapped-agent-rejected", () => A2swe.Pipeline.NativeVoice.Resolve(new JsonObject { ["agentName"] = "no-such-agent" }, registry), true);
 
+        // Long unbroken tokens (source URLs) wrap inside the native safe width without dropping characters.
+        using (var graphics = new A2swe.Plugin.WinGpu.NativeGraphics(Program.Scoped(workspace, "template/public/fonts/NotoSansSC.ttf"), A2swe.Pipeline.NativeTheme.Read(null, false)))
+        {
+            foreach (var project in projects)
+            {
+                var id = Path.GetFileName(project);
+                Verify("native-source-wrap-" + id, () =>
+                {
+                    var domain = Program.Read(Path.Combine(project, "canonical", "domain-pack.json"));
+                    foreach (var source in domain["sources"]?.AsArray() ?? [])
+                    {
+                        var body = Program.Text(source!["title"]) + "\n\n" + Program.Text(source["canonicalUrl"]);
+                        var pages = graphics.Paginate([new A2swe.Pipeline.Page("Source · " + Program.Text(source["sourceId"]), body, "", [], [])]);
+                        string Squash(string value) => string.Concat(value.Where(c => !char.IsWhiteSpace(c)));
+                        if (Squash(string.Concat(pages.Select(p => p.Body))) != Squash(body)) throw new InvalidOperationException("wrapped source text changed: " + Program.Text(source["sourceId"]));
+                    }
+                });
+            }
+            Verify("native-wrap-url-breaks-at-punctuation", () =>
+            {
+                const string url = "https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/";
+                var lines = graphics.Wrap(url, new System.Drawing.Font(System.Drawing.FontFamily.GenericSansSerif, 34, System.Drawing.GraphicsUnit.Pixel), 600);
+                if (lines.Count < 2 || string.Concat(lines) != url) throw new InvalidOperationException("URL not wrapped losslessly");
+            });
+        }
+
         return JsonSerializer.SerializeToNode(new
         {
             schemaVersion = "1.0.0",
