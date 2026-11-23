@@ -659,13 +659,26 @@ function Install-Python {
     }
     $dir = Split-Path $exe -Parent
     # Tests and project scripts call `python3`; python.org builds only ship python.exe,
-    # and the WindowsApps Store stub would otherwise answer `python3`.
-    $py3 = Join-Path $dir 'python3.exe'
-    if (-not (Test-Path $py3)) {
-        try { New-Item -ItemType HardLink -Path $py3 -Target $exe | Out-Null; Write-Log 'OK' "python3 alias created: $py3" }
-        catch { Fail "Could not create python3 alias at $py3 ($($_.Exception.Message)). Run elevated: New-Item -ItemType HardLink -Path '$py3' -Target '$exe'" 2 }
+    # and the WindowsApps Store stub would otherwise answer `python3`. A python3.exe
+    # already next to python.exe is used as is. Otherwise the alias lives in the
+    # user-writable toolbox bin folder, so an all-users Python needs no elevation.
+    # It is a hardlink when the OS allows one and a copy otherwise; either way it
+    # loads python3XY.dll from $dir on PATH and finds the stdlib from that DLL.
+    $aliasDir = $null
+    if (-not (Test-Path -LiteralPath (Join-Path $dir 'python3.exe') -PathType Leaf)) {
+        $aliasDir = Join-Path $env:LOCALAPPDATA 'a2swe\toolbox\bin'
+        $py3 = Join-Path $aliasDir 'python3.exe'
+        New-Item -ItemType Directory -Force -Path $aliasDir | Out-Null
+        $current = (Test-Path -LiteralPath $py3 -PathType Leaf) -and
+            ((Get-FileHash -LiteralPath $py3).Hash -eq (Get-FileHash -LiteralPath $exe).Hash)
+        if (-not $current) {
+            Remove-Item -LiteralPath $py3 -Force -ErrorAction SilentlyContinue
+            try { New-Item -ItemType HardLink -Path $py3 -Target $exe -ErrorAction Stop | Out-Null; $how = 'hardlink' }
+            catch { Copy-Item -LiteralPath $exe -Destination $py3 -Force; $how = 'copy' }
+            Write-Log 'OK' "python3 alias ($how of $exe): $py3"
+        }
     }
-    Add-PathPrefix (Join-Path $dir 'Scripts'); Add-PathPrefix $dir
+    Add-PathPrefix (Join-Path $dir 'Scripts'); Add-PathPrefix $dir; Add-PathPrefix $aliasDir
     $v3 = & python3 -c "import platform;print(platform.python_version())" 2>$null
     $installedVersion = & $exe -c "import platform;print(platform.python_version())"
     if ($v3 -ne $installedVersion) { Fail "python3 on PATH reports '$v3', expected installed Python $installedVersion." 2 }
