@@ -983,9 +983,17 @@ export class DesktopBridge {
     return { requestId, resolved: true };
   }
 
+  /** The selected media pipeline must exist in this workspace's shared catalog; the worker applies it and ends with its review. */
+  private async mediaPipelineParam(params: JsonObject) {
+    const id = stringParam(params, 'mediaPipeline')!;
+    const catalog = JSON.parse(await readFile(path.join(this.workspace, 'library', 'media-presets.json'), 'utf8')) as { pipelinePresets?: { id: string }[] };
+    if (!catalog.pipelinePresets?.some((pipeline) => pipeline.id === id)) throw new Error(`unknown_media_pipeline: ${id}`);
+    return id;
+  }
+
   private async buildGenerationRequest(params: JsonObject): Promise<GenerationRequest> {
     const allowed = new Set(['id', 'name', 'kind', 'brief', 'audience', 'sources', 'libraryPaths', 'voiceProfile', 'speed', 'formats', 'mode', 'brandUrl', 'distribution',
-      'timeout', 'quality', 'precision', 'precisionPreset', 'pointsBudget', 'evaluation','narrativeVariants', 'agentName', 'agentCard', 'narrative', 'release']);
+      'timeout', 'quality', 'precision', 'precisionPreset', 'pointsBudget', 'evaluation','narrativeVariants', 'agentName', 'agentCard', 'narrative', 'release', 'mediaPipeline']);
     for (const key of Object.keys(params)) if (!allowed.has(key)) throw new Error(`unknown_generation_option: ${key}`);
     const brief = stringParam(params, 'brief')!.trim();
     // The voice is a variable of the agent: agentName (or an ac3.1 agent card) resolves through the workspace voice registry.
@@ -1021,6 +1029,7 @@ export class DesktopBridge {
       // New requests always carry an opening style, so canonical-bind enforces the stock-opener lint for newly authored narration.
       narrative: { openingStyle: narrationStyle.defaultOpeningStyle, ...(params.narrative === undefined ? {} : params.narrative as object) },
       ...(params.release === undefined ? {} : { release: params.release }),
+      ...(params.mediaPipeline === undefined ? {} : { mediaPipeline: await this.mediaPipelineParam(params) }),
       // Run options are persisted only when requested, so existing request digests (and their project-generation states) stay valid.
       ...(params.timeout === undefined ? {} : { timeout: params.timeout }),
       ...(params.quality === undefined ? {} : { quality: params.quality }),

@@ -18,10 +18,11 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--model", default="tiny.en")
+    parser.add_argument("--compute-type", default="int8", choices=["int8", "float32"])
     args = parser.parse_args()
     if args.out.exists():
         raise ValueError("Refusing to overwrite existing transcription")
-    model = WhisperModel(args.model, device="cpu", compute_type="int8", local_files_only=True)
+    model = WhisperModel(args.model, device="cpu", compute_type=args.compute_type, local_files_only=True)
     segments, info = model.transcribe(str(args.source), language="en", vad_filter=True,
                                       word_timestamps=True, beam_size=5)
     rows = []
@@ -40,7 +41,7 @@ def main():
         source_hash = hashlib.file_digest(stream, "sha256").hexdigest()
     result = {"schemaVersion": "1.0.0", "origin": "machine-transcription",
               "sourceSha256": source_hash, "durationSeconds": info.duration,
-              "engine": "Gen-Audio / faster-whisper", "model": args.model,
+              "engine": "Gen-Audio / faster-whisper", "model": args.model, "computeType": args.compute_type,
               "packages": {p: importlib.metadata.version(p) for p in ["gen-audio", "faster-whisper", "ctranslate2"]},
               "humanReviewed": False, "segments": rows}
     args.out.parent.mkdir(parents=True, exist_ok=True)

@@ -5,7 +5,7 @@ $source = Join-Path (Split-Path $PSScriptRoot -Parent) 'library/media-presets.js
 $catalog = Get-Content -LiteralPath $source -Raw | ConvertFrom-Json
 $hash = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
 
-# Gen-Audio owns the agent voice blends; every agentPresets entry must mirror one exactly, and every Gen-Audio agent voice needs a preset.
+# Gen-Audio owns the agent voice blends; every agentPresets entry must mirror one exactly. Gen-Audio-only persona blends are reported, not required.
 $genRoot = (Resolve-Path -LiteralPath $GenAudioRoot).Path
 $agentDir = Join-Path $genRoot 'voices/agents'
 $genCatalog = Get-Content -LiteralPath (Join-Path $agentDir 'catalog.json') -Raw | ConvertFrom-Json
@@ -25,11 +25,9 @@ foreach ($preset in $catalog.agentPresets) {
     $ours = @($preset.blend | ForEach-Object { '{0}={1:0.######}' -f $_.voiceId, [double]$_.weight } | Sort-Object)
     if (($theirs -join ',') -cne ($ours -join ',')) { $problems.Add("$($preset.id): blend $($ours -join ',') vs Gen-Audio $($theirs -join ',')") }
 }
-foreach ($id in $genVoices.Keys) {
-    if (-not @($catalog.agentPresets | Where-Object genAudioVoiceId -CEQ $id).Count) { $problems.Add("Gen-Audio voice $id has no agentPresets entry") }
-}
+$unmirrored = @($genVoices.Keys | Where-Object { -not @($catalog.agentPresets | Where-Object genAudioVoiceId -CEQ $_).Count } | Sort-Object)
 if ($problems.Count) { throw ("Agent preset drift against Gen-Audio voices/agents:`n" + ($problems -join "`n")) }
-Write-Output "Verified $(@($catalog.agentPresets).Count) agent presets against Gen-Audio voices/agents ($($genVoices.Count) blends)."
+Write-Output "Verified $(@($catalog.agentPresets).Count) agent presets against Gen-Audio voices/agents ($($genVoices.Count) blends; Gen-Audio only: $($unmirrored -join ', '))."
 
 if ($YumlogRoot) {
     $destination = Join-Path (Resolve-Path -LiteralPath $YumlogRoot).Path 'config/media-presets.json'

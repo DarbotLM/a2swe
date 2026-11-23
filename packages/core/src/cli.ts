@@ -51,7 +51,7 @@ async function main(): Promise<void> {
     duration: {type:'string'}, 'frame-rate': {type:'string'}, resolution: {type:'string'}, audio: {type:'string'},
     pipeline: {type:'string'}, 'audio-profile': {type:'string'}, 'video-profile': {type:'string'}, 'caption-style': {type:'string'}, agents: {type:'string'},
     'review-workflow': {type:'string'}, category: {type:'string'}, 'target-seconds': {type:'string'}, reference: {type:'string'}, transcript: {type:'string'},
-    captions: {type:'string'}, 'agent-audio': {type:'string', multiple: true}, metrics: {type:'string'},
+    captions: {type:'string'}, 'agent-audio': {type:'string', multiple: true}, metrics: {type:'string'}, 'asr-python': {type:'string'},
     marks: { type: 'string' }, variant: {type:'string'}, 'narrative-variants': {type:'string'}, 'dry-run': {type:'boolean'}
   } });
   const namedWorkflow = positionals[0]?.replace(/^a2swe_(bob|avatar)$/, 'a2swe-$1');
@@ -68,7 +68,7 @@ async function main(): Promise<void> {
       '  media-presets [--category duration|frameRate|resolution|audio|audioProfile|videoProfile|captionStyle|pipeline|agent|reviewWorkflow]',
       '  media-plan --duration 3m --frame-rate 30 --resolution 1080p --audio video-48k-stereo',
       '  media-plan --pipeline narrated-explainer [--duration ID] [--audio-profile ID] [--video-profile ID] [--caption-style ID] [--agents A,B] [--review-workflow ID]',
-      '  media-review --file MEDIA [--pipeline ID] [--review-workflow ID] [--duration ID|--target-seconds N] [--reference SCRIPT.txt --transcript ASR.txt] [--captions CUES.srt] [--agent-audio AGENT=FILE ...] [--metrics JSON]',
+      '  media-review --file MEDIA [--pipeline ID] [--review-workflow ID] [--duration ID|--target-seconds N] [--reference SCRIPT.txt [--transcript ASR.txt | --asr-python PYTHON]] [--captions CUES.srt] [--agent-audio AGENT=FILE ...] [--metrics JSON]',
       '  video-evaluate --root PROJECT --file CONTEXT_JSON --source TRANSCRIPT_JSON',
       '  inventory --root PATH --source ALIAS --kind repository|installed --out FILE',
       '  snapshot --root PATH --out FILE',
@@ -516,8 +516,13 @@ async function main(): Promise<void> {
     const target=values['target-seconds']!==undefined?Number(values['target-seconds'])
       :m.mediaPresets.durationPresets.find(d=>d.id===(values.duration??pipeline.defaultDuration))?.seconds;
     if (target===undefined||!Number.isFinite(target)||target<=0) throw new Error('invalid_media_review_target_duration');
-    if ((values.reference===undefined)!==(values.transcript===undefined)) throw new Error('media_review_needs_reference_and_transcript_together');
-    const wer=values.reference===undefined?undefined:m.wordErrorRate(await readFile(values.reference,'utf8'),await readFile(values.transcript!,'utf8'));
+    if (values.transcript!==undefined&&values.reference===undefined) throw new Error('media_review_transcript_needs_reference');
+    const workflowPreset=m.mediaPresets.reviewWorkflows.find(w=>w.id===workflow);
+    if (!workflowPreset) throw new Error(`unknown_media_preset: reviewWorkflow ${workflow}`);
+    // Without a supplied transcript, media-review transcribes the delivery itself with the workflow's faster-whisper model.
+    const asr=values.reference===undefined||values.transcript!==undefined?undefined:await m.transcribeMedia(required('file'),workflowPreset.asrModel,values['asr-python']);
+    const hypothesis=values.transcript!==undefined?await readFile(values.transcript,'utf8'):asr?.text;
+    const wer=values.reference===undefined?undefined:m.wordErrorRate(await readFile(values.reference,'utf8'),hypothesis!);
     const agentAudio=(values['agent-audio']??[]).map(pair=>{const i=pair.indexOf('=');if(i<1)throw new Error(`invalid_agent_audio: ${pair}`);return [pair.slice(0,i),pair.slice(i+1)] as const;});
     const medianF0Hz:Record<string,number>={};
     for (const [agent,file] of agentAudio) { const f0=await m.medianF0Hz(file); if (f0!==undefined) medianF0Hz[agent]=f0; }
@@ -527,7 +532,7 @@ async function main(): Promise<void> {
     const metrics={...measured,targetDurationSeconds:target,...(wer?{wordErrorRate:wer.wer}:{}),agents,...(agentAudio.length?{medianF0Hz}:{}),
       ...(values.captions===undefined?{}:{captionLines:m.captionCueLines(await readFile(values.captions,'utf8'))}),...extra};
     const report=m.evaluateMediaReview(workflow,metrics,{audioProfile:values['audio-profile']??String(encode.audioProfile),...(values.captions!==undefined&&captionStyle?{captionStyle}:{})});
-    console.log(JSON.stringify({...report,pipeline:pipeline.id,file:values.file,metrics,...(wer?{wordErrorDetail:wer}:{})},null,2));
+    console.log(JSON.stringify({...report,pipeline:pipeline.id,file:values.file,metrics,...(wer?{wordErrorDetail:wer}:{}),...(asr?{asr}:{})},null,2));
     if (!report.passed) process.exitCode=1;
     return;
   }

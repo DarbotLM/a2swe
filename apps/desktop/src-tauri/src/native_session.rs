@@ -158,6 +158,8 @@ impl NativeSession {
                 request[key] = value.clone();
             }
         }
+        // The worker renders, encodes and captions with this pipeline and ends with its media review.
+        request["mediaPipeline"] = json!(media_pipeline(root, p)?);
         atomic(&project.join("canonical/generation-request.json"), &request)?;
         atomic(
             &project.join("agent/runbook.json"),
@@ -503,6 +505,7 @@ fn validate_generation(p: &Value) -> Result<(), String> {
         "companyName",
         "agentName",
         "agentCard",
+        "mediaPipeline",
     ];
     if let Some(key) = p
         .as_object()
@@ -697,6 +700,31 @@ fn safe(root: &Path, relative: &str, must_exist: bool) -> Result<PathBuf, String
     }
     Ok(path)
 }
+/// Resolve the requested (or catalog default) media pipeline against the workspace's shared preset catalog.
+fn media_pipeline(root: &Path, p: &Value) -> Result<String, String> {
+    let catalog: Value = serde_json::from_str(
+        &fs::read_to_string(root.join("library/media-presets.json"))
+            .map_err(|e| format!("Shared media preset catalog unavailable: {e}"))?,
+    )
+    .map_err(|e| format!("Shared media preset catalog is not JSON: {e}"))?;
+    let id = match p.get("mediaPipeline") {
+        Some(value) => value
+            .as_str()
+            .ok_or("mediaPipeline must be a pipeline preset ID")?
+            .to_owned(),
+        None => catalog["defaults"]["pipeline"]
+            .as_str()
+            .ok_or("Shared media preset catalog has no default pipeline")?
+            .to_owned(),
+    };
+    if !catalog["pipelinePresets"]
+        .as_array()
+        .is_some_and(|list| list.iter().any(|item| item["id"] == id.as_str()))
+    {
+        return Err(format!("Unknown media pipeline preset: {id}"));
+    }
+    Ok(id)
+}
 fn worker(root: &Path) -> Result<PathBuf, String> {
     let mut paths = vec![];
     if let Some(path) = std::env::var_os("A2SWE_PLUGIN_WORKER") {
@@ -797,6 +825,7 @@ fn verify_completion(project: &Path, id: &str, result: &Value) -> Result<(), Str
         "movie.mp4",
         "captions.vtt",
         "video-acceptance.json",
+        "media-review.json",
         "audio/raw.wav.json",
     ] {
         if !files.iter().any(|f| f["path"] == name) {
@@ -829,6 +858,9 @@ fn verify_completion(project: &Path, id: &str, result: &Value) -> Result<(), Str
     let acceptance = read(&dir.join("video-acceptance.json"))?;
     if acceptance["passed"] != true || acceptance["fullDecode"] != true {
         return Err("Native video acceptance failed".into());
+    }
+    if read(&dir.join("media-review.json"))?["passed"] != true {
+        return Err("Native media review failed".into());
     }
     let speech = read(&dir.join("audio/raw.wav.json"))?;
     if !speech["actualMisakiCalls"]

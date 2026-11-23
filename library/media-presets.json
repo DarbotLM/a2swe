@@ -485,10 +485,9 @@
         {
           "stage": "voice",
           "agents": [
-            "darbotlabs",
             "devbox4-poweragent",
-            "darbot-devbox2",
-            "devbox3-agentworkshop-hub"
+            "darbotlm",
+            "darbot-devbox2"
           ],
           "audioProfile": "narration"
         },
@@ -529,7 +528,7 @@
           "stage": "voice",
           "agents": [
             "darbotlm",
-            "darbotlabs"
+            "devbox4-poweragent"
           ],
           "audioProfile": "podcast"
         },
@@ -582,7 +581,6 @@
     {
       "id": "darbot_devbox1",
       "displayName": "darbot_devbox1",
-      "role": "fleet-node",
       "genAudioVoiceId": "kokoro_onnx.agent-darbot-devbox1",
       "engine": "kokoro_onnx",
       "g2p": "misaki.en-us",
@@ -602,7 +600,6 @@
     {
       "id": "darbot-devbox2",
       "displayName": "darbot-devbox2",
-      "role": "fleet-node",
       "genAudioVoiceId": "kokoro_onnx.agent-darbot-devbox2",
       "engine": "kokoro_onnx",
       "g2p": "misaki.en-us",
@@ -622,7 +619,6 @@
     {
       "id": "devbox3-agentworkshop-hub",
       "displayName": "devbox3-agentworkshop-hub",
-      "role": "fleet-node",
       "genAudioVoiceId": "kokoro_onnx.agent-devbox3-agentworkshop-hub",
       "engine": "kokoro_onnx",
       "g2p": "misaki.en-us",
@@ -642,7 +638,6 @@
     {
       "id": "devbox4-poweragent",
       "displayName": "devbox4-poweragent",
-      "role": "fleet-node",
       "genAudioVoiceId": "kokoro_onnx.agent-devbox4-poweragent",
       "engine": "kokoro_onnx",
       "g2p": "misaki.en-us",
@@ -662,7 +657,6 @@
     {
       "id": "darbotlm",
       "displayName": "darbotlm",
-      "role": "fleet-node",
       "genAudioVoiceId": "kokoro_onnx.agent-darbotlm",
       "engine": "kokoro_onnx",
       "g2p": "misaki.en-us",
@@ -682,7 +676,6 @@
     {
       "id": "darbotlabs",
       "displayName": "darbotlabs",
-      "role": "fleet-node",
       "genAudioVoiceId": "kokoro_onnx.agent-darbotlabs",
       "engine": "kokoro_onnx",
       "g2p": "misaki.en-us",
@@ -698,145 +691,13 @@
         }
       ],
       "a2sweAgent": "darbotlabs"
-    },
-    {
-      "id": "persona-anton",
-      "displayName": "Anton",
-      "role": "ui-persona",
-      "genAudioVoiceId": "kokoro_onnx.agent-persona-anton",
-      "engine": "kokoro_onnx",
-      "g2p": "misaki.en-us",
-      "speed": 1,
-      "blend": [
-        {
-          "voiceId": "am_michael",
-          "weight": 0.55
-        },
-        {
-          "voiceId": "am_onyx",
-          "weight": 0.45
-        }
-      ]
-    },
-    {
-      "id": "persona-khortana",
-      "displayName": "Khortana",
-      "role": "ui-persona",
-      "genAudioVoiceId": "kokoro_onnx.agent-persona-khortana",
-      "engine": "kokoro_onnx",
-      "g2p": "misaki.en-us",
-      "speed": 1,
-      "blend": [
-        {
-          "voiceId": "af_bella",
-          "weight": 0.6
-        },
-        {
-          "voiceId": "af_nova",
-          "weight": 0.4
-        }
-      ]
-    },
-    {
-      "id": "persona-rocky",
-      "displayName": "Rocky",
-      "role": "ui-persona",
-      "genAudioVoiceId": "kokoro_onnx.agent-persona-rocky",
-      "engine": "kokoro_onnx",
-      "g2p": "misaki.en-us",
-      "speed": 1,
-      "blend": [
-        {
-          "voiceId": "am_onyx",
-          "weight": 0.7
-        },
-        {
-          "voiceId": "am_fenrir",
-          "weight": 0.3
-        }
-      ]
-    },
-    {
-      "id": "persona-optimus",
-      "displayName": "Optimus Timelarp",
-      "role": "ui-persona",
-      "genAudioVoiceId": "kokoro_onnx.agent-persona-optimus",
-      "engine": "kokoro_onnx",
-      "g2p": "misaki.en-us",
-      "speed": 1,
-      "blend": [
-        {
-          "voiceId": "am_fenrir",
-          "weight": 0.65
-        },
-        {
-          "voiceId": "am_adam",
-          "weight": 0.35
-        }
-      ]
-    },
-    {
-      "id": "persona-nova",
-      "displayName": "Nova",
-      "role": "ui-persona",
-      "genAudioVoiceId": "kokoro_onnx.agent-persona-nova",
-      "engine": "kokoro_onnx",
-      "g2p": "misaki.en-us",
-      "speed": 1,
-      "blend": [
-        {
-          "voiceId": "af_nova",
-          "weight": 0.7
-        },
-        {
-          "voiceId": "af_sarah",
-          "weight": 0.3
-        }
-      ]
-    },
-    {
-      "id": "persona-ivo",
-      "displayName": "Ivo",
-      "role": "ui-persona",
-      "genAudioVoiceId": "kokoro_onnx.agent-persona-ivo",
-      "engine": "kokoro_onnx",
-      "g2p": "misaki.en-us",
-      "speed": 1,
-      "blend": [
-        {
-          "voiceId": "am_echo",
-          "weight": 0.7
-        },
-        {
-          "voiceId": "am_adam",
-          "weight": 0.3
-        }
-      ]
-    },
-    {
-      "id": "persona-sable",
-      "displayName": "Sable",
-      "role": "ui-persona",
-      "genAudioVoiceId": "kokoro_onnx.agent-persona-sable",
-      "engine": "kokoro_onnx",
-      "g2p": "misaki.en-us",
-      "speed": 1,
-      "blend": [
-        {
-          "voiceId": "af_river",
-          "weight": 0.6
-        },
-        {
-          "voiceId": "af_nicole",
-          "weight": 0.4
-        }
-      ]
     }
   ],
   "reviewWorkflows": [
     {
       "id": "standard-narration",
       "label": "Standard narration review",
+      "asrModel": "base.en",
       "maxWordErrorRate": 0.08,
       "maxSamplePeakDbfs": -1,
       "maxClippedSamples": 0,
@@ -857,6 +718,7 @@
     {
       "id": "short-form",
       "label": "Short-form review",
+      "asrModel": "base.en",
       "maxWordErrorRate": 0.05,
       "maxSamplePeakDbfs": -1,
       "maxClippedSamples": 0,
@@ -877,6 +739,7 @@
     {
       "id": "multi-agent",
       "label": "Multi-agent voice review",
+      "asrModel": "base.en",
       "maxWordErrorRate": 0.08,
       "maxSamplePeakDbfs": -1,
       "maxClippedSamples": 0,
@@ -897,6 +760,7 @@
     {
       "id": "podcast-dialogue",
       "label": "Podcast dialogue review",
+      "asrModel": "base.en",
       "maxWordErrorRate": 0.1,
       "maxSamplePeakDbfs": -1,
       "maxClippedSamples": 0,
@@ -917,6 +781,7 @@
     {
       "id": "voice-memo",
       "label": "Voice memo review",
+      "asrModel": "tiny.en",
       "maxWordErrorRate": 0.12,
       "maxSamplePeakDbfs": -1,
       "maxClippedSamples": 0,
@@ -937,6 +802,7 @@
     {
       "id": "release-gate",
       "label": "Strict release gate",
+      "asrModel": "base.en",
       "maxWordErrorRate": 0.03,
       "maxSamplePeakDbfs": -1.5,
       "maxClippedSamples": 0,
@@ -973,9 +839,9 @@
     "resolution": "Output dimensions; fitting must preserve aspect ratio unless an explicit crop is selected.",
     "audioProfile": "Loudness target (integrated LUFS, true-peak ceiling, loudness range) applied with FFmpeg loudnorm, plus the delivery sample format and codec. agent names the default agentPresets voice.",
     "videoProfile": "Encoder settings for delivery. HEVC/libx265 is the default; H.264/libx264 is supported for compatibility. maxBitrateKbps/bufferKbps cap the CRF encode (VBV).",
-    "captionStyle": "Burned-in caption look at a 1080-pixel-high reference, scaled to the output height. maxCharsPerLine/maxLines are enforced by media-review on supplied captions.",
+    "captionStyle": "Burned-in caption look at a 1080-pixel reference on the short side of the frame, so landscape and portrait captions render the same pixel size. maxCharsPerLine/maxLines drive caption chunking and are enforced by media-review.",
     "pipeline": "Ordered stages: script, voice, render, mix, encode, review. Audio-only pipelines omit render and carry no videoProfile.",
-    "agentPresets": "Mirror of the Gen-Audio voices/agents blends (genAudioVoiceId, speed, blend). a2sweAgent names the matching voice-profiles.json agent whose profile carries the same blend; presets without it render only in Gen-Audio.",
-    "reviewWorkflow": "Measured acceptance thresholds. A check whose metric is not supplied or measured is reported as not_measured and fails the workflow; nothing passes by default."
+    "agentPresets": "Mirror of the Gen-Audio voices/agents blends that a2swe renders: each a2sweAgent names the voice-profiles.json agent whose profile carries the same blend, speed and engine. Gen-Audio-only persona blends are not listed.",
+    "reviewWorkflow": "Measured acceptance thresholds. media-review transcribes the delivery with faster-whisper (asrModel, local files only) for WER. A check whose metric is not measured is reported as not_measured and fails the workflow; nothing passes by default."
   }
 }

@@ -1288,6 +1288,10 @@ export interface GenerationRequest {
   pointsBudget?: number;
   narrativeVariants?: BobNarrativeVariantInput;
   /**
+   * Media pipeline preset from library/media-presets.json pipelinePresets: resolution, frame rate, video and audio profile, captions and the closing media-review workflow. Defaults to the catalog default pipeline.
+   */
+  mediaPipeline?: string;
+  /**
    * Agent whose registered voice narrates this project (library/assets/speech/voice-profiles.json agents[agentName]); also read from an ac3.1 agent card agent_name.
    */
   agentName?: string;

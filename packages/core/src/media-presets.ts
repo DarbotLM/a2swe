@@ -23,9 +23,10 @@ export type PipelineStage=
   |{stage:'encode';audioProfile:string;videoProfile?:string;captionStyle?:string}
   |{stage:'review';workflow:string};
 export interface PipelinePreset{id:string;label:string;defaultDuration:string;stages:PipelineStage[]}
-export interface AgentPreset{id:string;displayName:string;role:'fleet-node'|'ui-persona';genAudioVoiceId:string;engine:SpeechEngine;g2p:'misaki.en-us';
-  speed:number;blend:{voiceId:string;weight:number}[];a2sweAgent?:string}
-export interface ReviewWorkflowPreset{id:string;label:string;maxWordErrorRate:number;maxSamplePeakDbfs:number;maxClippedSamples:number;
+export interface AgentPreset{id:string;displayName:string;genAudioVoiceId:string;engine:SpeechEngine;g2p:'misaki.en-us';
+  speed:number;blend:{voiceId:string;weight:number}[];a2sweAgent:string}
+export type AsrModel='tiny.en'|'base.en'|'small.en'|'medium.en';
+export interface ReviewWorkflowPreset{id:string;label:string;asrModel:AsrModel;maxWordErrorRate:number;maxSamplePeakDbfs:number;maxClippedSamples:number;
   silence:{thresholdDb:number;minimumSeconds:number;maxInternalSeconds:number;maxLeadingSeconds:number;maxTrailingSeconds:number};
   loudnessToleranceLu:number;durationTolerance:number;voiceDistinctness:{maxBlendSimilarity:number;minMedianF0SeparationHz:number}}
 export interface MediaPresetCatalog {
@@ -104,13 +105,13 @@ export function validateMediaPresetCatalog(value:unknown,registry:VoiceRegistry=
   }
   const knownVoices=new Set(registry.profiles.filter(p=>p.kind===undefined||p.kind==='stock').map(p=>p.id));
   for(const a of c.agentPresets){
-    const w=`agentPreset ${a.id}`;onlyKeys(a,['id','displayName','role','genAudioVoiceId','engine','g2p','speed','blend','a2sweAgent'],w);
-    text(a.displayName,w);oneOf(a.role,['fleet-node','ui-persona'],`${w} role`);oneOf(a.engine,KOKORO_ENGINES,`${w} engine`);oneOf(a.g2p,['misaki.en-us'],`${w} g2p`);
+    const w=`agentPreset ${a.id}`;onlyKeys(a,['id','displayName','genAudioVoiceId','engine','g2p','speed','blend','a2sweAgent'],w);
+    text(a.displayName,w);text(a.a2sweAgent,`${w} a2sweAgent`);oneOf(a.engine,KOKORO_ENGINES,`${w} engine`);oneOf(a.g2p,['misaki.en-us'],`${w} g2p`);
     if(!new RegExp(`^${a.engine}\\.agent-[a-z0-9-]+$`).test(a.genAudioVoiceId))fail(`${w} genAudioVoiceId must be ${a.engine}.agent-<slug>`);
     finite(a.speed,0.5,2,`${w} speed`);if(!Array.isArray(a.blend)||!a.blend.length)fail(`${w} blend must be non-empty`);
     let total=0;for(const b of a.blend){if(!knownVoices.has(b.voiceId))fail(`${w} blend voice ${b.voiceId} is not a stock Kokoro voice in voice-profiles.json`);finite(b.weight,0.01,1,`${w} blend weight`);total+=b.weight;}
     if(Math.abs(total-1)>1e-6)fail(`${w} blend weights must sum to 1`);
-    if(a.a2sweAgent!==undefined){
+    {
       const agent=registry.agents[a.a2sweAgent];if(!agent)fail(`${w} a2sweAgent ${a.a2sweAgent} is not in voice-profiles.json agents`);
       const profile=registry.profiles.find(p=>p.id===agent.profileId);
       const same=(profile?.blend??[]).length===a.blend.length&&a.blend.every(b=>profile!.blend!.some(x=>x.voiceId===b.voiceId&&Math.abs(x.weight-b.weight)<1e-6));
@@ -120,7 +121,7 @@ export function validateMediaPresetCatalog(value:unknown,registry:VoiceRegistry=
     }
   }
   for(const r of c.reviewWorkflows){
-    const w=`reviewWorkflow ${r.id}`;onlyKeys(r,['id','label','maxWordErrorRate','maxSamplePeakDbfs','maxClippedSamples','silence','loudnessToleranceLu','durationTolerance','voiceDistinctness'],w);text(r.label,w);
+    const w=`reviewWorkflow ${r.id}`;onlyKeys(r,['id','label','asrModel','maxWordErrorRate','maxSamplePeakDbfs','maxClippedSamples','silence','loudnessToleranceLu','durationTolerance','voiceDistinctness'],w);text(r.label,w);oneOf(r.asrModel,['tiny.en','base.en','small.en','medium.en'],`${w} asrModel`);
     finite(r.maxWordErrorRate,0,0.5,`${w} maxWordErrorRate`);finite(r.maxSamplePeakDbfs,-12,0,`${w} maxSamplePeakDbfs`);integer(r.maxClippedSamples,0,1000,`${w} maxClippedSamples`);
     const s=r.silence;if(!s)fail(`${w} silence missing`);onlyKeys(s,['thresholdDb','minimumSeconds','maxInternalSeconds','maxLeadingSeconds','maxTrailingSeconds'],`${w} silence`);
     finite(s.thresholdDb,-90,-20,`${w} silence.thresholdDb`);finite(s.minimumSeconds,0.05,5,`${w} silence.minimumSeconds`);
@@ -168,7 +169,7 @@ export function mediaPresetPlan(duration='3m',frameRate='30',resolution='1080p',
     narrationWordBudget:{minimum:Math.floor(d.seconds*1.8),maximum:Math.floor(d.seconds*2.5),kind:'planning-estimate'},
     ffmpegOutputArgs:['-t',String(d.seconds),'-vf',`scale=${r.width}:${r.height}:force_original_aspect_ratio=decrease,pad=${r.width}:${r.height}:(ow-iw)/2:(oh-ih)/2,setsar=1`,
       '-r',rate,'-ar',String(a.sampleRate),'-ac',String(a.channels)],
-    limitations:['Output arguments do not synthesize missing content.','Duration is a target; measure encoded duration.','Native a2swe production currently emits 1080p/30; use an explicit export conversion for other formats.']};
+    limitations:['Output arguments do not synthesize missing content.','Duration is a target; measure encoded duration.','Native a2swe generate runs apply the request mediaPipeline geometry and rate; this resolution/frame-rate plan alone is for explicit export conversion.']};
 }
 
 export function evaluateMediaPreset(plan:ReturnType<typeof mediaPresetPlan>,actual:{durationSeconds:number;width:number;height:number;fps:number;sampleRate:number;channels:number}) {
@@ -201,19 +202,35 @@ export function videoProfileArgs(profile:VideoProfilePreset){
     '-pix_fmt',profile.pixelFormat,...(profile.tag?['-tag:v',profile.tag]:[]),...(profile.profile?['-profile:v',profile.profile]:[])];
 }
 const assColor=(hex:string,alpha='00')=>`&H${alpha}${hex.slice(5,7)}${hex.slice(3,5)}${hex.slice(1,3)}`;
-/** libass force_style for the subtitles filter. SRT renders at PlayResY 288, so pixel sizes are scaled from the 1080p reference. */
-export function captionForceStyle(style:CaptionStylePreset){
-  const scale=288/1080;
+/**
+ * libass force_style for the subtitles filter. SRT renders at PlayResY 288 scaled to the frame height, so sizes are
+ * converted from the 1080-pixel reference on the frame's short side: portrait frames get the same pixel size as landscape.
+ */
+export function captionForceStyle(style:CaptionStylePreset,width:number,height:number){
+  const scale=288/1080*Math.min(width,height)/height;
   return [`FontName=${style.fontFamily}`,`FontSize=${Math.round(style.fontSizePx*scale)}`,`PrimaryColour=${assColor(style.primaryColor)}`,
     `OutlineColour=${assColor(style.outlineColor)}`,`BackColour=${assColor(style.outlineColor,'60')}`,`BorderStyle=${style.box?3:1}`,
     `Outline=${Math.max(0,Math.round(style.outlinePx*scale))}`,'Shadow=0',`Alignment=${style.position==='top'?8:2}`,
     `MarginV=${Math.round(style.marginVerticalPx*scale)}`].join(',');
 }
-/** Resolve an agent preset into the a2swe voice it renders with (when one exists) and the Gen-Audio voice it mirrors. */
+/** Resolve an agent preset into the a2swe voice-profiles.json agent and profile it renders with. */
 export function resolveAgentPreset(id:string,catalog:MediaPresetCatalog=mediaPresets,registry:VoiceRegistry=voiceRegistry()){
   const agent=find('agent',id,catalog);
-  const mapped=agent.a2sweAgent?registry.agents[agent.a2sweAgent]:undefined;
-  return {...agent,a2sweProfileId:mapped?.profileId,renderableInA2swe:!!mapped};
+  const mapped=registry.agents[agent.a2sweAgent];
+  if(!mapped)throw new Error(`agent_preset_unmapped: ${agent.id}`);
+  return {...agent,a2sweProfileId:mapped.profileId};
+}
+/** Split narration text into caption cues of at most maxLines lines of maxCharsPerLine characters, on word boundaries. */
+export function captionChunks(text:string,style:CaptionStylePreset):string[][]{
+  const cues:string[][]=[];let lines:string[]=[],line='';
+  for(const word of text.trim().split(/\s+/).filter(Boolean)){
+    const next=line?`${line} ${word}`:word;
+    if([...next].length<=style.maxCharsPerLine||!line){line=next;continue;}
+    lines.push(line);line=word;
+    if(lines.length===style.maxLines){cues.push(lines);lines=[];}
+  }
+  if(line)lines.push(line);if(lines.length)cues.push(lines);
+  return cues;
 }
 
 export interface MediaPipelineOptions{pipeline?:string;duration?:string;frameRate?:string;resolution?:string;audio?:string;
@@ -238,7 +255,7 @@ export function mediaPipelinePlan(options:MediaPipelineOptions={},catalog:MediaP
     const profile=find('videoProfile',options.videoProfile??encode.videoProfile,catalog);
     const captionStyle=options.captionStyle??encode.captionStyle?find('captionStyle',options.captionStyle??encode.captionStyle,catalog):undefined;
     const [t,seconds,vf,filter,r,rate]=base.ffmpegOutputArgs;
-    video={plan:base,profile,...(captionStyle?{captionStyle,captionForceStyle:captionForceStyle(captionStyle)}:{}),
+    video={plan:base,profile,...(captionStyle?{captionStyle,captionForceStyle:captionForceStyle(captionStyle,base.resolution.width,base.resolution.height)}:{}),
       ffmpegOutputArgs:[t,seconds,vf,filter,r,rate,...videoProfileArgs(profile),'-af',deliveryAudio.filter,...deliveryAudio.args,'-movflags','+faststart']};
     stages.push({stage:'render',resolution:base.resolution,frameRate:base.frameRate,targetFrameCount:base.targetFrameCount});
   }
@@ -249,8 +266,8 @@ export function mediaPipelinePlan(options:MediaPipelineOptions={},catalog:MediaP
   stages.push({stage:'review',workflow});
   return {schemaVersion:'1.1.0',pipeline:{id:pipeline.id,label:pipeline.label},duration,audioProfile:deliveryProfile,agents,video,reviewWorkflow:workflow,stages,
     voiceDistinctness:agents.length>1?blendDistinctness(agents,workflow):undefined,
-    limitations:['Plans describe settings; they do not synthesize, render or review anything by themselves.','Agent presets without a2sweAgent render only in Gen-Audio.',
-      'The native a2swe worker renders 1080p/30 with its built-in encoder; apply other video profiles with scripts/export-media-preset.ps1.']};
+    limitations:['Plans describe settings; they do not synthesize, render or review anything by themselves.',
+      'The native a2swe worker applies the request mediaPipeline (resolution, frame rate, video and audio profile, captions) and ends with media-review.']};
 }
 
 /** Cosine similarity of stock-voice blend weights; identical blends are 1, blends with no shared stock voice are 0. */
@@ -315,6 +332,28 @@ export function evaluateMediaReview(workflowId:string|undefined,metrics:MediaRev
 export function captionCueLines(source:string){
   return source.replace(/\r/g,'').replace(/^WEBVTT.*\n/,'').split(/\n\s*\n/).map(block=>block.split('\n').filter(l=>l.trim()&&!/^\d+$/.test(l.trim())&&!l.includes('-->')))
     .filter(lines=>lines.length).map(lines=>lines.map(l=>l.replace(/<[^>]+>/g,'').trim()));
+}
+
+/**
+ * Machine transcription with the repository's faster-whisper ASR (scripts/video-transcribe.py, local model files only).
+ * python defaults to A2SWE_ASR_PYTHON, then python3/python; it must import faster_whisper and gen_audio.
+ * Review decodes in float32: int8 CPU decoding was observed to be nondeterministic on some hosts, which a gate cannot use.
+ */
+export async function transcribeMedia(file:string,model:AsrModel,python=process.env.A2SWE_ASR_PYTHON){
+  const {mkdtemp,readFile,rm}=await import('node:fs/promises');const os=await import('node:os');const path=await import('node:path');
+  const script=new URL('../../../scripts/video-transcribe.py',import.meta.url);
+  const dir=await mkdtemp(path.join(os.tmpdir(),'a2swe-asr-'));
+  try{
+    const out=path.join(dir,'transcript.json');let last='';
+    for(const candidate of python?[python]:['python3','python']){
+      const run=spawnSync(candidate,[decodeURIComponent(script.pathname.replace(/^\/([A-Za-z]:)/,'$1')),file,'--out',out,'--model',model,'--compute-type','float32'],{encoding:'utf8',maxBuffer:16*1024*1024});
+      if(run.error){last=run.error.message;continue;}
+      if(run.status!==0)throw new Error(`media_review_asr_failed: ${(run.stderr||run.stdout||'').trim().slice(-600)}`);
+      const transcript=JSON.parse(await readFile(out,'utf8')) as {segments:{text:string}[];engine:string;model:string;computeType:string;packages:Record<string,string>};
+      return {text:transcript.segments.map(s=>s.text).join(' ').trim(),engine:transcript.engine,model:transcript.model,computeType:transcript.computeType,packages:transcript.packages,segments:transcript.segments.length};
+    }
+    throw new Error(`media_review_asr_unavailable: ${last}`);
+  }finally{await rm(dir,{recursive:true,force:true});}
 }
 
 function ffmpegBinary(){return process.env.A2SWE_FFMPEG||'ffmpeg';}

@@ -62,8 +62,8 @@ $width,$height = $plan.resolution.width,$plan.resolution.height
 $filter = "scale=${width}:${height}:force_original_aspect_ratio=decrease,pad=${width}:${height}:(ow-iw)/2:(oh-ih)/2,setsar=1"
 $invariant = [Globalization.CultureInfo]::InvariantCulture
 if ($plan.captionStyle) {
-    # SRT renders at libass PlayResY 288, so caption pixel sizes scale from the 1080-pixel reference (same as media-presets.ts captionForceStyle).
-    $style = $plan.captionStyle; $scale = 288 / 1080
+    # SRT renders at libass PlayResY 288 scaled to frame height; caption pixel sizes are relative to a 1080-pixel short side (same as media-presets.ts captionForceStyle), so portrait frames do not get oversized captions.
+    $style = $plan.captionStyle; $scale = 288 / 1080 * [Math]::Min($width,$height) / $height
     $ass = { param($hex, $alpha) '&H' + $alpha + $hex.Substring(5,2) + $hex.Substring(3,2) + $hex.Substring(1,2) }
     $force = @("FontName=$($style.fontFamily)","FontSize=$([Math]::Round($style.fontSizePx*$scale,[MidpointRounding]::AwayFromZero))","PrimaryColour=$(& $ass $style.primaryColor '00')",
         "OutlineColour=$(& $ass $style.outlineColor '00')","BackColour=$(& $ass $style.outlineColor '60')","BorderStyle=$(if ($style.box) { 3 } else { 1 })",
