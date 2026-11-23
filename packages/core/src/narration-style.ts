@@ -14,7 +14,7 @@ export interface OpenerLint { warnings: string[]; errors: string[]; matched: str
 function words(text: string) {
   return text.toLowerCase().normalize('NFKC').replace(/[’‘]/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim();
 }
-/** Tests only the first spoken words. No existing summaries or narration are rewritten. */
+/** Tests only the first spoken words. The shipped config uses error: every project summary opens with its own decision, not a stock label. */
 export function lintNarrationOpening(narration: string, request: NarrationStyleRequest = {}, style: NarrationStyle = narrationStyle): OpenerLint {
   const opening = words(narration);
   const matched = style.bannedOpeners.find((value) => { const prefix = words(value); return opening === prefix || opening.startsWith(prefix + ' '); }) ?? null;

@@ -1,6 +1,6 @@
 # Agent 365
 
-Agent 365: pilot the control plane first. Bottom line: use Agent 365 as the control plane for one accountable pilot; verify ownership, access, action traces, licenses, and preview limits before scaling.
+Agent 365: pilot the control plane first. Run one accountable pilot with Agent 365 as its control plane, and verify ownership, access, action traces, licenses, and preview limits before scaling.
 
 ## Layout
 

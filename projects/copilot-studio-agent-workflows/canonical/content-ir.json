@@ -6,7 +6,7 @@
   "audience": "Makers and solution architects",
   "decision": "Build with agent flows for the deterministic spine and add agents only where judgment is needed.",
   "language": "en",
-  "summary": "Bottom line: let agent flows carry the predictable steps, let generative orchestration route the judgment calls, and add child agents, connected agents and MCP tools only where they earn their place.",
+  "summary": "Agent flows should carry the predictable steps while generative orchestration routes the judgment calls; add child agents, connected agents and MCP tools only where they earn their place.",
   "claims": [
     {
       "claimId": "c1",
@@ -240,7 +240,8 @@
       "Raybot": "Ray bot",
       "Claude Sonnet 4.6": "Claude Sonnet four point six"
     },
-    "narration": "Bottom line: let agent flows carry the predictable steps, let generative orchestration route the judgment calls, and add child agents, connected agents and MCP tools only where they earn their place.\n\nCopilot Studio now builds agents and workflows side by side. An agent flow starts from a trigger, runs at least one action, and can run prompts, call agents and pause for human review.\n\nWith generative orchestration the agent picks the best tools, knowledge, topics and other agents for each request or event. Admins can hold an environment to classic, trigger-phrase orchestration.\n\nAgents can hand work to each other. Child agents are lightweight agents inside the main agent; connected agents live outside it. Multi-agent orchestration is powerful, but only worth it when one agent is not enough.\n\nConnect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. External servers are on you: connect only the ones you trust.\n\nRaybot is a Ray expert agent built in the new Coral runtime on Claude Sonnet 4.6, entirely through Playwright MCP. Its tools include agent workflows, and its audit maps the new Workflows designer.",
+    "narration": "Agent flows should carry the predictable steps while generative orchestration routes the judgment calls; add child agents, connected agents and MCP tools only where they earn their place.\n\nCopilot Studio now builds agents and workflows side by side. An agent flow starts from a trigger, runs at least one action, and can run prompts, call agents and pause for human review.\n\nWith generative orchestration the agent picks the best tools, knowledge, topics and other agents for each request or event. Admins can hold an environment to classic, trigger-phrase orchestration.\n\nAgents can hand work to each other. Child agents are lightweight agents inside the main agent; connected agents live outside it. Multi-agent orchestration is powerful, but only worth it when one agent is not enough.\n\nConnect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. External servers are on you: connect only the ones you trust.\n\nRaybot is a Ray expert agent built in the new Coral runtime on Claude Sonnet 4.6, entirely through Playwright MCP. Its tools include agent workflows, and its audit maps the new Workflows designer.",
     "externalTransfer": false
-  }
+  },
+  "distribution": "external"
 }

@@ -1,6 +1,6 @@
 # Power Platform 2026
 
-Power Platform ALM: govern one release path. Bottom line: use one ALM path; ship a managed artifact, set target config, move data apart, and do DLP, test, license, and release-authorization checks before final go-live.
+Power Platform ALM: govern one release path. Take every solution to go-live on one ALM path: ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.
 
 ## Layout
 

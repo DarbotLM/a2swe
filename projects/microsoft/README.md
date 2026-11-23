@@ -1,6 +1,6 @@
 # Microsoft
 
-Microsoft: map needs to the right layer. Bottom line: Microsoft is a portfolio, not one system; first map the need to Windows, Microsoft 365, Azure, or Copilot, then verify entitlements early.
+Microsoft: map needs to the right layer. Microsoft is a portfolio, not one system; first map the need to Windows, Microsoft 365, Azure or Copilot, then verify entitlements early.
 
 ## Layout
 

@@ -1,6 +1,6 @@
 # Copilot Studio 2026
 
-Copilot Studio 2026: govern intent-to-action agents. Bottom line: use Copilot Studio as a governed agent platform, moving from business intent to useful action while funding workflows that merit scale, with rigor.
+Copilot Studio 2026: govern intent-to-action agents. Copilot Studio works as a governed agent platform that moves business intent to useful action, so fund the workflows that merit scale, with rigor.
 
 ## Layout
 

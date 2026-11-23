@@ -1,6 +1,6 @@
 # Copilot
 
-Copilot: choose the right AI assistant for the job. Bottom line: Copilot is a family, not one tool; choose Chat, Microsoft 365, GitHub, or Studio by job, then verify access, licensing, and grounding.
+Copilot: choose the right AI assistant for the job. Copilot is a family, not one tool; choose Chat, Microsoft 365, GitHub, or Studio by job, then verify access, licensing, and grounding.
 
 ## Layout
 

@@ -6,7 +6,7 @@
   "audience": "Executive decision-makers",
   "decision": "Standardize skills and MCP; govern compatibility and ownership per host.",
   "language": "en",
-  "summary": "Bottom line: standardize skills and MCP, then govern compatibility and ownership for each host.",
+  "summary": "Standardize on skills and MCP, then govern compatibility and ownership for each host.",
   "claims": [
     {
       "claimId": "c1",
@@ -187,7 +187,8 @@
       "MCP": "M C P",
       "API": "A P I"
     },
-    "narration": "Bottom line: standardize skills and MCP, then govern compatibility and ownership for each host.\n\nCowork uses a Microsoft 365 app package. Declarative agents use MCP or REST API actions. GitHub Copilot uses plugin packages with portable and client-specific parts.\n\nReuse skill logic and MCP configuration where tested. Keep authentication, manifests, discovery and client-only components inside each host package.\n\nREST API actions remain supported in declarative agents. Agent Plugins 1.0 adds portability, while legacy GitHub Copilot plugins continue to load.\n\nAssign one owner per capability and service. Publish a host compatibility matrix, version each package, and add routes only when demand justifies lifecycle cost.",
+    "narration": "Standardize on skills and MCP, then govern compatibility and ownership for each host.\n\nCowork uses a Microsoft 365 app package. Declarative agents use MCP or REST API actions. GitHub Copilot uses plugin packages with portable and client-specific parts.\n\nReuse skill logic and MCP configuration where tested. Keep authentication, manifests, discovery and client-only components inside each host package.\n\nREST API actions remain supported in declarative agents. Agent Plugins 1.0 adds portability, while legacy GitHub Copilot plugins continue to load.\n\nAssign one owner per capability and service. Publish a host compatibility matrix, version each package, and add routes only when demand justifies lifecycle cost.",
     "externalTransfer": false
-  }
+  },
+  "distribution": "external"
 }
