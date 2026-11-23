@@ -48,7 +48,8 @@ Each project names its narrator in `projects/<id>/canonical/content-ir.json`:
 blend (profile ids with hyphens are reached through the agent registry). No two projects
 share a resolved voice; `tests/core/voice-profiles.test.ts` enforces it. A project without
 either field falls back to `selectionPolicy` (the default agent voice), so give every new
-project its own voice.
+project its own voice. British (`b*_`) voices read "Copilot" correctly only with a
+`"Copilot": "co pilot"` pronunciation, so those projects carry one.
 
 | Project | Voice field | Profile | Why |
 | --- | --- | --- | --- |
@@ -57,13 +58,13 @@ project its own voice.
 | copilot-code | agentName `darbot-devbox2` | `agent-darbot-devbox2` | the darbot-code node agent's light, quick voice for a coding product |
 | copilot-plugins-2026 | agentName `darbotlm` | `agent-darbotlm` | brisk mixed-timbre explainer for the plugins and connectors analysis |
 | copilot-studio-2026 | agentName `devbox3-agentworkshop-hub` | `agent-devbox3-agentworkshop-hub` | workshop-hub maker voice for the Copilot Studio platform briefing |
-| copilot-studio-agent-workflows | profileId `nova` | `nova` | clear status-reader cadence for a step-by-step agent-flow briefing |
+| copilot-studio-agent-workflows | profileId `af_jessica` | `af_jessica` | clear, practical US voice for a step-by-step agent-flow briefing, distinct from the copilot explainer |
 | copilot-studio-build-to-copilot | profileId `af_river` | `af_river` | calm walkthrough voice for the build-and-publish guide |
 | datadog-cowork-plugin | profileId `am_adam` | `am_adam` | plain engineering voice for the Datadog connector briefing |
-| ignite-copilot | agentName `darbot_devbox1` | `agent-darbot-devbox1` | calm mid-tempo node-agent voice for the internal Ignite engineering recap |
+| ignite-copilot | profileId `bm_lewis` | `bm_lewis` | measured British voice for the internal Ignite engineering recap |
 | mai-code-2 | profileId `optimus` | `optimus` | assertive product-review voice for a model routing comparison |
 | microsoft | profileId `bf_isabella` | `bf_isabella` | poised British voice for the Microsoft portfolio map |
 | microsoft-autopilot-agents | profileId `bm_george` | `bm_george` | formal British voice for a bounded standing-role briefing |
-| microsoft-plugin-architecture | profileId `bm_daniel` | `bm_daniel` | measured British voice for the architecture standard |
+| microsoft-plugin-architecture | profileId `af_aoede` | `af_aoede` | measured US voice for the architecture standard; reads REST API and MCP cleanly where bm_daniel did not |
 | power-platform-2026 | agentName `devbox4-poweragent` | `agent-devbox4-poweragent` | the poweragent node agent's calm low-register voice for Power Platform ALM |
 | power-platform-community-conference | profileId `khortana` | `khortana` | bright, energetic voice for the PPCC conference pitch |
