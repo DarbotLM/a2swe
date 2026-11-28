@@ -1,0 +1,144 @@
+{
+  "audioCleanup": {
+    "actions": [],
+    "after": {
+      "dcOffset": 0.000011468923730717506,
+      "highFrequencyRatio8k": 0.03342242203257172,
+      "rmsDbfs": -26.13387117119386,
+      "spectralFlatness": 3.7519633535820363e-7
+    },
+    "before": {
+      "dcOffset": 0.000011468923730717506,
+      "highFrequencyRatio8k": 0.03342242203257172,
+      "rmsDbfs": -26.13387117119386,
+      "spectralFlatness": 3.7519633535820363e-7
+    },
+    "mode": "off",
+    "policy": {
+      "lowpassHz": "11500",
+      "mode": "off"
+    }
+  },
+  "audioFile": "kokoro_onnx.wav",
+  "audioSha256": "e47c36a0a34141098539b956e8bf6aacdd9e8c333a441ee7b3b9652e40b40c88",
+  "channels": 2,
+  "cleanupPolicy": {
+    "lowpassHz": "11500",
+    "mode": "off"
+  },
+  "contentDigest": "5d99791759bf130fe5e0cd899bb5ac0c98df45e2732a3de9b4eea03053561b6f",
+  "durationSeconds": 10.975,
+  "engine": "kokoro_onnx",
+  "forks": {
+    "kokoro": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro-0.9.4-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "b0ea575ec5f6a15370df4a966ea83435bf0154e04734e5d78ff6b0b059b6b4dc",
+      "url": "https://github.com/DarbotLM/kokoro/commit/af3f19bff5ecc3cdba4a7be3cbb242ef59f632da",
+      "version": "0.9.4"
+    },
+    "kokoro-onnx": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro_onnx-0.6.1-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "94e3584e4b514896b43cd1fd851b160ead3a30b76b7c0144ab50fb86d2c1b702",
+      "url": "https://github.com/DarbotLM/kokoro-onnx/commit/40906b172c7cecff3713f8ecae2e5c9a12687717",
+      "version": "0.6.1"
+    },
+    "misaki": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/misaki-0.9.4+py315.1-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "4d1dc31ddc95237dee127777154a168fa9d88bad43a5d8a7a5a2baf0153c7581",
+      "url": "https://github.com/DarbotLM/misaki/commit/71ce0f636d5ea3ce58dd9b94e35a99f519f2197c",
+      "version": "0.9.4+py315.1"
+    }
+  },
+  "inputSampleRate": 24000,
+  "interpreter": "G:\\a2swe\\.a2swe\\speech315\\python.exe",
+  "mastering": {
+    "gainDb": 6.45,
+    "inputLufs": -22.45,
+    "limitedSampleRatio": 0.01401,
+    "maxLimiterReductionDb": 1.42,
+    "outputLufs": -16.09,
+    "outputTruePeakDbtp": -1.5,
+    "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
+    "targetLufs": -16,
+    "truePeakCeilingDbtp": -1.5
+  },
+  "models": {
+    "voices": {
+      "path": "C:\\Users\\darbot\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
+      "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+    },
+    "weights": {
+      "path": "C:\\Users\\darbot\\AppData\\Local\\a2swe\\toolbox\\models\\kokoro-v1.0.onnx",
+      "sha256": "de99a5b87963ecf31efd0bf02f0f61b79fb03de061273cb1caaea8d90f7d27a4"
+    }
+  },
+  "narrationSha256": "5d99791759bf130fe5e0cd899bb5ac0c98df45e2732a3de9b4eea03053561b6f",
+  "producer": "../../../../../../../../../../packages/core/src/media-remotion.ts",
+  "producerSha256": "80fa23159a4d6f46b4e8b0d4c603dda8c1eed683dc511ec7024ff102235b1da6",
+  "python": "3.15.2",
+  "rawAudio": {
+    "dc": 0.000011468953221778077,
+    "peak": 0.46991124749183655,
+    "rms": 0.04937722187660962
+  },
+  "requestedDurationSeconds": 11.2,
+  "requirementsLockSha256": "0dad9987e0adc0574ed09bfa475005edf2828c21ac06f168664384bb5fb58d8c",
+  "sampleRate": 48000,
+  "schemaVersion": "1.0.0",
+  "segments": [
+    {
+      "endSeconds": 10.475,
+      "index": 0,
+      "startSeconds": 0.25,
+      "text": "The open question is ownership. Before a server joins the agent's tools, someone has to vouch for it, because the tool list will change whenever that server does."
+    }
+  ],
+  "speechRuntimeSha256": "a9e6106191c935032636fc52d1b15feb26695b8c6ac0aefa59e96c1d783923a7",
+  "speechSourcesSha256": "99a2b9ae4160db8d625c38b32ad0ac488d4b3174170500ac88912f446ed3191a",
+  "voice": {
+    "lang": "a",
+    "phonemeSegments": [
+      [
+        "ði ˈOpᵊn kwˈɛsʧᵊn ɪz ˈOnəɹʃˌɪp. bəfˈɔɹ ɐ sˈɜɹvəɹ ʤˈYnz ði ˈAʤᵊnts tˈulz, sˈʌmwˌʌn hæz tə vˈWʧ fɔɹ ɪt, bəkˈʌz ðə tˈul lˈɪst wɪl ʧˈAnʤ wənˈɛvəɹ ðˈæt sˈɜɹvəɹ dˈʌz."
+      ]
+    ],
+    "phonemesSha256": "66e2b7cf1929f9ab0ad8b941bbce55f73612ebd750ac03d20d7612a95683950d",
+    "phonemizer": "misaki",
+    "profileId": "af_heart",
+    "recipe": [
+      {
+        "voiceId": "af_heart",
+        "weight": 1
+      }
+    ],
+    "speed": 1,
+    "spokenSegments": [
+      "The open question is ownership. Before a server joins the agent's tools, someone has to vouch for it, because the tool list will change whenever that server does."
+    ],
+    "voiceTensorSha256": "d583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b"
+  },
+  "voiceProfile": {
+    "description": "Stock Kokoro English style pack.",
+    "id": "af_heart",
+    "kind": "stock",
+    "language": "a",
+    "name": "Heart (stock, US)",
+    "pronunciations": {
+      "Claude Sonnet 4.6": "Claude Sonnet four point six",
+      "Cowork": "co-work",
+      "MCP": "M C P",
+      "Raybot": "Ray bot"
+    },
+    "speed": 1
+  },
+  "generatedProducerSha256": "047e49e7d51cdc2cf04f58950b27d329f9c1ca61849bd7c3a5afa81338cfdea9"
+}

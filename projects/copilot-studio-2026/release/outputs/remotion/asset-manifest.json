@@ -1,20 +1,33 @@
 {
   "schemaVersion": "1.0.0",
-  "contentDigest": "f74aa5f7667aa4d29694cb00f14e5d48a91d501e5deacab66407fab884736fe4",
+  "contentDigest": "01ed01bba9e51e7d7dcf510a9a188c6f59ef269621af435b7af7340fa9339512",
   "audio": {
     "required": true,
     "path": "public/assets/copilot-studio-2026/audio.wav",
     "metadataPath": "audio/narration-metadata.json",
     "narrationManifestPath": "speech/narration-manifest.json",
-    "narrationSha256": "54243c743476616c0d8ebf6067519afc97176f5a05b905985d4b4e32aec5bf0d",
-    "expectedDurationSeconds": 67.95,
+    "narrationSha256": "da9bb40f815925363004c4b783db89a9515b463290fd5d1021e780883262ef11",
+    "expectedDurationSeconds": 53.4,
     "maxDurationDriftSeconds": 0.06666666666666667,
     "sampleRate": 48000,
     "voiceProfile": {
-      "id": "am_michael",
-      "name": "Michael",
+      "id": "agent-devbox3-agentworkshop-hub",
+      "name": "Agent Workshop Hub (node agent)",
       "language": "a",
       "speed": 1,
+      "kind": "synthetic",
+      "blend": [
+        {
+          "voiceId": "am_eric",
+          "weight": 0.55
+        },
+        {
+          "voiceId": "am_liam",
+          "weight": 0.45
+        }
+      ],
+      "description": "Even, conversational US male for the workshop-hub node agent. Original stock-voice blend; matches gen-audio voices/agents/devbox3-agentworkshop-hub.json.",
+      "source": "Gen-Audio weighted Kokoro style-vector mixing; blend authored by Copilot (mai-code-2) on darbotlm",
       "pronunciations": {
         "Cowork": "co-work",
         "Agent 365": "Agent three sixty five",
@@ -23,7 +36,7 @@
         "APIs": "A P I s"
       }
     },
-    "source": "Generated locally from digest-bound narration via Python 3.14 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
+    "source": "Generated locally from digest-bound narration via Python 3.15 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
     "digestBoundInContentIR": true,
     "command": "npm run audio"
   },

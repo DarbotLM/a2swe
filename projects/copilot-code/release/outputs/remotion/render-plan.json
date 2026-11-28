@@ -1,17 +1,17 @@
 {
   "schemaVersion": "1.0.0",
-  "contentDigest": "b4f303db39ee9c7d42a831d1c058586880f0b84acd7ebc11dcce1ee993d332f9",
+  "contentDigest": "4c34bb21d68dbd04c95bbd38dfb69e2f2ee3dc011a1262ff4a327a89db91e980",
   "renderer": "remotion",
   "encodedMp4": "core-managed-on-render",
   "encodedMp4Path": "dist/render.mp4",
-  "dependencyMode": "local-only; no automatic package install, model download, or cloud speech fallback; Python 3.14 local Kokoro/Kokoro-ONNX model paths required",
-  "reason": "Core invokes this 1080p Remotion MP4 project during production. The renderer synthesizes digest-bound narration with local Python 3.14 Kokoro ONNX (or explicit Kokoro/Misaki), measures the resulting WAV, derives scene frames, encodes MP4, and requires encoded-media QC.",
+  "dependencyMode": "local-only; no automatic package install, model download, or cloud speech fallback; Python 3.15 local Kokoro/Kokoro-ONNX model paths required",
+  "reason": "Core invokes this 1080p Remotion MP4 project during production. The renderer synthesizes digest-bound narration with local Python 3.15 Kokoro ONNX (or explicit Kokoro/Misaki), measures the resulting WAV, derives scene frames, encodes MP4, and requires encoded-media QC.",
   "composition": {
     "id": "copilot-code",
     "width": 1920,
     "height": 1080,
     "fps": 30,
-    "durationInFrames": 2381,
+    "durationInFrames": 2652,
     "sampleRate": 48000
   },
   "paths": {

@@ -1,0 +1,405 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+  "renderSpecDigest": "b5fe2a288cd71f5c12c47a564a5643963158fdc63fa00a4ee0afb4d7af20a523",
+  "releaseDigest": "086bbc7c464ea0dcbb6e824030e15d98638f5332f1ae039a5c861643386cb08f",
+  "assetInventoryDigest": "930083040ffbc9cc4b9cb9194a098a24e216f935abab04da9646b821a5fb7de6",
+  "outputs": [
+    {
+      "format": "html",
+      "path": "outputs/index.html",
+      "digest": "5da85c35391a525fade9f58d35801e74a1f090d851df1a3eaeeab9c5001c27c2",
+      "mediaType": "text/html; charset=utf-8",
+      "byteSize": 440386,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-html-accessible-3"
+    },
+    {
+      "format": "adaptiveDeck",
+      "path": "outputs/deck.deck.json",
+      "digest": "42fdff0f612b458d7bc8e5c1418d74d5739007b8477bb9dce0dc8db9661938f9",
+      "mediaType": "application/vnd.adaptive-deck+json; charset=utf-8",
+      "byteSize": 451679,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-adaptive-deck-schema-3"
+    },
+    {
+      "format": "pptx",
+      "path": "outputs/deck.pptx",
+      "digest": "7ff565789efecda93752e9d312cb67a66e7751f56ec5083a31d3d41e87e70870",
+      "mediaType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "byteSize": 416955,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-pptx-ooxml-8"
+    },
+    {
+      "format": "docx",
+      "path": "outputs/document.docx",
+      "digest": "6cf5d37b2d595538133c02d5d2725d09b4dd7151cfb2558b66d92e98d65b4248",
+      "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "byteSize": 342736,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-docx-ooxml-5"
+    },
+    {
+      "format": "pdf",
+      "path": "outputs/document.pdf",
+      "digest": "3aa240137ed5b6e68f70932954ee1ac9640f84df769a08c068d21bd9b330e4ac",
+      "mediaType": "application/pdf",
+      "byteSize": 305125,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-pdf-searchable-5"
+    },
+    {
+      "format": "png",
+      "path": "outputs/raster.png",
+      "digest": "3cbe63ae045badd4267deb8a79f6e4ebef0d9c66d2013ed272c886c3fa8f314c",
+      "mediaType": "image/png",
+      "byteSize": 241636,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-png-raster-1080p-3"
+    },
+    {
+      "format": "jpeg",
+      "path": "outputs/raster.jpg",
+      "digest": "f69032b7576bf120180b991e8dd3decd6cc8e107e5c45c71e41f46de27b43c6e",
+      "mediaType": "image/jpeg",
+      "byteSize": 252085,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-jpeg-raster-1080p-3"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/render-plan.json",
+      "digest": "6e710f52dde2491874820ed2901d06a13384fb9817762b5f03bf3a4e58899ec7",
+      "mediaType": "application/json",
+      "byteSize": 2078,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/package.json",
+      "digest": "546b03e773df0a5a6f92943964115278c06e32d794a9ec8842e4292f57f41187",
+      "mediaType": "application/json",
+      "byteSize": 677,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/requirements.lock.txt",
+      "digest": "0dad9987e0adc0574ed09bfa475005edf2828c21ac06f168664384bb5fb58d8c",
+      "mediaType": "text/plain",
+      "byteSize": 1733,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/timeline.json",
+      "digest": "01b74c6514e28a8f106219cc716c1417d39ae2be9419a4fbea4f1e934699d849",
+      "mediaType": "application/json",
+      "byteSize": 21422,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/asset-manifest.json",
+      "digest": "326cfba6f218685bff8c8a20534eb7c91fb57265cd2c01a444f9d49084f58ab4",
+      "mediaType": "application/json",
+      "byteSize": 1176,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/speech/narration-manifest.json",
+      "digest": "66b5560f3ccea26c8932a022a73e9949632659c8e4cfbe359a651cb04f5621e2",
+      "mediaType": "application/json",
+      "byteSize": 3951,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/tsconfig.json",
+      "digest": "173b7308d4da5541c033e42746ff638d1da41d98f64ca976893255a05bdf0c0e",
+      "mediaType": "application/json",
+      "byteSize": 397,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/remotion.config.ts",
+      "digest": "6390bc29cd9b1db2a6a1470e4760f20b22d99e11d166a92d66dee067768f6383",
+      "mediaType": "text/typescript",
+      "byteSize": 351,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/scripts/synthesize-audio.mjs",
+      "digest": "8c5964e61abdca576283fecf863f97e4c0647b128f6a04aa0c3aa475525eedc9",
+      "mediaType": "text/javascript",
+      "byteSize": 1708,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/scripts/synthesize-audio.py",
+      "digest": "047e49e7d51cdc2cf04f58950b27d329f9c1ca61849bd7c3a5afa81338cfdea9",
+      "mediaType": "text/x-python",
+      "byteSize": 28717,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/scripts/speech_runtime.py",
+      "digest": "a9e6106191c935032636fc52d1b15feb26695b8c6ac0aefa59e96c1d783923a7",
+      "mediaType": "text/x-python",
+      "byteSize": 6092,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/speech-sources.json",
+      "digest": "99a2b9ae4160db8d625c38b32ad0ac488d4b3174170500ac88912f446ed3191a",
+      "mediaType": "application/json",
+      "byteSize": 307,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/scripts/audio-qa.mjs",
+      "digest": "6aac526b1f03ed0374767921119ef401ff7893fc41f094d7d38252cdabde313d",
+      "mediaType": "text/javascript",
+      "byteSize": 18604,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/scripts/render-mp4.mjs",
+      "digest": "9e4b367e43404465f5a101e89eb4707dd7dd2bfe2ae2fe546cb649a0bea74d9e",
+      "mediaType": "text/javascript",
+      "byteSize": 15454,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/scripts/verify-mp4.mjs",
+      "digest": "ccbf25f5c1cd14dc1e4f4d645d3ad3f7f9edc7464c7685693e4ff7596b16e18c",
+      "mediaType": "text/javascript",
+      "byteSize": 5728,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/src/content.json",
+      "digest": "a4971ac6477cf131fe912aca09a681237e7a88a50ebd9d2b04431862f4533478",
+      "mediaType": "application/json",
+      "byteSize": 12803,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/src/index.tsx",
+      "digest": "98b03b1da7aa397e0fc89cb4600c418d3572b389cb1831b1e72e9b4400a5a34e",
+      "mediaType": "text/typescript",
+      "byteSize": 93,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/src/Root.tsx",
+      "digest": "19aab88f75c3d22f3aaf452cfeb436bdca4273d4d093821669679cc312b449f6",
+      "mediaType": "text/typescript",
+      "byteSize": 15125,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/src/palette.ts",
+      "digest": "fcf319df9ec5d164dc12ec9d2e43b30622492b8c3e72970fe094008a4255a4a8",
+      "mediaType": "text/typescript",
+      "byteSize": 3897,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/src/Visuals.tsx",
+      "digest": "4a65117c290e571c27c17785f7d0b61046e7e8b78d535b39211082305750dd6a",
+      "mediaType": "text/typescript",
+      "byteSize": 15237,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/visuals/01-one-studio.mmd",
+      "digest": "5523e33e611aa681181596fb3050437ec6da28b861295754a32967930e19da43",
+      "mediaType": "text/plain",
+      "byteSize": 152,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/visuals/02-orchestrate.mmd",
+      "digest": "d24966cee4928ae7ba45bfcc2068ebfd1ef9165d95229f90480f18eb96942810",
+      "mediaType": "text/plain",
+      "byteSize": 185,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/visuals/03-connected-agents.mmd",
+      "digest": "10fe15248fb38b6932c190c3b5c289bee2ea295dd5a76030efe3baef542e4316",
+      "mediaType": "text/plain",
+      "byteSize": 183,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/visuals/04-mcp-tools.mmd",
+      "digest": "e33afa1e03cfd514f75614388e71768e4b8a2017875b3331ff0070af61bb4dcc",
+      "mediaType": "text/plain",
+      "byteSize": 148,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/visuals/05-raybot.mmd",
+      "digest": "3415d2030b9389b07eec54f5cc7b1b85f98103e6ecb4712bac3e9224fc06fb1b",
+      "mediaType": "text/plain",
+      "byteSize": 197,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/visuals/01-one-studio.png",
+      "digest": "26a82299af08cf3d7fb1eac31b8f912b9574fbe7d47a56dbe8716cac3f33a561",
+      "mediaType": "image/png",
+      "byteSize": 47572,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/visuals/02-orchestrate.png",
+      "digest": "6252796840b75ed6ab979a160a1915e574cb092110ab915635a82fed925970c2",
+      "mediaType": "image/png",
+      "byteSize": 92316,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/visuals/03-connected-agents.png",
+      "digest": "3501ac8cbd0a97540b6abf8d563ebd47d3d7093d1e1cc43d5cd7423e80af78d5",
+      "mediaType": "image/png",
+      "byteSize": 59347,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/visuals/04-mcp-tools.png",
+      "digest": "1b0f48a400c7b0afeb9e2d115c60b3c6c559570b4993b306886d7676a84b34a6",
+      "mediaType": "image/png",
+      "byteSize": 44592,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/visuals/05-raybot.png",
+      "digest": "ec23d1e8090484c66436e50ac6df5e01c474174a9c50227e389da103da3ea54c",
+      "mediaType": "image/png",
+      "byteSize": 73526,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/public/assets/copilot-studio-agent-workflows/audio.wav",
+      "digest": "491680b6a96577eb1c39f857966fe210e9bc4bd5cb7781144ee7d883dd8e1cce",
+      "mediaType": "audio/wav",
+      "byteSize": 13953644,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/audio/narration-metadata.json",
+      "digest": "f853b79d694e6af5a27e3508f0fb659d68eebf8a6cda518063c631982b8a4b9f",
+      "mediaType": "application/json",
+      "byteSize": 11946,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/dist/render.mp4",
+      "digest": "26050d8f980414aff51a1cd4bfaaa89c391df09904c49f1f0303926ea77138b6",
+      "mediaType": "video/mp4",
+      "byteSize": 11315218,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/qc/render-receipt.json",
+      "digest": "dfa9c608c8b1d77456cc8608d65e2d7ec656a16ddb59ba5cf3237d5837cc7d1d",
+      "mediaType": "application/json",
+      "byteSize": 368,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/qc/audio-qa.json",
+      "digest": "8d8e010a805e07dcad33cc22a580814cce14a112c103f3f7ac00ea61339ade23",
+      "mediaType": "application/json",
+      "byteSize": 6071,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/qc/audio-spectrogram.svg",
+      "digest": "a20d4db04c24beeb766b45b1c073e8292f6639bd700180a888adb34858366b15",
+      "mediaType": "image/svg+xml",
+      "byteSize": 447042,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    },
+    {
+      "format": "remotion",
+      "path": "outputs/remotion/qc/mp4-qc.json",
+      "digest": "7956e20c8f4f39553168def39fb49465972d12afd01a2b13bc09fbe8f5fec832",
+      "mediaType": "application/json",
+      "byteSize": 3567,
+      "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+      "adapter": "a2swe-remotion-mp4-adapter-15"
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "contentId": "copilot-studio-2026",
-  "contentDigest": "f74aa5f7667aa4d29694cb00f14e5d48a91d501e5deacab66407fab884736fe4",
-  "text": "Bottom line: use Copilot Studio as a governed agent platform, moving from business intent to useful action while funding workflows that merit scale, with rigor.\n\nCopilot Studio is a low-code studio for building and managing agents. Teams create agents, workflows and agent flows tied to business data, systems and work channels.\n\nGenerative orchestration is the decision layer. It lets an agent choose topics, tools, knowledge or other agents, ask for missing input, and then compose the response.\n\nTools are where intent turns into action. Govern connectors, agent flows, prompts, REST APIs, MCP and computer use for both modern apps and legacy screens under policy.\n\nScale only with enterprise controls attached. Data policies, audit logs, Agent 365, Entra identities, spend controls and evaluations keep the platform managed at scale.",
+  "contentDigest": "01ed01bba9e51e7d7dcf510a9a188c6f59ef269621af435b7af7340fa9339512",
+  "text": "Copilot Studio works as a governed agent platform that moves business intent to useful action, so fund the workflows that merit scale, with rigor.\n\nCopilot Studio is a low-code studio for building and managing agents. Teams create agents, workflows and agent flows tied to business data, systems and work channels.\n\nGenerative orchestration is the decision layer. It lets an agent choose topics, tools, knowledge or other agents, ask for missing input, and then compose the response.\n\nTools are where intent turns into action. Govern connectors, agent flows, prompts, REST APIs, MCP and computer use for both modern apps and legacy screens under policy.\n\nScale only with enterprise controls attached. Data policies, audit logs, Agent 365, Entra identities, spend controls and evaluations keep the platform managed at scale.",
   "segments": [
     {
-      "text": "Bottom line: use Copilot Studio as a governed agent platform, moving from business intent to useful action while funding workflows that merit scale, with rigor.",
+      "text": "Copilot Studio works as a governed agent platform that moves business intent to useful action, so fund the workflows that merit scale, with rigor.",
       "sceneId": "title"
     },
     {
@@ -25,14 +25,27 @@
       "sceneId": "govern-platform"
     }
   ],
-  "narrationSha256": "54243c743476616c0d8ebf6067519afc97176f5a05b905985d4b4e32aec5bf0d",
+  "narrationSha256": "da9bb40f815925363004c4b783db89a9515b463290fd5d1021e780883262ef11",
   "language": "en",
   "externalTransfer": false,
   "voiceProfile": {
-    "id": "am_michael",
-    "name": "Michael",
+    "id": "agent-devbox3-agentworkshop-hub",
+    "name": "Agent Workshop Hub (node agent)",
     "language": "a",
     "speed": 1,
+    "kind": "synthetic",
+    "blend": [
+      {
+        "voiceId": "am_eric",
+        "weight": 0.55
+      },
+      {
+        "voiceId": "am_liam",
+        "weight": 0.45
+      }
+    ],
+    "description": "Even, conversational US male for the workshop-hub node agent. Original stock-voice blend; matches gen-audio voices/agents/devbox3-agentworkshop-hub.json.",
+    "source": "Gen-Audio weighted Kokoro style-vector mixing; blend authored by Copilot (mai-code-2) on darbotlm",
     "pronunciations": {
       "Cowork": "co-work",
       "Agent 365": "Agent three sixty five",

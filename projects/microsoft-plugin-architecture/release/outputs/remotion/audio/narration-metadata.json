@@ -5,16 +5,16 @@
       "speech_boundary_fade"
     ],
     "after": {
-      "dcOffset": -5.477648716556427e-12,
-      "highFrequencyRatio8k": 0.02242931032974594,
-      "rmsDbfs": -27.78946473882847,
-      "spectralFlatness": 1.4103233500186469e-06
+      "dcOffset": -1.9258225222862357e-11,
+      "highFrequencyRatio8k": 0.015388870162235991,
+      "rmsDbfs": -21.50891382874837,
+      "spectralFlatness": 2.0920776902340893e-07
     },
     "before": {
-      "dcOffset": 1.4774937881156802e-05,
-      "highFrequencyRatio8k": 0.02242674197998954,
-      "rmsDbfs": -27.788857871260486,
-      "spectralFlatness": 1.3862435104509074e-06
+      "dcOffset": 9.495517588220537e-06,
+      "highFrequencyRatio8k": 0.015388850187204445,
+      "rmsDbfs": -21.50848037009861,
+      "spectralFlatness": 1.981967919319586e-07
     },
     "mode": "auto",
     "policy": {
@@ -23,52 +23,52 @@
     }
   },
   "audioFile": "public/assets/microsoft-plugin-architecture/audio.wav",
-  "audioSha256": "75b97868736ef96b7130c58cdba7ec34fc493df77673021d49a3f83f6e86b62e",
+  "audioSha256": "2dfdc52ba7a46a29bc2b131eb99ef6b5ce0a9b70d443ddc658f2b750b083cdee",
   "channels": 2,
   "cleanupPolicy": {
     "lowpassHz": "11500",
     "mode": "auto"
   },
-  "contentDigest": "ae83efea40638da36c84bdc8568b95681d7e7e3602b90a30a684d7346ff40fe1",
-  "durationSeconds": 63.475,
+  "contentDigest": "74fa1882901644fe2b65e44ee07885be306a5da0468b098f1336fec8806a93b3",
+  "durationSeconds": 57.0,
   "engine": "kokoro_onnx",
   "forks": {
     "kokoro": {
       "installed_source": {
         "archive_info": {},
-        "url": "https://github.com/dayour/kokoro/releases/download/py314-2026.09.17/kokoro-0.9.4-py3-none-any.whl"
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro-0.9.4-py3-none-any.whl"
       },
-      "locked_wheel_sha256": "f43902798ad657b619f6a955f4ea3d9cead771b1a58e4082023c29bfd486626f",
-      "url": "https://github.com/dayour/kokoro/releases/download/py314-2026.09.17/kokoro-0.9.4-py3-none-any.whl",
+      "locked_wheel_sha256": "b0ea575ec5f6a15370df4a966ea83435bf0154e04734e5d78ff6b0b059b6b4dc",
+      "url": "https://github.com/DarbotLM/kokoro/commit/af3f19bff5ecc3cdba4a7be3cbb242ef59f632da",
       "version": "0.9.4"
     },
     "kokoro-onnx": {
       "installed_source": {
         "archive_info": {},
-        "url": "https://github.com/dayour/kokoro-onnx/releases/download/py314-2026.09.17/kokoro_onnx-0.6.1-py3-none-any.whl"
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro_onnx-0.6.1-py3-none-any.whl"
       },
-      "locked_wheel_sha256": "398c623fa238acb508798a2887022d5a5216de58c7bbe0f2a0d7f28f9de08c1d",
-      "url": "https://github.com/dayour/kokoro-onnx/releases/download/py314-2026.09.17/kokoro_onnx-0.6.1-py3-none-any.whl",
+      "locked_wheel_sha256": "94e3584e4b514896b43cd1fd851b160ead3a30b76b7c0144ab50fb86d2c1b702",
+      "url": "https://github.com/DarbotLM/kokoro-onnx/commit/40906b172c7cecff3713f8ecae2e5c9a12687717",
       "version": "0.6.1"
     },
     "misaki": {
       "installed_source": {
         "archive_info": {},
-        "url": "https://github.com/dayour/misaki/releases/download/py314-2026.09.17/misaki-0.9.4%2Bpy314.1-py3-none-any.whl"
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/misaki-0.9.4+py315.1-py3-none-any.whl"
       },
-      "locked_wheel_sha256": "931dad3ff39b246a3920963b2812f03994f6cef49de71467670f39a10f964c2f",
-      "url": "https://github.com/dayour/misaki/releases/download/py314-2026.09.17/misaki-0.9.4%2Bpy314.1-py3-none-any.whl",
-      "version": "0.9.4+py314.1"
+      "locked_wheel_sha256": "4d1dc31ddc95237dee127777154a168fa9d88bad43a5d8a7a5a2baf0153c7581",
+      "url": "https://github.com/DarbotLM/misaki/commit/71ce0f636d5ea3ce58dd9b94e35a99f519f2197c",
+      "version": "0.9.4+py315.1"
     }
   },
   "inputSampleRate": 24000,
-  "interpreter": "C:\\Users\\dayour\\Downloads\\anything2explainer-main\\a2swe\\.venv\\Scripts\\python.exe",
+  "interpreter": "G:\\a2swe\\.a2swe\\speech315\\python.exe",
   "mastering": {
-    "gainDb": 8.52,
-    "inputLufs": -24.22,
-    "limitedSampleRatio": 0.02953,
-    "maxLimiterReductionDb": 5.38,
-    "outputLufs": -16.05,
+    "gainDb": 2.32,
+    "inputLufs": -18.32,
+    "limitedSampleRatio": 0.00323,
+    "maxLimiterReductionDb": 1.5,
+    "outputLufs": -16.01,
     "outputTruePeakDbtp": -1.5,
     "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
     "targetLufs": -16.0,
@@ -76,69 +76,71 @@
   },
   "models": {
     "voices": {
-      "path": "C:\\Users\\dayour\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
+      "path": "C:\\Users\\darbot\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
       "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
     },
     "weights": {
-      "path": "C:\\Users\\dayour\\Downloads\\kokoro-onnx\\kokoro-v1.0.onnx",
-      "sha256": "38d9b475042451924cfc9313cdf1e996da27228ab51ffa96a69e7ac7c6942bfa"
+      "path": "C:\\Users\\darbot\\AppData\\Local\\a2swe\\toolbox\\models\\kokoro-v1.0.onnx",
+      "sha256": "de99a5b87963ecf31efd0bf02f0f61b79fb03de061273cb1caaea8d90f7d27a4"
     }
   },
-  "narrationSha256": "05ecdf45223573ec64294d7b334b1fc1ea9e2b1d29358875cca11f24bae1c225",
+  "narrationSha256": "31d1ab7c4b4c53df74d116f2c09f02940b99142bf1bebb443139a313aea260d1",
   "producer": "scripts/synthesize-audio.py",
-  "producerSha256": "9b340609806cafabe92280b3cbd57966f31c3700266f327d6e68193a185b2b4c",
-  "python": "3.14.7",
+  "producerSha256": "047e49e7d51cdc2cf04f58950b27d329f9c1ca61849bd7c3a5afa81338cfdea9",
+  "python": "3.15.2",
   "rawAudio": {
-    "dc": 1.4774933087835873e-05,
-    "peak": 0.579601526260376,
-    "rms": 0.040792665436775954
+    "dc": 9.49551438418619e-06,
+    "peak": 0.7671084403991699,
+    "rms": 0.08405788032550295
   },
   "requestedDurationSeconds": 75.0,
-  "requirementsLockSha256": "30248e0fcbac29821c201dd4469354f681c0cc0fb240a5485841a8f8ea790a01",
+  "requirementsLockSha256": "0dad9987e0adc0574ed09bfa475005edf2828c21ac06f168664384bb5fb58d8c",
   "sampleRate": 48000,
   "schemaVersion": "1.0.0",
   "segments": [
     {
-      "endSeconds": 8.275,
+      "endSeconds": 6.8,
       "index": 0,
       "sceneId": "title",
       "startSeconds": 0.25,
-      "text": "Bottom line: standardize skills and MCP, then govern compatibility and ownership for each host."
+      "text": "Standardize on skills and MCP, then govern compatibility and ownership for each host."
     },
     {
-      "endSeconds": 23.9,
+      "endSeconds": 21.275,
       "index": 1,
       "sceneId": "three-routes",
-      "startSeconds": 8.825,
+      "startSeconds": 7.35,
       "text": "Cowork uses a Microsoft 365 app package. Declarative agents use MCP or REST API actions. GitHub Copilot uses plugin packages with portable and client-specific parts."
     },
     {
-      "endSeconds": 36.8,
+      "endSeconds": 33.2,
       "index": 2,
       "sceneId": "reuse-boundary",
-      "startSeconds": 24.45,
+      "startSeconds": 21.825,
       "text": "Reuse skill logic and MCP configuration where tested. Keep authentication, manifests, discovery and client-only components inside each host package."
     },
     {
-      "endSeconds": 49.6,
+      "endSeconds": 44.6,
       "index": 3,
       "sceneId": "supported-paths",
-      "startSeconds": 37.35,
+      "startSeconds": 33.75,
       "text": "REST API actions remain supported in declarative agents. Agent Plugins 1.0 adds portability, while legacy GitHub Copilot plugins continue to load."
     },
     {
-      "endSeconds": 62.975,
+      "endSeconds": 56.5,
       "index": 4,
       "sceneId": "portfolio",
-      "startSeconds": 50.15,
+      "startSeconds": 45.15,
       "text": "Assign one owner per capability and service. Publish a host compatibility matrix, version each package, and add routes only when demand justifies lifecycle cost."
     }
   ],
+  "speechRuntimeSha256": "a9e6106191c935032636fc52d1b15feb26695b8c6ac0aefa59e96c1d783923a7",
+  "speechSourcesSha256": "99a2b9ae4160db8d625c38b32ad0ac488d4b3174170500ac88912f446ed3191a",
   "voice": {
     "lang": "a",
     "phonemeSegments": [
       [
-        "b\u02c8\u0251T\u0259m l\u02c8In: st\u02c8\u00e6nd\u0259\u0279d\u02ccIz sk\u02c8\u026alz \u00e6nd \u02c8\u025bm s\u02c8i p\u02c8i, \u00f0\u02c8\u025bn \u0261\u02c8\u028cv\u0259\u0279n k\u0259mp\u02cc\u00e6T\u0259b\u02c8\u026al\u0259Ti \u00e6nd \u02c8On\u0259\u0279\u0283\u02cc\u026ap f\u0254\u0279 \u02c8i\u02a7 h\u02c8Ost."
+        "st\u02c8\u00e6nd\u0259\u0279d\u02ccIz \u02cc\u0254n sk\u02c8\u026alz \u00e6nd \u02c8\u025bm s\u02c8i p\u02c8i, \u00f0\u02c8\u025bn \u0261\u02c8\u028cv\u0259\u0279n k\u0259mp\u02cc\u00e6T\u0259b\u02c8\u026al\u0259Ti \u00e6nd \u02c8On\u0259\u0279\u0283\u02cc\u026ap f\u0254\u0279 \u02c8i\u02a7 h\u02c8Ost."
       ],
       [
         "k\u02ccOw\u02c8\u025c\u0279k j\u02c8uz\u1d7bz \u0250 m\u02c8Ik\u0279\u0259s\u02cc\u0251ft \u03b8\u0279\u02c8i s\u02c8\u026aksti f\u02c8Iv \u02c8\u00e6p p\u02c8\u00e6k\u026a\u02a4. d\u0259kl\u02c8\u025b\u0279\u0259T\u026av \u02c8A\u02a4\u1d4ants j\u02c8uz \u02c8\u025bm s\u02c8i p\u02c8i \u0254\u0279 \u0279\u02c8\u025bst \u0250 p\u02c8i \u02ccI \u02c8\u00e6k\u0283\u0259nz. \u0261\u02cc\u026ath\u02c8\u028cb k\u02c8Op\u02ccIl\u0259t j\u02c8uz\u1d7bz pl\u02c8\u028c\u0261\u026an p\u02c8\u00e6k\u026a\u02a4\u1d7bz w\u026a\u00f0 p\u02c8\u0254\u0279T\u0259b\u1d4al \u00e6nd kl\u02ccI\u0259ntsp\u0259s\u02c8\u026af\u026ak p\u02c8\u0251\u0279ts."
@@ -153,23 +155,31 @@
         "\u0259s\u02c8In w\u02c8\u028cn \u02c8On\u0259\u0279 p\u025c\u0279 k\u02ccAp\u0259b\u02c8\u026al\u0259Ti \u00e6nd s\u02c8\u025c\u0279v\u0259s. p\u02c8\u028cbl\u026a\u0283 \u0250 h\u02c8Ost k\u0259mp\u02cc\u00e6T\u0259b\u02c8\u026al\u0259Ti m\u02c8At\u0279\u026aks, v\u02c8\u025c\u0279\u0292\u0259n \u02c8i\u02a7 p\u02c8\u00e6k\u026a\u02a4, \u00e6nd \u02c8\u00e6d \u0279\u02c8uts \u02c8Onli w\u02cc\u025bn d\u0259m\u02c8\u00e6nd \u02a4\u02c8\u028cst\u0259f\u02ccIz l\u02c8IfsIk\u1d4al k\u02c8\u0254st."
       ]
     ],
-    "phonemesSha256": "71eae5f28a2160993528ea7dd7e180f25f352aac7e5965f470615dc350752fd8",
+    "phonemesSha256": "2de92087258878bda1b2bda2230970bd4542bf2b45ad4ef6533ff354e1b252e7",
     "phonemizer": "misaki",
-    "profileId": "am_michael",
+    "profileId": "af_aoede",
+    "recipe": [
+      {
+        "voiceId": "af_aoede",
+        "weight": 1.0
+      }
+    ],
     "speed": 1,
     "spokenSegments": [
-      "Bottom line: standardize skills and M C P, then govern compatibility and ownership for each host.",
+      "Standardize on skills and M C P, then govern compatibility and ownership for each host.",
       "co-work uses a Microsoft three sixty five app package. Declarative agents use M C P or REST A P I actions. GitHub Copilot uses plugin packages with portable and client-specific parts.",
       "Reuse skill logic and M C P configuration where tested. Keep authentication, manifests, discovery and client-only components inside each host package.",
       "REST A P I actions remain supported in declarative agents. Agent Plugins 1.0 adds portability, while legacy GitHub Copilot plugins continue to load.",
       "Assign one owner per capability and service. Publish a host compatibility matrix, version each package, and add routes only when demand justifies lifecycle cost."
     ],
-    "voiceTensorSha256": "1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1"
+    "voiceTensorSha256": "4a004c33430762e2461eedb2013fad808ef4ab3121f5300f554476caf58d8361"
   },
   "voiceProfile": {
-    "id": "am_michael",
+    "description": "Stock Kokoro English style pack.",
+    "id": "af_aoede",
+    "kind": "stock",
     "language": "a",
-    "name": "Michael",
+    "name": "Aoede (stock, US)",
     "pronunciations": {
       "API": "A P I",
       "Cowork": "co-work",

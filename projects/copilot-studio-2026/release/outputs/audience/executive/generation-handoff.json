@@ -1,0 +1,216 @@
+{
+  "schemaVersion": "1.0.0",
+  "audience": {
+    "schemaVersion": "1.0.0",
+    "profile": "executive",
+    "label": "Executive decision-makers",
+    "context": "general"
+  },
+  "provenance": {
+    "contentId": "copilot-studio-2026",
+    "contentDigest": "01ed01bba9e51e7d7dcf510a9a188c6f59ef269621af435b7af7340fa9339512",
+    "domainDigest": "bfc030cc8e8f14f86a164aad9db24305bcde8f292e79ed09452bf138fab97624",
+    "canonicalFacts": "canonical/content-ir.json",
+    "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
+  },
+  "authoringInstructions": "Target audience: Executive decision-makers. Context: General project. Lead with the decision and business outcome. Explain strategic implications, material risks and the next executive action before implementation detail. Decision focus: Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing. Keep research and canonical claim wording/evidence unchanged across audiences. Store perspective in agent/audience-perspective.json; use the overlay for narrative, questions and implications, never as a source of facts. EBC uses Present slides, humans use the wiki and agents use agent cards. Read release/outputs/audience/executive/generation-handoff.json when adapting future video scripts, narration or presentations.",
+  "decision": {
+    "canonical": "Fund governed agent scale where workflows merit managed automation.",
+    "perspective": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing."
+  },
+  "title": "Copilot Studio 2026: govern intent-to-action agents",
+  "summary": "Copilot Studio works as a governed agent platform that moves business intent to useful action, so fund the workflows that merit scale, with rigor.",
+  "videoScript": {
+    "narrativeGuidance": "Lead with the decision and business outcome. Explain strategic implications, material risks and the next executive action before implementation detail.",
+    "canonicalNarration": "Copilot Studio works as a governed agent platform that moves business intent to useful action, so fund the workflows that merit scale, with rigor.\n\nCopilot Studio is a low-code studio for building and managing agents. Teams create agents, workflows and agent flows tied to business data, systems and work channels.\n\nGenerative orchestration is the decision layer. It lets an agent choose topics, tools, knowledge or other agents, ask for missing input, and then compose the response.\n\nTools are where intent turns into action. Govern connectors, agent flows, prompts, REST APIs, MCP and computer use for both modern apps and legacy screens under policy.\n\nScale only with enterprise controls attached. Data policies, audit logs, Agent 365, Entra identities, spend controls and evaluations keep the platform managed at scale.",
+    "scenes": [
+      {
+        "sectionId": "managed-build",
+        "title": "1. Managed build surface",
+        "sourceNarration": "Copilot Studio is a low-code studio for building and managing agents. Teams create agents, workflows and agent flows tied to business data, systems and work channels.",
+        "speakerNotes": "Evidence: Microsoft Learn overview retrieved through project intake. Interpretation: frame the executive decision as governed platform adoption, not isolated bot creation.",
+        "claimIds": [
+          "c1",
+          "c5"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "1. Managed build surface: Which measurable business outcome justifies a decision now?",
+            "1. Managed build surface: Who owns the outcome, risk acceptance and next investment gate?",
+            "1. Managed build surface: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "orchestrate-choices",
+        "title": "2. Orchestrate choices",
+        "sourceNarration": "Generative orchestration is the decision layer. It lets an agent choose topics, tools, knowledge or other agents, ask for missing input, and then compose the response.",
+        "speakerNotes": "Evidence: orchestration documentation states the default for new standard-harness agents and the selection behavior. Interpretation: descriptions become operating metadata.",
+        "claimIds": [
+          "c2"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "2. Orchestrate choices: Which measurable business outcome justifies a decision now?",
+            "2. Orchestrate choices: Who owns the outcome, risk acceptance and next investment gate?",
+            "2. Orchestrate choices: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "tools-execute",
+        "title": "3. Tools execute work",
+        "sourceNarration": "Tools are where intent turns into action. Govern connectors, agent flows, prompts, REST APIs, MCP and computer use for both modern apps and legacy screens under policy.",
+        "speakerNotes": "Evidence: the tools article lists the supported tool mechanisms and notes governance policies can restrict tools and connectors. Interpretation: action reach needs portfolio policy.",
+        "claimIds": [
+          "c3"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "3. Tools execute work: Which measurable business outcome justifies a decision now?",
+            "3. Tools execute work: Who owns the outcome, risk acceptance and next investment gate?",
+            "3. Tools execute work: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "govern-platform",
+        "title": "4. Govern the platform",
+        "sourceNarration": "Scale only with enterprise controls attached. Data policies, audit logs, Agent 365, Entra identities, spend controls and evaluations keep the platform managed at scale.",
+        "speakerNotes": "Evidence: governance documentation covers data policies, audit visibility, Agent 365 and Entra identities; overview covers evaluations and administration. Interpretation: fund platform operating controls with use-case rollout.",
+        "claimIds": [
+          "c4",
+          "c5"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "4. Govern the platform: Which measurable business outcome justifies a decision now?",
+            "4. Govern the platform: Who owns the outcome, risk acceptance and next investment gate?",
+            "4. Govern the platform: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      }
+    ]
+  },
+  "presentation": {
+    "view": "present.html",
+    "slideOrder": [
+      "managed-build",
+      "orchestrate-choices",
+      "tools-execute",
+      "govern-platform"
+    ]
+  },
+  "citations": [
+    {
+      "evidenceId": "ev-01",
+      "sourceTitle": "Overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+      "retrievedAt": "2026-10-06T20:16:38.547Z"
+    },
+    {
+      "evidenceId": "ev-02",
+      "sourceTitle": "Overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+      "retrievedAt": "2026-10-06T20:16:38.547Z"
+    },
+    {
+      "evidenceId": "ev-03",
+      "sourceTitle": "Overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+      "retrievedAt": "2026-10-06T20:16:38.547Z"
+    },
+    {
+      "evidenceId": "ev-04",
+      "sourceTitle": "Orchestrate agent behavior with generative AI",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions",
+      "retrievedAt": "2026-10-06T20:16:38.738Z"
+    },
+    {
+      "evidenceId": "ev-05",
+      "sourceTitle": "Orchestrate agent behavior with generative AI",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions",
+      "retrievedAt": "2026-10-06T20:16:38.738Z"
+    },
+    {
+      "evidenceId": "ev-06",
+      "sourceTitle": "Orchestrate agent behavior with generative AI",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions",
+      "retrievedAt": "2026-10-06T20:16:38.738Z"
+    },
+    {
+      "evidenceId": "ev-07",
+      "sourceTitle": "Add tools to custom agents",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent",
+      "retrievedAt": "2026-10-06T20:16:38.897Z"
+    },
+    {
+      "evidenceId": "ev-08",
+      "sourceTitle": "Add tools to custom agents",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent",
+      "retrievedAt": "2026-10-06T20:16:38.897Z"
+    },
+    {
+      "evidenceId": "ev-09",
+      "sourceTitle": "Add tools to custom agents",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent",
+      "retrievedAt": "2026-10-06T20:16:38.897Z"
+    },
+    {
+      "evidenceId": "ev-10",
+      "sourceTitle": "Security and governance",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/security-and-governance",
+      "retrievedAt": "2026-10-06T20:16:39.025Z"
+    },
+    {
+      "evidenceId": "ev-11",
+      "sourceTitle": "Security and governance",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/security-and-governance",
+      "retrievedAt": "2026-10-06T20:16:39.025Z"
+    },
+    {
+      "evidenceId": "ev-12",
+      "sourceTitle": "Security and governance",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/security-and-governance",
+      "retrievedAt": "2026-10-06T20:16:39.025Z"
+    },
+    {
+      "evidenceId": "ev-13",
+      "sourceTitle": "Security and governance",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/security-and-governance",
+      "retrievedAt": "2026-10-06T20:16:39.025Z"
+    },
+    {
+      "evidenceId": "ev-14",
+      "sourceTitle": "Overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+      "retrievedAt": "2026-10-06T20:16:38.547Z"
+    },
+    {
+      "evidenceId": "ev-15",
+      "sourceTitle": "Overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+      "retrievedAt": "2026-10-06T20:16:38.547Z"
+    }
+  ]
+}

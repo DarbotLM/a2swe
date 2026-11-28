@@ -5,12 +5,13 @@
   "metadata": {
     "title": "Power Platform ALM: govern one release path",
     "author": "a2swe",
-    "description": "Bottom line: use one ALM path; ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.",
+    "description": "Take every solution to go-live on one ALM path: ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.",
     "tags": [
       "a2swe",
-      "canonical"
+      "canonical",
+      "external"
     ],
-    "contentDigest": "cbbd012a210089240be0cd78f3bec9986a067d9b34533d43eaca31d6a19d8812"
+    "contentDigest": "94b595cd2605825f413dba287ccdedd05d49c83151b15450730bb2e2a0f981bc"
   },
   "theme": {
     "name": "power-platform-2026-brand",
@@ -38,7 +39,7 @@
       "type": "AdaptiveSlide",
       "id": "title",
       "title": "Power Platform ALM: govern one release path",
-      "notes": "Bottom line: use one ALM path; ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.\n\nTreat the suite as one platform for apps, flows, sites, agents and Dataverse data. Put lifecycle, security, test and release choices in one clear decision frame.\n\nBuild change in an unmanaged solution, with source control as the source of truth. Export a managed solution as the build artifact that test and production receive.\n\nKeep configuration and business records on separate tracks. Set connections, references and variables per target, then migrate table rows, because solutions carry no data.\n\nAutomate with pipelines, or use Azure DevOps or GitHub when the route needs it. Before final production, check DLP policy, tests, analytics, approvals and licenses.",
+      "notes": "Take every solution to go-live on one ALM path: ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.\n\nTreat the suite as one platform for apps, flows, sites, agents and Dataverse data. Put lifecycle, security, test and release choices in one clear decision frame.\n\nBuild change in an unmanaged solution, with source control as the source of truth. Export a managed solution as the build artifact that test and production receive.\n\nKeep configuration and business records on separate tracks. Set connections, references and variables per target, then migrate table rows, because solutions carry no data.\n\nAutomate with pipelines, or use Azure DevOps or GitHub when the route needs it. Before final production, check DLP policy, tests, analytics, approvals and licenses.",
       "background": {
         "gradient": {
           "type": "linear",
@@ -67,7 +68,7 @@
         },
         {
           "type": "Tile.Text",
-          "text": "Bottom line: use one ALM path; ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.",
+          "text": "Take every solution to go-live on one ALM path: ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.",
           "style": "subheading",
           "color": "light",
           "horizontalAlignment": "center"

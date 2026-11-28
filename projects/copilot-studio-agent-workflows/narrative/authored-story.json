@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0.0",
+  "variants": {
+    "character": [
+      {
+        "id": "char-decision",
+        "title": "Flows for the spine",
+        "kind": "setup",
+        "sectionId": "one-studio",
+        "speakerId": "rae",
+        "text": "Build the deterministic spine with agent flows, and add agents only where judgment is needed. Both now live in one studio: a flow starts from a trigger, runs actions, and can run prompts, call agents and pause for human review.",
+        "claimIds": ["c1"],
+        "disclosure": "Fictional workplace scene; the recommendation is a proposal grounded in Microsoft Learn evidence.",
+        "emotionHint": "dry",
+        "pace": 1
+      },
+      {
+        "id": "char-orchestrate",
+        "title": "Who routes the request",
+        "kind": "evidence",
+        "sectionId": "orchestrate",
+        "speakerId": "quinn",
+        "text": "Generative orchestration does the routing. For each request or event it picks the tools, knowledge, topics and other agents to use. If an environment needs predictable trigger phrases, an admin can hold it to classic orchestration.",
+        "claimIds": ["c2"],
+        "disclosure": "Fictional workplace scene; orchestration behavior and the admin control are source-bound.",
+        "emotionHint": "neutral",
+        "pace": 1
+      },
+      {
+        "id": "char-agents",
+        "title": "One agent is not enough",
+        "kind": "friction",
+        "sectionId": "connected-agents",
+        "speakerId": "rae",
+        "text": "So when do we split the work? Agents can hand off to each other. Child agents stay lightweight inside the main agent; connected agents live outside it. Multi-agent orchestration is a design choice, not the default.",
+        "claimIds": ["c3"],
+        "disclosure": "Fictional workplace scene; handoff and child-agent behavior come from Microsoft Learn.",
+        "emotionHint": "dry",
+        "pace": 1
+      },
+      {
+        "id": "char-mcp",
+        "title": "Tools that stay current",
+        "kind": "intervention",
+        "sectionId": "mcp-tools",
+        "speakerId": "quinn",
+        "text": "Connect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. The catch is trust: external servers are the maker's responsibility.",
+        "claimIds": ["c4"],
+        "disclosure": "Fictional workplace scene; MCP behavior and the trust boundary are source-bound.",
+        "emotionHint": "neutral",
+        "pace": 1
+      },
+      {
+        "id": "char-trust",
+        "title": "Name the trust boundary",
+        "kind": "friction",
+        "sectionId": "mcp-tools",
+        "speakerId": "narrator",
+        "text": "The open question is ownership. Before a server joins the agent's tools, someone has to vouch for it, because the tool list will change whenever that server does.",
+        "claimIds": ["c4"],
+        "disclosure": "Fictional workplace scene; the ownership question is an interpretation, not an audit finding.",
+        "emotionHint": "neutral",
+        "pace": 1
+      },
+      {
+        "id": "char-raybot",
+        "title": "The pattern, built",
+        "kind": "outcome",
+        "sectionId": "raybot",
+        "speakerId": "rae",
+        "text": "Raybot proves the pattern end to end: a Coral-runtime agent on Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in its tools and an audit of the new Workflows designer. Start there, then add agents only where they earn it.",
+        "claimIds": ["c5"],
+        "disclosure": "Fictional workplace scene; build details come from the DarbotLM raybot README and runbook.",
+        "emotionHint": "warm",
+        "pace": 1
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "hyb-maker",
+        "title": "Maker lens",
+        "kind": "setup",
+        "sectionId": "one-studio",
+        "speakerId": "rae",
+        "text": "Maker view: use agent flows for the deterministic spine. A flow starts from a trigger, runs actions, and can run prompts, call agents and include human review, all in the same studio as the agent.",
+        "claimIds": ["c1"],
+        "disclosure": "Fictional maker viewpoint; the build recommendation is a proposal.",
+        "emotionHint": "dry",
+        "pace": 1
+      },
+      {
+        "id": "hyb-admin",
+        "title": "Admin lens",
+        "kind": "evidence",
+        "sectionId": "orchestrate",
+        "speakerId": "quinn",
+        "text": "Admin view: generative orchestration chooses tools, knowledge, topics and agents per request or event trigger. Where predictability matters more, the environment can be restricted to classic orchestration.",
+        "claimIds": ["c2"],
+        "disclosure": "Fictional admin viewpoint; the environment control is source-bound.",
+        "emotionHint": "neutral",
+        "pace": 1
+      },
+      {
+        "id": "hyb-architect",
+        "title": "Architect lens",
+        "kind": "intervention",
+        "sectionId": "connected-agents",
+        "speakerId": "narrator",
+        "text": "Architect view: child agents are lightweight agents inside the main agent, and agents can hand off to each other. Treat multi-agent orchestration as a design choice made when one agent is not enough.",
+        "claimIds": ["c3"],
+        "disclosure": "Fictional architect viewpoint; agent composition details come from Microsoft Learn.",
+        "emotionHint": "neutral",
+        "pace": 1
+      },
+      {
+        "id": "hyb-security",
+        "title": "Security lens",
+        "kind": "friction",
+        "sectionId": "mcp-tools",
+        "speakerId": "rae",
+        "text": "Security view: MCP servers publish tools and resources that Copilot Studio picks up and keeps current. That convenience moves risk to the maker, who must connect only servers they trust.",
+        "claimIds": ["c4"],
+        "disclosure": "Fictional security viewpoint; the trust responsibility is stated in the MCP article.",
+        "emotionHint": "dry",
+        "pace": 1
+      },
+      {
+        "id": "hyb-builder",
+        "title": "Builder lens",
+        "kind": "outcome",
+        "sectionId": "raybot",
+        "speakerId": "quinn",
+        "text": "Builder view: Raybot runs on the Coral runtime with Claude Sonnet 4.6, was built through Playwright MCP, carries agent workflows in its tools, and audits the new Workflows designer. Copy that path before scaling out.",
+        "claimIds": ["c5"],
+        "disclosure": "Fictional builder viewpoint; build details come from the DarbotLM raybot README and runbook.",
+        "emotionHint": "warm",
+        "pace": 1
+      }
+    ]
+  }
+}

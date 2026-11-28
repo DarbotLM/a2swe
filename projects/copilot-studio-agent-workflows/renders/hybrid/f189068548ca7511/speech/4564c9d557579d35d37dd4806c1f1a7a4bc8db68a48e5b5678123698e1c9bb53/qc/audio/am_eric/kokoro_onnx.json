@@ -1,0 +1,154 @@
+{
+  "audioCleanup": {
+    "actions": [],
+    "after": {
+      "dcOffset": 0.000006670627954008523,
+      "highFrequencyRatio8k": 0.0000930158710463297,
+      "rmsDbfs": -25.137588737795724,
+      "spectralFlatness": 8.01507178405316e-9
+    },
+    "before": {
+      "dcOffset": 0.000006670627954008523,
+      "highFrequencyRatio8k": 0.0000930158710463297,
+      "rmsDbfs": -25.137588737795724,
+      "spectralFlatness": 8.01507178405316e-9
+    },
+    "mode": "off",
+    "policy": {
+      "lowpassHz": "11500",
+      "mode": "off"
+    }
+  },
+  "audioFile": "kokoro_onnx.wav",
+  "audioSha256": "36ae78bdacbf84ae6d73c643a9ec22523fc7afe289bb3ea9e5e00411622d20dc",
+  "channels": 2,
+  "cleanupPolicy": {
+    "lowpassHz": "11500",
+    "mode": "off"
+  },
+  "contentDigest": "2404390615d835bc20ce1adb4052ba1cd5503b2fe9a15b8df0982e252585f167",
+  "durationSeconds": 25.275,
+  "engine": "kokoro_onnx",
+  "forks": {
+    "kokoro": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro-0.9.4-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "b0ea575ec5f6a15370df4a966ea83435bf0154e04734e5d78ff6b0b059b6b4dc",
+      "url": "https://github.com/DarbotLM/kokoro/commit/af3f19bff5ecc3cdba4a7be3cbb242ef59f632da",
+      "version": "0.9.4"
+    },
+    "kokoro-onnx": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro_onnx-0.6.1-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "94e3584e4b514896b43cd1fd851b160ead3a30b76b7c0144ab50fb86d2c1b702",
+      "url": "https://github.com/DarbotLM/kokoro-onnx/commit/40906b172c7cecff3713f8ecae2e5c9a12687717",
+      "version": "0.6.1"
+    },
+    "misaki": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/misaki-0.9.4+py315.1-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "4d1dc31ddc95237dee127777154a168fa9d88bad43a5d8a7a5a2baf0153c7581",
+      "url": "https://github.com/DarbotLM/misaki/commit/71ce0f636d5ea3ce58dd9b94e35a99f519f2197c",
+      "version": "0.9.4+py315.1"
+    }
+  },
+  "inputSampleRate": 24000,
+  "interpreter": "G:\\a2swe\\.a2swe\\speech315\\python.exe",
+  "mastering": {
+    "gainDb": 6.09,
+    "inputLufs": -22.09,
+    "limitedSampleRatio": 0.00206,
+    "maxLimiterReductionDb": 0.92,
+    "outputLufs": -16,
+    "outputTruePeakDbtp": -1.5,
+    "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
+    "targetLufs": -16,
+    "truePeakCeilingDbtp": -1.5
+  },
+  "models": {
+    "voices": {
+      "path": "C:\\Users\\darbot\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
+      "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+    },
+    "weights": {
+      "path": "C:\\Users\\darbot\\AppData\\Local\\a2swe\\toolbox\\models\\kokoro-v1.0.onnx",
+      "sha256": "de99a5b87963ecf31efd0bf02f0f61b79fb03de061273cb1caaea8d90f7d27a4"
+    }
+  },
+  "narrationSha256": "2404390615d835bc20ce1adb4052ba1cd5503b2fe9a15b8df0982e252585f167",
+  "producer": "../../../../../../../../../../packages/core/src/media-remotion.ts",
+  "producerSha256": "80fa23159a4d6f46b4e8b0d4c603dda8c1eed683dc511ec7024ff102235b1da6",
+  "python": "3.15.2",
+  "rawAudio": {
+    "dc": 0.00000667060175273888,
+    "peak": 0.4596673846244812,
+    "rms": 0.05535029764058147
+  },
+  "requestedDurationSeconds": 24.8,
+  "requirementsLockSha256": "0dad9987e0adc0574ed09bfa475005edf2828c21ac06f168664384bb5fb58d8c",
+  "sampleRate": 48000,
+  "schemaVersion": "1.0.0",
+  "segments": [
+    {
+      "endSeconds": 11.375,
+      "index": 0,
+      "startSeconds": 0.25,
+      "text": "Admin view: generative orchestration chooses tools, knowledge, topics and agents per request or event trigger. Where predictability matters more, the environment can be restricted to classic orchestration."
+    },
+    {
+      "endSeconds": 24.775,
+      "index": 1,
+      "startSeconds": 11.925,
+      "text": "Builder view: Raybot runs on the Coral runtime with Claude Sonnet 4.6, was built through Playwright MCP, carries agent workflows in its tools, and audits the new Workflows designer. Copy that path before scaling out."
+    }
+  ],
+  "speechRuntimeSha256": "a9e6106191c935032636fc52d1b15feb26695b8c6ac0aefa59e96c1d783923a7",
+  "speechSourcesSha256": "99a2b9ae4160db8d625c38b32ad0ac488d4b3174170500ac88912f446ed3191a",
+  "voice": {
+    "lang": "a",
+    "phonemeSegments": [
+      [
+        "ˈædmˌɪn vjˈu: ʤˈɛnəɹəTɪv ˌɔɹkəstɹˈAʃən ʧˈuzᵻz tˈulz, nˈɑləʤ, tˈɑpɪks ænd ˈAʤᵊnts pɜɹ ɹəkwˈɛst ɔɹ əvˈɛnt tɹˈɪɡəɹ. wˌɛɹ pɹidˌɪktəbˈɪləTi mˈæTəɹz mˈɔɹ, ði ənvˈIɹənmᵊnt kæn bi ɹəstɹˈɪktᵻd tə klˈæsɪk ˌɔɹkəstɹˈAʃən."
+      ],
+      [
+        "bˈɪldəɹ vjˈu: ɹˈA bˈɑt ɹˈʌnz ˌɔn ðə kˈɔɹəl ɹˈʌntIm wɪð klˈɔd sˈɑnət fˈɔɹ pˈYnt sˈɪks, wʌz bˈɪlt θɹu plˈAɹˌIt ˈɛm sˈi pˈi, kˈɛɹiz ˈAʤᵊnt wˈɜɹkflˌOz ɪn ɪts tˈulz, ænd ˈɔdəts ðə nˈu wˈɜɹkflˌOz dəzˈInəɹ. kˈɑpi ðˈæt pˈæθ bəfˈɔɹ skˈAlɪŋ ˈWt."
+      ]
+    ],
+    "phonemesSha256": "324d48a0891a8b7b3651fb101d3b85cebc3bc9ed8f9c550a8cd380ad1d10f1f2",
+    "phonemizer": "misaki",
+    "profileId": "am_eric",
+    "recipe": [
+      {
+        "voiceId": "am_eric",
+        "weight": 1
+      }
+    ],
+    "speed": 1,
+    "spokenSegments": [
+      "Admin view: generative orchestration chooses tools, knowledge, topics and agents per request or event trigger. Where predictability matters more, the environment can be restricted to classic orchestration.",
+      "Builder view: Ray bot runs on the Coral runtime with Claude Sonnet four point six, was built through Playwright M C P, carries agent workflows in its tools, and audits the new Workflows designer. Copy that path before scaling out."
+    ],
+    "voiceTensorSha256": "e8b5be17edd1e3636901ce7598baafe2dc8dd8ff707a0c23bf9e461add7e2832"
+  },
+  "voiceProfile": {
+    "description": "Stock Kokoro English style pack.",
+    "id": "am_eric",
+    "kind": "stock",
+    "language": "a",
+    "name": "Eric (stock, US)",
+    "pronunciations": {
+      "Claude Sonnet 4.6": "Claude Sonnet four point six",
+      "Cowork": "co-work",
+      "MCP": "M C P",
+      "Raybot": "Ray bot"
+    },
+    "speed": 1
+  },
+  "generatedProducerSha256": "047e49e7d51cdc2cf04f58950b27d329f9c1ca61849bd7c3a5afa81338cfdea9"
+}

@@ -2,7 +2,7 @@
 
 Audience: Engineering executives, platform leaders, and application security teams (general)
 
-Bottom line: route demanding agentic and multi-file work to MAI Code 2, use Code 2 Flash for routine volume, and keep human review, least privilege and tests in the loop.
+Send demanding agentic and multi-file work to MAI Code 2, give routine volume to Code 2 Flash, and keep human review, least privilege and tests in the loop.
 
 ## Source decision
 
@@ -170,6 +170,6 @@ The package does not claim that classifiers eliminate misuse. Evaluation finding
 
 - ev-alignment: MAI Code 2 and MAI Code 2 Flash Model Card — https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf (retrieved 2026-11-20T01:22:39.170Z)
 
-Content digest: 0391b5580b5a016bf44e33a8d5248fab3df2821a1c5124081816693c71e751c4
+Content digest: e2487ef0a448b3e4412d77f0cf9313e73a5d5de7a26c1ed81b5765923a2abee3
 
 Domain digest: a6ca9ec52e5a6c2cef251c2c4b9775ae6bb5fcc00956e1e79bf1c170ef0cf9c0

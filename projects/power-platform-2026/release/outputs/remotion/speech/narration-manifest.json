@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "contentId": "power-platform-2026",
-  "contentDigest": "2e5c391d9580c06b5f86391c4badd0ed17649944b7f3198a92fa0185cca73b75",
-  "text": "Bottom line: use one ALM path; ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.\n\nTreat the suite as one platform for apps, flows, sites, agents and Dataverse data. Put lifecycle, security, test and release choices in one clear decision frame.\n\nBuild change in an unmanaged solution, with source control as the source of truth. Export a managed solution as the build artifact that test and production receive.\n\nKeep configuration and business records on separate tracks. Set connections, references and variables per target, then migrate table rows, because solutions carry no data.\n\nAutomate with pipelines, or use Azure DevOps or GitHub when the route needs it. Before final production, check DLP policy, tests, analytics, approvals and licenses.",
+  "contentDigest": "34b9a4e5b8a105d3e6161dc43e639f0cedd9e186973957ef41054e161f973484",
+  "text": "Take every solution to go-live on one ALM path: ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.\n\nTreat the suite as one platform for apps, flows, sites, agents and Dataverse data. Put lifecycle, security, test and release choices in one clear decision frame.\n\nBuild change in an unmanaged solution, with source control as the source of truth. Export a managed solution as the build artifact that test and production receive.\n\nKeep configuration and business records on separate tracks. Set connections, references and variables per target, then migrate table rows, because solutions carry no data.\n\nAutomate with pipelines, or use Azure DevOps or GitHub when the route needs it. Before final production, check DLP policy, tests, analytics, approvals and licenses.",
   "segments": [
     {
-      "text": "Bottom line: use one ALM path; ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.",
+      "text": "Take every solution to go-live on one ALM path: ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.",
       "sceneId": "title"
     },
     {
@@ -25,14 +25,27 @@
       "sceneId": "release-gate"
     }
   ],
-  "narrationSha256": "c824ee9da0e80a62b617b1e367c82ee0fea6b93a6c495f171e1202d17b3774d9",
+  "narrationSha256": "c9f247ce1be3f52accbb14440811084317a179ed9e24f9bee7cbca9d38ebe888",
   "language": "en",
   "externalTransfer": false,
   "voiceProfile": {
-    "id": "am_michael",
-    "name": "Michael",
+    "id": "agent-devbox4-poweragent",
+    "name": "Power Agent (node agent)",
     "language": "a",
-    "speed": 1,
+    "speed": 0.9,
+    "kind": "synthetic",
+    "blend": [
+      {
+        "voiceId": "am_onyx",
+        "weight": 0.65
+      },
+      {
+        "voiceId": "am_michael",
+        "weight": 0.35
+      }
+    ],
+    "description": "Calm, neutral, lower-register US male for the poweragent node agent. Original stock-voice blend; matches gen-audio voices/agents/devbox4-poweragent.json.",
+    "source": "Gen-Audio weighted Kokoro style-vector mixing; blend authored by Copilot (mai-code-2) on darbotlm",
     "pronunciations": {
       "Cowork": "co-work",
       "ALM": "A L M",

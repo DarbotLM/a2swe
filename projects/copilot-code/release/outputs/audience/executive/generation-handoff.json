@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1.0.0",
+  "audience": {
+    "schemaVersion": "1.0.0",
+    "profile": "executive",
+    "label": "Executive and IT decision-makers",
+    "context": "general"
+  },
+  "provenance": {
+    "contentId": "copilot-code",
+    "contentDigest": "4c34bb21d68dbd04c95bbd38dfb69e2f2ee3dc011a1262ff4a327a89db91e980",
+    "domainDigest": "44c3607b63d919a0e19714eadb83729854cb3e31adadc252c28929b07221af1d",
+    "canonicalFacts": "canonical/content-ir.json",
+    "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
+  },
+  "authoringInstructions": "Target audience: Executive and IT decision-makers. Context: General project. Lead with the decision and business outcome. Explain strategic implications, material risks and the next executive action before implementation detail. Decision focus: Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing. Keep research and canonical claim wording/evidence unchanged across audiences. Store perspective in agent/audience-perspective.json; use the overlay for narrative, questions and implications, never as a source of facts. EBC uses Present slides, humans use the wiki and agents use agent cards. Read release/outputs/audience/executive/generation-handoff.json when adapting future video scripts, narration or presentations.",
+  "decision": {
+    "canonical": "Approve one bounded Frontier pilot only after IT sets the execution, permission, data, GitHub and spend policies and names an accountable business owner.",
+    "perspective": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing."
+  },
+  "title": "Copilot Code: approve a narrow, governed preview pilot",
+  "summary": "Start Copilot Code on one small purpose-built solution, with IT policy set first, a named owner, scoped data, a spend limit and an explicit stop-or-expand review.",
+  "videoScript": {
+    "narrativeGuidance": "Lead with the decision and business outcome. Explain strategic implications, material risks and the next executive action before implementation detail.",
+    "canonicalNarration": "Start Copilot Code on one small purpose-built solution, with IT policy set first, a named owner, scoped data, a spend limit and an explicit stop-or-expand review.\n\nCode is for outcome-led builders, not a replacement for developer tools. Describe a dashboard, team tool, site, transform, automation or script; Code builds a live preview, keeps revertible versions and can publish cloud apps to Copilot Managed Runtime for your organization.\n\nLocal mode works inside a chosen folder and asks approval by default for network, extensions or MCP, shell commands and outside-folder access. Cloud mode is isolated. Microsoft says existing Microsoft 365 governance applies, with audit visibility into code, commands and file activity.\n\nIT must confirm license and enablement, then set auto-approve, execution location, GitHub, organizational data and spend policies. Recommendation: one low-risk business use case, one owner, least data needed, a budget cap, and a stop-or-expand review before broader access.",
+    "scenes": [
+      {
+        "sectionId": "what-code-is",
+        "title": "1. Shift from answers to small solutions",
+        "sourceNarration": "Code is for outcome-led builders, not a replacement for developer tools. Describe a dashboard, team tool, site, transform, automation or script; Code builds a live preview, keeps revertible versions and can publish cloud apps to Copilot Managed Runtime for your organization.",
+        "speakerNotes": "Evidence: Microsoft announcement and Copilot Code overview, retrieved 2026-10-20. Microsoft calls purpose-built solutions a fourth unit of knowledge work; that framing is attributed, not an independent market conclusion. Code remains a Frontier preview and is distinct from GitHub Copilot, its coding agent, Visual Studio Code, Copilot Studio and Copilot Pages.",
+        "claimIds": [
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "1. Shift from answers to small solutions: Which measurable business outcome justifies a decision now?",
+            "1. Shift from answers to small solutions: Who owns the outcome, risk acceptance and next investment gate?",
+            "1. Shift from answers to small solutions: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "safe-operation",
+        "title": "2. Choose the execution boundary deliberately",
+        "sourceNarration": "Local mode works inside a chosen folder and asks approval by default for network, extensions or MCP, shell commands and outside-folder access. Cloud mode is isolated. Microsoft says existing Microsoft 365 governance applies, with audit visibility into code, commands and file activity.",
+        "speakerNotes": "Evidence: Copilot Code overview, build location, Stay in control, and Data protection sections, retrieved 2026-10-20. The permission statement is a documented default, not a guarantee against administrator or user policy changes.",
+        "claimIds": [
+          "c4",
+          "c5"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "2. Choose the execution boundary deliberately: Which measurable business outcome justifies a decision now?",
+            "2. Choose the execution boundary deliberately: Who owns the outcome, risk acceptance and next investment gate?",
+            "2. Choose the execution boundary deliberately: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "pilot-gate",
+        "title": "3. Configure first, then pilot narrowly",
+        "sourceNarration": "IT must confirm license and enablement, then set auto-approve, execution location, GitHub, organizational data and spend policies. Recommendation: one low-risk business use case, one owner, least data needed, a budget cap, and a stop-or-expand review before broader access.",
+        "speakerNotes": "Evidence: requirements and admin pages, retrieved 2026-10-20. Documented defaults include auto-approve on, execution location cloud-only on, GitHub off, and organizational data on for cloud and off for local. These are preview documentation states and may change. The pilot guardrails are recommendations, not product guarantees.",
+        "claimIds": [
+          "c6"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "3. Configure first, then pilot narrowly: Which measurable business outcome justifies a decision now?",
+            "3. Configure first, then pilot narrowly: Who owns the outcome, risk acceptance and next investment gate?",
+            "3. Configure first, then pilot narrowly: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      }
+    ]
+  },
+  "presentation": {
+    "view": "present.html",
+    "slideOrder": [
+      "what-code-is",
+      "safe-operation",
+      "pilot-gate"
+    ]
+  },
+  "citations": [
+    {
+      "evidenceId": "ev-preview",
+      "sourceTitle": "Copilot Code overview (Frontier)",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/code/overview",
+      "retrievedAt": "2026-10-20T22:53:14.682Z"
+    },
+    {
+      "evidenceId": "ev-frontier",
+      "sourceTitle": "Copilot Code overview (Frontier)",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/code/overview",
+      "retrievedAt": "2026-10-20T22:53:14.682Z"
+    },
+    {
+      "evidenceId": "ev-fourth-unit",
+      "sourceTitle": "Introducing the new Copilot with Home, Code and Autopilot",
+      "canonicalUrl": "https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/",
+      "retrievedAt": "2026-10-20T22:53:14.262Z"
+    },
+    {
+      "evidenceId": "ev-build",
+      "sourceTitle": "Copilot Code overview (Frontier)",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/code/overview",
+      "retrievedAt": "2026-10-20T22:53:14.682Z"
+    },
+    {
+      "evidenceId": "ev-versions",
+      "sourceTitle": "Copilot Code overview (Frontier)",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/code/overview",
+      "retrievedAt": "2026-10-20T22:53:14.682Z"
+    },
+    {
+      "evidenceId": "ev-publish",
+      "sourceTitle": "Copilot Code overview (Frontier)",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/code/overview",
+      "retrievedAt": "2026-10-20T22:53:14.682Z"
+    },
+    {
+      "evidenceId": "ev-local",
+      "sourceTitle": "Copilot Code overview (Frontier)",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/code/overview",
+      "retrievedAt": "2026-10-20T22:53:14.682Z"
+    },
+    {
+      "evidenceId": "ev-cloud",
+      "sourceTitle": "Copilot Code overview (Frontier)",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/code/overview",
+      "retrievedAt": "2026-10-20T22:53:14.682Z"
+    },
+    {
+      "evidenceId": "ev-approval-default",
+      "sourceTitle": "Copilot Code overview (Frontier)",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/code/overview",
+      "retrievedAt": "2026-10-20T22:53:14.682Z"
+    },
+    {
+      "evidenceId": "ev-governance",
+      "sourceTitle": "Copilot Code overview (Frontier)",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/code/overview",
+      "retrievedAt": "2026-10-20T22:53:14.682Z"
+    },
+    {
+      "evidenceId": "ev-audit",
+      "sourceTitle": "Copilot Code overview (Frontier)",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/code/overview",
+      "retrievedAt": "2026-10-20T22:53:14.682Z"
+    },
+    {
+      "evidenceId": "ev-license-enable",
+      "sourceTitle": "Manage Copilot Code for your organization (Frontier)",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/code/code-admin",
+      "retrievedAt": "2026-10-20T22:53:15.003Z"
+    },
+    {
+      "evidenceId": "ev-spend",
+      "sourceTitle": "Copilot Code (Frontier) requirements",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/code/code-requirements",
+      "retrievedAt": "2026-10-20T22:53:14.896Z"
+    },
+    {
+      "evidenceId": "ev-auto-approve",
+      "sourceTitle": "Manage Copilot Code for your organization (Frontier)",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/code/code-admin",
+      "retrievedAt": "2026-10-20T22:53:15.003Z"
+    },
+    {
+      "evidenceId": "ev-execution",
+      "sourceTitle": "Manage Copilot Code for your organization (Frontier)",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/code/code-admin",
+      "retrievedAt": "2026-10-20T22:53:15.003Z"
+    },
+    {
+      "evidenceId": "ev-github",
+      "sourceTitle": "Manage Copilot Code for your organization (Frontier)",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/code/code-admin",
+      "retrievedAt": "2026-10-20T22:53:15.003Z"
+    },
+    {
+      "evidenceId": "ev-org-data",
+      "sourceTitle": "Manage Copilot Code for your organization (Frontier)",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/code/code-admin",
+      "retrievedAt": "2026-10-20T22:53:15.003Z"
+    },
+    {
+      "evidenceId": "ev-corroboration",
+      "sourceTitle": "New Microsoft Copilot brings Home, Code and Autopilot together",
+      "canonicalUrl": "https://news.microsoft.com/source/emea/2026/09/new-microsoft-copilot-brings-home-code-and-autopilot-together/",
+      "retrievedAt": "2026-10-20T22:53:15.111Z"
+    }
+  ]
+}

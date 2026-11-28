@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "contentId": "microsoft-plugin-architecture",
-  "contentDigest": "ae83efea40638da36c84bdc8568b95681d7e7e3602b90a30a684d7346ff40fe1",
-  "text": "Bottom line: standardize skills and MCP, then govern compatibility and ownership for each host.\n\nCowork uses a Microsoft 365 app package. Declarative agents use MCP or REST API actions. GitHub Copilot uses plugin packages with portable and client-specific parts.\n\nReuse skill logic and MCP configuration where tested. Keep authentication, manifests, discovery and client-only components inside each host package.\n\nREST API actions remain supported in declarative agents. Agent Plugins 1.0 adds portability, while legacy GitHub Copilot plugins continue to load.\n\nAssign one owner per capability and service. Publish a host compatibility matrix, version each package, and add routes only when demand justifies lifecycle cost.",
+  "contentDigest": "74fa1882901644fe2b65e44ee07885be306a5da0468b098f1336fec8806a93b3",
+  "text": "Standardize on skills and MCP, then govern compatibility and ownership for each host.\n\nCowork uses a Microsoft 365 app package. Declarative agents use MCP or REST API actions. GitHub Copilot uses plugin packages with portable and client-specific parts.\n\nReuse skill logic and MCP configuration where tested. Keep authentication, manifests, discovery and client-only components inside each host package.\n\nREST API actions remain supported in declarative agents. Agent Plugins 1.0 adds portability, while legacy GitHub Copilot plugins continue to load.\n\nAssign one owner per capability and service. Publish a host compatibility matrix, version each package, and add routes only when demand justifies lifecycle cost.",
   "segments": [
     {
-      "text": "Bottom line: standardize skills and MCP, then govern compatibility and ownership for each host.",
+      "text": "Standardize on skills and MCP, then govern compatibility and ownership for each host.",
       "sceneId": "title"
     },
     {
@@ -25,14 +25,16 @@
       "sceneId": "portfolio"
     }
   ],
-  "narrationSha256": "05ecdf45223573ec64294d7b334b1fc1ea9e2b1d29358875cca11f24bae1c225",
+  "narrationSha256": "31d1ab7c4b4c53df74d116f2c09f02940b99142bf1bebb443139a313aea260d1",
   "language": "en",
   "externalTransfer": false,
   "voiceProfile": {
-    "id": "am_michael",
-    "name": "Michael",
+    "id": "af_aoede",
+    "name": "Aoede (stock, US)",
     "language": "a",
     "speed": 1,
+    "kind": "stock",
+    "description": "Stock Kokoro English style pack.",
     "pronunciations": {
       "Cowork": "co-work",
       "Microsoft 365": "Microsoft three sixty five",

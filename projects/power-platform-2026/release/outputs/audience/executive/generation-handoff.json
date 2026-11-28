@@ -1,0 +1,227 @@
+{
+  "schemaVersion": "1.0.0",
+  "audience": {
+    "schemaVersion": "1.0.0",
+    "profile": "executive",
+    "label": "Executive decision-makers",
+    "context": "general"
+  },
+  "provenance": {
+    "contentId": "power-platform-2026",
+    "contentDigest": "34b9a4e5b8a105d3e6161dc43e639f0cedd9e186973957ef41054e161f973484",
+    "domainDigest": "feb03a68a7a71432e7961b889446cf9e9d8c27badf233e9aea54b35a7f72331c",
+    "canonicalFacts": "canonical/content-ir.json",
+    "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
+  },
+  "authoringInstructions": "Target audience: Executive decision-makers. Context: General project. Lead with the decision and business outcome. Explain strategic implications, material risks and the next executive action before implementation detail. Decision focus: Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing. Keep research and canonical claim wording/evidence unchanged across audiences. Store perspective in agent/audience-perspective.json; use the overlay for narrative, questions and implications, never as a source of facts. EBC uses Present slides, humans use the wiki and agents use agent cards. Read release/outputs/audience/executive/generation-handoff.json when adapting future video scripts, narration or presentations.",
+  "decision": {
+    "canonical": "Fund one governed ALM path; ship managed artifacts and move data separately.",
+    "perspective": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing."
+  },
+  "title": "Power Platform ALM: govern one release path",
+  "summary": "Take every solution to go-live on one ALM path: ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.",
+  "videoScript": {
+    "narrativeGuidance": "Lead with the decision and business outcome. Explain strategic implications, material risks and the next executive action before implementation detail.",
+    "canonicalNarration": "Take every solution to go-live on one ALM path: ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.\n\nTreat the suite as one platform for apps, flows, sites, agents and Dataverse data. Put lifecycle, security, test and release choices in one clear decision frame.\n\nBuild change in an unmanaged solution, with source control as the source of truth. Export a managed solution as the build artifact that test and production receive.\n\nKeep configuration and business records on separate tracks. Set connections, references and variables per target, then migrate table rows, because solutions carry no data.\n\nAutomate with pipelines, or use Azure DevOps or GitHub when the route needs it. Before final production, check DLP policy, tests, analytics, approvals and licenses.",
+    "scenes": [
+      {
+        "sectionId": "one-platform",
+        "title": "1. One platform",
+        "sourceNarration": "Treat the suite as one platform for apps, flows, sites, agents and Dataverse data. Put lifecycle, security, test and release choices in one clear decision frame.",
+        "speakerNotes": "Evidence: ALM scope includes Power Apps, Power Automate, Power Pages, Copilot Studio and Dataverse, with governance, testing and release management as ALM disciplines. Interpretation: executives should avoid treating each workload as an isolated release path.",
+        "claimIds": [
+          "c1"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "1. One platform: Which measurable business outcome justifies a decision now?",
+            "1. One platform: Who owns the outcome, risk acceptance and next investment gate?",
+            "1. One platform: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "managed-artifact",
+        "title": "2. Managed artifact",
+        "sourceNarration": "Build change in an unmanaged solution, with source control as the source of truth. Export a managed solution as the build artifact that test and production receive.",
+        "speakerNotes": "Evidence: Microsoft Learn states source control should be the source of truth, unmanaged solutions are for development, and managed exports are build artifacts. Interpretation: test and production should receive the managed package, not ad hoc maker changes.",
+        "claimIds": [
+          "c2"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "2. Managed artifact: Which measurable business outcome justifies a decision now?",
+            "2. Managed artifact: Who owns the outcome, risk acceptance and next investment gate?",
+            "2. Managed artifact: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "config-and-data",
+        "title": "3. Config and data",
+        "sourceNarration": "Keep configuration and business records on separate tracks. Set connections, references and variables per target, then migrate table rows, because solutions carry no data.",
+        "speakerNotes": "Evidence: pipelines deploy solution configuration such as connections, connection references and environment variables, while solutions do not contain Dataverse table data. Interpretation: deployment and data migration should be separately planned and validated.",
+        "claimIds": [
+          "c3"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "3. Config and data: Which measurable business outcome justifies a decision now?",
+            "3. Config and data: Who owns the outcome, risk acceptance and next investment gate?",
+            "3. Config and data: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "release-gate",
+        "title": "4. Release gate",
+        "sourceNarration": "Automate with pipelines, or use Azure DevOps or GitHub when the route needs it. Before final production, check DLP policy, tests, analytics, approvals and licenses.",
+        "speakerNotes": "Evidence: sources cite automated pipelines, Azure DevOps CI/CD, GitHub for some scenarios, DLP connector controls, pipeline analytics, approval controls and managed-environment licensing. Interpretation: automation speeds promotion but should not bypass release governance.",
+        "claimIds": [
+          "c4",
+          "c5"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "4. Release gate: Which measurable business outcome justifies a decision now?",
+            "4. Release gate: Who owns the outcome, risk acceptance and next investment gate?",
+            "4. Release gate: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      }
+    ]
+  },
+  "presentation": {
+    "view": "present.html",
+    "slideOrder": [
+      "one-platform",
+      "managed-artifact",
+      "config-and-data",
+      "release-gate"
+    ]
+  },
+  "citations": [
+    {
+      "evidenceId": "ev-01",
+      "sourceTitle": "Overview of application lifecycle management with Microsoft Power Platform",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/power-platform/alm/overview-alm",
+      "retrievedAt": "2026-10-06T20:16:28.682Z"
+    },
+    {
+      "evidenceId": "ev-02",
+      "sourceTitle": "Overview of application lifecycle management with Microsoft Power Platform",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/power-platform/alm/overview-alm",
+      "retrievedAt": "2026-10-06T20:16:28.682Z"
+    },
+    {
+      "evidenceId": "ev-03",
+      "sourceTitle": "Overview of application lifecycle management with Microsoft Power Platform",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/power-platform/alm/overview-alm",
+      "retrievedAt": "2026-10-06T20:16:28.682Z"
+    },
+    {
+      "evidenceId": "ev-05",
+      "sourceTitle": "Solution concepts",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/power-platform/alm/solution-concepts-alm",
+      "retrievedAt": "2026-10-06T20:16:28.824Z"
+    },
+    {
+      "evidenceId": "ev-06",
+      "sourceTitle": "Solution concepts",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/power-platform/alm/solution-concepts-alm",
+      "retrievedAt": "2026-10-06T20:16:28.824Z"
+    },
+    {
+      "evidenceId": "ev-07",
+      "sourceTitle": "Solution concepts",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/power-platform/alm/solution-concepts-alm",
+      "retrievedAt": "2026-10-06T20:16:28.824Z"
+    },
+    {
+      "evidenceId": "ev-09",
+      "sourceTitle": "Overview of pipelines in Power Platform",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/power-platform/alm/pipelines",
+      "retrievedAt": "2026-10-06T20:16:28.991Z"
+    },
+    {
+      "evidenceId": "ev-10",
+      "sourceTitle": "Overview of pipelines in Power Platform",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/power-platform/alm/pipelines",
+      "retrievedAt": "2026-10-06T20:16:28.991Z"
+    },
+    {
+      "evidenceId": "ev-11",
+      "sourceTitle": "Overview of pipelines in Power Platform",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/power-platform/alm/pipelines",
+      "retrievedAt": "2026-10-06T20:16:28.991Z"
+    },
+    {
+      "evidenceId": "ev-12",
+      "sourceTitle": "Overview of pipelines in Power Platform",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/power-platform/alm/pipelines",
+      "retrievedAt": "2026-10-06T20:16:28.991Z"
+    },
+    {
+      "evidenceId": "ev-04",
+      "sourceTitle": "Overview of application lifecycle management with Microsoft Power Platform",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/power-platform/alm/overview-alm",
+      "retrievedAt": "2026-10-06T20:16:28.682Z"
+    },
+    {
+      "evidenceId": "ev-08",
+      "sourceTitle": "Overview of pipelines in Power Platform",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/power-platform/alm/pipelines",
+      "retrievedAt": "2026-10-06T20:16:28.991Z"
+    },
+    {
+      "evidenceId": "ev-13",
+      "sourceTitle": "Overview of pipelines in Power Platform",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/power-platform/alm/pipelines",
+      "retrievedAt": "2026-10-06T20:16:28.991Z"
+    },
+    {
+      "evidenceId": "ev-14",
+      "sourceTitle": "Overview of pipelines in Power Platform",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/power-platform/alm/pipelines",
+      "retrievedAt": "2026-10-06T20:16:28.991Z"
+    },
+    {
+      "evidenceId": "ev-15",
+      "sourceTitle": "Overview of pipelines in Power Platform",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/power-platform/alm/pipelines",
+      "retrievedAt": "2026-10-06T20:16:28.991Z"
+    },
+    {
+      "evidenceId": "ev-16",
+      "sourceTitle": "Data policies",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention",
+      "retrievedAt": "2026-10-06T20:16:29.158Z"
+    },
+    {
+      "evidenceId": "ev-17",
+      "sourceTitle": "Data policies",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention",
+      "retrievedAt": "2026-10-06T20:16:29.158Z"
+    }
+  ]
+}

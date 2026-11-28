@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.0.0",
+  "audience": {
+    "schemaVersion": "1.0.0",
+    "profile": "executive",
+    "label": "Executive decision-makers",
+    "context": "general"
+  },
+  "provenance": {
+    "contentId": "copilot",
+    "contentDigest": "8f0af3ec609f855ce3e3543b9e9d41bc48ce25adc94a07fa9a0e4e7f4ed92402",
+    "domainDigest": "f4aa766cd23f3047709bc41a57456295d158bd73d868bdac321e685011de205d",
+    "canonicalFacts": "canonical/content-ir.json",
+    "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
+  },
+  "authoringInstructions": "Target audience: Executive decision-makers. Context: General project. Lead with the decision and business outcome. Explain strategic implications, material risks and the next executive action before implementation detail. Decision focus: Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing. Keep research and canonical claim wording/evidence unchanged across audiences. Store perspective in agent/audience-perspective.json; use the overlay for narrative, questions and implications, never as a source of facts. EBC uses Present slides, humans use the wiki and agents use agent cards. Read release/outputs/audience/executive/generation-handoff.json when adapting future video scripts, narration or presentations.",
+  "decision": {
+    "canonical": "Choose by job; verify access, licensing, grounding, and output scope.",
+    "perspective": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing."
+  },
+  "title": "Copilot: choose the right AI assistant for the job",
+  "summary": "Copilot is a family, not one tool; choose Chat, Microsoft 365, GitHub, or Studio by job, then verify access, licensing, and grounding.",
+  "videoScript": {
+    "narrativeGuidance": "Lead with the decision and business outcome. Explain strategic implications, material risks and the next executive action before implementation detail.",
+    "canonicalNarration": "Copilot is a family, not one tool; choose Chat, Microsoft 365, GitHub, or Studio by job, then verify access, licensing, and grounding.\n\nCopilot Chat fits research and drafting. It can summarize web information, rewrite content, analyze files, create images, use agents, and ask supported work questions.\n\nMicrosoft 365 Copilot brings AI into work apps. Grounding, user permissions, compliance controls and license level shape what it can answer for each person.\n\nGitHub Copilot fits coding workflows in developer tools. Copilot Studio builds agents and workflows connected to organizational data, systems, and channels for teams.\n\nMake the decision after the fit is clear. Check permissions, license tier, and grounding so leaders know what each output can and cannot use in practice.",
+    "scenes": [
+      {
+        "sectionId": "choose-by-job",
+        "title": "1. Choose by job",
+        "sourceNarration": "Copilot Chat fits research and drafting. It can summarize web information, rewrite content, analyze files, create images, use agents, and ask supported work questions.",
+        "speakerNotes": "Evidence: ev-01 lists Copilot Chat research, generation, file analysis, images, agents, and supported organizational questions. Interpretation: make the task the first routing filter.",
+        "claimIds": [
+          "c1",
+          "c5"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "1. Choose by job: Which measurable business outcome justifies a decision now?",
+            "1. Choose by job: Who owns the outcome, risk acceptance and next investment gate?",
+            "1. Choose by job: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "govern-access",
+        "title": "2. Govern access",
+        "sourceNarration": "Microsoft 365 Copilot brings AI into work apps. Grounding, user permissions, compliance controls and license level shape what it can answer for each person.",
+        "speakerNotes": "Evidence: ev-03 documents grounding, organizational data, user permissions, and compliance; ev-04 ties the full work-app experience to the Microsoft 365 Copilot add-on license.",
+        "claimIds": [
+          "c2",
+          "c5"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "2. Govern access: Which measurable business outcome justifies a decision now?",
+            "2. Govern access: Who owns the outcome, risk acceptance and next investment gate?",
+            "2. Govern access: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "builder-routes",
+        "title": "3. Separate builders",
+        "sourceNarration": "GitHub Copilot fits coding workflows in developer tools. Copilot Studio builds agents and workflows connected to organizational data, systems, and channels for teams.",
+        "speakerNotes": "Evidence: ev-05 and ev-06 place GitHub Copilot in coding surfaces; ev-07 and ev-08 define Copilot Studio as a low-code agent and workflow builder connected to organizational systems.",
+        "claimIds": [
+          "c3",
+          "c4"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "3. Separate builders: Which measurable business outcome justifies a decision now?",
+            "3. Separate builders: Who owns the outcome, risk acceptance and next investment gate?",
+            "3. Separate builders: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "decision-checks",
+        "title": "4. Run decision checks",
+        "sourceNarration": "Make the decision after the fit is clear. Check permissions, license tier, and grounding so leaders know what each output can and cannot use in practice.",
+        "speakerNotes": "Evidence: ev-02 and ev-03 show available information depends on access point, license, grounding, and permissions. Interpretation: output scope should be part of the executive decision gate.",
+        "claimIds": [
+          "c2",
+          "c5"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "4. Run decision checks: Which measurable business outcome justifies a decision now?",
+            "4. Run decision checks: Who owns the outcome, risk acceptance and next investment gate?",
+            "4. Run decision checks: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      }
+    ]
+  },
+  "presentation": {
+    "view": "present.html",
+    "slideOrder": [
+      "choose-by-job",
+      "govern-access",
+      "builder-routes",
+      "decision-checks"
+    ]
+  },
+  "citations": [
+    {
+      "evidenceId": "ev-01",
+      "sourceTitle": "Overview of Microsoft Copilot Chat",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/overview",
+      "retrievedAt": "2026-10-06T20:16:25.109Z"
+    },
+    {
+      "evidenceId": "ev-02",
+      "sourceTitle": "Overview of Microsoft Copilot Chat",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/overview",
+      "retrievedAt": "2026-10-06T20:16:25.109Z"
+    },
+    {
+      "evidenceId": "ev-03",
+      "sourceTitle": "What is Microsoft Copilot?",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview",
+      "retrievedAt": "2026-10-06T20:16:25.380Z"
+    },
+    {
+      "evidenceId": "ev-04",
+      "sourceTitle": "What is Microsoft Copilot?",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview",
+      "retrievedAt": "2026-10-06T20:16:25.380Z"
+    },
+    {
+      "evidenceId": "ev-05",
+      "sourceTitle": "GitHub Copilot · Your AI coding agent · GitHub",
+      "canonicalUrl": "https://github.com/features/copilot",
+      "retrievedAt": "2026-10-06T20:16:25.831Z"
+    },
+    {
+      "evidenceId": "ev-06",
+      "sourceTitle": "GitHub Copilot · Your AI coding agent · GitHub",
+      "canonicalUrl": "https://github.com/features/copilot",
+      "retrievedAt": "2026-10-06T20:16:25.831Z"
+    },
+    {
+      "evidenceId": "ev-07",
+      "sourceTitle": "Overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+      "retrievedAt": "2026-10-06T20:16:25.952Z"
+    },
+    {
+      "evidenceId": "ev-08",
+      "sourceTitle": "Overview - Microsoft Copilot Studio",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+      "retrievedAt": "2026-10-06T20:16:25.952Z"
+    }
+  ]
+}

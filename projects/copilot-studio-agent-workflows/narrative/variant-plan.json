@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1.0.0",
-  "contentDigest": "04afd34ae617b810dd7f739a5dd95f5e2c87baf1b4c3e173ef5137b41caa4c61",
+  "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
   "plans": [
     {
       "schemaVersion": "1.0.0",
       "variantId": "classic",
       "inputDigests": {
-        "content": "04afd34ae617b810dd7f739a5dd95f5e2c87baf1b4c3e173ef5137b41caa4c61",
-        "renderSpec": "92fe8183975e2cfc0aafa974bb7a9bc31f2ed0eb944fa9b8347e9145f3a8cf36",
-        "approval": "11472688a13e06a9a188cf725caa624ae48c2119605d0132b16477b8b6fe25eb",
+        "content": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+        "renderSpec": "b5fe2a288cd71f5c12c47a564a5643963158fdc63fa00a4ee0afb4d7af20a523",
+        "approval": "db258249d4d6091ffcbc9702fc0974293a79b8549d3e25bb1bfd0dcd52e0a0b2",
         "generationSpec": "4e02e43cdce0f7732eebc62a7ba886245a8a5e45d0b9c3f9b28e6a5167e199c5",
         "narrative": null
       },
@@ -35,7 +35,7 @@
         {
           "id": "evidence-snapshot",
           "dependsOn": [],
-          "digest": "7708b35b26f426b5c9520f9af8ea60a6ff063bf177bbcb519ef2379cdfbedaff"
+          "digest": "abdec22086e817332bb335deed942a0fc0610e7cbacf79b2f7af2005c74debfb"
         },
         {
           "id": "theme",
@@ -64,7 +64,7 @@
             "evidence-snapshot",
             "theme"
           ],
-          "digest": "a13a2c08cc454e1de2209b512158719df05b63580bb40b8acaaee0db86ba19eb"
+          "digest": "910b4d595399cebf3d162d8266f0b1b3491cadd6cb3865b7caa629c1a5beb72e"
         },
         {
           "id": "classic-source-02-one-studio",
@@ -73,7 +73,7 @@
             "evidence-snapshot",
             "theme"
           ],
-          "digest": "97f1907e8076761b4bb8e7e6f3f93728c6b8d801ede39bd8b475412cc0dbc4dc"
+          "digest": "ca6c4cf108db35718f4754d5311094d32b7e2e84c6a7fe32a26fd9240da36218"
         },
         {
           "id": "classic-source-03-orchestrate",
@@ -82,7 +82,7 @@
             "evidence-snapshot",
             "theme"
           ],
-          "digest": "7d82839a093d2f883ba35c6e2c0d13396c4406cd0fab49fc1c8f6d0f57e49ed9"
+          "digest": "e54e96866aa011cd18363f793acfb26111c5daeba09b8ce47f7d1e7fe1018894"
         },
         {
           "id": "classic-source-04-connected-agents",
@@ -91,7 +91,7 @@
             "evidence-snapshot",
             "theme"
           ],
-          "digest": "1326a90400db88a185cac0eff9bd43639434ace389b0c14fdbf0f6ebde58cf70"
+          "digest": "e7cd6c400d984ca74d3416faad5a81ec90ecc3fd0739ebbbb63d5c113d67a861"
         },
         {
           "id": "classic-source-05-mcp-tools",
@@ -100,7 +100,7 @@
             "evidence-snapshot",
             "theme"
           ],
-          "digest": "f4500776fca7747314877e36e44104843db8634c2a2d8ddda800af88a99ddf49"
+          "digest": "dff6e995aacd90896fdf7f09c20088b5678d5840d22720129e28f84feac8488a"
         },
         {
           "id": "classic-source-06-raybot",
@@ -109,7 +109,7 @@
             "evidence-snapshot",
             "theme"
           ],
-          "digest": "2244afc004519ba2a2aa38ff1d694a24f02c8e44e38ae8384ec184db4a6b6a00"
+          "digest": "f230bc3f118af599f4340cec54e92d5c7b1eb3f7abb07434819fd371b01ea70d"
         }
       ],
       "status": "review"
@@ -118,21 +118,19 @@
       "schemaVersion": "1.0.0",
       "variantId": "character",
       "inputDigests": {
-        "content": "04afd34ae617b810dd7f739a5dd95f5e2c87baf1b4c3e173ef5137b41caa4c61",
-        "renderSpec": "92fe8183975e2cfc0aafa974bb7a9bc31f2ed0eb944fa9b8347e9145f3a8cf36",
-        "approval": "11472688a13e06a9a188cf725caa624ae48c2119605d0132b16477b8b6fe25eb",
+        "content": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+        "renderSpec": "b5fe2a288cd71f5c12c47a564a5643963158fdc63fa00a4ee0afb4d7af20a523",
+        "approval": "db258249d4d6091ffcbc9702fc0974293a79b8549d3e25bb1bfd0dcd52e0a0b2",
         "generationSpec": "4e02e43cdce0f7732eebc62a7ba886245a8a5e45d0b9c3f9b28e6a5167e199c5",
-        "narrative": "76980dc02bc61a2d778bf5f5c0badf3d59a75d9f6b351437ef44d0ebaa2938cb"
+        "narrative": "9cf8ceadaaea0cbe8a11a4e34fea7961418f900f95434c6d3d3454e59302db0b"
       },
       "sceneOrder": [
-        "character-story-setup",
-        "character-story-friction",
-        "character-story-01-one-studio",
-        "character-story-02-orchestrate",
-        "character-story-03-connected-agents",
-        "character-story-04-mcp-tools",
-        "character-story-05-raybot",
-        "character-story-outcome"
+        "character-turn-char-decision",
+        "character-turn-char-orchestrate",
+        "character-turn-char-agents",
+        "character-turn-char-mcp",
+        "character-turn-char-trust",
+        "character-turn-char-raybot"
       ],
       "formatTargets": [
         "html",
@@ -149,7 +147,7 @@
         {
           "id": "evidence-snapshot",
           "dependsOn": [],
-          "digest": "7708b35b26f426b5c9520f9af8ea60a6ff063bf177bbcb519ef2379cdfbedaff"
+          "digest": "abdec22086e817332bb335deed942a0fc0610e7cbacf79b2f7af2005c74debfb"
         },
         {
           "id": "theme",
@@ -172,84 +170,65 @@
           "digest": "48ec6cc3ea3cccb26d5d019dab57c1d3985e1d2960e9aef08cbde9ca0fe2389e"
         },
         {
-          "id": "character-story-setup",
+          "id": "character-turn-char-decision",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "ab05b2cb936675f91343a6de69c1671e883f56a382ebc6ecc40af1fffb5aa8e6"
+        },
+        {
+          "id": "character-turn-char-orchestrate",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "b196986a53b6485956fdfaaa6b21f6f8f048f0b560fca81b548242da98f28b16"
+        },
+        {
+          "id": "character-turn-char-agents",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "669d8f35cfaeadea900fd9ea528dd037a27bfb826200bce8cc0f2870ac36e6cd"
+        },
+        {
+          "id": "character-turn-char-mcp",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "fb0a4d0be4d1fa1743053462d3212eee684141af67c3e83742e08610806806af"
+        },
+        {
+          "id": "character-turn-char-trust",
           "dependsOn": [
             "character-narrator",
+            "character-quinn",
             "character-rae",
             "evidence-snapshot",
             "theme"
           ],
-          "digest": "85e4e95368dafef128ddec84953cb7a563c2580e984489bc0ecc684984878794"
+          "digest": "cb13cccc1443b622a4477c76a9a93454305995fe2913172de5b72e279fcc5fa9"
         },
         {
-          "id": "character-story-friction",
+          "id": "character-turn-char-raybot",
           "dependsOn": [
             "character-quinn",
             "character-rae",
             "evidence-snapshot",
             "theme"
           ],
-          "digest": "b1925882d2d3cf5ff07d9a5953d96267827cadb2ea5ef6edce04b152f95a795e"
-        },
-        {
-          "id": "character-story-01-one-studio",
-          "dependsOn": [
-            "character-quinn",
-            "character-rae",
-            "evidence-snapshot",
-            "theme"
-          ],
-          "digest": "5bbf477b00aa5df50de55ad6aa16eefaff8a0947d6b45a14f2f26962e80914f9"
-        },
-        {
-          "id": "character-story-02-orchestrate",
-          "dependsOn": [
-            "character-quinn",
-            "character-rae",
-            "evidence-snapshot",
-            "theme"
-          ],
-          "digest": "45bbb7950b6b6baa76d99a6a1e2908c87e1080874bb0c833c66878a0e6cb8596"
-        },
-        {
-          "id": "character-story-03-connected-agents",
-          "dependsOn": [
-            "character-quinn",
-            "character-rae",
-            "evidence-snapshot",
-            "theme"
-          ],
-          "digest": "52ffe5a0eb9bcea63b98aa5f984cddc26f984bdb3f1e13fa25a65b275d07e040"
-        },
-        {
-          "id": "character-story-04-mcp-tools",
-          "dependsOn": [
-            "character-quinn",
-            "character-rae",
-            "evidence-snapshot",
-            "theme"
-          ],
-          "digest": "8121c9b443c17cc871827bff014c7578905ec3eca17f49a8b36ab9bce269fc38"
-        },
-        {
-          "id": "character-story-05-raybot",
-          "dependsOn": [
-            "character-quinn",
-            "character-rae",
-            "evidence-snapshot",
-            "theme"
-          ],
-          "digest": "4637ccf8e7e79df13e1925462a151b4e531bbeccd787e644e4a452ec30f4c13d"
-        },
-        {
-          "id": "character-story-outcome",
-          "dependsOn": [
-            "character-quinn",
-            "character-rae",
-            "evidence-snapshot",
-            "theme"
-          ],
-          "digest": "5da005e9ce05590c614baf0318913bfc5d5c69b654e4a1913f6d5dd9ef026ed6"
+          "digest": "3d093d32df112d82002d08471695761c261846b33ee8e702a8379807c40750f3"
         }
       ],
       "status": "review"
@@ -258,20 +237,18 @@
       "schemaVersion": "1.0.0",
       "variantId": "hybrid",
       "inputDigests": {
-        "content": "04afd34ae617b810dd7f739a5dd95f5e2c87baf1b4c3e173ef5137b41caa4c61",
-        "renderSpec": "92fe8183975e2cfc0aafa974bb7a9bc31f2ed0eb944fa9b8347e9145f3a8cf36",
-        "approval": "11472688a13e06a9a188cf725caa624ae48c2119605d0132b16477b8b6fe25eb",
+        "content": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+        "renderSpec": "b5fe2a288cd71f5c12c47a564a5643963158fdc63fa00a4ee0afb4d7af20a523",
+        "approval": "db258249d4d6091ffcbc9702fc0974293a79b8549d3e25bb1bfd0dcd52e0a0b2",
         "generationSpec": "4e02e43cdce0f7732eebc62a7ba886245a8a5e45d0b9c3f9b28e6a5167e199c5",
-        "narrative": "76980dc02bc61a2d778bf5f5c0badf3d59a75d9f6b351437ef44d0ebaa2938cb"
+        "narrative": "9cf8ceadaaea0cbe8a11a4e34fea7961418f900f95434c6d3d3454e59302db0b"
       },
       "sceneOrder": [
-        "hybrid-hybrid-decision-opener",
-        "hybrid-hybrid-card-01-c1",
-        "hybrid-hybrid-card-02-c2",
-        "hybrid-hybrid-card-03-c3",
-        "hybrid-hybrid-card-04-c4",
-        "hybrid-hybrid-card-05-c5",
-        "hybrid-hybrid-cast-payoff"
+        "hybrid-turn-hyb-maker",
+        "hybrid-turn-hyb-admin",
+        "hybrid-turn-hyb-architect",
+        "hybrid-turn-hyb-security",
+        "hybrid-turn-hyb-builder"
       ],
       "formatTargets": [
         "html",
@@ -288,7 +265,7 @@
         {
           "id": "evidence-snapshot",
           "dependsOn": [],
-          "digest": "7708b35b26f426b5c9520f9af8ea60a6ff063bf177bbcb519ef2379cdfbedaff"
+          "digest": "abdec22086e817332bb335deed942a0fc0610e7cbacf79b2f7af2005c74debfb"
         },
         {
           "id": "theme",
@@ -311,68 +288,55 @@
           "digest": "48ec6cc3ea3cccb26d5d019dab57c1d3985e1d2960e9aef08cbde9ca0fe2389e"
         },
         {
-          "id": "hybrid-hybrid-decision-opener",
-          "dependsOn": [
-            "character-rae",
-            "evidence-snapshot",
-            "theme"
-          ],
-          "digest": "1788fea49192372c88bb7d2223ed902ec1855b85529c924f58c1abcd762d7967"
-        },
-        {
-          "id": "hybrid-hybrid-card-01-c1",
-          "dependsOn": [
-            "character-narrator",
-            "evidence-snapshot",
-            "theme"
-          ],
-          "digest": "db7691bf9188ebf9e15ef21a659bd4e97210b8bc5f2874e864312e9a21e97798"
-        },
-        {
-          "id": "hybrid-hybrid-card-02-c2",
-          "dependsOn": [
-            "character-narrator",
-            "evidence-snapshot",
-            "theme"
-          ],
-          "digest": "bc4ee38f2c2864b2dea1c442a2b4a80914335141d67bfddd5ff963f2a9556cec"
-        },
-        {
-          "id": "hybrid-hybrid-card-03-c3",
-          "dependsOn": [
-            "character-narrator",
-            "evidence-snapshot",
-            "theme"
-          ],
-          "digest": "6923485d442d1692bb3471fe462c10be147c91a659137f0cb38f4c4cd315d95f"
-        },
-        {
-          "id": "hybrid-hybrid-card-04-c4",
-          "dependsOn": [
-            "character-narrator",
-            "evidence-snapshot",
-            "theme"
-          ],
-          "digest": "aa22cbaadd576e7dd537d1143a4425b878ed0f32bbccb6151eb22980fbf175f8"
-        },
-        {
-          "id": "hybrid-hybrid-card-05-c5",
-          "dependsOn": [
-            "character-narrator",
-            "evidence-snapshot",
-            "theme"
-          ],
-          "digest": "b4e16fbec983498f559521d5c3f630a8f27d5c3e61dfb41148f2ffa42616af2d"
-        },
-        {
-          "id": "hybrid-hybrid-cast-payoff",
+          "id": "hybrid-turn-hyb-maker",
           "dependsOn": [
             "character-quinn",
             "character-rae",
             "evidence-snapshot",
             "theme"
           ],
-          "digest": "577ba6d6e67b88e023ad365b3b8e4f7e278a1f182b63af0f85e5ec4b779ddcab"
+          "digest": "28e1b5f6fb29117bd66ac1062b00006ca74e0a98e53f4a5866ae1af1a2b945e0"
+        },
+        {
+          "id": "hybrid-turn-hyb-admin",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "944c66c3eeaf457a486e20257ff50ed7f41f075c96a09bd4a96c65e7788fbb2a"
+        },
+        {
+          "id": "hybrid-turn-hyb-architect",
+          "dependsOn": [
+            "character-narrator",
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "ecfdd729aa21e39e8f92fcfb7743f105197e4e32cde4d32b0c4ca28200a3376e"
+        },
+        {
+          "id": "hybrid-turn-hyb-security",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "b0ef24ea9192c135f7c443306e0c047a0e28e69ce395b310f7ae789a64fd1952"
+        },
+        {
+          "id": "hybrid-turn-hyb-builder",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "fa9c44fccb5cd7575a292df2c76cef676a7b2af1ce469276807ce97781f3e65f"
         }
       ],
       "status": "review"

@@ -4,14 +4,14 @@
   "width": 1920,
   "height": 1080,
   "sampleRate": 48000,
-  "durationInFrames": 1980,
+  "durationInFrames": 1757,
   "scenes": [
     {
       "id": "title",
       "kind": "title",
       "title": "Agent 365: pilot the control plane first",
-      "body": "Bottom line: use Agent 365 as the control plane for one accountable pilot; verify ownership, access, action traces, licenses, and preview limits before scaling.",
-      "narration": "Bottom line: use Agent 365 as the control plane for one accountable pilot; verify ownership, access, action traces, licenses, and preview limits before scaling.",
+      "body": "Run one accountable pilot with Agent 365 as its control plane, and verify ownership, access, action traces, licenses, and preview limits before scaling.",
+      "narration": "Run one accountable pilot with Agent 365 as its control plane, and verify ownership, access, action traces, licenses, and preview limits before scaling.",
       "claims": [
         "Agent 365 is a centralized control plane for observing, governing, and securing AI agents.",
         "Observation should pair agent inventory with audited traces for interactions, inference events, and tool usage.",
@@ -93,10 +93,10 @@
       "visualId": null,
       "decision": "Pilot one accountable agent before scaling governance.",
       "startFrame": 0,
-      "durationInFrames": 435,
-      "endFrame": 435,
+      "durationInFrames": 380,
+      "endFrame": 380,
       "speechStartFrame": 8,
-      "speechEndFrame": 427
+      "speechEndFrame": 371
     },
     {
       "id": "control-plane",
@@ -152,11 +152,11 @@
       },
       "visualId": "01-control-plane",
       "decision": "Pilot one accountable agent before scaling governance.",
-      "startFrame": 435,
-      "durationInFrames": 390,
-      "endFrame": 825,
-      "speechStartFrame": 443,
-      "speechEndFrame": 816
+      "startFrame": 380,
+      "durationInFrames": 340,
+      "endFrame": 720,
+      "speechStartFrame": 388,
+      "speechEndFrame": 712
     },
     {
       "id": "observe-traces",
@@ -190,11 +190,11 @@
       },
       "visualId": "02-observe-traces",
       "decision": "Pilot one accountable agent before scaling governance.",
-      "startFrame": 825,
-      "durationInFrames": 377,
-      "endFrame": 1202,
-      "speechStartFrame": 833,
-      "speechEndFrame": 1193
+      "startFrame": 720,
+      "durationInFrames": 336,
+      "endFrame": 1056,
+      "speechStartFrame": 728,
+      "speechEndFrame": 1048
     },
     {
       "id": "govern-secure",
@@ -228,11 +228,11 @@
       },
       "visualId": "03-govern-secure",
       "decision": "Pilot one accountable agent before scaling governance.",
-      "startFrame": 1202,
-      "durationInFrames": 375,
-      "endFrame": 1577,
-      "speechStartFrame": 1210,
-      "speechEndFrame": 1568
+      "startFrame": 1056,
+      "durationInFrames": 341,
+      "endFrame": 1397,
+      "speechStartFrame": 1064,
+      "speechEndFrame": 1388
     },
     {
       "id": "accountable-pilot",
@@ -288,74 +288,74 @@
       },
       "visualId": "04-accountable-pilot",
       "decision": "Pilot one accountable agent before scaling governance.",
-      "startFrame": 1577,
-      "durationInFrames": 403,
-      "endFrame": 1980,
-      "speechStartFrame": 1585,
-      "speechEndFrame": 1965
+      "startFrame": 1397,
+      "durationInFrames": 360,
+      "endFrame": 1757,
+      "speechStartFrame": 1405,
+      "speechEndFrame": 1742
     }
   ],
   "subtitleCues": [
     {
-      "text": "Bottom line: use Agent 365 as the control plane for one accountable pilot; verify ownership, access, action traces, licenses, and preview limits before scaling.",
+      "text": "Run one accountable pilot with Agent 365 as its control plane, and verify ownership, access, action traces, licenses, and preview limits before scaling.",
       "startFrame": 8,
-      "endFrame": 427,
+      "endFrame": 371,
       "sourceSegmentIndex": 0,
       "sceneId": "title"
     },
     {
       "text": "Agent 365 is the control plane for AI agents.",
-      "startFrame": 443,
-      "endFrame": 559,
+      "startFrame": 388,
+      "endFrame": 489,
       "sourceSegmentIndex": 1,
       "sceneId": "control-plane"
     },
     {
       "text": "Ask who owns each one, where it runs, what it can reach, who it affects, and what risk needs action.",
-      "startFrame": 559,
-      "endFrame": 816,
+      "startFrame": 489,
+      "endFrame": 712,
       "sourceSegmentIndex": 1,
       "sceneId": "control-plane"
     },
     {
       "text": "Observe with a registry, activity, and health first.",
-      "startFrame": 833,
-      "endFrame": 952,
+      "startFrame": 728,
+      "endFrame": 834,
       "sourceSegmentIndex": 2,
       "sceneId": "observe-traces"
     },
     {
       "text": "Add telemetry so each request, model step, tool call, and error has a trace for operators, not guesswork.",
-      "startFrame": 952,
-      "endFrame": 1193,
+      "startFrame": 834,
+      "endFrame": 1048,
       "sourceSegmentIndex": 2,
       "sceneId": "observe-traces"
     },
     {
       "text": "Govern and secure access as one path.",
-      "startFrame": 1210,
-      "endFrame": 1295,
+      "startFrame": 1064,
+      "endFrame": 1141,
       "sourceSegmentIndex": 3,
       "sceneId": "govern-secure"
     },
     {
       "text": "Pair lifecycle review, Entra controls, Purview data checks, and Defender signals for every agent before wider rollout.",
-      "startFrame": 1295,
-      "endFrame": 1568,
+      "startFrame": 1141,
+      "endFrame": 1388,
       "sourceSegmentIndex": 3,
       "sceneId": "govern-secure"
     },
     {
       "text": "Keep the current agent and add only needed SDK pieces.",
-      "startFrame": 1585,
-      "endFrame": 1716,
+      "startFrame": 1405,
+      "endFrame": 1521,
       "sourceSegmentIndex": 4,
       "sceneId": "accountable-pilot"
     },
     {
       "text": "Pilot one owned use case, verify licenses and preview limits, then scale only from evidence and review.",
-      "startFrame": 1716,
-      "endFrame": 1965,
+      "startFrame": 1521,
+      "endFrame": 1742,
       "sourceSegmentIndex": 4,
       "sceneId": "accountable-pilot"
     }

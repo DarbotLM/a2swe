@@ -5,16 +5,16 @@
       "speech_boundary_fade"
     ],
     "after": {
-      "dcOffset": -3.703593421527929e-12,
-      "highFrequencyRatio8k": 0.0005417994091475905,
-      "rmsDbfs": -27.72303857508977,
-      "spectralFlatness": 8.688579576901054e-08
+      "dcOffset": 3.037152820906108e-11,
+      "highFrequencyRatio8k": 0.0003149394517397135,
+      "rmsDbfs": -24.852714198430313,
+      "spectralFlatness": 1.6467508920536955e-08
     },
     "before": {
-      "dcOffset": 1.597049595147837e-05,
-      "highFrequencyRatio8k": 0.0005417935564881917,
-      "rmsDbfs": -27.72244341572227,
-      "spectralFlatness": 7.839162220382527e-08
+      "dcOffset": 3.0344252081704326e-05,
+      "highFrequencyRatio8k": 0.00031493467434891607,
+      "rmsDbfs": -24.85236910924753,
+      "spectralFlatness": 1.363090849644457e-08
     },
     "mode": "auto",
     "policy": {
@@ -23,143 +23,154 @@
     }
   },
   "audioFile": "public/assets/microsoft-autopilot-agents/audio.wav",
-  "audioSha256": "684b359130766dc9b28e0fa96486f93616fcc21930b80701035e56516e56d0a8",
+  "audioSha256": "a0a383f52e8e0a697d3c0dd974ff32467b1333eab4ebe16cbe1b8aebf7623103",
   "channels": 2,
   "cleanupPolicy": {
     "lowpassHz": "11500",
     "mode": "auto"
   },
-  "contentDigest": "306c89ce3a1bfa4fa255f59549901bd018346769b8c3b168f18d977c536e3902",
-  "durationSeconds": 61.525,
+  "contentDigest": "33e78af2a8b91ad1c2a1bf08307d1c57eab908f98a549a337ee082d4334fbab0",
+  "durationSeconds": 59.775,
   "engine": "kokoro_onnx",
   "forks": {
     "kokoro": {
       "installed_source": {
         "archive_info": {},
-        "url": "https://github.com/dayour/kokoro/releases/download/py314-2026.09.17/kokoro-0.9.4-py3-none-any.whl"
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro-0.9.4-py3-none-any.whl"
       },
-      "locked_wheel_sha256": "f43902798ad657b619f6a955f4ea3d9cead771b1a58e4082023c29bfd486626f",
-      "url": "https://github.com/dayour/kokoro/releases/download/py314-2026.09.17/kokoro-0.9.4-py3-none-any.whl",
+      "locked_wheel_sha256": "b0ea575ec5f6a15370df4a966ea83435bf0154e04734e5d78ff6b0b059b6b4dc",
+      "url": "https://github.com/DarbotLM/kokoro/commit/af3f19bff5ecc3cdba4a7be3cbb242ef59f632da",
       "version": "0.9.4"
     },
     "kokoro-onnx": {
       "installed_source": {
         "archive_info": {},
-        "url": "https://github.com/dayour/kokoro-onnx/releases/download/py314-2026.09.17/kokoro_onnx-0.6.1-py3-none-any.whl"
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro_onnx-0.6.1-py3-none-any.whl"
       },
-      "locked_wheel_sha256": "398c623fa238acb508798a2887022d5a5216de58c7bbe0f2a0d7f28f9de08c1d",
-      "url": "https://github.com/dayour/kokoro-onnx/releases/download/py314-2026.09.17/kokoro_onnx-0.6.1-py3-none-any.whl",
+      "locked_wheel_sha256": "94e3584e4b514896b43cd1fd851b160ead3a30b76b7c0144ab50fb86d2c1b702",
+      "url": "https://github.com/DarbotLM/kokoro-onnx/commit/40906b172c7cecff3713f8ecae2e5c9a12687717",
       "version": "0.6.1"
     },
     "misaki": {
       "installed_source": {
         "archive_info": {},
-        "url": "https://github.com/dayour/misaki/releases/download/py314-2026.09.17/misaki-0.9.4%2Bpy314.1-py3-none-any.whl"
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/misaki-0.9.4+py315.1-py3-none-any.whl"
       },
-      "locked_wheel_sha256": "931dad3ff39b246a3920963b2812f03994f6cef49de71467670f39a10f964c2f",
-      "url": "https://github.com/dayour/misaki/releases/download/py314-2026.09.17/misaki-0.9.4%2Bpy314.1-py3-none-any.whl",
-      "version": "0.9.4+py314.1"
+      "locked_wheel_sha256": "4d1dc31ddc95237dee127777154a168fa9d88bad43a5d8a7a5a2baf0153c7581",
+      "url": "https://github.com/DarbotLM/misaki/commit/71ce0f636d5ea3ce58dd9b94e35a99f519f2197c",
+      "version": "0.9.4+py315.1"
     }
   },
   "inputSampleRate": 24000,
-  "interpreter": "C:\\Users\\dayour\\Downloads\\anything2explainer-main\\a2swe\\.venv\\Scripts\\python.exe",
+  "interpreter": "G:\\a2swe\\.a2swe\\speech315\\python.exe",
   "mastering": {
-    "gainDb": 8.52,
-    "inputLufs": -24.12,
-    "limitedSampleRatio": 0.03046,
-    "maxLimiterReductionDb": 7.21,
-    "outputLufs": -16.06,
-    "outputTruePeakDbtp": -1.5,
+    "gainDb": 5.96,
+    "inputLufs": -21.96,
+    "limitedSampleRatio": 0.0,
+    "maxLimiterReductionDb": -0.0,
+    "outputLufs": -16.0,
+    "outputTruePeakDbtp": -2.01,
     "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
     "targetLufs": -16.0,
     "truePeakCeilingDbtp": -1.5
   },
   "models": {
     "voices": {
-      "path": "C:\\Users\\dayour\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
+      "path": "C:\\Users\\darbot\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
       "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
     },
     "weights": {
-      "path": "C:\\Users\\dayour\\Downloads\\kokoro-onnx\\kokoro-v1.0.onnx",
-      "sha256": "38d9b475042451924cfc9313cdf1e996da27228ab51ffa96a69e7ac7c6942bfa"
+      "path": "C:\\Users\\darbot\\AppData\\Local\\a2swe\\toolbox\\models\\kokoro-v1.0.onnx",
+      "sha256": "de99a5b87963ecf31efd0bf02f0f61b79fb03de061273cb1caaea8d90f7d27a4"
     }
   },
-  "narrationSha256": "92b838ac891f28c9c062038746a5de94d8a672cbe88c4dab2b676a163b15cc3e",
+  "narrationSha256": "8fdb7c728ee46a2a18f7dbc46780699b5793ba22bedf1f4d6156f4806c1c430c",
   "producer": "scripts/synthesize-audio.py",
-  "producerSha256": "9b340609806cafabe92280b3cbd57966f31c3700266f327d6e68193a185b2b4c",
-  "python": "3.14.7",
+  "producerSha256": "047e49e7d51cdc2cf04f58950b27d329f9c1ca61849bd7c3a5afa81338cfdea9",
+  "python": "3.15.2",
   "rawAudio": {
-    "dc": 1.597050711354073e-05,
-    "peak": 0.7231552004814148,
-    "rms": 0.04110570983638124
+    "dc": 3.0344264239951686e-05,
+    "peak": 0.396801620721817,
+    "rms": 0.05719801744034671
   },
   "requestedDurationSeconds": 75.0,
-  "requirementsLockSha256": "30248e0fcbac29821c201dd4469354f681c0cc0fb240a5485841a8f8ea790a01",
+  "requirementsLockSha256": "0dad9987e0adc0574ed09bfa475005edf2828c21ac06f168664384bb5fb58d8c",
   "sampleRate": 48000,
   "schemaVersion": "1.0.0",
   "segments": [
     {
-      "endSeconds": 11.475,
+      "endSeconds": 11.175,
       "index": 0,
       "sceneId": "title",
       "startSeconds": 0.25,
-      "text": "Bottom line: Copilot Autopilot is a bounded standing role, not a chatbot. Pilot privately with one owner, scoped access, cost guardrail and review."
+      "text": "Treat Copilot Autopilot as a bounded standing role, not a chatbot, and pilot it privately with one owner, scoped access, a cost guardrail and review."
     },
     {
-      "endSeconds": 27.2,
+      "endSeconds": 26.55,
       "index": 1,
       "sceneId": "operating-model",
-      "startSeconds": 12.025,
+      "startSeconds": 11.725,
       "text": "The shift is from asking for an answer to assigning a standing role. Autopilot brings identity, memory and a workspace; leaders still own objectives and boundaries. Governance changes with the unit of delegation."
     },
     {
-      "endSeconds": 43.8,
+      "endSeconds": 42.55,
       "index": 2,
       "sceneId": "identity-boundaries",
-      "startSeconds": 27.75,
+      "startSeconds": 27.1,
       "text": "Foundry is an architectural lens, not proof of identical implementation. Identity anchors the standing role; the organization still bounds interactions, access and actions, with a manager accountable for the role."
     },
     {
-      "endSeconds": 61.025,
+      "endSeconds": 59.275,
       "index": 3,
       "sceneId": "pilot",
-      "startSeconds": 44.35,
+      "startSeconds": 43.1,
       "text": "Pilot one recurring workflow with one team and owner. Reuse blueprint logic, but scope each instance to its own permissions and assignment. While Autopilot is private preview, require a stop condition and review before expansion."
     }
   ],
+  "speechRuntimeSha256": "a9e6106191c935032636fc52d1b15feb26695b8c6ac0aefa59e96c1d783923a7",
+  "speechSourcesSha256": "99a2b9ae4160db8d625c38b32ad0ac488d4b3174170500ac88912f446ed3191a",
   "voice": {
-    "lang": "a",
+    "lang": "b",
     "phonemeSegments": [
       [
-        "b\u02c8\u0251T\u0259m l\u02c8In: k\u02c8Op\u02ccIl\u0259t \u02c8\u0254TOp\u02ccIl\u0259t \u026az \u0250 b\u02c8Wnd\u1d7bd st\u02c8\u00e6nd\u026a\u014b \u0279\u02c8Ol, n\u02cc\u0251t \u0250 \u02a7\u02c8\u00e6tb\u02cc\u0251t. p\u02c8Il\u0259t p\u0279\u02c8Iv\u0259tli w\u026a\u00f0 w\u02c8\u028cn \u02c8On\u0259\u0279, sk\u02c8Opd \u02c8\u00e6ks\u02cc\u025bs, k\u02c8\u0254st \u0261\u02c8\u0251\u0279d\u0279Al \u00e6nd \u0279\u0259vj\u02c8u."
+        "t\u0279\u02c8i\u02d0t k\u02c8Q p\u02c8Il\u0259t \u02c8\u0254\u02d0tQp\u02ccIl\u0259t az \u0250 b\u02c8Wnd\u026ad st\u02c8and\u026a\u014b \u0279\u02c8Ql, n\u02cc\u0252t \u0250 \u02a7\u02c8atb\u0252t, and p\u02c8Il\u0259t \u026at p\u0279\u02c8Iv\u026atli w\u026a\u00f0 w\u02c8\u028cn \u02c8Qn\u0259, sk\u02c8Qpd \u02c8aks\u025bs, \u0250 k\u02c8\u0252st \u0261\u02c8\u0251\u02d0d\u0279Al and \u0279\u026avj\u02c8u\u02d0."
       ],
       [
-        "\u00f0\u0259 \u0283\u02c8\u026aft \u026az f\u0279\u028cm \u02c8\u00e6sk\u026a\u014b f\u0254\u0279 \u0250n \u02c8\u00e6ns\u0259\u0279 t\u028a \u0259s\u02c8In\u026a\u014b \u0250 st\u02c8\u00e6nd\u026a\u014b \u0279\u02c8Ol. \u02c8\u0254TOp\u02ccIl\u0259t b\u0279\u02c8\u026a\u014bz Id\u02c8\u025bnt\u0259Ti, m\u02c8\u025bm\u0259\u0279i \u00e6nd \u0250 w\u02c8\u025c\u0279ksp\u02ccAs; l\u02c8id\u0259\u0279z st\u02c8\u026al \u02c8On \u0259b\u02a4\u02c8\u025bkt\u026avz \u00e6nd b\u02c8Wnd\u0259\u0279iz. \u0261\u02c8\u028cv\u0259\u0279n\u0259ns \u02a7\u02c8An\u02a4\u1d7bz w\u026a\u00f0 \u00f0\u0259 j\u02c8un\u0259t \u028cv d\u02cc\u025bl\u0259\u0261\u02c8A\u0283\u0259n."
+        "\u00f0\u0259 \u0283\u02c8\u026aft \u026az f\u0279\u0252m \u02c8ask\u026a\u014b f\u0254\u02d0 \u0250n \u02c8\u0251\u02d0ns\u0259 t\u028a \u0259s\u02c8In\u026a\u014b \u0250 st\u02c8and\u026a\u014b \u0279\u02c8Ql. \u02c8\u0254\u02d0tQp\u02ccIl\u0259t b\u0279\u02c8\u026a\u014bz Id\u02c8\u025bnt\u026ati, m\u02c8\u025bm\u0259\u0279i and \u0250 w\u02c8\u025c\u02d0kspAs; l\u02c8i\u02d0d\u0259z st\u02c8\u026al \u02c8Qn \u0259b\u02a4\u02c8\u025bkt\u026avz and b\u02c8Wnd\u0259\u0279iz. \u0261\u02c8\u028cv\u0259n\u0259ns \u02a7\u02c8An\u02a4\u026az w\u026a\u00f0 \u00f0\u0259 j\u02c8u\u02d0n\u026at \u0252v d\u02cc\u025bl\u026a\u0261\u02c8A\u0283\u1d4an."
       ],
       [
-        "f\u02c8Wnd\u0279i \u026az \u0250n \u02cc\u0251\u0279k\u0259t\u02c8\u025bk\u02a7\u0259\u0279\u0259l l\u02c8\u025bnz, n\u02cc\u0251t p\u0279\u02c8uf \u028cv Id\u02c8\u025bnt\u0259k\u1d4al \u02cc\u026ampl\u0259m\u0259nt\u02c8A\u0283\u0259n. Id\u02c8\u025bnt\u0259Ti \u02c8\u00e6\u014bk\u0259\u0279z \u00f0\u0259 st\u02c8\u00e6nd\u026a\u014b \u0279\u02c8Ol; \u00f0i \u02cc\u0254\u0279\u0261\u0259n\u0259z\u02c8A\u0283\u0259n st\u02c8\u026al b\u02c8Wndz \u02cc\u026ant\u0259\u0279\u02c8\u00e6k\u0283\u0259nz, \u02c8\u00e6ks\u02cc\u025bs \u00e6nd \u02c8\u00e6k\u0283\u0259nz, w\u026a\u00f0 \u0250 m\u02c8\u00e6n\u026a\u02a4\u0259\u0279 \u0259k\u02c8Wnt\u0259b\u0259l f\u0254\u0279 \u00f0\u0259 \u0279\u02c8Ol."
+        "f\u02c8Wnd\u0279i \u026az \u0250n \u02cc\u0251\u02d0k\u026at\u02c8\u025bk\u02a7\u0259\u0279\u0259l l\u02c8\u025bnz, n\u02cc\u0252t p\u0279\u02c8u\u02d0f \u0252v Id\u02c8\u025bnt\u026ak\u1d4al \u02cc\u026ampl\u026am\u025bnt\u02c8A\u0283\u1d4an. Id\u02c8\u025bnt\u026ati \u02c8a\u014bk\u0259z \u00f0\u0259 st\u02c8and\u026a\u014b \u0279\u02c8Ql; \u00f0i \u02cc\u0254\u02d0\u0261\u0259nIz\u02c8A\u0283\u1d4an st\u02c8\u026al b\u02c8Wndz \u02cc\u026ant\u0259\u0279\u02c8ak\u0283\u1d4anz, \u02c8aks\u025bs and \u02c8ak\u0283\u1d4anz, w\u026a\u00f0 \u0250 m\u02c8an\u026a\u02a4\u0259 \u0259k\u02c8Wnt\u0259b\u1d4al f\u0254\u02d0 \u00f0\u0259 \u0279\u02c8Ql."
       ],
       [
-        "p\u02c8Il\u0259t w\u02c8\u028cn \u0279\u0259k\u02c8\u025c\u0279\u026a\u014b w\u02c8\u025c\u0279kfl\u02ccO w\u026a\u00f0 w\u02c8\u028cn t\u02c8im \u00e6nd \u02c8On\u0259\u0279. \u0279ij\u02c8uz bl\u02c8up\u0279\u02cc\u026ant l\u02c8\u0251\u02a4\u026ak, b\u02cc\u028ct sk\u02c8Op \u02c8i\u02a7 \u02c8\u026anst\u1d4ans t\u028a \u026ats \u02c8On p\u0259\u0279m\u02c8\u026a\u0283\u0259nz \u00e6nd \u0259s\u02c8Inm\u0259nt. w\u02ccIl \u02c8\u0254TOp\u02ccIl\u0259t \u026az p\u0279\u02c8Iv\u0259t p\u0279\u02c8ivj\u02ccu, \u0279\u0259kw\u02c8I\u0259\u0279 \u0250 st\u02c8\u0251p k\u0259nd\u02c8\u026a\u0283\u0259n \u00e6nd \u0279\u0259vj\u02c8u b\u0259f\u02c8\u0254\u0279 \u026aksp\u02c8\u00e6n\u0283\u0259n."
+        "p\u02c8Il\u0259t w\u02c8\u028cn \u0279\u026ak\u02c8\u025c\u02d0\u0279\u026a\u014b w\u02c8\u025c\u02d0kflQ w\u026a\u00f0 w\u02c8\u028cn t\u02c8i\u02d0m and \u02c8Qn\u0259. \u0279\u02cci\u02d0j\u02c8u\u02d0z bl\u02c8u\u02d0p\u0279\u026ant l\u02c8\u0252\u02a4\u026ak, b\u02cc\u028ct sk\u02c8Qp \u02c8i\u02d0\u02a7 \u02c8\u026anst\u1d4ans t\u028a \u026ats \u02c8Qn p\u0259m\u02c8\u026a\u0283\u1d4anz and \u0259s\u02c8Inm\u1d4ant. w\u02ccIl \u02c8\u0254\u02d0tQp\u02ccIl\u0259t \u026az p\u0279\u02c8Iv\u026at p\u0279\u02c8i\u02d0vju\u02d0, \u0279\u026akw\u02c8I\u0259 \u0250 st\u02c8\u0252p k\u0259nd\u02c8\u026a\u0283\u1d4an and \u0279\u026avj\u02c8u\u02d0 b\u026af\u02c8\u0254\u02d0 \u026aksp\u02c8an\u0283\u1d4an."
       ]
     ],
-    "phonemesSha256": "a870430b20c62ef8bfd8a922eec0355abb66c384fcfbd220f2833294de9a59ff",
+    "phonemesSha256": "e4382cb5d955fbf5fa238e75186d22802f41601bac8f003fd1a20d3b9f507a7f",
     "phonemizer": "misaki",
-    "profileId": "am_michael",
+    "profileId": "bm_george",
+    "recipe": [
+      {
+        "voiceId": "bm_george",
+        "weight": 1.0
+      }
+    ],
     "speed": 1,
     "spokenSegments": [
-      "Bottom line: Copilot Autopilot is a bounded standing role, not a chatbot. Pilot privately with one owner, scoped access, cost guardrail and review.",
+      "Treat co pilot Autopilot as a bounded standing role, not a chatbot, and pilot it privately with one owner, scoped access, a cost guardrail and review.",
       "The shift is from asking for an answer to assigning a standing role. Autopilot brings identity, memory and a workspace; leaders still own objectives and boundaries. Governance changes with the unit of delegation.",
       "Foundry is an architectural lens, not proof of identical implementation. Identity anchors the standing role; the organization still bounds interactions, access and actions, with a manager accountable for the role.",
       "Pilot one recurring workflow with one team and owner. Reuse blueprint logic, but scope each instance to its own permissions and assignment. While Autopilot is private preview, require a stop condition and review before expansion."
     ],
-    "voiceTensorSha256": "1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1"
+    "voiceTensorSha256": "c4b235a4c1f2cd3b939fed08b899ce9385638b763f7b73a59616c4fc9bd6c9bc"
   },
   "voiceProfile": {
-    "id": "am_michael",
-    "language": "a",
-    "name": "Michael",
+    "description": "Stock Kokoro English style pack.",
+    "id": "bm_george",
+    "kind": "stock",
+    "language": "b",
+    "name": "George (stock, UK)",
     "pronunciations": {
+      "Copilot": "co pilot",
       "Cowork": "co-work",
       "Microsoft 365": "Microsoft three sixty five"
     },

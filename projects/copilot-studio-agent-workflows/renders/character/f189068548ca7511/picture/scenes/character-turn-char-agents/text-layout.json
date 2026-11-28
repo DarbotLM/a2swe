@@ -1,0 +1,72 @@
+{
+  "font": {
+    "family": "A2SWE Caption Noto Sans SC",
+    "path": "template/public/fonts/NotoSansSC.ttf",
+    "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+    "license": "SIL Open Font License 1.1",
+    "licensePath": "template/public/fonts/LICENSE.md"
+  },
+  "caption": {
+    "size": 32,
+    "weight": 600,
+    "safeWidth": 1690,
+    "maximumLines": 2
+  },
+  "label": {
+    "text": "One agent is not enough",
+    "pages": [
+      [
+        "One agent is not enough"
+      ]
+    ]
+  },
+  "disclosure": {
+    "text": "Fictional workplace scene; handoff and child-agent behavior come from Microsoft Learn.",
+    "pages": [
+      [
+        "Fictional workplace scene; handoff and child-agent behavior come from Microsoft Learn."
+      ]
+    ]
+  },
+  "evidence": {
+    "kind": "exact-claim-pages",
+    "width": 1030,
+    "fullWidth": false,
+    "cards": [
+      {
+        "claimId": "c3",
+        "text": "Agents can hand off to each other; child agents are lightweight agents inside the main agent, and multi-agent orchestration is a design choice, not a default.",
+        "evidenceIds": [
+          "ev-07",
+          "ev-08",
+          "ev-09"
+        ],
+        "sourceTitle": "Add other agents overview - Microsoft Copilot Studio"
+      }
+    ],
+    "pages": [
+      {
+        "claimId": "c3",
+        "claimLines": [
+          "Agents can hand off to each other; child agents are lightweight",
+          "agents inside the main agent, and multi-agent orchestration is a",
+          "design choice, not a default."
+        ],
+        "sourceLines": [
+          "c3 · Add other agents overview - Microsoft Copilot Studio"
+        ],
+        "text": "Agents can hand off to each other; child agents are lightweight agents inside the main agent, and multi-agent orchestration is a design choice, not a default.",
+        "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+        "evidenceIds": [
+          "ev-07",
+          "ev-08",
+          "ev-09"
+        ],
+        "startFrame": 0,
+        "endFrame": 418
+      }
+    ],
+    "readingRateLimitWordsPerMinute": 300,
+    "minimumReadingSeconds": 5.2
+  }
+}

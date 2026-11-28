@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "1.0.0",
+  "audience": {
+    "schemaVersion": "1.0.0",
+    "profile": "executive",
+    "label": "Executive decision-makers",
+    "context": "general"
+  },
+  "provenance": {
+    "contentId": "microsoft-plugin-architecture",
+    "contentDigest": "74fa1882901644fe2b65e44ee07885be306a5da0468b098f1336fec8806a93b3",
+    "domainDigest": "a1a966a6ace0758a5e5d6a57f2e82916912c3f9be70d17247ed7b8b1c8d49f63",
+    "canonicalFacts": "canonical/content-ir.json",
+    "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
+  },
+  "authoringInstructions": "Target audience: Executive decision-makers. Context: General project. Lead with the decision and business outcome. Explain strategic implications, material risks and the next executive action before implementation detail. Decision focus: Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing. Keep research and canonical claim wording/evidence unchanged across audiences. Store perspective in agent/audience-perspective.json; use the overlay for narrative, questions and implications, never as a source of facts. EBC uses Present slides, humans use the wiki and agents use agent cards. Read release/outputs/audience/executive/generation-handoff.json when adapting future video scripts, narration or presentations.",
+  "decision": {
+    "canonical": "Standardize skills and MCP; govern compatibility and ownership per host.",
+    "perspective": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing."
+  },
+  "title": "Microsoft Plugin Architecture: reuse the core, govern each host",
+  "summary": "Standardize on skills and MCP, then govern compatibility and ownership for each host.",
+  "videoScript": {
+    "narrativeGuidance": "Lead with the decision and business outcome. Explain strategic implications, material risks and the next executive action before implementation detail.",
+    "canonicalNarration": "Standardize on skills and MCP, then govern compatibility and ownership for each host.\n\nCowork uses a Microsoft 365 app package. Declarative agents use MCP or REST API actions. GitHub Copilot uses plugin packages with portable and client-specific parts.\n\nReuse skill logic and MCP configuration where tested. Keep authentication, manifests, discovery and client-only components inside each host package.\n\nREST API actions remain supported in declarative agents. Agent Plugins 1.0 adds portability, while legacy GitHub Copilot plugins continue to load.\n\nAssign one owner per capability and service. Publish a host compatibility matrix, version each package, and add routes only when demand justifies lifecycle cost.",
+    "scenes": [
+      {
+        "sectionId": "three-routes",
+        "title": "1. Choose the host route",
+        "sourceNarration": "Cowork uses a Microsoft 365 app package. Declarative agents use MCP or REST API actions. GitHub Copilot uses plugin packages with portable and client-specific parts.",
+        "speakerNotes": "Evidence: the three selected official sources, retrieved 2026-10-06. Decision implication: name the host and package contract for every portfolio item; do not describe these routes as interchangeable.",
+        "claimIds": [
+          "c1",
+          "c3",
+          "c4"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "1. Choose the host route: Which measurable business outcome justifies a decision now?",
+            "1. Choose the host route: Who owns the outcome, risk acceptance and next investment gate?",
+            "1. Choose the host route: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "reuse-boundary",
+        "title": "2. Reuse the core, not the wrapper",
+        "sourceNarration": "Reuse skill logic and MCP configuration where tested. Keep authentication, manifests, discovery and client-only components inside each host package.",
+        "speakerNotes": "Evidence: Cowork skill portability, declarative-agent MCP/API behavior, and GitHub Agent Plugins portability and legacy support. Interpretation: the reusable layer should be separated from host packaging and operations.",
+        "claimIds": [
+          "c2"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "2. Reuse the core, not the wrapper: Which measurable business outcome justifies a decision now?",
+            "2. Reuse the core, not the wrapper: Who owns the outcome, risk acceptance and next investment gate?",
+            "2. Reuse the core, not the wrapper: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "supported-paths",
+        "title": "3. Preserve supported paths",
+        "sourceNarration": "REST API actions remain supported in declarative agents. Agent Plugins 1.0 adds portability, while legacy GitHub Copilot plugins continue to load.",
+        "speakerNotes": "Evidence: Microsoft Learn documents REST API plugins as declarative-agent actions; GitHub documents both Agent Plugins 1.0 and legacy Copilot plugins as supported.",
+        "claimIds": [
+          "c4",
+          "c5"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "3. Preserve supported paths: Which measurable business outcome justifies a decision now?",
+            "3. Preserve supported paths: Who owns the outcome, risk acceptance and next investment gate?",
+            "3. Preserve supported paths: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "portfolio",
+        "title": "4. Govern a small portfolio",
+        "sourceNarration": "Assign one owner per capability and service. Publish a host compatibility matrix, version each package, and add routes only when demand justifies lifecycle cost.",
+        "speakerNotes": "Proposed operating model, grounded in the documented route and compatibility boundaries. No source prescribes an enterprise org chart or ROI target.",
+        "claimIds": [
+          "c1",
+          "c2"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "4. Govern a small portfolio: Which measurable business outcome justifies a decision now?",
+            "4. Govern a small portfolio: Who owns the outcome, risk acceptance and next investment gate?",
+            "4. Govern a small portfolio: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      }
+    ]
+  },
+  "presentation": {
+    "view": "present.html",
+    "slideOrder": [
+      "three-routes",
+      "reuse-boundary",
+      "supported-paths",
+      "portfolio"
+    ]
+  },
+  "citations": [
+    {
+      "evidenceId": "ev-01",
+      "sourceTitle": "Build plugins for Copilot Cowork",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-plugin-development",
+      "retrievedAt": "2026-10-06T00:46:44.482Z"
+    },
+    {
+      "evidenceId": "ev-02",
+      "sourceTitle": "Build plugins for Copilot Cowork",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-plugin-development",
+      "retrievedAt": "2026-10-06T00:46:44.482Z"
+    },
+    {
+      "evidenceId": "ev-03",
+      "sourceTitle": "Build plugins for Copilot Cowork",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-plugin-development",
+      "retrievedAt": "2026-10-06T00:46:44.482Z"
+    },
+    {
+      "evidenceId": "ev-04",
+      "sourceTitle": "MCP and API plugins for declarative agents",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-plugins",
+      "retrievedAt": "2026-10-06T00:46:44.749Z"
+    },
+    {
+      "evidenceId": "ev-05",
+      "sourceTitle": "MCP and API plugins for declarative agents",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-plugins",
+      "retrievedAt": "2026-10-06T00:46:44.749Z"
+    },
+    {
+      "evidenceId": "ev-06",
+      "sourceTitle": "MCP and API plugins for declarative agents",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-plugins",
+      "retrievedAt": "2026-10-06T00:46:44.749Z"
+    },
+    {
+      "evidenceId": "ev-07",
+      "sourceTitle": "About GitHub Copilot plugins",
+      "canonicalUrl": "https://docs.github.com/en/copilot/concepts/agents/about-plugins",
+      "retrievedAt": "2026-10-06T00:46:44.903Z"
+    },
+    {
+      "evidenceId": "ev-08",
+      "sourceTitle": "About GitHub Copilot plugins",
+      "canonicalUrl": "https://docs.github.com/en/copilot/concepts/agents/about-plugins",
+      "retrievedAt": "2026-10-06T00:46:44.903Z"
+    },
+    {
+      "evidenceId": "ev-09",
+      "sourceTitle": "About GitHub Copilot plugins",
+      "canonicalUrl": "https://docs.github.com/en/copilot/concepts/agents/about-plugins",
+      "retrievedAt": "2026-10-06T00:46:44.903Z"
+    }
+  ]
+}

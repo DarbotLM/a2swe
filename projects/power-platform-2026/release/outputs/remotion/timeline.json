@@ -4,14 +4,14 @@
   "width": 1920,
   "height": 1080,
   "sampleRate": 48000,
-  "durationInFrames": 2002,
+  "durationInFrames": 1928,
   "scenes": [
     {
       "id": "title",
       "kind": "title",
       "title": "Power Platform ALM: govern one release path",
-      "body": "Bottom line: use one ALM path; ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.",
-      "narration": "Bottom line: use one ALM path; ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.",
+      "body": "Take every solution to go-live on one ALM path: ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.",
+      "narration": "Take every solution to go-live on one ALM path: ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.",
       "claims": [
         "Power Platform ALM spans apps, automation, sites, agents and Dataverse; executives should manage it as one governed delivery path.",
         "Use source control as truth, build changes in unmanaged solutions, and export managed solutions as downstream build artifacts.",
@@ -118,10 +118,10 @@
       "visualId": null,
       "decision": "Fund one governed ALM path; ship managed artifacts and move data separately.",
       "startFrame": 0,
-      "durationInFrames": 423,
-      "endFrame": 423,
+      "durationInFrames": 429,
+      "endFrame": 429,
       "speechStartFrame": 8,
-      "speechEndFrame": 415
+      "speechEndFrame": 421
     },
     {
       "id": "one-platform",
@@ -155,11 +155,11 @@
       },
       "visualId": "01-one-platform",
       "decision": "Fund one governed ALM path; ship managed artifacts and move data separately.",
-      "startFrame": 423,
-      "durationInFrames": 383,
-      "endFrame": 806,
-      "speechStartFrame": 431,
-      "speechEndFrame": 797
+      "startFrame": 429,
+      "durationInFrames": 369,
+      "endFrame": 798,
+      "speechStartFrame": 437,
+      "speechEndFrame": 789
     },
     {
       "id": "managed-artifact",
@@ -203,11 +203,11 @@
       },
       "visualId": "02-managed-artifact",
       "decision": "Fund one governed ALM path; ship managed artifacts and move data separately.",
-      "startFrame": 806,
-      "durationInFrames": 378,
-      "endFrame": 1184,
-      "speechStartFrame": 814,
-      "speechEndFrame": 1175
+      "startFrame": 798,
+      "durationInFrames": 363,
+      "endFrame": 1161,
+      "speechStartFrame": 806,
+      "speechEndFrame": 1153
     },
     {
       "id": "config-and-data",
@@ -251,11 +251,11 @@
       },
       "visualId": "03-config-and-data",
       "decision": "Fund one governed ALM path; ship managed artifacts and move data separately.",
-      "startFrame": 1184,
-      "durationInFrames": 406,
-      "endFrame": 1590,
-      "speechStartFrame": 1192,
-      "speechEndFrame": 1581
+      "startFrame": 1161,
+      "durationInFrames": 379,
+      "endFrame": 1540,
+      "speechStartFrame": 1169,
+      "speechEndFrame": 1532
     },
     {
       "id": "release-gate",
@@ -321,74 +321,74 @@
       },
       "visualId": "04-release-gate",
       "decision": "Fund one governed ALM path; ship managed artifacts and move data separately.",
-      "startFrame": 1590,
-      "durationInFrames": 412,
-      "endFrame": 2002,
-      "speechStartFrame": 1598,
-      "speechEndFrame": 1987
+      "startFrame": 1540,
+      "durationInFrames": 388,
+      "endFrame": 1928,
+      "speechStartFrame": 1548,
+      "speechEndFrame": 1913
     }
   ],
   "subtitleCues": [
     {
-      "text": "Bottom line: use one ALM path; ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.",
+      "text": "Take every solution to go-live on one ALM path: ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.",
       "startFrame": 8,
-      "endFrame": 415,
+      "endFrame": 421,
       "sourceSegmentIndex": 0,
       "sceneId": "title"
     },
     {
       "text": "Treat the suite as one platform for apps, flows, sites, agents and Dataverse data.",
-      "startFrame": 431,
-      "endFrame": 619,
+      "startFrame": 437,
+      "endFrame": 617,
       "sourceSegmentIndex": 1,
       "sceneId": "one-platform"
     },
     {
       "text": "Put lifecycle, security, test and release choices in one clear decision frame.",
-      "startFrame": 619,
-      "endFrame": 797,
+      "startFrame": 617,
+      "endFrame": 789,
       "sourceSegmentIndex": 1,
       "sceneId": "one-platform"
     },
     {
       "text": "Build change in an unmanaged solution, with source control as the source of truth.",
-      "startFrame": 814,
-      "endFrame": 996,
+      "startFrame": 806,
+      "endFrame": 981,
       "sourceSegmentIndex": 2,
       "sceneId": "managed-artifact"
     },
     {
       "text": "Export a managed solution as the build artifact that test and production receive.",
-      "startFrame": 996,
-      "endFrame": 1175,
+      "startFrame": 981,
+      "endFrame": 1153,
       "sourceSegmentIndex": 2,
       "sceneId": "managed-artifact"
     },
     {
       "text": "Keep configuration and business records on separate tracks.",
-      "startFrame": 1192,
-      "endFrame": 1327,
+      "startFrame": 1169,
+      "endFrame": 1295,
       "sourceSegmentIndex": 3,
       "sceneId": "config-and-data"
     },
     {
       "text": "Set connections, references and variables per target, then migrate table rows, because solutions carry no data.",
-      "startFrame": 1327,
-      "endFrame": 1581,
+      "startFrame": 1295,
+      "endFrame": 1532,
       "sourceSegmentIndex": 3,
       "sceneId": "config-and-data"
     },
     {
       "text": "Automate with pipelines, or use Azure DevOps or GitHub when the route needs it.",
-      "startFrame": 1598,
-      "endFrame": 1787,
+      "startFrame": 1548,
+      "endFrame": 1725,
       "sourceSegmentIndex": 4,
       "sceneId": "release-gate"
     },
     {
       "text": "Before final production, check DLP policy, tests, analytics, approvals and licenses.",
-      "startFrame": 1787,
-      "endFrame": 1987,
+      "startFrame": 1725,
+      "endFrame": 1913,
       "sourceSegmentIndex": 4,
       "sceneId": "release-gate"
     }

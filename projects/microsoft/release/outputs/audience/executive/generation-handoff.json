@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "1.0.0",
+  "audience": {
+    "schemaVersion": "1.0.0",
+    "profile": "executive",
+    "label": "Executive decision-makers",
+    "context": "general"
+  },
+  "provenance": {
+    "contentId": "microsoft",
+    "contentDigest": "115fb58989eec2b2ac846f4c7d9efb5ebb24c7dbef2d7e16f0bef6156c7b14a9",
+    "domainDigest": "c36717cd6675b4b780ef82496d8af1de508941ca8905f46528d839b5782128fa",
+    "canonicalFacts": "canonical/content-ir.json",
+    "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
+  },
+  "authoringInstructions": "Target audience: Executive decision-makers. Context: General project. Lead with the decision and business outcome. Explain strategic implications, material risks and the next executive action before implementation detail. Decision focus: Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing. Keep research and canonical claim wording/evidence unchanged across audiences. Store perspective in agent/audience-perspective.json; use the overlay for narrative, questions and implications, never as a source of facts. EBC uses Present slides, humans use the wiki and agents use agent cards. Read release/outputs/audience/executive/generation-handoff.json when adapting future video scripts, narration or presentations.",
+  "decision": {
+    "canonical": "Map needs to the right layer and confirm entitlements before committing.",
+    "perspective": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing."
+  },
+  "title": "Microsoft: map needs to the right layer",
+  "summary": "Microsoft is a portfolio, not one system; first map the need to Windows, Microsoft 365, Azure or Copilot, then verify entitlements early.",
+  "videoScript": {
+    "narrativeGuidance": "Lead with the decision and business outcome. Explain strategic implications, material risks and the next executive action before implementation detail.",
+    "canonicalNarration": "Microsoft is a portfolio, not one system; first map the need to Windows, Microsoft 365, Azure or Copilot, then verify entitlements early.\n\nStart with Windows when the decision is the PC experience: devices, desktop, apps and user productivity. It anchors the endpoint for users, not every cloud service.\n\nUse Microsoft 365 when the need is everyday work: Office apps, email, files, meetings, sharing and collaboration. It packages work services, not custom infrastructure.\n\nUse Azure when applications need cloud services: compute, storage, data and AI categories. It is the builder layer for apps and managed resources for teams.\n\nTreat Copilot as AI assistance that sits inside selected workflows and licenses. Confirm access, grounding, service availability and subscription before commitments.",
+    "scenes": [
+      {
+        "sectionId": "windows-layer",
+        "title": "1. Windows is the PC layer",
+        "sourceNarration": "Start with Windows when the decision is the PC experience: devices, desktop, apps and user productivity. It anchors the endpoint for users, not every cloud service.",
+        "speakerNotes": "Evidence: Windows 11 is described as a client operating system with productivity-oriented features. Interpretation: treat it as the endpoint layer before expanding into cloud or AI choices.",
+        "claimIds": [
+          "c1",
+          "c6"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "1. Windows is the PC layer: Which measurable business outcome justifies a decision now?",
+            "1. Windows is the PC layer: Who owns the outcome, risk acceptance and next investment gate?",
+            "1. Windows is the PC layer: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "work-layer",
+        "title": "2. Microsoft 365 is work",
+        "sourceNarration": "Use Microsoft 365 when the need is everyday work: Office apps, email, files, meetings, sharing and collaboration. It packages work services, not custom infrastructure.",
+        "speakerNotes": "Evidence: Microsoft 365 for enterprise combines Office apps with online services for email, storage, collaboration and meetings. Interpretation: this is the work-productivity layer.",
+        "claimIds": [
+          "c2",
+          "c6"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "2. Microsoft 365 is work: Which measurable business outcome justifies a decision now?",
+            "2. Microsoft 365 is work: Who owns the outcome, risk acceptance and next investment gate?",
+            "2. Microsoft 365 is work: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "azure-layer",
+        "title": "3. Azure builds apps",
+        "sourceNarration": "Use Azure when applications need cloud services: compute, storage, data and AI categories. It is the builder layer for apps and managed resources for teams.",
+        "speakerNotes": "Evidence: Azure documentation supports building and managing applications and lists AI, compute and storage categories. Interpretation: use Azure for application service needs.",
+        "claimIds": [
+          "c3",
+          "c6"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "3. Azure builds apps: Which measurable business outcome justifies a decision now?",
+            "3. Azure builds apps: Who owns the outcome, risk acceptance and next investment gate?",
+            "3. Azure builds apps: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "copilot-layer",
+        "title": "4. Copilot assists workflows",
+        "sourceNarration": "Treat Copilot as AI assistance that sits inside selected workflows and licenses. Confirm access, grounding, service availability and subscription before commitments.",
+        "speakerNotes": "Evidence: Copilot Chat helps eligible users find information, create content and complete tasks; grounding depends on access point and licensing. Interpretation: confirm entitlement before rollout.",
+        "claimIds": [
+          "c4",
+          "c5"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "4. Copilot assists workflows: Which measurable business outcome justifies a decision now?",
+            "4. Copilot assists workflows: Who owns the outcome, risk acceptance and next investment gate?",
+            "4. Copilot assists workflows: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      }
+    ]
+  },
+  "presentation": {
+    "view": "present.html",
+    "slideOrder": [
+      "windows-layer",
+      "work-layer",
+      "azure-layer",
+      "copilot-layer"
+    ]
+  },
+  "citations": [
+    {
+      "evidenceId": "ev-01",
+      "sourceTitle": "Windows 11 overview for administrators | Microsoft Learn",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/windows/whats-new/windows-11-overview",
+      "retrievedAt": "2026-10-06T20:19:06.862Z"
+    },
+    {
+      "evidenceId": "ev-02",
+      "sourceTitle": "Windows 11 overview for administrators | Microsoft Learn",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/windows/whats-new/windows-11-overview",
+      "retrievedAt": "2026-10-06T20:19:06.862Z"
+    },
+    {
+      "evidenceId": "ev-03",
+      "sourceTitle": "Microsoft 365 for enterprise overview - Microsoft 365 Enterprise | Microsoft Learn",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-overview?view=o365-worldwide",
+      "retrievedAt": "2026-10-06T20:18:34.313Z"
+    },
+    {
+      "evidenceId": "ev-04",
+      "sourceTitle": "Microsoft 365 for enterprise overview - Microsoft 365 Enterprise | Microsoft Learn",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-overview?view=o365-worldwide",
+      "retrievedAt": "2026-10-06T20:18:34.313Z"
+    },
+    {
+      "evidenceId": "ev-05",
+      "sourceTitle": "Azure documentation | Microsoft Learn",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/azure/",
+      "retrievedAt": "2026-10-06T20:18:00.053Z"
+    },
+    {
+      "evidenceId": "ev-06",
+      "sourceTitle": "Azure documentation | Microsoft Learn",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/azure/",
+      "retrievedAt": "2026-10-06T20:18:00.053Z"
+    },
+    {
+      "evidenceId": "ev-07",
+      "sourceTitle": "Overview of Microsoft Copilot Chat | Microsoft Learn",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/overview",
+      "retrievedAt": "2026-10-06T20:16:50.269Z"
+    },
+    {
+      "evidenceId": "ev-08",
+      "sourceTitle": "Overview of Microsoft Copilot Chat | Microsoft Learn",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/overview",
+      "retrievedAt": "2026-10-06T20:16:50.269Z"
+    },
+    {
+      "evidenceId": "ev-09",
+      "sourceTitle": "Overview of Microsoft Copilot Chat | Microsoft Learn",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/overview",
+      "retrievedAt": "2026-10-06T20:16:50.269Z"
+    },
+    {
+      "evidenceId": "ev-10",
+      "sourceTitle": "Overview of Microsoft Copilot Chat | Microsoft Learn",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/copilot/overview",
+      "retrievedAt": "2026-10-06T20:16:50.269Z"
+    }
+  ]
+}

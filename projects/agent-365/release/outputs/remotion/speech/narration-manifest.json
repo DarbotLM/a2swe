@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "contentId": "agent-365",
-  "contentDigest": "80152cbcf5eb7e5d9452caa4ae8381f355d53c51787ade6990c4c5f20ec8d74b",
-  "text": "Bottom line: use Agent 365 as the control plane for one accountable pilot; verify ownership, access, action traces, licenses, and preview limits before scaling.\n\nAgent 365 is the control plane for AI agents. Ask who owns each one, where it runs, what it can reach, who it affects, and what risk needs action.\n\nObserve with a registry, activity, and health first. Add telemetry so each request, model step, tool call, and error has a trace for operators, not guesswork.\n\nGovern and secure access as one path. Pair lifecycle review, Entra controls, Purview data checks, and Defender signals for every agent before wider rollout.\n\nKeep the current agent and add only needed SDK pieces. Pilot one owned use case, verify licenses and preview limits, then scale only from evidence and review.",
+  "contentDigest": "ef15660263f51104ecf0a9abdf963411891c0c4bc391fee7c19480d07694b14d",
+  "text": "Run one accountable pilot with Agent 365 as its control plane, and verify ownership, access, action traces, licenses, and preview limits before scaling.\n\nAgent 365 is the control plane for AI agents. Ask who owns each one, where it runs, what it can reach, who it affects, and what risk needs action.\n\nObserve with a registry, activity, and health first. Add telemetry so each request, model step, tool call, and error has a trace for operators, not guesswork.\n\nGovern and secure access as one path. Pair lifecycle review, Entra controls, Purview data checks, and Defender signals for every agent before wider rollout.\n\nKeep the current agent and add only needed SDK pieces. Pilot one owned use case, verify licenses and preview limits, then scale only from evidence and review.",
   "segments": [
     {
-      "text": "Bottom line: use Agent 365 as the control plane for one accountable pilot; verify ownership, access, action traces, licenses, and preview limits before scaling.",
+      "text": "Run one accountable pilot with Agent 365 as its control plane, and verify ownership, access, action traces, licenses, and preview limits before scaling.",
       "sceneId": "title"
     },
     {
@@ -25,14 +25,27 @@
       "sceneId": "accountable-pilot"
     }
   ],
-  "narrationSha256": "66d2e3b6b9f5aa08188c85a2616c1bf6dfb5daa5c0bf1f54d7b5e19b49d8d30d",
+  "narrationSha256": "a0f5eb8f7c12eff48ca3764626d73fbe0ffe96ff7d51658b82971589db7ba4bd",
   "language": "en",
   "externalTransfer": false,
   "voiceProfile": {
-    "id": "am_michael",
-    "name": "Michael",
+    "id": "agent-darbotlabs",
+    "name": "DarbotLabs (node agent)",
     "language": "a",
-    "speed": 1,
+    "speed": 0.97,
+    "kind": "synthetic",
+    "blend": [
+      {
+        "voiceId": "af_sky",
+        "weight": 0.75
+      },
+      {
+        "voiceId": "af_kore",
+        "weight": 0.25
+      }
+    ],
+    "description": "Bright, steady US female for the darbotlabs node agent. Original stock-voice blend; matches gen-audio voices/agents/darbotlabs.json.",
+    "source": "Gen-Audio weighted Kokoro style-vector mixing; blend authored by Copilot (mai-code-2) on darbotlm",
     "pronunciations": {
       "Cowork": "co-work",
       "AI": "A I",

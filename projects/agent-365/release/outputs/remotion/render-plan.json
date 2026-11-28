@@ -1,17 +1,17 @@
 {
   "schemaVersion": "1.0.0",
-  "contentDigest": "80152cbcf5eb7e5d9452caa4ae8381f355d53c51787ade6990c4c5f20ec8d74b",
+  "contentDigest": "ef15660263f51104ecf0a9abdf963411891c0c4bc391fee7c19480d07694b14d",
   "renderer": "remotion",
   "encodedMp4": "core-managed-on-render",
   "encodedMp4Path": "dist/render.mp4",
-  "dependencyMode": "local-only; no automatic package install, model download, or cloud speech fallback; Python 3.14 local Kokoro/Kokoro-ONNX model paths required",
-  "reason": "Core invokes this 1080p Remotion MP4 project during production. The renderer synthesizes digest-bound narration with local Python 3.14 Kokoro ONNX (or explicit Kokoro/Misaki), measures the resulting WAV, derives scene frames, encodes MP4, and requires encoded-media QC.",
+  "dependencyMode": "local-only; no automatic package install, model download, or cloud speech fallback; Python 3.15 local Kokoro/Kokoro-ONNX model paths required",
+  "reason": "Core invokes this 1080p Remotion MP4 project during production. The renderer synthesizes digest-bound narration with local Python 3.15 Kokoro ONNX (or explicit Kokoro/Misaki), measures the resulting WAV, derives scene frames, encodes MP4, and requires encoded-media QC.",
   "composition": {
     "id": "agent-365",
     "width": 1920,
     "height": 1080,
     "fps": 30,
-    "durationInFrames": 1980,
+    "durationInFrames": 1757,
     "sampleRate": 48000
   },
   "paths": {

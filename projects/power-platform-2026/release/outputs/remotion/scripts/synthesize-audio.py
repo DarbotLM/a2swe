@@ -10,11 +10,12 @@ import re
 import sys
 import tempfile
 import wave
-from importlib.metadata import PackageNotFoundError, distribution
 from pathlib import Path
 from urllib.parse import unquote, urldefrag, urlparse
 
-REQUIRED_PYTHON = (3, 14)
+from speech_runtime import configure_native_libraries, fork_provenance
+
+MIN_PYTHON = (3, 14)
 KOKORO_REPO = 'hexgrad/Kokoro-82M'
 OFFLINE_ENV = {
     'HF_HUB_OFFLINE': '1',
@@ -49,9 +50,9 @@ def write_json_atomic(path: Path, value: object) -> None:
         temporary.unlink(missing_ok=True)
 
 
-def require_python314() -> None:
-    if sys.version_info[:2] != REQUIRED_PYTHON:
-        fail(f'Python {REQUIRED_PYTHON[0]}.{REQUIRED_PYTHON[1]} is required; got {sys.version.split()[0]}')
+def require_supported_python() -> None:
+    if sys.version_info[:2] < MIN_PYTHON:
+        fail(f'Python {MIN_PYTHON[0]}.{MIN_PYTHON[1]} or later is required; got {sys.version.split()[0]}')
 
 
 def require_file_env(name: str, suffixes: tuple[str, ...] = ()) -> Path:
@@ -111,34 +112,11 @@ def validate_lock_references(root: Path, lock: str) -> None:
 
 
 def verify_lock_source(root: Path, engine: str) -> dict[str, object]:
-    names = ('kokoro', 'misaki') + (('kokoro-onnx',) if engine == 'kokoro_onnx' else ())
     lock_path = root / 'requirements.lock.txt'
     if not lock_path.is_file():
         fail('requirements.lock.txt is required for speech provenance')
-    lock = lock_path.read_text(encoding='utf-8')
-    validate_lock_references(root, lock)
-    result: dict[str, object] = {}
-    for name in names:
-        match = re.search(rf'^{re.escape(name)}(?:\[.*?\])? @ (\S+)$', lock, re.MULTILINE)
-        if not match:
-            fail(f'Missing pinned {name} wheel in requirements.lock.txt')
-        expected, fragment = urldefrag(match.group(1))
-        if not re.fullmatch(r'sha256=[0-9a-f]{64}', fragment):
-            fail(f'{name} wheel must be pinned by SHA-256')
-        try:
-            package = distribution(name)
-        except PackageNotFoundError:
-            fail(f'{name} is not installed in the selected Python 3.14 environment')
-        source = json.loads(package.read_text('direct_url.json') or '{}')
-        if unquote(source.get('url', '')) != unquote(expected):
-            fail(f'{name} is not the locked fork build; install requirements.lock.txt')
-        result[name] = {
-            'version': package.version,
-            'url': expected,
-            'locked_wheel_sha256': fragment.removeprefix('sha256='),
-            'installed_source': source,
-        }
-    return result
+    validate_lock_references(root, lock_path.read_text(encoding='utf-8'))
+    return fork_provenance(root, engine)
 
 
 def import_audio_deps():
@@ -209,13 +187,53 @@ def resolve_engine() -> str:
         fail('A2SWE_TTS_ENGINE/TTS_ENGINE must be auto, kokoro, or kokoro_onnx')
     if requested != 'auto':
         return requested
-    full_kokoro = all(os.environ.get(name) for name in ('A2SWE_KOKORO_CONFIG', 'A2SWE_KOKORO_WEIGHTS', 'KOKORO_ONNX_VOICES'))
-    onnx = all(os.environ.get(name) for name in ('KOKORO_ONNX_MODEL', 'KOKORO_ONNX_VOICES'))
-    if onnx:
-        return 'kokoro_onnx'
-    if full_kokoro:
-        return 'kokoro'
-    fail('auto speech requires configured local model paths and a shared KOKORO_ONNX_VOICES bank')
+    return 'kokoro_onnx'
+
+
+def resolve_voice_tensor(profile: dict, voices_path):
+    np, _, _ = import_audio_deps()
+    voice = profile.get('id')
+    lang = profile.get('language')
+    recipe = profile.get('blend')
+    if recipe is not None and profile.get('voiceId') is not None:
+        fail('voice profile cannot specify both voiceId and blend')
+    if recipe is None:
+        recipe = [{'voiceId': profile.get('voiceId', voice), 'weight': 1.0}]
+    elif not isinstance(recipe, list) or not 2 <= len(recipe) <= 8:
+        fail('voice blend must have 2 to 8 parts')
+    parts = []
+    seen = set()
+    for part in recipe:
+        if not isinstance(part, dict) or set(part) != {'voiceId', 'weight'}:
+            fail('invalid voice recipe part')
+        pack, weight = part['voiceId'], part['weight']
+        if (not isinstance(pack, str) or not re.fullmatch(r'[ab][fm]_[a-z0-9_]+', pack)
+                or pack[0] != lang or pack in seen or isinstance(weight, bool)
+                or not isinstance(weight, (int, float)) or not math.isfinite(weight) or not 0 < weight <= 1):
+            fail('voice recipe requires unique same-language packs and positive finite weights')
+        seen.add(pack)
+        parts.append({'voiceId': pack, 'weight': float(weight)})
+    if not math.isclose(sum(part['weight'] for part in parts), 1.0, rel_tol=0, abs_tol=1e-6):
+        fail('voice recipe weights must sum to 1')
+    voice_data = None
+    # Gen-Audio blend_vectors contract: sum of equal-shaped float32 style tensors.
+    # Resolve once here, so ONNX and torch consume the identical voice tensor.
+    with np.load(voices_path, allow_pickle=False) as bank:
+        for part in parts:
+            pack = part['voiceId']
+            if pack not in bank:
+                fail(f'voice recipe pack {pack} is absent from the configured voice bank')
+            vector = np.array(bank[pack], dtype=np.float32, copy=True)
+            if vector.ndim != 3 or vector.shape[1:] != (1, 256) or not np.isfinite(vector).all():
+                fail(f'invalid voice bank tensor: {pack}')
+            if voice_data is None:
+                voice_data = np.zeros_like(vector, dtype=np.float32)
+            elif voice_data.shape != vector.shape:
+                fail('voice recipe tensors must have the same shape')
+            voice_data = voice_data + vector * np.float32(part['weight'])
+    if voice_data.ndim != 3 or voice_data.shape[1:] != (1, 256) or not np.isfinite(voice_data).all():
+        fail('invalid voice bank tensor')
+    return voice_data, parts
 
 
 def synth_segments(segments: list[str], profile: dict, engine: str):
@@ -236,12 +254,7 @@ def synth_segments(segments: list[str], profile: dict, engine: str):
             fail(f'{key} is superseded by ContentIR.voice profileId/speed; remove the override')
     torch.set_num_threads(min(4, os.cpu_count() or 1))
     voices_path = require_file_env('KOKORO_ONNX_VOICES')
-    with np.load(voices_path) as bank:
-        if voice not in bank:
-            fail(f'voice profile {voice} is absent from the configured voice bank')
-        voice_data = np.array(bank[voice], dtype=np.float32, copy=True)
-    if voice_data.ndim != 3 or voice_data.shape[1:] != (1, 256) or not np.isfinite(voice_data).all():
-        fail('invalid voice bank tensor')
+    voice_data, recipe_parts = resolve_voice_tensor(profile, voices_path)
     pipeline = KPipeline(lang_code=lang, repo_id=KOKORO_REPO, model=False)
     if engine == 'kokoro':
         config = require_file_env('A2SWE_KOKORO_CONFIG', ('.json',))
@@ -294,7 +307,7 @@ def synth_segments(segments: list[str], profile: dict, engine: str):
     finally:
         if engine == 'kokoro_onnx':
             model.voices.close()
-    return pieces, 24000, {'profileId': voice, 'lang': lang, 'speed': speed, 'phonemizer': 'misaki',
+    return pieces, 24000, {'profileId': voice, 'lang': lang, 'speed': speed, 'phonemizer': 'misaki', 'recipe': recipe_parts,
         'voiceTensorSha256': hashlib.sha256(voice_data.tobytes()).hexdigest(),
         'spokenSegments': spoken_segments, 'phonemeSegments': phoneme_segments,
         'phonemesSha256': sha256_text(json.dumps(phoneme_segments, ensure_ascii=True))}
@@ -521,7 +534,8 @@ def probe_duration(path: Path) -> float:
 
 
 def main() -> None:
-    require_python314()
+    require_supported_python()
+    configure_native_libraries()
     np, _, _ = import_audio_deps()
     root = Path(__file__).resolve().parents[1]
     manifest_path = root / (sys.argv[1] if len(sys.argv) > 1 else 'speech/narration-manifest.json')
@@ -583,6 +597,8 @@ def main() -> None:
         'producer': Path(__file__).relative_to(root).as_posix(),
         'producerSha256': sha256_path(Path(__file__)),
         'requirementsLockSha256': sha256_path(root / 'requirements.lock.txt'),
+        'speechSourcesSha256': sha256_path(root / 'speech-sources.json'),
+        'speechRuntimeSha256': sha256_path(Path(__file__).with_name('speech_runtime.py')),
     }
     write_json_atomic(root / str(payload['metadataPath']), metadata)
     print(json.dumps({'audio': metadata['audioFile'], 'sha256': metadata['audioSha256'], 'durationSeconds': duration, 'engine': engine}, sort_keys=True))

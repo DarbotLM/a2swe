@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "1.0.0",
+  "passed": true,
+  "errors": [],
+  "movieSha256": "965833d428947f2dc651960190539e0b47e7b26be4aa3a807f42414c633b2e38",
+  "captionSha256": "fbdb509fde066b0f646286a038d7240c6c84c67612c23bbff487f7c4921c1741",
+  "durationSeconds": 82.767,
+  "captions": {
+    "passed": true,
+    "errors": [],
+    "cueCount": 20,
+    "maximumLineWidthPixels": 1256.6868,
+    "safeWidthPixels": 1690,
+    "maximumLines": 2,
+    "font": {
+      "family": "A2SWE Caption Noto Sans SC",
+      "path": "template/public/fonts/NotoSansSC.ttf",
+      "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+      "license": "SIL Open Font License 1.1",
+      "licensePath": "template/public/fonts/LICENSE.md"
+    },
+    "measuredDurationSeconds": 82.767,
+    "cues": [
+      {
+        "startSeconds": 0.167,
+        "endSeconds": 3.967,
+        "text": "Build the deterministic spine with agent flows, and add agents",
+        "lines": [
+          "Build the deterministic spine with agent flows, and add agents"
+        ],
+        "maximumWidthPixels": 961.5916
+      },
+      {
+        "startSeconds": 3.967,
+        "endSeconds": 7.8,
+        "text": "only where judgment is needed. Both now live in one",
+        "lines": [
+          "only where judgment is needed. Both now live in one"
+        ],
+        "maximumWidthPixels": 815.4178
+      },
+      {
+        "startSeconds": 7.8,
+        "endSeconds": 11.6,
+        "text": "studio: a flow starts from a trigger, runs actions, and",
+        "lines": [
+          "studio: a flow starts from a trigger, runs actions, and"
+        ],
+        "maximumWidthPixels": 803.5048
+      },
+      {
+        "startSeconds": 11.6,
+        "endSeconds": 15.433,
+        "text": "can run prompts, call agents and pause for human review.",
+        "lines": [
+          "can run prompts, call agents and pause for human review."
+        ],
+        "maximumWidthPixels": 890.2991
+      },
+      {
+        "startSeconds": 15.767,
+        "endSeconds": 20.033,
+        "text": "Generative orchestration does the routing. For each request or event it picks",
+        "lines": [
+          "Generative orchestration does the routing. For each request or event it picks"
+        ],
+        "maximumWidthPixels": 1173.4103
+      },
+      {
+        "startSeconds": 20.033,
+        "endSeconds": 24.3,
+        "text": "the tools, knowledge, topics and other agents to use. If an environment",
+        "lines": [
+          "the tools, knowledge, topics and other agents to use. If an environment"
+        ],
+        "maximumWidthPixels": 1097.7991
+      },
+      {
+        "startSeconds": 24.3,
+        "endSeconds": 28.567,
+        "text": "needs predictable trigger phrases, an admin can hold it to classic orchestration.",
+        "lines": [
+          "needs predictable trigger phrases, an admin can hold it to classic orchestration."
+        ],
+        "maximumWidthPixels": 1224.7771
+      },
+      {
+        "startSeconds": 28.9,
+        "endSeconds": 33.433,
+        "text": "So when do we split the work? Agents can hand off to",
+        "lines": [
+          "So when do we split the work? Agents can hand off to"
+        ],
+        "maximumWidthPixels": 817.6814
+      },
+      {
+        "startSeconds": 33.433,
+        "endSeconds": 37.967,
+        "text": "each other. Child agents stay lightweight inside the main agent; connected agents",
+        "lines": [
+          "each other. Child agents stay lightweight inside the main agent; connected agents"
+        ],
+        "maximumWidthPixels": 1256.6868
+      },
+      {
+        "startSeconds": 37.967,
+        "endSeconds": 42.5,
+        "text": "live outside it. Multi-agent orchestration is a design choice, not the default.",
+        "lines": [
+          "live outside it. Multi-agent orchestration is a design choice, not the default."
+        ],
+        "maximumWidthPixels": 1152.2092
+      },
+      {
+        "startSeconds": 42.833,
+        "endSeconds": 46.9,
+        "text": "Connect an MCP server and every tool and resource it publishes",
+        "lines": [
+          "Connect an MCP server and every tool and resource it publishes"
+        ],
+        "maximumWidthPixels": 978.5064
+      },
+      {
+        "startSeconds": 46.9,
+        "endSeconds": 50.967,
+        "text": "shows up in Copilot Studio, and stays current as the server",
+        "lines": [
+          "shows up in Copilot Studio, and stays current as the server"
+        ],
+        "maximumWidthPixels": 899.9635
+      },
+      {
+        "startSeconds": 50.967,
+        "endSeconds": 55.033,
+        "text": "changes. The catch is trust: external servers are the maker's responsibility.",
+        "lines": [
+          "changes. The catch is trust: external servers are the maker's responsibility."
+        ],
+        "maximumWidthPixels": 1146.4918
+      },
+      {
+        "startSeconds": 55.367,
+        "endSeconds": 59,
+        "text": "The open question is ownership. Before a server joins the",
+        "lines": [
+          "The open question is ownership. Before a server joins the"
+        ],
+        "maximumWidthPixels": 880.6157
+      },
+      {
+        "startSeconds": 59,
+        "endSeconds": 62.3,
+        "text": "agent's tools, someone has to vouch for it, because",
+        "lines": [
+          "agent's tools, someone has to vouch for it, because"
+        ],
+        "maximumWidthPixels": 786.013
+      },
+      {
+        "startSeconds": 62.3,
+        "endSeconds": 65.6,
+        "text": "the tool list will change whenever that server does.",
+        "lines": [
+          "the tool list will change whenever that server does."
+        ],
+        "maximumWidthPixels": 785.5723
+      },
+      {
+        "startSeconds": 65.933,
+        "endSeconds": 70.267,
+        "text": "Raybot proves the pattern end to end: a Coral-runtime agent on",
+        "lines": [
+          "Raybot proves the pattern end to end: a Coral-runtime agent on"
+        ],
+        "maximumWidthPixels": 977.8907
+      },
+      {
+        "startSeconds": 70.267,
+        "endSeconds": 74.633,
+        "text": "Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in",
+        "lines": [
+          "Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in"
+        ],
+        "maximumWidthPixels": 1140.3092
+      },
+      {
+        "startSeconds": 74.633,
+        "endSeconds": 78.6,
+        "text": "its tools and an audit of the new Workflows designer.",
+        "lines": [
+          "its tools and an audit of the new Workflows designer."
+        ],
+        "maximumWidthPixels": 814.4376
+      },
+      {
+        "startSeconds": 78.6,
+        "endSeconds": 82.6,
+        "text": "Start there, then add agents only where they earn it.",
+        "lines": [
+          "Start there, then add agents only where they earn it."
+        ],
+        "maximumWidthPixels": 804.9458
+      }
+    ]
+  },
+  "video": {
+    "intervals": [],
+    "decodedFrames": 828,
+    "samplingFps": 10,
+    "mask": "central picture only: crop x2%-98%, y22%-80%; excludes captions/header/progress",
+    "motionThreshold": {
+      "meanAbsoluteGrayDelta": 0.015,
+      "minimumPixelsChangingByThree": 5
+    },
+    "maximumUnexpectedStillSeconds": 2,
+    "classifications": [
+      {
+        "sceneId": "character-turn-char-decision",
+        "startSeconds": 0,
+        "endSeconds": 15.6,
+        "kind": "animated",
+        "activeWindows": [
+          {
+            "startSeconds": 0.16666666666666666,
+            "endSeconds": 15.433333333333334
+          }
+        ]
+      },
+      {
+        "sceneId": "character-turn-char-orchestrate",
+        "startSeconds": 15.6,
+        "endSeconds": 28.733333333333334,
+        "kind": "animated",
+        "activeWindows": [
+          {
+            "startSeconds": 15.766666666666667,
+            "endSeconds": 28.566666666666666
+          }
+        ]
+      },
+      {
+        "sceneId": "character-turn-char-agents",
+        "startSeconds": 28.733333333333334,
+        "endSeconds": 42.666666666666664,
+        "kind": "animated",
+        "activeWindows": [
+          {
+            "startSeconds": 28.9,
+            "endSeconds": 42.5
+          }
+        ]
+      },
+      {
+        "sceneId": "character-turn-char-mcp",
+        "startSeconds": 42.666666666666664,
+        "endSeconds": 55.2,
+        "kind": "animated",
+        "activeWindows": [
+          {
+            "startSeconds": 42.833333333333336,
+            "endSeconds": 55.03333333333333
+          }
+        ]
+      },
+      {
+        "sceneId": "character-turn-char-trust",
+        "startSeconds": 55.2,
+        "endSeconds": 65.76666666666667,
+        "kind": "illustrated",
+        "activeWindows": [],
+        "holdReason": "Documented off-screen narration over authored illustration"
+      },
+      {
+        "sceneId": "character-turn-char-raybot",
+        "startSeconds": 65.76666666666667,
+        "endSeconds": 82.76666666666667,
+        "kind": "animated",
+        "activeWindows": [
+          {
+            "startSeconds": 65.93333333333334,
+            "endSeconds": 82.6
+          }
+        ]
+      }
+    ],
+    "freezes": []
+  },
+  "scope": "Objective caption geometry/timing/text coverage and decoded unexpected stillness; no human editorial or lip-sync approval implied."
+}

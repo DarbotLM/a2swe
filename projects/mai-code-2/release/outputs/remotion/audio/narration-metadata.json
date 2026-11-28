@@ -5,16 +5,16 @@
       "speech_boundary_fade"
     ],
     "after": {
-      "dcOffset": 2.6584530543193215e-14,
-      "highFrequencyRatio8k": 0.005052547170857977,
-      "rmsDbfs": -27.832976800923397,
-      "spectralFlatness": 7.033354930943431e-07
+      "dcOffset": 7.900782458825084e-12,
+      "highFrequencyRatio8k": 0.008572145816738265,
+      "rmsDbfs": -22.833555869986352,
+      "spectralFlatness": 4.2608550334147293e-07
     },
     "before": {
-      "dcOffset": 1.4781844583922066e-05,
-      "highFrequencyRatio8k": 0.0050524643401185275,
-      "rmsDbfs": -27.8323589132609,
-      "spectralFlatness": 6.821932516885537e-07
+      "dcOffset": 2.2529840862262063e-05,
+      "highFrequencyRatio8k": 0.00857208531832088,
+      "rmsDbfs": -22.833477851140813,
+      "spectralFlatness": 4.1502516893756767e-07
     },
     "mode": "auto",
     "policy": {
@@ -23,52 +23,52 @@
     }
   },
   "audioFile": "public/assets/mai-code-2/audio.wav",
-  "audioSha256": "b6df506f8371b7a835b87fbd441ccecd611be1e8c8969ed69b71e467150d7039",
+  "audioSha256": "c522b7ca098a453c0a5af0740387d59e23ff48bacfa05705b524c344a3478f0b",
   "channels": 2,
   "cleanupPolicy": {
     "lowpassHz": "11500",
     "mode": "auto"
   },
-  "contentDigest": "0391b5580b5a016bf44e33a8d5248fab3df2821a1c5124081816693c71e751c4",
-  "durationSeconds": 116.775,
+  "contentDigest": "e2487ef0a448b3e4412d77f0cf9313e73a5d5de7a26c1ed81b5765923a2abee3",
+  "durationSeconds": 104.675,
   "engine": "kokoro_onnx",
   "forks": {
     "kokoro": {
       "installed_source": {
         "archive_info": {},
-        "url": "file:///Q:/a2swe/.a2swe/speech315/verified-wheels/kokoro-0.9.4-py3-none-any.whl"
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro-0.9.4-py3-none-any.whl"
       },
-      "locked_wheel_sha256": "83098d9978ecda299c69205d76cc15e8faa053e5267296416c86f1989672e712",
+      "locked_wheel_sha256": "b0ea575ec5f6a15370df4a966ea83435bf0154e04734e5d78ff6b0b059b6b4dc",
       "url": "https://github.com/DarbotLM/kokoro/commit/af3f19bff5ecc3cdba4a7be3cbb242ef59f632da",
       "version": "0.9.4"
     },
     "kokoro-onnx": {
       "installed_source": {
         "archive_info": {},
-        "url": "file:///Q:/a2swe/.a2swe/speech315/verified-wheels/kokoro_onnx-0.6.1-py3-none-any.whl"
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro_onnx-0.6.1-py3-none-any.whl"
       },
-      "locked_wheel_sha256": "cf3b08b2eabbe2843f57ad525c73072ff446c433dbb5e30b55a2d25803f8d4da",
+      "locked_wheel_sha256": "94e3584e4b514896b43cd1fd851b160ead3a30b76b7c0144ab50fb86d2c1b702",
       "url": "https://github.com/DarbotLM/kokoro-onnx/commit/40906b172c7cecff3713f8ecae2e5c9a12687717",
       "version": "0.6.1"
     },
     "misaki": {
       "installed_source": {
         "archive_info": {},
-        "url": "file:///Q:/a2swe/.a2swe/speech315/verified-wheels/misaki-0.9.4+py315.1-py3-none-any.whl"
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/misaki-0.9.4+py315.1-py3-none-any.whl"
       },
-      "locked_wheel_sha256": "c0ae1243c9bf33ae033f1ad4b1df6a16646acbe4c4a41c4adf477d2b8e8f57e7",
+      "locked_wheel_sha256": "4d1dc31ddc95237dee127777154a168fa9d88bad43a5d8a7a5a2baf0153c7581",
       "url": "https://github.com/DarbotLM/misaki/commit/71ce0f636d5ea3ce58dd9b94e35a99f519f2197c",
       "version": "0.9.4+py315.1"
     }
   },
   "inputSampleRate": 24000,
-  "interpreter": "Q:\\a2swe\\.a2swe\\speech315\\python.exe",
+  "interpreter": "G:\\a2swe\\.a2swe\\speech315\\python.exe",
   "mastering": {
-    "gainDb": 8.64,
-    "inputLufs": -24.38,
-    "limitedSampleRatio": 0.02466,
-    "maxLimiterReductionDb": 6.78,
-    "outputLufs": -16.03,
+    "gainDb": 3.41,
+    "inputLufs": -19.41,
+    "limitedSampleRatio": 0.03059,
+    "maxLimiterReductionDb": 4.01,
+    "outputLufs": -16.12,
     "outputTruePeakDbtp": -1.5,
     "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
     "targetLufs": -16.0,
@@ -76,22 +76,22 @@
   },
   "models": {
     "voices": {
-      "path": "C:\\Users\\dayour\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
+      "path": "C:\\Users\\darbot\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
       "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
     },
     "weights": {
-      "path": "C:\\Users\\dayour\\AppData\\Local\\a2swe\\toolbox\\models\\kokoro-v1.0.onnx",
-      "sha256": "2afac5dcad6f19db379e45329f6f2bd2f1eb855c97c3ec2478c58a33e9cf2b44"
+      "path": "C:\\Users\\darbot\\AppData\\Local\\a2swe\\toolbox\\models\\kokoro-v1.0.onnx",
+      "sha256": "de99a5b87963ecf31efd0bf02f0f61b79fb03de061273cb1caaea8d90f7d27a4"
     }
   },
-  "narrationSha256": "80192c8b333cfed17dfd39a314d73ace5d896fa541ba14e8ae4b5b5dfef697e9",
+  "narrationSha256": "fed57802fb79faf33b6dbdd3284626f92e40438748529aa5e2b5047a8c2a14cd",
   "producer": "scripts/synthesize-audio.py",
   "producerSha256": "047e49e7d51cdc2cf04f58950b27d329f9c1ca61849bd7c3a5afa81338cfdea9",
   "python": "3.15.2",
   "rawAudio": {
-    "dc": 1.4781842681806783e-05,
-    "peak": 0.6752656698226929,
-    "rms": 0.04058911880625372
+    "dc": 2.2529830974459477e-05,
+    "peak": 0.9027289748191833,
+    "rms": 0.07216602581931766
   },
   "requestedDurationSeconds": 108.0,
   "requirementsLockSha256": "0dad9987e0adc0574ed09bfa475005edf2828c21ac06f168664384bb5fb58d8c",
@@ -99,45 +99,45 @@
   "schemaVersion": "1.0.0",
   "segments": [
     {
-      "endSeconds": 13.725,
+      "endSeconds": 11.775,
       "index": 0,
       "sceneId": "title",
       "startSeconds": 0.25,
-      "text": "Bottom line: route demanding agentic and multi-file work to MAI Code 2, use Code 2 Flash for routine volume, and keep human review, least privilege and tests in the loop."
+      "text": "Send demanding agentic and multi-file work to MAI Code 2, give routine volume to Code 2 Flash, and keep human review, least privilege and tests in the loop."
     },
     {
-      "endSeconds": 29.85,
+      "endSeconds": 26.575,
       "index": 1,
       "sceneId": "routing-decision",
-      "startSeconds": 14.275,
+      "startSeconds": 12.325,
       "text": "Route complex refactors, deep debugging and repo-wide UI work to MAI Code 2. Use Code 2 Flash for explanations, targeted edits and routine fixes. Measure quality, latency and cost locally."
     },
     {
-      "endSeconds": 52.775,
+      "endSeconds": 46.75,
       "index": 2,
       "sceneId": "technical-profile",
-      "startSeconds": 30.4,
+      "startSeconds": 27.125,
       "text": "The family accepts text and images, uses sparse Mixture-of-Experts architecture and offers about one million tokens of context. MAI Code 2 is the 77-billion-active model. Azure hosts the variants, so deployment is an access, capacity and governance decision, not a local-weights task."
     },
     {
-      "endSeconds": 74.75,
+      "endSeconds": 66.175,
       "index": 3,
       "sceneId": "evidence-economics",
-      "startSeconds": 53.325,
+      "startSeconds": 47.3,
       "text": "Microsoft reports near-frontier coding results at lower listed cost, plus strong visual-coding preference. Its caveat matters: performance and price depend on workload, reasoning effort, configuration and promotions. Reproduce representative tasks in the target harness before setting policy."
     },
     {
-      "endSeconds": 96.7,
+      "endSeconds": 85.875,
       "index": 4,
       "sceneId": "access-data",
-      "startSeconds": 75.3,
+      "startSeconds": 66.725,
       "text": "MAI Code 2 is available in GitHub Copilot; Code 2 Flash is in limited-access Foundry preview. Training spans a large code and vision corpus plus 1.4 million post-training prompts. Partner tuning stories suggest potential, but each needs a local holdout evaluation."
     },
     {
-      "endSeconds": 116.275,
+      "endSeconds": 104.175,
       "index": 5,
       "sceneId": "guardrails",
-      "startSeconds": 97.25,
+      "startSeconds": 86.425,
       "text": "Review, scan and test output, and require a human for side effects. Microsoft reports strong prompt-injection resistance but also alignment risks and jailbreak susceptibility. Use a sandbox, least privilege, scoped tools, logging and API freshness checks."
     }
   ],
@@ -147,7 +147,7 @@
     "lang": "a",
     "phonemeSegments": [
       [
-        "b\u02c8\u0251T\u0259m l\u02c8In: \u0279\u02c8ut d\u0259m\u02c8\u00e6nd\u026a\u014b A\u02a4\u02c8\u025bnt\u026ak \u00e6nd m\u02c8\u028cltif\u02ccIl w\u02c8\u025c\u0279k t\u028a \u02c8\u025bm \u02c8A \u02ccI k\u02c8Od t\u02c8u, j\u02c8uz k\u02c8Od t\u02c8u fl\u02c8\u00e6\u0283 f\u0254\u0279 \u0279ut\u02c8in v\u02c8\u0251lj\u02ccum, \u00e6nd k\u02c8ip hj\u02c8um\u0259n \u0279\u0259vj\u02c8u, l\u02c8ist p\u0279\u02c8\u026av\u1d4al\u026a\u02a4 \u00e6nd t\u02c8\u025bsts \u026an \u00f0\u0259 l\u02c8up."
+        "s\u02c8\u025bnd d\u0259m\u02c8\u00e6nd\u026a\u014b A\u02a4\u02c8\u025bnt\u026ak \u00e6nd m\u02c8\u028cltif\u02ccIl w\u02c8\u025c\u0279k t\u028a \u02c8\u025bm \u02c8A \u02ccI k\u02c8Od t\u02c8u, \u0261\u02c8\u026av \u0279ut\u02c8in v\u02c8\u0251lj\u02ccum t\u0259 k\u02c8Od t\u02c8u fl\u02c8\u00e6\u0283, \u00e6nd k\u02c8ip hj\u02c8um\u0259n \u0279\u0259vj\u02c8u, l\u02c8ist p\u0279\u02c8\u026av\u1d4al\u026a\u02a4 \u00e6nd t\u02c8\u025bsts \u026an \u00f0\u0259 l\u02c8up."
       ],
       [
         "\u0279\u02c8ut k\u02c8\u0251mpl\u02cc\u025bks \u0279if\u02c8\u00e6kt\u0259\u0279z, d\u02c8ip d\u02ccib\u02c8\u028c\u0261\u026a\u014b \u00e6nd \u0279\u02c8ip\u02ccOw\u02ccId j\u02ccu\u02c8I w\u02c8\u025c\u0279k t\u028a \u02c8\u025bm \u02c8A \u02ccI k\u02c8Od t\u02c8u. j\u02c8uz k\u02c8Od t\u02c8u fl\u02c8\u00e6\u0283 f\u0254\u0279 \u02cc\u025bkspl\u0259n\u02c8A\u0283\u0259nz, t\u02c8\u0251\u0279\u0261\u0259T\u1d7bd \u02c8\u025bd\u0259ts \u00e6nd \u0279ut\u02c8in f\u02c8\u026aks\u1d7bz. m\u02c8\u025b\u0292\u0259\u0279 kw\u02c8\u0251l\u0259Ti, l\u02c8At\u1d4ansi \u00e6nd k\u02c8\u0254st l\u02c8Ok\u0259li."
@@ -165,32 +165,32 @@
         "\u0279\u0259vj\u02c8u, sk\u02c8\u00e6n \u00e6nd t\u02c8\u025bst \u02c8Wtp\u02cc\u028at, \u00e6nd \u0279\u0259kw\u02c8I\u0259\u0279 \u0250 hj\u02c8um\u0259n f\u0254\u0279 s\u02c8Id \u0259f\u02c8\u025bkts. m\u02c8Ik\u0279\u0259s\u02cc\u0251ft \u0279\u0259p\u02c8\u0254\u0279ts st\u0279\u02c8\u0254\u014b p\u0279\u02cc\u0251mpt\u026an\u02a4\u02c8\u025bk\u0283\u0259n \u0279\u0259z\u02c8\u026ast\u1d4ans b\u02cc\u028ct \u02c8\u0254lsO \u0259l\u02c8Inm\u0259nt \u0279\u02c8\u026asks \u00e6nd \u02a4\u02c8Alb\u0279\u02ccAk s\u0259s\u02cc\u025bpt\u0259b\u02c8\u026al\u0259Ti. j\u02c8uz \u0250 s\u02c8\u00e6ndb\u02cc\u0251ks, l\u02c8ist p\u0279\u02c8\u026av\u1d4al\u026a\u02a4, sk\u02c8Opd t\u02c8ulz, l\u02c8\u0254\u0261\u026a\u014b \u00e6nd \u02ccAp\u02cci\u02c8I f\u0279\u02c8\u025b\u0283n\u0259s \u02a7\u02c8\u025bks."
       ]
     ],
-    "phonemesSha256": "04616d2a0570fbc70ae7ae74fb4dea7727256cb7c959e3812ac81003bcf618cb",
+    "phonemesSha256": "84d894047ef80e51661c752a2e5cdfbe3ffca1a4e4c81281eb71581e62768fa1",
     "phonemizer": "misaki",
-    "profileId": "am_michael",
+    "profileId": "optimus",
     "recipe": [
       {
-        "voiceId": "am_michael",
+        "voiceId": "am_fenrir",
         "weight": 1.0
       }
     ],
-    "speed": 1,
+    "speed": 0.97,
     "spokenSegments": [
-      "Bottom line: route demanding agentic and multi-file work to M A I code two, use code two flash for routine volume, and keep human review, least privilege and tests in the loop.",
+      "Send demanding agentic and multi-file work to M A I code two, give routine volume to code two flash, and keep human review, least privilege and tests in the loop.",
       "Route complex refactors, deep debugging and repo-wide UI work to M A I code two. Use code two flash for explanations, targeted edits and routine fixes. Measure quality, latency and cost locally.",
       "The family accepts text and images, uses sparse Mixture-of-Experts architecture and offers about one million tokens of context. M A I code two is the 77-billion-active model. Azure hosts the variants, so deployment is an access, capacity and governance decision, not a local-weights task.",
       "Microsoft reports near-frontier coding results at lower listed cost, plus strong visual-coding preference. Its caveat matters: performance and price depend on workload, reasoning effort, configuration and promotions. Reproduce representative tasks in the target harness before setting policy.",
       "M A I code two is available in GitHub Copilot; code two flash is in limited-access Foundry preview. Training spans a large code and vision corpus plus 1.4 million post-training prompts. Partner tuning stories suggest potential, but each needs a local holdout evaluation.",
       "Review, scan and test output, and require a human for side effects. Microsoft reports strong prompt-injection resistance but also alignment risks and jailbreak susceptibility. Use a sandbox, least privilege, scoped tools, logging and API freshness checks."
     ],
-    "voiceTensorSha256": "1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1"
+    "voiceTensorSha256": "c27989f741f7ee34d273a39d8a595cc0837d35f5ced9a29b7cc162614616df43"
   },
   "voiceProfile": {
-    "description": "Stock Kokoro English style pack.",
-    "id": "am_michael",
-    "kind": "stock",
+    "description": "Assertive product review.",
+    "id": "optimus",
+    "kind": "persona",
     "language": "a",
-    "name": "Michael (stock, US)",
+    "name": "Optimus Timelarp (Gen-Audio persona)",
     "pronunciations": {
       "Code 2 Flash": "code two flash",
       "Cowork": "co-work",
@@ -198,6 +198,8 @@
       "MAI Code 2": "M A I code two",
       "SWE Atlas": "S W E atlas"
     },
-    "speed": 1
+    "source": "Gen-Audio persona; a2swe stock-pack interpretation",
+    "speed": 0.97,
+    "voiceId": "am_fenrir"
   }
 }

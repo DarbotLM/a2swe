@@ -1,19 +1,19 @@
 {
   "schemaVersion": "1.0.0",
-  "adapter": "a2swe-remotion-mp4-adapter-13",
-  "contentDigest": "ae83efea40638da36c84bdc8568b95681d7e7e3602b90a30a684d7346ff40fe1",
+  "adapter": "a2swe-remotion-mp4-adapter-15",
+  "contentDigest": "74fa1882901644fe2b65e44ee07885be306a5da0468b098f1336fec8806a93b3",
   "input": "dist/render.mp4",
-  "inputSha256": "91a17fe194514e59a1c16436f3198892e662cae5ed52ec7ea7540425ac2300b5",
-  "sourceAudioSha256": "75b97868736ef96b7130c58cdba7ec34fc493df77673021d49a3f83f6e86b62e",
+  "inputSha256": "966ead99fdb41a523beee7007545846d16b3bb4e452827408fea94117db75df4",
+  "sourceAudioSha256": "2dfdc52ba7a46a29bc2b131eb99ef6b5ce0a9b70d443ddc658f2b750b083cdee",
   "sampleRate": 48000,
-  "durationSeconds": 63.552,
+  "durationSeconds": 57.002667,
   "producer": "scripts/synthesize-audio.py",
   "engine": "kokoro_onnx",
   "voice": {
     "lang": "a",
     "phonemeSegments": [
       [
-        "bˈɑTəm lˈIn: stˈændəɹdˌIz skˈɪlz ænd ˈɛm sˈi pˈi, ðˈɛn ɡˈʌvəɹn kəmpˌæTəbˈɪləTi ænd ˈOnəɹʃˌɪp fɔɹ ˈiʧ hˈOst."
+        "stˈændəɹdˌIz ˌɔn skˈɪlz ænd ˈɛm sˈi pˈi, ðˈɛn ɡˈʌvəɹn kəmpˌæTəbˈɪləTi ænd ˈOnəɹʃˌɪp fɔɹ ˈiʧ hˈOst."
       ],
       [
         "kˌOwˈɜɹk jˈuzᵻz ɐ mˈIkɹəsˌɑft θɹˈi sˈɪksti fˈIv ˈæp pˈækɪʤ. dəklˈɛɹəTɪv ˈAʤᵊnts jˈuz ˈɛm sˈi pˈi ɔɹ ɹˈɛst ɐ pˈi ˌI ˈækʃənz. ɡˌɪthˈʌb kˈOpˌIlət jˈuzᵻz plˈʌɡɪn pˈækɪʤᵻz wɪð pˈɔɹTəbᵊl ænd klˌIəntspəsˈɪfɪk pˈɑɹts."
@@ -28,39 +28,45 @@
         "əsˈIn wˈʌn ˈOnəɹ pɜɹ kˌApəbˈɪləTi ænd sˈɜɹvəs. pˈʌblɪʃ ɐ hˈOst kəmpˌæTəbˈɪləTi mˈAtɹɪks, vˈɜɹʒən ˈiʧ pˈækɪʤ, ænd ˈæd ɹˈuts ˈOnli wˌɛn dəmˈænd ʤˈʌstəfˌIz lˈIfsIkᵊl kˈɔst."
       ]
     ],
-    "phonemesSha256": "71eae5f28a2160993528ea7dd7e180f25f352aac7e5965f470615dc350752fd8",
+    "phonemesSha256": "2de92087258878bda1b2bda2230970bd4542bf2b45ad4ef6533ff354e1b252e7",
     "phonemizer": "misaki",
-    "profileId": "am_michael",
+    "profileId": "af_aoede",
+    "recipe": [
+      {
+        "voiceId": "af_aoede",
+        "weight": 1
+      }
+    ],
     "speed": 1,
     "spokenSegments": [
-      "Bottom line: standardize skills and M C P, then govern compatibility and ownership for each host.",
+      "Standardize on skills and M C P, then govern compatibility and ownership for each host.",
       "co-work uses a Microsoft three sixty five app package. Declarative agents use M C P or REST A P I actions. GitHub Copilot uses plugin packages with portable and client-specific parts.",
       "Reuse skill logic and M C P configuration where tested. Keep authentication, manifests, discovery and client-only components inside each host package.",
       "REST A P I actions remain supported in declarative agents. Agent Plugins 1.0 adds portability, while legacy GitHub Copilot plugins continue to load.",
       "Assign one owner per capability and service. Publish a host compatibility matrix, version each package, and add routes only when demand justifies lifecycle cost."
     ],
-    "voiceTensorSha256": "1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1"
+    "voiceTensorSha256": "4a004c33430762e2461eedb2013fad808ef4ab3121f5300f554476caf58d8361"
   },
   "metrics": {
     "overall": {
       "label": "overall",
-      "durationSeconds": 63.552,
-      "rmsDbfs": -19.631419,
-      "peakDbfs": -1.488557,
-      "highFrequencyRatio8k": 0.003323,
-      "spectralFlatness": 0.000001
+      "durationSeconds": 57.002667,
+      "rmsDbfs": -19.2045,
+      "peakDbfs": -1.523149,
+      "highFrequencyRatio8k": 0.003644,
+      "spectralFlatness": 0
     },
     "speech": {
       "label": "speech",
-      "durationSeconds": 60.525,
-      "rmsDbfs": -19.419475,
-      "peakDbfs": -1.488557,
-      "highFrequencyRatio8k": 0.003569,
-      "spectralFlatness": 0.000001
+      "durationSeconds": 54.05,
+      "rmsDbfs": -18.973506,
+      "peakDbfs": -1.523149,
+      "highFrequencyRatio8k": 0.002932,
+      "spectralFlatness": 0
     },
     "silence": {
       "label": "nonSpeechGaps",
-      "durationSeconds": 3.027,
+      "durationSeconds": 2.952667,
       "rmsDbfs": -240,
       "peakDbfs": -240,
       "highFrequencyRatio8k": 0,
@@ -68,7 +74,7 @@
     },
     "interiorSilence": {
       "label": "nonSpeechGapInteriors",
-      "durationSeconds": 1.827,
+      "durationSeconds": 1.752667,
       "rmsDbfs": -240,
       "peakDbfs": -240,
       "highFrequencyRatio8k": 0,
@@ -82,19 +88,19 @@
       "maxTailRmsDbfs": -240,
       "maxJumpDbfs": -240
     },
-    "snrSpeechVsSilenceDb": 220.580525,
+    "snrSpeechVsSilenceDb": 221.026494,
     "loudness": {
-      "integratedLufs": -16.1,
-      "loudnessRangeLu": 3.2,
+      "integratedLufs": -16,
+      "loudnessRangeLu": 5.4,
       "truePeakDbtp": -1.5
     }
   },
   "mastering": {
-    "gainDb": 8.52,
-    "inputLufs": -24.22,
-    "limitedSampleRatio": 0.02953,
-    "maxLimiterReductionDb": 5.38,
-    "outputLufs": -16.05,
+    "gainDb": 2.32,
+    "inputLufs": -18.32,
+    "limitedSampleRatio": 0.00323,
+    "maxLimiterReductionDb": 1.5,
+    "outputLufs": -16.01,
     "outputTruePeakDbtp": -1.5,
     "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
     "targetLufs": -16,

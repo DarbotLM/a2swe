@@ -4,14 +4,14 @@
   "width": 1920,
   "height": 1080,
   "sampleRate": 48000,
-  "durationInFrames": 1846,
+  "durationInFrames": 1794,
   "scenes": [
     {
       "id": "title",
       "kind": "title",
       "title": "Autopilot Agents: decide the operating model before the rollout",
-      "body": "Bottom line: Copilot Autopilot is a bounded standing role, not a chatbot. Pilot privately with one owner, scoped access, cost guardrail and review.",
-      "narration": "Bottom line: Copilot Autopilot is a bounded standing role, not a chatbot. Pilot privately with one owner, scoped access, cost guardrail and review.",
+      "body": "Treat Copilot Autopilot as a bounded standing role, not a chatbot, and pilot it privately with one owner, scoped access, a cost guardrail and review.",
+      "narration": "Treat Copilot Autopilot as a bounded standing role, not a chatbot, and pilot it privately with one owner, scoped access, a cost guardrail and review.",
       "claims": [
         "Copilot Autopilot, previously Scout, was announced as a persistent digital teammate with its own identity, memory, computer and workspace; people set objectives and boundaries and remain in control.",
         "Microsoft said Copilot Autopilot was expanding to private preview at the end of September 2026; the announcement does not establish general availability.",
@@ -83,10 +83,10 @@
       "visualId": null,
       "decision": "Approve one narrow private-preview pilot only when a named business leader owns the goal, access boundary, cost guardrail, exception path and outcome review.",
       "startFrame": 0,
-      "durationInFrames": 353,
-      "endFrame": 353,
+      "durationInFrames": 344,
+      "endFrame": 344,
       "speechStartFrame": 8,
-      "speechEndFrame": 344
+      "speechEndFrame": 335
     },
     {
       "id": "operating-model",
@@ -125,11 +125,11 @@
       },
       "visualId": "01-operating-model",
       "decision": "Approve one narrow private-preview pilot only when a named business leader owns the goal, access boundary, cost guardrail, exception path and outcome review.",
-      "startFrame": 353,
-      "durationInFrames": 472,
-      "endFrame": 825,
-      "speechStartFrame": 361,
-      "speechEndFrame": 816
+      "startFrame": 344,
+      "durationInFrames": 461,
+      "endFrame": 805,
+      "speechStartFrame": 352,
+      "speechEndFrame": 797
     },
     {
       "id": "identity-boundaries",
@@ -170,11 +170,11 @@
       },
       "visualId": "02-identity-boundaries",
       "decision": "Approve one narrow private-preview pilot only when a named business leader owns the goal, access boundary, cost guardrail, exception path and outcome review.",
-      "startFrame": 825,
-      "durationInFrames": 498,
-      "endFrame": 1323,
-      "speechStartFrame": 833,
-      "speechEndFrame": 1314
+      "startFrame": 805,
+      "durationInFrames": 480,
+      "endFrame": 1285,
+      "speechStartFrame": 813,
+      "speechEndFrame": 1277
     },
     {
       "id": "pilot",
@@ -220,81 +220,74 @@
       },
       "visualId": "03-pilot",
       "decision": "Approve one narrow private-preview pilot only when a named business leader owns the goal, access boundary, cost guardrail, exception path and outcome review.",
-      "startFrame": 1323,
-      "durationInFrames": 523,
-      "endFrame": 1846,
-      "speechStartFrame": 1331,
-      "speechEndFrame": 1831
+      "startFrame": 1285,
+      "durationInFrames": 509,
+      "endFrame": 1794,
+      "speechStartFrame": 1293,
+      "speechEndFrame": 1778
     }
   ],
   "subtitleCues": [
     {
-      "text": "Bottom line: Copilot Autopilot is a bounded standing role, not a chatbot.",
+      "text": "Treat Copilot Autopilot as a bounded standing role, not a chatbot, and pilot it privately with one owner, scoped access, a cost guardrail and review.",
       "startFrame": 8,
-      "endFrame": 176,
-      "sourceSegmentIndex": 0,
-      "sceneId": "title"
-    },
-    {
-      "text": "Pilot privately with one owner, scoped access, cost guardrail and review.",
-      "startFrame": 176,
-      "endFrame": 344,
+      "endFrame": 335,
       "sourceSegmentIndex": 0,
       "sceneId": "title"
     },
     {
       "text": "The shift is from asking for an answer to assigning a standing role.",
-      "startFrame": 361,
-      "endFrame": 508,
+      "startFrame": 352,
+      "endFrame": 496,
       "sourceSegmentIndex": 1,
       "sceneId": "operating-model"
     },
     {
       "text": "Autopilot brings identity, memory and a workspace; leaders still own objectives and boundaries.",
-      "startFrame": 508,
-      "endFrame": 714,
+      "startFrame": 496,
+      "endFrame": 697,
       "sourceSegmentIndex": 1,
       "sceneId": "operating-model"
     },
     {
       "text": "Governance changes with the unit of delegation.",
-      "startFrame": 714,
-      "endFrame": 816,
+      "startFrame": 697,
+      "endFrame": 797,
       "sourceSegmentIndex": 1,
       "sceneId": "operating-model"
     },
     {
       "text": "Foundry is an architectural lens, not proof of identical implementation.",
-      "startFrame": 833,
-      "endFrame": 996,
+      "startFrame": 813,
+      "endFrame": 971,
       "sourceSegmentIndex": 2,
       "sceneId": "identity-boundaries"
     },
     {
       "text": "Identity anchors the standing role; the organization still bounds interactions, access and actions, with a manager accountable for the role.",
-      "startFrame": 996,
-      "endFrame": 1314,
+      "startFrame": 971,
+      "endFrame": 1277,
       "sourceSegmentIndex": 2,
       "sceneId": "identity-boundaries"
     },
     {
       "text": "Pilot one recurring workflow with one team and owner.",
-      "startFrame": 1331,
-      "endFrame": 1448,
+      "startFrame": 1293,
+      "endFrame": 1406,
       "sourceSegmentIndex": 3,
       "sceneId": "pilot"
     },
     {
       "text": "Reuse blueprint logic, but scope each instance to its own permissions and assignment.",
-      "startFrame": 1448,
-      "endFrame": 1635,
+      "startFrame": 1406,
+      "endFrame": 1588,
       "sourceSegmentIndex": 3,
       "sceneId": "pilot"
     },
     {
       "text": "While Autopilot is private preview, require a stop condition and review before expansion.",
-      "startFrame": 1635,
-      "endFrame": 1831,
+      "startFrame": 1588,
+      "endFrame": 1778,
       "sourceSegmentIndex": 3,
       "sceneId": "pilot"
     }
@@ -306,6 +299,6 @@
     "sceneTimingMode": "metadata-scene-id-ranges",
     "sceneIdsPresent": true,
     "segmentCount": 4,
-    "cueCount": 10
+    "cueCount": 9
   }
 }

@@ -1,19 +1,19 @@
 {
   "schemaVersion": "1.0.0",
-  "adapter": "a2swe-remotion-mp4-adapter-13",
-  "contentDigest": "80152cbcf5eb7e5d9452caa4ae8381f355d53c51787ade6990c4c5f20ec8d74b",
+  "adapter": "a2swe-remotion-mp4-adapter-15",
+  "contentDigest": "ef15660263f51104ecf0a9abdf963411891c0c4bc391fee7c19480d07694b14d",
   "input": "dist/render.mp4",
-  "inputSha256": "179a0a55ad26a13550d4c3422237b0475c04a532740b27f89f8e5d9f76e9980e",
-  "sourceAudioSha256": "1cea83e7e6952038a9f5e86f5c977d9ceffe99fba485826ba8978946e3588872",
+  "inputSha256": "a0af1a74fea31abc7cc6da7ac55c2e00016e999684b26926159cc4e790c35022",
+  "sourceAudioSha256": "6721366372cd0fbac345c63b857662c675875eaf03115005c6dc86ce8666b51c",
   "sampleRate": 48000,
-  "durationSeconds": 66.048,
+  "durationSeconds": 58.581333,
   "producer": "scripts/synthesize-audio.py",
   "engine": "kokoro_onnx",
   "voice": {
     "lang": "a",
     "phonemeSegments": [
       [
-        "bˈɑTəm lˈIn: jˈuz ˈAʤᵊnt θɹˈi hˈʌndɹəd sˈɪksti fˈIv æz ðə kəntɹˈOl plˈAn fɔɹ wˈʌn əkˈWntəbəl pˈIlət; vˈɛɹəfˌI ˈOnəɹʃˌɪp, ˈæksˌɛs, ˈækʃən tɹˈAsᵻz, lˈIsᵊnsᵻz, ænd pɹˈivjˌu lˈɪməts bəfˈɔɹ skˈAlɪŋ."
+        "ɹˈʌn wˈʌn əkˈWntəbəl pˈIlət wɪð ˈAʤᵊnt θɹˈi hˈʌndɹəd sˈɪksti fˈIv æz ɪts kəntɹˈOl plˈAn, ænd vˈɛɹəfˌI ˈOnəɹʃˌɪp, ˈæksˌɛs, ˈækʃən tɹˈAsᵻz, lˈIsᵊnsᵻz, ænd pɹˈivjˌu lˈɪməts bəfˈɔɹ skˈAlɪŋ."
       ],
       [
         "ˈAʤᵊnt θɹˈi hˈʌndɹəd sˈɪksti fˈIv ɪz ðə kəntɹˈOl plˈAn fɔɹ ɐ ˈI ˈAʤᵊnts. ˈæsk hˌu ˈOnz ˈiʧ wˈʌn, wˌɛɹ ɪt ɹˈʌnz, wˌʌt ɪt kæn ɹˈiʧ, hˌu ɪt əfˈɛkts, ænd wˌʌt ɹˈɪsk nˈidz ˈækʃən."
@@ -28,39 +28,49 @@
         "kˈip ðə kˈɜɹənt ˈAʤᵊnt ænd ˈæd ˈOnli nˈidᵻd ˈɛs dˈi kˈA pˈisᵻz. pˈIlət wˈʌn ˈOnd jˈus kˈAs, vˈɛɹəfˌI lˈIsᵊnsᵻz ænd pɹˈivjˌu lˈɪməts, ðˈɛn skˈAl ˈOnli fɹʌm ˈɛvədᵊns ænd ɹəvjˈu."
       ]
     ],
-    "phonemesSha256": "1c456dc7e9fa49f605fb5f3eb462b1f2318483dccc9b16369c37c2e3b21da125",
+    "phonemesSha256": "28f8de3b5d2b3af0a723a5e1683f5a5358de34bbd5b57ae434cde514e6d2f3c6",
     "phonemizer": "misaki",
-    "profileId": "am_michael",
-    "speed": 1,
+    "profileId": "agent-darbotlabs",
+    "recipe": [
+      {
+        "voiceId": "af_sky",
+        "weight": 0.75
+      },
+      {
+        "voiceId": "af_kore",
+        "weight": 0.25
+      }
+    ],
+    "speed": 0.97,
     "spokenSegments": [
-      "Bottom line: use Agent 365 as the control plane for one accountable pilot; verify ownership, access, action traces, licenses, and preview limits before scaling.",
+      "Run one accountable pilot with Agent 365 as its control plane, and verify ownership, access, action traces, licenses, and preview limits before scaling.",
       "Agent 365 is the control plane for A I agents. Ask who owns each one, where it runs, what it can reach, who it affects, and what risk needs action.",
       "Observe with a registry, activity, and health first. Add telemetry so each request, model step, tool call, and error has a trace for operators, not guesswork.",
       "Govern and secure access as one path. Pair lifecycle review, Entra controls, Purview data checks, and Defender signals for every agent before wider rollout.",
       "Keep the current agent and add only needed S D K pieces. Pilot one owned use case, verify licenses and preview limits, then scale only from evidence and review."
     ],
-    "voiceTensorSha256": "1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1"
+    "voiceTensorSha256": "4e6926118afc77f9561985a3dd9c4f365bf7deb8a406b78398c735ea96a5bb0d"
   },
   "metrics": {
     "overall": {
       "label": "overall",
-      "durationSeconds": 66.048,
-      "rmsDbfs": -19.552905,
-      "peakDbfs": -1.489444,
-      "highFrequencyRatio8k": 0.003369,
-      "spectralFlatness": 0.000001
+      "durationSeconds": 58.581333,
+      "rmsDbfs": -19.410047,
+      "peakDbfs": -1.496731,
+      "highFrequencyRatio8k": 0.010216,
+      "spectralFlatness": 0
     },
     "speech": {
       "label": "speech",
-      "durationSeconds": 63.05,
-      "rmsDbfs": -19.35116,
-      "peakDbfs": -1.489444,
-      "highFrequencyRatio8k": 0.003282,
-      "spectralFlatness": 0.000001
+      "durationSeconds": 55.6,
+      "rmsDbfs": -19.183202,
+      "peakDbfs": -1.496731,
+      "highFrequencyRatio8k": 0.005552,
+      "spectralFlatness": 0
     },
     "silence": {
       "label": "nonSpeechGaps",
-      "durationSeconds": 2.998,
+      "durationSeconds": 2.981333,
       "rmsDbfs": -240,
       "peakDbfs": -240,
       "highFrequencyRatio8k": 0,
@@ -68,7 +78,7 @@
     },
     "interiorSilence": {
       "label": "nonSpeechGapInteriors",
-      "durationSeconds": 1.798,
+      "durationSeconds": 1.781333,
       "rmsDbfs": -240,
       "peakDbfs": -240,
       "highFrequencyRatio8k": 0,
@@ -82,19 +92,19 @@
       "maxTailRmsDbfs": -240,
       "maxJumpDbfs": -240
     },
-    "snrSpeechVsSilenceDb": 220.64884,
+    "snrSpeechVsSilenceDb": 220.816798,
     "loudness": {
       "integratedLufs": -16.1,
-      "loudnessRangeLu": 3.2,
+      "loudnessRangeLu": 3.8,
       "truePeakDbtp": -1.5
     }
   },
   "mastering": {
-    "gainDb": 8.62,
-    "inputLufs": -24.39,
-    "limitedSampleRatio": 0.02805,
-    "maxLimiterReductionDb": 6.56,
-    "outputLufs": -16.03,
+    "gainDb": 6.89,
+    "inputLufs": -22.89,
+    "limitedSampleRatio": 0.02073,
+    "maxLimiterReductionDb": 2.6,
+    "outputLufs": -16.1,
     "outputTruePeakDbtp": -1.5,
     "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
     "targetLufs": -16,

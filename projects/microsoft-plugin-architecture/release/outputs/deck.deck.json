@@ -5,12 +5,13 @@
   "metadata": {
     "title": "Microsoft Plugin Architecture: reuse the core, govern each host",
     "author": "a2swe",
-    "description": "Bottom line: standardize skills and MCP, then govern compatibility and ownership for each host.",
+    "description": "Standardize on skills and MCP, then govern compatibility and ownership for each host.",
     "tags": [
       "a2swe",
-      "canonical"
+      "canonical",
+      "external"
     ],
-    "contentDigest": "69e15d0947a5192b69234696aa5435ea0a67fe76169c25cd02c84edebbbe1d99"
+    "contentDigest": "100d7e5a4d907275ddadfc1f89a01e318f5c83809b9c9fda32518a8389076bf8"
   },
   "theme": {
     "name": "microsoft-plugin-architecture-brand",
@@ -38,7 +39,7 @@
       "type": "AdaptiveSlide",
       "id": "title",
       "title": "Microsoft Plugin Architecture: reuse the core, govern each host",
-      "notes": "Bottom line: standardize skills and MCP, then govern compatibility and ownership for each host.\n\nCowork uses a Microsoft 365 app package. Declarative agents use MCP or REST API actions. GitHub Copilot uses plugin packages with portable and client-specific parts.\n\nReuse skill logic and MCP configuration where tested. Keep authentication, manifests, discovery and client-only components inside each host package.\n\nREST API actions remain supported in declarative agents. Agent Plugins 1.0 adds portability, while legacy GitHub Copilot plugins continue to load.\n\nAssign one owner per capability and service. Publish a host compatibility matrix, version each package, and add routes only when demand justifies lifecycle cost.",
+      "notes": "Standardize on skills and MCP, then govern compatibility and ownership for each host.\n\nCowork uses a Microsoft 365 app package. Declarative agents use MCP or REST API actions. GitHub Copilot uses plugin packages with portable and client-specific parts.\n\nReuse skill logic and MCP configuration where tested. Keep authentication, manifests, discovery and client-only components inside each host package.\n\nREST API actions remain supported in declarative agents. Agent Plugins 1.0 adds portability, while legacy GitHub Copilot plugins continue to load.\n\nAssign one owner per capability and service. Publish a host compatibility matrix, version each package, and add routes only when demand justifies lifecycle cost.",
       "background": {
         "gradient": {
           "type": "linear",
@@ -67,7 +68,7 @@
         },
         {
           "type": "Tile.Text",
-          "text": "Bottom line: standardize skills and MCP, then govern compatibility and ownership for each host.",
+          "text": "Standardize on skills and MCP, then govern compatibility and ownership for each host.",
           "style": "subheading",
           "color": "light",
           "horizontalAlignment": "center"

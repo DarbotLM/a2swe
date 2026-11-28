@@ -1,20 +1,24 @@
 {
   "schemaVersion": "1.0.0",
-  "contentDigest": "66c2001490af5749ad190454aa9e39a42a5148f7b4fb7403475c7a3438e85e39",
+  "contentDigest": "8f0af3ec609f855ce3e3543b9e9d41bc48ce25adc94a07fa9a0e4e7f4ed92402",
   "audio": {
     "required": true,
     "path": "public/assets/copilot/audio.wav",
     "metadataPath": "audio/narration-metadata.json",
     "narrationManifestPath": "speech/narration-manifest.json",
-    "narrationSha256": "e22e3b47447061447b43fa93573fb82eb75de0ec44617c59774b885c416a158a",
-    "expectedDurationSeconds": 65.075,
+    "narrationSha256": "04b03022dec93956ba5c94aab9e18bcf0d93d858531c4c0da154d7d43a2baab1",
+    "expectedDurationSeconds": 58.45,
     "maxDurationDriftSeconds": 0.06666666666666667,
     "sampleRate": 48000,
     "voiceProfile": {
-      "id": "am_michael",
-      "name": "Michael",
+      "id": "alice",
+      "name": "Alice (Gen-Audio persona)",
       "language": "a",
       "speed": 1,
+      "kind": "persona",
+      "voiceId": "af_heart",
+      "description": "Warm onboarding guide; upstream af_heart reference.",
+      "source": "Gen-Audio persona; upstream pack reference",
       "pronunciations": {
         "Cowork": "co-work",
         "Microsoft 365": "Microsoft three sixty five",
@@ -22,7 +26,7 @@
         "AI": "A I"
       }
     },
-    "source": "Generated locally from digest-bound narration via Python 3.14 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
+    "source": "Generated locally from digest-bound narration via Python 3.15 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
     "digestBoundInContentIR": true,
     "command": "npm run audio"
   },

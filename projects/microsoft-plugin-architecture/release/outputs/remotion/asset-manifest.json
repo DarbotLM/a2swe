@@ -1,20 +1,22 @@
 {
   "schemaVersion": "1.0.0",
-  "contentDigest": "ae83efea40638da36c84bdc8568b95681d7e7e3602b90a30a684d7346ff40fe1",
+  "contentDigest": "74fa1882901644fe2b65e44ee07885be306a5da0468b098f1336fec8806a93b3",
   "audio": {
     "required": true,
     "path": "public/assets/microsoft-plugin-architecture/audio.wav",
     "metadataPath": "audio/narration-metadata.json",
     "narrationManifestPath": "speech/narration-manifest.json",
-    "narrationSha256": "05ecdf45223573ec64294d7b334b1fc1ea9e2b1d29358875cca11f24bae1c225",
-    "expectedDurationSeconds": 63.475,
+    "narrationSha256": "31d1ab7c4b4c53df74d116f2c09f02940b99142bf1bebb443139a313aea260d1",
+    "expectedDurationSeconds": 57,
     "maxDurationDriftSeconds": 0.06666666666666667,
     "sampleRate": 48000,
     "voiceProfile": {
-      "id": "am_michael",
-      "name": "Michael",
+      "id": "af_aoede",
+      "name": "Aoede (stock, US)",
       "language": "a",
       "speed": 1,
+      "kind": "stock",
+      "description": "Stock Kokoro English style pack.",
       "pronunciations": {
         "Cowork": "co-work",
         "Microsoft 365": "Microsoft three sixty five",
@@ -22,7 +24,7 @@
         "API": "A P I"
       }
     },
-    "source": "Generated locally from digest-bound narration via Python 3.14 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
+    "source": "Generated locally from digest-bound narration via Python 3.15 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
     "digestBoundInContentIR": true,
     "command": "npm run audio"
   },

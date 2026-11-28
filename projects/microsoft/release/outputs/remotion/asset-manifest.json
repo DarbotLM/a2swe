@@ -1,27 +1,30 @@
 {
   "schemaVersion": "1.0.0",
-  "contentDigest": "9494c89fcb97bc67b3ce35173161b87599e9429756ef2746e43208c22a2247aa",
+  "contentDigest": "115fb58989eec2b2ac846f4c7d9efb5ebb24c7dbef2d7e16f0bef6156c7b14a9",
   "audio": {
     "required": true,
     "path": "public/assets/microsoft/audio.wav",
     "metadataPath": "audio/narration-metadata.json",
     "narrationManifestPath": "speech/narration-manifest.json",
-    "narrationSha256": "f21760e44a662ea6990c89c21359c0216f622db2c58275ee5b633535ec83c3de",
-    "expectedDurationSeconds": 67.725,
+    "narrationSha256": "4566c5cf3cb2ae9760e7084b5e1ed2cbcba3fa63a2b2d1d536e460e18a9f84c0",
+    "expectedDurationSeconds": 58.175,
     "maxDurationDriftSeconds": 0.06666666666666667,
     "sampleRate": 48000,
     "voiceProfile": {
-      "id": "am_michael",
-      "name": "Michael",
-      "language": "a",
+      "id": "bf_isabella",
+      "name": "Isabella (stock, UK)",
+      "language": "b",
       "speed": 1,
+      "kind": "stock",
+      "description": "Stock Kokoro English style pack.",
       "pronunciations": {
         "Cowork": "co-work",
         "Microsoft 365": "Microsoft three sixty five",
-        "AI": "A I"
+        "AI": "A I",
+        "Copilot": "co pilot"
       }
     },
-    "source": "Generated locally from digest-bound narration via Python 3.14 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
+    "source": "Generated locally from digest-bound narration via Python 3.15 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
     "digestBoundInContentIR": true,
     "command": "npm run audio"
   },

@@ -1,19 +1,19 @@
 {
   "schemaVersion": "1.0.0",
-  "adapter": "a2swe-remotion-mp4-adapter-13",
-  "contentDigest": "f74aa5f7667aa4d29694cb00f14e5d48a91d501e5deacab66407fab884736fe4",
+  "adapter": "a2swe-remotion-mp4-adapter-15",
+  "contentDigest": "01ed01bba9e51e7d7dcf510a9a188c6f59ef269621af435b7af7340fa9339512",
   "input": "dist/render.mp4",
-  "inputSha256": "502c770331bd3347fb0ce2b97d567eaced4e73e47e343c9836b2b472f7560888",
-  "sourceAudioSha256": "6483876e18eb0a432ce60b70913145852bb9dbcb9a94df90a71419db85b1ff29",
+  "inputSha256": "7ca5662e3ffd1e1d31849a717732847d6bb42af2ca4852c6422fc239df0e8a34",
+  "sourceAudioSha256": "4e293031e512d44c8ea41dc3cee349648337a623688d2d967fe2e6c7a0318be1",
   "sampleRate": 48000,
-  "durationSeconds": 68.010667,
+  "durationSeconds": 53.418667,
   "producer": "scripts/synthesize-audio.py",
   "engine": "kokoro_onnx",
   "voice": {
     "lang": "a",
     "phonemeSegments": [
       [
-        "bˈɑTəm lˈIn: jˈuz kˈOpˌIlət stˈudiO æz ɐ ɡˈʌvəɹnd ˈAʤᵊnt plˈætfˌɔɹm, mˈuvɪŋ fɹʌm bˈɪznəs ɪntˈɛnt tə jˈusfᵊl ˈækʃən wˌIl fˈʌndɪŋ wˈɜɹkflˌOz ðˈæt mˈɛɹət skˈAl, wɪð ɹˈɪɡəɹ."
+        "kˈOpˌIlət stˈudiO wˈɜɹks æz ɐ ɡˈʌvəɹnd ˈAʤᵊnt plˈætfˌɔɹm ðæt mˈuvz bˈɪznəs ɪntˈɛnt tə jˈusfᵊl ˈækʃən, sˌO fˈʌnd ðə wˈɜɹkflˌOz ðæt mˈɛɹət skˈAl, wɪð ɹˈɪɡəɹ."
       ],
       [
         "kˈOpˌIlət stˈudiO ɪz ɐ lˌOkˈOd stˈudiO fɔɹ bˈɪldɪŋ ænd mˈænɪʤɪŋ ˈAʤᵊnts. tˈimz kɹiˈAt ˈAʤᵊnts, wˈɜɹkflˌOz ænd ˈAʤᵊnt flˈOz tˈId tə bˈɪznəs dˈATə, sˈɪstəmz ænd wˈɜɹk ʧˈænᵊlz."
@@ -28,39 +28,49 @@
         "skˈAl ˈOnli wɪð ˈɛntəɹpɹˌIz kəntɹˈOlz ətˈæʧt. dˈATə pˈɑləsiz, ˈɔdət lˈɔɡz, ˈAʤᵊnt θɹˈi sˈɪksti fˈIv, ˈɛntɹə IdˈɛntəTiz, spˈɛnd kəntɹˈOlz ænd əvˌæljʊˈAʃənz kˈip ðə plˈætfˌɔɹm mˈænɪʤd æt skˈAl."
       ]
     ],
-    "phonemesSha256": "85959162a5526f92bb21a391b44cb2b6a2555d4545ed116dc2bd758900a9ba2a",
+    "phonemesSha256": "19562e61c7dd8fa9783d228cacb6938533014eea9fd887c0f51d34e83e8ca314",
     "phonemizer": "misaki",
-    "profileId": "am_michael",
+    "profileId": "agent-devbox3-agentworkshop-hub",
+    "recipe": [
+      {
+        "voiceId": "am_eric",
+        "weight": 0.55
+      },
+      {
+        "voiceId": "am_liam",
+        "weight": 0.45
+      }
+    ],
     "speed": 1,
     "spokenSegments": [
-      "Bottom line: use Copilot Studio as a governed agent platform, moving from business intent to useful action while funding workflows that merit scale, with rigor.",
+      "Copilot Studio works as a governed agent platform that moves business intent to useful action, so fund the workflows that merit scale, with rigor.",
       "Copilot Studio is a low-code studio for building and managing agents. Teams create agents, workflows and agent flows tied to business data, systems and work channels.",
       "Generative orchestration is the decision layer. It lets an agent choose topics, tools, knowledge or other agents, ask for missing input, and then compose the response.",
       "Tools are where intent turns into action. Govern connectors, agent flows, prompts, REST A P I s, M C P and computer use for both modern apps and legacy screens under policy.",
       "Scale only with enterprise controls attached. Data policies, audit logs, Agent three sixty five, Entra identities, spend controls and evaluations keep the platform managed at scale."
     ],
-    "voiceTensorSha256": "1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1"
+    "voiceTensorSha256": "b7fbf5001bed08beb79b97cb9aa07ac1aff42433e35a28d3e599d42770219f43"
   },
   "metrics": {
     "overall": {
       "label": "overall",
-      "durationSeconds": 68.010667,
-      "rmsDbfs": -19.557909,
-      "peakDbfs": -1.501766,
-      "highFrequencyRatio8k": 0.002362,
-      "spectralFlatness": 0.000001
+      "durationSeconds": 53.418667,
+      "rmsDbfs": -19.353595,
+      "peakDbfs": -1.508807,
+      "highFrequencyRatio8k": 0.001735,
+      "spectralFlatness": 0
     },
     "speech": {
       "label": "speech",
-      "durationSeconds": 65,
-      "rmsDbfs": -19.361273,
-      "peakDbfs": -1.501766,
-      "highFrequencyRatio8k": 0.003943,
-      "spectralFlatness": 0.000001
+      "durationSeconds": 50.45,
+      "rmsDbfs": -19.105277,
+      "peakDbfs": -1.508807,
+      "highFrequencyRatio8k": 0.00178,
+      "spectralFlatness": 0
     },
     "silence": {
       "label": "nonSpeechGaps",
-      "durationSeconds": 3.010667,
+      "durationSeconds": 2.968667,
       "rmsDbfs": -240,
       "peakDbfs": -240,
       "highFrequencyRatio8k": 0,
@@ -68,7 +78,7 @@
     },
     "interiorSilence": {
       "label": "nonSpeechGapInteriors",
-      "durationSeconds": 1.810667,
+      "durationSeconds": 1.768667,
       "rmsDbfs": -240,
       "peakDbfs": -240,
       "highFrequencyRatio8k": 0,
@@ -82,19 +92,19 @@
       "maxTailRmsDbfs": -240,
       "maxJumpDbfs": -240
     },
-    "snrSpeechVsSilenceDb": 220.638727,
+    "snrSpeechVsSilenceDb": 220.894723,
     "loudness": {
-      "integratedLufs": -16.1,
-      "loudnessRangeLu": 2.9,
+      "integratedLufs": -16,
+      "loudnessRangeLu": 2.7,
       "truePeakDbtp": -1.5
     }
   },
   "mastering": {
-    "gainDb": 8.66,
-    "inputLufs": -24.37,
-    "limitedSampleRatio": 0.02833,
-    "maxLimiterReductionDb": 7.05,
-    "outputLufs": -16.04,
+    "gainDb": 6.13,
+    "inputLufs": -22.13,
+    "limitedSampleRatio": 0.00452,
+    "maxLimiterReductionDb": 1.25,
+    "outputLufs": -16.01,
     "outputTruePeakDbtp": -1.5,
     "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
     "targetLufs": -16,

@@ -1,0 +1,68 @@
+{
+  "fps": 30,
+  "totalFrames": 2483,
+  "provider": "kokoro_onnx",
+  "utterances": [
+    {
+      "utteranceId": "character-turn-char-decision-utterance",
+      "speakerId": "rae",
+      "voiceProfileId": "af_sarah",
+      "text": "Build the deterministic spine with agent flows, and add agents only where judgment is needed. Both now live in one studio: a flow starts from a trigger, runs actions, and can run prompts, call agents and pause for human review.",
+      "startFrame": 5,
+      "durationFrames": 458,
+      "sourceSha256": "227a96a9d986463f7c6590f38b12fab73a4163fc0d0b50513a1730fd89ad5dc3",
+      "metadata": "speech/c6bd6f79ce9bdd3c786c36ef063cefecbc2e0c118e23dc83fece04d030492837/qc/audio/af_sarah/kokoro_onnx.json"
+    },
+    {
+      "utteranceId": "character-turn-char-orchestrate-utterance",
+      "speakerId": "quinn",
+      "voiceProfileId": "am_eric",
+      "text": "Generative orchestration does the routing. For each request or event it picks the tools, knowledge, topics and other agents to use. If an environment needs predictable trigger phrases, an admin can hold it to classic orchestration.",
+      "startFrame": 473,
+      "durationFrames": 384,
+      "sourceSha256": "18363e1378e99c3b1228006b421b031b79e472208fdcf8b37e6c83ba45269dd8",
+      "metadata": "speech/e5ffaaa8f7a115919e5888f6e1bc2cbd835fa985bba7813b8743063eba0cecb5/qc/audio/am_eric/kokoro_onnx.json"
+    },
+    {
+      "utteranceId": "character-turn-char-agents-utterance",
+      "speakerId": "rae",
+      "voiceProfileId": "af_sarah",
+      "text": "So when do we split the work? Agents can hand off to each other. Child agents stay lightweight inside the main agent; connected agents live outside it. Multi-agent orchestration is a design choice, not the default.",
+      "startFrame": 867,
+      "durationFrames": 408,
+      "sourceSha256": "227a96a9d986463f7c6590f38b12fab73a4163fc0d0b50513a1730fd89ad5dc3",
+      "metadata": "speech/c6bd6f79ce9bdd3c786c36ef063cefecbc2e0c118e23dc83fece04d030492837/qc/audio/af_sarah/kokoro_onnx.json"
+    },
+    {
+      "utteranceId": "character-turn-char-mcp-utterance",
+      "speakerId": "quinn",
+      "voiceProfileId": "am_eric",
+      "text": "Connect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. The catch is trust: external servers are the maker's responsibility.",
+      "startFrame": 1285,
+      "durationFrames": 366,
+      "sourceSha256": "18363e1378e99c3b1228006b421b031b79e472208fdcf8b37e6c83ba45269dd8",
+      "metadata": "speech/e5ffaaa8f7a115919e5888f6e1bc2cbd835fa985bba7813b8743063eba0cecb5/qc/audio/am_eric/kokoro_onnx.json"
+    },
+    {
+      "utteranceId": "character-turn-char-trust-utterance",
+      "speakerId": "narrator",
+      "voiceProfileId": "af_heart",
+      "text": "The open question is ownership. Before a server joins the agent's tools, someone has to vouch for it, because the tool list will change whenever that server does.",
+      "startFrame": 1661,
+      "durationFrames": 307,
+      "sourceSha256": "e47c36a0a34141098539b956e8bf6aacdd9e8c333a441ee7b3b9652e40b40c88",
+      "metadata": "speech/e351be3d3805f332b545b41dad8702ea89f813f92bfb13f5ef90798d9f23543b/qc/audio/af_heart/kokoro_onnx.json"
+    },
+    {
+      "utteranceId": "character-turn-char-raybot-utterance",
+      "speakerId": "rae",
+      "voiceProfileId": "af_sarah",
+      "text": "Raybot proves the pattern end to end: a Coral-runtime agent on Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in its tools and an audit of the new Workflows designer. Start there, then add agents only where they earn it.",
+      "startFrame": 1978,
+      "durationFrames": 500,
+      "sourceSha256": "227a96a9d986463f7c6590f38b12fab73a4163fc0d0b50513a1730fd89ad5dc3",
+      "metadata": "speech/c6bd6f79ce9bdd3c786c36ef063cefecbc2e0c118e23dc83fece04d030492837/qc/audio/af_sarah/kokoro_onnx.json"
+    }
+  ],
+  "sha256": "f31194a977d1fbf71f105ab401e91852a365c43b29ac3e57a582fdf46b336a96"
+}

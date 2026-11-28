@@ -4,14 +4,14 @@
   "width": 1920,
   "height": 1080,
   "sampleRate": 48000,
-  "durationInFrames": 1905,
+  "durationInFrames": 1710,
   "scenes": [
     {
       "id": "title",
       "kind": "title",
       "title": "Microsoft Plugin Architecture: reuse the core, govern each host",
-      "body": "Bottom line: standardize skills and MCP, then govern compatibility and ownership for each host.",
-      "narration": "Bottom line: standardize skills and MCP, then govern compatibility and ownership for each host.",
+      "body": "Standardize on skills and MCP, then govern compatibility and ownership for each host.",
+      "narration": "Standardize on skills and MCP, then govern compatibility and ownership for each host.",
       "claims": [
         "Three host routes use different delivery contracts: Cowork uses Microsoft 365 app packages; declarative agents use MCP or API actions; GitHub Copilot uses plugin packages.",
         "Skills and MCP configuration can be reusable, while manifests, discovery, authentication and client-specific components remain host-specific.",
@@ -78,10 +78,10 @@
       "visualId": null,
       "decision": "Standardize skills and MCP; govern compatibility and ownership per host.",
       "startFrame": 0,
-      "durationInFrames": 257,
-      "endFrame": 257,
+      "durationInFrames": 213,
+      "endFrame": 213,
       "speechStartFrame": 8,
-      "speechEndFrame": 248
+      "speechEndFrame": 204
     },
     {
       "id": "three-routes",
@@ -139,11 +139,11 @@
       },
       "visualId": "01-three-routes",
       "decision": "Standardize skills and MCP; govern compatibility and ownership per host.",
-      "startFrame": 257,
-      "durationInFrames": 469,
-      "endFrame": 726,
-      "speechStartFrame": 265,
-      "speechEndFrame": 717
+      "startFrame": 213,
+      "durationInFrames": 434,
+      "endFrame": 647,
+      "speechStartFrame": 221,
+      "speechEndFrame": 638
     },
     {
       "id": "reuse-boundary",
@@ -182,11 +182,11 @@
       },
       "visualId": "02-reuse-boundary",
       "decision": "Standardize skills and MCP; govern compatibility and ownership per host.",
-      "startFrame": 726,
-      "durationInFrames": 387,
-      "endFrame": 1113,
-      "speechStartFrame": 734,
-      "speechEndFrame": 1104
+      "startFrame": 647,
+      "durationInFrames": 358,
+      "endFrame": 1005,
+      "speechStartFrame": 655,
+      "speechEndFrame": 996
     },
     {
       "id": "supported-paths",
@@ -242,11 +242,11 @@
       },
       "visualId": "03-supported-paths",
       "decision": "Standardize skills and MCP; govern compatibility and ownership per host.",
-      "startFrame": 1113,
-      "durationInFrames": 384,
-      "endFrame": 1497,
-      "speechStartFrame": 1121,
-      "speechEndFrame": 1488
+      "startFrame": 1005,
+      "durationInFrames": 342,
+      "endFrame": 1347,
+      "speechStartFrame": 1013,
+      "speechEndFrame": 1338
     },
     {
       "id": "portfolio",
@@ -307,81 +307,81 @@
       },
       "visualId": "04-portfolio",
       "decision": "Standardize skills and MCP; govern compatibility and ownership per host.",
-      "startFrame": 1497,
-      "durationInFrames": 408,
-      "endFrame": 1905,
-      "speechStartFrame": 1505,
-      "speechEndFrame": 1889
+      "startFrame": 1347,
+      "durationInFrames": 363,
+      "endFrame": 1710,
+      "speechStartFrame": 1355,
+      "speechEndFrame": 1695
     }
   ],
   "subtitleCues": [
     {
-      "text": "Bottom line: standardize skills and MCP, then govern compatibility and ownership for each host.",
+      "text": "Standardize on skills and MCP, then govern compatibility and ownership for each host.",
       "startFrame": 8,
-      "endFrame": 248,
+      "endFrame": 204,
       "sourceSegmentIndex": 0,
       "sceneId": "title"
     },
     {
       "text": "Cowork uses a Microsoft 365 app package.",
-      "startFrame": 265,
-      "endFrame": 376,
+      "startFrame": 221,
+      "endFrame": 323,
       "sourceSegmentIndex": 1,
       "sceneId": "three-routes"
     },
     {
       "text": "Declarative agents use MCP or REST API actions.",
-      "startFrame": 376,
-      "endFrame": 506,
+      "startFrame": 323,
+      "endFrame": 443,
       "sourceSegmentIndex": 1,
       "sceneId": "three-routes"
     },
     {
       "text": "GitHub Copilot uses plugin packages with portable and client-specific parts.",
-      "startFrame": 506,
-      "endFrame": 717,
+      "startFrame": 443,
+      "endFrame": 638,
       "sourceSegmentIndex": 1,
       "sceneId": "three-routes"
     },
     {
       "text": "Reuse skill logic and MCP configuration where tested.",
-      "startFrame": 734,
-      "endFrame": 867,
+      "startFrame": 655,
+      "endFrame": 778,
       "sourceSegmentIndex": 2,
       "sceneId": "reuse-boundary"
     },
     {
       "text": "Keep authentication, manifests, discovery and client-only components inside each host package.",
-      "startFrame": 867,
-      "endFrame": 1104,
+      "startFrame": 778,
+      "endFrame": 996,
       "sourceSegmentIndex": 2,
       "sceneId": "reuse-boundary"
     },
     {
       "text": "REST API actions remain supported in declarative agents.",
-      "startFrame": 1121,
-      "endFrame": 1263,
+      "startFrame": 1013,
+      "endFrame": 1139,
       "sourceSegmentIndex": 3,
       "sceneId": "supported-paths"
     },
     {
       "text": "Agent Plugins 1.0 adds portability, while legacy GitHub Copilot plugins continue to load.",
-      "startFrame": 1263,
-      "endFrame": 1488,
+      "startFrame": 1139,
+      "endFrame": 1338,
       "sourceSegmentIndex": 3,
       "sceneId": "supported-paths"
     },
     {
       "text": "Assign one owner per capability and service.",
-      "startFrame": 1505,
-      "endFrame": 1611,
+      "startFrame": 1355,
+      "endFrame": 1449,
       "sourceSegmentIndex": 4,
       "sceneId": "portfolio"
     },
     {
       "text": "Publish a host compatibility matrix, version each package, and add routes only when demand justifies lifecycle cost.",
-      "startFrame": 1611,
-      "endFrame": 1889,
+      "startFrame": 1449,
+      "endFrame": 1695,
       "sourceSegmentIndex": 4,
       "sceneId": "portfolio"
     }

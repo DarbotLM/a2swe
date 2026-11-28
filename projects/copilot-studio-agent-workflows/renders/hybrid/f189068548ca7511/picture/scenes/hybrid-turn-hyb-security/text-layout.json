@@ -1,0 +1,72 @@
+{
+  "font": {
+    "family": "A2SWE Caption Noto Sans SC",
+    "path": "template/public/fonts/NotoSansSC.ttf",
+    "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+    "license": "SIL Open Font License 1.1",
+    "licensePath": "template/public/fonts/LICENSE.md"
+  },
+  "caption": {
+    "size": 32,
+    "weight": 600,
+    "safeWidth": 1690,
+    "maximumLines": 2
+  },
+  "label": {
+    "text": "Security lens",
+    "pages": [
+      [
+        "Security lens"
+      ]
+    ]
+  },
+  "disclosure": {
+    "text": "Fictional security viewpoint; the trust responsibility is stated in the MCP article.",
+    "pages": [
+      [
+        "Fictional security viewpoint; the trust responsibility is stated in the MCP article."
+      ]
+    ]
+  },
+  "evidence": {
+    "kind": "exact-claim-pages",
+    "width": 1030,
+    "fullWidth": false,
+    "cards": [
+      {
+        "claimId": "c4",
+        "text": "MCP servers publish tools and resources that Copilot Studio picks up and keeps current, and the maker is responsible for trusting external servers.",
+        "evidenceIds": [
+          "ev-10",
+          "ev-11",
+          "ev-12"
+        ],
+        "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio"
+      }
+    ],
+    "pages": [
+      {
+        "claimId": "c4",
+        "claimLines": [
+          "MCP servers publish tools and resources that Copilot Studio picks",
+          "up and keeps current, and the maker is responsible for trusting",
+          "external servers."
+        ],
+        "sourceLines": [
+          "c4 · Extend your agent with Model Context Protocol - Microsoft Copilot Studio"
+        ],
+        "text": "MCP servers publish tools and resources that Copilot Studio picks up and keeps current, and the maker is responsible for trusting external servers.",
+        "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+        "evidenceIds": [
+          "ev-10",
+          "ev-11",
+          "ev-12"
+        ],
+        "startFrame": 0,
+        "endFrame": 403
+      }
+    ],
+    "readingRateLimitWordsPerMinute": 300,
+    "minimumReadingSeconds": 4.6
+  }
+}

@@ -4,14 +4,14 @@
   "width": 1920,
   "height": 1080,
   "sampleRate": 48000,
-  "durationInFrames": 2381,
+  "durationInFrames": 2652,
   "scenes": [
     {
       "id": "title",
       "kind": "title",
       "title": "Copilot Code: approve a narrow, governed preview pilot",
-      "body": "Bottom line: pilot Copilot Code for one small purpose-built solution, with IT policy set first, a named owner, scoped data, a spend limit and an explicit stop-or-expand review.",
-      "narration": "Bottom line: pilot Copilot Code for one small purpose-built solution, with IT policy set first, a named owner, scoped data, a spend limit and an explicit stop-or-expand review.",
+      "body": "Start Copilot Code on one small purpose-built solution, with IT policy set first, a named owner, scoped data, a spend limit and an explicit stop-or-expand review.",
+      "narration": "Start Copilot Code on one small purpose-built solution, with IT policy set first, a named owner, scoped data, a spend limit and an explicit stop-or-expand review.",
       "claims": [
         "Copilot Code is a preview build experience in the Microsoft Copilot app that requires Frontier access; the selected sources do not establish general availability.",
         "Microsoft frames Code as a shift from files alone toward small purpose-built solutions: users describe software in natural language, see a live result, iterate, and can revert to an earlier version.",
@@ -125,10 +125,10 @@
       "visualId": null,
       "decision": "Approve one bounded Frontier pilot only after IT sets the execution, permission, data, GitHub and spend policies and names an accountable business owner.",
       "startFrame": 0,
-      "durationInFrames": 426,
-      "endFrame": 426,
+      "durationInFrames": 452,
+      "endFrame": 452,
       "speechStartFrame": 8,
-      "speechEndFrame": 418
+      "speechEndFrame": 443
     },
     {
       "id": "what-code-is",
@@ -196,11 +196,11 @@
       },
       "visualId": "01-what-code-is",
       "decision": "Approve one bounded Frontier pilot only after IT sets the execution, permission, data, GitHub and spend policies and names an accountable business owner.",
-      "startFrame": 426,
-      "durationInFrames": 620,
-      "endFrame": 1046,
-      "speechStartFrame": 434,
-      "speechEndFrame": 1037
+      "startFrame": 452,
+      "durationInFrames": 682,
+      "endFrame": 1134,
+      "speechStartFrame": 460,
+      "speechEndFrame": 1125
     },
     {
       "id": "safe-operation",
@@ -246,11 +246,11 @@
       },
       "visualId": "02-safe-operation",
       "decision": "Approve one bounded Frontier pilot only after IT sets the execution, permission, data, GitHub and spend policies and names an accountable business owner.",
-      "startFrame": 1046,
-      "durationInFrames": 708,
-      "endFrame": 1754,
-      "speechStartFrame": 1054,
-      "speechEndFrame": 1745
+      "startFrame": 1134,
+      "durationInFrames": 801,
+      "endFrame": 1935,
+      "speechStartFrame": 1142,
+      "speechEndFrame": 1926
     },
     {
       "id": "pilot-gate",
@@ -309,67 +309,67 @@
       },
       "visualId": "03-pilot-gate",
       "decision": "Approve one bounded Frontier pilot only after IT sets the execution, permission, data, GitHub and spend policies and names an accountable business owner.",
-      "startFrame": 1754,
-      "durationInFrames": 627,
-      "endFrame": 2381,
-      "speechStartFrame": 1762,
-      "speechEndFrame": 2366
+      "startFrame": 1935,
+      "durationInFrames": 717,
+      "endFrame": 2652,
+      "speechStartFrame": 1943,
+      "speechEndFrame": 2637
     }
   ],
   "subtitleCues": [
     {
-      "text": "Bottom line: pilot Copilot Code for one small purpose-built solution, with IT policy set first, a named owner, scoped data, a spend limit and an explicit stop-or-expand review.",
+      "text": "Start Copilot Code on one small purpose-built solution, with IT policy set first, a named owner, scoped data, a spend limit and an explicit stop-or-expand review.",
       "startFrame": 8,
-      "endFrame": 418,
+      "endFrame": 443,
       "sourceSegmentIndex": 0,
       "sceneId": "title"
     },
     {
       "text": "Code is for outcome-led builders, not a replacement for developer tools.",
-      "startFrame": 434,
-      "endFrame": 592,
+      "startFrame": 460,
+      "endFrame": 635,
       "sourceSegmentIndex": 1,
       "sceneId": "what-code-is"
     },
     {
       "text": "Describe a dashboard, team tool, site, transform, automation or script; Code builds a live preview, keeps revertible versions and can publish cloud apps to Copilot Managed Runtime for your organization.",
-      "startFrame": 592,
-      "endFrame": 1037,
+      "startFrame": 635,
+      "endFrame": 1125,
       "sourceSegmentIndex": 1,
       "sceneId": "what-code-is"
     },
     {
       "text": "Local mode works inside a chosen folder and asks approval by default for network, extensions or MCP, shell commands and outside-folder access.",
-      "startFrame": 1054,
-      "endFrame": 1401,
+      "startFrame": 1142,
+      "endFrame": 1535,
       "sourceSegmentIndex": 2,
       "sceneId": "safe-operation"
     },
     {
       "text": "Cloud mode is isolated.",
-      "startFrame": 1401,
-      "endFrame": 1457,
+      "startFrame": 1535,
+      "endFrame": 1599,
       "sourceSegmentIndex": 2,
       "sceneId": "safe-operation"
     },
     {
       "text": "Microsoft says existing Microsoft 365 governance applies, with audit visibility into code, commands and file activity.",
-      "startFrame": 1457,
-      "endFrame": 1745,
+      "startFrame": 1599,
+      "endFrame": 1926,
       "sourceSegmentIndex": 2,
       "sceneId": "safe-operation"
     },
     {
       "text": "IT must confirm license and enablement, then set auto-approve, execution location, GitHub, organizational data and spend policies.",
-      "startFrame": 1762,
-      "endFrame": 2051,
+      "startFrame": 1943,
+      "endFrame": 2275,
       "sourceSegmentIndex": 3,
       "sceneId": "pilot-gate"
     },
     {
       "text": "Recommendation: one low-risk business use case, one owner, least data needed, a budget cap, and a stop-or-expand review before broader access.",
-      "startFrame": 2051,
-      "endFrame": 2366,
+      "startFrame": 2275,
+      "endFrame": 2637,
       "sourceSegmentIndex": 3,
       "sceneId": "pilot-gate"
     }

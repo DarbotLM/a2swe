@@ -1,0 +1,2805 @@
+{
+  "generationSpec": {
+    "schemaVersion": "1.0.0",
+    "narrativeVariants": {
+      "enabled": true,
+      "mode": "all",
+      "stylePreset": "deadpan-corporate",
+      "reviewRequired": true,
+      "demoPolicy": "authentic-only",
+      "durationTargetSeconds": 30,
+      "characterPackId": "a2swe-original-office-v1"
+    }
+  },
+  "narrative": {
+    "schemaVersion": "1.0.0",
+    "contentDigest": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+    "evidenceSnapshotDigest": "abdec22086e817332bb335deed942a0fc0610e7cbacf79b2f7af2005c74debfb",
+    "audience": "Makers and solution architects",
+    "storyArc": {
+      "setup": "Build the deterministic spine with agent flows, and add agents only where judgment is needed. Both now live in one studio: a flow starts from a trigger, runs actions, and can run prompts, call agents and pause for human review.",
+      "friction": "So when do we split the work? Agents can hand off to each other. Child agents stay lightweight inside the main agent; connected agents live outside it. Multi-agent orchestration is a design choice, not the default.",
+      "intervention": "Connect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. The catch is trust: external servers are the maker's responsibility.",
+      "outcome": "Raybot proves the pattern end to end: a Coral-runtime agent on Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in its tools and an audit of the new Workflows designer. Start there, then add agents only where they earn it."
+    },
+    "claimRefs": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "characters": [
+      {
+        "characterId": "narrator",
+        "name": "Narrator",
+        "role": "narrator",
+        "voiceProfileId": "af_heart",
+        "wardrobeLabel": "Narrator",
+        "designOrigin": "original",
+        "designAssetId": null
+      },
+      {
+        "characterId": "rae",
+        "name": "Rae",
+        "role": "lead",
+        "voiceProfileId": "af_sarah",
+        "wardrobeLabel": "Team",
+        "designOrigin": "original",
+        "designAssetId": null
+      },
+      {
+        "characterId": "quinn",
+        "name": "Quinn",
+        "role": "guide",
+        "voiceProfileId": "am_eric",
+        "wardrobeLabel": "Guide",
+        "designOrigin": "original",
+        "designAssetId": null
+      }
+    ],
+    "beats": [
+      {
+        "beatId": "turn-char-decision",
+        "kind": "setup",
+        "text": "Build the deterministic spine with agent flows, and add agents only where judgment is needed. Both now live in one studio: a flow starts from a trigger, runs actions, and can run prompts, call agents and pause for human review.",
+        "speakerId": "rae",
+        "claimRefs": [
+          "c1"
+        ],
+        "evidenceRefs": [
+          "ev-01",
+          "ev-02",
+          "ev-03",
+          "ev-04"
+        ],
+        "characterIds": [
+          "rae",
+          "quinn"
+        ],
+        "sourceSectionId": "one-studio",
+        "disclosure": "Fictional workplace scene; the recommendation is a proposal grounded in Microsoft Learn evidence."
+      },
+      {
+        "beatId": "turn-char-orchestrate",
+        "kind": "evidence",
+        "text": "Generative orchestration does the routing. For each request or event it picks the tools, knowledge, topics and other agents to use. If an environment needs predictable trigger phrases, an admin can hold it to classic orchestration.",
+        "speakerId": "quinn",
+        "claimRefs": [
+          "c2"
+        ],
+        "evidenceRefs": [
+          "ev-05",
+          "ev-06"
+        ],
+        "characterIds": [
+          "rae",
+          "quinn"
+        ],
+        "sourceSectionId": "orchestrate",
+        "disclosure": "Fictional workplace scene; orchestration behavior and the admin control are source-bound."
+      },
+      {
+        "beatId": "turn-char-agents",
+        "kind": "friction",
+        "text": "So when do we split the work? Agents can hand off to each other. Child agents stay lightweight inside the main agent; connected agents live outside it. Multi-agent orchestration is a design choice, not the default.",
+        "speakerId": "rae",
+        "claimRefs": [
+          "c3"
+        ],
+        "evidenceRefs": [
+          "ev-07",
+          "ev-08",
+          "ev-09"
+        ],
+        "characterIds": [
+          "rae",
+          "quinn"
+        ],
+        "sourceSectionId": "connected-agents",
+        "disclosure": "Fictional workplace scene; handoff and child-agent behavior come from Microsoft Learn."
+      },
+      {
+        "beatId": "turn-char-mcp",
+        "kind": "intervention",
+        "text": "Connect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. The catch is trust: external servers are the maker's responsibility.",
+        "speakerId": "quinn",
+        "claimRefs": [
+          "c4"
+        ],
+        "evidenceRefs": [
+          "ev-10",
+          "ev-11",
+          "ev-12"
+        ],
+        "characterIds": [
+          "rae",
+          "quinn"
+        ],
+        "sourceSectionId": "mcp-tools",
+        "disclosure": "Fictional workplace scene; MCP behavior and the trust boundary are source-bound."
+      },
+      {
+        "beatId": "turn-char-trust",
+        "kind": "friction",
+        "text": "The open question is ownership. Before a server joins the agent's tools, someone has to vouch for it, because the tool list will change whenever that server does.",
+        "speakerId": "narrator",
+        "claimRefs": [
+          "c4"
+        ],
+        "evidenceRefs": [
+          "ev-10",
+          "ev-11",
+          "ev-12"
+        ],
+        "characterIds": [
+          "rae",
+          "quinn"
+        ],
+        "sourceSectionId": "mcp-tools",
+        "disclosure": "Fictional workplace scene; the ownership question is an interpretation, not an audit finding."
+      },
+      {
+        "beatId": "turn-char-raybot",
+        "kind": "outcome",
+        "text": "Raybot proves the pattern end to end: a Coral-runtime agent on Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in its tools and an audit of the new Workflows designer. Start there, then add agents only where they earn it.",
+        "speakerId": "rae",
+        "claimRefs": [
+          "c5"
+        ],
+        "evidenceRefs": [
+          "ev-13",
+          "ev-14",
+          "ev-15",
+          "ev-16"
+        ],
+        "characterIds": [
+          "rae",
+          "quinn"
+        ],
+        "sourceSectionId": "raybot",
+        "disclosure": "Fictional workplace scene; build details come from the DarbotLM raybot README and runbook."
+      }
+    ],
+    "variantBeats": {
+      "character": [
+        {
+          "beatId": "turn-char-decision",
+          "kind": "setup",
+          "text": "Build the deterministic spine with agent flows, and add agents only where judgment is needed. Both now live in one studio: a flow starts from a trigger, runs actions, and can run prompts, call agents and pause for human review.",
+          "speakerId": "rae",
+          "claimRefs": [
+            "c1"
+          ],
+          "evidenceRefs": [
+            "ev-01",
+            "ev-02",
+            "ev-03",
+            "ev-04"
+          ],
+          "characterIds": [
+            "rae",
+            "quinn"
+          ],
+          "sourceSectionId": "one-studio",
+          "disclosure": "Fictional workplace scene; the recommendation is a proposal grounded in Microsoft Learn evidence."
+        },
+        {
+          "beatId": "turn-char-orchestrate",
+          "kind": "evidence",
+          "text": "Generative orchestration does the routing. For each request or event it picks the tools, knowledge, topics and other agents to use. If an environment needs predictable trigger phrases, an admin can hold it to classic orchestration.",
+          "speakerId": "quinn",
+          "claimRefs": [
+            "c2"
+          ],
+          "evidenceRefs": [
+            "ev-05",
+            "ev-06"
+          ],
+          "characterIds": [
+            "rae",
+            "quinn"
+          ],
+          "sourceSectionId": "orchestrate",
+          "disclosure": "Fictional workplace scene; orchestration behavior and the admin control are source-bound."
+        },
+        {
+          "beatId": "turn-char-agents",
+          "kind": "friction",
+          "text": "So when do we split the work? Agents can hand off to each other. Child agents stay lightweight inside the main agent; connected agents live outside it. Multi-agent orchestration is a design choice, not the default.",
+          "speakerId": "rae",
+          "claimRefs": [
+            "c3"
+          ],
+          "evidenceRefs": [
+            "ev-07",
+            "ev-08",
+            "ev-09"
+          ],
+          "characterIds": [
+            "rae",
+            "quinn"
+          ],
+          "sourceSectionId": "connected-agents",
+          "disclosure": "Fictional workplace scene; handoff and child-agent behavior come from Microsoft Learn."
+        },
+        {
+          "beatId": "turn-char-mcp",
+          "kind": "intervention",
+          "text": "Connect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. The catch is trust: external servers are the maker's responsibility.",
+          "speakerId": "quinn",
+          "claimRefs": [
+            "c4"
+          ],
+          "evidenceRefs": [
+            "ev-10",
+            "ev-11",
+            "ev-12"
+          ],
+          "characterIds": [
+            "rae",
+            "quinn"
+          ],
+          "sourceSectionId": "mcp-tools",
+          "disclosure": "Fictional workplace scene; MCP behavior and the trust boundary are source-bound."
+        },
+        {
+          "beatId": "turn-char-trust",
+          "kind": "friction",
+          "text": "The open question is ownership. Before a server joins the agent's tools, someone has to vouch for it, because the tool list will change whenever that server does.",
+          "speakerId": "narrator",
+          "claimRefs": [
+            "c4"
+          ],
+          "evidenceRefs": [
+            "ev-10",
+            "ev-11",
+            "ev-12"
+          ],
+          "characterIds": [
+            "rae",
+            "quinn"
+          ],
+          "sourceSectionId": "mcp-tools",
+          "disclosure": "Fictional workplace scene; the ownership question is an interpretation, not an audit finding."
+        },
+        {
+          "beatId": "turn-char-raybot",
+          "kind": "outcome",
+          "text": "Raybot proves the pattern end to end: a Coral-runtime agent on Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in its tools and an audit of the new Workflows designer. Start there, then add agents only where they earn it.",
+          "speakerId": "rae",
+          "claimRefs": [
+            "c5"
+          ],
+          "evidenceRefs": [
+            "ev-13",
+            "ev-14",
+            "ev-15",
+            "ev-16"
+          ],
+          "characterIds": [
+            "rae",
+            "quinn"
+          ],
+          "sourceSectionId": "raybot",
+          "disclosure": "Fictional workplace scene; build details come from the DarbotLM raybot README and runbook."
+        }
+      ],
+      "hybrid": [
+        {
+          "beatId": "turn-hyb-maker",
+          "kind": "setup",
+          "text": "Maker view: use agent flows for the deterministic spine. A flow starts from a trigger, runs actions, and can run prompts, call agents and include human review, all in the same studio as the agent.",
+          "speakerId": "rae",
+          "claimRefs": [
+            "c1"
+          ],
+          "evidenceRefs": [
+            "ev-01",
+            "ev-02",
+            "ev-03",
+            "ev-04"
+          ],
+          "characterIds": [
+            "rae",
+            "quinn"
+          ],
+          "sourceSectionId": "one-studio",
+          "disclosure": "Fictional maker viewpoint; the build recommendation is a proposal."
+        },
+        {
+          "beatId": "turn-hyb-admin",
+          "kind": "evidence",
+          "text": "Admin view: generative orchestration chooses tools, knowledge, topics and agents per request or event trigger. Where predictability matters more, the environment can be restricted to classic orchestration.",
+          "speakerId": "quinn",
+          "claimRefs": [
+            "c2"
+          ],
+          "evidenceRefs": [
+            "ev-05",
+            "ev-06"
+          ],
+          "characterIds": [
+            "rae",
+            "quinn"
+          ],
+          "sourceSectionId": "orchestrate",
+          "disclosure": "Fictional admin viewpoint; the environment control is source-bound."
+        },
+        {
+          "beatId": "turn-hyb-architect",
+          "kind": "intervention",
+          "text": "Architect view: child agents are lightweight agents inside the main agent, and agents can hand off to each other. Treat multi-agent orchestration as a design choice made when one agent is not enough.",
+          "speakerId": "narrator",
+          "claimRefs": [
+            "c3"
+          ],
+          "evidenceRefs": [
+            "ev-07",
+            "ev-08",
+            "ev-09"
+          ],
+          "characterIds": [
+            "rae",
+            "quinn"
+          ],
+          "sourceSectionId": "connected-agents",
+          "disclosure": "Fictional architect viewpoint; agent composition details come from Microsoft Learn."
+        },
+        {
+          "beatId": "turn-hyb-security",
+          "kind": "friction",
+          "text": "Security view: MCP servers publish tools and resources that Copilot Studio picks up and keeps current. That convenience moves risk to the maker, who must connect only servers they trust.",
+          "speakerId": "rae",
+          "claimRefs": [
+            "c4"
+          ],
+          "evidenceRefs": [
+            "ev-10",
+            "ev-11",
+            "ev-12"
+          ],
+          "characterIds": [
+            "rae",
+            "quinn"
+          ],
+          "sourceSectionId": "mcp-tools",
+          "disclosure": "Fictional security viewpoint; the trust responsibility is stated in the MCP article."
+        },
+        {
+          "beatId": "turn-hyb-builder",
+          "kind": "outcome",
+          "text": "Builder view: Raybot runs on the Coral runtime with Claude Sonnet 4.6, was built through Playwright MCP, carries agent workflows in its tools, and audits the new Workflows designer. Copy that path before scaling out.",
+          "speakerId": "quinn",
+          "claimRefs": [
+            "c5"
+          ],
+          "evidenceRefs": [
+            "ev-13",
+            "ev-14",
+            "ev-15",
+            "ev-16"
+          ],
+          "characterIds": [
+            "rae",
+            "quinn"
+          ],
+          "sourceSectionId": "raybot",
+          "disclosure": "Fictional builder viewpoint; build details come from the DarbotLM raybot README and runbook."
+        }
+      ]
+    },
+    "tone": "Restrained, curious, original workplace dialogue. No promised outcomes.",
+    "sourceRefs": [
+      {
+        "evidenceId": "ev-01",
+        "sourceTitle": "Overview - Microsoft Copilot Studio",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+        "retrievedAt": "2026-11-20T12:36:25.624Z"
+      },
+      {
+        "evidenceId": "ev-02",
+        "sourceTitle": "Overview - Microsoft Copilot Studio",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+        "retrievedAt": "2026-11-20T12:36:25.624Z"
+      },
+      {
+        "evidenceId": "ev-03",
+        "sourceTitle": "Agent flows overview - Microsoft Copilot Studio",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview",
+        "retrievedAt": "2026-11-20T12:36:25.624Z"
+      },
+      {
+        "evidenceId": "ev-04",
+        "sourceTitle": "Agent flows overview - Microsoft Copilot Studio",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview",
+        "retrievedAt": "2026-11-20T12:36:25.624Z"
+      },
+      {
+        "evidenceId": "ev-05",
+        "sourceTitle": "Orchestrate agent behavior with generative AI - Microsoft Copilot Studio",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions",
+        "retrievedAt": "2026-11-20T12:36:25.624Z"
+      },
+      {
+        "evidenceId": "ev-06",
+        "sourceTitle": "Orchestrate agent behavior with generative AI - Microsoft Copilot Studio",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions",
+        "retrievedAt": "2026-11-20T12:36:25.624Z"
+      },
+      {
+        "evidenceId": "ev-07",
+        "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents",
+        "retrievedAt": "2026-11-20T12:36:25.624Z"
+      },
+      {
+        "evidenceId": "ev-08",
+        "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents",
+        "retrievedAt": "2026-11-20T12:36:25.624Z"
+      },
+      {
+        "evidenceId": "ev-09",
+        "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents",
+        "retrievedAt": "2026-11-20T12:36:25.624Z"
+      },
+      {
+        "evidenceId": "ev-10",
+        "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
+        "retrievedAt": "2026-11-20T12:36:25.624Z"
+      },
+      {
+        "evidenceId": "ev-11",
+        "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
+        "retrievedAt": "2026-11-20T12:36:25.624Z"
+      },
+      {
+        "evidenceId": "ev-12",
+        "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
+        "retrievedAt": "2026-11-20T12:36:25.624Z"
+      },
+      {
+        "evidenceId": "ev-13",
+        "sourceTitle": "Raybot README.md (Copilot Studio Coral build runbook)",
+        "url": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/README.md",
+        "retrievedAt": "2026-11-20T12:36:25.624Z"
+      },
+      {
+        "evidenceId": "ev-14",
+        "sourceTitle": "Raybot README.md (Copilot Studio Coral build runbook)",
+        "url": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/README.md",
+        "retrievedAt": "2026-11-20T12:36:25.624Z"
+      },
+      {
+        "evidenceId": "ev-15",
+        "sourceTitle": "Raybot RUNBOOK.md (Copilot Studio Coral build runbook)",
+        "url": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/RUNBOOK.md",
+        "retrievedAt": "2026-11-20T12:36:25.624Z"
+      },
+      {
+        "evidenceId": "ev-16",
+        "sourceTitle": "Raybot RUNBOOK.md (Copilot Studio Coral build runbook)",
+        "url": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/RUNBOOK.md",
+        "retrievedAt": "2026-11-20T12:36:25.624Z"
+      }
+    ],
+    "demoTrack": [],
+    "disclosures": [
+      "Fictional admin viewpoint; the environment control is source-bound.",
+      "Fictional architect viewpoint; agent composition details come from Microsoft Learn.",
+      "Fictional builder viewpoint; build details come from the DarbotLM raybot README and runbook.",
+      "Fictional maker viewpoint; the build recommendation is a proposal.",
+      "Fictional security viewpoint; the trust responsibility is stated in the MCP article.",
+      "Fictional workplace scene; MCP behavior and the trust boundary are source-bound.",
+      "Fictional workplace scene; build details come from the DarbotLM raybot README and runbook.",
+      "Fictional workplace scene; handoff and child-agent behavior come from Microsoft Learn.",
+      "Fictional workplace scene; orchestration behavior and the admin control are source-bound.",
+      "Fictional workplace scene; the ownership question is an interpretation, not an audit finding.",
+      "Fictional workplace scene; the recommendation is a proposal grounded in Microsoft Learn evidence.",
+      "No authentic demo supplied. Illustrated scenario — not product UI."
+    ],
+    "assetRefs": []
+  },
+  "scenes": [
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "sceneId": "classic-source-01-narration",
+      "beatId": "source-01-narration",
+      "startFrame": 0,
+      "durationFrames": 132,
+      "shotType": "evidence",
+      "characterStates": [],
+      "props": [],
+      "backgroundRef": "classic-evidence-card",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-01",
+        "ev-02",
+        "ev-03",
+        "ev-04",
+        "ev-05",
+        "ev-06",
+        "ev-07",
+        "ev-08",
+        "ev-09",
+        "ev-10",
+        "ev-11",
+        "ev-12",
+        "ev-13",
+        "ev-14",
+        "ev-15",
+        "ev-16"
+      ],
+      "overlayRefs": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "transition": "fade",
+      "label": "evidence",
+      "disclosure": null
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "sceneId": "classic-source-02-one-studio",
+      "beatId": "source-02-one-studio",
+      "startFrame": 132,
+      "durationFrames": 155,
+      "shotType": "evidence",
+      "characterStates": [],
+      "props": [],
+      "backgroundRef": "classic-evidence-card",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-01",
+        "ev-02",
+        "ev-03",
+        "ev-04"
+      ],
+      "overlayRefs": [
+        "c1"
+      ],
+      "transition": "cut",
+      "label": "1. Agents and workflows, one studio",
+      "disclosure": null
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "sceneId": "classic-source-03-orchestrate",
+      "beatId": "source-03-orchestrate",
+      "startFrame": 287,
+      "durationFrames": 132,
+      "shotType": "evidence",
+      "characterStates": [],
+      "props": [],
+      "backgroundRef": "classic-evidence-card",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-05",
+        "ev-06"
+      ],
+      "overlayRefs": [
+        "c2"
+      ],
+      "transition": "cut",
+      "label": "2. Generative orchestration routes the work",
+      "disclosure": null
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "sceneId": "classic-source-04-connected-agents",
+      "beatId": "source-04-connected-agents",
+      "startFrame": 419,
+      "durationFrames": 164,
+      "shotType": "evidence",
+      "characterStates": [],
+      "props": [],
+      "backgroundRef": "classic-evidence-card",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-07",
+        "ev-08",
+        "ev-09"
+      ],
+      "overlayRefs": [
+        "c3"
+      ],
+      "transition": "cut",
+      "label": "3. Child and connected agents",
+      "disclosure": null
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "sceneId": "classic-source-05-mcp-tools",
+      "beatId": "source-05-mcp-tools",
+      "startFrame": 583,
+      "durationFrames": 160,
+      "shotType": "evidence",
+      "characterStates": [],
+      "props": [],
+      "backgroundRef": "classic-evidence-card",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-10",
+        "ev-11",
+        "ev-12"
+      ],
+      "overlayRefs": [
+        "c4"
+      ],
+      "transition": "cut",
+      "label": "4. MCP keeps tools current",
+      "disclosure": null
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "sceneId": "classic-source-06-raybot",
+      "beatId": "source-06-raybot",
+      "startFrame": 743,
+      "durationFrames": 157,
+      "shotType": "evidence",
+      "characterStates": [],
+      "props": [],
+      "backgroundRef": "classic-evidence-card",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-13",
+        "ev-14",
+        "ev-15",
+        "ev-16"
+      ],
+      "overlayRefs": [
+        "c5"
+      ],
+      "transition": "cut",
+      "label": "5. Raybot: the pattern, built",
+      "disclosure": null
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "sceneId": "character-turn-char-decision",
+      "beatId": "turn-char-decision",
+      "startFrame": 0,
+      "durationFrames": 167,
+      "shotType": "character",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "listen",
+          "expression": "neutral",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "present",
+          "expression": "neutral",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "original-office",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-01",
+        "ev-02",
+        "ev-03",
+        "ev-04"
+      ],
+      "overlayRefs": [
+        "c1"
+      ],
+      "transition": "fade",
+      "label": "Flows for the spine",
+      "disclosure": "Fictional workplace scene; the recommendation is a proposal grounded in Microsoft Learn evidence."
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "sceneId": "character-turn-char-orchestrate",
+      "beatId": "turn-char-orchestrate",
+      "startFrame": 167,
+      "durationFrames": 150,
+      "shotType": "character",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "listen",
+          "expression": "neutral",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "present",
+          "expression": "neutral",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "original-office",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-05",
+        "ev-06"
+      ],
+      "overlayRefs": [
+        "c2"
+      ],
+      "transition": "cut",
+      "label": "Who routes the request",
+      "disclosure": "Fictional workplace scene; orchestration behavior and the admin control are source-bound."
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "sceneId": "character-turn-char-agents",
+      "beatId": "turn-char-agents",
+      "startFrame": 317,
+      "durationFrames": 150,
+      "shotType": "character",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "think",
+          "expression": "curious",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "think",
+          "expression": "curious",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "original-office",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-07",
+        "ev-08",
+        "ev-09"
+      ],
+      "overlayRefs": [
+        "c3"
+      ],
+      "transition": "cut",
+      "label": "One agent is not enough",
+      "disclosure": "Fictional workplace scene; handoff and child-agent behavior come from Microsoft Learn."
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "sceneId": "character-turn-char-mcp",
+      "beatId": "turn-char-mcp",
+      "startFrame": 467,
+      "durationFrames": 138,
+      "shotType": "character",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "listen",
+          "expression": "neutral",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "present",
+          "expression": "neutral",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "original-office",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-10",
+        "ev-11",
+        "ev-12"
+      ],
+      "overlayRefs": [
+        "c4"
+      ],
+      "transition": "cut",
+      "label": "Tools that stay current",
+      "disclosure": "Fictional workplace scene; MCP behavior and the trust boundary are source-bound."
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "sceneId": "character-turn-char-trust",
+      "beatId": "turn-char-trust",
+      "startFrame": 605,
+      "durationFrames": 117,
+      "shotType": "character",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "think",
+          "expression": "curious",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "think",
+          "expression": "curious",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "original-office",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-10",
+        "ev-11",
+        "ev-12"
+      ],
+      "overlayRefs": [
+        "c4"
+      ],
+      "transition": "cut",
+      "label": "Name the trust boundary",
+      "disclosure": "Fictional workplace scene; the ownership question is an interpretation, not an audit finding."
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "sceneId": "character-turn-char-raybot",
+      "beatId": "turn-char-raybot",
+      "startFrame": 722,
+      "durationFrames": 178,
+      "shotType": "character",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "listen",
+          "expression": "pleased",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "present",
+          "expression": "pleased",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "original-office",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-13",
+        "ev-14",
+        "ev-15",
+        "ev-16"
+      ],
+      "overlayRefs": [
+        "c5"
+      ],
+      "transition": "cut",
+      "label": "The pattern, built",
+      "disclosure": "Fictional workplace scene; build details come from the DarbotLM raybot README and runbook."
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "hybrid",
+      "sceneId": "hybrid-turn-hyb-maker",
+      "beatId": "turn-hyb-maker",
+      "startFrame": 0,
+      "durationFrames": 196,
+      "shotType": "hybrid",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "listen",
+          "expression": "neutral",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "present",
+          "expression": "neutral",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "original-office",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-01",
+        "ev-02",
+        "ev-03",
+        "ev-04"
+      ],
+      "overlayRefs": [
+        "c1"
+      ],
+      "transition": "fade",
+      "label": "Maker lens",
+      "disclosure": "Fictional maker viewpoint; the build recommendation is a proposal."
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "hybrid",
+      "sceneId": "hybrid-turn-hyb-admin",
+      "beatId": "turn-hyb-admin",
+      "startFrame": 196,
+      "durationFrames": 152,
+      "shotType": "evidence",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "listen",
+          "expression": "neutral",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "present",
+          "expression": "neutral",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "classic-evidence-card",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-05",
+        "ev-06"
+      ],
+      "overlayRefs": [
+        "c2"
+      ],
+      "transition": "cut",
+      "label": "Admin lens",
+      "disclosure": "Fictional admin viewpoint; the environment control is source-bound."
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "hybrid",
+      "sceneId": "hybrid-turn-hyb-architect",
+      "beatId": "turn-hyb-architect",
+      "startFrame": 348,
+      "durationFrames": 185,
+      "shotType": "hybrid",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "listen",
+          "expression": "neutral",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "present",
+          "expression": "neutral",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "original-office",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-07",
+        "ev-08",
+        "ev-09"
+      ],
+      "overlayRefs": [
+        "c3"
+      ],
+      "transition": "cut",
+      "label": "Architect lens",
+      "disclosure": "Fictional architect viewpoint; agent composition details come from Microsoft Learn."
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "hybrid",
+      "sceneId": "hybrid-turn-hyb-security",
+      "beatId": "turn-hyb-security",
+      "startFrame": 533,
+      "durationFrames": 168,
+      "shotType": "hybrid",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "think",
+          "expression": "curious",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "think",
+          "expression": "curious",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "original-office",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-10",
+        "ev-11",
+        "ev-12"
+      ],
+      "overlayRefs": [
+        "c4"
+      ],
+      "transition": "cut",
+      "label": "Security lens",
+      "disclosure": "Fictional security viewpoint; the trust responsibility is stated in the MCP article."
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "hybrid",
+      "sceneId": "hybrid-turn-hyb-builder",
+      "beatId": "turn-hyb-builder",
+      "startFrame": 701,
+      "durationFrames": 199,
+      "shotType": "hybrid",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "listen",
+          "expression": "pleased",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "present",
+          "expression": "pleased",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "original-office",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-13",
+        "ev-14",
+        "ev-15",
+        "ev-16"
+      ],
+      "overlayRefs": [
+        "c5"
+      ],
+      "transition": "cut",
+      "label": "Builder lens",
+      "disclosure": "Fictional builder viewpoint; build details come from the DarbotLM raybot README and runbook."
+    }
+  ],
+  "performances": [
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "utteranceId": "classic-source-01-narration-utterance",
+      "sceneId": "classic-source-01-narration",
+      "speakerId": "narrator",
+      "voiceProfileId": "af_jessica",
+      "text": "Agent flows should carry the predictable steps while generative orchestration routes the judgment calls; add child agents, connected agents and MCP tools only where they earn their place.",
+      "startFrame": 0,
+      "durationFrames": 132,
+      "phonemeTimingRef": null,
+      "emotionHint": "dry",
+      "pace": 1,
+      "pitchSemitones": 0,
+      "gestureCues": [
+        {
+          "frame": 0,
+          "gesture": "point"
+        },
+        {
+          "frame": 73,
+          "gesture": "present"
+        }
+      ],
+      "evidenceRefs": [
+        "ev-01",
+        "ev-02",
+        "ev-03",
+        "ev-04",
+        "ev-05",
+        "ev-06",
+        "ev-07",
+        "ev-08",
+        "ev-09",
+        "ev-10",
+        "ev-11",
+        "ev-12",
+        "ev-13",
+        "ev-14",
+        "ev-15",
+        "ev-16"
+      ]
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "utteranceId": "classic-source-02-one-studio-utterance",
+      "sceneId": "classic-source-02-one-studio",
+      "speakerId": "narrator",
+      "voiceProfileId": "af_jessica",
+      "text": "Copilot Studio now builds agents and workflows side by side. An agent flow starts from a trigger, runs at least one action, and can run prompts, call agents and pause for human review.",
+      "startFrame": 132,
+      "durationFrames": 155,
+      "phonemeTimingRef": null,
+      "emotionHint": "dry",
+      "pace": 1,
+      "pitchSemitones": 0,
+      "gestureCues": [
+        {
+          "frame": 0,
+          "gesture": "point"
+        },
+        {
+          "frame": 51,
+          "gesture": "present"
+        },
+        {
+          "frame": 104,
+          "gesture": "point"
+        }
+      ],
+      "evidenceRefs": [
+        "ev-01",
+        "ev-02",
+        "ev-03",
+        "ev-04"
+      ]
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "utteranceId": "classic-source-03-orchestrate-utterance",
+      "sceneId": "classic-source-03-orchestrate",
+      "speakerId": "narrator",
+      "voiceProfileId": "af_jessica",
+      "text": "With generative orchestration the agent picks the best tools, knowledge, topics and other agents for each request or event. Admins can hold an environment to classic, trigger-phrase orchestration.",
+      "startFrame": 287,
+      "durationFrames": 132,
+      "phonemeTimingRef": null,
+      "emotionHint": "dry",
+      "pace": 1,
+      "pitchSemitones": 0,
+      "gestureCues": [
+        {
+          "frame": 0,
+          "gesture": "point"
+        },
+        {
+          "frame": 41,
+          "gesture": "present"
+        },
+        {
+          "frame": 83,
+          "gesture": "point"
+        }
+      ],
+      "evidenceRefs": [
+        "ev-05",
+        "ev-06"
+      ]
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "utteranceId": "classic-source-04-connected-agents-utterance",
+      "sceneId": "classic-source-04-connected-agents",
+      "speakerId": "narrator",
+      "voiceProfileId": "af_jessica",
+      "text": "Agents can hand work to each other. Child agents are lightweight agents inside the main agent; connected agents live outside it. Multi-agent orchestration is powerful, but only worth it when one agent is not enough.",
+      "startFrame": 419,
+      "durationFrames": 164,
+      "phonemeTimingRef": null,
+      "emotionHint": "dry",
+      "pace": 1,
+      "pitchSemitones": 0,
+      "gestureCues": [
+        {
+          "frame": 0,
+          "gesture": "point"
+        },
+        {
+          "frame": 72,
+          "gesture": "present"
+        },
+        {
+          "frame": 127,
+          "gesture": "point"
+        }
+      ],
+      "evidenceRefs": [
+        "ev-07",
+        "ev-08",
+        "ev-09"
+      ]
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "utteranceId": "classic-source-05-mcp-tools-utterance",
+      "sceneId": "classic-source-05-mcp-tools",
+      "speakerId": "narrator",
+      "voiceProfileId": "af_jessica",
+      "text": "Connect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. External servers are on you: connect only the ones you trust.",
+      "startFrame": 583,
+      "durationFrames": 160,
+      "phonemeTimingRef": null,
+      "emotionHint": "dry",
+      "pace": 1,
+      "pitchSemitones": 0,
+      "gestureCues": [
+        {
+          "frame": 0,
+          "gesture": "point"
+        },
+        {
+          "frame": 75,
+          "gesture": "present"
+        },
+        {
+          "frame": 133,
+          "gesture": "point"
+        }
+      ],
+      "evidenceRefs": [
+        "ev-10",
+        "ev-11",
+        "ev-12"
+      ]
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "utteranceId": "classic-source-06-raybot-utterance",
+      "sceneId": "classic-source-06-raybot",
+      "speakerId": "narrator",
+      "voiceProfileId": "af_jessica",
+      "text": "Raybot is a Ray expert agent built in the new Coral runtime on Claude Sonnet 4.6, entirely through Playwright MCP. Its tools include agent workflows, and its audit maps the new Workflows designer.",
+      "startFrame": 743,
+      "durationFrames": 157,
+      "phonemeTimingRef": null,
+      "emotionHint": "dry",
+      "pace": 1,
+      "pitchSemitones": 0,
+      "gestureCues": [
+        {
+          "frame": 0,
+          "gesture": "point"
+        },
+        {
+          "frame": 65,
+          "gesture": "present"
+        },
+        {
+          "frame": 119,
+          "gesture": "point"
+        }
+      ],
+      "evidenceRefs": [
+        "ev-13",
+        "ev-14",
+        "ev-15",
+        "ev-16"
+      ]
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "utteranceId": "character-turn-char-decision-utterance",
+      "sceneId": "character-turn-char-decision",
+      "speakerId": "rae",
+      "voiceProfileId": "af_sarah",
+      "text": "Build the deterministic spine with agent flows, and add agents only where judgment is needed. Both now live in one studio: a flow starts from a trigger, runs actions, and can run prompts, call agents and pause for human review.",
+      "startFrame": 0,
+      "durationFrames": 167,
+      "phonemeTimingRef": null,
+      "emotionHint": "dry",
+      "pace": 1,
+      "pitchSemitones": 0,
+      "gestureCues": [
+        {
+          "frame": 0,
+          "gesture": "present"
+        },
+        {
+          "frame": 68,
+          "gesture": "nod"
+        },
+        {
+          "frame": 112,
+          "gesture": "point"
+        }
+      ],
+      "evidenceRefs": [
+        "ev-01",
+        "ev-02",
+        "ev-03",
+        "ev-04"
+      ]
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "utteranceId": "character-turn-char-orchestrate-utterance",
+      "sceneId": "character-turn-char-orchestrate",
+      "speakerId": "quinn",
+      "voiceProfileId": "am_eric",
+      "text": "Generative orchestration does the routing. For each request or event it picks the tools, knowledge, topics and other agents to use. If an environment needs predictable trigger phrases, an admin can hold it to classic orchestration.",
+      "startFrame": 167,
+      "durationFrames": 150,
+      "phonemeTimingRef": null,
+      "emotionHint": "neutral",
+      "pace": 1,
+      "pitchSemitones": 0,
+      "gestureCues": [
+        {
+          "frame": 0,
+          "gesture": "point"
+        },
+        {
+          "frame": 57,
+          "gesture": "present"
+        },
+        {
+          "frame": 119,
+          "gesture": "point"
+        }
+      ],
+      "evidenceRefs": [
+        "ev-05",
+        "ev-06"
+      ]
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "utteranceId": "character-turn-char-agents-utterance",
+      "sceneId": "character-turn-char-agents",
+      "speakerId": "rae",
+      "voiceProfileId": "af_sarah",
+      "text": "So when do we split the work? Agents can hand off to each other. Child agents stay lightweight inside the main agent; connected agents live outside it. Multi-agent orchestration is a design choice, not the default.",
+      "startFrame": 317,
+      "durationFrames": 150,
+      "phonemeTimingRef": null,
+      "emotionHint": "dry",
+      "pace": 1,
+      "pitchSemitones": 0,
+      "gestureCues": [
+        {
+          "frame": 0,
+          "gesture": "nod"
+        },
+        {
+          "frame": 45,
+          "gesture": "rest"
+        },
+        {
+          "frame": 82,
+          "gesture": "present"
+        }
+      ],
+      "evidenceRefs": [
+        "ev-07",
+        "ev-08",
+        "ev-09"
+      ]
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "utteranceId": "character-turn-char-mcp-utterance",
+      "sceneId": "character-turn-char-mcp",
+      "speakerId": "quinn",
+      "voiceProfileId": "am_eric",
+      "text": "Connect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. The catch is trust: external servers are the maker's responsibility.",
+      "startFrame": 467,
+      "durationFrames": 138,
+      "phonemeTimingRef": null,
+      "emotionHint": "neutral",
+      "pace": 1,
+      "pitchSemitones": 0,
+      "gestureCues": [
+        {
+          "frame": 0,
+          "gesture": "present"
+        },
+        {
+          "frame": 62,
+          "gesture": "point"
+        },
+        {
+          "frame": 104,
+          "gesture": "nod"
+        }
+      ],
+      "evidenceRefs": [
+        "ev-10",
+        "ev-11",
+        "ev-12"
+      ]
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "utteranceId": "character-turn-char-trust-utterance",
+      "sceneId": "character-turn-char-trust",
+      "speakerId": "narrator",
+      "voiceProfileId": "af_heart",
+      "text": "The open question is ownership. Before a server joins the agent's tools, someone has to vouch for it, because the tool list will change whenever that server does.",
+      "startFrame": 605,
+      "durationFrames": 117,
+      "phonemeTimingRef": null,
+      "emotionHint": "neutral",
+      "pace": 1,
+      "pitchSemitones": 0,
+      "gestureCues": [
+        {
+          "frame": 0,
+          "gesture": "nod"
+        },
+        {
+          "frame": 52,
+          "gesture": "rest"
+        }
+      ],
+      "evidenceRefs": [
+        "ev-10",
+        "ev-11",
+        "ev-12"
+      ]
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "utteranceId": "character-turn-char-raybot-utterance",
+      "sceneId": "character-turn-char-raybot",
+      "speakerId": "rae",
+      "voiceProfileId": "af_sarah",
+      "text": "Raybot proves the pattern end to end: a Coral-runtime agent on Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in its tools and an audit of the new Workflows designer. Start there, then add agents only where they earn it.",
+      "startFrame": 722,
+      "durationFrames": 178,
+      "phonemeTimingRef": null,
+      "emotionHint": "warm",
+      "pace": 1,
+      "pitchSemitones": 0,
+      "gestureCues": [
+        {
+          "frame": 0,
+          "gesture": "present"
+        },
+        {
+          "frame": 59,
+          "gesture": "nod"
+        },
+        {
+          "frame": 138,
+          "gesture": "present"
+        }
+      ],
+      "evidenceRefs": [
+        "ev-13",
+        "ev-14",
+        "ev-15",
+        "ev-16"
+      ]
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "hybrid",
+      "utteranceId": "hybrid-turn-hyb-maker-utterance",
+      "sceneId": "hybrid-turn-hyb-maker",
+      "speakerId": "rae",
+      "voiceProfileId": "af_sarah",
+      "text": "Maker view: use agent flows for the deterministic spine. A flow starts from a trigger, runs actions, and can run prompts, call agents and include human review, all in the same studio as the agent.",
+      "startFrame": 0,
+      "durationFrames": 196,
+      "phonemeTimingRef": null,
+      "emotionHint": "dry",
+      "pace": 1,
+      "pitchSemitones": 0,
+      "gestureCues": [
+        {
+          "frame": 0,
+          "gesture": "present"
+        },
+        {
+          "frame": 56,
+          "gesture": "nod"
+        },
+        {
+          "frame": 100,
+          "gesture": "point"
+        },
+        {
+          "frame": 159,
+          "gesture": "present"
+        }
+      ],
+      "evidenceRefs": [
+        "ev-01",
+        "ev-02",
+        "ev-03",
+        "ev-04"
+      ]
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "hybrid",
+      "utteranceId": "hybrid-turn-hyb-admin-utterance",
+      "sceneId": "hybrid-turn-hyb-admin",
+      "speakerId": "quinn",
+      "voiceProfileId": "am_eric",
+      "text": "Admin view: generative orchestration chooses tools, knowledge, topics and agents per request or event trigger. Where predictability matters more, the environment can be restricted to classic orchestration.",
+      "startFrame": 196,
+      "durationFrames": 152,
+      "phonemeTimingRef": null,
+      "emotionHint": "neutral",
+      "pace": 1,
+      "pitchSemitones": 0,
+      "gestureCues": [
+        {
+          "frame": 0,
+          "gesture": "point"
+        },
+        {
+          "frame": 38,
+          "gesture": "present"
+        },
+        {
+          "frame": 82,
+          "gesture": "point"
+        }
+      ],
+      "evidenceRefs": [
+        "ev-05",
+        "ev-06"
+      ]
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "hybrid",
+      "utteranceId": "hybrid-turn-hyb-architect-utterance",
+      "sceneId": "hybrid-turn-hyb-architect",
+      "speakerId": "narrator",
+      "voiceProfileId": "af_heart",
+      "text": "Architect view: child agents are lightweight agents inside the main agent, and agents can hand off to each other. Treat multi-agent orchestration as a design choice made when one agent is not enough.",
+      "startFrame": 348,
+      "durationFrames": 185,
+      "phonemeTimingRef": null,
+      "emotionHint": "neutral",
+      "pace": 1,
+      "pitchSemitones": 0,
+      "gestureCues": [
+        {
+          "frame": 0,
+          "gesture": "present"
+        },
+        {
+          "frame": 69,
+          "gesture": "point"
+        },
+        {
+          "frame": 105,
+          "gesture": "nod"
+        }
+      ],
+      "evidenceRefs": [
+        "ev-07",
+        "ev-08",
+        "ev-09"
+      ]
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "hybrid",
+      "utteranceId": "hybrid-turn-hyb-security-utterance",
+      "sceneId": "hybrid-turn-hyb-security",
+      "speakerId": "rae",
+      "voiceProfileId": "af_sarah",
+      "text": "Security view: MCP servers publish tools and resources that Copilot Studio picks up and keeps current. That convenience moves risk to the maker, who must connect only servers they trust.",
+      "startFrame": 533,
+      "durationFrames": 168,
+      "phonemeTimingRef": null,
+      "emotionHint": "dry",
+      "pace": 1,
+      "pitchSemitones": 0,
+      "gestureCues": [
+        {
+          "frame": 0,
+          "gesture": "nod"
+        },
+        {
+          "frame": 92,
+          "gesture": "rest"
+        },
+        {
+          "frame": 130,
+          "gesture": "present"
+        }
+      ],
+      "evidenceRefs": [
+        "ev-10",
+        "ev-11",
+        "ev-12"
+      ]
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "hybrid",
+      "utteranceId": "hybrid-turn-hyb-builder-utterance",
+      "sceneId": "hybrid-turn-hyb-builder",
+      "speakerId": "quinn",
+      "voiceProfileId": "am_eric",
+      "text": "Builder view: Raybot runs on the Coral runtime with Claude Sonnet 4.6, was built through Playwright MCP, carries agent workflows in its tools, and audits the new Workflows designer. Copy that path before scaling out.",
+      "startFrame": 701,
+      "durationFrames": 199,
+      "phonemeTimingRef": null,
+      "emotionHint": "warm",
+      "pace": 1,
+      "pitchSemitones": 0,
+      "gestureCues": [
+        {
+          "frame": 0,
+          "gesture": "present"
+        },
+        {
+          "frame": 64,
+          "gesture": "nod"
+        },
+        {
+          "frame": 131,
+          "gesture": "present"
+        },
+        {
+          "frame": 167,
+          "gesture": "rest"
+        }
+      ],
+      "evidenceRefs": [
+        "ev-13",
+        "ev-14",
+        "ev-15",
+        "ev-16"
+      ]
+    }
+  ],
+  "variantPlans": [
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "inputDigests": {
+        "content": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+        "renderSpec": "b5fe2a288cd71f5c12c47a564a5643963158fdc63fa00a4ee0afb4d7af20a523",
+        "approval": "db258249d4d6091ffcbc9702fc0974293a79b8549d3e25bb1bfd0dcd52e0a0b2",
+        "generationSpec": "4e02e43cdce0f7732eebc62a7ba886245a8a5e45d0b9c3f9b28e6a5167e199c5",
+        "narrative": null
+      },
+      "sceneOrder": [
+        "classic-source-01-narration",
+        "classic-source-02-one-studio",
+        "classic-source-03-orchestrate",
+        "classic-source-04-connected-agents",
+        "classic-source-05-mcp-tools",
+        "classic-source-06-raybot"
+      ],
+      "formatTargets": [
+        "html",
+        "adaptiveDeck",
+        "pptx",
+        "docx",
+        "pdf",
+        "png",
+        "jpeg",
+        "remotion"
+      ],
+      "adapterVersion": "a2swe-classic-pass-through-1",
+      "dependencyGraph": [
+        {
+          "id": "evidence-snapshot",
+          "dependsOn": [],
+          "digest": "abdec22086e817332bb335deed942a0fc0610e7cbacf79b2f7af2005c74debfb"
+        },
+        {
+          "id": "theme",
+          "dependsOn": [],
+          "digest": "e4bdc9dc6651850a99b745ba1e1f3817e8039215290d3272a472f13c53abba54"
+        },
+        {
+          "id": "character-narrator",
+          "dependsOn": [],
+          "digest": "6e5bb34ec3edce63bcc1fa332aeb3397ec44b4dcac44a3a09b4972867328d8fe"
+        },
+        {
+          "id": "character-rae",
+          "dependsOn": [],
+          "digest": "e7f4edf3f954d56f55107bfc3bd2168341ad1a6268e0f4fb9b6ea2b6ef3c2fc4"
+        },
+        {
+          "id": "character-quinn",
+          "dependsOn": [],
+          "digest": "48ec6cc3ea3cccb26d5d019dab57c1d3985e1d2960e9aef08cbde9ca0fe2389e"
+        },
+        {
+          "id": "classic-source-01-narration",
+          "dependsOn": [
+            "character-narrator",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "910b4d595399cebf3d162d8266f0b1b3491cadd6cb3865b7caa629c1a5beb72e"
+        },
+        {
+          "id": "classic-source-02-one-studio",
+          "dependsOn": [
+            "character-narrator",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "ca6c4cf108db35718f4754d5311094d32b7e2e84c6a7fe32a26fd9240da36218"
+        },
+        {
+          "id": "classic-source-03-orchestrate",
+          "dependsOn": [
+            "character-narrator",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "e54e96866aa011cd18363f793acfb26111c5daeba09b8ce47f7d1e7fe1018894"
+        },
+        {
+          "id": "classic-source-04-connected-agents",
+          "dependsOn": [
+            "character-narrator",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "e7cd6c400d984ca74d3416faad5a81ec90ecc3fd0739ebbbb63d5c113d67a861"
+        },
+        {
+          "id": "classic-source-05-mcp-tools",
+          "dependsOn": [
+            "character-narrator",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "dff6e995aacd90896fdf7f09c20088b5678d5840d22720129e28f84feac8488a"
+        },
+        {
+          "id": "classic-source-06-raybot",
+          "dependsOn": [
+            "character-narrator",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "f230bc3f118af599f4340cec54e92d5c7b1eb3f7abb07434819fd371b01ea70d"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "inputDigests": {
+        "content": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+        "renderSpec": "b5fe2a288cd71f5c12c47a564a5643963158fdc63fa00a4ee0afb4d7af20a523",
+        "approval": "db258249d4d6091ffcbc9702fc0974293a79b8549d3e25bb1bfd0dcd52e0a0b2",
+        "generationSpec": "4e02e43cdce0f7732eebc62a7ba886245a8a5e45d0b9c3f9b28e6a5167e199c5",
+        "narrative": "9cf8ceadaaea0cbe8a11a4e34fea7961418f900f95434c6d3d3454e59302db0b"
+      },
+      "sceneOrder": [
+        "character-turn-char-decision",
+        "character-turn-char-orchestrate",
+        "character-turn-char-agents",
+        "character-turn-char-mcp",
+        "character-turn-char-trust",
+        "character-turn-char-raybot"
+      ],
+      "formatTargets": [
+        "html",
+        "adaptiveDeck",
+        "pptx",
+        "docx",
+        "pdf",
+        "png",
+        "jpeg",
+        "remotion"
+      ],
+      "adapterVersion": "a2swe-original-character-1",
+      "dependencyGraph": [
+        {
+          "id": "evidence-snapshot",
+          "dependsOn": [],
+          "digest": "abdec22086e817332bb335deed942a0fc0610e7cbacf79b2f7af2005c74debfb"
+        },
+        {
+          "id": "theme",
+          "dependsOn": [],
+          "digest": "e4bdc9dc6651850a99b745ba1e1f3817e8039215290d3272a472f13c53abba54"
+        },
+        {
+          "id": "character-narrator",
+          "dependsOn": [],
+          "digest": "6e5bb34ec3edce63bcc1fa332aeb3397ec44b4dcac44a3a09b4972867328d8fe"
+        },
+        {
+          "id": "character-rae",
+          "dependsOn": [],
+          "digest": "e7f4edf3f954d56f55107bfc3bd2168341ad1a6268e0f4fb9b6ea2b6ef3c2fc4"
+        },
+        {
+          "id": "character-quinn",
+          "dependsOn": [],
+          "digest": "48ec6cc3ea3cccb26d5d019dab57c1d3985e1d2960e9aef08cbde9ca0fe2389e"
+        },
+        {
+          "id": "character-turn-char-decision",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "ab05b2cb936675f91343a6de69c1671e883f56a382ebc6ecc40af1fffb5aa8e6"
+        },
+        {
+          "id": "character-turn-char-orchestrate",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "b196986a53b6485956fdfaaa6b21f6f8f048f0b560fca81b548242da98f28b16"
+        },
+        {
+          "id": "character-turn-char-agents",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "669d8f35cfaeadea900fd9ea528dd037a27bfb826200bce8cc0f2870ac36e6cd"
+        },
+        {
+          "id": "character-turn-char-mcp",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "fb0a4d0be4d1fa1743053462d3212eee684141af67c3e83742e08610806806af"
+        },
+        {
+          "id": "character-turn-char-trust",
+          "dependsOn": [
+            "character-narrator",
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "cb13cccc1443b622a4477c76a9a93454305995fe2913172de5b72e279fcc5fa9"
+        },
+        {
+          "id": "character-turn-char-raybot",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "3d093d32df112d82002d08471695761c261846b33ee8e702a8379807c40750f3"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "hybrid",
+      "inputDigests": {
+        "content": "b0a1a91777dd6f487c48d436fd20481d70b333371e18b4b496b302b3094cb75a",
+        "renderSpec": "b5fe2a288cd71f5c12c47a564a5643963158fdc63fa00a4ee0afb4d7af20a523",
+        "approval": "db258249d4d6091ffcbc9702fc0974293a79b8549d3e25bb1bfd0dcd52e0a0b2",
+        "generationSpec": "4e02e43cdce0f7732eebc62a7ba886245a8a5e45d0b9c3f9b28e6a5167e199c5",
+        "narrative": "9cf8ceadaaea0cbe8a11a4e34fea7961418f900f95434c6d3d3454e59302db0b"
+      },
+      "sceneOrder": [
+        "hybrid-turn-hyb-maker",
+        "hybrid-turn-hyb-admin",
+        "hybrid-turn-hyb-architect",
+        "hybrid-turn-hyb-security",
+        "hybrid-turn-hyb-builder"
+      ],
+      "formatTargets": [
+        "html",
+        "adaptiveDeck",
+        "pptx",
+        "docx",
+        "pdf",
+        "png",
+        "jpeg",
+        "remotion"
+      ],
+      "adapterVersion": "a2swe-original-hybrid-1",
+      "dependencyGraph": [
+        {
+          "id": "evidence-snapshot",
+          "dependsOn": [],
+          "digest": "abdec22086e817332bb335deed942a0fc0610e7cbacf79b2f7af2005c74debfb"
+        },
+        {
+          "id": "theme",
+          "dependsOn": [],
+          "digest": "e4bdc9dc6651850a99b745ba1e1f3817e8039215290d3272a472f13c53abba54"
+        },
+        {
+          "id": "character-narrator",
+          "dependsOn": [],
+          "digest": "6e5bb34ec3edce63bcc1fa332aeb3397ec44b4dcac44a3a09b4972867328d8fe"
+        },
+        {
+          "id": "character-rae",
+          "dependsOn": [],
+          "digest": "e7f4edf3f954d56f55107bfc3bd2168341ad1a6268e0f4fb9b6ea2b6ef3c2fc4"
+        },
+        {
+          "id": "character-quinn",
+          "dependsOn": [],
+          "digest": "48ec6cc3ea3cccb26d5d019dab57c1d3985e1d2960e9aef08cbde9ca0fe2389e"
+        },
+        {
+          "id": "hybrid-turn-hyb-maker",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "28e1b5f6fb29117bd66ac1062b00006ca74e0a98e53f4a5866ae1af1a2b945e0"
+        },
+        {
+          "id": "hybrid-turn-hyb-admin",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "944c66c3eeaf457a486e20257ff50ed7f41f075c96a09bd4a96c65e7788fbb2a"
+        },
+        {
+          "id": "hybrid-turn-hyb-architect",
+          "dependsOn": [
+            "character-narrator",
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "ecfdd729aa21e39e8f92fcfb7743f105197e4e32cde4d32b0c4ca28200a3376e"
+        },
+        {
+          "id": "hybrid-turn-hyb-security",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "b0ef24ea9192c135f7c443306e0c047a0e28e69ce395b310f7ae789a64fd1952"
+        },
+        {
+          "id": "hybrid-turn-hyb-builder",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "fa9c44fccb5cd7575a292df2c76cef676a7b2af1ce469276807ce97781f3e65f"
+        }
+      ],
+      "status": "review"
+    }
+  ],
+  "variants": {
+    "classic": {
+      "schemaVersion": "1.0.0",
+      "contentId": "copilot-studio-agent-workflows",
+      "domainDigest": "6e022cfd2d652b58006b886cdd9835f8c4d49aff6b7c2b9c5966f2264fbfba2b",
+      "title": "Copilot Studio agent workflows: flows, agents and MCP",
+      "audience": "Makers and solution architects",
+      "decision": "Build with agent flows for the deterministic spine and add agents only where judgment is needed.",
+      "language": "en",
+      "summary": "Agent flows should carry the predictable steps while generative orchestration routes the judgment calls; add child agents, connected agents and MCP tools only where they earn their place.",
+      "claims": [
+        {
+          "claimId": "c1",
+          "text": "Copilot Studio puts agents and workflows in one studio; agent flows start from a trigger, run actions, and can run prompts, call agents and include human review.",
+          "evidenceIds": [
+            "ev-01",
+            "ev-02",
+            "ev-03",
+            "ev-04"
+          ]
+        },
+        {
+          "claimId": "c2",
+          "text": "Generative orchestration chooses tools, knowledge, topics and other agents for a request or event trigger, and admins can restrict an environment to classic orchestration.",
+          "evidenceIds": [
+            "ev-05",
+            "ev-06"
+          ]
+        },
+        {
+          "claimId": "c3",
+          "text": "Agents can hand off to each other; child agents are lightweight agents inside the main agent, and multi-agent orchestration is a design choice, not a default.",
+          "evidenceIds": [
+            "ev-07",
+            "ev-08",
+            "ev-09"
+          ]
+        },
+        {
+          "claimId": "c4",
+          "text": "MCP servers publish tools and resources that Copilot Studio picks up and keeps current, and the maker is responsible for trusting external servers.",
+          "evidenceIds": [
+            "ev-10",
+            "ev-11",
+            "ev-12"
+          ]
+        },
+        {
+          "claimId": "c5",
+          "text": "The Raybot build shows the pattern end to end: a Coral-runtime agent on Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in its tools and an audit of the new Workflows designer.",
+          "evidenceIds": [
+            "ev-13",
+            "ev-14",
+            "ev-15",
+            "ev-16"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-01",
+          "sourceTitle": "Overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-02",
+          "sourceTitle": "Overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-03",
+          "sourceTitle": "Agent flows overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-04",
+          "sourceTitle": "Agent flows overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-05",
+          "sourceTitle": "Orchestrate agent behavior with generative AI - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-06",
+          "sourceTitle": "Orchestrate agent behavior with generative AI - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-07",
+          "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-08",
+          "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-09",
+          "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-10",
+          "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-11",
+          "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-12",
+          "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-13",
+          "sourceTitle": "Raybot README.md (Copilot Studio Coral build runbook)",
+          "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/README.md",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-14",
+          "sourceTitle": "Raybot README.md (Copilot Studio Coral build runbook)",
+          "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/README.md",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-15",
+          "sourceTitle": "Raybot RUNBOOK.md (Copilot Studio Coral build runbook)",
+          "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/RUNBOOK.md",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-16",
+          "sourceTitle": "Raybot RUNBOOK.md (Copilot Studio Coral build runbook)",
+          "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/RUNBOOK.md",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        }
+      ],
+      "assets": [],
+      "sections": [
+        {
+          "assetIds": [],
+          "sectionId": "one-studio",
+          "title": "1. Agents and workflows, one studio",
+          "claimIds": [
+            "c1"
+          ],
+          "body": "Copilot Studio now builds agents and workflows side by side. An agent flow starts from a trigger, runs at least one action, and can run prompts, call agents and pause for human review.",
+          "speakerNotes": "Evidence: Microsoft Learn overview and agent flows overview, November 2026. Interpretation: treat flows as the deterministic spine an agent can call.",
+          "visual": {
+            "kind": "mermaid",
+            "source": "flowchart LR\n  trig[\"TRIGGER<br/>instant / schedule / event\"]\n  act[\"ACTIONS\"]\n  ag[\"CALL AGENT\"]\n  hr[\"HUMAN<br/>REVIEW\"]\n  trig --> act --> ag --> hr",
+            "caption": "An agent flow: one trigger, at least one action, optional agent calls and human review."
+          }
+        },
+        {
+          "assetIds": [],
+          "sectionId": "orchestrate",
+          "title": "2. Generative orchestration routes the work",
+          "claimIds": [
+            "c2"
+          ],
+          "body": "With generative orchestration the agent picks the best tools, knowledge, topics and other agents for each request or event. Admins can hold an environment to classic, trigger-phrase orchestration.",
+          "speakerNotes": "Evidence: orchestration article updated November 2026. Interpretation: descriptions of tools and agents become routing metadata, so write them carefully.",
+          "visual": {
+            "kind": "mermaid",
+            "source": "flowchart LR\n  req[\"REQUEST<br/>or EVENT\"] --> orch{\"GENERATIVE<br/>ORCHESTRATOR\"}\n  orch --> t[\"TOOLS\"]\n  orch --> k[\"KNOWLEDGE\"]\n  orch --> tp[\"TOPICS\"]\n  orch --> oa[\"OTHER AGENTS\"]",
+            "caption": "The orchestrator chooses tools, knowledge, topics or other agents."
+          }
+        },
+        {
+          "assetIds": [],
+          "sectionId": "connected-agents",
+          "title": "3. Child and connected agents",
+          "claimIds": [
+            "c3"
+          ],
+          "body": "Agents can hand work to each other. Child agents are lightweight agents inside the main agent; connected agents live outside it. Multi-agent orchestration is powerful, but only worth it when one agent is not enough.",
+          "speakerNotes": "Evidence: Add other agents overview, updated November 18 2026. Interpretation: default to child agents for single intents; connect separate agents when ownership or lifecycle differs.",
+          "visual": {
+            "kind": "mermaid",
+            "source": "flowchart TB\n  main[\"MAIN AGENT\"]\n  main --> c1[\"CHILD AGENT<br/>single intent\"]\n  main --> c2[\"CHILD AGENT<br/>single task\"]\n  main --> ext[\"CONNECTED AGENT<br/>separate lifecycle\"]",
+            "caption": "Child agents stay inside the main agent; connected agents are separate."
+          }
+        },
+        {
+          "assetIds": [],
+          "sectionId": "mcp-tools",
+          "title": "4. MCP keeps tools current",
+          "claimIds": [
+            "c4"
+          ],
+          "body": "Connect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. External servers are on you: connect only the ones you trust.",
+          "speakerNotes": "Evidence: MCP article updated November 20 2026. Interpretation: an MCP server is a supply chain; review it like one.",
+          "visual": {
+            "kind": "mermaid",
+            "source": "flowchart LR\n  srv[\"MCP SERVER<br/>tools + resources\"] --> cs[\"COPILOT STUDIO<br/>auto-synced\"] --> agent[\"AGENT\"]\n  trust[\"TRUST REVIEW\"] -.-> srv",
+            "caption": "Published MCP tools sync into the agent; trust is the maker's responsibility."
+          }
+        },
+        {
+          "assetIds": [],
+          "sectionId": "raybot",
+          "title": "5. Raybot: the pattern, built",
+          "claimIds": [
+            "c5"
+          ],
+          "body": "Raybot is a Ray expert agent built in the new Coral runtime on Claude Sonnet 4.6, entirely through Playwright MCP. Its tools include agent workflows, and its audit maps the new Workflows designer.",
+          "speakerNotes": "Evidence: DarbotLM raybot README and runbook at d18c852. Interpretation: a working reference build for the workflow-plus-agents pattern, from a dev environment.",
+          "visual": {
+            "kind": "mermaid",
+            "source": "flowchart LR\n  pw[\"PLAYWRIGHT MCP\"] --> build[\"RAYBOT<br/>Coral runtime\"]\n  model[\"CLAUDE SONNET 4.6\"] --> build\n  build --> wf[\"AGENT WORKFLOWS\"]\n  build --> audit[\"WORKFLOWS DESIGNER<br/>AUDIT\"]",
+            "caption": "Raybot combines a Claude model, MCP-driven build and agent workflows."
+          }
+        }
+      ],
+      "voice": {
+        "style": "clear, practical maker briefing",
+        "profileId": "af_jessica",
+        "pronunciations": {
+          "MCP": "M C P",
+          "Raybot": "Ray bot",
+          "Claude Sonnet 4.6": "Claude Sonnet four point six"
+        },
+        "narration": "Agent flows should carry the predictable steps while generative orchestration routes the judgment calls; add child agents, connected agents and MCP tools only where they earn their place.\n\nCopilot Studio now builds agents and workflows side by side. An agent flow starts from a trigger, runs at least one action, and can run prompts, call agents and pause for human review.\n\nWith generative orchestration the agent picks the best tools, knowledge, topics and other agents for each request or event. Admins can hold an environment to classic, trigger-phrase orchestration.\n\nAgents can hand work to each other. Child agents are lightweight agents inside the main agent; connected agents live outside it. Multi-agent orchestration is powerful, but only worth it when one agent is not enough.\n\nConnect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. External servers are on you: connect only the ones you trust.\n\nRaybot is a Ray expert agent built in the new Coral runtime on Claude Sonnet 4.6, entirely through Playwright MCP. Its tools include agent workflows, and its audit maps the new Workflows designer.",
+        "externalTransfer": false
+      },
+      "distribution": "external"
+    },
+    "character": {
+      "schemaVersion": "1.0.0",
+      "contentId": "copilot-studio-agent-workflows-character",
+      "domainDigest": "6e022cfd2d652b58006b886cdd9835f8c4d49aff6b7c2b9c5966f2264fbfba2b",
+      "title": "Copilot Studio agent workflows: flows, agents and MCP — Character Story",
+      "audience": "Makers and solution architects",
+      "decision": "Build with agent flows for the deterministic spine and add agents only where judgment is needed.",
+      "language": "en",
+      "summary": "Agent flows should carry the predictable steps while generative orchestration routes the judgment calls; add child agents, connected agents and MCP tools only where they earn their place.",
+      "claims": [
+        {
+          "claimId": "c1",
+          "text": "Copilot Studio puts agents and workflows in one studio; agent flows start from a trigger, run actions, and can run prompts, call agents and include human review.",
+          "evidenceIds": [
+            "ev-01",
+            "ev-02",
+            "ev-03",
+            "ev-04"
+          ]
+        },
+        {
+          "claimId": "c2",
+          "text": "Generative orchestration chooses tools, knowledge, topics and other agents for a request or event trigger, and admins can restrict an environment to classic orchestration.",
+          "evidenceIds": [
+            "ev-05",
+            "ev-06"
+          ]
+        },
+        {
+          "claimId": "c3",
+          "text": "Agents can hand off to each other; child agents are lightweight agents inside the main agent, and multi-agent orchestration is a design choice, not a default.",
+          "evidenceIds": [
+            "ev-07",
+            "ev-08",
+            "ev-09"
+          ]
+        },
+        {
+          "claimId": "c4",
+          "text": "MCP servers publish tools and resources that Copilot Studio picks up and keeps current, and the maker is responsible for trusting external servers.",
+          "evidenceIds": [
+            "ev-10",
+            "ev-11",
+            "ev-12"
+          ]
+        },
+        {
+          "claimId": "c5",
+          "text": "The Raybot build shows the pattern end to end: a Coral-runtime agent on Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in its tools and an audit of the new Workflows designer.",
+          "evidenceIds": [
+            "ev-13",
+            "ev-14",
+            "ev-15",
+            "ev-16"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-01",
+          "sourceTitle": "Overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-02",
+          "sourceTitle": "Overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-03",
+          "sourceTitle": "Agent flows overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-04",
+          "sourceTitle": "Agent flows overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-05",
+          "sourceTitle": "Orchestrate agent behavior with generative AI - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-06",
+          "sourceTitle": "Orchestrate agent behavior with generative AI - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-07",
+          "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-08",
+          "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-09",
+          "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-10",
+          "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-11",
+          "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-12",
+          "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-13",
+          "sourceTitle": "Raybot README.md (Copilot Studio Coral build runbook)",
+          "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/README.md",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-14",
+          "sourceTitle": "Raybot README.md (Copilot Studio Coral build runbook)",
+          "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/README.md",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-15",
+          "sourceTitle": "Raybot RUNBOOK.md (Copilot Studio Coral build runbook)",
+          "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/RUNBOOK.md",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-16",
+          "sourceTitle": "Raybot RUNBOOK.md (Copilot Studio Coral build runbook)",
+          "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/RUNBOOK.md",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        }
+      ],
+      "assets": [],
+      "sections": [
+        {
+          "assetIds": [],
+          "sectionId": "character-turn-char-decision",
+          "title": "Flows for the spine",
+          "claimIds": [
+            "c1"
+          ],
+          "body": "Build the deterministic spine with agent flows, and add agents only where judgment is needed. Both now live in one studio: a flow starts from a trigger, runs actions, and can run prompts, call agents and pause for human review.\n\nFictional workplace scene; the recommendation is a proposal grounded in Microsoft Learn evidence.",
+          "speakerNotes": "Original character story; speaker rae. Evidence: Microsoft Learn overview and agent flows overview, November 2026. Interpretation: treat flows as the deterministic spine an agent can call. Fictional workplace scene; the recommendation is a proposal grounded in Microsoft Learn evidence.",
+          "visual": {
+            "kind": "mermaid",
+            "source": "flowchart LR\n  trig[\"TRIGGER<br/>instant / schedule / event\"]\n  act[\"ACTIONS\"]\n  ag[\"CALL AGENT\"]\n  hr[\"HUMAN<br/>REVIEW\"]\n  trig --> act --> ag --> hr",
+            "caption": "An agent flow: one trigger, at least one action, optional agent calls and human review."
+          }
+        },
+        {
+          "assetIds": [],
+          "sectionId": "character-turn-char-orchestrate",
+          "title": "Who routes the request",
+          "claimIds": [
+            "c2"
+          ],
+          "body": "Generative orchestration does the routing. For each request or event it picks the tools, knowledge, topics and other agents to use. If an environment needs predictable trigger phrases, an admin can hold it to classic orchestration.\n\nFictional workplace scene; orchestration behavior and the admin control are source-bound.",
+          "speakerNotes": "Original character story; speaker quinn. Evidence: orchestration article updated November 2026. Interpretation: descriptions of tools and agents become routing metadata, so write them carefully. Fictional workplace scene; orchestration behavior and the admin control are source-bound.",
+          "visual": {
+            "kind": "mermaid",
+            "source": "flowchart LR\n  req[\"REQUEST<br/>or EVENT\"] --> orch{\"GENERATIVE<br/>ORCHESTRATOR\"}\n  orch --> t[\"TOOLS\"]\n  orch --> k[\"KNOWLEDGE\"]\n  orch --> tp[\"TOPICS\"]\n  orch --> oa[\"OTHER AGENTS\"]",
+            "caption": "The orchestrator chooses tools, knowledge, topics or other agents."
+          }
+        },
+        {
+          "assetIds": [],
+          "sectionId": "character-turn-char-agents",
+          "title": "One agent is not enough",
+          "claimIds": [
+            "c3"
+          ],
+          "body": "So when do we split the work? Agents can hand off to each other. Child agents stay lightweight inside the main agent; connected agents live outside it. Multi-agent orchestration is a design choice, not the default.\n\nFictional workplace scene; handoff and child-agent behavior come from Microsoft Learn.",
+          "speakerNotes": "Original character story; speaker rae. Evidence: Add other agents overview, updated November 18 2026. Interpretation: default to child agents for single intents; connect separate agents when ownership or lifecycle differs. Fictional workplace scene; handoff and child-agent behavior come from Microsoft Learn.",
+          "visual": {
+            "kind": "mermaid",
+            "source": "flowchart TB\n  main[\"MAIN AGENT\"]\n  main --> c1[\"CHILD AGENT<br/>single intent\"]\n  main --> c2[\"CHILD AGENT<br/>single task\"]\n  main --> ext[\"CONNECTED AGENT<br/>separate lifecycle\"]",
+            "caption": "Child agents stay inside the main agent; connected agents are separate."
+          }
+        },
+        {
+          "assetIds": [],
+          "sectionId": "character-turn-char-mcp",
+          "title": "Tools that stay current",
+          "claimIds": [
+            "c4"
+          ],
+          "body": "Connect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. The catch is trust: external servers are the maker's responsibility.\n\nFictional workplace scene; MCP behavior and the trust boundary are source-bound.",
+          "speakerNotes": "Original character story; speaker quinn. Evidence: MCP article updated November 20 2026. Interpretation: an MCP server is a supply chain; review it like one. Fictional workplace scene; MCP behavior and the trust boundary are source-bound.",
+          "visual": {
+            "kind": "mermaid",
+            "source": "flowchart LR\n  srv[\"MCP SERVER<br/>tools + resources\"] --> cs[\"COPILOT STUDIO<br/>auto-synced\"] --> agent[\"AGENT\"]\n  trust[\"TRUST REVIEW\"] -.-> srv",
+            "caption": "Published MCP tools sync into the agent; trust is the maker's responsibility."
+          }
+        },
+        {
+          "assetIds": [],
+          "sectionId": "character-turn-char-trust",
+          "title": "Name the trust boundary",
+          "claimIds": [
+            "c4"
+          ],
+          "body": "The open question is ownership. Before a server joins the agent's tools, someone has to vouch for it, because the tool list will change whenever that server does.\n\nFictional workplace scene; the ownership question is an interpretation, not an audit finding.",
+          "speakerNotes": "Original character story; speaker narrator. Evidence: MCP article updated November 20 2026. Interpretation: an MCP server is a supply chain; review it like one. Fictional workplace scene; the ownership question is an interpretation, not an audit finding.",
+          "visual": {
+            "kind": "mermaid",
+            "source": "flowchart LR\n  srv[\"MCP SERVER<br/>tools + resources\"] --> cs[\"COPILOT STUDIO<br/>auto-synced\"] --> agent[\"AGENT\"]\n  trust[\"TRUST REVIEW\"] -.-> srv",
+            "caption": "Published MCP tools sync into the agent; trust is the maker's responsibility."
+          }
+        },
+        {
+          "assetIds": [],
+          "sectionId": "character-turn-char-raybot",
+          "title": "The pattern, built",
+          "claimIds": [
+            "c5"
+          ],
+          "body": "Raybot proves the pattern end to end: a Coral-runtime agent on Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in its tools and an audit of the new Workflows designer. Start there, then add agents only where they earn it.\n\nFictional workplace scene; build details come from the DarbotLM raybot README and runbook.",
+          "speakerNotes": "Original character story; speaker rae. Evidence: DarbotLM raybot README and runbook at d18c852. Interpretation: a working reference build for the workflow-plus-agents pattern, from a dev environment. Fictional workplace scene; build details come from the DarbotLM raybot README and runbook.",
+          "visual": {
+            "kind": "mermaid",
+            "source": "flowchart LR\n  pw[\"PLAYWRIGHT MCP\"] --> build[\"RAYBOT<br/>Coral runtime\"]\n  model[\"CLAUDE SONNET 4.6\"] --> build\n  build --> wf[\"AGENT WORKFLOWS\"]\n  build --> audit[\"WORKFLOWS DESIGNER<br/>AUDIT\"]",
+            "caption": "Raybot combines a Claude model, MCP-driven build and agent workflows."
+          }
+        }
+      ],
+      "voice": {
+        "style": "clear, practical maker briefing",
+        "profileId": "af_jessica",
+        "pronunciations": {
+          "MCP": "M C P",
+          "Raybot": "Ray bot",
+          "Claude Sonnet 4.6": "Claude Sonnet four point six"
+        },
+        "narration": "Build the deterministic spine with agent flows, and add agents only where judgment is needed. Both now live in one studio: a flow starts from a trigger, runs actions, and can run prompts, call agents and pause for human review.\n\nGenerative orchestration does the routing. For each request or event it picks the tools, knowledge, topics and other agents to use. If an environment needs predictable trigger phrases, an admin can hold it to classic orchestration.\n\nSo when do we split the work? Agents can hand off to each other. Child agents stay lightweight inside the main agent; connected agents live outside it. Multi-agent orchestration is a design choice, not the default.\n\nConnect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. The catch is trust: external servers are the maker's responsibility.\n\nThe open question is ownership. Before a server joins the agent's tools, someone has to vouch for it, because the tool list will change whenever that server does.\n\nRaybot proves the pattern end to end: a Coral-runtime agent on Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in its tools and an audit of the new Workflows designer. Start there, then add agents only where they earn it.",
+        "externalTransfer": false
+      },
+      "distribution": "external"
+    },
+    "hybrid": {
+      "schemaVersion": "1.0.0",
+      "contentId": "copilot-studio-agent-workflows-hybrid",
+      "domainDigest": "6e022cfd2d652b58006b886cdd9835f8c4d49aff6b7c2b9c5966f2264fbfba2b",
+      "title": "Copilot Studio agent workflows: flows, agents and MCP — Hybrid",
+      "audience": "Makers and solution architects",
+      "decision": "Build with agent flows for the deterministic spine and add agents only where judgment is needed.",
+      "language": "en",
+      "summary": "Agent flows should carry the predictable steps while generative orchestration routes the judgment calls; add child agents, connected agents and MCP tools only where they earn their place.",
+      "claims": [
+        {
+          "claimId": "c1",
+          "text": "Copilot Studio puts agents and workflows in one studio; agent flows start from a trigger, run actions, and can run prompts, call agents and include human review.",
+          "evidenceIds": [
+            "ev-01",
+            "ev-02",
+            "ev-03",
+            "ev-04"
+          ]
+        },
+        {
+          "claimId": "c2",
+          "text": "Generative orchestration chooses tools, knowledge, topics and other agents for a request or event trigger, and admins can restrict an environment to classic orchestration.",
+          "evidenceIds": [
+            "ev-05",
+            "ev-06"
+          ]
+        },
+        {
+          "claimId": "c3",
+          "text": "Agents can hand off to each other; child agents are lightweight agents inside the main agent, and multi-agent orchestration is a design choice, not a default.",
+          "evidenceIds": [
+            "ev-07",
+            "ev-08",
+            "ev-09"
+          ]
+        },
+        {
+          "claimId": "c4",
+          "text": "MCP servers publish tools and resources that Copilot Studio picks up and keeps current, and the maker is responsible for trusting external servers.",
+          "evidenceIds": [
+            "ev-10",
+            "ev-11",
+            "ev-12"
+          ]
+        },
+        {
+          "claimId": "c5",
+          "text": "The Raybot build shows the pattern end to end: a Coral-runtime agent on Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in its tools and an audit of the new Workflows designer.",
+          "evidenceIds": [
+            "ev-13",
+            "ev-14",
+            "ev-15",
+            "ev-16"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-01",
+          "sourceTitle": "Overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-02",
+          "sourceTitle": "Overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-03",
+          "sourceTitle": "Agent flows overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-04",
+          "sourceTitle": "Agent flows overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-05",
+          "sourceTitle": "Orchestrate agent behavior with generative AI - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-06",
+          "sourceTitle": "Orchestrate agent behavior with generative AI - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-07",
+          "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-08",
+          "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-09",
+          "sourceTitle": "Add other agents overview - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-10",
+          "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-11",
+          "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-12",
+          "sourceTitle": "Extend your agent with Model Context Protocol - Microsoft Copilot Studio",
+          "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-13",
+          "sourceTitle": "Raybot README.md (Copilot Studio Coral build runbook)",
+          "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/README.md",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-14",
+          "sourceTitle": "Raybot README.md (Copilot Studio Coral build runbook)",
+          "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/README.md",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-15",
+          "sourceTitle": "Raybot RUNBOOK.md (Copilot Studio Coral build runbook)",
+          "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/RUNBOOK.md",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        },
+        {
+          "evidenceId": "ev-16",
+          "sourceTitle": "Raybot RUNBOOK.md (Copilot Studio Coral build runbook)",
+          "canonicalUrl": "https://github.com/DarbotLM/raybot/blob/d18c8523816c8205b409104a88ba1eb53504a6bf/RUNBOOK.md",
+          "retrievedAt": "2026-11-20T12:36:25.624Z"
+        }
+      ],
+      "assets": [],
+      "sections": [
+        {
+          "assetIds": [],
+          "sectionId": "hybrid-turn-hyb-maker",
+          "title": "Maker lens",
+          "claimIds": [
+            "c1"
+          ],
+          "body": "Maker view: use agent flows for the deterministic spine. A flow starts from a trigger, runs actions, and can run prompts, call agents and include human review, all in the same studio as the agent.\n\nFictional maker viewpoint; the build recommendation is a proposal.",
+          "speakerNotes": "Hybrid evidence card with original character framing; speaker rae. Evidence: Microsoft Learn overview and agent flows overview, November 2026. Interpretation: treat flows as the deterministic spine an agent can call. Fictional maker viewpoint; the build recommendation is a proposal.",
+          "visual": {
+            "kind": "mermaid",
+            "source": "flowchart LR\n  trig[\"TRIGGER<br/>instant / schedule / event\"]\n  act[\"ACTIONS\"]\n  ag[\"CALL AGENT\"]\n  hr[\"HUMAN<br/>REVIEW\"]\n  trig --> act --> ag --> hr",
+            "caption": "An agent flow: one trigger, at least one action, optional agent calls and human review."
+          }
+        },
+        {
+          "assetIds": [],
+          "sectionId": "hybrid-turn-hyb-admin",
+          "title": "Admin lens",
+          "claimIds": [
+            "c2"
+          ],
+          "body": "Admin view: generative orchestration chooses tools, knowledge, topics and agents per request or event trigger. Where predictability matters more, the environment can be restricted to classic orchestration.\n\nFictional admin viewpoint; the environment control is source-bound.",
+          "speakerNotes": "Hybrid evidence card with original character framing; speaker quinn. Evidence: orchestration article updated November 2026. Interpretation: descriptions of tools and agents become routing metadata, so write them carefully. Fictional admin viewpoint; the environment control is source-bound.",
+          "visual": {
+            "kind": "mermaid",
+            "source": "flowchart LR\n  req[\"REQUEST<br/>or EVENT\"] --> orch{\"GENERATIVE<br/>ORCHESTRATOR\"}\n  orch --> t[\"TOOLS\"]\n  orch --> k[\"KNOWLEDGE\"]\n  orch --> tp[\"TOPICS\"]\n  orch --> oa[\"OTHER AGENTS\"]",
+            "caption": "The orchestrator chooses tools, knowledge, topics or other agents."
+          }
+        },
+        {
+          "assetIds": [],
+          "sectionId": "hybrid-turn-hyb-architect",
+          "title": "Architect lens",
+          "claimIds": [
+            "c3"
+          ],
+          "body": "Architect view: child agents are lightweight agents inside the main agent, and agents can hand off to each other. Treat multi-agent orchestration as a design choice made when one agent is not enough.\n\nFictional architect viewpoint; agent composition details come from Microsoft Learn.",
+          "speakerNotes": "Hybrid evidence card with original character framing; speaker narrator. Evidence: Add other agents overview, updated November 18 2026. Interpretation: default to child agents for single intents; connect separate agents when ownership or lifecycle differs. Fictional architect viewpoint; agent composition details come from Microsoft Learn.",
+          "visual": {
+            "kind": "mermaid",
+            "source": "flowchart TB\n  main[\"MAIN AGENT\"]\n  main --> c1[\"CHILD AGENT<br/>single intent\"]\n  main --> c2[\"CHILD AGENT<br/>single task\"]\n  main --> ext[\"CONNECTED AGENT<br/>separate lifecycle\"]",
+            "caption": "Child agents stay inside the main agent; connected agents are separate."
+          }
+        },
+        {
+          "assetIds": [],
+          "sectionId": "hybrid-turn-hyb-security",
+          "title": "Security lens",
+          "claimIds": [
+            "c4"
+          ],
+          "body": "Security view: MCP servers publish tools and resources that Copilot Studio picks up and keeps current. That convenience moves risk to the maker, who must connect only servers they trust.\n\nFictional security viewpoint; the trust responsibility is stated in the MCP article.",
+          "speakerNotes": "Hybrid evidence card with original character framing; speaker rae. Evidence: MCP article updated November 20 2026. Interpretation: an MCP server is a supply chain; review it like one. Fictional security viewpoint; the trust responsibility is stated in the MCP article.",
+          "visual": {
+            "kind": "mermaid",
+            "source": "flowchart LR\n  srv[\"MCP SERVER<br/>tools + resources\"] --> cs[\"COPILOT STUDIO<br/>auto-synced\"] --> agent[\"AGENT\"]\n  trust[\"TRUST REVIEW\"] -.-> srv",
+            "caption": "Published MCP tools sync into the agent; trust is the maker's responsibility."
+          }
+        },
+        {
+          "assetIds": [],
+          "sectionId": "hybrid-turn-hyb-builder",
+          "title": "Builder lens",
+          "claimIds": [
+            "c5"
+          ],
+          "body": "Builder view: Raybot runs on the Coral runtime with Claude Sonnet 4.6, was built through Playwright MCP, carries agent workflows in its tools, and audits the new Workflows designer. Copy that path before scaling out.\n\nFictional builder viewpoint; build details come from the DarbotLM raybot README and runbook.",
+          "speakerNotes": "Hybrid evidence card with original character framing; speaker quinn. Evidence: DarbotLM raybot README and runbook at d18c852. Interpretation: a working reference build for the workflow-plus-agents pattern, from a dev environment. Fictional builder viewpoint; build details come from the DarbotLM raybot README and runbook.",
+          "visual": {
+            "kind": "mermaid",
+            "source": "flowchart LR\n  pw[\"PLAYWRIGHT MCP\"] --> build[\"RAYBOT<br/>Coral runtime\"]\n  model[\"CLAUDE SONNET 4.6\"] --> build\n  build --> wf[\"AGENT WORKFLOWS\"]\n  build --> audit[\"WORKFLOWS DESIGNER<br/>AUDIT\"]",
+            "caption": "Raybot combines a Claude model, MCP-driven build and agent workflows."
+          }
+        }
+      ],
+      "voice": {
+        "style": "clear, practical maker briefing",
+        "profileId": "af_jessica",
+        "pronunciations": {
+          "MCP": "M C P",
+          "Raybot": "Ray bot",
+          "Claude Sonnet 4.6": "Claude Sonnet four point six"
+        },
+        "narration": "Maker view: use agent flows for the deterministic spine. A flow starts from a trigger, runs actions, and can run prompts, call agents and include human review, all in the same studio as the agent.\n\nAdmin view: generative orchestration chooses tools, knowledge, topics and agents per request or event trigger. Where predictability matters more, the environment can be restricted to classic orchestration.\n\nArchitect view: child agents are lightweight agents inside the main agent, and agents can hand off to each other. Treat multi-agent orchestration as a design choice made when one agent is not enough.\n\nSecurity view: MCP servers publish tools and resources that Copilot Studio picks up and keeps current. That convenience moves risk to the maker, who must connect only servers they trust.\n\nBuilder view: Raybot runs on the Coral runtime with Claude Sonnet 4.6, was built through Playwright MCP, carries agent workflows in its tools, and audits the new Workflows designer. Copy that path before scaling out.",
+        "externalTransfer": false
+      },
+      "distribution": "external"
+    }
+  },
+  "assets": [],
+  "speech": {
+    "provider": "kokoro_onnx"
+  },
+  "warnings": [
+    "Authentic demo footage absent; all new scenes use clearly labeled illustrated framing."
+  ],
+  "storySource": {
+    "kind": "authored",
+    "fallback": false,
+    "fallbackAttempted": false
+  }
+}

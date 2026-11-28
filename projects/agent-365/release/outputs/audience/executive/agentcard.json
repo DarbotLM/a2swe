@@ -1,0 +1,429 @@
+{
+  "schemaVersion": "1.0.0",
+  "type": "AudiencePerspectiveAgentCard",
+  "audience": {
+    "schemaVersion": "1.0.0",
+    "profile": "executive",
+    "label": "Executive decision-makers",
+    "context": "general"
+  },
+  "provenance": {
+    "contentId": "agent-365",
+    "contentDigest": "ef15660263f51104ecf0a9abdf963411891c0c4bc391fee7c19480d07694b14d",
+    "domainDigest": "1ffba7ea24b83570f916e48f86838d9bbf1a712fcbc924ef98f9ff861919a54d",
+    "canonicalFacts": "canonical/content-ir.json",
+    "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
+  },
+  "discovery": {
+    "tool": "a2swe.project_cards",
+    "projectId": "agent-365",
+    "outputCardSchema": "a2swe:///schemas/project-output-card.v1.json"
+  },
+  "cards": [
+    {
+      "$schema": "a2swe:///schemas/project-output-card.v1.json",
+      "type": "ProjectOutputCard",
+      "version": "1.0",
+      "id": "a2swe:///projects/agent-365/release/outputs/audience/executive/present.html",
+      "projectId": "agent-365",
+      "front": {
+        "title": "Agent 365: pilot the control plane first — Present · Executive decision-makers",
+        "detail": "Executive decision-makers · facts ef15660263f5"
+      },
+      "back": {
+        "path": "projects/agent-365/release/outputs/audience/executive/present.html",
+        "format": "html",
+        "mediaType": "text/html",
+        "byteSize": 10582,
+        "modifiedAt": "2026-11-28T18:04:33.182Z"
+      },
+      "layout": {
+        "type": "adaptive-flipcard",
+        "faces": [
+          "front",
+          "back"
+        ]
+      },
+      "refresh": {
+        "method": "library.project",
+        "intervalMs": 15000
+      },
+      "actions": [
+        "open",
+        "download"
+      ]
+    },
+    {
+      "$schema": "a2swe:///schemas/project-output-card.v1.json",
+      "type": "ProjectOutputCard",
+      "version": "1.0",
+      "id": "a2swe:///projects/agent-365/release/outputs/audience/executive/wiki.html",
+      "projectId": "agent-365",
+      "front": {
+        "title": "Agent 365: pilot the control plane first — Human wiki · Executive decision-makers",
+        "detail": "Executive decision-makers · facts ef15660263f5"
+      },
+      "back": {
+        "path": "projects/agent-365/release/outputs/audience/executive/wiki.html",
+        "format": "html",
+        "mediaType": "text/html",
+        "byteSize": 9749,
+        "modifiedAt": "2026-11-28T18:04:33.182Z"
+      },
+      "layout": {
+        "type": "adaptive-flipcard",
+        "faces": [
+          "front",
+          "back"
+        ]
+      },
+      "refresh": {
+        "method": "library.project",
+        "intervalMs": 15000
+      },
+      "actions": [
+        "open",
+        "download"
+      ]
+    },
+    {
+      "$schema": "a2swe:///schemas/project-output-card.v1.json",
+      "type": "ProjectOutputCard",
+      "version": "1.0",
+      "id": "a2swe:///projects/agent-365/release/outputs/audience/executive/wiki.md",
+      "projectId": "agent-365",
+      "front": {
+        "title": "Agent 365: pilot the control plane first — Wiki source",
+        "detail": "Executive decision-makers · facts ef15660263f5"
+      },
+      "back": {
+        "path": "projects/agent-365/release/outputs/audience/executive/wiki.md",
+        "format": "markdown",
+        "mediaType": "text/markdown",
+        "byteSize": 6897,
+        "modifiedAt": "2026-11-28T18:04:33.182Z"
+      },
+      "layout": {
+        "type": "adaptive-flipcard",
+        "faces": [
+          "front",
+          "back"
+        ]
+      },
+      "refresh": {
+        "method": "library.project",
+        "intervalMs": 15000
+      },
+      "actions": [
+        "open",
+        "download"
+      ]
+    }
+  ],
+  "title": "Agent 365: pilot the control plane first",
+  "summary": "Run one accountable pilot with Agent 365 as its control plane, and verify ownership, access, action traces, licenses, and preview limits before scaling.",
+  "canonicalDecision": "Pilot one accountable agent before scaling governance.",
+  "perspective": {
+    "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+    "questions": [
+      "Which measurable business outcome justifies a decision now?",
+      "Who owns the outcome, risk acceptance and next investment gate?",
+      "What evidence would change the recommendation?"
+    ],
+    "implications": [
+      "Evaluate value, exposure and time to outcome against the cited facts.",
+      "Separate a reversible pilot decision from a wider investment commitment."
+    ]
+  },
+  "claims": [
+    {
+      "claimId": "c1",
+      "text": "Agent 365 is a centralized control plane for observing, governing, and securing AI agents.",
+      "evidenceIds": [
+        "ev-01",
+        "ev-02"
+      ]
+    },
+    {
+      "claimId": "c2",
+      "text": "Observation should pair agent inventory with audited traces for interactions, inference events, and tool usage.",
+      "evidenceIds": [
+        "ev-03",
+        "ev-04"
+      ]
+    },
+    {
+      "claimId": "c3",
+      "text": "Governance and security connect lifecycle controls, Entra permissions, Purview protection, and Defender detection.",
+      "evidenceIds": [
+        "ev-05",
+        "ev-06"
+      ]
+    },
+    {
+      "claimId": "c4",
+      "text": "SDK integration extends existing agents with enterprise capabilities without creating or hosting the agent.",
+      "evidenceIds": [
+        "ev-07",
+        "ev-08"
+      ]
+    },
+    {
+      "claimId": "c5",
+      "text": "A pilot must verify prerequisites, licenses, preview limits, and telemetry before scaling.",
+      "evidenceIds": [
+        "ev-09",
+        "ev-10",
+        "ev-11",
+        "ev-12"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "evidenceId": "ev-01",
+      "sourceTitle": "Microsoft Agent 365 - Service Descriptions",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
+      "retrievedAt": "2026-10-06T20:16:49.112Z"
+    },
+    {
+      "evidenceId": "ev-02",
+      "sourceTitle": "Microsoft Agent 365 overview",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-agent-365/overview",
+      "retrievedAt": "2026-10-06T20:16:48.334Z"
+    },
+    {
+      "evidenceId": "ev-03",
+      "sourceTitle": "Microsoft Agent 365 overview",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-agent-365/overview",
+      "retrievedAt": "2026-10-06T20:16:48.334Z"
+    },
+    {
+      "evidenceId": "ev-04",
+      "sourceTitle": "Microsoft Agent 365 SDK and CLI",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-agent-365/developer/",
+      "retrievedAt": "2026-10-06T20:16:48.694Z"
+    },
+    {
+      "evidenceId": "ev-05",
+      "sourceTitle": "Microsoft Agent 365 overview",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-agent-365/overview",
+      "retrievedAt": "2026-10-06T20:16:48.334Z"
+    },
+    {
+      "evidenceId": "ev-06",
+      "sourceTitle": "Microsoft Agent 365 overview",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-agent-365/overview",
+      "retrievedAt": "2026-10-06T20:16:48.334Z"
+    },
+    {
+      "evidenceId": "ev-07",
+      "sourceTitle": "Microsoft Agent 365 SDK and CLI",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-agent-365/developer/",
+      "retrievedAt": "2026-10-06T20:16:48.694Z"
+    },
+    {
+      "evidenceId": "ev-08",
+      "sourceTitle": "Microsoft Agent 365 SDK and CLI",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-agent-365/developer/",
+      "retrievedAt": "2026-10-06T20:16:48.694Z"
+    },
+    {
+      "evidenceId": "ev-09",
+      "sourceTitle": "Quickstart: Connect an Existing Agent to Agent 365",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-agent-365/developer/get-started",
+      "retrievedAt": "2026-10-06T20:16:49.394Z"
+    },
+    {
+      "evidenceId": "ev-10",
+      "sourceTitle": "Quickstart: Connect an Existing Agent to Agent 365",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-agent-365/developer/get-started",
+      "retrievedAt": "2026-10-06T20:16:49.394Z"
+    },
+    {
+      "evidenceId": "ev-11",
+      "sourceTitle": "Quickstart: Connect an Existing Agent to Agent 365",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/microsoft-agent-365/developer/get-started",
+      "retrievedAt": "2026-10-06T20:16:49.394Z"
+    },
+    {
+      "evidenceId": "ev-12",
+      "sourceTitle": "Microsoft Agent 365 - Service Descriptions",
+      "canonicalUrl": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
+      "retrievedAt": "2026-10-06T20:16:49.112Z"
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": "control-plane",
+      "title": "1. Name the control plane",
+      "body": "Agent 365 is the control plane for AI agents. Ask who owns each one, where it runs, what it can reach, who it affects, and what risk needs action.",
+      "claimIds": [
+        "c1",
+        "c5"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Evidence: service description calls Agent 365 a centralized control plane; overview states observe, govern, and secure. Interpretation: ownership and access questions make the pilot accountable.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  owner[\"OWNER\"]\n  agent[\"AGENT\"]\n  access[\"ACCESS\"]\n  trace[\"ACTION TRACE\"]\n  owner --> agent --> access --> trace",
+        "caption": "Frame the pilot with ownership, access, and traceability before scale."
+      },
+      "claims": [
+        {
+          "claimId": "c1",
+          "text": "Agent 365 is a centralized control plane for observing, governing, and securing AI agents.",
+          "evidenceIds": [
+            "ev-01",
+            "ev-02"
+          ]
+        },
+        {
+          "claimId": "c5",
+          "text": "A pilot must verify prerequisites, licenses, preview limits, and telemetry before scaling.",
+          "evidenceIds": [
+            "ev-09",
+            "ev-10",
+            "ev-11",
+            "ev-12"
+          ]
+        }
+      ],
+      "perspective": {
+        "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+        "questions": [
+          "1. Name the control plane: Which measurable business outcome justifies a decision now?",
+          "1. Name the control plane: Who owns the outcome, risk acceptance and next investment gate?",
+          "1. Name the control plane: What evidence would change the recommendation?"
+        ],
+        "implications": [
+          "Evaluate value, exposure and time to outcome against the cited facts.",
+          "Separate a reversible pilot decision from a wider investment commitment."
+        ]
+      }
+    },
+    {
+      "sectionId": "observe-traces",
+      "title": "2. Observe traced work",
+      "body": "Observe with a registry, activity, and health first. Add telemetry so each request, model step, tool call, and error has a trace for operators, not guesswork.",
+      "claimIds": [
+        "c2"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Evidence: overview describes real-time visibility into the agentic environment; SDK guidance describes audited, traceable interactions, inference events, and tool usage.",
+      "visual": {
+        "kind": "excalidraw",
+        "caption": "Inventory plus telemetry turns agent activity into traceable evidence.",
+        "source": "[{\"type\":\"rectangle\",\"id\":\"registry\",\"x\":90,\"y\":70,\"width\":900,\"height\":105,\"strokeColor\":\"#3B82F6\",\"backgroundColor\":\"#0B1B3A\",\"fillStyle\":\"solid\",\"roughness\":0,\"strokeWidth\":4,\"label\":{\"text\":\"REGISTRY\\nALL AGENTS\",\"fontSize\":34,\"strokeColor\":\"#FFFFFF\"}},{\"type\":\"rectangle\",\"id\":\"telemetry\",\"x\":90,\"y\":250,\"width\":900,\"height\":105,\"strokeColor\":\"#60A5FA\",\"backgroundColor\":\"#102A55\",\"fillStyle\":\"solid\",\"roughness\":0,\"strokeWidth\":4,\"label\":{\"text\":\"TELEMETRY\\nTRACES\",\"fontSize\":34,\"strokeColor\":\"#FFFFFF\"}},{\"type\":\"rectangle\",\"id\":\"evidence\",\"x\":90,\"y\":430,\"width\":900,\"height\":105,\"strokeColor\":\"#93C5FD\",\"backgroundColor\":\"#143866\",\"fillStyle\":\"solid\",\"roughness\":0,\"strokeWidth\":4,\"label\":{\"text\":\"TOOL CALLS\\nEVIDENCE\",\"fontSize\":34,\"strokeColor\":\"#FFFFFF\"}},{\"type\":\"arrow\",\"x\":540,\"y\":175,\"width\":0,\"height\":75,\"start\":{\"id\":\"registry\"},\"end\":{\"id\":\"telemetry\"},\"strokeColor\":\"#3B82F6\",\"strokeWidth\":5,\"roughness\":0},{\"type\":\"arrow\",\"x\":540,\"y\":355,\"width\":0,\"height\":75,\"start\":{\"id\":\"telemetry\"},\"end\":{\"id\":\"evidence\"},\"strokeColor\":\"#60A5FA\",\"strokeWidth\":5,\"roughness\":0}]"
+      },
+      "claims": [
+        {
+          "claimId": "c2",
+          "text": "Observation should pair agent inventory with audited traces for interactions, inference events, and tool usage.",
+          "evidenceIds": [
+            "ev-03",
+            "ev-04"
+          ]
+        }
+      ],
+      "perspective": {
+        "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+        "questions": [
+          "2. Observe traced work: Which measurable business outcome justifies a decision now?",
+          "2. Observe traced work: Who owns the outcome, risk acceptance and next investment gate?",
+          "2. Observe traced work: What evidence would change the recommendation?"
+        ],
+        "implications": [
+          "Evaluate value, exposure and time to outcome against the cited facts.",
+          "Separate a reversible pilot decision from a wider investment commitment."
+        ]
+      }
+    },
+    {
+      "sectionId": "govern-secure",
+      "title": "3. Govern and secure access",
+      "body": "Govern and secure access as one path. Pair lifecycle review, Entra controls, Purview data checks, and Defender signals for every agent before wider rollout.",
+      "claimIds": [
+        "c3"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Evidence: overview connects registry, Microsoft 365 admin center, Entra, and Purview with lifecycle and permissions; the secure section identifies Defender threat detection.",
+      "visual": {
+        "kind": "marp",
+        "caption": "Use the Microsoft control stack as one governed access path.",
+        "source": "# GOVERN + SECURE\n\n| ENTRA | PURVIEW | DEFENDER |\n|---|---|---|\n| ACCESS | DATA | THREATS |\n\n## REVIEW BEFORE ROLLOUT"
+      },
+      "claims": [
+        {
+          "claimId": "c3",
+          "text": "Governance and security connect lifecycle controls, Entra permissions, Purview protection, and Defender detection.",
+          "evidenceIds": [
+            "ev-05",
+            "ev-06"
+          ]
+        }
+      ],
+      "perspective": {
+        "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+        "questions": [
+          "3. Govern and secure access: Which measurable business outcome justifies a decision now?",
+          "3. Govern and secure access: Who owns the outcome, risk acceptance and next investment gate?",
+          "3. Govern and secure access: What evidence would change the recommendation?"
+        ],
+        "implications": [
+          "Evaluate value, exposure and time to outcome against the cited facts.",
+          "Separate a reversible pilot decision from a wider investment commitment."
+        ]
+      }
+    },
+    {
+      "sectionId": "accountable-pilot",
+      "title": "4. Pilot before expansion",
+      "body": "Keep the current agent and add only needed SDK pieces. Pilot one owned use case, verify licenses and preview limits, then scale only from evidence and review.",
+      "claimIds": [
+        "c4",
+        "c5"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Evidence: the SDK extends existing agents without creating or hosting them. The quickstart and service description make validation, assigned licenses, preview status, and plan availability explicit checks.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart TB\n  pilot[\"ONE PILOT\"]\n  checks[\"VERIFY LIMITS\"]\n  evidence[\"TRACE EVIDENCE\"]\n  scale[\"SCALE LATER\"]\n  pilot --> checks --> evidence --> scale",
+        "caption": "Start small, prove the controls, and expand only from evidence."
+      },
+      "claims": [
+        {
+          "claimId": "c4",
+          "text": "SDK integration extends existing agents with enterprise capabilities without creating or hosting the agent.",
+          "evidenceIds": [
+            "ev-07",
+            "ev-08"
+          ]
+        },
+        {
+          "claimId": "c5",
+          "text": "A pilot must verify prerequisites, licenses, preview limits, and telemetry before scaling.",
+          "evidenceIds": [
+            "ev-09",
+            "ev-10",
+            "ev-11",
+            "ev-12"
+          ]
+        }
+      ],
+      "perspective": {
+        "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+        "questions": [
+          "4. Pilot before expansion: Which measurable business outcome justifies a decision now?",
+          "4. Pilot before expansion: Who owns the outcome, risk acceptance and next investment gate?",
+          "4. Pilot before expansion: What evidence would change the recommendation?"
+        ],
+        "implications": [
+          "Evaluate value, exposure and time to outcome against the cited facts.",
+          "Separate a reversible pilot decision from a wider investment commitment."
+        ]
+      }
+    }
+  ],
+  "handoff": "generation-handoff.json"
+}
