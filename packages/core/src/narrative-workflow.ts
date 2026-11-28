@@ -274,6 +274,7 @@ export async function produceNarrativeVariants(root: string, options: Options = 
     const code = await Promise.all(
       [
         'avatar-production.ts',
+        'avatar-staging.ts',
         'avatar-claims-art.ts',
         'narrative-performance.ts',
         'bob-narrative.ts',
