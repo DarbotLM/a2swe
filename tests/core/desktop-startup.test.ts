@@ -6,6 +6,23 @@ import path from 'node:path';
 import test from 'node:test';
 import { DesktopBridge, inferGenerationName } from '../../library/integrations/copilot/desktop.ts';
 import { acceptsAgentEvent, selectedProjectAgent } from '../../apps/desktop/src/agent-scope.ts';
+import { githubRepositoryProvenance } from '../../library/integrations/copilot/helpers.ts';
+
+test('GitHub intake preserves fork evidence and distinguishes unavailable metadata from originals', async () => {
+  const source = JSON.stringify({ full_name: 'example/fork', fork: true, parent: { full_name: 'upstream/tool', license: { spdx_id: 'MIT' } }, license: { spdx_id: 'MIT' } });
+  const result = await githubRepositoryProvenance('https://github.com/example/fork', async (url) => {
+    assert.equal(url, 'https://api.github.com/repos/example/fork');
+    return { text: source, digest: 'snapshot-digest', mediaType: 'application/json' };
+  });
+  assert.equal(result?.status, 'verified');
+  assert.equal(result?.parent, 'upstream/tool');
+  assert.equal(result?.source?.text, source);
+  const missing = await githubRepositoryProvenance('https://github.com/example/fork', async () => { throw new Error('fetch_failed: 403'); });
+  assert.equal(missing?.status, 'unavailable');
+  assert.equal(missing?.fork, undefined);
+  assert.equal(await githubRepositoryProvenance('https://github.com/example'), undefined);
+  assert.equal(await githubRepositoryProvenance('https://github.com/example/fork/issues'), undefined);
+});
 
 test('inferred project names preserve sentence and word boundaries', () => {
   assert.equal(inferGenerationName('Create a Darbotlabs overview and repository inventory briefing. Darbotlabs is the GitHub hub.'),
