@@ -4,8 +4,18 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { DesktopBridge } from '../../library/integrations/copilot/desktop.ts';
+import { DesktopBridge, inferGenerationName } from '../../library/integrations/copilot/desktop.ts';
 import { acceptsAgentEvent, selectedProjectAgent } from '../../apps/desktop/src/agent-scope.ts';
+
+test('inferred project names preserve sentence and word boundaries', () => {
+  assert.equal(inferGenerationName('Create a Darbotlabs overview and repository inventory briefing. Darbotlabs is the GitHub hub.'),
+    'Darbotlabs overview and repository inventory briefing');
+  assert.equal(inferGenerationName('Build a Node.js 26 overview.\nInclude deployment.'), 'Node.js 26 overview');
+  const name = inferGenerationName(`Create ${'repository '.repeat(20)}`);
+  assert.ok(name.length <= 120);
+  assert.ok(name.endsWith('repository'));
+  assert.equal(inferGenerationName('Create ' + 'x'.repeat(121)), 'Project briefing');
+});
 
 function session(id: string, send: () => Promise<string> = async () => 'message') {
   let listener: (event: unknown) => void = () => undefined;

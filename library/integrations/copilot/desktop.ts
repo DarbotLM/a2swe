@@ -161,6 +161,22 @@ function slug(value: string): string {
   return normalized || 'project';
 }
 
+export function inferGenerationName(brief: string): string {
+  const firstLine = brief.trim().split(/\r?\n/)[0]
+    .replace(/^(?:create|generate|make|build|produce|explain)\s+(?:an?\s+|the\s+)?/i, '').trim();
+  const sentence = [...new Intl.Segmenter('en', { granularity: 'sentence' }).segment(firstLine)][0]?.segment.trim() ?? '';
+  const title = sentence.replace(/[.!?]+$/, '');
+  if (title.length <= 120) return title || 'Project briefing';
+  const words = title.split(/\s+/);
+  let name = '';
+  for (const word of words) {
+    const next = name ? `${name} ${word}` : word;
+    if (next.length > 120) break;
+    name = next;
+  }
+  return name.replace(/[,;:]$/, '') || 'Project briefing';
+}
+
 export class DesktopBridge {
   private readonly workspace: string;
   private readonly runtime: ReturnType<typeof resolveRuntime>;
@@ -1002,14 +1018,14 @@ export class DesktopBridge {
     const voice = resolveAgentVoice({ agentName: params.agentName === undefined ? undefined : stringParam(params, 'agentName')!.trim(),
       profileId: params.voiceProfile === undefined ? undefined : stringParam(params, 'voiceProfile')!, agentCard }, registry);
     const namedAgent = params.agentName !== undefined || agentCard !== undefined;
-    const inferredName = brief.split(/\r?\n/)[0].replace(/^(?:create|generate|make|build|produce|explain)\s+(?:an?\s+|the\s+)?/i, '').trim().slice(0, 120);
+    const inferredName = inferGenerationName(brief);
     const inferredAudience = resolveAudienceSettings({ brief });
     // Keep the historical default spelling in GenerationRequest identities; the overlay carries the richer label.
     const defaultAudience = inferredAudience.profile === 'executive' && inferredAudience.label === 'C-suite and executive decision-makers'
       ? 'Executive decision-makers' : inferredAudience.label;
     const options = {
       schemaVersion: '1.0.0',
-      name: params.name === undefined ? inferredName || brief.slice(0, 120) : stringParam(params, 'name')!.trim(),
+      name: params.name === undefined ? inferredName : stringParam(params, 'name')!.trim(),
       kind: params.kind === undefined ? 'topic' : params.kind,
       brief,
       audience: params.audience === undefined ? defaultAudience : stringParam(params, 'audience')!.trim(),
