@@ -8,6 +8,7 @@ import test from 'node:test';
 import sharp from 'sharp';
 import { digest, sha256, windowStart } from '../../packages/core/src/canonical.ts';
 import { renderFiles } from '../../packages/core/src/adapters.ts';
+import { renderRasterOverview } from '../../packages/core/src/raster-canvas.ts';
 import { createAsset, writeAssetBundle } from '../../packages/core/src/assets.ts';
 import { createReleasePlan, verifyRelease, writeRelease } from '../../packages/core/src/release.ts';
 import { verifyEncodedMp4 } from '../../packages/core/src/media-remotion.ts';
@@ -410,7 +411,7 @@ test('opted-in narrative documents contain portable movie relationships, editabl
   }finally{rmSync(temporary,{recursive:true,force:true});}
 });
 
-test('standalone PNG and JPEG adapters render deterministic 1080p raster releases', () => {
+test('standalone PNG and JPEG adapters render deterministic 1080p raster releases', async () => {
   const item = content();
   const spec = { ...renderSpec(digest(item)), formats: ['png', 'jpeg'] };
   const files = renderFiles(item, spec);
@@ -429,6 +430,11 @@ test('standalone PNG and JPEG adapters render deterministic 1080p raster release
   const changedFiles = renderFiles(changed, changedSpec);
   assert.notEqual(sha256(changedFiles.find((file) => file.format === 'png')!.bytes), sha256(png.bytes));
   assert.notEqual(sha256(changedFiles.find((file) => file.format === 'jpeg')!.bytes), sha256(jpeg.bytes));
+  const decorated = renderRasterOverview(validate('ContentIR', changed), validate('RenderSpec', spec), new Map(), 'png');
+  const footer = (bytes: Buffer) => sharp(bytes).extract({ left: 70, top: 1010, width: 1700, height: 40 }).raw().toBuffer();
+  assert.deepEqual(await footer(decorated), await footer(png.bytes), 'presentation content must not change canonical footer identity');
+  const pixel = (left: number) => sharp(png.bytes).extract({ left, top: 400, width: 1, height: 1 }).raw().toBuffer();
+  assert.deepEqual(await pixel(74), await pixel(90), 'decision callout has no decorative accent rail');
 });
 
 test('PPTX uses explicit readable run colors and bounded slide layout on dark themes', () => {

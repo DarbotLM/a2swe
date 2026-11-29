@@ -141,8 +141,6 @@ export function renderRasterOverview(content: ContentIR, spec: RenderSpec, asset
   ctx.fillStyle = t.callout;
   roundRect(ctx, 70, 352, 1780, 74, radius / 2);
   ctx.fill();
-  ctx.fillStyle = t.calloutLine;
-  ctx.fillRect(70, 352, 8, 74);
   ctx.fillStyle = t.text;
   excerpted = block(ctx, `DECISION  ${content.decision}`, 104, 361, 1720, 24, 2, 30, label) || excerpted;
 
@@ -199,7 +197,7 @@ export function renderRasterOverview(content: ContentIR, spec: RenderSpec, asset
   ctx.fillText(excerpted ? 'EXCERPTS ONLY  /  See source ContentIR for complete text and assets'
     : 'OVERVIEW  /  See source ContentIR for full content and citations', 70, 993);
   setFont(ctx, 16, body);
-  ctx.fillText(`CONTENT ${digest(content).slice(0, 16)}  /  RENDER ${digest(spec).slice(0, 16)}  /  ${spec.renderId}`,
+  ctx.fillText(`CONTENT ${spec.contentDigest.slice(0, 16)}  /  RENDER ${digest(spec).slice(0, 16)}  /  ${spec.renderId}`,
     70, 1030);
   return format === 'png' ? canvas.toBuffer('image/png') : canvas.toBuffer('image/jpeg');
 }
