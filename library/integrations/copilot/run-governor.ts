@@ -86,11 +86,24 @@ const iso = (ms: number) => new Date(ms).toISOString();
 const ms = (instant: string | undefined) => (instant ? Date.parse(instant) : Number.NaN);
 
 export function createRunBudget(profile: EffectiveGenerationProfile, options: { now: number; pid: number; bridgeInstanceId: string; sessionId?: string }): RunBudget {
+  const workload = profile.productionWorkload;
+  const reserved = new Set<ModuleId>(['qc', 'review', 'release-verify', 'finalize']);
+  const available = 1 - MODULE_TABLE.filter((entry) => reserved.has(entry.id)).reduce((sum, entry) => sum + entry.share, 0);
+  const baseline = MODULE_TABLE.find((entry) => entry.id === 'production')!.share;
+  // A workload heuristic, not a throughput guarantee. Keep review/verification reserves and the hard deadline unchanged.
+  const factor = workload ? Math.max(0.25, workload.durationSeconds / 180 * workload.variants * workload.fps / 30) : 1;
+  const productionShare = workload?.seconds !== undefined ? workload.seconds * 1000 / profile.timeoutMs
+    : available * (baseline * factor) / (available - baseline + baseline * factor);
+  if (productionShare >= available) throw new Error('production_budget_exceeds_available_time: preserve QC and review reserves; adjust the project budget or timeout');
+  const otherScale = (available - productionShare) / (available - baseline);
   return {
     schemaVersion: '1.0.0', timeout: profile.timeout, timeoutMs: profile.timeoutMs, startedAt: iso(options.now), deadlineAt: iso(options.now + profile.timeoutMs),
     heartbeatAt: iso(options.now), pid: options.pid, bridgeInstanceId: options.bridgeInstanceId, ...(options.sessionId ? { sessionId: options.sessionId } : {}),
     quality: profile.quality, precision: profile.precision, precisionPreset: profile.precisionPreset, minReviewRounds: profile.minReviewRounds,
-    modules: MODULE_TABLE.map((entry) => ({ id: entry.id, label: entry.label, share: entry.share, budgetMs: Math.floor(profile.timeoutMs * entry.share), usedMs: 0, status: 'pending' })),
+    modules: MODULE_TABLE.map((entry) => {
+      const share = reserved.has(entry.id) ? entry.share : entry.id === 'production' ? productionShare : entry.share * otherScale;
+      return { id: entry.id, label: entry.label, share, budgetMs: Math.floor(profile.timeoutMs * share), usedMs: 0, status: 'pending' };
+    }),
     units: [],
     points: { intervalMs: POINT_INTERVAL_MS, budget: profile.pointsBudget, warningAt: profile.pointsWarningAt, warned: false, exhausted: false },
     bonus: { review: 0, quality: 0, grade: 0, total: 0, pendingQuality: 0 },

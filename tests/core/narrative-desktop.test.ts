@@ -17,6 +17,7 @@ import { ProjectLibraryService } from "../../library/integrations/copilot/projec
 import { DesktopBridge } from "../../library/integrations/copilot/desktop.ts";
 import { discoverVoiceProfiles } from "../../library/integrations/copilot/helpers.ts";
 import { resolveGenerationProfile } from "../../packages/core/src/generation-profile.ts";
+import { createRunBudget } from "../../library/integrations/copilot/run-governor.ts";
 import { validate } from "../../packages/core/src/contracts.ts";
 import {
   ORIGINAL_CHARACTER_CAST,
@@ -29,6 +30,28 @@ import {
   ORIGINAL_NARRATIVE_PACK,
   newProjectNarrativeRequest,
 } from "../../apps/desktop/src/narrative-request.ts";
+
+test("production budgets scale workloads while preserving review reserves and deadline", () => {
+  const options = { now: 0, pid: 1, bridgeInstanceId: "budget-fixture" };
+  const normal = createRunBudget(resolveGenerationProfile({}), options);
+  const triple = createRunBudget(resolveGenerationProfile({ narrativeVariants: { enabled: true } }), options);
+  const quick = createRunBudget(resolveGenerationProfile({ quality: "quick" }), options);
+  const longer = createRunBudget(resolveGenerationProfile({}, { productionBudget: { durationSeconds: 360 } }), options);
+  const production = (budget: typeof normal) => budget.modules.find((entry) => entry.id === "production")!.budgetMs;
+  assert.ok(production(triple) > production(normal));
+  assert.ok(production(longer) > production(normal));
+  assert.ok(production(quick) < production(normal));
+  for (const budget of [normal, triple, quick, longer]) {
+    assert.ok(budget.modules.reduce((sum, entry) => sum + entry.budgetMs, 0) <= budget.timeoutMs);
+    assert.equal(budget.deadlineAt, normal.deadlineAt);
+    assert.equal(budget.minReviewRounds, normal.minReviewRounds);
+    for (const id of ["qc", "review", "release-verify", "finalize"]) {
+      assert.equal(budget.modules.find((entry) => entry.id === id)!.budgetMs, normal.modules.find((entry) => entry.id === id)!.budgetMs);
+    }
+  }
+  assert.equal(production(createRunBudget(resolveGenerationProfile({}, { productionBudget: { seconds: 1200 } }), options)), 1200000);
+  assert.throws(() => createRunBudget(resolveGenerationProfile({}, { productionBudget: { seconds: 3500 } }), options), /production_budget_exceeds/);
+});
 
 test("legacy missing and explicit OFF never schedule additional narrative production", async () => {
   let calls = 0;
