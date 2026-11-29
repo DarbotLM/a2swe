@@ -289,6 +289,7 @@ export async function produceNarrativeVariants(root: string, options: Options = 
         '../../../template/public/fonts/NotoSansSC.ttf',
         'azure-narrative-speech.ts',
         'adapters.ts',
+        'raster-canvas.ts',
         'media-remotion.ts'
       ].map((file) => sha256File(fileURLToPath(new URL(file, import.meta.url))))
     );
