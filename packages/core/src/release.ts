@@ -10,7 +10,7 @@ import { readRasterFile, verifyAssetBundle } from './assets.ts';
 import { renderEncodedMp4, renderVisualStills, verifyEncodedMp4, visualStem } from './media-remotion.ts';
 import { applyRenderProfile, projectGenerationProfile } from './generation-profile.ts';
 import { materializeAudienceViews } from './audience-perspective.ts';
-import { lintNarrationOpening } from './narration-style.ts';
+import { enforceSectionWordLimits, lintNarrationOpening } from './narration-style.ts';
 import type { NarrationStyleRequest } from './narration-style.ts';
 
 function styleDigest(spec: RenderSpec): string {
@@ -39,6 +39,8 @@ export async function bindCanonicalInputs(directory: string) {
   const read = async (name: string) => JSON.parse(await readFile(path.join(canonical, name), 'utf8'));
   const domain = validate('DomainPack', await read('domain-pack.json'));
   const content = await read('content-ir.json');
+  const profile = projectGenerationProfile(project);
+  enforceSectionWordLimits(content.sections, profile.sectionWordLimits);
   content.domainDigest = digest(domain);
   content.voice.narration = [content.summary, ...content.sections.map((section: { body: string }) => section.body)].join('\n\n');
   const requestFile = path.join(canonical, 'generation-request.json');
@@ -62,7 +64,7 @@ export async function bindCanonicalInputs(directory: string) {
   if (!theme) throw new Error('canonical_render_theme_missing');
   const words = String(content.voice.narration).split(/\s+/).filter(Boolean).length;
   // The quick-pass flag (GenerationRequest.quality or the project default) selects the lighter video profile; full specs are unchanged.
-  const quality = projectGenerationProfile(project).quality;
+  const quality = profile.quality;
   const renderSpec = validate('RenderSpec', applyRenderProfile(existingRender ? { ...existingRender, contentDigest, theme } : {
     schemaVersion: '1.0.0', renderId: `${domain.domainId}-r1`, contentDigest,
     formats: ['html', 'adaptiveDeck', 'pptx', 'docx', 'pdf', 'png', 'jpeg', 'remotion'], theme,

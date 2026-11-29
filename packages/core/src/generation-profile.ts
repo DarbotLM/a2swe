@@ -40,6 +40,7 @@ export interface ProjectGenerationDefaults {
   pointsBudget?: number;
   /** Narration pace target in words per minute for the tone grade. */
   narrationWpm?: { min: number; max: number };
+  sectionWordLimits?: Record<string, number>;
 }
 
 export interface GenerationProfileInput {
@@ -64,6 +65,7 @@ export interface EffectiveGenerationProfile {
   pointsBudget: number;
   pointsWarningAt: number;
   narrationWpm: { min: number; max: number };
+  sectionWordLimits?: Record<string, number>;
   sources: { timeout: ProfileSource; quality: ProfileSource; precision: ProfileSource; pointsBudget: ProfileSource };
 }
 
@@ -85,13 +87,21 @@ export function minimumReviewRounds(precision: number): number {
 export function validateGenerationDefaults(value: unknown): ProjectGenerationDefaults {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('invalid_generation_defaults');
   const input = value as Record<string, unknown>;
-  const allowed = new Set(['schemaVersion', 'timeout', 'quality', 'precisionPreset', 'precision', 'pointsBudget', 'narrationWpm']);
+  const allowed = new Set(['schemaVersion', 'timeout', 'quality', 'precisionPreset', 'precision', 'pointsBudget', 'narrationWpm', 'sectionWordLimits']);
   for (const key of Object.keys(input)) if (!allowed.has(key)) throw new Error(`invalid_generation_defaults: unknown ${key}`);
   if (input.timeout !== undefined && !isTimeout(input.timeout)) throw new Error('invalid_generation_defaults: timeout');
   if (input.quality !== undefined && !isQuality(input.quality)) throw new Error('invalid_generation_defaults: quality');
   if (input.precisionPreset !== undefined && !isPreset(input.precisionPreset)) throw new Error('invalid_generation_defaults: precisionPreset');
   if (input.precision !== undefined && !isPrecision(input.precision)) throw new Error('invalid_generation_defaults: precision');
   if (input.pointsBudget !== undefined && !isBudget(input.pointsBudget)) throw new Error('invalid_generation_defaults: pointsBudget');
+  if (input.sectionWordLimits !== undefined) {
+    const limits = input.sectionWordLimits;
+    if (!limits || typeof limits !== 'object' || Array.isArray(limits)
+      || Object.entries(limits).some(([id, limit]) => !/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(id)
+        || typeof limit !== 'number' || !Number.isInteger(limit) || limit < 1 || limit > 10000)) {
+      throw new Error('invalid_generation_defaults: sectionWordLimits');
+    }
+  }
   const wpm = input.narrationWpm as { min?: unknown; max?: unknown } | undefined;
   if (wpm !== undefined && !(typeof wpm === 'object' && typeof wpm.min === 'number' && typeof wpm.max === 'number' && wpm.min >= 60 && wpm.max <= 260 && wpm.min < wpm.max)) {
     throw new Error('invalid_generation_defaults: narrationWpm');
@@ -130,6 +140,7 @@ export function resolveGenerationProfile(request: GenerationProfileInput, defaul
     timeout, timeoutMs: RUN_TIMEOUT_OPTIONS[timeout], quality, precisionPreset: preset, precision,
     minReviewRounds: minimumReviewRounds(precision), pointsBudget, pointsWarningAt: Math.max(1, Math.ceil(pointsBudget * POINTS_WARNING_SHARE)),
     narrationWpm: defaults.narrationWpm ?? { min: 140, max: 170 },
+    ...(defaults.sectionWordLimits ? { sectionWordLimits: defaults.sectionWordLimits } : {}),
     sources: { timeout: timeoutSource, quality: qualitySource, precision: precisionSource, pointsBudget: pointsSource }
   };
 }

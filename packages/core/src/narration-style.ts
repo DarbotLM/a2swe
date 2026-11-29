@@ -11,6 +11,15 @@ export const narrationStyle: NarrationStyle = JSON.parse(readFileSync(new URL('.
 export type NarrationStyleRequest = { narrative?: { openingStyle?: NarrationStyle['defaultOpeningStyle'] } };
 export interface OpenerLint { warnings: string[]; errors: string[]; matched: string | null }
 
+export function enforceSectionWordLimits(sections: { sectionId: string; body: string }[], limits: Record<string, number> = {}): void {
+  for (const [id, limit] of Object.entries(limits)) {
+    const section = sections.find((item) => item.sectionId === id);
+    if (!section) throw new Error(`narration_section_missing: ${id}`);
+    const count = section.body.trim().split(/\s+/u).filter(Boolean).length;
+    if (count > limit) throw new Error(`narration_section_word_limit: ${id} has ${count} words; limit ${limit}. Summarize the spoken section and preserve the full roster in evidence or speaker notes.`);
+  }
+}
+
 function words(text: string) {
   return text.toLowerCase().normalize('NFKC').replace(/[’‘]/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim();
 }
