@@ -463,6 +463,8 @@ test('PPTX uses explicit readable run colors and bounded slide layout on dark th
   assert.doesNotMatch(slide2, /<a:rPr\b[^>]*\/>/);
   assert.match(slide2, /<a:normAutofit\/>/);
   assert.doesNotMatch(slide2, /vertOverflow=/);
+  assert.ok(slide2.includes(longTitle), 'visible heading preserves the complete authored title');
+  assert.doesNotMatch(slide2, /name="Accent rule"/);
   assert.ok((slide2.match(/<a:p>/g) ?? []).length <= 24, 'visible slide text should be bounded to prevent overlap');
   assert.match(slide2, /<a:rPr lang="en-US" sz="(1[4-9]|2[0-6])00"/);
   assert.match(slide2, new RegExp(longBody.slice(0, 60).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
