@@ -1,0 +1,199 @@
+{
+  "profileVersion": "1.0",
+  "brand": "A2SWE",
+  "canonicalAsset": "masters/a2swe-terminal.svg",
+  "layout": {
+    "name": "stacked",
+    "rows": [
+      "A2",
+      "SWE"
+    ],
+    "prompt": ">_>",
+    "coordinateSpace": [
+      1024,
+      1024
+    ],
+    "exterior": "transparent",
+    "frame": {
+      "centerlineRect": [
+        31,
+        31,
+        962,
+        962
+      ],
+      "cornerRadius": 53,
+      "strokeWidth": 11
+    },
+    "titlebarBottom": 170,
+    "rowsBeforeStroke": [
+      {
+        "text": "A2",
+        "centerX": 512,
+        "inkTop": 236,
+        "inkWidth": 657,
+        "inkHeight": 309,
+        "letterGap": 49
+      },
+      {
+        "text": "SWE",
+        "centerX": 512,
+        "inkTop": 595,
+        "inkWidth": 772,
+        "inkHeight": 269,
+        "letterGap": 41
+      }
+    ]
+  },
+  "palette": {
+    "colorSpace": "sRGB",
+    "A2FrameAndPrompt": "#0176DD",
+    "SWE": "#04F906",
+    "titlebar": "#2F2E2D",
+    "body": "#010101",
+    "smallSizeA2": "#54ACFF",
+    "bitdotOptional": "#26292D"
+  },
+  "typography": {
+    "family": "OCR A",
+    "style": "Regular",
+    "postscriptName": "OCRA",
+    "fontVersion": "Version 2",
+    "unitsPerEm": 1000,
+    "source": "https://tsukurimashou.org/files/ocr-0.3.1.zip",
+    "archiveMember": "ocr-0.3.1/OCRA.otf",
+    "fontSha256": "fcd7179e54867b9f4dd826dc4c8cca0caf93d71875b73d684f4d02c32493d7d7",
+    "coordinates": "SVG y-down, per-glyph ink bounds normalized to (0,0), original font units. Individual glyph widths and heights correspond to ink, advance is the original fixed-pitch advance.",
+    "application": "Original filled glyph contours, optically widened and re-spaced separately per row. Same-color centered 21-font-unit keyline adds weight. Master SVGs use paths and require no font installation.",
+    "artworkGlyphs": "sources/glyphs.json",
+    "typeNotice": "sources/OCR-A-NOTICE.txt"
+  },
+  "finish": {
+    "primary": "Flat solid lettering on a dark terminal face.",
+    "optional": "Faint graphite bitdots on the terminal body behind solid lettering.",
+    "optionalAsset": "masters/a2swe-terminal-bitdot.svg",
+    "glow": false,
+    "gradients": false
+  },
+  "responsiveRendering": {
+    "routing": "Default launcher assets. Some hosts specify mono or unframed artwork independently of size.",
+    "rangesInclusive": [
+      {
+        "px": [
+          16,
+          24
+        ],
+        "art": "hand-hinted two-line pixel lettering on a dark rounded plate",
+        "header": false
+      },
+      {
+        "px": [
+          25,
+          63
+        ],
+        "art": "enlarged OCR A contours on a dark rounded plate",
+        "header": false
+      },
+      {
+        "minPx": 64,
+        "art": "full terminal window in OCR A",
+        "header": true
+      }
+    ],
+    "pixelGlyphs16To19": {
+      "A": [
+        "010",
+        "101",
+        "111",
+        "101",
+        "101"
+      ],
+      "2": [
+        "111",
+        "001",
+        "111",
+        "100",
+        "111"
+      ],
+      "S": [
+        "111",
+        "100",
+        "111",
+        "001",
+        "111"
+      ],
+      "W": [
+        "10001",
+        "10001",
+        "10101",
+        "10101",
+        "01010"
+      ],
+      "E": [
+        "111",
+        "100",
+        "110",
+        "100",
+        "111"
+      ]
+    },
+    "pixelGlyphs20To24": {
+      "A": [
+        "01110",
+        "10001",
+        "10001",
+        "10001",
+        "11111",
+        "10001",
+        "10001"
+      ],
+      "2": [
+        "11110",
+        "00001",
+        "00001",
+        "01110",
+        "10000",
+        "10000",
+        "11111"
+      ],
+      "S": [
+        "01111",
+        "10000",
+        "10000",
+        "01110",
+        "00001",
+        "00001",
+        "11110"
+      ],
+      "W": [
+        "10001",
+        "10001",
+        "10001",
+        "10101",
+        "10101",
+        "10101",
+        "01010"
+      ],
+      "E": [
+        "11111",
+        "10000",
+        "10000",
+        "11110",
+        "10000",
+        "10000",
+        "11111"
+      ]
+    },
+    "smallBlueRationale": "Lighter blue keeps the top row visible against the tiny black plate."
+  },
+  "referenceProfiles": [
+    "profiles/reference-filled.json",
+    "profiles/reference-outline-bitdot.json"
+  ],
+  "hostProfiles": [
+    "profiles/windows.json",
+    "profiles/microsoft365.json",
+    "profiles/edge.json",
+    "profiles/power-platform.json",
+    "profiles/developer-identity-marketplace.json"
+  ]
+}

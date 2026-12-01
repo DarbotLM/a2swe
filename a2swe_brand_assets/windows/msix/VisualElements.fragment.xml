@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Place this element under the existing Application in Package.appxmanifest.
+     Preserve the app's existing localized DisplayName and Description values.
+     Merge existing child elements such as extensions in their original locations.
+     In the existing Package/Properties, set Logo to Assets\StoreLogo.png.
+     A package builder resolves each logical name to the qualified Assets files. -->
+<uap:VisualElements xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+    DisplayName="A2SWE"
+    Description="A2SWE"
+    BackgroundColor="transparent"
+    Square44x44Logo="Assets\Square44x44Logo.png"
+    Square150x150Logo="Assets\Square150x150Logo.png">
+    <uap:DefaultTile
+        Square71x71Logo="Assets\Square71x71Logo.png"
+        Wide310x150Logo="Assets\Wide310x150Logo.png"
+        Square310x310Logo="Assets\Square310x310Logo.png" />
+    <!-- For an app implementing lock-screen notifications, insert:
+    <uap:LockScreen Notification="badge" BadgeLogo="Assets\BadgeLogo.png" />
+    -->
+    <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#000000" />
+</uap:VisualElements>

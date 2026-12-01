@@ -1,0 +1,3 @@
+<ItemGroup>
+  <MauiIcon Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'" Include="Resources/AppIcon/appicon.svg" BaseSize="128,128" />
+</ItemGroup>

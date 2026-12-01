@@ -1,0 +1,1121 @@
+{
+  "id": "a2swe.windows-icons",
+  "version": 1,
+  "pathBase": "kit root",
+  "scope": [
+    "Windows 10/11 shell",
+    "Win32 executable/shortcut",
+    "Windows Terminal profile",
+    "WinUI/WPF with MSIX",
+    "Windows 10 tiles and badge",
+    "Microsoft Store app icon and Store listing art"
+  ],
+  "targetsPx": [
+    16,
+    20,
+    24,
+    30,
+    32,
+    36,
+    40,
+    48,
+    60,
+    64,
+    72,
+    80,
+    96,
+    256
+  ],
+  "msixScalePercent": [
+    100,
+    125,
+    150,
+    200,
+    250,
+    300,
+    400
+  ],
+  "targetForms": {
+    "default": "",
+    "dark": "_altform-unplated",
+    "light": "_altform-lightunplated"
+  },
+  "themeTreatment": "Each theme gets a separate qualified file. The reference black terminal face and blue/green lettering are shared by both themes.",
+  "scaleFamilies": {
+    "Square44x44Logo": {
+      "basePx": [
+        44,
+        44
+      ],
+      "themeSuffixes": [
+        "",
+        "_altform-colorful_theme-light"
+      ]
+    },
+    "Square71x71Logo": {
+      "basePx": [
+        71,
+        71
+      ],
+      "themeSuffixes": [
+        "",
+        "_altform-colorful_theme-light"
+      ]
+    },
+    "Square150x150Logo": {
+      "basePx": [
+        150,
+        150
+      ],
+      "themeSuffixes": [
+        "",
+        "_altform-colorful_theme-light"
+      ]
+    },
+    "Wide310x150Logo": {
+      "basePx": [
+        310,
+        150
+      ],
+      "themeSuffixes": [
+        "",
+        "_altform-colorful_theme-light"
+      ]
+    },
+    "Square310x310Logo": {
+      "basePx": [
+        310,
+        310
+      ],
+      "themeSuffixes": [
+        "",
+        "_altform-colorful_theme-light"
+      ]
+    },
+    "StoreLogo": {
+      "basePx": [
+        50,
+        50
+      ],
+      "themeSuffixes": [
+        "",
+        "_altform-colorful_theme-light"
+      ]
+    },
+    "SplashScreen": {
+      "basePx": [
+        620,
+        300
+      ],
+      "themeSuffixes": [
+        "",
+        "_altform-colorful_theme-light",
+        "_altform-colorful_theme-dark"
+      ]
+    },
+    "BadgeLogo": {
+      "basePx": [
+        24,
+        24
+      ],
+      "themeSuffixes": [
+        ""
+      ]
+    }
+  },
+  "classicIcon": {
+    "path": "windows/win32/A2SWE.ico",
+    "sizesPx": [
+      16,
+      20,
+      24,
+      30,
+      32,
+      36,
+      40,
+      48,
+      60,
+      64,
+      72,
+      80,
+      96,
+      128,
+      256
+    ],
+    "encoding": "32-bit BGRA DIB + transparency mask through 128 px; RGBA PNG at 256 px."
+  },
+  "mapping": {
+    "packaging": "Copy windows/msix/Assets into the package project and include its files as Content. Use the unqualified logical asset paths in windows/msix/VisualElements.fragment.xml. In Package/Properties set Logo to Assets\\StoreLogo.png.",
+    "win32": "Set the executable or shortcut icon to windows/win32/A2SWE.ico. For WPF and Windows Forms set ApplicationIcon in the .csproj. For native Win32 reference the ICO in the executable resource script.",
+    "windowsTerminal": "Windows Terminal 1.24+: copy windows/terminal/A2SWE-32.png next to settings.json. Merge windows/terminal/icon.setting.json into the desired entry in profiles.list. In earlier versions, use the absolute image path.",
+    "lockScreen": "The optional BadgeLogo assets contain a white stacked monogram over transparent pixels. Enable the lock-screen manifest element only in an app that implements this feature.",
+    "store": "AppTile-300.png is the Microsoft Store app tile for MSIX; BoxArt-1080.png and Poster-720x1080.png are Store listing art. Both keep the full mark above the bottom third used for overlays."
+  },
+  "sources": {
+    "windowsTerminal": "https://learn.microsoft.com/en-us/windows/terminal/customize-settings/profile-general",
+    "windowsShell": "https://learn.microsoft.com/en-us/windows/apps/design/iconography/app-icon-construction",
+    "windowsTiles": "https://learn.microsoft.com/en-us/windows/uwp/launch-resume/live-tile-icons",
+    "msixStore": "https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/screenshots-and-images",
+    "classicInstallerStore": "https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msi/screenshots-and-images",
+    "lockScreenBadge": "https://learn.microsoft.com/en-us/uwp/schemas/appxpackage/uapmanifestschema/element-uap-lockscreen",
+    "manifestVisualElements": "https://learn.microsoft.com/en-us/uwp/schemas/appxpackage/uapmanifestschema/element-uap-visualelements"
+  },
+  "verification": {
+    "rgbaAndDimensionsDecoded": true,
+    "icoFramesMatchSourceRGBA": true,
+    "manifestFragmentParsesAndImageNamesResolve": true,
+    "installationOnWindows": "untested",
+    "partnerCenterSubmission": "untested"
+  },
+  "pngCount": 158,
+  "pngs": [
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.scale-100.png",
+      "width": 44,
+      "height": 44,
+      "family": "Square44x44Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.scale-100_altform-colorful_theme-light.png",
+      "width": 44,
+      "height": 44,
+      "family": "Square44x44Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.scale-125.png",
+      "width": 55,
+      "height": 55,
+      "family": "Square44x44Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.scale-125_altform-colorful_theme-light.png",
+      "width": 55,
+      "height": 55,
+      "family": "Square44x44Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.scale-150.png",
+      "width": 66,
+      "height": 66,
+      "family": "Square44x44Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.scale-150_altform-colorful_theme-light.png",
+      "width": 66,
+      "height": 66,
+      "family": "Square44x44Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.scale-200.png",
+      "width": 88,
+      "height": 88,
+      "family": "Square44x44Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.scale-200_altform-colorful_theme-light.png",
+      "width": 88,
+      "height": 88,
+      "family": "Square44x44Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.scale-250.png",
+      "width": 110,
+      "height": 110,
+      "family": "Square44x44Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.scale-250_altform-colorful_theme-light.png",
+      "width": 110,
+      "height": 110,
+      "family": "Square44x44Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.scale-300.png",
+      "width": 132,
+      "height": 132,
+      "family": "Square44x44Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.scale-300_altform-colorful_theme-light.png",
+      "width": 132,
+      "height": 132,
+      "family": "Square44x44Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.scale-400.png",
+      "width": 176,
+      "height": 176,
+      "family": "Square44x44Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.scale-400_altform-colorful_theme-light.png",
+      "width": 176,
+      "height": 176,
+      "family": "Square44x44Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square71x71Logo.scale-100.png",
+      "width": 71,
+      "height": 71,
+      "family": "Square71x71Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square71x71Logo.scale-100_altform-colorful_theme-light.png",
+      "width": 71,
+      "height": 71,
+      "family": "Square71x71Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square71x71Logo.scale-125.png",
+      "width": 89,
+      "height": 89,
+      "family": "Square71x71Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square71x71Logo.scale-125_altform-colorful_theme-light.png",
+      "width": 89,
+      "height": 89,
+      "family": "Square71x71Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square71x71Logo.scale-150.png",
+      "width": 107,
+      "height": 107,
+      "family": "Square71x71Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square71x71Logo.scale-150_altform-colorful_theme-light.png",
+      "width": 107,
+      "height": 107,
+      "family": "Square71x71Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square71x71Logo.scale-200.png",
+      "width": 142,
+      "height": 142,
+      "family": "Square71x71Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square71x71Logo.scale-200_altform-colorful_theme-light.png",
+      "width": 142,
+      "height": 142,
+      "family": "Square71x71Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square71x71Logo.scale-250.png",
+      "width": 178,
+      "height": 178,
+      "family": "Square71x71Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square71x71Logo.scale-250_altform-colorful_theme-light.png",
+      "width": 178,
+      "height": 178,
+      "family": "Square71x71Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square71x71Logo.scale-300.png",
+      "width": 213,
+      "height": 213,
+      "family": "Square71x71Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square71x71Logo.scale-300_altform-colorful_theme-light.png",
+      "width": 213,
+      "height": 213,
+      "family": "Square71x71Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square71x71Logo.scale-400.png",
+      "width": 284,
+      "height": 284,
+      "family": "Square71x71Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square71x71Logo.scale-400_altform-colorful_theme-light.png",
+      "width": 284,
+      "height": 284,
+      "family": "Square71x71Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square150x150Logo.scale-100.png",
+      "width": 150,
+      "height": 150,
+      "family": "Square150x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square150x150Logo.scale-100_altform-colorful_theme-light.png",
+      "width": 150,
+      "height": 150,
+      "family": "Square150x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square150x150Logo.scale-125.png",
+      "width": 188,
+      "height": 188,
+      "family": "Square150x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square150x150Logo.scale-125_altform-colorful_theme-light.png",
+      "width": 188,
+      "height": 188,
+      "family": "Square150x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square150x150Logo.scale-150.png",
+      "width": 225,
+      "height": 225,
+      "family": "Square150x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square150x150Logo.scale-150_altform-colorful_theme-light.png",
+      "width": 225,
+      "height": 225,
+      "family": "Square150x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square150x150Logo.scale-200.png",
+      "width": 300,
+      "height": 300,
+      "family": "Square150x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square150x150Logo.scale-200_altform-colorful_theme-light.png",
+      "width": 300,
+      "height": 300,
+      "family": "Square150x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square150x150Logo.scale-250.png",
+      "width": 375,
+      "height": 375,
+      "family": "Square150x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square150x150Logo.scale-250_altform-colorful_theme-light.png",
+      "width": 375,
+      "height": 375,
+      "family": "Square150x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square150x150Logo.scale-300.png",
+      "width": 450,
+      "height": 450,
+      "family": "Square150x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square150x150Logo.scale-300_altform-colorful_theme-light.png",
+      "width": 450,
+      "height": 450,
+      "family": "Square150x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square150x150Logo.scale-400.png",
+      "width": 600,
+      "height": 600,
+      "family": "Square150x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square150x150Logo.scale-400_altform-colorful_theme-light.png",
+      "width": 600,
+      "height": 600,
+      "family": "Square150x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Wide310x150Logo.scale-100.png",
+      "width": 310,
+      "height": 150,
+      "family": "Wide310x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Wide310x150Logo.scale-100_altform-colorful_theme-light.png",
+      "width": 310,
+      "height": 150,
+      "family": "Wide310x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Wide310x150Logo.scale-125.png",
+      "width": 388,
+      "height": 188,
+      "family": "Wide310x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Wide310x150Logo.scale-125_altform-colorful_theme-light.png",
+      "width": 388,
+      "height": 188,
+      "family": "Wide310x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Wide310x150Logo.scale-150.png",
+      "width": 465,
+      "height": 225,
+      "family": "Wide310x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Wide310x150Logo.scale-150_altform-colorful_theme-light.png",
+      "width": 465,
+      "height": 225,
+      "family": "Wide310x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Wide310x150Logo.scale-200.png",
+      "width": 620,
+      "height": 300,
+      "family": "Wide310x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Wide310x150Logo.scale-200_altform-colorful_theme-light.png",
+      "width": 620,
+      "height": 300,
+      "family": "Wide310x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Wide310x150Logo.scale-250.png",
+      "width": 775,
+      "height": 375,
+      "family": "Wide310x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Wide310x150Logo.scale-250_altform-colorful_theme-light.png",
+      "width": 775,
+      "height": 375,
+      "family": "Wide310x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Wide310x150Logo.scale-300.png",
+      "width": 930,
+      "height": 450,
+      "family": "Wide310x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Wide310x150Logo.scale-300_altform-colorful_theme-light.png",
+      "width": 930,
+      "height": 450,
+      "family": "Wide310x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Wide310x150Logo.scale-400.png",
+      "width": 1240,
+      "height": 600,
+      "family": "Wide310x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Wide310x150Logo.scale-400_altform-colorful_theme-light.png",
+      "width": 1240,
+      "height": 600,
+      "family": "Wide310x150Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square310x310Logo.scale-100.png",
+      "width": 310,
+      "height": 310,
+      "family": "Square310x310Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square310x310Logo.scale-100_altform-colorful_theme-light.png",
+      "width": 310,
+      "height": 310,
+      "family": "Square310x310Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square310x310Logo.scale-125.png",
+      "width": 388,
+      "height": 388,
+      "family": "Square310x310Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square310x310Logo.scale-125_altform-colorful_theme-light.png",
+      "width": 388,
+      "height": 388,
+      "family": "Square310x310Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square310x310Logo.scale-150.png",
+      "width": 465,
+      "height": 465,
+      "family": "Square310x310Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square310x310Logo.scale-150_altform-colorful_theme-light.png",
+      "width": 465,
+      "height": 465,
+      "family": "Square310x310Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square310x310Logo.scale-200.png",
+      "width": 620,
+      "height": 620,
+      "family": "Square310x310Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square310x310Logo.scale-200_altform-colorful_theme-light.png",
+      "width": 620,
+      "height": 620,
+      "family": "Square310x310Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square310x310Logo.scale-250.png",
+      "width": 775,
+      "height": 775,
+      "family": "Square310x310Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square310x310Logo.scale-250_altform-colorful_theme-light.png",
+      "width": 775,
+      "height": 775,
+      "family": "Square310x310Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square310x310Logo.scale-300.png",
+      "width": 930,
+      "height": 930,
+      "family": "Square310x310Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square310x310Logo.scale-300_altform-colorful_theme-light.png",
+      "width": 930,
+      "height": 930,
+      "family": "Square310x310Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square310x310Logo.scale-400.png",
+      "width": 1240,
+      "height": 1240,
+      "family": "Square310x310Logo"
+    },
+    {
+      "path": "windows/msix/Assets/Square310x310Logo.scale-400_altform-colorful_theme-light.png",
+      "width": 1240,
+      "height": 1240,
+      "family": "Square310x310Logo"
+    },
+    {
+      "path": "windows/msix/Assets/StoreLogo.scale-100.png",
+      "width": 50,
+      "height": 50,
+      "family": "StoreLogo"
+    },
+    {
+      "path": "windows/msix/Assets/StoreLogo.scale-100_altform-colorful_theme-light.png",
+      "width": 50,
+      "height": 50,
+      "family": "StoreLogo"
+    },
+    {
+      "path": "windows/msix/Assets/StoreLogo.scale-125.png",
+      "width": 63,
+      "height": 63,
+      "family": "StoreLogo"
+    },
+    {
+      "path": "windows/msix/Assets/StoreLogo.scale-125_altform-colorful_theme-light.png",
+      "width": 63,
+      "height": 63,
+      "family": "StoreLogo"
+    },
+    {
+      "path": "windows/msix/Assets/StoreLogo.scale-150.png",
+      "width": 75,
+      "height": 75,
+      "family": "StoreLogo"
+    },
+    {
+      "path": "windows/msix/Assets/StoreLogo.scale-150_altform-colorful_theme-light.png",
+      "width": 75,
+      "height": 75,
+      "family": "StoreLogo"
+    },
+    {
+      "path": "windows/msix/Assets/StoreLogo.scale-200.png",
+      "width": 100,
+      "height": 100,
+      "family": "StoreLogo"
+    },
+    {
+      "path": "windows/msix/Assets/StoreLogo.scale-200_altform-colorful_theme-light.png",
+      "width": 100,
+      "height": 100,
+      "family": "StoreLogo"
+    },
+    {
+      "path": "windows/msix/Assets/StoreLogo.scale-250.png",
+      "width": 125,
+      "height": 125,
+      "family": "StoreLogo"
+    },
+    {
+      "path": "windows/msix/Assets/StoreLogo.scale-250_altform-colorful_theme-light.png",
+      "width": 125,
+      "height": 125,
+      "family": "StoreLogo"
+    },
+    {
+      "path": "windows/msix/Assets/StoreLogo.scale-300.png",
+      "width": 150,
+      "height": 150,
+      "family": "StoreLogo"
+    },
+    {
+      "path": "windows/msix/Assets/StoreLogo.scale-300_altform-colorful_theme-light.png",
+      "width": 150,
+      "height": 150,
+      "family": "StoreLogo"
+    },
+    {
+      "path": "windows/msix/Assets/StoreLogo.scale-400.png",
+      "width": 200,
+      "height": 200,
+      "family": "StoreLogo"
+    },
+    {
+      "path": "windows/msix/Assets/StoreLogo.scale-400_altform-colorful_theme-light.png",
+      "width": 200,
+      "height": 200,
+      "family": "StoreLogo"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-100.png",
+      "width": 620,
+      "height": 300,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-100_altform-colorful_theme-light.png",
+      "width": 620,
+      "height": 300,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-100_altform-colorful_theme-dark.png",
+      "width": 620,
+      "height": 300,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-125.png",
+      "width": 775,
+      "height": 375,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-125_altform-colorful_theme-light.png",
+      "width": 775,
+      "height": 375,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-125_altform-colorful_theme-dark.png",
+      "width": 775,
+      "height": 375,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-150.png",
+      "width": 930,
+      "height": 450,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-150_altform-colorful_theme-light.png",
+      "width": 930,
+      "height": 450,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-150_altform-colorful_theme-dark.png",
+      "width": 930,
+      "height": 450,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-200.png",
+      "width": 1240,
+      "height": 600,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-200_altform-colorful_theme-light.png",
+      "width": 1240,
+      "height": 600,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-200_altform-colorful_theme-dark.png",
+      "width": 1240,
+      "height": 600,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-250.png",
+      "width": 1550,
+      "height": 750,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-250_altform-colorful_theme-light.png",
+      "width": 1550,
+      "height": 750,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-250_altform-colorful_theme-dark.png",
+      "width": 1550,
+      "height": 750,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-300.png",
+      "width": 1860,
+      "height": 900,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-300_altform-colorful_theme-light.png",
+      "width": 1860,
+      "height": 900,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-300_altform-colorful_theme-dark.png",
+      "width": 1860,
+      "height": 900,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-400.png",
+      "width": 2480,
+      "height": 1200,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-400_altform-colorful_theme-light.png",
+      "width": 2480,
+      "height": 1200,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/SplashScreen.scale-400_altform-colorful_theme-dark.png",
+      "width": 2480,
+      "height": 1200,
+      "family": "SplashScreen"
+    },
+    {
+      "path": "windows/msix/Assets/BadgeLogo.scale-100.png",
+      "width": 24,
+      "height": 24,
+      "family": "BadgeLogo"
+    },
+    {
+      "path": "windows/msix/Assets/BadgeLogo.scale-125.png",
+      "width": 30,
+      "height": 30,
+      "family": "BadgeLogo"
+    },
+    {
+      "path": "windows/msix/Assets/BadgeLogo.scale-150.png",
+      "width": 36,
+      "height": 36,
+      "family": "BadgeLogo"
+    },
+    {
+      "path": "windows/msix/Assets/BadgeLogo.scale-200.png",
+      "width": 48,
+      "height": 48,
+      "family": "BadgeLogo"
+    },
+    {
+      "path": "windows/msix/Assets/BadgeLogo.scale-250.png",
+      "width": 60,
+      "height": 60,
+      "family": "BadgeLogo"
+    },
+    {
+      "path": "windows/msix/Assets/BadgeLogo.scale-300.png",
+      "width": 72,
+      "height": 72,
+      "family": "BadgeLogo"
+    },
+    {
+      "path": "windows/msix/Assets/BadgeLogo.scale-400.png",
+      "width": 96,
+      "height": 96,
+      "family": "BadgeLogo"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-16.png",
+      "width": 16,
+      "height": 16,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-16_altform-unplated.png",
+      "width": 16,
+      "height": 16,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-16_altform-lightunplated.png",
+      "width": 16,
+      "height": 16,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-20.png",
+      "width": 20,
+      "height": 20,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-20_altform-unplated.png",
+      "width": 20,
+      "height": 20,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-20_altform-lightunplated.png",
+      "width": 20,
+      "height": 20,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-24.png",
+      "width": 24,
+      "height": 24,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-24_altform-unplated.png",
+      "width": 24,
+      "height": 24,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-24_altform-lightunplated.png",
+      "width": 24,
+      "height": 24,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-30.png",
+      "width": 30,
+      "height": 30,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-30_altform-unplated.png",
+      "width": 30,
+      "height": 30,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-30_altform-lightunplated.png",
+      "width": 30,
+      "height": 30,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-32.png",
+      "width": 32,
+      "height": 32,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-32_altform-unplated.png",
+      "width": 32,
+      "height": 32,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-32_altform-lightunplated.png",
+      "width": 32,
+      "height": 32,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-36.png",
+      "width": 36,
+      "height": 36,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-36_altform-unplated.png",
+      "width": 36,
+      "height": 36,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-36_altform-lightunplated.png",
+      "width": 36,
+      "height": 36,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-40.png",
+      "width": 40,
+      "height": 40,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-40_altform-unplated.png",
+      "width": 40,
+      "height": 40,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-40_altform-lightunplated.png",
+      "width": 40,
+      "height": 40,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-48.png",
+      "width": 48,
+      "height": 48,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-48_altform-unplated.png",
+      "width": 48,
+      "height": 48,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-48_altform-lightunplated.png",
+      "width": 48,
+      "height": 48,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-60.png",
+      "width": 60,
+      "height": 60,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-60_altform-unplated.png",
+      "width": 60,
+      "height": 60,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-60_altform-lightunplated.png",
+      "width": 60,
+      "height": 60,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-64.png",
+      "width": 64,
+      "height": 64,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-64_altform-unplated.png",
+      "width": 64,
+      "height": 64,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-64_altform-lightunplated.png",
+      "width": 64,
+      "height": 64,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-72.png",
+      "width": 72,
+      "height": 72,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-72_altform-unplated.png",
+      "width": 72,
+      "height": 72,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-72_altform-lightunplated.png",
+      "width": 72,
+      "height": 72,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-80.png",
+      "width": 80,
+      "height": 80,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-80_altform-unplated.png",
+      "width": 80,
+      "height": 80,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-80_altform-lightunplated.png",
+      "width": 80,
+      "height": 80,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-96.png",
+      "width": 96,
+      "height": 96,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-96_altform-unplated.png",
+      "width": 96,
+      "height": 96,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-96_altform-lightunplated.png",
+      "width": 96,
+      "height": 96,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-256.png",
+      "width": 256,
+      "height": 256,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-256_altform-unplated.png",
+      "width": 256,
+      "height": 256,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/msix/Assets/Square44x44Logo.targetsize-256_altform-lightunplated.png",
+      "width": 256,
+      "height": 256,
+      "family": "ShellTarget"
+    },
+    {
+      "path": "windows/store/AppTile-300.png",
+      "width": 300,
+      "height": 300,
+      "family": "StoreAppTile"
+    },
+    {
+      "path": "windows/store/BoxArt-1080.png",
+      "width": 1080,
+      "height": 1080,
+      "family": "StoreListingArt"
+    },
+    {
+      "path": "windows/store/Poster-720x1080.png",
+      "width": 720,
+      "height": 1080,
+      "family": "StoreListingArt"
+    },
+    {
+      "path": "windows/terminal/A2SWE-32.png",
+      "width": 32,
+      "height": 32,
+      "family": "WindowsTerminalProfile"
+    }
+  ]
+}

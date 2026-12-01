@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "brand": "A2SWE",
+  "platform": "Microsoft Power Platform and Copilot Studio",
+  "dateChecked": "2026-12-01",
+  "pathBase": "icon kit root",
+  "sources": {
+    "canvas": "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/set-name-tile",
+    "apps": "https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/app-properties",
+    "tables": "https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/change-custom-entity-icons",
+    "vector": "https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/image-web-resources",
+    "connector": "https://learn.microsoft.com/en-us/connectors/custom-connectors/define-blank",
+    "verified": "https://learn.microsoft.com/en-us/connectors/custom-connectors/certification-submission",
+    "visual": "https://learn.microsoft.com/en-us/power-bi/developer/visuals/package-visual",
+    "agent": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-first-bot",
+    "avatar": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/customize-default-canvas"
+  },
+  "assets": [
+    {
+      "surface": "Power Apps canvas app",
+      "path": "power-platform/power-apps/canvas-app-512.png",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "bytes": 27050,
+      "sources": [
+        "canvas"
+      ],
+      "use": "Select the custom image in Power Apps Studio under Settings > General > App icon. The 512-pixel export is a design choice for the recommended square format."
+    },
+    {
+      "surface": "Power Apps model-driven app tile",
+      "path": "power-platform/power-apps/model-driven-app.svg",
+      "format": "SVG",
+      "width": 96,
+      "height": 96,
+      "bytes": 2318,
+      "sources": [
+        "apps",
+        "tables",
+        "vector"
+      ],
+      "use": "Import as an SVG web resource. In app designer, choose Settings > General > Icon > Select icon, then publish. The 96-pixel default viewport is a design choice.",
+      "checks": {
+        "maxFileBytesApplied": 10000
+      }
+    },
+    {
+      "surface": "Dataverse custom table navigation",
+      "path": "power-platform/dataverse/table-16.svg",
+      "format": "SVG",
+      "width": 16,
+      "height": 16,
+      "bytes": 2358,
+      "sources": [
+        "tables",
+        "vector"
+      ],
+      "use": "Import as an SVG web resource. Choose it in table Properties > Advanced options > Choose table image or select it in the app designer. The SVG inherits the host color.",
+      "checks": {
+        "maxFileBytesApplied": 10000,
+        "ink": "currentColor"
+      }
+    },
+    {
+      "surface": "Dataverse custom table form",
+      "path": "power-platform/dataverse/form-32.svg",
+      "format": "SVG",
+      "width": 32,
+      "height": 32,
+      "bytes": 1903,
+      "sources": [
+        "tables",
+        "vector"
+      ],
+      "use": "Import as an SVG web resource. Choose it in table Properties > Advanced options > Choose table image or select it in the app designer. The SVG inherits the host color.",
+      "checks": {
+        "maxFileBytesApplied": 10000,
+        "ink": "currentColor"
+      }
+    },
+    {
+      "surface": "Power Platform private custom connector",
+      "path": "power-platform/custom-connector/private-icon.png",
+      "format": "PNG",
+      "width": 230,
+      "height": 230,
+      "bytes": 12025,
+      "sources": [
+        "connector"
+      ],
+      "use": "Upload in the connector wizard under General > Upload connector icon. Select black for the surrounding background.",
+      "checks": {
+        "maxFileBytesApplied": 1000000
+      }
+    },
+    {
+      "surface": "Power Platform verified-publisher connector",
+      "path": "power-platform/custom-connector/verified-publisher-icon.png",
+      "format": "PNG",
+      "width": 230,
+      "height": 230,
+      "bytes": 8337,
+      "sources": [
+        "verified"
+      ],
+      "use": "Use for the verified-publisher connector icon and set iconBrandColor to #101214. The artwork uses the stacked wordmark on a square, opaque field.",
+      "checks": {
+        "background": "#101214",
+        "opaque": true,
+        "cornerRadius": 0,
+        "inkBoundsXYXYExclusive": [
+          38,
+          46,
+          192,
+          183
+        ],
+        "maxInkFractionExclusive": 0.7
+      }
+    },
+    {
+      "surface": "Power BI custom visual",
+      "path": "power-platform/power-bi/assets/icon.png",
+      "format": "PNG",
+      "width": 20,
+      "height": 20,
+      "bytes": 247,
+      "sources": [
+        "visual"
+      ],
+      "use": "Copy assets/icon.png into the visual project and set pbiviz.json assets.icon to assets/icon.png."
+    },
+    {
+      "surface": "Copilot Studio agent editor",
+      "path": "power-platform/copilot-studio/agent-192.png",
+      "format": "PNG",
+      "width": 192,
+      "height": 192,
+      "bytes": 9819,
+      "sources": [
+        "agent"
+      ],
+      "use": "In the agent editor, select the current icon and choose Change icon. Use the separate Microsoft 365 assets when packaging for Teams.",
+      "checks": {
+        "maxFileBytesApplied": 72000
+      }
+    },
+    {
+      "surface": "Copilot Studio chat avatar",
+      "path": "power-platform/copilot-studio/avatar-32.png",
+      "format": "PNG",
+      "width": 32,
+      "height": 32,
+      "bytes": 1833,
+      "sources": [
+        "avatar"
+      ],
+      "use": "Use this transparent wordmark for the small centered chat/avatar presentation."
+    },
+    {
+      "surface": "Copilot Studio chat avatar",
+      "path": "power-platform/copilot-studio/avatar-64.png",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "bytes": 3952,
+      "sources": [
+        "avatar"
+      ],
+      "use": "Use this transparent wordmark for the small centered chat/avatar presentation."
+    }
+  ]
+}

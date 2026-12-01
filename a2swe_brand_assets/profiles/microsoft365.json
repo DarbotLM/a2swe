@@ -1,0 +1,83 @@
+{
+  "brand": "A2SWE",
+  "assetsRoot": "microsoft365/",
+  "teamsAndCopilot": {
+    "directory": "teams-copilot/",
+    "color": {
+      "file": "color.png",
+      "canvasPx": 192,
+      "symbolMaxPx": 96,
+      "safeAreaPx": 120,
+      "background": "#000000",
+      "treatment": "Centered filled mark on full-bleed square. Microsoft applies the corner mask."
+    },
+    "outline": {
+      "file": "outline.png",
+      "canvasPx": 32,
+      "background": "transparent",
+      "stroke": "#FFFFFF",
+      "symbolWidthPx": 32
+    },
+    "pinnedColor": {
+      "file": "color32.png",
+      "canvasPx": 32,
+      "background": "transparent",
+      "optionalProperty": "icons.color32x32"
+    },
+    "integration": "Copy the icon PNGs referenced by your production app manifest into the package. Merge the applicable properties from icons.fragment.json. Omit color32x32 and its file if your target manifest schema lacks the property. Use the same color icon for the Teams marketplace listing.",
+    "sources": [
+      "https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/design/design-teams-app-icon-store-appbar",
+      "https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/appsource/prepare/teams-store-validation-guidelines#app-icons",
+      "https://learn.microsoft.com/en-us/microsoft-365/extensibility/schema/root-icons?view=m365-app-1.26",
+      "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-icon-management"
+    ]
+  },
+  "officeAddins": {
+    "directory": "office-addins/",
+    "identity": {
+      "taskPaneAndContent": {
+        "IconUrl": "identity/a2swe-32.png",
+        "HighResolutionIconUrl": "identity/a2swe-64.png"
+      },
+      "outlookMail": {
+        "IconUrl": "identity/a2swe-64.png",
+        "HighResolutionIconUrl": "identity/a2swe-128.png"
+      },
+      "listingArtwork": "identity/a2swe-300.png"
+    },
+    "command": {
+      "action": "Open A2SWE",
+      "desktopDeclaredSizesPx": [
+        16,
+        20,
+        24,
+        32,
+        40,
+        48,
+        64,
+        80
+      ],
+      "additionalDesignRasterPx": 96,
+      "outlookMobileLogicalSizesPx": [
+        25,
+        32,
+        48
+      ],
+      "outlookMobileScales": [
+        1,
+        2,
+        3
+      ],
+      "filenameRule": "ribbon/open-a2swe-{logicalSizeTimesScale}.png"
+    },
+    "integration": "Host the identity and ribbon folders under your HTTPS asset base. Replace https://example.invalid/a2swe/ in the fragments with that base. In an add-in-only manifest, merge desktop or mobile Icon under its matching command, merge the referenced bt:Image entries under Resources/bt:Images, and set IconUrl and HighResolutionIconUrl for your host. For the unified manifest, merge the ribbon icons array into the relevant control. Use the branded launcher for the open-A2SWE action.",
+    "sources": [
+      "https://learn.microsoft.com/en-us/javascript/api/manifest/icon",
+      "https://learn.microsoft.com/en-us/javascript/api/manifest/iconurl",
+      "https://learn.microsoft.com/en-us/javascript/api/manifest/highresolutioniconurl",
+      "https://learn.microsoft.com/en-us/office/dev/add-ins/design/add-in-icons",
+      "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/create-effective-office-store-listings",
+      "https://learn.microsoft.com/en-us/microsoft-365/extensibility/schema/extension-common-icon"
+    ]
+  }
+}
