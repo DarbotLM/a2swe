@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "copilot-plugins-2026",
+  "title": "copilot-plugins-2026-03",
+  "year": 2026,
+  "number": 3,
+  "createdAt": "2026-11-20T10:52:12.354Z",
+  "pipeline": "core-release",
+  "status": "superseded",
+  "source": "qc/revisions/copilot-plugins-2026-03",
+  "contentDigest": "49cb8402d7fee759a7a64b1374adc79a8447b11208c2d41d6154360b225235d5",
+  "outputs": [
+    {
+      "path": "copilot-plugins-2026-03-am_michael-kokoro.vtt",
+      "role": "captions",
+      "digest": "7078f580450b6e0e5b1c1de410f672e171db686f85713f79bd4d823b07ae01a9",
+      "byteSize": 2818,
+      "mediaType": "text/vtt"
+    },
+    {
+      "path": "copilot-plugins-2026-03-am_michael-kokoro.mp4",
+      "role": "video",
+      "digest": "24535e4c163dffd474fd8e9404f10f07be8afbe5b162d4cfe26af403a61ef160",
+      "byteSize": 22176178,
+      "mediaType": "video/mp4",
+      "durationSeconds": 164.224,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro",
+        "profileId": "am_michael",
+        "voiceName": "Michael (stock, US)"
+      },
+      "releaseDigest": "8fa2be741cfa36bcdcd984f90421ce1138b628ed7efc110eb4ec5e94ba405075",
+      "package": "qc/releases/copilot-plugins-2026-03",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 13.1
+        },
+        {
+          "id": "bottom-line",
+          "startSeconds": 13.1,
+          "endSeconds": 29.933
+        },
+        {
+          "id": "what-users-gain",
+          "startSeconds": 29.933,
+          "endSeconds": 51.9
+        },
+        {
+          "id": "what-it-governs",
+          "startSeconds": 51.9,
+          "endSeconds": 77.467
+        },
+        {
+          "id": "how-builders-package",
+          "startSeconds": 77.467,
+          "endSeconds": 103.6
+        },
+        {
+          "id": "hypothetical-workflow",
+          "startSeconds": 103.6,
+          "endSeconds": 132
+        },
+        {
+          "id": "boundaries-next-actions",
+          "startSeconds": 132,
+          "endSeconds": 164.167
+        }
+      ],
+      "captions": "copilot-plugins-2026-03-am_michael-kokoro.vtt"
+    }
+  ],
+  "notes": [
+    "Rendered 1 complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.",
+    "Render profile: full (30 fps).",
+    "Promoted am_michael-kokoro to release/; the other variant packages remain local under qc/revisions/copilot-plugins-2026-03.",
+    "Archived the promoted package after the canonical project moved to the darbotlm narrator."
+  ]
+}

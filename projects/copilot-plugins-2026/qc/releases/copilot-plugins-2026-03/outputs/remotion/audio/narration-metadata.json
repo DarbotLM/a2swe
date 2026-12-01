@@ -1,0 +1,208 @@
+{
+  "audioCleanup": {
+    "actions": [
+      "speech_dc_highpass",
+      "speech_boundary_fade"
+    ],
+    "after": {
+      "dcOffset": -3.2226088117481844e-12,
+      "highFrequencyRatio8k": 0.015605688658660348,
+      "rmsDbfs": -27.92790385423785,
+      "spectralFlatness": 1.0048761515692674e-06
+    },
+    "before": {
+      "dcOffset": 1.3983631106384564e-05,
+      "highFrequencyRatio8k": 0.01560529414419115,
+      "rmsDbfs": -27.927236458739642,
+      "spectralFlatness": 9.871739022410806e-07
+    },
+    "mode": "auto",
+    "policy": {
+      "lowpassHz": "11500",
+      "mode": "auto"
+    }
+  },
+  "audioFile": "public/assets/copilot-plugins-2026/audio.wav",
+  "audioSha256": "f09cf4c967122e1b1dd197bc1a8ee4f0716c213e99bb09b74d86c8b6927e0d15",
+  "channels": 2,
+  "cleanupPolicy": {
+    "lowpassHz": "11500",
+    "mode": "auto"
+  },
+  "contentDigest": "49cb8402d7fee759a7a64b1374adc79a8447b11208c2d41d6154360b225235d5",
+  "durationSeconds": 164.15,
+  "engine": "kokoro",
+  "forks": {
+    "kokoro": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///Q:/a2swe/.a2swe/speech315/verified-wheels/kokoro-0.9.4-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "83098d9978ecda299c69205d76cc15e8faa053e5267296416c86f1989672e712",
+      "url": "https://github.com/DarbotLM/kokoro/commit/af3f19bff5ecc3cdba4a7be3cbb242ef59f632da",
+      "version": "0.9.4"
+    },
+    "misaki": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///Q:/a2swe/.a2swe/speech315/verified-wheels/misaki-0.9.4+py315.1-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "c0ae1243c9bf33ae033f1ad4b1df6a16646acbe4c4a41c4adf477d2b8e8f57e7",
+      "url": "https://github.com/DarbotLM/misaki/commit/71ce0f636d5ea3ce58dd9b94e35a99f519f2197c",
+      "version": "0.9.4+py315.1"
+    }
+  },
+  "inputSampleRate": 24000,
+  "interpreter": "Q:\\a2swe\\.a2swe\\speech315\\python.exe",
+  "mastering": {
+    "gainDb": 8.8,
+    "inputLufs": -24.51,
+    "limitedSampleRatio": 0.02995,
+    "maxLimiterReductionDb": 6.9,
+    "outputLufs": -16.04,
+    "outputTruePeakDbtp": -1.5,
+    "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
+    "targetLufs": -16.0,
+    "truePeakCeilingDbtp": -1.5
+  },
+  "models": {
+    "config": {
+      "path": "Q:\\.tools\\speech-models\\config.json",
+      "sha256": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f"
+    },
+    "voices": {
+      "path": "Q:\\.tools\\speech-models\\voices-v1.0.bin",
+      "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+    },
+    "weights": {
+      "path": "Q:\\.tools\\speech-models\\kokoro-v1_0.pth",
+      "sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4"
+    }
+  },
+  "narrationSha256": "53a8495abe83ea5862879f7161e8731ce85fadc72fda4838f2bcc1ed4c28c282",
+  "producer": "scripts/synthesize-audio.py",
+  "producerSha256": "047e49e7d51cdc2cf04f58950b27d329f9c1ca61849bd7c3a5afa81338cfdea9",
+  "python": "3.15.2",
+  "rawAudio": {
+    "dc": 1.398362954226707e-05,
+    "peak": 0.6728715896606445,
+    "rms": 0.04014829422793046
+  },
+  "requestedDurationSeconds": 150.0,
+  "requirementsLockSha256": "0dad9987e0adc0574ed09bfa475005edf2828c21ac06f168664384bb5fb58d8c",
+  "sampleRate": 48000,
+  "schemaVersion": "1.0.0",
+  "segments": [
+    {
+      "endSeconds": 12.8,
+      "index": 0,
+      "sceneId": "title",
+      "startSeconds": 0.25,
+      "text": "Microsoft's September and November 2026 announcements describe one governed registry for users, IT and builders, not one universal plugin format."
+    },
+    {
+      "endSeconds": 29.65,
+      "index": 1,
+      "sceneId": "bottom-line",
+      "startSeconds": 13.35,
+      "text": "The decision is governance and inventory: identify supported hosts, assign ownership, and confirm tenant availability before adopting a package. Do not interpret shared discovery as cross-host package compatibility."
+    },
+    {
+      "endSeconds": 51.6,
+      "index": 2,
+      "sceneId": "what-users-gain",
+      "startSeconds": 30.2,
+      "text": "A plugin can contain any combination of reusable skills, tools including connectors, and agents that orchestrate toward a goal. Microsoft announced Plugins navigation in Copilot Home and a public Plugin Catalog for November 17. These announcements do not establish availability in your tenant."
+    },
+    {
+      "endSeconds": 77.175,
+      "index": 3,
+      "sceneId": "what-it-governs",
+      "startSeconds": 52.15,
+      "text": "The announcement places admin review under Agents and Tools in the Microsoft 365 admin center. Admins can enable, disable, block or assign plugins. Richard Hogan reports separate registry and interface rollout stages through late November 2026. Prepare user guidance as labels change; this is reporting, not a tenant test."
+    },
+    {
+      "endSeconds": 103.3,
+      "index": 4,
+      "sceneId": "how-builders-package",
+      "startSeconds": 77.725,
+      "text": "Builders package related capabilities and connector or MCP configuration for one admin review, across supported surfaces. Microsoft reported more than 100 plugins at registry introduction; that is an announced count. Earlier Cowork reporting also highlights usage-based charges. Check current rates, permissions and lifecycle ownership before budgeting."
+    },
+    {
+      "endSeconds": 131.725,
+      "index": 5,
+      "sceneId": "hypothetical-workflow",
+      "startSeconds": 103.85,
+      "text": "Hypothetical example: a finance team's plugin bundles a skill for expense policy, a connector tool for invoice data, and an agent that reconciles items and flags exceptions for human approval, one package, one admin approval, one place to manage updates. This illustrates components working together; it is not a shipped integration, a customer deployment or a measured productivity result."
+    },
+    {
+      "endSeconds": 163.65,
+      "index": 6,
+      "sceneId": "boundaries-next-actions",
+      "startSeconds": 132.275,
+      "text": "The September announcement names Home, Code, Autopilot, selected Microsoft 365 apps and SharePoint, with Studio, GitHub Copilot and Foundry described as future experiences. Verify current coverage rather than treating that dated list as today's guarantee. GitHub plugins, declarative-agent actions and Dataverse plug-ins remain distinct. Next: inventory your extensions, confirm rollout and permissions, prepare user guidance, and govern supported plugins centrally."
+    }
+  ],
+  "speechRuntimeSha256": "a9e6106191c935032636fc52d1b15feb26695b8c6ac0aefa59e96c1d783923a7",
+  "speechSourcesSha256": "99a2b9ae4160db8d625c38b32ad0ac488d4b3174170500ac88912f446ed3191a",
+  "voice": {
+    "lang": "a",
+    "phonemeSegments": [
+      [
+        "m\u02c8Ik\u0279\u0259s\u02cc\u0251fts s\u025bpt\u02c8\u025bmb\u0259\u0279 \u00e6nd nOv\u02c8\u025bmb\u0259\u0279 tw\u02c8\u025bnti tw\u02c8\u025bnti s\u02c8\u026aks \u0259n\u02c8Wnsm\u0259nts d\u0259sk\u0279\u02c8Ib w\u02c8\u028cn \u0261\u02c8\u028cv\u0259\u0279nd \u0279\u02c8\u025b\u02a4\u0259st\u0279i f\u0254\u0279 j\u02c8uz\u0259\u0279z, \u02ccI t\u02c8i \u00e6nd b\u02c8\u026ald\u0259\u0279z, n\u02cc\u0251t w\u02c8\u028cn j\u02ccun\u0259v\u02c8\u025c\u0279s\u1d4al pl\u02c8\u028c\u0261\u026an f\u02c8\u0254\u0279m\u02cc\u00e6t."
+      ],
+      [
+        "\u00f0\u0259 d\u0259s\u02c8\u026a\u0292\u1d4an \u026az \u0261\u02c8\u028cv\u0259\u0279n\u0259ns \u00e6nd \u02c8\u026anv\u0259nt\u02cc\u0254\u0279i: Id\u02c8\u025bnt\u0259f\u02ccI s\u0259p\u02c8\u0254\u0279T\u1d7bd h\u02c8Osts, \u0259s\u02c8In \u02c8On\u0259\u0279\u0283\u02cc\u026ap, \u00e6nd k\u0259nf\u02c8\u025c\u0279m t\u02c8\u025bn\u0259nt \u0259v\u02ccAl\u0259b\u02c8\u026al\u0259Ti b\u0259f\u02c8\u0254\u0279 \u0259d\u02c8\u0251pt\u026a\u014b \u0250 p\u02c8\u00e6k\u026a\u02a4. d\u02c8u n\u02cc\u0251t \u026ant\u02c8\u025c\u0279p\u0279\u0259t \u0283\u02c8\u025b\u0279d d\u0259sk\u02c8\u028cv\u0259\u0279i \u00e6z k\u0279\u02cc\u0254sh\u02c8Ost p\u02c8\u00e6k\u026a\u02a4 k\u0259mp\u02cc\u00e6T\u0259b\u02c8\u026al\u0259Ti."
+      ],
+      [
+        "\u0250 pl\u02c8\u028c\u0261\u026an k\u00e6n k\u0259nt\u02c8An \u02c8\u025bni k\u02cc\u0251mb\u0259n\u02c8A\u0283\u0259n \u028cv \u0279ij\u02c8uz\u0259b\u1d4al sk\u02c8\u026alz, t\u02c8ulz \u026ankl\u02c8ud\u026a\u014b k\u0259n\u02c8\u025bkt\u0259\u0279z, \u00e6nd \u02c8A\u02a4\u1d4ants \u00f0\u00e6t \u02c8\u0254\u0279k\u0259st\u0279\u02ccAt t\u02c8\u0254\u0279d \u0250 \u0261\u02c8Ol. m\u02c8Ik\u0279\u0259s\u02cc\u0251ft \u0259n\u02c8Wnst pl\u02c8\u028c\u0261\u026anz n\u02cc\u00e6v\u0259\u0261\u02c8A\u0283\u0259n \u026an k\u02c8Op\u02ccIl\u0259t h\u02c8Om \u00e6nd \u0250 p\u02c8\u028cbl\u026ak pl\u02c8\u028c\u0261\u026an k\u02c8\u00e6T\u1d4al\u02cc\u0254\u0261 f\u0254\u0279 nOv\u02c8\u025bmb\u0259\u0279 s\u02cc\u025bv\u0259nt\u02c8in. \u00f0\u02cciz \u0259n\u02c8Wnsm\u0259nts d\u02c8u n\u02cc\u0251t \u0259st\u02c8\u00e6bl\u026a\u0283 \u0259v\u02ccAl\u0259b\u02c8\u026al\u0259Ti \u026an j\u028a\u0279 t\u02c8\u025bn\u0259nt."
+      ],
+      [
+        "\u00f0i \u0259n\u02c8Wnsm\u0259nt pl\u02c8As\u1d7bz \u02c8\u00e6dm\u02cc\u026an \u0279\u0259vj\u02c8u \u02c8\u028cnd\u0259\u0279 \u02c8A\u02a4\u1d4ants \u00e6nd t\u02c8ulz \u026an \u00f0\u0259 m\u02c8Ik\u0279\u0259s\u02cc\u0251ft \u03b8\u0279\u02c8i s\u02c8\u026aksti f\u02c8Iv \u02c8\u00e6dm\u02cc\u026an s\u02c8\u025bnt\u0259\u0279. \u02c8\u00e6dm\u02cc\u026anz k\u00e6n \u026an\u02c8Ab\u1d4al, d\u0259s\u02c8Ab\u1d4al, bl\u02c8\u0251k \u0254\u0279 \u0259s\u02c8In pl\u02c8\u028c\u0261\u026anz. \u0279\u02c8\u026a\u02a7\u0259\u0279d h\u02c8O\u0261\u1d4an \u0279\u0259p\u02c8\u0254\u0279ts s\u02c8\u025bp\u0259\u0279\u0259t \u0279\u02c8\u025b\u02a4\u0259st\u0279i \u00e6nd \u02c8\u026ant\u0259\u0279f\u02ccAs \u0279\u02c8OlWt st\u02c8A\u02a4\u1d7bz \u03b8\u0279u l\u02c8At nOv\u02c8\u025bmb\u0259\u0279 tw\u02c8\u025bnti tw\u02c8\u025bnti s\u02c8\u026aks. p\u0279ip\u02c8\u025b\u0279 j\u02c8uz\u0259\u0279 \u0261\u02c8Id\u0259ns \u00e6z l\u02c8Ab\u0259lz \u02a7\u02c8An\u02a4; \u00f0\u026as \u026az \u0279\u1d7bp\u02c8\u0254\u0279T\u026a\u014b, n\u02cc\u0251t \u0250 t\u02c8\u025bn\u0259nt t\u02c8\u025bst."
+      ],
+      [
+        "b\u02c8\u026ald\u0259\u0279z p\u02c8\u00e6k\u026a\u02a4 \u0279\u0259l\u02c8AT\u1d7bd k\u02ccAp\u0259b\u02c8\u026al\u0259Tiz \u00e6nd k\u0259n\u02c8\u025bkt\u0259\u0279 \u0254\u0279 \u02c8\u025bm s\u02c8i p\u02c8i k\u0259nf\u02cc\u026a\u0261j\u0259\u0279\u02c8A\u0283\u0259n f\u0254\u0279 w\u02c8\u028cn \u02c8\u00e6dm\u02cc\u026an \u0279\u0259vj\u02c8u, \u0259k\u0279\u02c8\u0254s s\u0259p\u02c8\u0254\u0279T\u1d7bd s\u02c8\u025c\u0279f\u0259s\u1d7bz. m\u02c8Ik\u0279\u0259s\u02cc\u0251ft \u0279\u0259p\u02c8\u0254\u0279T\u1d7bd m\u02c8\u0254\u0279 \u00f0\u0259n w\u02c8\u028cn h\u02c8\u028cnd\u0279\u0259d pl\u02c8\u028c\u0261\u026anz \u00e6t \u0279\u02c8\u025b\u02a4\u0259st\u0279i \u02cc\u026ant\u0279\u0259d\u02c8\u028ck\u0283\u0259n; \u00f0\u02c8\u00e6t \u026az \u0250n \u0259n\u02c8Wnst k\u02c8Wnt. \u02c8\u025c\u0279li\u0259\u0279 k\u02c8O w\u02c8\u025c\u0279k \u0279\u1d7bp\u02c8\u0254\u0279T\u026a\u014b \u02c8\u0254lsO h\u02c8Il\u02ccIts j\u02c8us\u026a\u02a4b\u02ccAst \u02a7\u02c8\u0251\u0279\u02a4\u1d7bz. \u02a7\u02c8\u025bk k\u02c8\u025c\u0279\u0259nt \u0279\u02c8Ats, p\u0259\u0279m\u02c8\u026a\u0283\u0259nz \u00e6nd l\u02c8IfsIk\u1d4al \u02c8On\u0259\u0279\u0283\u02cc\u026ap b\u0259f\u02c8\u0254\u0279 b\u02c8\u028c\u02a4\u0259T\u026a\u014b."
+      ],
+      [
+        "h\u02ccIp\u0259\u03b8\u02c8\u025bT\u0259k\u0259l \u026a\u0261z\u02c8\u00e6mp\u0259l: \u0250 f\u02c8In\u02cc\u00e6ns t\u02c8imz pl\u02c8\u028c\u0261\u026an b\u02c8\u028cnd\u1d4alz \u0250 sk\u02c8\u026al f\u0254\u0279 \u026aksp\u02c8\u025bns p\u02c8\u0251l\u0259si, \u0250 k\u0259n\u02c8\u025bkt\u0259\u0279 t\u02c8ul f\u0254\u0279 \u02c8\u026anv\u02ccYs d\u02c8AT\u0259, \u00e6nd \u0250n \u02c8A\u02a4\u1d4ant \u00f0\u00e6t \u0279\u02c8\u025bk\u0259ns\u02ccIlz \u02c8IT\u0259mz \u00e6nd fl\u02c8\u00e6\u0261z \u026aks\u02c8\u025bp\u0283\u0259nz f\u0254\u0279 hj\u02c8um\u0259n \u0259p\u0279\u02c8uv\u1d4al, w\u02c8\u028cn p\u02c8\u00e6k\u026a\u02a4, w\u02c8\u028cn \u02c8\u00e6dm\u02cc\u026an \u0259p\u0279\u02c8uv\u1d4al, w\u02c8\u028cn pl\u02c8As t\u0259 m\u02c8\u00e6n\u026a\u02a4 \u02c8\u028cpd\u02ccAts. \u00f0\u02cc\u026as \u02c8\u026al\u0259st\u0279\u02ccAts k\u0259mp\u02c8On\u0259nts w\u02c8\u025c\u0279k\u026a\u014b t\u0259\u0261\u02c8\u025b\u00f0\u0259\u0279; \u02ccI t\u02c8i \u026az n\u02cc\u0251t \u0250 \u0283\u02c8\u026apt \u02cc\u026ant\u0259\u0261\u0279\u02c8A\u0283\u0259n, \u0250 k\u02c8\u028cst\u0259m\u0259\u0279 d\u0259pl\u02c8Ym\u0259nt \u0254\u0279 \u0250 m\u02c8\u025b\u0292\u0259\u0279d p\u0279\u02cc\u0251d\u0259kt\u02c8\u026av\u0259Ti \u0279\u0259z\u02c8\u028clt."
+      ],
+      [
+        "\u00f0\u0259 s\u025bpt\u02c8\u025bmb\u0259\u0279 \u0259n\u02c8Wnsm\u0259nt n\u02c8Amz h\u02c8Om, k\u02c8Od, \u02c8\u0254TOp\u02ccIl\u0259t, s\u0259l\u02c8\u025bkt\u1d7bd m\u02c8Ik\u0279\u0259s\u02cc\u0251ft \u03b8\u0279\u02c8i s\u02c8\u026aksti f\u02c8Iv \u02c8\u00e6ps \u00e6nd \u0283\u02cc\u025b\u0279p\u02c8Ynt, w\u026a\u00f0 st\u02c8udiO, \u0261\u02cc\u026ath\u02c8\u028cb k\u02c8Op\u02ccIl\u0259t \u00e6nd f\u02c8Wnd\u0279i d\u0259sk\u0279\u02c8Ibd \u00e6z fj\u02c8u\u02a7\u0259\u0279 \u026aksp\u02c8\u026a\u0279i\u0259ns\u1d7bz. v\u02c8\u025b\u0279\u0259f\u02ccI k\u02c8\u025c\u0279\u0259nt k\u02c8\u028cv\u0259\u0279\u026a\u02a4 \u0279\u02c8\u00e6\u00f0\u0259\u0279 \u00f0\u0259n t\u0279\u02c8iT\u026a\u014b \u00f0\u02c8\u00e6t d\u02c8AT\u1d7bd l\u02c8\u026ast \u00e6z t\u0259d\u02c8Az \u0261\u02cc\u025b\u0279\u0259nt\u02c8i. \u0261\u02cc\u026ath\u02c8\u028cb pl\u02c8\u028c\u0261\u026anz, d\u0259kl\u02c8\u025b\u0279\u0259T\u026av\u02ccA\u02a4\u1d4ant \u02c8\u00e6k\u0283\u0259nz \u00e6nd d\u02c8AT\u0259v\u02cc\u025c\u0279s pl\u02c8\u028c\u0261\u02cc\u026anz \u0279\u0259m\u02c8An d\u0259st\u02c8\u026a\u014bkt. n\u02c8\u025bkst: \u02c8\u026anv\u0259nt\u02cc\u0254\u0279i j\u028a\u0279 \u026akst\u02c8\u025bn\u0283\u1d4anz, k\u0259nf\u02c8\u025c\u0279m \u0279\u02c8OlWt \u00e6nd p\u0259\u0279m\u02c8\u026a\u0283\u0259nz, p\u0279ip\u02c8\u025b\u0279 j\u02c8uz\u0259\u0279 \u0261\u02c8Id\u0259ns, \u00e6nd \u0261\u02c8\u028cv\u0259\u0279n s\u0259p\u02c8\u0254\u0279T\u1d7bd pl\u02c8\u028c\u0261\u026anz s\u02c8\u025bnt\u0279\u0259li."
+      ]
+    ],
+    "phonemesSha256": "e43faf66ee50a4f07ea51f419e2b946dfaf1ec62736ed6235f0eb97a01c3bdfd",
+    "phonemizer": "misaki",
+    "profileId": "am_michael",
+    "recipe": [
+      {
+        "voiceId": "am_michael",
+        "weight": 1.0
+      }
+    ],
+    "speed": 1,
+    "spokenSegments": [
+      "Microsoft's September and November 2026 announcements describe one governed registry for users, I T and builders, not one universal plugin format.",
+      "The decision is governance and inventory: identify supported hosts, assign ownership, and confirm tenant availability before adopting a package. Do not interpret shared discovery as cross-host package compatibility.",
+      "A plugin can contain any combination of reusable skills, tools including connectors, and agents that orchestrate toward a goal. Microsoft announced Plugins navigation in Copilot Home and a public Plugin Catalog for November 17. These announcements do not establish availability in your tenant.",
+      "The announcement places admin review under Agents and Tools in the Microsoft three sixty five admin center. Admins can enable, disable, block or assign plugins. Richard Hogan reports separate registry and interface rollout stages through late November 2026. Prepare user guidance as labels change; this is reporting, not a tenant test.",
+      "Builders package related capabilities and connector or M C P configuration for one admin review, across supported surfaces. Microsoft reported more than 100 plugins at registry introduction; that is an announced count. Earlier Co work reporting also highlights usage-based charges. Check current rates, permissions and lifecycle ownership before budgeting.",
+      "Hypothetical example: a finance team's plugin bundles a skill for expense policy, a connector tool for invoice data, and an agent that reconciles items and flags exceptions for human approval, one package, one admin approval, one place to manage updates. This illustrates components working together; I T is not a shipped integration, a customer deployment or a measured productivity result.",
+      "The September announcement names Home, Code, Autopilot, selected Microsoft three sixty five apps and SharePoint, with Studio, GitHub Copilot and Foundry described as future experiences. Verify current coverage rather than treating that dated list as today's guarantee. GitHub plugins, declarative-agent actions and Dataverse plug-ins remain distinct. Next: inventory your extensions, confirm rollout and permissions, prepare user guidance, and govern supported plugins centrally."
+    ],
+    "voiceTensorSha256": "1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1"
+  },
+  "voiceProfile": {
+    "description": "Stock Kokoro English style pack.",
+    "id": "am_michael",
+    "kind": "stock",
+    "language": "a",
+    "name": "Michael (stock, US)",
+    "pronunciations": {
+      "Cowork": "Co work",
+      "IT": "I T",
+      "MCP": "M C P",
+      "Microsoft 365": "Microsoft three sixty five"
+    },
+    "speed": 1
+  }
+}

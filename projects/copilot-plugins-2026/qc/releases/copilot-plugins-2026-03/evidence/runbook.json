@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "1.0.0",
+  "runbookId": "copilot-plugins-2026",
+  "projectId": "copilot-plugins-2026",
+  "updatedAt": "2026-11-20T11:09:06.530Z",
+  "domainDigest": "724f254c743cc12ad643c7807c45b3c4e4350e87d9d50363caac73937a9317b4",
+  "contentDigest": "49cb8402d7fee759a7a64b1374adc79a8447b11208c2d41d6154360b225235d5",
+  "stage": "qc",
+  "gates": [
+    {
+      "name": "domain",
+      "status": "passed",
+      "evidencePath": "release/domain-pack.json",
+      "evidenceDigest": "197e4fce70d0d7be593922933f718a7fa910f7ad7f45b3b983cc5d46c3f56b50"
+    },
+    {
+      "name": "content",
+      "status": "passed",
+      "evidencePath": "release/content-ir.json",
+      "evidenceDigest": "d68161adf74b837fd57992fa98bb3ffa7b26e365680555e51db3b77faee25641"
+    },
+    {
+      "name": "audio",
+      "status": "passed",
+      "evidencePath": "release/outputs/remotion/qc/audio-qa.json",
+      "evidenceDigest": "20065aacd549b243eea9ed43a4f7a2f70be12ecb92aebf13357d4daf19c74d87"
+    },
+    {
+      "name": "native-office",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    },
+    {
+      "name": "media-analysis",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    },
+    {
+      "name": "audience-alignment",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    },
+    {
+      "name": "release",
+      "status": "passed",
+      "evidencePath": "release/parity-manifest.json",
+      "evidenceDigest": "08494cc8476a670b8969250d4fe27a072977bfa89d1787296a0ec310f8ba8dae"
+    }
+  ],
+  "stages": [
+    {
+      "name": "scaffold",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [],
+      "evidencePaths": [
+        "agent/SWE_AGENT.md"
+      ]
+    },
+    {
+      "name": "research",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "scaffold"
+      ],
+      "evidencePaths": [
+        "canonical/domain-pack.json",
+        "release/domain-pack.json"
+      ]
+    },
+    {
+      "name": "content",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "research"
+      ],
+      "evidencePaths": [
+        "canonical/content-ir.json",
+        "release/content-ir.json",
+        "release/render-spec.json"
+      ]
+    },
+    {
+      "name": "render",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "content"
+      ],
+      "evidencePaths": [
+        "release/outputs/remotion/dist/render.mp4"
+      ]
+    },
+    {
+      "name": "qc",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "render"
+      ],
+      "evidencePaths": [
+        "release/outputs/remotion/qc/audio-qa.json",
+        "release/outputs/remotion/qc/audio-spectrogram.svg",
+        "release/parity-manifest.json"
+      ]
+    },
+    {
+      "name": "delivery",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "qc"
+      ],
+      "evidencePaths": [
+        "release/asset-inventory.json",
+        "release/release-plan.json"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "agent/SWE_AGENT.md",
+      "digest": "779fcdf79c1023366e75233ff161b3e9115df9ed63eb7e15e97007cf7fde6967",
+      "mediaType": "text/markdown",
+      "stage": "scaffold"
+    },
+    {
+      "path": "canonical/domain-pack.json",
+      "digest": "c9151860a045cb0840db7ced84ed746c6cfdf478090a1a046b4bcee5068c3576",
+      "mediaType": "application/json",
+      "stage": "research"
+    },
+    {
+      "path": "release/domain-pack.json",
+      "digest": "197e4fce70d0d7be593922933f718a7fa910f7ad7f45b3b983cc5d46c3f56b50",
+      "mediaType": "application/json",
+      "stage": "research"
+    },
+    {
+      "path": "canonical/content-ir.json",
+      "digest": "d68161adf74b837fd57992fa98bb3ffa7b26e365680555e51db3b77faee25641",
+      "mediaType": "application/json",
+      "stage": "content"
+    },
+    {
+      "path": "release/content-ir.json",
+      "digest": "d68161adf74b837fd57992fa98bb3ffa7b26e365680555e51db3b77faee25641",
+      "mediaType": "application/json",
+      "stage": "content"
+    },
+    {
+      "path": "release/render-spec.json",
+      "digest": "fdc1bc663cf2e32eb4e91fb710ebfbf9e99dcbbd8d7224a130a95b3e30434f35",
+      "mediaType": "application/json",
+      "stage": "content"
+    },
+    {
+      "path": "release/outputs/remotion/dist/render.mp4",
+      "digest": "24535e4c163dffd474fd8e9404f10f07be8afbe5b162d4cfe26af403a61ef160",
+      "mediaType": "video/mp4",
+      "stage": "render"
+    },
+    {
+      "path": "release/outputs/remotion/qc/audio-qa.json",
+      "digest": "20065aacd549b243eea9ed43a4f7a2f70be12ecb92aebf13357d4daf19c74d87",
+      "mediaType": "application/json",
+      "stage": "qc"
+    },
+    {
+      "path": "release/outputs/remotion/qc/audio-spectrogram.svg",
+      "digest": "41fcfae6317c616e64fd73c705855679dbd5f9cf09762840d48178f2c3486954",
+      "mediaType": "image/svg+xml",
+      "stage": "qc"
+    },
+    {
+      "path": "release/parity-manifest.json",
+      "digest": "08494cc8476a670b8969250d4fe27a072977bfa89d1787296a0ec310f8ba8dae",
+      "mediaType": "application/json",
+      "stage": "qc"
+    },
+    {
+      "path": "release/asset-inventory.json",
+      "digest": "44dd218699329164594de7b2d5f7c6d0f79c26f9f7c3b4f3bdacc5d16e4c1bb0",
+      "mediaType": "application/json",
+      "stage": "delivery"
+    },
+    {
+      "path": "release/release-plan.json",
+      "digest": "dac3ef765254b913c255d248f64ec707333a455c857dd82b5b1432e79af79d91",
+      "mediaType": "application/json",
+      "stage": "delivery"
+    }
+  ],
+  "blockers": [
+    "native-office evidence is not bound to the current release.",
+    "media-analysis evidence is not bound to the current release.",
+    "audience-alignment evidence is not bound to the current release."
+  ],
+  "nextAction": "Produce current evidence for: native-office, media-analysis, audience-alignment."
+}

@@ -1,0 +1,522 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "copilot-plugins-2026",
+  "generatedAt": "2026-11-20T00:29:46.271Z",
+  "source": "release",
+  "contentDigest": "c4ef409a3dc70025fa3322cfdd233c20814f125c2ac6072fca96ec9a1ac13d02",
+  "domainDigest": "2b3b15b4f317c75b827bfc7d4478e54854cd5b334856147f45f661b841031e93",
+  "declaredDistribution": "external",
+  "derivedDistribution": "external",
+  "effectiveDistribution": "external",
+  "model": {
+    "id": "a2swe-sentence-embedding",
+    "repository": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "dimensions": 384
+  },
+  "profiles": {
+    "path": "library/assets/alignment/audience-profiles.json",
+    "digest": "cb096e2fb4d0569fce00b636ad65ff5a443f1213c60793605f6fa171d354933b"
+  },
+  "thresholds": {
+    "weakGrounding": 0.45,
+    "leakSimilarity": 0.6,
+    "leakMargin": 0.08,
+    "visualAligned": 0.45,
+    "visualWeak": 0.3,
+    "lowRelevance": 0.18
+  },
+  "sources": [
+    {
+      "sourceId": "src-ignite",
+      "title": "Plugins at Microsoft Ignite 2026",
+      "host": "techcommunity.microsoft.com",
+      "distribution": "public",
+      "basis": "inferred-from-host"
+    },
+    {
+      "sourceId": "src-registry",
+      "title": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+      "host": "techcommunity.microsoft.com",
+      "distribution": "public",
+      "basis": "inferred-from-host"
+    },
+    {
+      "sourceId": "src-cloudblog",
+      "title": "Microsoft adds a plugin registry for Copilot",
+      "host": "themicrosoftcloudblog.com",
+      "distribution": "public",
+      "basis": "inferred-from-host"
+    },
+    {
+      "sourceId": "src-petri",
+      "title": "Copilot Cowork reaches general availability with plugin support",
+      "host": "petri.com",
+      "distribution": "public",
+      "basis": "inferred-from-host"
+    }
+  ],
+  "audiences": {
+    "internal": {
+      "audience": "internal",
+      "label": "Internal: account team and leadership",
+      "ready": true,
+      "readiness": 1,
+      "blockers": [],
+      "warnings": [
+        "bottom-line: weakly grounded sentence (0.282): \"The decision in front of enterprise leaders is governance and inventory, not adoption of a single universal plugin format.\""
+      ],
+      "eligibleEvidence": 18,
+      "totalEvidence": 18,
+      "leadClaim": "c8",
+      "recommendedOrder": [
+        "bottom-line",
+        "boundaries-next-actions",
+        "what-users-gain",
+        "how-builders-package",
+        "what-it-governs",
+        "hypothetical-workflow"
+      ],
+      "sections": [
+        {
+          "sectionId": "bottom-line",
+          "title": "1. The decision: govern, don't assume one format",
+          "relevance": 0.346,
+          "intent": "platform-strategy",
+          "grounding": 0.563,
+          "decision": 0.691,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.771,
+          "rank": 1,
+          "weakSentences": [
+            {
+              "text": "The decision in front of enterprise leaders is governance and inventory, not adoption of a single universal plugin format.",
+              "grounding": 0.282
+            }
+          ]
+        },
+        {
+          "sectionId": "boundaries-next-actions",
+          "title": "6. Unresolved boundaries and next actions",
+          "relevance": 0.29,
+          "intent": "accountability",
+          "grounding": 0.712,
+          "decision": 0.676,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.752,
+          "rank": 2,
+          "weakSentences": []
+        },
+        {
+          "sectionId": "what-users-gain",
+          "title": "2. What users gain",
+          "relevance": 0.295,
+          "intent": "platform-strategy",
+          "grounding": 0.641,
+          "decision": 0.439,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.675,
+          "rank": 3,
+          "weakSentences": []
+        },
+        {
+          "sectionId": "how-builders-package",
+          "title": "4. How builders package capabilities",
+          "relevance": 0.264,
+          "intent": "platform-strategy",
+          "grounding": 0.816,
+          "decision": 0.473,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.667,
+          "rank": 4,
+          "weakSentences": []
+        },
+        {
+          "sectionId": "what-it-governs",
+          "title": "3. What IT governs",
+          "relevance": 0.302,
+          "intent": "blockers",
+          "grounding": 0.83,
+          "decision": 0.388,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.655,
+          "rank": 5,
+          "weakSentences": []
+        },
+        {
+          "sectionId": "hypothetical-workflow",
+          "title": "5. Hypothetical workflow (labeled, not a customer case)",
+          "relevance": 0.306,
+          "intent": "engagement-progress",
+          "grounding": 0.626,
+          "decision": 0.291,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.611,
+          "rank": 6,
+          "weakSentences": []
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "c8",
+          "text": "This evolving Copilot plugin concept is distinct from GitHub Copilot plugin formats (Agent Plugins 1.0 / legacy GitHub Copilot plugins), Microsoft 365 declarative-agent MCP/API actions, and Dataverse .NET plug-ins; the selected sources describe the Microsoft Copilot registry's own skills/tools/agents packaging and do not establish cross-host or cross-format interchangeability.",
+          "eligible": true,
+          "relevance": 0.198,
+          "intent": "platform-strategy",
+          "support": 0.692,
+          "decision": 0.665,
+          "score": 0.598,
+          "rank": 1
+        },
+        {
+          "claimId": "c2",
+          "text": "The Microsoft plugin registry is a shared catalog to discover, publish, manage and govern plugins across supported Copilot experiences, announced for Home (Chat and Cowork), Code, Autopilot, select Microsoft 365 apps and SharePoint, with Copilot Studio, GitHub Copilot and Microsoft Foundry named as future experiences, not current coverage.",
+          "eligible": true,
+          "relevance": 0.194,
+          "intent": "platform-strategy",
+          "support": 0.853,
+          "decision": 0.744,
+          "score": 0.594,
+          "rank": 2
+        },
+        {
+          "claimId": "c3",
+          "text": "IT governs plugins centrally: admins review, approve, assign and enable or disable Microsoft, custom-built and partner plugins under Agents > Tools in the Microsoft 365 admin center / Agent 365 experience.",
+          "eligible": true,
+          "relevance": 0.261,
+          "intent": "blockers",
+          "support": 0.75,
+          "decision": 0.406,
+          "score": 0.583,
+          "rank": 3
+        },
+        {
+          "claimId": "c6",
+          "text": "Independent reporting frames the registry rollout as administrative relabeling as much as new capability: a Message Center post describes a two-stage timeline (registry by late October 2026, UI button renames by late November 2026) that replaces Agents, Agents & Skills and Customize with a single Plugins button, which one independent commentator called sensible but still another terminology change to absorb.",
+          "eligible": true,
+          "relevance": 0.322,
+          "intent": "customer-signals",
+          "support": 0.434,
+          "decision": 0.454,
+          "score": 0.564,
+          "rank": 4
+        },
+        {
+          "claimId": "c7",
+          "text": "Separately, Copilot Cowork reached general availability with third-party plugin support (including Miro and Monday.com) and usage-based Copilot Credits pricing, per independent reporting citing a Microsoft GA announcement and an EVP quote.",
+          "eligible": true,
+          "relevance": 0.251,
+          "intent": "platform-strategy",
+          "support": 0.482,
+          "decision": 0.503,
+          "score": 0.542,
+          "rank": 5
+        },
+        {
+          "claimId": "c4",
+          "text": "Builders package skills, connectors and MCP server metadata/configuration into one plugin and publish that package once for admin review, rather than maintaining separate deployment artifacts per Copilot experience.",
+          "eligible": true,
+          "relevance": 0.219,
+          "intent": "governance",
+          "support": 0.703,
+          "decision": 0.378,
+          "score": 0.53,
+          "rank": 6
+        },
+        {
+          "claimId": "c5",
+          "text": "As announced, Microsoft reported more than 100 plugins available at registry introduction, and on Nov 17, 2026 opened a public Plugin Catalog at aka.ms/plugins for browsing the ecosystem.",
+          "eligible": true,
+          "relevance": 0.189,
+          "intent": "platform-strategy",
+          "support": 0.702,
+          "decision": 0.454,
+          "score": 0.53,
+          "rank": 7
+        },
+        {
+          "claimId": "c1",
+          "text": "A Copilot plugin is a package of skills (reusable instructions), tools (defined inputs/outputs/permissions, including connectors), and agents that orchestrate them toward a goal.",
+          "eligible": true,
+          "relevance": 0.137,
+          "intent": "blockers",
+          "support": 0.617,
+          "decision": 0.555,
+          "score": 0.519,
+          "rank": 8
+        }
+      ],
+      "leakage": []
+    },
+    "external": {
+      "audience": "external",
+      "label": "External: customer and partner executives",
+      "ready": true,
+      "readiness": 1,
+      "blockers": [],
+      "warnings": [
+        "bottom-line: weakly grounded sentence (0.282): \"The decision in front of enterprise leaders is governance and inventory, not adoption of a single universal plugin format.\""
+      ],
+      "eligibleEvidence": 18,
+      "totalEvidence": 18,
+      "leadClaim": "c8",
+      "recommendedOrder": [
+        "bottom-line",
+        "how-builders-package",
+        "boundaries-next-actions",
+        "what-users-gain",
+        "hypothetical-workflow",
+        "what-it-governs"
+      ],
+      "sections": [
+        {
+          "sectionId": "bottom-line",
+          "title": "1. The decision: govern, don't assume one format",
+          "relevance": 0.286,
+          "intent": "assurance",
+          "grounding": 0.563,
+          "decision": 0.691,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.723,
+          "rank": 1,
+          "weakSentences": [
+            {
+              "text": "The decision in front of enterprise leaders is governance and inventory, not adoption of a single universal plugin format.",
+              "grounding": 0.282
+            }
+          ]
+        },
+        {
+          "sectionId": "how-builders-package",
+          "title": "4. How builders package capabilities",
+          "relevance": 0.321,
+          "intent": "architecture-choices",
+          "grounding": 0.816,
+          "decision": 0.473,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.713,
+          "rank": 2,
+          "weakSentences": []
+        },
+        {
+          "sectionId": "boundaries-next-actions",
+          "title": "6. Unresolved boundaries and next actions",
+          "relevance": 0.198,
+          "intent": "assurance",
+          "grounding": 0.712,
+          "decision": 0.676,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.678,
+          "rank": 3,
+          "weakSentences": []
+        },
+        {
+          "sectionId": "what-users-gain",
+          "title": "2. What users gain",
+          "relevance": 0.295,
+          "intent": "architecture-choices",
+          "grounding": 0.641,
+          "decision": 0.439,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.675,
+          "rank": 4,
+          "weakSentences": []
+        },
+        {
+          "sectionId": "hypothetical-workflow",
+          "title": "5. Hypothetical workflow (labeled, not a customer case)",
+          "relevance": 0.373,
+          "intent": "joint-actions",
+          "grounding": 0.626,
+          "decision": 0.291,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.664,
+          "rank": 5,
+          "weakSentences": []
+        },
+        {
+          "sectionId": "what-it-governs",
+          "title": "3. What IT governs",
+          "relevance": 0.225,
+          "intent": "architecture-choices",
+          "grounding": 0.83,
+          "decision": 0.388,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.594,
+          "rank": 6,
+          "weakSentences": []
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "c8",
+          "text": "This evolving Copilot plugin concept is distinct from GitHub Copilot plugin formats (Agent Plugins 1.0 / legacy GitHub Copilot plugins), Microsoft 365 declarative-agent MCP/API actions, and Dataverse .NET plug-ins; the selected sources describe the Microsoft Copilot registry's own skills/tools/agents packaging and do not establish cross-host or cross-format interchangeability.",
+          "eligible": true,
+          "relevance": 0.244,
+          "intent": "architecture-choices",
+          "support": 0.692,
+          "decision": 0.665,
+          "score": 0.644,
+          "rank": 1
+        },
+        {
+          "claimId": "c4",
+          "text": "Builders package skills, connectors and MCP server metadata/configuration into one plugin and publish that package once for admin review, rather than maintaining separate deployment artifacts per Copilot experience.",
+          "eligible": true,
+          "relevance": 0.325,
+          "intent": "architecture-choices",
+          "support": 0.703,
+          "decision": 0.378,
+          "score": 0.636,
+          "rank": 2
+        },
+        {
+          "claimId": "c2",
+          "text": "The Microsoft plugin registry is a shared catalog to discover, publish, manage and govern plugins across supported Copilot experiences, announced for Home (Chat and Cowork), Code, Autopilot, select Microsoft 365 apps and SharePoint, with Copilot Studio, GitHub Copilot and Microsoft Foundry named as future experiences, not current coverage.",
+          "eligible": true,
+          "relevance": 0.175,
+          "intent": "architecture-choices",
+          "support": 0.853,
+          "decision": 0.744,
+          "score": 0.575,
+          "rank": 3
+        },
+        {
+          "claimId": "c3",
+          "text": "IT governs plugins centrally: admins review, approve, assign and enable or disable Microsoft, custom-built and partner plugins under Agents > Tools in the Microsoft 365 admin center / Agent 365 experience.",
+          "eligible": true,
+          "relevance": 0.247,
+          "intent": "architecture-choices",
+          "support": 0.75,
+          "decision": 0.406,
+          "score": 0.569,
+          "rank": 4
+        },
+        {
+          "claimId": "c1",
+          "text": "A Copilot plugin is a package of skills (reusable instructions), tools (defined inputs/outputs/permissions, including connectors), and agents that orchestrate them toward a goal.",
+          "eligible": true,
+          "relevance": 0.174,
+          "intent": "architecture-choices",
+          "support": 0.617,
+          "decision": 0.555,
+          "score": 0.556,
+          "rank": 5
+        },
+        {
+          "claimId": "c6",
+          "text": "Independent reporting frames the registry rollout as administrative relabeling as much as new capability: a Message Center post describes a two-stage timeline (registry by late October 2026, UI button renames by late November 2026) that replaces Agents, Agents & Skills and Customize with a single Plugins button, which one independent commentator called sensible but still another terminology change to absorb.",
+          "eligible": true,
+          "relevance": 0.272,
+          "intent": "risk-mitigation",
+          "support": 0.434,
+          "decision": 0.454,
+          "score": 0.514,
+          "rank": 6
+        },
+        {
+          "claimId": "c7",
+          "text": "Separately, Copilot Cowork reached general availability with third-party plugin support (including Miro and Monday.com) and usage-based Copilot Credits pricing, per independent reporting citing a Microsoft GA announcement and an EVP quote.",
+          "eligible": true,
+          "relevance": 0.222,
+          "intent": "architecture-choices",
+          "support": 0.482,
+          "decision": 0.503,
+          "score": 0.512,
+          "rank": 7
+        },
+        {
+          "claimId": "c5",
+          "text": "As announced, Microsoft reported more than 100 plugins available at registry introduction, and on Nov 17, 2026 opened a public Plugin Catalog at aka.ms/plugins for browsing the ecosystem.",
+          "eligible": true,
+          "relevance": 0.103,
+          "intent": "capabilities",
+          "support": 0.702,
+          "decision": 0.454,
+          "score": 0.444,
+          "rank": 8
+        }
+      ],
+      "leakage": []
+    }
+  },
+  "audiovisual": {
+    "status": "measured",
+    "meanSimilarity": 0.712,
+    "scenes": [
+      {
+        "sceneId": "title",
+        "kind": "title",
+        "visual": null,
+        "similarity": 0.827,
+        "status": "aligned"
+      },
+      {
+        "sceneId": "bottom-line",
+        "kind": "section",
+        "visual": "marp",
+        "similarity": 0.821,
+        "status": "aligned"
+      },
+      {
+        "sceneId": "what-users-gain",
+        "kind": "section",
+        "visual": "excalidraw",
+        "similarity": 0.662,
+        "status": "aligned"
+      },
+      {
+        "sceneId": "what-it-governs",
+        "kind": "section",
+        "visual": "mermaid",
+        "similarity": 0.651,
+        "status": "aligned"
+      },
+      {
+        "sceneId": "how-builders-package",
+        "kind": "section",
+        "visual": "marp",
+        "similarity": 0.777,
+        "status": "aligned"
+      },
+      {
+        "sceneId": "hypothetical-workflow",
+        "kind": "section",
+        "visual": "excalidraw",
+        "similarity": 0.6,
+        "status": "aligned"
+      },
+      {
+        "sceneId": "boundaries-next-actions",
+        "kind": "section",
+        "visual": "marp",
+        "similarity": 0.645,
+        "status": "aligned"
+      }
+    ]
+  }
+}

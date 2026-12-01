@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "1.0.0",
+  "runbookId": "copilot-plugins-2026",
+  "projectId": "copilot-plugins-2026",
+  "updatedAt": "2026-12-01T18:39:22.231Z",
+  "domainDigest": "724f254c743cc12ad643c7807c45b3c4e4350e87d9d50363caac73937a9317b4",
+  "contentDigest": "b52c1c2a2675c7fadf3480c0eea880b3cb0af9f1a02e52b0ea30b4513e1630df",
+  "stage": "content",
+  "gates": [
+    {
+      "name": "domain",
+      "status": "passed",
+      "evidencePath": "canonical/domain-pack.json",
+      "evidenceDigest": "c9151860a045cb0840db7ced84ed746c6cfdf478090a1a046b4bcee5068c3576"
+    },
+    {
+      "name": "content",
+      "status": "passed",
+      "evidencePath": "canonical/content-ir.json",
+      "evidenceDigest": "3ccebf6ef3ec37a955d22cddc409b2069457fb1a4998d94ec911c8339dcdf3dd"
+    },
+    {
+      "name": "audio",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    },
+    {
+      "name": "native-office",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    },
+    {
+      "name": "media-analysis",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    },
+    {
+      "name": "audience-alignment",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    },
+    {
+      "name": "release",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    }
+  ],
+  "stages": [
+    {
+      "name": "scaffold",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [],
+      "evidencePaths": [
+        "agent/SWE_AGENT.md"
+      ]
+    },
+    {
+      "name": "research",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "scaffold"
+      ],
+      "evidencePaths": [
+        "canonical/domain-pack.json"
+      ]
+    },
+    {
+      "name": "content",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "research"
+      ],
+      "evidencePaths": [
+        "canonical/content-ir.json"
+      ]
+    },
+    {
+      "name": "render",
+      "status": "not_started",
+      "owner": "a2swe",
+      "dependencies": [
+        "content"
+      ],
+      "evidencePaths": []
+    },
+    {
+      "name": "qc",
+      "status": "not_started",
+      "owner": "a2swe",
+      "dependencies": [
+        "render"
+      ],
+      "evidencePaths": []
+    },
+    {
+      "name": "delivery",
+      "status": "not_started",
+      "owner": "a2swe",
+      "dependencies": [
+        "qc"
+      ],
+      "evidencePaths": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "agent/SWE_AGENT.md",
+      "digest": "d0e52817cc1af921b5024bfb8adb23aa212beb31ac063adfcaed2b825c48a686",
+      "mediaType": "text/markdown",
+      "stage": "scaffold"
+    },
+    {
+      "path": "canonical/domain-pack.json",
+      "digest": "c9151860a045cb0840db7ced84ed746c6cfdf478090a1a046b4bcee5068c3576",
+      "mediaType": "application/json",
+      "stage": "research"
+    },
+    {
+      "path": "canonical/content-ir.json",
+      "digest": "3ccebf6ef3ec37a955d22cddc409b2069457fb1a4998d94ec911c8339dcdf3dd",
+      "mediaType": "application/json",
+      "stage": "content"
+    }
+  ],
+  "blockers": [
+    "The archived November 20 revision uses the prior canonical narration profile. The current canonical inputs need a new render and review."
+  ],
+  "nextAction": "Produce and verify a new render from the current canonical inputs before promoting a release."
+}
