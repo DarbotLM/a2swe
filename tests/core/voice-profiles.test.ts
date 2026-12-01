@@ -67,6 +67,9 @@ test('stock and Gen-Audio personas include a production-bound synthetic spokespe
     ['anton', 'alice', 'khortana', 'rocky', 'optimus', 'frank', 'nova', 'ivo', 'sable']
   );
   assert.equal(new Set(registry.profiles.map((p) => p.id)).size, 44);
+  for (const { id } of registry.profiles) {
+    validate('ContentIR', { ...content, voice: { ...content.voice, profileId: id } });
+  }
   const nodeAgents = ['darbot_devbox1', 'darbot-devbox2', 'devbox3-agentworkshop-hub', 'devbox4-poweragent', 'darbotlm', 'darbotlabs'];
   const nodeProfiles = nodeAgents.map((name) => {
     const agent = registry.agents[name];

@@ -279,7 +279,7 @@
         },
         "profileId": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9_]+$",
+          "pattern": "^[a-z][a-z0-9_-]+$",
           "maxLength": 80
         },
         "voiceName": {
@@ -363,7 +363,7 @@
         },
         "voiceProfile": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9_]+$",
+          "pattern": "^[a-z][a-z0-9_-]+$",
           "maxLength": 80
         },
         "speed": {
@@ -1906,7 +1906,7 @@
         },
         "profileId": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9_]+$",
+          "pattern": "^[a-z][a-z0-9_-]+$",
           "maxLength": 80
         },
         "agentName": {
