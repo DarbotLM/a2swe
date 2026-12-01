@@ -1506,6 +1506,11 @@ function Invoke-Build {
     # npm ci replaces native modules the running app's Copilot bridge has loaded (EPERM on Windows).
     Stop-A2swe
     Initialize-GateTools
+    if (-not (Get-Tool @('cargo.exe'))) {
+        $cargoHome = if ($env:CARGO_HOME -and (Test-Path (Join-Path $env:CARGO_HOME 'bin/cargo.exe'))) { $env:CARGO_HOME } else { Join-Path $env:USERPROFILE '.cargo' }
+        Add-PathPrefix (Join-Path $cargoHome 'bin')
+        if (-not (Get-Tool @('cargo.exe'))) { Fail 'Cargo is required for the desktop build. Run the Deps step to install Rust.' 2 }
+    }
     if (-not $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER -and -not (Initialize-Msvc)) { Fail "No x64 MSVC desktop toolchain found. From an elevated prompt run: $script:MsvcBuildToolsInstallCommand, or run -Step Deps elevated." 2 }
     $npm = Get-Npm
     $ver = Get-RepoVersion
