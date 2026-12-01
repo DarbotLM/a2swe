@@ -1,0 +1,194 @@
+{
+  "audioCleanup": {
+    "actions": [
+      "speech_dc_highpass",
+      "speech_boundary_fade"
+    ],
+    "after": {
+      "dcOffset": 9.847756290981557e-12,
+      "highFrequencyRatio8k": 4.207317114547519e-05,
+      "rmsDbfs": -26.57763942657931,
+      "spectralFlatness": 7.982027326509812e-09
+    },
+    "before": {
+      "dcOffset": -5.0705610192380846e-05,
+      "highFrequencyRatio8k": 4.2070223928581544e-05,
+      "rmsDbfs": -26.575686223330113,
+      "spectralFlatness": 6.250508606677305e-09
+    },
+    "mode": "auto",
+    "policy": {
+      "lowpassHz": "11500",
+      "mode": "auto"
+    }
+  },
+  "audioFile": "public/assets/gen-audio/audio.wav",
+  "audioSha256": "b0f14d7ca80affacd0b0b1e9eb33c4c942321007ae556ae286d85b9425d62106",
+  "channels": 2,
+  "cleanupPolicy": {
+    "lowpassHz": "11500",
+    "mode": "auto"
+  },
+  "contentDigest": "c63dd94d1e4194c76b1744edcf08c000c2700a9e3494db83fd07caf780bd9348",
+  "durationSeconds": 135.175,
+  "engine": "kokoro_onnx",
+  "forks": {
+    "kokoro": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///Q:/a2swe/.a2swe/speech315/verified-wheels/kokoro-0.9.4-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "83098d9978ecda299c69205d76cc15e8faa053e5267296416c86f1989672e712",
+      "url": "https://github.com/DarbotLM/kokoro/commit/af3f19bff5ecc3cdba4a7be3cbb242ef59f632da",
+      "version": "0.9.4"
+    },
+    "kokoro-onnx": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///Q:/a2swe/.a2swe/speech315/verified-wheels/kokoro_onnx-0.6.1-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "cf3b08b2eabbe2843f57ad525c73072ff446c433dbb5e30b55a2d25803f8d4da",
+      "url": "https://github.com/DarbotLM/kokoro-onnx/commit/40906b172c7cecff3713f8ecae2e5c9a12687717",
+      "version": "0.6.1"
+    },
+    "misaki": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///Q:/a2swe/.a2swe/speech315/verified-wheels/misaki-0.9.4+py315.1-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "c0ae1243c9bf33ae033f1ad4b1df6a16646acbe4c4a41c4adf477d2b8e8f57e7",
+      "url": "https://github.com/DarbotLM/misaki/commit/71ce0f636d5ea3ce58dd9b94e35a99f519f2197c",
+      "version": "0.9.4+py315.1"
+    }
+  },
+  "inputSampleRate": 24000,
+  "interpreter": "Q:\\a2swe\\.a2swe\\speech315\\python.exe",
+  "mastering": {
+    "gainDb": 7.47,
+    "inputLufs": -23.47,
+    "limitedSampleRatio": 0.00799,
+    "maxLimiterReductionDb": 4.46,
+    "outputLufs": -16.07,
+    "outputTruePeakDbtp": -1.5,
+    "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
+    "targetLufs": -16.0,
+    "truePeakCeilingDbtp": -1.5
+  },
+  "models": {
+    "voices": {
+      "path": "C:\\Users\\dayour\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
+      "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+    },
+    "weights": {
+      "path": "C:\\Users\\dayour\\AppData\\Local\\a2swe\\toolbox\\models\\kokoro-v1.0.onnx",
+      "sha256": "2afac5dcad6f19db379e45329f6f2bd2f1eb855c97c3ec2478c58a33e9cf2b44"
+    }
+  },
+  "narrationSha256": "c9eca03096fb325d0c2fe12d1a3eabeef4dc8ec9a7e53368ed382a7ef5aed71b",
+  "producer": "scripts/synthesize-audio.py",
+  "producerSha256": "047e49e7d51cdc2cf04f58950b27d329f9c1ca61849bd7c3a5afa81338cfdea9",
+  "python": "3.15.2",
+  "rawAudio": {
+    "dc": -5.0705604714813797e-05,
+    "peak": 0.5945663452148438,
+    "rms": 0.046904626828599826
+  },
+  "requestedDurationSeconds": 97.0,
+  "requirementsLockSha256": "0dad9987e0adc0574ed09bfa475005edf2828c21ac06f168664384bb5fb58d8c",
+  "sampleRate": 48000,
+  "schemaVersion": "1.0.0",
+  "segments": [
+    {
+      "endSeconds": 22.75,
+      "index": 0,
+      "sceneId": "title",
+      "startSeconds": 0.25,
+      "text": "Governance view: every apparent capability should answer three questions. What code implements it, what external dependency can execute it, and what immutable evidence proves the result? A fixture, mock response or configured adapter does not answer those questions by itself."
+    },
+    {
+      "endSeconds": 46.45,
+      "index": 1,
+      "sceneId": "source-contract",
+      "startSeconds": 23.3,
+      "text": "At the pinned commit, the Python package and its Tauri shell define contracts and orchestration. They do not bundle model weights, vendor secrets or a private production node. The engineering reviewer must therefore pair each code claim with the external artifact that makes that path executable."
+    },
+    {
+      "endSeconds": 76.15,
+      "index": 2,
+      "sceneId": "identity-chain",
+      "startSeconds": 47.0,
+      "text": "The asset envelope turns canonical fields, media checksums and parent identifiers into a stable unit of identity. Relations remain available for inspection, but they do not silently rewrite that identity. A reviewer can follow which script, source, model record and generated media contributed to a published WAV without trusting a display title."
+    },
+    {
+      "endSeconds": 104.5,
+      "index": 3,
+      "sceneId": "permission-chain",
+      "startSeconds": 76.7,
+      "text": "Connector credentials do not authorize a call unless the explicit live switch is also set. Missing consent blocks Agent Yankers before transport probing, and the default transport refuses to open a real call. These are meaningful negative receipts: the platform remains safe precisely because unavailable, mock and refused states stay visible."
+    },
+    {
+      "endSeconds": 134.675,
+      "index": 4,
+      "sceneId": "release-board",
+      "startSeconds": 105.05,
+      "text": "The platform owner records the Windows NSIS and MSI outputs, sidecar protocol handshake, per-node health and readiness, APIM backend policy, model hashes, connector probes and refusal tests. Open controls remain open. The pilot advances only when each row has a digest, a result and an accountable verifier; otherwise the board blocks."
+    }
+  ],
+  "speechRuntimeSha256": "a9e6106191c935032636fc52d1b15feb26695b8c6ac0aefa59e96c1d783923a7",
+  "speechSourcesSha256": "99a2b9ae4160db8d625c38b32ad0ac488d4b3174170500ac88912f446ed3191a",
+  "voice": {
+    "lang": "a",
+    "phonemeSegments": [
+      [
+        "\u0261\u02c8\u028cv\u0259\u0279n\u0259ns vj\u02c8u: \u02c8\u025bv\u0259\u0279i \u0259p\u02c8\u025b\u0279\u0259nt k\u02ccAp\u0259b\u02c8\u026al\u0259Ti \u0283\u02cc\u028ad \u02c8\u00e6ns\u0259\u0279 \u03b8\u0279\u02c8i kw\u02c8\u025bs\u02a7\u1d4anz. w\u02cc\u028ct k\u02c8Od \u02c8\u026ampl\u0259m\u02cc\u025bnts \u026at, w\u02cc\u028ct \u026akst\u02c8\u025c\u0279n\u1d4al d\u0259p\u02c8\u025bnd\u1d4ansi k\u00e6n \u02c8\u025bks\u0259kj\u02ccut \u026at, \u00e6nd w\u02cc\u028ct \u026ammj\u02c8uT\u0259b\u1d4al \u02c8\u025bv\u0259d\u1d4ans p\u0279\u02c8uvz \u00f0\u0259 \u0279\u0259z\u02c8\u028clt? \u0250 f\u02c8\u026aks\u02a7\u0259\u0279, m\u02c8\u0251k \u0279\u0259sp\u02c8\u0251ns \u0254\u0279 k\u0259nf\u02c8\u026a\u0261j\u0259\u0279d \u0259d\u02c8\u00e6pt\u0259\u0279 d\u02c8\u028cz n\u02cc\u0251t \u02c8\u00e6ns\u0259\u0279 \u00f0Oz kw\u02c8\u025bs\u02a7\u1d4anz bI \u026ats\u02c8\u025blf."
+      ],
+      [
+        "\u02cc\u00e6t \u00f0\u0259 p\u02c8\u026and k\u0259m\u02c8\u026at, \u00f0\u0259 p\u02c8I\u03b8\u02cc\u0251n p\u02c8\u00e6k\u026a\u02a4 \u00e6nd \u026ats t\u02c8\u0254\u0279i \u0283\u02c8\u025bl d\u0259f\u02c8In k\u02c8\u0251nt\u0279\u02cc\u00e6kts \u00e6nd \u02cc\u0254\u0279k\u0259st\u0279\u02c8A\u0283\u0259n. \u00f0\u02ccA d\u02c8u n\u02cc\u0251t b\u02c8\u028cnd\u1d4al m\u02c8\u0251d\u1d4al w\u02c8Ats, v\u02c8\u025bnd\u0259\u0279 s\u02c8ik\u0279\u0259ts \u0254\u0279 \u0250 p\u0279\u02c8Iv\u0259t p\u0279\u0259d\u02c8\u028ck\u0283\u0259n n\u02c8Od. \u00f0i \u02cc\u025bn\u02a4\u0259n\u02c8\u026a\u0279\u026a\u014b \u0279\u0259vj\u02c8u\u0259\u0279 m\u02c8\u028cst \u00f0\u02c8\u025b\u0279f\u02cc\u0254\u0279 p\u02c8\u025b\u0279 \u02c8i\u02a7 k\u02c8Od kl\u02c8Am w\u026a\u00f0 \u00f0i \u026akst\u02c8\u025c\u0279n\u1d4al \u02c8\u0251\u0279T\u0259f\u02cc\u00e6kt \u00f0\u00e6t m\u02ccAks \u00f0\u02c8\u00e6t p\u02c8\u00e6\u03b8 \u02c8\u025bks\u0259kj\u02ccuT\u0259b\u1d4al."
+      ],
+      [
+        "\u00f0i \u02c8\u00e6s\u02cc\u025bt \u02c8\u025bnv\u0259l\u02ccOp t\u02c8\u025c\u0279nz k\u0259n\u02c8\u0251n\u0259k\u1d4al f\u02c8ildz, m\u02c8idi\u0259 \u02a7\u02c8\u025bks\u02cc\u028cmz \u00e6nd p\u02c8\u025b\u0279\u1d4ant Id\u02c8\u025bnt\u0259f\u02ccI\u0259\u0279z \u02c8\u026antu \u0250 st\u02c8Ab\u1d4al j\u02c8un\u0259t \u028cv Id\u02c8\u025bnt\u0259Ti. \u0279\u0259l\u02c8A\u0283\u0259nz \u0279\u0259m\u02c8An \u0259v\u02c8Al\u0259b\u1d4al f\u0254\u0279 \u026ansp\u02c8\u025bk\u0283\u0259n, b\u02cc\u028ct \u00f0A d\u02c8u n\u02cc\u0251t s\u02c8Il\u0259ntli \u0279i\u0279\u02c8It \u00f0\u02c8\u00e6t Id\u02c8\u025bnt\u0259Ti. \u0250 \u0279\u0259vj\u02c8u\u0259\u0279 k\u00e6n f\u02c8\u0251lO w\u02cc\u026a\u02a7 sk\u0279\u02c8\u026apt, s\u02c8\u0254\u0279s, m\u02c8\u0251d\u1d4al \u0279\u02c8\u025bk\u0259\u0279d \u00e6nd \u02a4\u02c8\u025bn\u0259\u0279\u02ccAT\u1d7bd m\u02c8idi\u0259 k\u0259nt\u0279\u02c8\u026abjuT\u1d7bd t\u0259 \u0250 p\u02c8\u028cbl\u026a\u0283t d\u02cc\u028cb\u1d4alju\u02ccAv\u02c8i w\u026a\u00f0\u02c8Wt t\u0279\u02c8\u028cst\u026a\u014b \u0250 d\u0259spl\u02c8A t\u02c8IT\u1d4al."
+      ],
+      [
+        "k\u0259n\u02c8\u025bkt\u0259\u0279 k\u0279\u0259d\u02c8\u025bn\u02a7\u1d4alz d\u02c8u n\u02cc\u0251t \u02c8\u0254\u03b8\u0259\u0279\u02ccIz \u0250 k\u02c8\u0254l \u0259nl\u02c8\u025bs \u00f0i \u026akspl\u02c8\u026as\u0259t l\u02c8Iv sw\u02c8\u026a\u02a7 \u026az \u02c8\u0254lsO s\u02c8\u025bt. m\u02c8\u026as\u026a\u014b k\u0259ns\u02c8\u025bnt bl\u02c8\u0251ks \u02c8A\u02a4\u1d4ant j\u02c8\u00e6\u014bk\u0259\u0279z b\u0259f\u02c8\u0254\u0279 t\u0279\u02c8\u00e6nsp\u02cc\u0254\u0279t p\u0279\u02c8Ob\u026a\u014b, \u00e6nd \u00f0\u0259 d\u0259f\u02c8\u0254lt t\u0279\u02c8\u00e6nsp\u02cc\u0254\u0279t \u0279\u0259fj\u02c8uz\u1d7bz t\u028a \u02c8Op\u1d4an \u0250 \u0279\u02c8i\u1d4al k\u02c8\u0254l. \u00f0\u02cciz \u0251\u0279 m\u02c8in\u026a\u014bf\u1d4al n\u02c8\u025b\u0261\u0259T\u026av \u0279\u0259s\u02c8its: \u00f0\u0259 pl\u02c8\u00e6tf\u02cc\u0254\u0279m \u0279\u0259m\u02c8Anz s\u02c8Af p\u0279is\u02c8Isli b\u0259k\u02c8\u028cz \u02cc\u028cn\u0259v\u02c8Al\u0259b\u1d4al, m\u02c8\u0251k \u00e6nd \u0279\u0259fj\u02c8uzd st\u02c8Ats st\u02c8A v\u02c8\u026az\u0259b\u1d4al."
+      ],
+      [
+        "\u00f0\u0259 pl\u02c8\u00e6tf\u02cc\u0254\u0279m \u02c8On\u0259\u0279 \u0279\u0259k\u02c8\u0254\u0279dz \u00f0\u0259 w\u02c8\u026andOz \u02cc\u025bn\u02cc\u025bs\u02ccI\u02c8\u025bs \u00e6nd \u02cc\u025bm\u02cc\u025bs\u02c8I \u02c8Wtp\u02cc\u028ats, s\u02c8Idk\u02cc\u0251\u0279 p\u0279\u02c8OT\u0259k\u02cc\u0254l h\u02c8\u00e6nd\u0283\u02ccAk, p\u025c\u0279n\u02c8Od h\u02c8\u025bl\u03b8 \u00e6nd \u0279\u02c8\u025bdin\u0259s, \u0250 p\u02c8i \u02ccI \u02c8\u025bm b\u02c8\u00e6k\u0259nd p\u02c8\u0251l\u0259si, m\u02c8\u0251d\u1d4al h\u02c8\u00e6\u0283\u1d7bz, k\u0259n\u02c8\u025bkt\u0259\u0279 p\u0279\u02c8Obz \u00e6nd \u0279\u0259fj\u02c8uz\u1d4al t\u02c8\u025bsts. \u02c8Op\u1d4an k\u0259nt\u0279\u02c8Olz \u0279\u0259m\u02c8An \u02c8Op\u1d4an. \u00f0\u0259 p\u02c8Il\u0259t \u0259dv\u02c8\u00e6ns\u1d7bz \u02c8Onli w\u02cc\u025bn \u02c8i\u02a7 \u0279\u02c8O h\u00e6z \u0250 d\u02c8I\u02a4\u02cc\u025bst, \u0250 \u0279\u0259z\u02c8\u028clt \u00e6nd \u0250n \u0259k\u02c8Wnt\u0259b\u0259l v\u02c8\u025b\u0279\u0259f\u02ccI\u0259\u0279; \u02c8\u028c\u00f0\u0259\u0279w\u02ccIz \u00f0\u0259 b\u02c8\u0254\u0279d bl\u02c8\u0251ks."
+      ]
+    ],
+    "phonemesSha256": "303e3a05e550a2ceceeeae45690ead14d947413a7d5205bfd21cf4ea16aeaa92",
+    "phonemizer": "misaki",
+    "profileId": "ivo",
+    "recipe": [
+      {
+        "voiceId": "am_echo",
+        "weight": 1.0
+      }
+    ],
+    "speed": 0.72,
+    "spokenSegments": [
+      "Governance view: every apparent capability should answer three questions. What code implements it, what external dependency can execute it, and what immutable evidence proves the result? A fixture, mock response or configured adapter does not answer those questions by itself.",
+      "At the pinned commit, the Python package and its Tauri shell define contracts and orchestration. They do not bundle model weights, vendor secrets or a private production node. The engineering reviewer must therefore pair each code claim with the external artifact that makes that path executable.",
+      "The asset envelope turns canonical fields, media checksums and parent identifiers into a stable unit of identity. Relations remain available for inspection, but they do not silently rewrite that identity. A reviewer can follow which script, source, model record and generated media contributed to a published WAV without trusting a display title.",
+      "Connector credentials do not authorize a call unless the explicit live switch is also set. Missing consent blocks Agent Yankers before transport probing, and the default transport refuses to open a real call. These are meaningful negative receipts: the platform remains safe precisely because unavailable, mock and refused states stay visible.",
+      "The platform owner records the Windows NSIS and MSI outputs, sidecar protocol handshake, per-node health and readiness, A P I M backend policy, model hashes, connector probes and refusal tests. Open controls remain open. The pilot advances only when each row has a digest, a result and an accountable verifier; otherwise the board blocks."
+    ],
+    "voiceTensorSha256": "3968b92c3c4cd1c4416dbded36c13eaa388a90d5788d02a13e4d781f5f8cf3c3"
+  },
+  "voiceProfile": {
+    "description": "Dry engine-readiness narration.",
+    "id": "ivo",
+    "kind": "persona",
+    "language": "a",
+    "name": "Ivo (Gen-Audio persona)",
+    "pronunciations": {
+      "24 kHz": "24 kilohertz",
+      "ACP": "A C P",
+      "APIM": "A P I M",
+      "Cowork": "co-work",
+      "MCP": "M C P"
+    },
+    "source": "Gen-Audio persona; a2swe stock-pack interpretation",
+    "speed": 0.72,
+    "voiceId": "am_echo"
+  }
+}

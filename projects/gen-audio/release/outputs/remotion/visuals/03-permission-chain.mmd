@@ -1,0 +1,8 @@
+flowchart TD
+ request["REQUEST"] --> credential{"CREDENTIAL + LIVE?"}
+ credential -->|no| mock["MOCK / TOKEN PRESENT"]
+ credential -->|yes| call["LIVE CALL"]
+ request --> consent{"RECORDED CONSENT?"}
+ consent -->|no| refuse["REFUSE BEFORE TRANSPORT"]
+ consent -->|yes| transport{"RUNTIME AVAILABLE?"}
+ transport -->|no| unavailable["INTEGRATION UNAVAILABLE"]

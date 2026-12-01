@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "gen-audio",
+  "precision": 4,
+  "precisionPreset": "standard",
+  "minReviewRounds": 3,
+  "quality": "full",
+  "timeout": "1h",
+  "bonus": {
+    "review": 10,
+    "quality": 0,
+    "grade": 0,
+    "total": 10,
+    "pendingQuality": 0
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "lens": "draft",
+      "lensTitle": "Draft (discarded)",
+      "startedAt": "2026-11-20T13:25:17.077Z",
+      "endedAt": "2026-11-20T13:34:55.733Z",
+      "draft": true,
+      "gatesPassed": true,
+      "gateMessage": "release-verify passed",
+      "reviewRecord": null,
+      "reviewValid": false,
+      "formatsReviewed": [],
+      "findings": [],
+      "resolved": 0,
+      "openHighMedium": 0,
+      "passed": false,
+      "bonus": {
+        "review": 0,
+        "quality": 0,
+        "grade": 0
+      }
+    },
+    {
+      "round": 2,
+      "lens": "source-grounding",
+      "lensTitle": "Source accuracy and grounding",
+      "startedAt": "2026-11-20T13:34:55.733Z",
+      "endedAt": "2026-11-20T13:39:12.196Z",
+      "draft": false,
+      "gatesPassed": true,
+      "gateMessage": "release-verify passed",
+      "reviewRecord": "projects/gen-audio/qc/review/round-2.json",
+      "reviewValid": true,
+      "formatsReviewed": [
+        "html",
+        "adaptiveDeck",
+        "pptx",
+        "docx",
+        "pdf",
+        "png",
+        "jpeg",
+        "remotion"
+      ],
+      "findings": [],
+      "resolved": 0,
+      "openHighMedium": 0,
+      "passed": true,
+      "bonus": {
+        "review": 0,
+        "quality": 0,
+        "grade": 0
+      },
+      "grades": {
+        "audio": {
+          "score": 100,
+          "grade": "A"
+        },
+        "tone": {
+          "score": 67,
+          "grade": "D"
+        },
+        "path": "projects/gen-audio/qc/review/grades-round-2.json"
+      }
+    },
+    {
+      "round": 3,
+      "lens": "audience-narrative",
+      "lensTitle": "Audience and executive narrative",
+      "startedAt": "2026-11-20T13:39:12.196Z",
+      "endedAt": "2026-11-20T13:41:21.764Z",
+      "draft": false,
+      "gatesPassed": true,
+      "gateMessage": "release-verify passed",
+      "reviewRecord": "projects/gen-audio/qc/review/round-3.json",
+      "reviewValid": true,
+      "formatsReviewed": [
+        "html",
+        "adaptiveDeck",
+        "pptx",
+        "docx",
+        "pdf",
+        "png",
+        "jpeg",
+        "remotion"
+      ],
+      "findings": [],
+      "resolved": 0,
+      "openHighMedium": 0,
+      "passed": true,
+      "bonus": {
+        "review": 10,
+        "quality": 0,
+        "grade": 0
+      },
+      "toneFit": {
+        "score": 92,
+        "rubric": "The governed-pilot decision leads consistently, followed by architectural boundaries, dependencies, provenance, failure states, and an accountable production gate. The narrative fits technical leaders and operators, stays evidence-led and confident without sales language, and avoids a feature walkthrough. Minor deduction for dense section framing in several long-form formats; no decision, impact, sequence, or tone defect requires repair."
+      },
+      "grades": {
+        "audio": {
+          "score": 100,
+          "grade": "A"
+        },
+        "tone": {
+          "score": 75,
+          "grade": "C"
+        },
+        "path": "projects/gen-audio/qc/review/grades-round-3.json"
+      }
+    }
+  ]
+}

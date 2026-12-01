@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "gen-audio",
+  "title": "gen-audio-2026-01",
+  "year": 2026,
+  "number": 1,
+  "createdAt": "2026-11-20T12:29:00.181Z",
+  "pipeline": "core-release",
+  "status": "superseded",
+  "source": "qc/revisions/gen-audio-2026-01",
+  "contentDigest": "e777669b5c93cd4c700e82d6a1ca960a0a9e449d2591368110c7a37a5465ed12",
+  "outputs": [
+    {
+      "path": "gen-audio-2026-01-anton-kokoro_onnx.vtt",
+      "role": "captions",
+      "digest": "8c0edc47405c9d71e3932999e2776579f393d2e19b07c2eb9176ff4daca26495",
+      "byteSize": 1981,
+      "mediaType": "text/vtt"
+    },
+    {
+      "path": "gen-audio-2026-01-anton-kokoro_onnx.mp4",
+      "role": "video",
+      "digest": "8c17c2fa0d133100b99e7690c64a8f54b1e34e82824f8c81517dca2d705d3924",
+      "byteSize": 12973934,
+      "mediaType": "video/mp4",
+      "durationSeconds": 90.901,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro_onnx",
+        "profileId": "anton",
+        "voiceName": "Anton (Gen-Audio persona)"
+      },
+      "releaseDigest": "d7137fa59caa050c64b2d5f98e5939fa5729ca88ec21b8ea8d1e0c3b0945f89a",
+      "package": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 16.067
+        },
+        {
+          "id": "pipeline",
+          "startSeconds": 16.067,
+          "endSeconds": 33.467
+        },
+        {
+          "id": "boundaries",
+          "startSeconds": 33.467,
+          "endSeconds": 51.967
+        },
+        {
+          "id": "assets",
+          "startSeconds": 51.967,
+          "endSeconds": 70.767
+        },
+        {
+          "id": "gate",
+          "startSeconds": 70.767,
+          "endSeconds": 90.9
+        }
+      ],
+      "captions": "gen-audio-2026-01-anton-kokoro_onnx.vtt"
+    }
+  ],
+  "notes": [
+    "Rendered 1 complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.",
+    "Render profile: full (30 fps)."
+  ]
+}

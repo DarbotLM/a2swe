@@ -1,0 +1,336 @@
+{
+  "schemaVersion": "1.0.0",
+  "domainId": "gen-audio",
+  "kind": "tool",
+  "canonicalName": "Gen-Audio Framework",
+  "asOf": "2026-11-20",
+  "windowStart": "2026-02-20",
+  "timezone": "UTC",
+  "state": "ready",
+  "sources": [
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "src-readme",
+      "domainId": "gen-audio",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/README.md",
+      "publisher": "DarbotLabs",
+      "title": "README",
+      "publicationDate": null,
+      "modifiedDate": null,
+      "retrievedAt": "2026-11-20T12:24:19.500Z",
+      "dateEvidence": "Pinned commit URL and intake retrieval timestamp; source publication date is not established.",
+      "contentHash": "b4aa2ecb79cd2613cb23956d30383129d86fd4d0fb525f7b724a0326c17b20a1",
+      "distribution": "public"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "src-architecture",
+      "domainId": "gen-audio",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ARCHITECTURE.md",
+      "publisher": "DarbotLabs",
+      "title": "Architecture",
+      "publicationDate": null,
+      "modifiedDate": null,
+      "retrievedAt": "2026-11-20T12:24:19.510Z",
+      "dateEvidence": "Pinned commit URL and intake retrieval timestamp; source publication date is not established.",
+      "contentHash": "f87057ca24b1c387700525d9a6a142330662a8beb33ef458b0ff667732a6d230",
+      "distribution": "public"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "src-serve-apim",
+      "domainId": "gen-audio",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/SERVE_APIM.md",
+      "publisher": "DarbotLabs",
+      "title": "Per-node Serve and APIM",
+      "publicationDate": null,
+      "modifiedDate": null,
+      "retrievedAt": "2026-11-20T12:24:19.518Z",
+      "dateEvidence": "Pinned commit URL and intake retrieval timestamp; source publication date is not established.",
+      "contentHash": "85e245671459add32fa1b7d91092450f7b8888f1dfe76c2467875ca64106bf57",
+      "distribution": "public"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "src-connectors",
+      "domainId": "gen-audio",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/CONNECTORS.md",
+      "publisher": "DarbotLabs",
+      "title": "Connectors",
+      "publicationDate": null,
+      "modifiedDate": null,
+      "retrievedAt": "2026-11-20T12:24:19.529Z",
+      "dateEvidence": "Pinned commit URL and intake retrieval timestamp; source publication date is not established.",
+      "contentHash": "85f150cdc7425ed20e098d3a44468d152932d1cd2b7bc05ecfa8482d9b0aa3bf",
+      "distribution": "public"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "src-assets",
+      "domainId": "gen-audio",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ASSET_OBJECT_MODEL.md",
+      "publisher": "DarbotLabs",
+      "title": "Asset object model v1",
+      "publicationDate": null,
+      "modifiedDate": null,
+      "retrievedAt": "2026-11-20T12:24:19.543Z",
+      "dateEvidence": "Pinned commit URL and intake retrieval timestamp; source publication date is not established.",
+      "contentHash": "c99bdb6c3136f449a7f9ab81a023e29cda303a26e15271ab5b46884dfd7e116e",
+      "distribution": "public"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "src-agentyankers",
+      "domainId": "gen-audio",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/AGENTYANKERS.md",
+      "publisher": "DarbotLabs",
+      "title": "AgentYankers",
+      "publicationDate": null,
+      "modifiedDate": null,
+      "retrievedAt": "2026-11-20T12:24:19.553Z",
+      "dateEvidence": "Pinned commit URL and intake retrieval timestamp; source publication date is not established.",
+      "contentHash": "f1c7560193cd05dad53fc48a219e81f495a9a0bca94bcd82420d1774b5331532",
+      "distribution": "public"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "src-agent-yankers",
+      "domainId": "gen-audio",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/AGENT_YANKERS.md",
+      "publisher": "DarbotLabs",
+      "title": "Agent Yankers",
+      "publicationDate": null,
+      "modifiedDate": null,
+      "retrievedAt": "2026-11-20T12:24:19.562Z",
+      "dateEvidence": "Pinned commit URL and intake retrieval timestamp; source publication date is not established.",
+      "contentHash": "d71b0f9dba6ed2d15745b260f4b6da7558d5a8b041a259dea87857b9e0149ec5",
+      "distribution": "public"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "src-production",
+      "domainId": "gen-audio",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/PRODUCTION_COMPLETION_SPEC.md",
+      "publisher": "DarbotLabs",
+      "title": "Production completion",
+      "publicationDate": null,
+      "modifiedDate": null,
+      "retrievedAt": "2026-11-20T12:24:19.571Z",
+      "dateEvidence": "Pinned commit URL and intake retrieval timestamp; source publication date is not established.",
+      "contentHash": "b8c22363ca25833c4027185046cb2ddbd392259e4ecb0cb05540b9a13750664b",
+      "distribution": "public"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "src-voices",
+      "domainId": "gen-audio",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/VOICES.md",
+      "publisher": "DarbotLabs",
+      "title": "Voices",
+      "publicationDate": null,
+      "modifiedDate": null,
+      "retrievedAt": "2026-11-20T12:24:19.589Z",
+      "dateEvidence": "Pinned commit URL and intake retrieval timestamp; source publication date is not established.",
+      "contentHash": "323262c31e2db8016ca078202c3605928f5302b3ad60ecce1852d345f4a0c776",
+      "distribution": "public"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "src-pyproject",
+      "domainId": "gen-audio",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/pyproject.toml",
+      "publisher": "DarbotLabs",
+      "title": "pyproject.toml",
+      "publicationDate": null,
+      "modifiedDate": null,
+      "retrievedAt": "2026-11-20T12:24:19.607Z",
+      "dateEvidence": "Pinned commit URL and intake retrieval timestamp; source publication date is not established.",
+      "contentHash": "3c0c1e62e83f91dd050eb8876a3a7b54e68851d63bed1b88267fb20dc5ec8acd",
+      "distribution": "public"
+    }
+  ],
+  "evidence": [
+    {
+      "evidenceId": "ev-python",
+      "sourceId": "src-architecture",
+      "sourceDigest": "f87057ca24b1c387700525d9a6a142330662a8beb33ef458b0ff667732a6d230",
+      "locator": "opening paragraph",
+      "quote": "gen-audio is a small Python 3.14 toolkit (`requires-python` is `>=3.14,<3.15`).",
+      "quoteDigest": "9dbc6da54aa0d15c60c0a3db7ef3c2b1df7a26ebc22116800c45875dc943187c"
+    },
+    {
+      "evidenceId": "ev-publish",
+      "sourceId": "src-architecture",
+      "sourceDigest": "f87057ca24b1c387700525d9a6a142330662a8beb33ef458b0ff667732a6d230",
+      "locator": "24 kHz publish path",
+      "quote": "Podcast delivery in this toolkit is mono, 24 kHz. `improve()` is the only function that defines that deliverable. Cube revision does not resample and does not replace this chain.",
+      "quoteDigest": "fadfd3eeb8df13ec5eda090ec55315f0a734d02bb9685cb3def6396cc1fd450f"
+    },
+    {
+      "evidenceId": "ev-registry",
+      "sourceId": "src-architecture",
+      "sourceDigest": "f87057ca24b1c387700525d9a6a142330662a8beb33ef458b0ff667732a6d230",
+      "locator": "Engines",
+      "quote": "`gen_audio.engines` is a registry, not a loader.",
+      "quoteDigest": "4b2e4c1a4a632a9169117840a6d264623ec29a6712016de52ceb40227125eae4"
+    },
+    {
+      "evidenceId": "ev-weights",
+      "sourceId": "src-voices",
+      "sourceDigest": "323262c31e2db8016ca078202c3605928f5302b3ad60ecce1852d345f4a0c776",
+      "locator": "opening boundary",
+      "quote": "Nothing in this layer downloads weights or writes audio. Kokoro `.pt` packs, ONNX files, VibeVoice checkpoints, and PersonaPlex weights stay outside the git repo.",
+      "quoteDigest": "09185d7ca55e5a567f40942e0228d621ecba899fe0832049698f44bb594035d2"
+    },
+    {
+      "evidenceId": "ev-serve",
+      "sourceId": "src-serve-apim",
+      "sourceDigest": "85e245671459add32fa1b7d91092450f7b8888f1dfe76c2467875ca64106bf57",
+      "locator": "opening boundary",
+      "quote": "This repository does not ship an APIM policy file and does not open a socket on import. `gen_audio.serve` builds the node URLs and the health and ready JSON. `python -m gen_audio.node_http` is the loopback process that serves those routes.",
+      "quoteDigest": "b427c103e451ab917d644e95c22883c62d3d1327af1274207d863e0f63f21753"
+    },
+    {
+      "evidenceId": "ev-power",
+      "sourceId": "src-serve-apim",
+      "sourceDigest": "85e245671459add32fa1b7d91092450f7b8888f1dfe76c2467875ca64106bf57",
+      "locator": "Power Table",
+      "quote": "The Power Table is the inventory of machines that actually run the deployment. APIM backends and clients are filled from rows, one row per process.",
+      "quoteDigest": "bc068853720a824c5a2aaae25b6b4980d2d43725fb6d923e24f7f055632fd356"
+    },
+    {
+      "evidenceId": "ev-live",
+      "sourceId": "src-connectors",
+      "sourceDigest": "85f150cdc7425ed20e098d3a44468d152932d1cd2b7bc05ecfa8482d9b0aa3bf",
+      "locator": "connector gate",
+      "quote": "A credential alone does not send the prompt. Set `GEN_AUDIO_CONNECTOR_LIVE=1` as well.",
+      "quoteDigest": "9ec5e6ad276a26273dd2bd5e4fe5267d298e8d399437e259866ac66fbd21dcc5"
+    },
+    {
+      "evidenceId": "ev-mcp",
+      "sourceId": "src-connectors",
+      "sourceDigest": "85f150cdc7425ed20e098d3a44468d152932d1cd2b7bc05ecfa8482d9b0aa3bf",
+      "locator": "MCP tools",
+      "quote": "`initialize` accepts protocol versions `2024-11-05` and `2025-03-26` and stores no session.",
+      "quoteDigest": "dde284133a28dbf8a4415531c7b329b87bb54d8e33ccaa52d9e05c179cb95724"
+    },
+    {
+      "evidenceId": "ev-acp",
+      "sourceId": "src-architecture",
+      "sourceDigest": "f87057ca24b1c387700525d9a6a142330662a8beb33ef458b0ff667732a6d230",
+      "locator": "Connectors table",
+      "quote": "| ACP | `gen-audio-acp` | In-memory `sessionId`, required by ACP, dropped on `session/cancel`. | `health` / `status` return connector health. Other prompts call MCP voice-profile and UI tools and emit `tool_call` updates. It does not call vendor APIs and it does not invent speech. |",
+      "quoteDigest": "b7950e8a1b179362ee57778cb7ccd32ab74403fc195405aa6ca2782a8525b020"
+    },
+    {
+      "evidenceId": "ev-asset",
+      "sourceId": "src-assets",
+      "sourceDigest": "c99bdb6c3136f449a7f9ab81a023e29cda303a26e15271ab5b46884dfd7e116e",
+      "locator": "Identity and hashing",
+      "quote": "The uid hashes an allowlisted identity projection only:",
+      "quoteDigest": "e32cac6b31f7853a6bd6430866c7e3281f2786a48aa592fe1055c467a5e01775"
+    },
+    {
+      "evidenceId": "ev-consent",
+      "sourceId": "src-agent-yankers",
+      "sourceDigest": "d71b0f9dba6ed2d15745b260f4b6da7558d5a8b041a259dea87857b9e0149ec5",
+      "locator": "Consent",
+      "quote": "Every mark has `is_agent` and a `consent` object (`opt_in`, `recorded`, `recorded_at`, `method`, `record_ref`, `parties`, `statement`). `is_agent: true` means the mark is an agent. `is_agent: false` means a person. Neither value skips the check.",
+      "quoteDigest": "8c30942a0f6193f42413d4e4a7ef1928b59dba8031fd40b66c213db13f0b3639"
+    },
+    {
+      "evidenceId": "ev-stub",
+      "sourceId": "src-agent-yankers",
+      "sourceDigest": "d71b0f9dba6ed2d15745b260f4b6da7558d5a8b041a259dea87857b9e0149ec5",
+      "locator": "What is stubbed",
+      "quote": "`StubLiveKitTransport` is the default call transport. It does not import a LiveKit SDK and does not load PersonaPlex. `probe` lists unset variable names and the missing runtimes. `open_session` raises `IntegrationUnavailable` and writes no audio. Setting the four credential variables does not make it runnable.",
+      "quoteDigest": "e7fccdb0ee04bef28092b633c2965b77e67f0f57e1ef693f34eb4a27156cdf62"
+    },
+    {
+      "evidenceId": "ev-windows",
+      "sourceId": "src-production",
+      "sourceDigest": "b8c22363ca25833c4027185046cb2ddbd392259e4ecb0cb05540b9a13750664b",
+      "locator": "Windows package and tray service",
+      "quote": "`scripts/build-tauri-windows.ps1` is the only build script; SMAX runs it. There is no Linux or macOS build script (the Linux `build-tauri.sh` was retired). CI's rust job checks the desktop crate on Linux with `cargo check -p gen-audio-desktop` and builds no installer.",
+      "quoteDigest": "921b159c1037bfe892ea3022083e43b560b1ec31e1d25b4bfb5780315f8e5887"
+    },
+    {
+      "evidenceId": "ev-open",
+      "sourceId": "src-production",
+      "sourceDigest": "b8c22363ca25833c4027185046cb2ddbd392259e4ecb0cb05540b9a13750664b",
+      "locator": "Gap inventory",
+      "quote": "| Real MP3, LUFS, auth on `/genaid-audio`, GPU cancel, chunk-and-stitch | Review P0/P1 unchecked boxes | High | Open. Listed in the review. Not claimed fixed. |",
+      "quoteDigest": "e8b24eda69e0d8a311d4332fd0e828e5424a278131100e399f4e8c94ff8175f3"
+    }
+  ],
+  "claims": [
+    {
+      "claimId": "c1",
+      "wording": "gen-audio is a Python 3.14 toolkit whose publish chain produces mono 24 kHz audio; cube revision is a separate heuristic and does not replace that chain.",
+      "evidenceIds": [
+        "ev-python",
+        "ev-publish"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c2",
+      "wording": "The engine registry is not a runtime loader, and model packs, checkpoints, ONNX files and PersonaPlex weights remain outside the repository.",
+      "evidenceIds": [
+        "ev-registry",
+        "ev-weights"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c3",
+      "wording": "The repository builds per-node service URLs, health and readiness JSON, and Power Table rows, but it does not include an APIM policy or start a production Serve deployment.",
+      "evidenceIds": [
+        "ev-serve",
+        "ev-power"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c4",
+      "wording": "Vendor connectors return mock envelopes unless the explicit live flag and credentials enable an HTTP call; MCP initialize is stateless, while ACP maintains an in-memory session identifier until cancellation.",
+      "evidenceIds": [
+        "ev-live",
+        "ev-mcp",
+        "ev-acp"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c5",
+      "wording": "The asset model derives a stable identifier from an allowlisted, digest-bound identity projection, separating hashed identity from unhashed relations, display and extensions.",
+      "evidenceIds": [
+        "ev-asset"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c6",
+      "wording": "Agent Yankers enforces recorded consent for both agents and people; the default transport and show-audio adapters are not production call or speech runtimes.",
+      "evidenceIds": [
+        "ev-consent",
+        "ev-stub"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c7",
+      "wording": "Windows packaging is defined around a Tauri NSIS/MSI build and sidecar MCP handshake, while MP3, LUFS, endpoint auth, GPU cancellation and chunk-and-stitch remain open production work.",
+      "evidenceIds": [
+        "ev-windows",
+        "ev-open"
+      ],
+      "disposition": "supported"
+    }
+  ],
+  "knownGaps": [
+    "No model weights, vendor credentials, APIM policy or reachable private production node are included.",
+    "Source snapshots establish implementation and documented gaps at pinned commit 1ade3411d21b13c87032635e7c19d755e20a3841, not current runtime availability.",
+    "Publication dates are not established for the repository files; only pinned retrieval identity and time are recorded."
+  ]
+}

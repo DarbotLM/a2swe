@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "gen-audio",
+  "title": "gen-audio-2026-03",
+  "year": 2026,
+  "number": 3,
+  "createdAt": "2026-11-20T12:50:05.823Z",
+  "pipeline": "core-release",
+  "status": "current",
+  "source": "qc/revisions/gen-audio-2026-03",
+  "contentDigest": "c63dd94d1e4194c76b1744edcf08c000c2700a9e3494db83fd07caf780bd9348",
+  "outputs": [
+    {
+      "path": "gen-audio-2026-03-ivo-kokoro_onnx.vtt",
+      "role": "captions",
+      "digest": "3ce9b9a50af56f534ddee17c7654b1fe7b2b9da76888a9a882469ef3c0545deb",
+      "byteSize": 2073,
+      "mediaType": "text/vtt"
+    },
+    {
+      "path": "gen-audio-2026-03-ivo-kokoro_onnx.mp4",
+      "role": "video",
+      "digest": "6f91ccc83907b127809addb36266874a1629a4e99cb449a190b6291c4c0e165d",
+      "byteSize": 17429640,
+      "mediaType": "video/mp4",
+      "durationSeconds": 135.211,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro_onnx",
+        "profileId": "ivo",
+        "voiceName": "Ivo (Gen-Audio persona)"
+      },
+      "releaseDigest": "c47ad5ccbb9eab69c387c828e2f70adc09a5673f415868f959dc1efdff8a89db",
+      "package": "release",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 23.033
+        },
+        {
+          "id": "source-contract",
+          "startSeconds": 23.033,
+          "endSeconds": 46.733
+        },
+        {
+          "id": "identity-chain",
+          "startSeconds": 46.733,
+          "endSeconds": 76.433
+        },
+        {
+          "id": "permission-chain",
+          "startSeconds": 76.433,
+          "endSeconds": 104.8
+        },
+        {
+          "id": "release-board",
+          "startSeconds": 104.8,
+          "endSeconds": 135.2
+        }
+      ],
+      "captions": "gen-audio-2026-03-ivo-kokoro_onnx.vtt"
+    }
+  ],
+  "notes": [
+    "Rendered 1 complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.",
+    "Render profile: full (30 fps).",
+    "Promoted ivo-kokoro_onnx to release/; the other variant packages remain local under qc/revisions/gen-audio-2026-03.",
+    "Run review: precision 4 (standard), passed at round 3; lenses 1:draft, 2:source-grounding+, 3:audience-narrative+; bonus +10 (review 10, quality 0, grades 0).",
+    "Run grade: audio A (100), tone C (75); details projects/gen-audio/qc/review/grades-round-3.json.",
+    "Run budget: timeout 1h, quality full, module finalize 2m24s left of 2m24s · session 43m55s left · extra 41m31s · points 32/120 (+10 bonus) · review round 3/4."
+  ]
+}

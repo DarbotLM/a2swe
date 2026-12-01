@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "Gen-Audio Framework Bakeoff Challenge",
+  "kind": "tool",
+  "brief": "Create the next a2swe bakeoff challenge for darbotlabs/gen-audio at pinned commit 1ade3411d21b13c87032635e7c19d755e20a3841. Build a domain SWE agent and a source-backed technical leadership package covering the full framework: Python 3.14 audio pipeline and publish chain, Tauri/Windows build and packaging process, engines and model-weight boundaries, per-node Serve and APIM Power Table connection, MCP tools, stateless MCP HTTP/control semantics, ACP and generation session semantics, connectors and live/mocked behavior, the digest-bound asset object/lineage model, and the current AgentYankers format and consent gates. Distinguish implemented behavior, configured behavior, fixtures, unavailable adapters, and open production work; never imply that model weights, vendor credentials, an APIM policy, or a reachable private production node are included. Run the adversarial video bakeoff with one retained/rejected original baseline and two independently authored challengers using distinct supported story perspectives, transcripts, measured pace and energy, and authored visual sources. For all three archived treatments, compare the complete output set: 1080p narrated MP4, PowerPoint, HTML, AdaptiveDeck, editable Word/PDF, PNG/JPEG overviews, shared visual sources and rendered assets, media QC, and parity digests. Preserve every archived package and source receipt, publish a clear output/asset comparison in the bakeoff QC report, promote only the evidence-recommended eligible winner, and complete all release, office, analysis, alignment, and runbook checks.",
+  "audience": "Technical leaders, platform operators, engineering managers, and bakeoff reviewers",
+  "sources": [
+    "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/README.md",
+    "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ARCHITECTURE.md",
+    "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/SERVE_APIM.md",
+    "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/CONNECTORS.md",
+    "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ASSET_OBJECT_MODEL.md",
+    "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/AGENTYANKERS.md",
+    "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/AGENT_YANKERS.md",
+    "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/PRODUCTION_COMPLETION_SPEC.md",
+    "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/REVIEW_BUGBASH.md",
+    "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/VOICES.md",
+    "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/genlm-audio/REVIEW-2026-10-06.md",
+    "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/pyproject.toml"
+  ],
+  "libraryPaths": [],
+  "voiceProfile": "anton",
+  "speed": 1,
+  "formats": [
+    "html",
+    "adaptiveDeck",
+    "pptx",
+    "docx",
+    "pdf",
+    "png",
+    "jpeg",
+    "remotion"
+  ],
+  "mode": "auto",
+  "distribution": "external",
+  "evaluation": "adversarial-bakeoff",
+  "timeout": "1h",
+  "quality": "full",
+  "id": "gen-audio"
+}
