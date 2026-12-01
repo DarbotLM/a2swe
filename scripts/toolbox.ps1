@@ -1733,8 +1733,8 @@ function Enter-RepositoryLease([string]$Repository,[int]$TimeoutSeconds=30) {
                 $alive=$false
                 try {Get-Process -Id ([int]$observed.pid) -ErrorAction Stop|Out-Null;$alive=$true} catch {}
                 $age=[DateTime]::UtcNow-[DateTime]::Parse($observed.acquiredAt).ToUniversalTime()
-                $stale=(-not $alive -and $age.TotalSeconds -gt 1) -or $age.TotalDays -gt 1
-            } else {$stale=((Get-Date)-((Get-Item -LiteralPath $lock).LastWriteTimeUtc)).TotalSeconds -gt 10}
+                $stale=-not $alive -and $age.TotalSeconds -gt 1
+            } else {$stale=([DateTime]::UtcNow-((Get-Item -LiteralPath $lock).LastWriteTimeUtc)).TotalSeconds -gt 10}
             if($stale){
                 $claimed="$lock.stale-$PID-$([guid]::NewGuid().ToString('N'))"
                 try {Rename-Item -LiteralPath $lock -NewName (Split-Path -Leaf $claimed) -ErrorAction Stop}catch{continue}
