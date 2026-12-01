@@ -16,7 +16,10 @@ These are objective measurements. They do not replace listening and viewing.
 | Revision | Status | Output | Voice | Size | Duration | LUFS | True peak | Pause floor | Speech HF>8k | Longest pause | Flicker | Motion <2 Hz | Body detail | Findings |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | copilot-plugins-2026-01 | superseded | copilot-plugins-2026-01-am_michael-kokoro.mp4 | am_michael / kokoro | 1920x1080 | 166.5 s | -16.1 | -1.5 dBTP | -62.1 dBFS | 0.35% | 1.68 s | 0.00 s | 87.4% | 18.8% | none |
-| copilot-plugins-2026-02 | current | copilot-plugins-2026-02-am_michael-kokoro.mp4 | am_michael / kokoro | 1920x1080 | 166.5 s | -16.1 | -1.5 dBTP | -62.2 dBFS | 0.35% | 1.68 s | 0.00 s | 87.4% | 18.8% | none |
+| copilot-plugins-2026-02 | superseded | copilot-plugins-2026-02-am_michael-kokoro.mp4 | am_michael / kokoro | 1920x1080 | 166.5 s | -16.1 | -1.5 dBTP | -62.2 dBFS | 0.35% | 1.68 s | 0.00 s | 87.4% | 18.8% | none |
+| copilot-plugins-2026-03 | superseded | copilot-plugins-2026-03-am_michael-kokoro.mp4 | am_michael / kokoro | 1920x1080 | 164.2 s | -16.1 | -1.5 dBTP | -64.0 dBFS | 0.35% | 1.68 s | 0.00 s | 87.8% | 19.1% | none |
+| copilot-plugins-2026-04 | superseded | copilot-plugins-2026-04-agent-darbotlm-kokoro.mp4 | agent-darbotlm / kokoro | 1920x1080 | 135.3 s | -16.1 | -1.5 dBTP | -71.2 dBFS | 1.26% | 1.55 s | 0.00 s | 87.8% | 19.1% | none |
+| copilot-plugins-2026-05 | current | copilot-plugins-2026-05-agent-darbotlm-kokoro.mp4 | agent-darbotlm / kokoro | 1920x1080 | 135.4 s | -16.1 | -1.5 dBTP | -70.9 dBFS | 1.26% | 1.52 s | 0.00 s | 87.8% | 19.1% | none |
 
 ## Findings by revision
 
@@ -53,6 +56,31 @@ Evidence: [analysis](copilot-plugins-2026-01/copilot-plugins-2026-01-am_michael-
 * info: No visible motion for 14.1 s from 151.867 s.
 
 Evidence: [analysis](copilot-plugins-2026-02/copilot-plugins-2026-02-am_michael-kokoro/analysis.json), [spectrogram](copilot-plugins-2026-02/copilot-plugins-2026-02-am_michael-kokoro/spectrogram.jpg), [speech spectrogram](copilot-plugins-2026-02/copilot-plugins-2026-02-am_michael-kokoro/spectrogram-speech.jpg), [video spectrogram](copilot-plugins-2026-02/copilot-plugins-2026-02-am_michael-kokoro/video-spectrogram.jpg), [spatial spectrogram](copilot-plugins-2026-02/copilot-plugins-2026-02-am_michael-kokoro/spatial-spectrogram.jpg), [layers](copilot-plugins-2026-02/copilot-plugins-2026-02-am_michael-kokoro/layers.png), [frames](copilot-plugins-2026-02/copilot-plugins-2026-02-am_michael-kokoro/contact-sheet.jpg).
+
+### copilot-plugins-2026-03 copilot-plugins-2026-03-am_michael-kokoro.mp4
+
+* info: Left and right channels carry identical mono narration.
+* info: No visible motion for 11.167 s from 1.6 s.
+* info: No visible motion for 10.533 s from 105.467 s.
+* info: No visible motion for 9.6 s from 122.067 s.
+* info: No visible motion for 8.1 s from 135.833 s.
+* info: No visible motion for 8.667 s from 155 s.
+
+Evidence: [analysis](copilot-plugins-2026-03/copilot-plugins-2026-03-am_michael-kokoro/analysis.json), [spectrogram](copilot-plugins-2026-03/copilot-plugins-2026-03-am_michael-kokoro/spectrogram.jpg), [speech spectrogram](copilot-plugins-2026-03/copilot-plugins-2026-03-am_michael-kokoro/spectrogram-speech.jpg), [video spectrogram](copilot-plugins-2026-03/copilot-plugins-2026-03-am_michael-kokoro/video-spectrogram.jpg), [spatial spectrogram](copilot-plugins-2026-03/copilot-plugins-2026-03-am_michael-kokoro/spatial-spectrogram.jpg), [layers](copilot-plugins-2026-03/copilot-plugins-2026-03-am_michael-kokoro/layers.png), [frames](copilot-plugins-2026-03/copilot-plugins-2026-03-am_michael-kokoro/contact-sheet.jpg).
+
+### copilot-plugins-2026-04 copilot-plugins-2026-04-agent-darbotlm-kokoro.mp4
+
+* info: Left and right channels carry identical mono narration.
+* info: No visible motion for 9 s from 1.6 s.
+
+Evidence: [analysis](copilot-plugins-2026-04/copilot-plugins-2026-04-agent-darbotlm-kokoro/analysis.json), [spectrogram](copilot-plugins-2026-04/copilot-plugins-2026-04-agent-darbotlm-kokoro/spectrogram.jpg), [speech spectrogram](copilot-plugins-2026-04/copilot-plugins-2026-04-agent-darbotlm-kokoro/spectrogram-speech.jpg), [video spectrogram](copilot-plugins-2026-04/copilot-plugins-2026-04-agent-darbotlm-kokoro/video-spectrogram.jpg), [spatial spectrogram](copilot-plugins-2026-04/copilot-plugins-2026-04-agent-darbotlm-kokoro/spatial-spectrogram.jpg), [layers](copilot-plugins-2026-04/copilot-plugins-2026-04-agent-darbotlm-kokoro/layers.png), [frames](copilot-plugins-2026-04/copilot-plugins-2026-04-agent-darbotlm-kokoro/contact-sheet.jpg).
+
+### copilot-plugins-2026-05 copilot-plugins-2026-05-agent-darbotlm-kokoro.mp4
+
+* info: Left and right channels carry identical mono narration.
+* info: No visible motion for 9 s from 1.6 s.
+
+Evidence: [analysis](copilot-plugins-2026-05/copilot-plugins-2026-05-agent-darbotlm-kokoro/analysis.json), [spectrogram](copilot-plugins-2026-05/copilot-plugins-2026-05-agent-darbotlm-kokoro/spectrogram.jpg), [speech spectrogram](copilot-plugins-2026-05/copilot-plugins-2026-05-agent-darbotlm-kokoro/spectrogram-speech.jpg), [video spectrogram](copilot-plugins-2026-05/copilot-plugins-2026-05-agent-darbotlm-kokoro/video-spectrogram.jpg), [spatial spectrogram](copilot-plugins-2026-05/copilot-plugins-2026-05-agent-darbotlm-kokoro/spatial-spectrogram.jpg), [layers](copilot-plugins-2026-05/copilot-plugins-2026-05-agent-darbotlm-kokoro/layers.png), [frames](copilot-plugins-2026-05/copilot-plugins-2026-05-agent-darbotlm-kokoro/contact-sheet.jpg).
 
 ## Comparison images
 

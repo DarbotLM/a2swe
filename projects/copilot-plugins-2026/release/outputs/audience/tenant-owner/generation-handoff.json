@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "1.0.0",
+  "audience": {
+    "schemaVersion": "1.0.0",
+    "profile": "tenant-owner",
+    "label": "Enterprise technology leaders, builders and administrators",
+    "context": "general"
+  },
+  "provenance": {
+    "contentId": "copilot-plugins-2026",
+    "contentDigest": "754e02ea6b01e5a7cd0722ba3d0a0b4c40619bbf0f68fec3cfcf7845f8e9860b",
+    "domainDigest": "724f254c743cc12ad643c7807c45b3c4e4350e87d9d50363caac73937a9317b4",
+    "canonicalFacts": "canonical/content-ir.json",
+    "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
+  },
+  "authoringInstructions": "Target audience: Enterprise technology leaders, builders and administrators. Context: General project. Lead with tenant readiness and the administrative decision. Explain prerequisites, permissions, policies, deployment ownership and operational checks; treat unverified configuration details as questions. Decision focus: Decide tenant readiness, accountable administrators, access boundaries and the rollout or rollback gate. Keep research and canonical claim wording/evidence unchanged across audiences. Store perspective in agent/audience-perspective.json; use the overlay for narrative, questions and implications, never as a source of facts. EBC uses Present slides, humans use the wiki and agents use agent cards. Read release/outputs/audience/tenant-owner/generation-handoff.json when adapting future video scripts, narration or presentations.",
+  "decision": {
+    "canonical": "Treat the Microsoft Copilot plugin registry as a governance and inventory decision, not a universal package format.",
+    "perspective": "Decide tenant readiness, accountable administrators, access boundaries and the rollout or rollback gate."
+  },
+  "title": "Copilot Plugins: one registry, three audiences, still-open boundaries",
+  "summary": "Microsoft's September and November 2026 announcements describe one governed registry for users, IT and builders, not one universal plugin format.",
+  "videoScript": {
+    "narrativeGuidance": "Lead with tenant readiness and the administrative decision. Explain prerequisites, permissions, policies, deployment ownership and operational checks; treat unverified configuration details as questions.",
+    "canonicalNarration": "Microsoft's September and November 2026 announcements describe one governed registry for users, IT and builders, not one universal plugin format.\n\nThe decision is governance and inventory: identify supported hosts, assign ownership, and confirm tenant availability before adopting a package. Do not interpret shared discovery as cross-host package compatibility.\n\nA plugin can contain any combination of reusable skills, tools including connectors, and agents that orchestrate toward a goal. Microsoft announced Plugins navigation in Copilot Home and a public Plugin Catalog for November 17. These announcements do not establish availability in your tenant.\n\nThe announcement places admin review under Agents and Tools in the Microsoft 365 admin center. Admins can enable, disable, block or assign plugins. Richard Hogan reports separate registry and interface rollout stages through late November 2026. Prepare user guidance as labels change; this is reporting, not a tenant test.\n\nBuilders package related capabilities and connector or MCP configuration for one admin review, across supported surfaces. Microsoft reported more than 100 plugins at registry introduction; that is an announced count. Earlier Cowork reporting also highlights usage-based charges. Check current rates, permissions and lifecycle ownership before budgeting.\n\nConsider a hypothetical finance team reviewing invoice exceptions. Its plugin includes a skill that explains the team's expense policy. A connector retrieves invoice data. An agent reconciles the items and flags exceptions for a person to approve. The team can manage these components as one package. This illustrates a possible workflow. No customer deployment or productivity result is claimed.\n\nThe September announcement names Home, Code, Autopilot, selected Microsoft 365 apps and SharePoint. It lists Studio, GitHub Copilot and Foundry as future experiences. Verify current coverage rather than treating that dated list as today's guarantee. GitHub plugins, declarative-agent actions and Dataverse plug-ins remain distinct. Next: inventory your extensions, confirm rollout and permissions, prepare user guidance, and govern supported plugins centrally.",
+    "scenes": [
+      {
+        "sectionId": "bottom-line",
+        "title": "1. The decision: govern, don't assume one format",
+        "sourceNarration": "The decision is governance and inventory: identify supported hosts, assign ownership, and confirm tenant availability before adopting a package. Do not interpret shared discovery as cross-host package compatibility.",
+        "speakerNotes": "Announced Sep 30, 2026 (src-registry) and reiterated at Ignite Nov 12-16, 2026 (src-ignite). Decision framing is this package's editorial synthesis, labeled as such, not a direct Microsoft claim.",
+        "claimIds": [
+          "c2",
+          "c8"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide tenant readiness, accountable administrators, access boundaries and the rollout or rollback gate.",
+          "questions": [
+            "1. The decision: govern, don't assume one format: Which tenant prerequisites, permissions and policies must be checked?",
+            "1. The decision: govern, don't assume one format: Who owns rollout, monitoring, support and rollback?",
+            "1. The decision: govern, don't assume one format: What licensing, data handling and governance questions remain unresolved?"
+          ],
+          "implications": [
+            "Check administrative readiness and policy constraints against the cited sources.",
+            "Define a controlled rollout and a measurable operational acceptance gate."
+          ]
+        }
+      },
+      {
+        "sectionId": "what-users-gain",
+        "title": "2. What users gain",
+        "sourceNarration": "A plugin can contain any combination of reusable skills, tools including connectors, and agents that orchestrate toward a goal. Microsoft announced Plugins navigation in Copilot Home and a public Plugin Catalog for November 17. These announcements do not establish availability in your tenant.",
+        "speakerNotes": "Component definitions paraphrase src-ignite (ev-01) and src-registry (ev-07), preserving that any combination is allowed. Catalog launch date Nov 17, 2026 is announced, not independently observed (ev-03, ev-10).",
+        "claimIds": [
+          "c1",
+          "c5"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide tenant readiness, accountable administrators, access boundaries and the rollout or rollback gate.",
+          "questions": [
+            "2. What users gain: Which tenant prerequisites, permissions and policies must be checked?",
+            "2. What users gain: Who owns rollout, monitoring, support and rollback?",
+            "2. What users gain: What licensing, data handling and governance questions remain unresolved?"
+          ],
+          "implications": [
+            "Check administrative readiness and policy constraints against the cited sources.",
+            "Define a controlled rollout and a measurable operational acceptance gate."
+          ]
+        }
+      },
+      {
+        "sectionId": "what-it-governs",
+        "title": "3. What IT governs",
+        "sourceNarration": "The announcement places admin review under Agents and Tools in the Microsoft 365 admin center. Admins can enable, disable, block or assign plugins. Richard Hogan reports separate registry and interface rollout stages through late November 2026. Prepare user guidance as labels change; this is reporting, not a tenant test.",
+        "speakerNotes": "Admin control paraphrases src-registry (ev-08). Rollout timeline and relabeling are practitioner reporting (src-cloudblog, ev-11 to ev-15), citing a Microsoft 365 Message Center post; not an independent tenant test.",
+        "claimIds": [
+          "c3",
+          "c6"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide tenant readiness, accountable administrators, access boundaries and the rollout or rollback gate.",
+          "questions": [
+            "3. What IT governs: Which tenant prerequisites, permissions and policies must be checked?",
+            "3. What IT governs: Who owns rollout, monitoring, support and rollback?",
+            "3. What IT governs: What licensing, data handling and governance questions remain unresolved?"
+          ],
+          "implications": [
+            "Check administrative readiness and policy constraints against the cited sources.",
+            "Define a controlled rollout and a measurable operational acceptance gate."
+          ]
+        }
+      },
+      {
+        "sectionId": "how-builders-package",
+        "title": "4. How builders package capabilities",
+        "sourceNarration": "Builders package related capabilities and connector or MCP configuration for one admin review, across supported surfaces. Microsoft reported more than 100 plugins at registry introduction; that is an announced count. Earlier Cowork reporting also highlights usage-based charges. Check current rates, permissions and lifecycle ownership before budgeting.",
+        "speakerNotes": "Paraphrases src-registry 'Help developers and partners scale' (ev-09) and the BRK237 session description (ev-04). The 100-plugin figure is announced inventory, not an independently verified count. Earlier Cowork cost context comes from src-petri (ev-16 to ev-18); no current price is asserted.",
+        "claimIds": [
+          "c4",
+          "c5",
+          "c7"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide tenant readiness, accountable administrators, access boundaries and the rollout or rollback gate.",
+          "questions": [
+            "4. How builders package capabilities: Which tenant prerequisites, permissions and policies must be checked?",
+            "4. How builders package capabilities: Who owns rollout, monitoring, support and rollback?",
+            "4. How builders package capabilities: What licensing, data handling and governance questions remain unresolved?"
+          ],
+          "implications": [
+            "Check administrative readiness and policy constraints against the cited sources.",
+            "Define a controlled rollout and a measurable operational acceptance gate."
+          ]
+        }
+      },
+      {
+        "sectionId": "hypothetical-workflow",
+        "title": "5. Hypothetical: invoice exceptions",
+        "sourceNarration": "Consider a hypothetical finance team reviewing invoice exceptions. Its plugin includes a skill that explains the team's expense policy. A connector retrieves invoice data. An agent reconciles the items and flags exceptions for a person to approve. The team can manage these components as one package. This illustrates a possible workflow. No customer deployment or productivity result is claimed.",
+        "speakerNotes": "This scene is an original, explicitly labeled hypothetical illustration built from the documented skills/tools/agents packaging model (ev-01, ev-09). It names no real customer, product integration or measured outcome.",
+        "claimIds": [
+          "c1",
+          "c4"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide tenant readiness, accountable administrators, access boundaries and the rollout or rollback gate.",
+          "questions": [
+            "5. Hypothetical: invoice exceptions: Which tenant prerequisites, permissions and policies must be checked?",
+            "5. Hypothetical: invoice exceptions: Who owns rollout, monitoring, support and rollback?",
+            "5. Hypothetical: invoice exceptions: What licensing, data handling and governance questions remain unresolved?"
+          ],
+          "implications": [
+            "Check administrative readiness and policy constraints against the cited sources.",
+            "Define a controlled rollout and a measurable operational acceptance gate."
+          ]
+        }
+      },
+      {
+        "sectionId": "boundaries-next-actions",
+        "title": "6. Boundaries and next actions",
+        "sourceNarration": "The September announcement names Home, Code, Autopilot, selected Microsoft 365 apps and SharePoint. It lists Studio, GitHub Copilot and Foundry as future experiences. Verify current coverage rather than treating that dated list as today's guarantee. GitHub plugins, declarative-agent actions and Dataverse plug-ins remain distinct. Next: inventory your extensions, confirm rollout and permissions, prepare user guidance, and govern supported plugins centrally.",
+        "speakerNotes": "Scope boundary paraphrases the dated src-registry announcement (ev-06); verify current host and tenant coverage separately. Distinctions from GitHub Copilot plugins, M365 declarative-agent actions and Dataverse plug-ins are editorial framing to prevent overgeneralization, not a compatibility test.",
+        "claimIds": [
+          "c2",
+          "c8"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide tenant readiness, accountable administrators, access boundaries and the rollout or rollback gate.",
+          "questions": [
+            "6. Boundaries and next actions: Which tenant prerequisites, permissions and policies must be checked?",
+            "6. Boundaries and next actions: Who owns rollout, monitoring, support and rollback?",
+            "6. Boundaries and next actions: What licensing, data handling and governance questions remain unresolved?"
+          ],
+          "implications": [
+            "Check administrative readiness and policy constraints against the cited sources.",
+            "Define a controlled rollout and a measurable operational acceptance gate."
+          ]
+        }
+      }
+    ]
+  },
+  "presentation": {
+    "view": "present.html",
+    "slideOrder": [
+      "bottom-line",
+      "what-users-gain",
+      "what-it-governs",
+      "how-builders-package",
+      "hypothetical-workflow",
+      "boundaries-next-actions"
+    ]
+  },
+  "citations": [
+    {
+      "evidenceId": "ev-01",
+      "sourceTitle": "Plugins at Microsoft Ignite 2026",
+      "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/plugins-at-microsoft-ignite-2026/4569951",
+      "retrievedAt": "2026-11-19T23:49:19.969Z"
+    },
+    {
+      "evidenceId": "ev-03",
+      "sourceTitle": "Plugins at Microsoft Ignite 2026",
+      "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/plugins-at-microsoft-ignite-2026/4569951",
+      "retrievedAt": "2026-11-19T23:49:19.969Z"
+    },
+    {
+      "evidenceId": "ev-04",
+      "sourceTitle": "Plugins at Microsoft Ignite 2026",
+      "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/plugins-at-microsoft-ignite-2026/4569951",
+      "retrievedAt": "2026-11-19T23:49:19.969Z"
+    },
+    {
+      "evidenceId": "ev-05",
+      "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+      "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682",
+      "retrievedAt": "2026-11-19T23:49:23.669Z"
+    },
+    {
+      "evidenceId": "ev-06",
+      "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+      "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682",
+      "retrievedAt": "2026-11-19T23:49:23.669Z"
+    },
+    {
+      "evidenceId": "ev-07",
+      "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+      "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682",
+      "retrievedAt": "2026-11-19T23:49:23.669Z"
+    },
+    {
+      "evidenceId": "ev-08",
+      "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+      "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682",
+      "retrievedAt": "2026-11-19T23:49:23.669Z"
+    },
+    {
+      "evidenceId": "ev-09",
+      "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+      "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682",
+      "retrievedAt": "2026-11-19T23:49:23.669Z"
+    },
+    {
+      "evidenceId": "ev-10",
+      "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+      "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682",
+      "retrievedAt": "2026-11-19T23:49:23.669Z"
+    },
+    {
+      "evidenceId": "ev-11",
+      "sourceTitle": "Microsoft adds a plugin registry for Copilot",
+      "canonicalUrl": "https://themicrosoftcloudblog.com/2026/10/microsoft-adds-a-plugin-registry-for-copilot/",
+      "retrievedAt": "2026-11-19T23:49:24.248Z"
+    },
+    {
+      "evidenceId": "ev-12",
+      "sourceTitle": "Microsoft adds a plugin registry for Copilot",
+      "canonicalUrl": "https://themicrosoftcloudblog.com/2026/10/microsoft-adds-a-plugin-registry-for-copilot/",
+      "retrievedAt": "2026-11-19T23:49:24.248Z"
+    },
+    {
+      "evidenceId": "ev-13",
+      "sourceTitle": "Microsoft adds a plugin registry for Copilot",
+      "canonicalUrl": "https://themicrosoftcloudblog.com/2026/10/microsoft-adds-a-plugin-registry-for-copilot/",
+      "retrievedAt": "2026-11-19T23:49:24.248Z"
+    },
+    {
+      "evidenceId": "ev-14",
+      "sourceTitle": "Microsoft adds a plugin registry for Copilot",
+      "canonicalUrl": "https://themicrosoftcloudblog.com/2026/10/microsoft-adds-a-plugin-registry-for-copilot/",
+      "retrievedAt": "2026-11-19T23:49:24.248Z"
+    },
+    {
+      "evidenceId": "ev-15",
+      "sourceTitle": "Microsoft adds a plugin registry for Copilot",
+      "canonicalUrl": "https://themicrosoftcloudblog.com/2026/10/microsoft-adds-a-plugin-registry-for-copilot/",
+      "retrievedAt": "2026-11-19T23:49:24.248Z"
+    },
+    {
+      "evidenceId": "ev-16",
+      "sourceTitle": "Copilot Cowork reaches general availability with plugin support",
+      "canonicalUrl": "https://petri.com/copilot-cowork-task-automation-microsoft-365/",
+      "retrievedAt": "2026-11-19T23:49:24.552Z"
+    },
+    {
+      "evidenceId": "ev-17",
+      "sourceTitle": "Copilot Cowork reaches general availability with plugin support",
+      "canonicalUrl": "https://petri.com/copilot-cowork-task-automation-microsoft-365/",
+      "retrievedAt": "2026-11-19T23:49:24.552Z"
+    },
+    {
+      "evidenceId": "ev-18",
+      "sourceTitle": "Copilot Cowork reaches general availability with plugin support",
+      "canonicalUrl": "https://petri.com/copilot-cowork-task-automation-microsoft-365/",
+      "retrievedAt": "2026-11-19T23:49:24.552Z"
+    }
+  ]
+}

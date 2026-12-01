@@ -13,8 +13,9 @@ mismatch is resolved by producing a new package, not by weakening its manifest.
 
 **Video:** [Archived revision 03](../releases/copilot-plugins-2026-03/outputs/remotion/dist/render.mp4)
 
-The archive preserves the original content and playback receipts. The current
-canonical project uses the darbotlm narrator and requires a new render.
+The archive preserves the original content and playback receipts.
+[Current revision 05](../../release/outputs/remotion/dist/render.mp4) uses the DarbotLM narrator.
+Its [release review](../review/revision-05-release-review.json) records the caption correction and verification results.
 
 The comparison covers the complete generated narration, every scene, full-track
 audio measurements and full-duration decoded video. Revision 03 also played
@@ -41,7 +42,6 @@ claimed.
 | Native playback | Reached 164.224 seconds and `ended=true`, with no media error |
 | MP4 SHA-256 | `24535e4c163dffd474fd8e9404f10f07be8afbe5b162d4cfe26af403a61ef160` |
 
-Original generated PNGs are in
 [The archived visuals](../releases/copilot-plugins-2026-03/outputs/remotion/visuals) include
 `01-bottom-line.png`, `02-what-users-gain.png`, `03-what-it-governs.png`,
 `04-how-builders-package.png`, `05-hypothetical-workflow.png`, and

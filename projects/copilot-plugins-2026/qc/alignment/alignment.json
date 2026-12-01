@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
   "projectId": "copilot-plugins-2026",
-  "generatedAt": "2026-11-20T00:29:46.271Z",
+  "generatedAt": "2026-12-01T19:20:10.220Z",
   "source": "release",
-  "contentDigest": "c4ef409a3dc70025fa3322cfdd233c20814f125c2ac6072fca96ec9a1ac13d02",
-  "domainDigest": "2b3b15b4f317c75b827bfc7d4478e54854cd5b334856147f45f661b841031e93",
+  "contentDigest": "754e02ea6b01e5a7cd0722ba3d0a0b4c40619bbf0f68fec3cfcf7845f8e9860b",
+  "domainDigest": "724f254c743cc12ad643c7807c45b3c4e4350e87d9d50363caac73937a9317b4",
   "declaredDistribution": "external",
   "derivedDistribution": "external",
   "effectiveDistribution": "external",
@@ -64,111 +64,188 @@
       "readiness": 1,
       "blockers": [],
       "warnings": [
-        "bottom-line: weakly grounded sentence (0.282): \"The decision in front of enterprise leaders is governance and inventory, not adoption of a single universal plugin format.\""
+        "bottom-line: weakly grounded sentence (0.327): \"The decision is governance and inventory: identify supported hosts, assign ownership, and confirm tenant availability before adopting a package.\"",
+        "bottom-line: weakly grounded sentence (0.326): \"Do not interpret shared discovery as cross-host package compatibility.\"",
+        "what-users-gain: weakly grounded sentence (0.227): \"These announcements do not establish availability in your tenant.\"",
+        "what-it-governs: weakly grounded sentence (0.332): \"Prepare user guidance as labels change; this is reporting, not a tenant test.\"",
+        "how-builders-package: weakly grounded sentence (0.407): \"Earlier Cowork reporting also highlights usage-based charges.\"",
+        "how-builders-package: weakly grounded sentence (0.203): \"Check current rates, permissions and lifecycle ownership before budgeting.\"",
+        "hypothetical-workflow: weakly grounded sentence (0.137): \"Consider a hypothetical finance team reviewing invoice exceptions.\"",
+        "hypothetical-workflow: weakly grounded sentence (0.356): \"A connector retrieves invoice data.\"",
+        "hypothetical-workflow: weakly grounded sentence (0.4): \"An agent reconciles the items and flags exceptions for a person to approve.\"",
+        "hypothetical-workflow: weakly grounded sentence (0.372): \"This illustrates a possible workflow.\"",
+        "hypothetical-workflow: weakly grounded sentence (0.126): \"No customer deployment or productivity result is claimed.\"",
+        "boundaries-next-actions: weakly grounded sentence (0.199): \"Verify current coverage rather than treating that dated list as today's guarantee.\"",
+        "boundaries-next-actions: weakly grounded sentence (0.448): \"Next: inventory your extensions, confirm rollout and permissions, prepare user guidance, and govern supported plugins centrally.\"",
+        "Scene bottom-line: what is shown does not match what is said (0.264)."
       ],
       "eligibleEvidence": 18,
       "totalEvidence": 18,
-      "leadClaim": "c8",
+      "leadClaim": "c2",
       "recommendedOrder": [
-        "bottom-line",
-        "boundaries-next-actions",
         "what-users-gain",
         "how-builders-package",
         "what-it-governs",
-        "hypothetical-workflow"
+        "boundaries-next-actions",
+        "hypothetical-workflow",
+        "bottom-line"
       ],
       "sections": [
         {
-          "sectionId": "bottom-line",
-          "title": "1. The decision: govern, don't assume one format",
-          "relevance": 0.346,
+          "sectionId": "what-users-gain",
+          "title": "2. What users gain",
+          "relevance": 0.265,
           "intent": "platform-strategy",
-          "grounding": 0.563,
-          "decision": 0.691,
+          "grounding": 0.567,
+          "decision": 0.605,
           "eligibleClaims": 2,
           "claims": 2,
           "leakage": 0,
-          "score": 0.771,
+          "score": 0.709,
           "rank": 1,
           "weakSentences": [
             {
-              "text": "The decision in front of enterprise leaders is governance and inventory, not adoption of a single universal plugin format.",
-              "grounding": 0.282
+              "text": "These announcements do not establish availability in your tenant.",
+              "grounding": 0.227
+            }
+          ]
+        },
+        {
+          "sectionId": "how-builders-package",
+          "title": "4. How builders package capabilities",
+          "relevance": 0.317,
+          "intent": "platform-strategy",
+          "grounding": 0.561,
+          "decision": 0.443,
+          "eligibleClaims": 3,
+          "claims": 3,
+          "leakage": 0,
+          "score": 0.668,
+          "rank": 2,
+          "weakSentences": [
+            {
+              "text": "Earlier Cowork reporting also highlights usage-based charges.",
+              "grounding": 0.407
+            },
+            {
+              "text": "Check current rates, permissions and lifecycle ownership before budgeting.",
+              "grounding": 0.203
+            }
+          ]
+        },
+        {
+          "sectionId": "what-it-governs",
+          "title": "3. What IT governs",
+          "relevance": 0.301,
+          "intent": "accountability",
+          "grounding": 0.546,
+          "decision": 0.428,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.637,
+          "rank": 3,
+          "weakSentences": [
+            {
+              "text": "Prepare user guidance as labels change; this is reporting, not a tenant test.",
+              "grounding": 0.332
             }
           ]
         },
         {
           "sectionId": "boundaries-next-actions",
-          "title": "6. Unresolved boundaries and next actions",
-          "relevance": 0.29,
-          "intent": "accountability",
-          "grounding": 0.712,
-          "decision": 0.676,
-          "eligibleClaims": 2,
-          "claims": 2,
-          "leakage": 0,
-          "score": 0.752,
-          "rank": 2,
-          "weakSentences": []
-        },
-        {
-          "sectionId": "what-users-gain",
-          "title": "2. What users gain",
-          "relevance": 0.295,
+          "title": "6. Boundaries and next actions",
+          "relevance": 0.306,
           "intent": "platform-strategy",
-          "grounding": 0.641,
-          "decision": 0.439,
+          "grounding": 0.495,
+          "decision": 0.398,
           "eligibleClaims": 2,
           "claims": 2,
           "leakage": 0,
-          "score": 0.675,
-          "rank": 3,
-          "weakSentences": []
-        },
-        {
-          "sectionId": "how-builders-package",
-          "title": "4. How builders package capabilities",
-          "relevance": 0.264,
-          "intent": "platform-strategy",
-          "grounding": 0.816,
-          "decision": 0.473,
-          "eligibleClaims": 2,
-          "claims": 2,
-          "leakage": 0,
-          "score": 0.667,
+          "score": 0.591,
           "rank": 4,
-          "weakSentences": []
-        },
-        {
-          "sectionId": "what-it-governs",
-          "title": "3. What IT governs",
-          "relevance": 0.302,
-          "intent": "blockers",
-          "grounding": 0.83,
-          "decision": 0.388,
-          "eligibleClaims": 2,
-          "claims": 2,
-          "leakage": 0,
-          "score": 0.655,
-          "rank": 5,
-          "weakSentences": []
+          "weakSentences": [
+            {
+              "text": "Verify current coverage rather than treating that dated list as today's guarantee.",
+              "grounding": 0.199
+            },
+            {
+              "text": "Next: inventory your extensions, confirm rollout and permissions, prepare user guidance, and govern supported plugins centrally.",
+              "grounding": 0.448
+            }
+          ]
         },
         {
           "sectionId": "hypothetical-workflow",
-          "title": "5. Hypothetical workflow (labeled, not a customer case)",
-          "relevance": 0.306,
-          "intent": "engagement-progress",
-          "grounding": 0.626,
-          "decision": 0.291,
+          "title": "5. Hypothetical: invoice exceptions",
+          "relevance": 0.42,
+          "intent": "blockers",
+          "grounding": 0.34,
+          "decision": 0.35,
           "eligibleClaims": 2,
           "claims": 2,
           "leakage": 0,
-          "score": 0.611,
+          "score": 0.549,
+          "rank": 5,
+          "weakSentences": [
+            {
+              "text": "Consider a hypothetical finance team reviewing invoice exceptions.",
+              "grounding": 0.137
+            },
+            {
+              "text": "A connector retrieves invoice data.",
+              "grounding": 0.356
+            },
+            {
+              "text": "An agent reconciles the items and flags exceptions for a person to approve.",
+              "grounding": 0.4
+            },
+            {
+              "text": "This illustrates a possible workflow.",
+              "grounding": 0.372
+            },
+            {
+              "text": "No customer deployment or productivity result is claimed.",
+              "grounding": 0.126
+            }
+          ]
+        },
+        {
+          "sectionId": "bottom-line",
+          "title": "1. The decision: govern, don't assume one format",
+          "relevance": 0.328,
+          "intent": "platform-strategy",
+          "grounding": 0.326,
+          "decision": 0.354,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.468,
           "rank": 6,
-          "weakSentences": []
+          "weakSentences": [
+            {
+              "text": "The decision is governance and inventory: identify supported hosts, assign ownership, and confirm tenant availability before adopting a package.",
+              "grounding": 0.327
+            },
+            {
+              "text": "Do not interpret shared discovery as cross-host package compatibility.",
+              "grounding": 0.326
+            }
+          ]
         }
       ],
       "claims": [
+        {
+          "claimId": "c2",
+          "text": "The September 30, 2026 announcement describes a shared plugin catalog for Home (Chat and Cowork), Code, Autopilot, select Microsoft 365 apps and SharePoint, and names Copilot Studio, GitHub Copilot and Microsoft Foundry as future experiences at that time; it does not independently establish current tenant coverage.",
+          "eligible": true,
+          "relevance": 0.311,
+          "intent": "platform-strategy",
+          "support": 0.683,
+          "decision": 0.525,
+          "score": 0.681,
+          "rank": 1
+        },
         {
           "claimId": "c8",
           "text": "This evolving Copilot plugin concept is distinct from GitHub Copilot plugin formats (Agent Plugins 1.0 / legacy GitHub Copilot plugins), Microsoft 365 declarative-agent MCP/API actions, and Dataverse .NET plug-ins; the selected sources describe the Microsoft Copilot registry's own skills/tools/agents packaging and do not establish cross-host or cross-format interchangeability.",
@@ -178,17 +255,6 @@
           "support": 0.692,
           "decision": 0.665,
           "score": 0.598,
-          "rank": 1
-        },
-        {
-          "claimId": "c2",
-          "text": "The Microsoft plugin registry is a shared catalog to discover, publish, manage and govern plugins across supported Copilot experiences, announced for Home (Chat and Cowork), Code, Autopilot, select Microsoft 365 apps and SharePoint, with Copilot Studio, GitHub Copilot and Microsoft Foundry named as future experiences, not current coverage.",
-          "eligible": true,
-          "relevance": 0.194,
-          "intent": "platform-strategy",
-          "support": 0.853,
-          "decision": 0.744,
-          "score": 0.594,
           "rank": 2
         },
         {
@@ -214,6 +280,17 @@
           "rank": 4
         },
         {
+          "claimId": "c1",
+          "text": "A Copilot plugin can contain any combination of skills (reusable instructions), tools (defined inputs/outputs/permissions, including connectors), and agents that orchestrate toward a goal.",
+          "eligible": true,
+          "relevance": 0.178,
+          "intent": "blockers",
+          "support": 0.707,
+          "decision": 0.516,
+          "score": 0.544,
+          "rank": 5
+        },
+        {
           "claimId": "c7",
           "text": "Separately, Copilot Cowork reached general availability with third-party plugin support (including Miro and Monday.com) and usage-based Copilot Credits pricing, per independent reporting citing a Microsoft GA announcement and an EVP quote.",
           "eligible": true,
@@ -222,7 +299,18 @@
           "support": 0.482,
           "decision": 0.503,
           "score": 0.542,
-          "rank": 5
+          "rank": 6
+        },
+        {
+          "claimId": "c5",
+          "text": "Microsoft reported more than 100 plugins at registry introduction and announced a public Plugin Catalog at aka.ms/plugins for Nov 17, 2026; these are announcement claims, not independently observed availability.",
+          "eligible": true,
+          "relevance": 0.18,
+          "intent": "platform-strategy",
+          "support": 0.685,
+          "decision": 0.485,
+          "score": 0.534,
+          "rank": 7
         },
         {
           "claimId": "c4",
@@ -233,28 +321,6 @@
           "support": 0.703,
           "decision": 0.378,
           "score": 0.53,
-          "rank": 6
-        },
-        {
-          "claimId": "c5",
-          "text": "As announced, Microsoft reported more than 100 plugins available at registry introduction, and on Nov 17, 2026 opened a public Plugin Catalog at aka.ms/plugins for browsing the ecosystem.",
-          "eligible": true,
-          "relevance": 0.189,
-          "intent": "platform-strategy",
-          "support": 0.702,
-          "decision": 0.454,
-          "score": 0.53,
-          "rank": 7
-        },
-        {
-          "claimId": "c1",
-          "text": "A Copilot plugin is a package of skills (reusable instructions), tools (defined inputs/outputs/permissions, including connectors), and agents that orchestrate them toward a goal.",
-          "eligible": true,
-          "relevance": 0.137,
-          "intent": "blockers",
-          "support": 0.617,
-          "decision": 0.555,
-          "score": 0.519,
           "rank": 8
         }
       ],
@@ -267,111 +333,188 @@
       "readiness": 1,
       "blockers": [],
       "warnings": [
-        "bottom-line: weakly grounded sentence (0.282): \"The decision in front of enterprise leaders is governance and inventory, not adoption of a single universal plugin format.\""
+        "bottom-line: weakly grounded sentence (0.327): \"The decision is governance and inventory: identify supported hosts, assign ownership, and confirm tenant availability before adopting a package.\"",
+        "bottom-line: weakly grounded sentence (0.326): \"Do not interpret shared discovery as cross-host package compatibility.\"",
+        "what-users-gain: weakly grounded sentence (0.227): \"These announcements do not establish availability in your tenant.\"",
+        "what-it-governs: weakly grounded sentence (0.332): \"Prepare user guidance as labels change; this is reporting, not a tenant test.\"",
+        "how-builders-package: weakly grounded sentence (0.407): \"Earlier Cowork reporting also highlights usage-based charges.\"",
+        "how-builders-package: weakly grounded sentence (0.203): \"Check current rates, permissions and lifecycle ownership before budgeting.\"",
+        "hypothetical-workflow: weakly grounded sentence (0.137): \"Consider a hypothetical finance team reviewing invoice exceptions.\"",
+        "hypothetical-workflow: weakly grounded sentence (0.356): \"A connector retrieves invoice data.\"",
+        "hypothetical-workflow: weakly grounded sentence (0.4): \"An agent reconciles the items and flags exceptions for a person to approve.\"",
+        "hypothetical-workflow: weakly grounded sentence (0.372): \"This illustrates a possible workflow.\"",
+        "hypothetical-workflow: weakly grounded sentence (0.126): \"No customer deployment or productivity result is claimed.\"",
+        "boundaries-next-actions: weakly grounded sentence (0.199): \"Verify current coverage rather than treating that dated list as today's guarantee.\"",
+        "boundaries-next-actions: weakly grounded sentence (0.448): \"Next: inventory your extensions, confirm rollout and permissions, prepare user guidance, and govern supported plugins centrally.\"",
+        "Scene bottom-line: what is shown does not match what is said (0.264)."
       ],
       "eligibleEvidence": 18,
       "totalEvidence": 18,
-      "leadClaim": "c8",
+      "leadClaim": "c2",
       "recommendedOrder": [
-        "bottom-line",
-        "how-builders-package",
-        "boundaries-next-actions",
         "what-users-gain",
+        "how-builders-package",
+        "what-it-governs",
+        "boundaries-next-actions",
         "hypothetical-workflow",
-        "what-it-governs"
+        "bottom-line"
       ],
       "sections": [
         {
-          "sectionId": "bottom-line",
-          "title": "1. The decision: govern, don't assume one format",
-          "relevance": 0.286,
-          "intent": "assurance",
-          "grounding": 0.563,
-          "decision": 0.691,
+          "sectionId": "what-users-gain",
+          "title": "2. What users gain",
+          "relevance": 0.225,
+          "intent": "architecture-choices",
+          "grounding": 0.567,
+          "decision": 0.605,
           "eligibleClaims": 2,
           "claims": 2,
           "leakage": 0,
-          "score": 0.723,
+          "score": 0.677,
           "rank": 1,
           "weakSentences": [
             {
-              "text": "The decision in front of enterprise leaders is governance and inventory, not adoption of a single universal plugin format.",
-              "grounding": 0.282
+              "text": "These announcements do not establish availability in your tenant.",
+              "grounding": 0.227
             }
           ]
         },
         {
           "sectionId": "how-builders-package",
           "title": "4. How builders package capabilities",
-          "relevance": 0.321,
-          "intent": "architecture-choices",
-          "grounding": 0.816,
-          "decision": 0.473,
-          "eligibleClaims": 2,
-          "claims": 2,
+          "relevance": 0.318,
+          "intent": "capabilities",
+          "grounding": 0.561,
+          "decision": 0.443,
+          "eligibleClaims": 3,
+          "claims": 3,
           "leakage": 0,
-          "score": 0.713,
+          "score": 0.668,
           "rank": 2,
-          "weakSentences": []
-        },
-        {
-          "sectionId": "boundaries-next-actions",
-          "title": "6. Unresolved boundaries and next actions",
-          "relevance": 0.198,
-          "intent": "assurance",
-          "grounding": 0.712,
-          "decision": 0.676,
-          "eligibleClaims": 2,
-          "claims": 2,
-          "leakage": 0,
-          "score": 0.678,
-          "rank": 3,
-          "weakSentences": []
-        },
-        {
-          "sectionId": "what-users-gain",
-          "title": "2. What users gain",
-          "relevance": 0.295,
-          "intent": "architecture-choices",
-          "grounding": 0.641,
-          "decision": 0.439,
-          "eligibleClaims": 2,
-          "claims": 2,
-          "leakage": 0,
-          "score": 0.675,
-          "rank": 4,
-          "weakSentences": []
-        },
-        {
-          "sectionId": "hypothetical-workflow",
-          "title": "5. Hypothetical workflow (labeled, not a customer case)",
-          "relevance": 0.373,
-          "intent": "joint-actions",
-          "grounding": 0.626,
-          "decision": 0.291,
-          "eligibleClaims": 2,
-          "claims": 2,
-          "leakage": 0,
-          "score": 0.664,
-          "rank": 5,
-          "weakSentences": []
+          "weakSentences": [
+            {
+              "text": "Earlier Cowork reporting also highlights usage-based charges.",
+              "grounding": 0.407
+            },
+            {
+              "text": "Check current rates, permissions and lifecycle ownership before budgeting.",
+              "grounding": 0.203
+            }
+          ]
         },
         {
           "sectionId": "what-it-governs",
           "title": "3. What IT governs",
-          "relevance": 0.225,
-          "intent": "architecture-choices",
-          "grounding": 0.83,
-          "decision": 0.388,
+          "relevance": 0.288,
+          "intent": "assurance",
+          "grounding": 0.546,
+          "decision": 0.428,
           "eligibleClaims": 2,
           "claims": 2,
           "leakage": 0,
-          "score": 0.594,
+          "score": 0.627,
+          "rank": 3,
+          "weakSentences": [
+            {
+              "text": "Prepare user guidance as labels change; this is reporting, not a tenant test.",
+              "grounding": 0.332
+            }
+          ]
+        },
+        {
+          "sectionId": "boundaries-next-actions",
+          "title": "6. Boundaries and next actions",
+          "relevance": 0.254,
+          "intent": "architecture-choices",
+          "grounding": 0.495,
+          "decision": 0.398,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.549,
+          "rank": 4,
+          "weakSentences": [
+            {
+              "text": "Verify current coverage rather than treating that dated list as today's guarantee.",
+              "grounding": 0.199
+            },
+            {
+              "text": "Next: inventory your extensions, confirm rollout and permissions, prepare user guidance, and govern supported plugins centrally.",
+              "grounding": 0.448
+            }
+          ]
+        },
+        {
+          "sectionId": "hypothetical-workflow",
+          "title": "5. Hypothetical: invoice exceptions",
+          "relevance": 0.365,
+          "intent": "outcomes",
+          "grounding": 0.34,
+          "decision": 0.35,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.505,
+          "rank": 5,
+          "weakSentences": [
+            {
+              "text": "Consider a hypothetical finance team reviewing invoice exceptions.",
+              "grounding": 0.137
+            },
+            {
+              "text": "A connector retrieves invoice data.",
+              "grounding": 0.356
+            },
+            {
+              "text": "An agent reconciles the items and flags exceptions for a person to approve.",
+              "grounding": 0.4
+            },
+            {
+              "text": "This illustrates a possible workflow.",
+              "grounding": 0.372
+            },
+            {
+              "text": "No customer deployment or productivity result is claimed.",
+              "grounding": 0.126
+            }
+          ]
+        },
+        {
+          "sectionId": "bottom-line",
+          "title": "1. The decision: govern, don't assume one format",
+          "relevance": 0.335,
+          "intent": "assurance",
+          "grounding": 0.326,
+          "decision": 0.354,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.473,
           "rank": 6,
-          "weakSentences": []
+          "weakSentences": [
+            {
+              "text": "The decision is governance and inventory: identify supported hosts, assign ownership, and confirm tenant availability before adopting a package.",
+              "grounding": 0.327
+            },
+            {
+              "text": "Do not interpret shared discovery as cross-host package compatibility.",
+              "grounding": 0.326
+            }
+          ]
         }
       ],
       "claims": [
+        {
+          "claimId": "c2",
+          "text": "The September 30, 2026 announcement describes a shared plugin catalog for Home (Chat and Cowork), Code, Autopilot, select Microsoft 365 apps and SharePoint, and names Copilot Studio, GitHub Copilot and Microsoft Foundry as future experiences at that time; it does not independently establish current tenant coverage.",
+          "eligible": true,
+          "relevance": 0.311,
+          "intent": "architecture-choices",
+          "support": 0.683,
+          "decision": 0.525,
+          "score": 0.681,
+          "rank": 1
+        },
         {
           "claimId": "c8",
           "text": "This evolving Copilot plugin concept is distinct from GitHub Copilot plugin formats (Agent Plugins 1.0 / legacy GitHub Copilot plugins), Microsoft 365 declarative-agent MCP/API actions, and Dataverse .NET plug-ins; the selected sources describe the Microsoft Copilot registry's own skills/tools/agents packaging and do not establish cross-host or cross-format interchangeability.",
@@ -381,7 +524,7 @@
           "support": 0.692,
           "decision": 0.665,
           "score": 0.644,
-          "rank": 1
+          "rank": 2
         },
         {
           "claimId": "c4",
@@ -392,18 +535,18 @@
           "support": 0.703,
           "decision": 0.378,
           "score": 0.636,
-          "rank": 2
+          "rank": 3
         },
         {
-          "claimId": "c2",
-          "text": "The Microsoft plugin registry is a shared catalog to discover, publish, manage and govern plugins across supported Copilot experiences, announced for Home (Chat and Cowork), Code, Autopilot, select Microsoft 365 apps and SharePoint, with Copilot Studio, GitHub Copilot and Microsoft Foundry named as future experiences, not current coverage.",
+          "claimId": "c1",
+          "text": "A Copilot plugin can contain any combination of skills (reusable instructions), tools (defined inputs/outputs/permissions, including connectors), and agents that orchestrate toward a goal.",
           "eligible": true,
-          "relevance": 0.175,
+          "relevance": 0.244,
           "intent": "architecture-choices",
-          "support": 0.853,
-          "decision": 0.744,
-          "score": 0.575,
-          "rank": 3
+          "support": 0.707,
+          "decision": 0.516,
+          "score": 0.61,
+          "rank": 4
         },
         {
           "claimId": "c3",
@@ -414,17 +557,6 @@
           "support": 0.75,
           "decision": 0.406,
           "score": 0.569,
-          "rank": 4
-        },
-        {
-          "claimId": "c1",
-          "text": "A Copilot plugin is a package of skills (reusable instructions), tools (defined inputs/outputs/permissions, including connectors), and agents that orchestrate them toward a goal.",
-          "eligible": true,
-          "relevance": 0.174,
-          "intent": "architecture-choices",
-          "support": 0.617,
-          "decision": 0.555,
-          "score": 0.556,
           "rank": 5
         },
         {
@@ -451,13 +583,13 @@
         },
         {
           "claimId": "c5",
-          "text": "As announced, Microsoft reported more than 100 plugins available at registry introduction, and on Nov 17, 2026 opened a public Plugin Catalog at aka.ms/plugins for browsing the ecosystem.",
+          "text": "Microsoft reported more than 100 plugins at registry introduction and announced a public Plugin Catalog at aka.ms/plugins for Nov 17, 2026; these are announcement claims, not independently observed availability.",
           "eligible": true,
-          "relevance": 0.103,
-          "intent": "capabilities",
-          "support": 0.702,
-          "decision": 0.454,
-          "score": 0.444,
+          "relevance": 0.102,
+          "intent": "risk-mitigation",
+          "support": 0.685,
+          "decision": 0.485,
+          "score": 0.456,
           "rank": 8
         }
       ],
@@ -466,55 +598,55 @@
   },
   "audiovisual": {
     "status": "measured",
-    "meanSimilarity": 0.712,
+    "meanSimilarity": 0.558,
     "scenes": [
       {
         "sceneId": "title",
         "kind": "title",
         "visual": null,
-        "similarity": 0.827,
+        "similarity": 0.671,
         "status": "aligned"
       },
       {
         "sceneId": "bottom-line",
         "kind": "section",
         "visual": "marp",
-        "similarity": 0.821,
-        "status": "aligned"
+        "similarity": 0.264,
+        "status": "misaligned"
       },
       {
         "sceneId": "what-users-gain",
         "kind": "section",
         "visual": "excalidraw",
-        "similarity": 0.662,
-        "status": "aligned"
+        "similarity": 0.42,
+        "status": "weak"
       },
       {
         "sceneId": "what-it-governs",
         "kind": "section",
         "visual": "mermaid",
-        "similarity": 0.651,
+        "similarity": 0.675,
         "status": "aligned"
       },
       {
         "sceneId": "how-builders-package",
         "kind": "section",
         "visual": "marp",
-        "similarity": 0.777,
+        "similarity": 0.583,
         "status": "aligned"
       },
       {
         "sceneId": "hypothetical-workflow",
         "kind": "section",
         "visual": "excalidraw",
-        "similarity": 0.6,
+        "similarity": 0.741,
         "status": "aligned"
       },
       {
         "sceneId": "boundaries-next-actions",
         "kind": "section",
         "visual": "marp",
-        "similarity": 0.645,
+        "similarity": 0.551,
         "status": "aligned"
       }
     ]

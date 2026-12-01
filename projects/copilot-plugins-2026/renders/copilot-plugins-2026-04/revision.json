@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "copilot-plugins-2026",
+  "title": "copilot-plugins-2026-04",
+  "year": 2026,
+  "number": 4,
+  "createdAt": "2026-12-01T18:53:17.427Z",
+  "pipeline": "core-release",
+  "status": "superseded",
+  "source": "qc/revisions/copilot-plugins-2026-04",
+  "contentDigest": "ad48eef3781f1ca0e1af7a07bbe3773ad8a78e0109115fa3eb58249ae7d940ed",
+  "outputs": [
+    {
+      "path": "copilot-plugins-2026-04-agent-darbotlm-kokoro.vtt",
+      "role": "captions",
+      "digest": "f605df25cdb4aa217074665d10db53a263c84f394f2e2abc61f33863fe416eef",
+      "byteSize": 2818,
+      "mediaType": "text/vtt"
+    },
+    {
+      "path": "copilot-plugins-2026-04-agent-darbotlm-kokoro.mp4",
+      "role": "video",
+      "digest": "a49f9660b0e72e4cc601f00034a69e982628de94b6bd3c8d9da2fbd5ecb53722",
+      "byteSize": 19432487,
+      "mediaType": "video/mp4",
+      "durationSeconds": 135.317,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro",
+        "profileId": "agent-darbotlm",
+        "voiceName": "DarbotLM (node agent)"
+      },
+      "releaseDigest": "141a6bc3de64cd9d00e8daeb75cb34bdde515b168903bdb6fcb98d57c311b8dd",
+      "package": "qc/revisions/copilot-plugins-2026-04/agent-darbotlm-kokoro",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 10.933
+        },
+        {
+          "id": "bottom-line",
+          "startSeconds": 10.933,
+          "endSeconds": 24.9
+        },
+        {
+          "id": "what-users-gain",
+          "startSeconds": 24.9,
+          "endSeconds": 43.4
+        },
+        {
+          "id": "what-it-governs",
+          "startSeconds": 43.4,
+          "endSeconds": 64.2
+        },
+        {
+          "id": "how-builders-package",
+          "startSeconds": 64.2,
+          "endSeconds": 85.5
+        },
+        {
+          "id": "hypothetical-workflow",
+          "startSeconds": 85.5,
+          "endSeconds": 108.6
+        },
+        {
+          "id": "boundaries-next-actions",
+          "startSeconds": 108.6,
+          "endSeconds": 135.3
+        }
+      ],
+      "captions": "copilot-plugins-2026-04-agent-darbotlm-kokoro.vtt"
+    }
+  ],
+  "notes": [
+    "Rendered 1 complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.",
+    "Render profile: full (30 fps).",
+    "Promoted agent-darbotlm-kokoro to release/; the other variant packages remain local under qc/revisions/copilot-plugins-2026-04."
+  ]
+}

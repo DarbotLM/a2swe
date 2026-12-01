@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentDigest": "754e02ea6b01e5a7cd0722ba3d0a0b4c40619bbf0f68fec3cfcf7845f8e9860b",
+  "audio": {
+    "required": true,
+    "path": "public/assets/copilot-plugins-2026/audio.wav",
+    "metadataPath": "audio/narration-metadata.json",
+    "narrationManifestPath": "speech/narration-manifest.json",
+    "narrationSha256": "148cff04ead98eb5f3d21810a76c8c8895e6c63c2df56999eb3c3500b1b8ee76",
+    "expectedDurationSeconds": 135.375,
+    "maxDurationDriftSeconds": 0.06666666666666667,
+    "sampleRate": 48000,
+    "voiceProfile": {
+      "id": "agent-darbotlm",
+      "name": "DarbotLM (node agent)",
+      "language": "a",
+      "speed": 1.08,
+      "kind": "synthetic",
+      "blend": [
+        {
+          "voiceId": "af_heart",
+          "weight": 0.4
+        },
+        {
+          "voiceId": "am_echo",
+          "weight": 0.6
+        }
+      ],
+      "description": "Brisk mixed-timbre voice for the darbotlm node agent. Original stock-voice blend; matches gen-audio voices/agents/darbotlm.json.",
+      "source": "Gen-Audio weighted Kokoro style-vector mixing; blend authored by Copilot (mai-code-2) on darbotlm",
+      "pronunciations": {
+        "Cowork": "Co work",
+        "Microsoft 365": "Microsoft three sixty five",
+        "MCP": "M C P",
+        "IT": "I T"
+      }
+    },
+    "source": "Generated locally from digest-bound narration via Python 3.15 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
+    "digestBoundInContentIR": true,
+    "command": "npm run audio"
+  },
+  "assets": []
+}

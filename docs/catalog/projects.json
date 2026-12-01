@@ -134,5 +134,31 @@
       "agent/README.md"
     ],
     "blockers": []
+  },
+  "gen-audio": {
+    "title": "Gen-Audio",
+    "description": "Engineering review of the pinned Gen-Audio framework, covering the Python audio pipeline, node routing, connector readiness and evidence needed for a production handoff.",
+    "note": "The original bakeoff retained four narrated revisions and selected revision 03 (Ivo). The historical release contains eight formats. Its recorded file hashes match, while current adapters produce different output manifests.",
+    "evidence": [
+      "canonical/domain-pack.json",
+      "agent/runbook.json",
+      "qc/bakeoff/report.md",
+      "qc/analysis/report.md",
+      "release/parity-manifest.json"
+    ],
+    "blockers": []
+  },
+  "copilot-plugins-2026": {
+    "title": "Copilot Plugins",
+    "description": "A narrated briefing on the plugin registry announced at Ignite 2026, the roles of users, administrators and builders, and the limits of cross-host compatibility.",
+    "note": "The November source comparison documents the earlier native-app render. The revision history records the subsequent DarbotLM narration and caption review.",
+    "evidence": [
+      "canonical/domain-pack.json",
+      "agent/runbook.json",
+      "qc/comparison/review.md",
+      "qc/analysis/report.md",
+      "qc/alignment/report.md"
+    ],
+    "blockers": []
   }
 }
