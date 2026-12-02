@@ -900,8 +900,8 @@ function Install-LockedRenderer {
         if ((& $git -C $checkout rev-parse HEAD) -ne $commit) { Fail "Unexpected source commit for $name." 2 }
         $spec = Join-Path $checkout 'pyproject.toml'
         $pyTag = 'py' + ($renderVersion -replace '\.', '')
-        $content = [IO.File]::ReadAllText($spec).Replace('Python :: 3.14', "Python :: $renderVersion").Replace('py314.1', "$pyTag.1")
-        $content = [regex]::Replace($content, '(?m)^requires-python = "[^"]+"', 'requires-python = ">=3.14"')
+        $content = [IO.File]::ReadAllText($spec).Replace('Python :: 3.14', "Python :: $renderVersion").Replace('Python :: 3.15', "Python :: $renderVersion").Replace('py314.1', "$pyTag.1").Replace('py315.1', "$pyTag.1")
+        $content = [regex]::Replace($content, '(?m)^requires-python = "[^"]+"', 'requires-python = ">=3.15"')
         [IO.File]::WriteAllText($spec, $content, [Text.UTF8Encoding]::new($false))
         $wheelStage = Join-Path $script:CacheRoot "$name-wheel"
         Invoke-Logged $uv @('build', '--wheel', '--python', $renderPython, '--out-dir', $wheelStage,
@@ -972,9 +972,9 @@ function Install-LockedRenderer {
             }
             Copy-Item -LiteralPath $destination -Destination (Join-Path $checkpoints $asset.Name) -Force
         }
-        Invoke-Logged $uv @('python', 'install', '3.14') -FailCode 2 | Out-Null
+        Invoke-Logged $uv @('python', 'install', '3.15') -FailCode 2 | Out-Null
         Write-Log 'INFO' 'Exporting the checksum-pinned normalized Kokoro ONNX model.'
-        Invoke-Logged $uv @('run', '--python', '3.14', 'scripts/export.py',
+        Invoke-Logged $uv @('run', '--python', '3.15', 'scripts/export.py',
             '-c', 'checkpoints\config.json',
             '-p', 'checkpoints\kokoro-v1_0.pth',
             '-o', 'kokoro-v1.0.onnx',
