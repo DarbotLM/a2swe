@@ -937,7 +937,24 @@ pub fn run() {
             }
             app.manage(manager);
             for config in &app.config().app.windows {
-                tauri::WebviewWindowBuilder::from_config(app, config)?.build()?;
+                let _window = tauri::WebviewWindowBuilder::from_config(app, config)?.build()?;
+                #[cfg(windows)]
+                if config.label == "main" {
+                    use windows::Win32::Graphics::Dwm::{
+                        DwmSetWindowAttribute, DWMWA_BORDER_COLOR, DWMWA_CAPTION_COLOR, DWMWA_TEXT_COLOR,
+                    };
+                    let hwnd = _window.hwnd()?;
+                    for (attribute, color) in [
+                        (DWMWA_CAPTION_COLOR, 0u32),
+                        (DWMWA_BORDER_COLOR, 0u32),
+                        (DWMWA_TEXT_COLOR, 0xffffffu32),
+                    ] {
+                        // The attribute takes a COLORREF. Older Windows versions keep their system colors.
+                        unsafe {
+                            let _ = DwmSetWindowAttribute(hwnd, attribute, (&raw const color).cast(), size_of::<u32>() as u32);
+                        }
+                    }
+                }
             }
             let position_path = app.path().app_config_dir()?.join("widget-position.json");
             if position_path.is_file() {

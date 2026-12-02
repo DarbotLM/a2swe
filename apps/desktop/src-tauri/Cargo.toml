@@ -1,6 +1,6 @@
 [package]
 name = "a2swe-desktop"
-version = "0.6.1"
+version = "0.6.2"
 description = "Native a2swe agent console"
 authors = ["a2swe"]
 edition = "2021"
@@ -18,6 +18,9 @@ base64 = "0.23.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tauri = { version = "2.12.7", features = [] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Win32_Graphics_Dwm"] }
 
 [features]
 custom-protocol = ["tauri/custom-protocol"]
