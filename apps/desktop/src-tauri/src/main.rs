@@ -919,7 +919,7 @@ fn read_image(manager: State<'_, BridgeManager>, path: String) -> Result<String,
 
 pub fn run() {
     tauri::Builder::default()
-        .runtime(tauri_runtime_wry::Wry::default())
+        .runtime(tauri_runtime_cef::Cef::default())
         .setup(|app| {
             let settings = load_settings(app.handle())?;
             let manager = BridgeManager::new(Some(app.handle().clone()), &settings);
@@ -1073,6 +1073,7 @@ fn run_protocol(args: &[String]) -> Result<(), String> {
     manager.shutdown();
     result
 }
+#[tauri_runtime_cef::cef_entry_point]
 fn main() {
     remove_legacy_plugin_worker();
     let args = std::env::args().skip(1).collect::<Vec<_>>();

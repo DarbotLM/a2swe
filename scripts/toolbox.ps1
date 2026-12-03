@@ -1,7 +1,7 @@
 #Requires -Version 7.2
 <#
 .SYNOPSIS
-a2swe Windows toolbox: dependencies, uprev, clean no-cache production Tauri build
+a2swe Windows toolbox: dependencies, uprev, and production Tauri build
 (native NSIS .exe, MSI, MSIX and NuGet), install, launch and verify, with full logging.
 
 .DESCRIPTION
@@ -22,10 +22,9 @@ Steps (run in this order when -Step All, the default):
            Windows renderer packages are built from verified fork source with the active gh login.
   Clean    Stops running a2swe instances, removes node_modules (root, docs,
            Copilot integration, desktop), apps/desktop/dist and the whole
-           apps/desktop/src-tauri/target tree. npm uses a fresh, throwaway cache
-           directory for this run (deleted at the end) with --prefer-online, so
-           no cached npm tarballs are reused. Cargo uses a fresh registry and
-           a clean release target for a full run.
+           apps/desktop/src-tauri/target tree. npm uses a persistent
+           cache under .a2swe/toolbox, retained between builds. Cargo reuses
+           the configured registry cache; Clean explicitly removes its release target.
   Uprev    Bumps the version (default: patch) in every version source and keeps
            them in sync: package.json / package-lock.json (root + packages/core),
            packages/core/package.json, apps/desktop package.json + lock,
@@ -199,7 +198,7 @@ function Initialize-RepositoryPaths {
     $script:WindowTitle   = 'a2swe native console'
     $script:DesktopDir    = Join-Path $RepoRoot 'apps\desktop'
     $script:TauriDir      = Join-Path $script:DesktopDir 'src-tauri'
-    $script:TargetDir     = Join-Path $script:TauriDir 'target'
+    $script:TargetDir     = Join-Path $RepoRoot 'target\cef'
     $script:ReleaseDir    = Join-Path $script:TargetDir 'release'
     $script:BundleDir     = Join-Path $script:ReleaseDir 'bundle'
     $script:MsixDir       = Join-Path $script:BundleDir 'msix'
@@ -209,6 +208,7 @@ function Initialize-RepositoryPaths {
 $script:RunStartedAt  = Get-Date
 $script:LogPath       = $null
 $script:CacheRoot     = $null
+$script:DisposableBuildStaging = $false
 $script:Artifacts     = [ordered]@{}
 $script:LaunchedPid   = $null
 $script:GateToolsReady = $false
@@ -769,7 +769,12 @@ function Initialize-Msvc {
     }
     foreach ($installation in $installations) {
         $toolchain = Get-ChildItem -LiteralPath (Join-Path $installation 'VC\Tools\MSVC') -Directory -ErrorAction SilentlyContinue |
-            Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'lib\x64\msvcrt.lib') } |
+            Where-Object {
+                (Test-Path -LiteralPath (Join-Path $_.FullName 'bin\Hostx64\x64\cl.exe') -PathType Leaf) -and
+                (Test-Path -LiteralPath (Join-Path $_.FullName 'include\vcruntime.h') -PathType Leaf) -and
+                (Test-Path -LiteralPath (Join-Path $_.FullName 'lib\x64\msvcrt.lib') -PathType Leaf) -and
+                (Test-Path -LiteralPath (Join-Path $_.FullName 'lib\x64\libcmt.lib') -PathType Leaf)
+            } |
             Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
         $devCmd = Join-Path $installation 'Common7\Tools\VsDevCmd.bat'
         if (-not $toolchain -or -not (Test-Path -LiteralPath $devCmd)) { continue }
@@ -1187,17 +1192,16 @@ function Invoke-Clean {
     }
 }
 function Initialize-BuildCache([string[]]$Steps) {
-    $script:CacheRoot = [IO.Directory]::CreateTempSubdirectory('a2swe-toolbox-').FullName
-    $env:npm_config_cache = Join-Path $script:CacheRoot 'npm'
-    $env:npm_config_prefer_online = 'true'
-    if ($Steps -contains 'Build') {
-        $env:CARGO_HOME = Join-Path $script:CacheRoot 'cargo'
-        $env:CARGO_TARGET_DIR = $script:TargetDir
-        $env:CARGO_INCREMENTAL = '0'
-        $env:RUSTC_WRAPPER = ''
-        $env:RUSTC_WORKSPACE_WRAPPER = ''
-    }
-    Write-Log 'INFO' "Temporary npm and Cargo downloads: $script:CacheRoot"
+    $toolboxRoot = Join-Path $RepoRoot '.a2swe\toolbox'
+    $script:DisposableBuildStaging = [bool]($Steps | Where-Object { $_ -in 'Deps', 'HostUpgrade', 'FrameworkUpgrade', 'RenderDeps' })
+    $script:CacheRoot = if ($script:DisposableBuildStaging) {
+        Join-Path $toolboxRoot ('staging-' + [guid]::NewGuid().ToString('N'))
+    } else { Join-Path $toolboxRoot 'downloads' }
+    [IO.Directory]::CreateDirectory($script:CacheRoot) | Out-Null
+    $env:npm_config_cache = Join-Path $toolboxRoot 'npm-cache'
+    $env:npm_config_prefer_online = 'false'
+    if ($Steps -contains 'Build') { $env:CARGO_TARGET_DIR = $script:TargetDir }
+    Write-Log 'INFO' "Repository build files: $script:CacheRoot; npm cache: $env:npm_config_cache"
 }
 
 # ---------------------------------------------------------------- Uprev
@@ -1839,15 +1843,9 @@ function Invoke-Toolbox {
         $exitCode = if ($_.Exception -is [ToolboxError]) { $_.Exception.Code } else { 1 }
         Write-Log 'ERROR' "$($_.Exception.Message) (exit $exitCode)"
     } finally {
-        if ($script:CacheRoot) {
-            try {
-                $tempRoot = ([IO.Path]::GetTempPath()).TrimEnd('\')
-                $cache = Get-Item -LiteralPath $script:CacheRoot -Force
-                if ($cache.Parent.FullName -eq $tempRoot -and $cache.Name -like 'a2swe-toolbox-*' -and
-                    -not ($cache.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-                    Remove-Item -LiteralPath $cache.FullName -Recurse -Force
-                }
-            } catch { Write-Log 'WARN' "Temporary cache cleanup failed: $($_.Exception.Message)" }
+        if ($script:DisposableBuildStaging -and $script:CacheRoot) {
+            try { Remove-IfExists $script:CacheRoot }
+            catch { Write-Log 'WARN' "Build staging cleanup failed: $($_.Exception.Message)" }
         }
         foreach ($name in $environmentNames) { [Environment]::SetEnvironmentVariable($name, $savedEnvironment[$name], 'Process') }
         if ($repositoryLease) { Exit-RepositoryLease $repositoryLease }
