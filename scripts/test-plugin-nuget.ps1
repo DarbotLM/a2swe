@@ -9,6 +9,7 @@ param(
  [ValidateRange(15,180)][int]$ConnectTimeoutSeconds=90
 )
 $ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot 'packaging/cef-runtime.ps1')
 function Resolve-NativeCopilotExecutable {
  $candidates=@()
  if($env:A2SWE_COPILOT_EXE){$candidates+= $env:A2SWE_COPILOT_EXE}
@@ -79,6 +80,15 @@ try{
  $desktop=[IO.Path]::GetFullPath($paths[0])
  if(-not $desktop.StartsWith([IO.Path]::GetFullPath($cache),[StringComparison]::OrdinalIgnoreCase)){throw 'Consumer desktop path is outside its isolated package cache.'}
  if((Get-FileHash -LiteralPath $desktop -Algorithm SHA256).Hash.ToLowerInvariant() -ne $release.desktop.sha256){throw 'Restored native desktop bytes differ from release manifest.'}
+ $restoredRuntime = @(Get-CefRuntimePayload (Split-Path -Parent $desktop) -Installed)
+ $runtimeManifest = @($release.desktopRuntime)
+ if ($runtimeManifest.Count -ne $restoredRuntime.Count) { throw 'Restored CEF runtime manifest has the wrong number of files.' }
+ foreach ($file in $restoredRuntime) {
+     $expected = @($runtimeManifest | Where-Object { $_.path -ceq $file.path })
+     if ($expected.Count -ne 1 -or $expected[0].bytes -ne $file.bytes -or $expected[0].sha256 -ne $file.sha256) {
+         throw "Restored CEF runtime differs from the release manifest for $($file.path)."
+     }
+ }
  foreach($schema in $release.schemas){
   $schemaPath=Join-Path $paths[2] $schema.name
   if($schema.name -ne [IO.Path]::GetFileName([string]$schema.name) -or -not(Test-Path -LiteralPath $schemaPath) -or (Get-FileHash -LiteralPath $schemaPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $schema.sha256){throw 'Restored schema bytes differ from release manifest.'}

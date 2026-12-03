@@ -10,12 +10,15 @@ param(
  [string]$DotnetPath = $(if ($env:A2SWE_DOTNET) { $env:A2SWE_DOTNET } else { 'dotnet' })
 )
 $ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot 'packaging/cef-runtime.ps1')
 $root=(Resolve-Path -LiteralPath $RepoRoot).ProviderPath
 $desktop=(Resolve-Path -LiteralPath $DesktopExe).ProviderPath
+$desktopDirectory = Split-Path -Parent $desktop
+$desktopRuntime = @(Get-CefRuntimePayload $desktopDirectory)
 $package=Get-Content -LiteralPath (Join-Path $root 'package.json') -Raw | ConvertFrom-Json
 $version=[string]$package.version
 [xml]$pluginDefinition=Get-Content -LiteralPath (Join-Path $root 'apps\native\A2swe.Plugin\A2swe.Plugin.csproj') -Raw
-if(-not $PluginPayloadDirectory){$PluginPayloadDirectory=Join-Path $root "apps\native\A2swe.Plugin\bin\Release\$($pluginDefinition.Project.PropertyGroup.TargetFramework)\$($pluginDefinition.Project.PropertyGroup.RuntimeIdentifier)\publish"}
+if(-not $PluginPayloadDirectory){$PluginPayloadDirectory=Join-Path $root "apps\native\A2swe.Plugin\bin\$Configuration\$($pluginDefinition.Project.PropertyGroup.TargetFramework)\$($pluginDefinition.Project.PropertyGroup.RuntimeIdentifier)\publish"}
 $pluginDirectory=(Resolve-Path -LiteralPath $PluginPayloadDirectory).ProviderPath
 if(-not(Test-Path -LiteralPath (Join-Path $pluginDirectory 'A2swe.Plugin.exe'))){throw 'Published native plugin worker is required for release package parity.'}
 if((Get-Item -LiteralPath (Join-Path $pluginDirectory 'A2swe.Plugin.exe')).VersionInfo.ProductVersion -notmatch ('^'+[regex]::Escape($version)+'(?:\.\d+)?(?:\+.*)?$')){throw 'Native plugin worker version differs from the framework.'}
@@ -26,7 +29,6 @@ $project=Join-Path $root 'apps/native/A2swe.Plugin/A2swe.Plugin.csproj'
 [xml]$projectXml=Get-Content -LiteralPath $project -Raw
 $framework=[string]$projectXml.Project.PropertyGroup.TargetFramework
 $runtime=[string]$projectXml.Project.PropertyGroup.RuntimeIdentifier
-if($framework -notmatch '^net\d+\.0-windows$'){throw 'Unsupported native plugin SDK target framework.'}
 if($framework -notmatch '^net(\d+)\.0-windows$'){throw 'Unsupported native plugin SDK target framework.'}
 $packageFramework="net$($Matches[1]).0-windows10.0.19041.0"
 if([string]$projectXml.Project.PropertyGroup.Version -ne $version -or [string]$projectXml.Project.PropertyGroup.PackageId -ne 'A2swe.Plugin'){throw 'Native plugin SDK package identity/version differs from the framework.'}
@@ -70,7 +72,7 @@ foreach($artifact in @($companion)){
 $companion=@($companion | Where-Object {$_} | ForEach-Object {[ordered]@{kind=[string]$_.kind;name=[string]$_.name;bytes=[long]$_.bytes;sha256=([string]$_.sha256).ToLowerInvariant()}})
 $schemas=@(Get-ChildItem -LiteralPath (Join-Path $root 'packages/core/schemas') -File -Filter '*.json' | Sort-Object Name | ForEach-Object {Hash-ReleaseFile $_.FullName})
 $pluginPayload=@($pluginFiles | ForEach-Object {Hash-ReleaseFile $_.FullName})
-$manifest=[ordered]@{schemaVersion='2.0';packageId='A2swe.Plugin';version=$version;sourceRevision=$SourceRevision;createdUtc=[DateTimeOffset]::UtcNow.ToString('o');targetFramework=$framework;portableFramework='net11.0';packageFramework=$packageFramework;runtime=$runtime;protocols=@('agent-plugins/1.0','acp/1','activity/1.0','yumlog-studio-card/1.0');sdk=$sdkFiles;desktop=Hash-ReleaseFile $desktop;pluginPayload=$pluginPayload;schemas=$schemas;desktopProductVersion=$desktopVersion;nodeRequired=$false;restoreHasSideEffects=$false;nugetSignature='not-configured';companions=$companion}
+$manifest=[ordered]@{schemaVersion='2.0';packageId='A2swe.Plugin';version=$version;sourceRevision=$SourceRevision;createdUtc=[DateTimeOffset]::UtcNow.ToString('o');targetFramework=$framework;portableFramework='net11.0';packageFramework=$packageFramework;runtime=$runtime;protocols=@('agent-plugins/1.0','acp/1','activity/1.0','yumlog-studio-card/1.0');sdk=$sdkFiles;desktop=Hash-ReleaseFile $desktop;pluginPayload=$pluginPayload;desktopRuntime=$desktopRuntime;schemas=$schemas;desktopProductVersion=$desktopVersion;nodeRequired=$false;restoreHasSideEffects=$false;nugetSignature='not-configured';companions=$companion}
 $manifestPath=Join-Path $staging 'release-manifest.json'
 [IO.File]::WriteAllText($manifestPath,($manifest | ConvertTo-Json -Depth 10)+"`n",[Text.UTF8Encoding]::new($false))
 $values=@{VERSION=$version;REVISION=$SourceRevision;DESKTOP_EXE=$desktop;MANIFEST=$manifestPath;PROPS=(Join-Path $PSScriptRoot 'packaging/A2swe.Plugin.props');README=(Join-Path $PSScriptRoot 'packaging/NUGET-README.md');NOTICES=(Join-Path $root 'THIRD_PARTY_NOTICES.md');SCHEMAS=(Join-Path $root 'packages/core/schemas')}
@@ -99,7 +101,11 @@ foreach($key in $values.Keys){$template=$template.Replace("@$key@",[Security.Sec
 $schemaFiles=@(Get-ChildItem -LiteralPath $values.SCHEMAS -File -Filter '*.json' | ForEach-Object {'<file src="'+[Security.SecurityElement]::Escape($_.FullName)+'" target="schemas/'+$_.Name+'" />'}) -join "`n    "
 $template=$template.Replace('@SCHEMA_FILES@',$schemaFiles)
 $payloadFiles=@($pluginFiles | ForEach-Object {'<file src="'+[Security.SecurityElement]::Escape($_.FullName)+'" target="tools/win-x64/'+$_.Name+'" />'}) -join "`n    "
-$template=$template.Replace('@NATIVE_PAYLOAD_FILES@',$payloadFiles)
+$runtimeFiles = @($desktopRuntime | ForEach-Object {
+    $source = [Security.SecurityElement]::Escape((Get-DesktopPayloadSource $desktopDirectory $_.path))
+    '<file src="' + $source + '" target="tools/win-x64/' + [Security.SecurityElement]::Escape($_.path) + '" />'
+}) -join [Environment]::NewLine
+$template=$template.Replace('@NATIVE_PAYLOAD_FILES@',($payloadFiles + [Environment]::NewLine + $runtimeFiles))
 $nuspec=Join-Path $staging 'A2swe.Plugin.nuspec'
 [IO.File]::WriteAllText($nuspec,$template,[Text.UTF8Encoding]::new($false))
 & $DotnetPath pack $project --no-build --no-restore -c $Configuration -r $runtime --nologo '-p:NuGetAudit=false' ("-p:NuspecFile=$nuspec") --output $destination
@@ -115,6 +121,7 @@ try{
  $expectedFiles+=@{Name='tools/win-x64/a2swe.exe';Hash=$manifest.desktop.sha256}
  $expectedFiles+=@($schemas | ForEach-Object {@{Name=('schemas/'+$_.name);Hash=$_.sha256}})
  $expectedFiles+=@($pluginPayload | ForEach-Object {@{Name=('tools/win-x64/'+$_.name);Hash=$_.sha256}})
+ $expectedFiles+=@($desktopRuntime | ForEach-Object {@{Name=('tools/win-x64/'+$_.path);Hash=$_.sha256}})
  foreach($expected in $expectedFiles){
   $entry=$zip.GetEntry($expected.Name);if(-not $entry){throw ('NuGet payload missing '+$expected.Name)}
   $stream=$entry.Open();$algorithm=[Security.Cryptography.SHA256]::Create()
@@ -127,3 +134,9 @@ Copy-Item -LiteralPath $manifestPath -Destination (Join-Path $destination "A2swe
 $digest=(Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
 [IO.File]::WriteAllText("$archive.sha256","$digest  $([IO.Path]::GetFileName($archive))`n",[Text.UTF8Encoding]::new($false))
 [pscustomobject]@{package=$archive;version=$version;sha256=$digest;bytes=(Get-Item -LiteralPath $archive).Length;sdkFiles=$manifest.sdk.Count;desktopSha256=$manifest.desktop.sha256;sourceRevision=$SourceRevision}|ConvertTo-Json
+
+$stagingItem = Get-Item -LiteralPath $staging -Force
+$destinationPrefix = [IO.Path]::GetFullPath($destination).TrimEnd('\') + '\'
+if (-not $stagingItem.FullName.StartsWith($destinationPrefix, [StringComparison]::OrdinalIgnoreCase) -or
+    ($stagingItem.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Unexpected NuGet staging path.' }
+Remove-Item -LiteralPath $stagingItem.FullName -Recurse -Force

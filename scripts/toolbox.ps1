@@ -134,6 +134,7 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 Set-StrictMode -Version 3.0
 if ($Help) { Get-Help $PSCommandPath -Detailed; return }
+. (Join-Path $PSScriptRoot 'packaging/cef-runtime.ps1')
 
 function Register-A2sweWorkspace {
     [CmdletBinding()]
@@ -1349,17 +1350,31 @@ function Initialize-PluginPayload {
         Copy-Item -LiteralPath $source -Destination (Join-Path $script:ReleaseDir $file.name) -Force
     }
 }
+function Get-DesktopPackagePayload([IO.FileInfo]$Exe) {
+    Get-CefRuntimePayload $Exe.DirectoryName
+    $manifest = Get-Content -LiteralPath $script:PluginPayloadManifest -Raw | ConvertFrom-Json
+    foreach ($file in $manifest.files) {
+        [pscustomobject]@{ path = $file.name; bytes = $file.bytes; sha256 = $file.sha256 }
+    }
+    [pscustomobject]@{
+        path = $Exe.Name
+        bytes = $Exe.Length
+        sha256 = (Get-Sha256 $Exe.FullName).ToLowerInvariant()
+    }
+}
 function Invoke-MsixPack([string]$Ver) {
     Initialize-PluginPayload
     $makeappx = Get-SdkTool 'makeappx.exe'
     if (-not $makeappx) { Fail 'makeappx.exe not found (Windows SDK).' 2 }
     $exe = Get-ReleaseExe
+    $payload = @(Get-DesktopPackagePayload $exe)
     $layout = Join-Path $script:MsixDir 'layout'
     Remove-IfExists $script:MsixDir
     New-Item -ItemType Directory -Force -Path $layout | Out-Null
-    Copy-Item -LiteralPath $exe.FullName -Destination (Join-Path $layout $exe.Name)
-    foreach ($file in (Get-Content -LiteralPath $script:PluginPayloadManifest -Raw | ConvertFrom-Json).files) {
-        Copy-Item -LiteralPath (Join-Path $script:PluginPayloadDirectory $file.name) -Destination (Join-Path $layout $file.name)
+    foreach ($file in $payload) {
+        $destination = Join-Path $layout $file.path
+        [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($destination)) | Out-Null
+        Copy-Item -LiteralPath (Get-DesktopPayloadSource $exe.DirectoryName $file.path) -Destination $destination
     }
     New-MsixLogos $exe.FullName (Join-Path $layout 'Assets')
     $publisher = $script:MsixPublisher
@@ -1407,6 +1422,7 @@ function Invoke-MsixPack([string]$Ver) {
     } else {
         Write-Log 'WARN' 'MSIX left unsigned (no -CertificateThumbprint). Install with Add-AppxPackage -AllowUnsigned (Developer Mode / unsigned-package OID publisher).'
     }
+    Assert-DesktopArchivePayload $out $payload
     Remove-IfExists $layout
     Add-Artifact 'msix' $out
 }
@@ -1432,9 +1448,9 @@ function Invoke-NuGetPackage {
     Add-Artifact 'nuget-manifest' (Join-Path $out "A2swe.Plugin.$version.release-manifest.json")
 }
 function Invoke-NugetPack([string]$Ver) {
-    # A tools-only NuGet package (nuget install / Chocolatey style) carrying the
-    # same release binary as the NSIS, MSI and MSIX packages.
+    Initialize-PluginPayload
     $exe = Get-ReleaseExe
+    $payload = @(Get-DesktopPackagePayload $exe)
     $id = 'A2swe.Desktop'
     $dir = Join-Path $script:BundleDir 'nuget'
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
@@ -1466,7 +1482,10 @@ function Invoke-NugetPack([string]$Ver) {
             try { $writer.Write($Text) } finally { $writer.Dispose() }
         }
         & $write "$id.nuspec" $nuspec
-        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $exe.FullName, "tools/$($exe.Name)", [IO.Compression.CompressionLevel]::Optimal) | Out-Null
+        foreach ($file in $payload) {
+            $source = Get-DesktopPayloadSource $exe.DirectoryName $file.path
+            [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $source, "tools/$($file.path)", [IO.Compression.CompressionLevel]::Optimal) | Out-Null
+        }
         $coreProps = 'package/services/metadata/core-properties/' + [guid]::NewGuid().ToString('N') + '.psmdcp'
         & $write '_rels/.rels' @"
 <?xml version="1.0" encoding="utf-8"?>
@@ -1486,12 +1505,14 @@ function Invoke-NugetPack([string]$Ver) {
   <lastModifiedBy>a2swe toolbox</lastModifiedBy>
 </coreProperties>
 "@
+        $extensions = $payload | ForEach-Object { [IO.Path]::GetExtension($_.path).TrimStart('.').ToLowerInvariant() } | Sort-Object -Unique
+        $payloadContentTypes = ($extensions | ForEach-Object { '  <Default Extension="' + [Security.SecurityElement]::Escape($_) + '" ContentType="application/octet-stream" />' }) -join [Environment]::NewLine
         & $write '[Content_Types].xml' @"
 <?xml version="1.0" encoding="utf-8"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml" />
   <Default Extension="nuspec" ContentType="application/octet" />
-  <Default Extension="exe" ContentType="application/octet" />
+$payloadContentTypes
   <Default Extension="psmdcp" ContentType="application/vnd.openxmlformats-package.core-properties+xml" />
 </Types>
 "@
@@ -1503,6 +1524,7 @@ function Invoke-NugetPack([string]$Ver) {
     } else {
         Write-Log 'WARN' 'NuGet package left unsigned (no -CertificateThumbprint).'
     }
+    Assert-DesktopArchivePayload $out $payload 'tools/'
     Add-Artifact 'nupkg' $out
 }
 function Invoke-Build {
