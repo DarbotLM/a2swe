@@ -880,55 +880,13 @@ function Install-LockedRenderer {
         if (-not $mamba) { Fail 'Micromamba did not unpack.' 2 }
         $env:MAMBA_ROOT_PREFIX = Join-Path $env:LOCALAPPDATA 'a2swe\toolbox\mamba'
         Invoke-Logged $mamba.FullName @('create', '--yes', '-p', $prefix, '-c', 'conda-forge', '--strict-channel-priority',
-            "python=$renderVersion", 'onnxruntime=*=*_cpu', 'numpy', 'scipy', 'pysoundfile', 'pip') -FailCode 2 | Out-Null
+            'python>=3.15.2,<3.16', 'pip') -FailCode 2 | Out-Null
     }
-    $actual = & $renderPython -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")'
-    if ($actual -ne $renderVersion) { Fail "Renderer requires Python $renderVersion, got $actual." 2 }
-    $git = Get-Tool @('git.exe')
-    if (-not $git) { Fail 'git is required to retrieve the speech fork sources.' 2 }
-    $wheelDir = Join-Path $prefix 'verified-wheels'
-    New-Item -ItemType Directory -Path $wheelDir -Force | Out-Null
-    $sources = (Read-Json (Join-Path $template 'speech-sources.json')).PSObject.Properties
-    $receipt = [ordered]@{}
-    $wheels = @()
-    foreach ($entry in $sources) {
-        $name = $entry.Name
-        if ($entry.Value -notmatch '^https://github\.com/(DarbotLM/(?:kokoro|kokoro-onnx|misaki))/commit/([a-f0-9]{40})$') {
-            Fail "Invalid speech source reference for $name." 2
-        }
-        $repository = $Matches[1]
-        $commit = $Matches[2]
-        $checkout = Join-Path $script:CacheRoot $name
-        Invoke-Logged $git @('clone', '--no-checkout', '--depth=1', "https://github.com/$repository.git", $checkout) -FailCode 2 | Out-Null
-        Invoke-Logged $git @('-C', $checkout, 'fetch', '--depth=1', 'origin', $commit) -FailCode 2 | Out-Null
-        Invoke-Logged $git @('-C', $checkout, 'checkout', '--detach', $commit) -FailCode 2 | Out-Null
-        if ((& $git -C $checkout rev-parse HEAD) -ne $commit) { Fail "Unexpected source commit for $name." 2 }
-        $spec = Join-Path $checkout 'pyproject.toml'
-        $pyTag = 'py' + ($renderVersion -replace '\.', '')
-        $content = [IO.File]::ReadAllText($spec).Replace('Python :: 3.14', "Python :: $renderVersion").Replace('Python :: 3.15', "Python :: $renderVersion").Replace('py314.1', "$pyTag.1").Replace('py315.1', "$pyTag.1")
-        $content = [regex]::Replace($content, '(?m)^requires-python = "[^"]+"', 'requires-python = ">=3.15"')
-        [IO.File]::WriteAllText($spec, $content, [Text.UTF8Encoding]::new($false))
-        $wheelStage = Join-Path $script:CacheRoot "$name-wheel"
-        Invoke-Logged $uv @('build', '--wheel', '--python', $renderPython, '--out-dir', $wheelStage,
-            '--no-sources', $checkout) -FailCode 2 | Out-Null
-        $built = @(Get-ChildItem -LiteralPath $wheelStage -Filter '*.whl' -File)
-        if ($built.Count -ne 1) { Fail "Expected one built wheel for $name." 2 }
-        $wheel = Copy-Item -LiteralPath $built[0].FullName -Destination $wheelDir -Force -PassThru
-        $wheels += $wheel.FullName
-        $receipt[$name] = @{
-            source = $entry.Value
-            version = $wheel.Name.Split('-')[1]
-            sha256 = (Get-Sha256 $wheel.FullName).ToLowerInvariant()
-        }
-        Invoke-Logged $git @('-C', $checkout, 'checkout', '--', 'pyproject.toml') -FailCode 2 | Out-Null
+    $actual = & $renderPython -c 'import sys; print(sys.version.split()[0])'
+    if ([version]$actual -lt [version]"$renderVersion.2" -or ([version]$actual).ToString(2) -ne $renderVersion) {
+        Fail "Renderer requires Python $renderVersion.2 or later in the $renderVersion series, got $actual." 2
     }
-    $spacyModel = 'https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl'
-    Invoke-Logged $uv (@('pip', 'install', '--python', $renderPython,
-        '--reinstall-package', 'kokoro', '--reinstall-package', 'kokoro-onnx', '--reinstall-package', 'misaki') + $wheels +
-        @('torch>=2.15,<3', 'spacy>=3.8.18,<3.9', 'edge-tts', 'piper-tts', 'pycparser', 'pillow', 'pymupdf', $spacyModel)) -FailCode 2 | Out-Null
-    Invoke-Logged $uv @('pip', 'check', '--python', $renderPython) -FailCode 2 | Out-Null
-    $receipt | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $prefix 'a2swe-speech-wheels.json') -Encoding utf8NoBOM
-
+    Invoke-Logged $renderPython @((Join-Path $RepoRoot 'scripts/install-renderer.py'), $uv) -FailCode 2 | Out-Null
     Invoke-Logged $renderPython @('-c', 'import sys; from pathlib import Path; root = Path(sys.argv[1]); sys.path.insert(0, str(root / "scripts")); import speech_runtime as runtime; runtime.configure_native_libraries(); import onnxruntime, soundfile, kokoro, kokoro_onnx, misaki; assert "CPUExecutionProvider" in onnxruntime.get_available_providers(); runtime.fork_provenance(root, "kokoro_onnx"); print(sys.version.split()[0], onnxruntime.__version__, onnxruntime.get_available_providers())', $template) -FailCode 2 | Out-Null
 
     $models = (Read-Json (Join-Path $RepoRoot 'library\assets\speech\models.json')).models
@@ -955,6 +913,14 @@ function Install-LockedRenderer {
     }
     if (-not $onnxValid -and -not $onnxSource -and -not $nodeOnnxPath) {
         $exportRoot = Join-Path $script:CacheRoot 'kokoro-onnx'
+        $git = Get-Tool @('git.exe')
+        if (-not $git) { Fail 'Git is required for the locked Kokoro ONNX model export.' 2 }
+        $source = (Read-Json $speechSourceLock).'kokoro-onnx'.source
+        if ($source -notmatch '^https://github\.com/DarbotLM/kokoro-onnx/commit/([a-f0-9]{40})$') { Fail 'Invalid Kokoro ONNX export revision.' 2 }
+        $revision = $Matches[1]
+        Invoke-Logged $git @('clone', '--no-checkout', '--depth=1', 'https://github.com/DarbotLM/kokoro-onnx.git', $exportRoot) -FailCode 2 | Out-Null
+        Invoke-Logged $git @('-C', $exportRoot, 'fetch', '--depth=1', 'origin', $revision) -FailCode 2 | Out-Null
+        Invoke-Logged $git @('-C', $exportRoot, 'checkout', '--detach', $revision) -FailCode 2 | Out-Null
         $checkpoints = Join-Path $exportRoot 'checkpoints'
         New-Item -ItemType Directory -Force -Path $checkpoints | Out-Null
         foreach ($asset in @(

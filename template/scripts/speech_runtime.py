@@ -66,10 +66,13 @@ def fork_provenance(root, engine):
         if not wheel or wheel.resolve().parent != expected_folder or not wheel.is_file():
             raise SystemExit(f'{name} has no retained verified wheel. Run toolbox.ps1 -Step RenderDeps.')
         digest = sha256(wheel)
-        if (name not in sources or build.get('source') != sources[name] or build.get('version') != package.version
-                or not re.fullmatch(r'[a-f0-9]{64}', digest) or digest != build.get('sha256')):
+        pin = sources.get(name, {})
+        reference = pin.get('source') if isinstance(pin, dict) else pin
+        pinned_digest = pin.get('sha256') if isinstance(pin, dict) else build.get('sha256')
+        if (not reference or build.get('source') != reference or build.get('version') != package.version
+                or digest != pinned_digest or digest != build.get('sha256')):
             raise SystemExit(f'{name} is not the verified fork build. Run toolbox.ps1 -Step RenderDeps.')
-        result[name] = {'version': package.version, 'url': sources[name],
+        result[name] = {'version': package.version, 'url': reference,
                         'locked_wheel_sha256': digest, 'installed_source': source}
     return result
 

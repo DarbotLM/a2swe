@@ -43,13 +43,19 @@ packages; the standalone build verifies each downloaded archive before execution
 
 ## Python runtime
 
-The Windows renderer uses Python 3.15 in `.a2swe/speech315`. The toolbox
-provisions native ONNX Runtime and builds Kokoro, Kokoro ONNX, and Misaki
-from the verified source commits in `template/speech-sources.json`.
-The renderer accepts Python 3.14 or later: `-PythonVersion 3.14` builds the
-same forks for 3.14, and `A2SWE_PYTHON` may name any 3.14+ interpreter that
-holds the toolbox-verified fork wheels.
-The generated release records the speech dependencies and build provenance.
+The Windows renderer uses CPython 3.15.2 through 3.15.x in
+`.a2swe/speech315`. Run `scripts/toolbox.ps1 -Step RenderDeps` to install the
+Windows x64 packages pinned in `template/requirements.lock.txt`. The lock
+contains SHA-256 hashes for every package, including the native ONNX Runtime,
+spaCy and Thinc wheels. `A2SWE_PYTHON` can select another absolute interpreter
+path with the same Python version and verified wheels.
+
+The renderer retains release wheels in its environment and checks the Kokoro,
+Kokoro ONNX and Misaki wheel hashes and source references against
+`template/speech-sources.json`. To download the private DarbotLM/Kokoro and
+DarbotLM/Misaki release assets, sign in to GitHub CLI with an account that has
+read access to both repositories. An existing copy of the exact published
+wheel in `verified-wheels` also satisfies the installer after hash verification.
 
 ## System dependencies
 

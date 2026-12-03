@@ -25,7 +25,7 @@ or newer. Keep the extracted source after installing the desktop app.
 | Public npm registry | Install locked root, desktop, integration and optional docs packages. The integration `.npmrc` pins the public `@microsoft` scope to `https://registry.npmjs.org/`. |
 | Copilot SDK/account | The integration pins public `@microsoft/copilot-sdk` 2.0.1 and its bundled compatible runtime. Account sign-in is separate from package installation. |
 | Native Copilot CLI/account | Install the native Windows CLI separately, for example `winget install GitHub.Copilot`, following the [official quickstart](https://docs.github.com/en/copilot/get-started/cli-quickstart). Native ACP connections use that executable and account access; NuGet restore supplies neither. `A2SWE_COPILOT_EXE` can select its absolute path. |
-| Git and GitHub CLI | Toolbox retrieves the pinned Kokoro/Misaki fork commits in `template/speech-sources.json`. Provide GitHub access to those repositories. |
+| Git and GitHub CLI | Sign in to GitHub CLI with read access to the private DarbotLM/Kokoro and DarbotLM/Misaki release wheels. Toolbox verifies wheel hashes from the renderer lock. |
 | Python 3.15 renderer | Toolbox provisions `.a2swe/speech315`, CPU ONNX Runtime, speech forks, Torch, NumPy/SciPy, SoundFile, Pillow, PyMuPDF and spaCy. |
 | Speech/semantic model files | External hash-verified assets from the speech and semantic registries. The normalized ONNX export must be supplied explicitly to toolbox. |
 | FFmpeg and ffprobe | Encoding, mixing, probing and media QC. Toolbox installs them when missing. |
