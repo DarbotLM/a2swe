@@ -3,6 +3,10 @@ title: Installation
 description: Install the root workspace, shared Python 3.15 environment, and optional documentation site for a2swe.
 ---
 
+## Install the Windows desktop app
+
+Download the x64 setup executable from the [latest a2swe release](https://github.com/DarbotLM/a2swe/releases/latest), run it, then start **a2swe** from the Start menu. Version 0.9.5 includes the Chromium runtime used by the desktop console.
+
 ## Supported baseline
 
 The current verified baseline is:

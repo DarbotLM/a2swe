@@ -944,7 +944,7 @@ pub fn run() {
                     use windows::Win32::Graphics::Dwm::{
                         DwmSetWindowAttribute, DWMWA_BORDER_COLOR, DWMWA_CAPTION_COLOR, DWMWA_TEXT_COLOR,
                     };
-                    let hwnd = _window.hwnd()?;
+                    let hwnd = windows::Win32::Foundation::HWND(_window.hwnd()?.0);
                     for (attribute, color) in [
                         (DWMWA_CAPTION_COLOR, 0u32),
                         (DWMWA_BORDER_COLOR, 0u32),

@@ -45,7 +45,7 @@ function asObject(value: unknown): JsonObject {
 }
 
 export async function createA2sweMcpServer(workspace: string) {
-  const server = new McpServer({ name: 'a2swe-core', version: '0.6.2' });
+  const server = new McpServer({ name: 'a2swe-core', version: '0.9.5' });
   const mediaReview = mediaReviewClientFromEnv();
   server.registerResource('project-output-card-schema', projectCardSchema, {
     title: 'Project output live tile schema', mimeType: 'application/schema+json'

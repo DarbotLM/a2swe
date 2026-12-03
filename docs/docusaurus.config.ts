@@ -68,6 +68,7 @@ const config: Config = {
         {to: '/video-library', label: 'Video Library', position: 'left'},
         {to: '/templates', label: 'Templates', position: 'left'},
         {to: '/tagging', label: 'Tagging', position: 'left'},
+        {href: 'https://github.com/DarbotLM/a2swe/releases/latest', label: 'Download', position: 'right'},
         {href: 'https://github.com/DarbotLM/a2swe', label: 'GitHub', position: 'right'},
       ],
     },
