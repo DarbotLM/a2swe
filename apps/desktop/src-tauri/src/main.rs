@@ -919,6 +919,7 @@ fn read_image(manager: State<'_, BridgeManager>, path: String) -> Result<String,
 
 pub fn run() {
     tauri::Builder::default()
+        .runtime(tauri_runtime_wry::Wry::default())
         .setup(|app| {
             let settings = load_settings(app.handle())?;
             let manager = BridgeManager::new(Some(app.handle().clone()), &settings);
