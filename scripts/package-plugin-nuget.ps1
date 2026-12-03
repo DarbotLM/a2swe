@@ -37,7 +37,17 @@ if($desktopVersion -notmatch ('^'+[regex]::Escape($version)+'(?:\.\d+)?(?:\+.*)?
 if(-not $SourceRevision){
  if(Test-Path -LiteralPath (Join-Path $root '.git')){
   $SourceRevision=(& git -C $root rev-parse HEAD).Trim()
-  if(& git -C $root status --porcelain --untracked-files=normal){$SourceRevision+='-working-tree'}
+  $packageInputs = @(
+      'apps/desktop', 'apps/native', 'packages/core/src', 'packages/core/schemas',
+      'library/assets/speech/voice-profiles.json', 'library/media-presets.json', 'library/integrations/copilot/*.types.ts',
+      'package.json', 'package-lock.json', 'tsconfig.json', '.npmrc', '.cargo', 'rust-toolchain*',
+      'global.json', 'Directory.Build.*', 'Directory.Packages.props', 'NuGet.Config', 'THIRD_PARTY_NOTICES.md',
+      'scripts/toolbox.ps1', 'scripts/build-native-webview.ps1', 'scripts/prepare-plugin-payload.ps1',
+      'scripts/package-plugin-nuget.ps1', 'scripts/packaging'
+  )
+  $changedInputs = & git -C $root status --porcelain --untracked-files=all -- @packageInputs
+  if ($LASTEXITCODE -ne 0) { throw 'Could not verify the package source revision.' }
+  if ($changedInputs) { $SourceRevision += '-working-tree' }
  }
  elseif(Test-Path -LiteralPath (Join-Path $root 'SOURCE_MANIFEST.json')){$SourceRevision=(Get-Content -LiteralPath (Join-Path $root 'SOURCE_MANIFEST.json') -Raw | ConvertFrom-Json).revision}
  else{$SourceRevision='source-distribution'}
