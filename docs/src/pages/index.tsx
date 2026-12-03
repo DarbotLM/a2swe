@@ -42,6 +42,7 @@ export default function Home(): ReactNode {
           </p>
           <div className="docs-home__actions">
             <Link className="button button--primary" to="/docs/overview">Read the documentation</Link>
+            <a className="button button--secondary" href="https://github.com/DarbotLM/a2swe/releases/download/v0.9.5/a2swe_0.9.5_x64.msix">Download Windows MSIX</a>
             <Link className="button button--secondary" to="/video-library">Watch the video library</Link>
             <Link className="button button--secondary" to="/templates">Build your scenario</Link>
           </div>
