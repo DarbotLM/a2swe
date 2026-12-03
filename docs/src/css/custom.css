@@ -165,10 +165,18 @@ body {
   color: var(--cp-accent-fg);
 }
 
-.button--secondary {
+.docs-home__actions .button--secondary {
+  --ifm-button-color: var(--cp-text);
   background: var(--cp-surface);
   border-color: var(--cp-border-strong);
   color: var(--cp-text);
+}
+
+.docs-home__actions .button--secondary:hover,
+.docs-home__actions .button--secondary:focus-visible {
+  background: var(--cp-accent-soft);
+  border-color: var(--cp-link);
+  color: var(--cp-link);
 }
 
 .docs-home__grid {
