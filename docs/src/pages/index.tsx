@@ -1,6 +1,7 @@
 import type {ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 const paths = [
   {
@@ -32,6 +33,7 @@ export default function Home(): ReactNode {
       description="Architecture, SDK, workflow, and specifications for a2swe">
       <main className="docs-home">
         <header className="docs-home__intro">
+          <img className="docs-home__mark" src={useBaseUrl('img/a2swe-terminal.svg')} alt="a2swe terminal logo" width="192" height="192" />
           <p className="docs-home__eyebrow">Anything to SWE Agent</p>
           <h1>Engineering reference for expert explainer production</h1>
           <p>

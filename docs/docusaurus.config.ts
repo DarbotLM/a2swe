@@ -1,6 +1,19 @@
 import type {Config, Plugin} from '@docusaurus/types';
 import type {Options, ThemeConfig} from '@docusaurus/preset-classic';
-import {themes as prismThemes} from 'prism-react-renderer';
+import type {PrismTheme} from 'prism-react-renderer';
+
+function codeTheme(dark: boolean): PrismTheme {
+  return {
+    plain: {color: dark ? '#e9eef9' : '#172433', backgroundColor: dark ? '#0e1013' : '#f3f6fa'},
+    styles: [
+      {types: ['comment', 'prolog', 'doctype'], style: {color: dark ? '#939eaf' : '#516175'}},
+      {types: ['keyword', 'tag', 'selector', 'operator'], style: {color: dark ? '#70baff' : '#005cae'}},
+      {types: ['string', 'attr-value', 'inserted'], style: {color: dark ? '#8be197' : '#176023'}},
+      {types: ['number', 'boolean', 'constant', 'deleted'], style: {color: dark ? '#ffba82' : '#904300'}},
+      {types: ['function', 'class-name', 'attr-name'], style: {color: dark ? '#96e0de' : '#006767'}},
+    ],
+  };
+}
 
 function browserOnlyMermaid(): Plugin<unknown> {
   return {
@@ -17,9 +30,9 @@ const config: Config = {
   title: 'a2swe Documentation',
   tagline: 'Engineering specification for the anything-to-explainer production system',
   favicon: 'img/favicon.svg',
-  url: 'https://dayour.github.io',
+  url: 'https://darbotlm.github.io',
   baseUrl: '/a2swe/',
-  organizationName: 'dayour',
+  organizationName: 'DarbotLM',
   projectName: 'a2swe',
   trailingSlash: false,
   plugins: [browserOnlyMermaid],
@@ -57,10 +70,11 @@ const config: Config = {
     colorMode: {
       defaultMode: 'dark',
       disableSwitch: false,
-      respectPrefersColorScheme: true,
+      respectPrefersColorScheme: false,
     },
     navbar: {
       title: 'a2swe',
+      logo: {alt: '', src: 'img/a2swe-terminal.svg', width: 36, height: 36},
       items: [
         {type: 'docSidebar', sidebarId: 'guideSidebar', position: 'left', label: 'Guide'},
         {to: '/docs/sdk/overview', label: 'SDK', position: 'left'},
@@ -94,8 +108,8 @@ const config: Config = {
       copyright: `Copyright © ${new Date().getFullYear()} a2swe contributors.`,
     },
     prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      theme: codeTheme(false),
+      darkTheme: codeTheme(true),
       additionalLanguages: ['bash', 'powershell', 'python', 'typescript', 'json', 'markdown'],
     },
   } satisfies ThemeConfig,
