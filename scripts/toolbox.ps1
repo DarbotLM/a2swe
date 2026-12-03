@@ -134,7 +134,6 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 Set-StrictMode -Version 3.0
 if ($Help) { Get-Help $PSCommandPath -Detailed; return }
-. (Join-Path $PSScriptRoot 'packaging/cef-runtime.ps1')
 
 function Register-A2sweWorkspace {
     [CmdletBinding()]
@@ -1363,6 +1362,7 @@ function Get-DesktopPackagePayload([IO.FileInfo]$Exe) {
     }
 }
 function Invoke-MsixPack([string]$Ver) {
+    . (Join-Path $RepoRoot 'scripts/packaging/cef-runtime.ps1')
     Initialize-PluginPayload
     $makeappx = Get-SdkTool 'makeappx.exe'
     if (-not $makeappx) { Fail 'makeappx.exe not found (Windows SDK).' 2 }
@@ -1448,6 +1448,7 @@ function Invoke-NuGetPackage {
     Add-Artifact 'nuget-manifest' (Join-Path $out "A2swe.Plugin.$version.release-manifest.json")
 }
 function Invoke-NugetPack([string]$Ver) {
+    . (Join-Path $RepoRoot 'scripts/packaging/cef-runtime.ps1')
     Initialize-PluginPayload
     $exe = Get-ReleaseExe
     $payload = @(Get-DesktopPackagePayload $exe)
