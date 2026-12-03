@@ -160,5 +160,44 @@
       "qc/alignment/report.md"
     ],
     "blockers": []
+  },
+  "agentyankers": {
+    "title": "AgentYankers",
+    "description": "Local production and QA for the AgentYankers consent-gated podcast, including a fictional fixture episode and highlighted audio review workflow.",
+    "note": "The fixture episode validates recording disclosure, consent, audio quality, chapter agreement and deterministic highlight planning without publishing a real call.",
+    "evidence": [
+      "README.md",
+      "agent/runbook.json",
+      "episodes/ep-fixture-moonlight/show_notes.json",
+      "qc/episode-review.json",
+      "qc/highlights/highlight-plan.json"
+    ],
+    "blockers": []
+  },
+  "copilot-studio-agent-workflows": {
+    "title": "Copilot Studio Agent Workflows",
+    "description": "A source-grounded briefing on agent flows, generative orchestration, child and connected agents, MCP tools and the Raybot Coral-runtime implementation.",
+    "note": "The project retains Classic, Character Story and Hybrid treatments with local Kokoro ONNX narration and no cloud speech or model calls.",
+    "evidence": [
+      "README.md",
+      "canonical/domain-pack.json",
+      "canonical/content-ir.json",
+      "agent/runbook.json"
+    ],
+    "blockers": []
+  },
+  "ignite-copilot": {
+    "title": "Ignite Copilot",
+    "description": "An internal evidence-first briefing built from a supplied recording, Yumlog receipts, OCR, local transcription, semantic retrieval and native output review.",
+    "note": "The source recording is local and cited by digest; generated outputs do not reuse meeting footage or speaker voice, and editorial transcription review remains pending.",
+    "evidence": [
+      "README.md",
+      "canonical/domain-pack.json",
+      "canonical/content-ir.json",
+      "agent/runbook.json",
+      "qc/canonical-validation.json",
+      "qc/implementation-report.json"
+    ],
+    "blockers": []
   }
 }

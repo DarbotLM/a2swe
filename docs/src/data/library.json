@@ -793,11 +793,17 @@
     },
     {
       "id": "agentyankers",
-      "title": "Agentyankers",
-      "description": "Repository project.",
-      "note": "No curated completion record.",
+      "title": "AgentYankers",
+      "description": "Local production and QA for the AgentYankers consent-gated podcast, including a fictional fixture episode and highlighted audio review workflow.",
+      "note": "The fixture episode validates recording disclosure, consent, audio quality, chapter agreement and deterministic highlight planning without publishing a real call.",
+      "evidence": [
+        "projects/agentyankers/README.md",
+        "projects/agentyankers/agent/runbook.json",
+        "projects/agentyankers/episodes/ep-fixture-moonlight/show_notes.json",
+        "projects/agentyankers/qc/episode-review.json",
+        "projects/agentyankers/qc/highlights/highlight-plan.json"
+      ],
       "blockers": [],
-      "evidence": [],
       "revisions": [],
       "state": "Not rendered"
     },
@@ -3808,10 +3814,15 @@
     {
       "id": "copilot-studio-agent-workflows",
       "title": "Copilot Studio Agent Workflows",
-      "description": "Repository project.",
-      "note": "No curated completion record.",
+      "description": "A source-grounded briefing on agent flows, generative orchestration, child and connected agents, MCP tools and the Raybot Coral-runtime implementation.",
+      "note": "The project retains Classic, Character Story and Hybrid treatments with local Kokoro ONNX narration and no cloud speech or model calls.",
+      "evidence": [
+        "projects/copilot-studio-agent-workflows/README.md",
+        "projects/copilot-studio-agent-workflows/canonical/domain-pack.json",
+        "projects/copilot-studio-agent-workflows/canonical/content-ir.json",
+        "projects/copilot-studio-agent-workflows/agent/runbook.json"
+      ],
       "blockers": [],
-      "evidence": [],
       "revisions": [],
       "state": "Not rendered"
     },
@@ -5015,10 +5026,17 @@
     {
       "id": "ignite-copilot",
       "title": "Ignite Copilot",
-      "description": "Repository project.",
-      "note": "No curated completion record.",
+      "description": "An internal evidence-first briefing built from a supplied recording, Yumlog receipts, OCR, local transcription, semantic retrieval and native output review.",
+      "note": "The source recording is local and cited by digest; generated outputs do not reuse meeting footage or speaker voice, and editorial transcription review remains pending.",
+      "evidence": [
+        "projects/ignite-copilot/README.md",
+        "projects/ignite-copilot/canonical/domain-pack.json",
+        "projects/ignite-copilot/canonical/content-ir.json",
+        "projects/ignite-copilot/agent/runbook.json",
+        "projects/ignite-copilot/qc/canonical-validation.json",
+        "projects/ignite-copilot/qc/implementation-report.json"
+      ],
       "blockers": [],
-      "evidence": [],
       "revisions": [],
       "state": "Not rendered"
     },
@@ -11192,7 +11210,7 @@
     },
     {
       "id": "projects/agentyankers/agent/SWE_AGENT.md",
-      "title": "Agentyankers companion",
+      "title": "AgentYankers companion",
       "category": "Agents",
       "description": "Project companion instructions and production state. Check the recorded evidence before reuse.",
       "preview": "agent",
@@ -12523,7 +12541,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "293288469466894ab8e41c30a583e61f10a74185b336a213590ebca9e4c5811d"
+      "digest": "452ceadb05ff554982c3d396549728c26577a32dcc00e7d165c87c76bd4a6236"
     },
     {
       "id": "library/skills/a2swe/SKILL.md",
