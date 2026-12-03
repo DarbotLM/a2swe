@@ -122,11 +122,11 @@ param(
     [string]$RepoUrl = 'https://github.com/DarbotLM/a2swe.git',
     [string]$RepoRef = 'main',
     [string]$AgentsRepoUrl = 'https://github.com/DarbotLM/agents.git',
-    [string]$AgentsPath = (Join-Path $env:USERPROFILE '.copilot\agents'),
+    [string]$AgentsPath = (Join-Path $HOME '.copilot/agents'),
     [switch]$SkipAgentSync,
     [ValidateSet('latest', 'next')]
     [string]$MarpChannel = 'next',
-    [string]$LogRoot = (Join-Path $env:LOCALAPPDATA 'a2swe\toolbox\logs'),
+    [string]$LogRoot = (Join-Path ($env:LOCALAPPDATA ?? [Environment]::GetFolderPath('LocalApplicationData', 'DoNotVerify')) 'a2swe/toolbox/logs'),
     [switch]$Help
 )
 
