@@ -1,6 +1,13 @@
-import {useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import Link from '@docusaurus/Link';
 import {catalog, LibraryShell, Modal, Player, Poster, SourceLink, Stats, videos, type Project, type Video} from '../components/library/shared';
+
+import {conkerProject} from '../components/library/conker';
+import {VideoFlipcard} from '../components/library/VideoFlipcard';
+import {parseReviews, rankScore, reviewFor, reviewKey, reviewStorageKey} from '../components/library/flipcards.mjs';
+
+type Review = {vote: -1 | 0 | 1; comment: string};
+type Reviews = Record<string, Review>;
 
 function RevisionViewer({video, onClose}: {video: Video; onClose: () => void}) {
   const project = catalog.projects.find((item) => item.id === video.projectId)!;
@@ -36,59 +43,121 @@ function RevisionViewer({video, onClose}: {video: Video; onClose: () => void}) {
   </Modal>;
 }
 
-function ProjectCard({project, video, onPlay}: {project: Project; video?: Video; onPlay: (video: Video) => void}) {
+function ProjectCard({project, video, onPlay, reviews, ready, save}: {
+  project: Project; video?: Video; onPlay: (video: Video) => void; reviews: Reviews;
+  ready: boolean; save: (video: Video, patch: Partial<Review>) => boolean;
+}) {
   const [revisionId, setRevisionId] = useState(video?.id ?? project.revisions[0]?.id ?? '');
+  const [flipped, setFlipped] = useState(false);
+  const flipButton = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
+  useEffect(() => {
+    if (!flipped && restoreFocus.current) {flipButton.current?.focus(); restoreFocus.current = false;}
+  }, [flipped]);
   const selected = video ?? project.revisions.find((item) => item.id === revisionId) ?? project.revisions[0];
+  const review = reviewFor(selected, reviews);
+  if (flipped) return <article className="library-card">
+    <VideoFlipcard key={selected ? reviewKey(selected) : project.id} project={project} video={selected}
+      review={review} editable={ready} save={save} close={() => {restoreFocus.current = true; setFlipped(false);}} />
+  </article>;
   return <article className="library-card">
-    {selected ? <button className="library-play" onClick={() => onPlay(selected)} aria-label={`Play ${selected.title}`}>
+    {selected?.externalEvidence ? <Poster video={selected} /> : selected ? <button className="library-play" onClick={() => onPlay(selected)} aria-label={`Play ${selected.title}`}>
       <Poster video={selected} /><span className="library-play-icon" aria-hidden="true">&#9654;</span>
     </button> : <div className="library-unrendered"><span aria-hidden="true">&#9719;</span><strong>No video rendered</strong><p>Evidence and next steps below</p></div>}
     <div className="library-card-body">
       <div className="library-meta"><span className={`library-badge ${selected ? '' : 'library-badge--warning'}`}>{selected?.state ?? 'Not rendered'}</span>
-        {selected && <span className="library-badge">{selected.visualLabel ?? 'Original'}</span>}
+        {selected && !selected.externalEvidence && <span className="library-badge">{selected.visualLabel ?? 'Original'}</span>}
         {selected?.visualRegeneration && <span className="library-badge library-badge--warning">Visual review pending</span>}
-        <span>{project.revisions.length} renders</span></div>
+        <span>{project.revisions.length} renders</span>
+        {review.vote !== 0 && <span className="library-badge">{review.vote > 0 ? '👍 Ranked up' : '👎 Ranked down'}</span>}</div>
       <h2>{video ? video.title : project.title}</h2><p>{project.description}</p>
       {selected && !video && <label className="library-field">Revision
         <select value={selected.id} onChange={(event) => setRevisionId(event.target.value)}>
-          {project.revisions.map((item) => <option key={item.id} value={item.id}>{item.revision}{item.voice ? ` / ${item.voice}` : ''} / {item.visualLabel ?? 'Original'}{item.latest ? ' / current' : item.movie ? ' / previous' : ' / repository only'}</option>)}
+          {project.revisions.map((item) => <option key={item.id} value={item.id}>{item.revision}{item.voice ? ` / ${item.voice}` : ''} / {item.externalEvidence ? 'SWE Swarm source' : `${item.visualLabel ?? 'Original'}${item.latest ? ' / current' : item.movie ? ' / previous' : ' / repository only'}`}</option>)}
         </select>
       </label>}
-      {selected ? <div className="library-actions">
+      {selected?.externalEvidence ? <div className="library-actions"><SourceLink source={selected.source}>Watch at source</SourceLink></div> : selected ? <div className="library-actions">
         <button className="library-primary" onClick={() => onPlay(selected)}>Watch &amp; compare</button>
         <Link to={`/tagging?video=${encodeURIComponent(selected.id)}`}>Add feedback</Link>
       </div> : <><ul className="library-blockers">{project.blockers.map((reason) => <li key={reason}>{reason}</li>)}</ul>
         <details><summary>Why it stopped</summary><p>{project.note}</p></details></>}
-      <div className="library-actions library-card-footer">{project.evidence.slice(0, 2).map((source) => <SourceLink key={source} source={source} />)}</div>
+      <div className="library-actions library-card-footer"><button type="button" ref={flipButton} onClick={() => setFlipped(true)}>Flipcard details</button>{project.evidence.slice(0, 2).map((source) => <SourceLink key={source} source={source} />)}</div>
     </div>
   </article>;
 }
 
 export default function VideoLibrary() {
   const [query, setQuery] = useState('');
+  const [source, setSource] = useState('all');
   const [filter, setFilter] = useState('all');
   const [visualFilter, setVisualFilter] = useState('all');
   const [allRevisions, setAllRevisions] = useState(false);
   const [selected, setSelected] = useState<Video | null>(null);
-  const projects = catalog.projects.map((project) => ({...project, revisions: project.revisions.filter((video) =>
-    visualFilter === 'all' || (video.visualLabel ?? 'Original') === visualFilter)})).filter((project) =>
+  const [order, setOrder] = useState('catalog');
+  const [reviews, setReviews] = useState<Reviews>({});
+  const [ready, setReady] = useState(false);
+  const [storageError, setStorageError] = useState('');
+  useEffect(() => {
+    function refresh() {
+      try {
+        setReviews(parseReviews(window.localStorage.getItem(reviewStorageKey)));
+        setReady(true); setStorageError('');
+      } catch {
+        setReady(false); setStorageError('Local Flipcard reviews could not be read. Existing data was not changed.');
+      }
+    }
+    function onStorage(event: StorageEvent) {
+      if (event.key === reviewStorageKey || event.key === null) refresh();
+    }
+    refresh();
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
+  function saveReview(video: Video, patch: Partial<Review>) {
+    if (!ready) return false;
+    try {
+      const latest = parseReviews(window.localStorage.getItem(reviewStorageKey));
+      const key = reviewKey(video);
+      const updated = {...reviewFor(video, latest), ...patch};
+      if (updated.vote || updated.comment) latest[key] = updated;
+      else delete latest[key];
+      window.localStorage.setItem(reviewStorageKey, JSON.stringify({version: 1, reviews: latest}));
+      setReviews(latest); setStorageError(''); return true;
+    } catch {
+      setStorageError('Local Flipcard review could not be saved. Existing data was not changed.');
+      return false;
+    }
+  }
+
+  const libraryProjects = source === 'swarm' ? [conkerProject] :
+    source === 'a2swe' ? catalog.projects : [...catalog.projects, conkerProject];
+  const projects = libraryProjects.map((project) => ({...project, revisions: project.revisions.filter((video) =>
+    visualFilter === 'all' || (!video.externalEvidence && (video.visualLabel ?? 'Original') === visualFilter))})).filter((project) =>
     (visualFilter === 'all' || project.revisions.length > 0) &&
     (filter === 'all' || (filter === 'rendered' ? project.revisions.length > 0 : project.revisions.length === 0)) &&
     `${project.title} ${project.description} ${project.revisions.map((v) => v.title).join(' ')}`.toLowerCase().includes(query.toLowerCase()));
-  const count = projects.reduce((total, project) => total + (allRevisions ? Math.max(1, project.revisions.length) : 1), 0);
+  const showRevisions = allRevisions || order === 'ranking';
+  const cards = projects.flatMap((project): {project: Project; video?: Video}[] =>
+    showRevisions && project.revisions.length ? project.revisions.map((video) => ({project, video})) : [{project}]);
+  if (order === 'ranking') cards.sort((a, b) => rankScore(b.video, reviews) - rankScore(a.video, reviews));
   return <LibraryShell title="Video Library" description="Watch the work. Compare the iterations. See exactly what shipped as a candidate and what is still waiting to be made.">
-    <Stats items={[{value: videos.length, label: 'Playable renders'}, {value: catalog.projects.flatMap((p) => p.revisions).length, label: 'Recorded renders'}, {value: catalog.projects.length, label: 'Projects'}]} />
+    <Stats items={[{value: videos.length, label: 'Playable A2SWE renders'}, {value: catalog.projects.flatMap((p) => p.revisions).length, label: 'Recorded A2SWE renders'}, {value: catalog.projects.length, label: 'A2SWE projects'}, {value: conkerProject.revisions.length, label: 'SWE Swarm source videos'}]} />
     <p className="library-notice">Every project keeps its render history in <code>renders/&lt;project&gt;-&lt;year&gt;-&lt;NN&gt;/</code>. The current revision provides one full render per narration voice and engine; older revisions remain in the repository with their measured analysis. <Link to="/docs/platform/video-library">Catalog contract</Link></p>
     <div className="library-toolbar">
       <label className="library-field library-search">Search projects<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Copilot, Datadog, Microsoft..." /></label>
       <label className="library-field">Production state<select value={filter} onChange={(event) => setFilter(event.target.value)}><option value="all">All projects</option><option value="rendered">Has video</option><option value="blocked">Not rendered</option></select></label>
-      <label className="library-field">Visual version<select value={visualFilter} onChange={(event) => setVisualFilter(event.target.value)}><option value="all">All visuals</option>{['Original', 'Editorial', 'Studio'].map((label) => <option key={label}>{label}</option>)}</select></label>
-      <label className="library-checkbox"><input type="checkbox" checked={allRevisions} onChange={(event) => setAllRevisions(event.target.checked)} />Show every render</label>
+      <label className="library-field">Visual version<select value={visualFilter} disabled={source === 'swarm'} onChange={(event) => setVisualFilter(event.target.value)}><option value="all">All visuals</option>{['Original', 'Editorial', 'Studio'].map((label) => <option key={label}>{label}</option>)}</select></label>
+      <label className="library-field">Source<select value={source} onChange={(event) => {setSource(event.target.value); if (event.target.value === 'swarm') setVisualFilter('all');}}><option value="all">All sources</option><option value="a2swe">A2SWE</option><option value="swarm">SWE Swarm</option></select></label>
+      <label className="library-field">Sort<select value={order} onChange={(event) => setOrder(event.target.value)}><option value="catalog">Catalog order</option><option value="ranking">My ranking</option></select></label>
+      <label className="library-checkbox"><input type="checkbox" checked={showRevisions} disabled={order === 'ranking'} onChange={(event) => setAllRevisions(event.target.checked)} />Show every render</label>
     </div>
-    <p role="status">{count} {allRevisions ? 'items' : 'projects'} shown</p>
-    <div className="library-grid">{projects.flatMap((project) => allRevisions && project.revisions.length
-      ? project.revisions.map((video) => <ProjectCard key={video.id} project={project} video={video} onPlay={setSelected} />)
-      : [<ProjectCard key={project.id} project={project} onPlay={setSelected} />])}</div>
+    {storageError && <p role="alert" className="library-error">{storageError}</p>}
+    {order === 'ranking' && <p className="library-notice">My ranking shows individual renders. Thumbs up first, then unranked, then thumbs down. Ties keep catalog order. Rankings stay in this browser.</p>}
+    <p role="status">{cards.length} {showRevisions ? 'items' : 'projects'} shown</p>
+    <div className="library-grid">{cards.map(({project, video}) =>
+      <ProjectCard key={video ? `render:${video.id}` : `project:${project.id}`} project={project} video={video}
+        onPlay={setSelected} reviews={reviews} ready={ready} save={saveReview} />)}</div>
     {!projects.length && <p className="library-empty">No projects match. Change the search or production-state filter.</p>}
     {selected && <RevisionViewer video={selected} onClose={() => setSelected(null)} />}
   </LibraryShell>;
