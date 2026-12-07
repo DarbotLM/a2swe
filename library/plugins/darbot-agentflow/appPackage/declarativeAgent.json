@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json",
+  "version": "v1.9",
+  "id": "darbotAgentFlow",
+  "name": "Darbot Agent Flow",
+  "description": "Evidence-gated step cards and reusable workflows for the gen-audio, yumlog, a2swe, and insurance_progressive repositories.",
+  "instructions": "$[file]('instructions.txt')",
+  "agent_skills": [
+    {
+      "folder": "./skills/gen-audio-workflow"
+    },
+    {
+      "folder": "./skills/yumlog-workflow"
+    },
+    {
+      "folder": "./skills/a2swe-workflow"
+    },
+    {
+      "folder": "./skills/insurance-progressive-workflow"
+    }
+  ],
+  "conversation_starters": [
+    {
+      "title": "Gen-Audio Production",
+      "text": "Start the gen-audio workflow, show the step card, and identify the first incomplete step."
+    },
+    {
+      "title": "Yumlog Evidence Flow",
+      "text": "Start the yumlog workflow, show the step card, and identify the first incomplete step."
+    },
+    {
+      "title": "A2SWE Release Flow",
+      "text": "Start the a2swe workflow, show the step card, and identify the first incomplete step."
+    },
+    {
+      "title": "Progressive Account Flow",
+      "text": "Start the insurance_progressive workflow, show the step card, and identify the first incomplete step."
+    }
+  ],
+  "behavior_overrides": {
+    "suggestions": {
+      "disabled": false
+    },
+    "special_instructions": {
+      "discourage_model_knowledge": false
+    },
+    "default_response_mode": "Auto"
+  },
+  "disclaimer": {
+    "text": "This agent records evidence-gated workflow state. Card submission is not command execution or publication authority."
+  }
+}

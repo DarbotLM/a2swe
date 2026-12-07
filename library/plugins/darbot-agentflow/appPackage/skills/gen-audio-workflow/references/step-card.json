@@ -1,0 +1,325 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "rtl": false,
+  "fallbackText": "Gen-Audio Production: complete the evidence-gated workflow in the agent conversation.",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Gen-Audio Production",
+      "weight": "Bolder",
+      "size": "Large",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Select an honest waveform engine, synthesize real speech, apply measured cleanup, and verify audio and desktop release gates.",
+      "wrap": true,
+      "isSubtle": true,
+      "spacing": "Small"
+    },
+    {
+      "type": "TextBlock",
+      "text": "Mark a step complete only after its named evidence exists. A submitted card is a request to update the conversation state, not proof that commands ran.",
+      "wrap": true,
+      "spacing": "Medium"
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": false,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "1. Inspect runtime and evidence",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Read the request, selected persona, target duration, output path, and engine capabilities. Confirm that the selected waveform engine is locally available and that Misaki is treated only as G2P preprocessing.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "git status --short; python -m gen_audio.cli.render_speech --help"
+            },
+            {
+              "title": "Evidence",
+              "value": "Selected engine, source text, model/runtime readiness, repository status, and intended output path."
+            },
+            {
+              "title": "Blocked",
+              "value": "A required model, worker, voice reference, or source text is unavailable; do not invent speech."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "inspect-runtime_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "inspect-runtime_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "2. Render actual speech",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Render the requested text through the selected adapter and retain the manifest with engine, voice, sample rate, duration, and speaker offsets.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "python -m gen_audio.cli.render_speech --engine <engine> --voice <voice> --output <output.wav>"
+            },
+            {
+              "title": "Evidence",
+              "value": "Existing WAV, JSON receipt, SHA-256, sample rate, duration, and actual spoken-text provenance."
+            },
+            {
+              "title": "Blocked",
+              "value": "The engine refuses the request, the output is missing, or the receipt does not claim synthesized speech."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "render-speech_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "render-speech_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "3. Apply the measured cleanup contract",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Use the AgentVoice 24 kHz cleanup profile for voice samples, or the publish profile for other release audio. Record quality-before and quality-after metrics.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "python -m gen_audio.cli.improve <input.wav> -o <output.wav> --profile agentvoice_24k"
+            },
+            {
+              "title": "Evidence",
+              "value": "Cleanup receipt, input/output hashes, spectral and loudness measurements, and 24 kHz output."
+            },
+            {
+              "title": "Blocked",
+              "value": "Quality measurements regress, the profile is unsupported, or the source/output hashes cannot be recorded."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "improve-audio_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "improve-audio_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "4. Inspect waveform and provenance",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Review spectrogram, cube or editor measurements as applicable. Confirm that the spoken sample is not presented as an original or cloned identity recording.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "python -m gen_audio.cli.spectrogram <output.wav> -o <spectrogram.json>"
+            },
+            {
+              "title": "Evidence",
+              "value": "Measured artifact, receipt consistency, identity note, and any reviewer notes."
+            },
+            {
+              "title": "Blocked",
+              "value": "The artifact lacks provenance or the card claims identity, emotion conditioning, or original speech that is not supported."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "inspect-output_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "inspect-output_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "5. Verify release gates",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Run focused Python and Rust checks, the desktop production build, and the release gate. Push only after the exact commit is built successfully.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "cargo test --workspace --exclude gen-audio-desktop; npm --prefix apps/desktop run build; pwsh -File scripts/lib/release-gate.ps1 -Dist apps/desktop/dist"
+            },
+            {
+              "title": "Evidence",
+              "value": "Passing command output, commit SHA, and successful GitHub CI/CodeQL/Pages runs."
+            },
+            {
+              "title": "Blocked",
+              "value": "Any build, test, release gate, or GitHub workflow fails."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "verify-release_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "verify-release_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Input.Text",
+      "id": "workflow_notes",
+      "placeholder": "Blockers, decisions, or the next requested outcome.",
+      "isMultiline": true,
+      "maxLength": 4000,
+      "spacing": "Medium"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Submit workflow progress",
+      "data": {
+        "operation": "workflow.update",
+        "pluginId": "com.darbot.agentflow",
+        "agentId": "gen-audio",
+        "workflowId": "gen-audio",
+        "schemaVersion": "1.0.0"
+      }
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open repository",
+      "url": "https://github.com/DarbotLM/gen-audio"
+    }
+  ]
+}

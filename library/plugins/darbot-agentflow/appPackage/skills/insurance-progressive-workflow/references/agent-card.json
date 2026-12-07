@@ -1,0 +1,64 @@
+{
+  "kind": "CopilotStudioAgentCard",
+  "schemaVersion": "3.1",
+  "name": "Progressive Account Flow",
+  "id": "com.darbot.agentflow.agents.insurance-progressive",
+  "description": "Resume a private Progressive project with evidence, privacy, audience, approval, and seven-stage claims checkpoints preserved.",
+  "language": "en-US",
+  "instructions": "Use the insurance-progressive-workflow skill when a request matches this workflow. Maintain one evidence-gated checklist and one current step. Never mark a step complete without the evidence named in the workflow. When a requested action is blocked, keep it explicit and state the next honest action.",
+  "topics": [
+    {
+      "kind": "AdaptiveDialog",
+      "id": "insurance-progressive.workflow",
+      "displayName": "Progressive Account Flow",
+      "isEnabled": true,
+      "triggers": [
+        {
+          "kind": "OnIntent",
+          "intent": "run-insurance-progressive",
+          "phrases": [
+            "Use when the user asks to inspect, continue, review, or produce a private Progressive Insurance account project.",
+            "start the insurance_progressive workflow"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "kind": "SendMessage",
+          "id": "insurance-progressive.card",
+          "text": "Present the workflow step card, ask for the current repository path and goal, and identify the first incomplete step."
+        },
+        {
+          "kind": "Question",
+          "id": "insurance-progressive.evidence",
+          "prompt": "Provide the command output, receipt, path, hash, or review decision that proves the current step."
+        },
+        {
+          "kind": "SendMessage",
+          "id": "insurance-progressive.receipt",
+          "text": "Return status, evidence, blockers, and the next action for the workflow."
+        }
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "kind": "OnIntent",
+      "intent": "insurance-progressive.workflow.update",
+      "phrases": [
+        "complete a insurance_progressive step",
+        "resume insurance_progressive"
+      ]
+    }
+  ],
+  "metadata": {
+    "pluginId": "com.darbot.agentflow",
+    "repository": "insurance_progressive",
+    "repositoryUrl": "https://github.com/swe-swarm/insurance_progressive",
+    "skillName": "insurance-progressive-workflow",
+    "cardVersion": "1.5",
+    "executionModel": "evidence-gated",
+    "supportsCopilotChat": "true",
+    "supportsTeams": "true"
+  }
+}

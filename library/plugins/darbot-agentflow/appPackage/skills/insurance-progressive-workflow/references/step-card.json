@@ -1,0 +1,325 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "rtl": false,
+  "fallbackText": "Progressive Account Flow: complete the evidence-gated workflow in the agent conversation.",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Progressive Account Flow",
+      "weight": "Bolder",
+      "size": "Large",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Resume a private Progressive project with evidence, privacy, audience, approval, and seven-stage claims checkpoints preserved.",
+      "wrap": true,
+      "isSubtle": true,
+      "spacing": "Small"
+    },
+    {
+      "type": "TextBlock",
+      "text": "Mark a step complete only after its named evidence exists. A submitted card is a request to update the conversation state, not proof that commands ran.",
+      "wrap": true,
+      "spacing": "Medium"
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": false,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "1. Select project and agent profile",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Identify one of the five account projects and select the appropriate flobot profile. Keep the selected role active for the session and preserve project-relative paths.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "git lfs pull; .\\Flobot.ps1 -Profile flobot-claims"
+            },
+            {
+              "title": "Evidence",
+              "value": "Selected project, profile, checkout status, Git LFS completion, and project path."
+            },
+            {
+              "title": "Blocked",
+              "value": "The requested project or profile is unknown, LFS content is missing, or authorization to the private account workspace is unavailable."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "select-project-profile_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "select-project-profile_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "2. Load account and claims context",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Read account instructions, runbook, claims workflow, canonical inputs, and the project AgentCard. Separate sourced customer context from recommendations and known gaps.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "Get-Content agent/SWE_AGENT.md; Get-Content agent/runbook.json; Get-Content agent/workflows/claims.md"
+            },
+            {
+              "title": "Evidence",
+              "value": "Evidence inventory, current stage, known gaps, audience, and human checkpoints."
+            },
+            {
+              "title": "Blocked",
+              "value": "Required account guidance is absent or a claim lacks supporting evidence."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "load-account-context_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "load-account-context_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "3. Validate canonical project inputs",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Validate the migrated a2swe inputs, source bindings, approvals, and the active project Runbook using the core pipeline.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "npm run contracts:check; node packages/core/src/cli.ts runbook-verify --root projects/<project-id>"
+            },
+            {
+              "title": "Evidence",
+              "value": "Contract and Runbook verification, digests, source references, and approval status."
+            },
+            {
+              "title": "Blocked",
+              "value": "A source binding, schema, approval, digest, or required checkpoint fails."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "validate-canonical_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "validate-canonical_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "4. Produce or resume project outputs",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Resume the existing project through the managed release path. Preserve original relative paths and existing render lineage; do not replace private source with synthetic stand-ins.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "node packages/core/src/cli.ts release-produce --domain projects/<project-id>/canonical/domain-pack.json --content projects/<project-id>/canonical/content-ir.json --render projects/<project-id>/canonical/render-spec.json --approval projects/<project-id>/canonical/approval-manifest.json --assets projects/<project-id>/asset-bundles --out projects/<project-id>/release"
+            },
+            {
+              "title": "Evidence",
+              "value": "Updated release outputs, render lineage, parity manifest, and exact files changed."
+            },
+            {
+              "title": "Blocked",
+              "value": "A model/runtime dependency, approval gate, private source, or evidence checkpoint remains unresolved."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "produce-project_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "produce-project_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "5. Complete human release review",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Verify the package and audience-specific outputs, explicitly show the next human checkpoint, and do not publish or share private account material without authorization.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "node packages/core/src/cli.ts release-verify --root projects/<project-id>/release; npm run validate:all"
+            },
+            {
+              "title": "Evidence",
+              "value": "Passing validation, reviewer decision, known gaps, audience, authorization state, and final artifact paths."
+            },
+            {
+              "title": "Blocked",
+              "value": "Validation fails, the human checkpoint is missing, private material is not authorized for the target audience, or a customer-result claim is unsupported."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "review-release_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "review-release_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Input.Text",
+      "id": "workflow_notes",
+      "placeholder": "Blockers, decisions, or the next requested outcome.",
+      "isMultiline": true,
+      "maxLength": 4000,
+      "spacing": "Medium"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Submit workflow progress",
+      "data": {
+        "operation": "workflow.update",
+        "pluginId": "com.darbot.agentflow",
+        "agentId": "insurance-progressive",
+        "workflowId": "insurance-progressive",
+        "schemaVersion": "1.0.0"
+      }
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open repository",
+      "url": "https://github.com/swe-swarm/insurance_progressive"
+    }
+  ]
+}

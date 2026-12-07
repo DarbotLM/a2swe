@@ -1,0 +1,55 @@
+{
+  "id": "gen-audio",
+  "repository": "gen-audio",
+  "name": "Gen-Audio Production",
+  "summary": "Select an honest waveform engine, synthesize real speech, apply measured cleanup, and verify audio and desktop release gates.",
+  "useWhen": "Use when the user asks to synthesize, inspect, clean, compare, or release audio with gen-audio.",
+  "repositoryUrl": "https://github.com/DarbotLM/gen-audio",
+  "skillName": "gen-audio-workflow",
+  "skillPath": "appPackage/skills/gen-audio-workflow/SKILL.md",
+  "workflowPath": "appPackage/skills/gen-audio-workflow/references/workflow.json",
+  "agentCardPath": "appPackage/skills/gen-audio-workflow/references/agent-card.json",
+  "adaptiveCardPath": "appPackage/skills/gen-audio-workflow/references/step-card.json",
+  "steps": [
+    {
+      "id": "inspect-runtime",
+      "title": "Inspect runtime and evidence",
+      "instruction": "Read the request, selected persona, target duration, output path, and engine capabilities. Confirm that the selected waveform engine is locally available and that Misaki is treated only as G2P preprocessing.",
+      "command": "git status --short; python -m gen_audio.cli.render_speech --help",
+      "evidence": "Selected engine, source text, model/runtime readiness, repository status, and intended output path.",
+      "blockedWhen": "A required model, worker, voice reference, or source text is unavailable; do not invent speech."
+    },
+    {
+      "id": "render-speech",
+      "title": "Render actual speech",
+      "instruction": "Render the requested text through the selected adapter and retain the manifest with engine, voice, sample rate, duration, and speaker offsets.",
+      "command": "python -m gen_audio.cli.render_speech --engine <engine> --voice <voice> --output <output.wav>",
+      "evidence": "Existing WAV, JSON receipt, SHA-256, sample rate, duration, and actual spoken-text provenance.",
+      "blockedWhen": "The engine refuses the request, the output is missing, or the receipt does not claim synthesized speech."
+    },
+    {
+      "id": "improve-audio",
+      "title": "Apply the measured cleanup contract",
+      "instruction": "Use the AgentVoice 24 kHz cleanup profile for voice samples, or the publish profile for other release audio. Record quality-before and quality-after metrics.",
+      "command": "python -m gen_audio.cli.improve <input.wav> -o <output.wav> --profile agentvoice_24k",
+      "evidence": "Cleanup receipt, input/output hashes, spectral and loudness measurements, and 24 kHz output.",
+      "blockedWhen": "Quality measurements regress, the profile is unsupported, or the source/output hashes cannot be recorded."
+    },
+    {
+      "id": "inspect-output",
+      "title": "Inspect waveform and provenance",
+      "instruction": "Review spectrogram, cube or editor measurements as applicable. Confirm that the spoken sample is not presented as an original or cloned identity recording.",
+      "command": "python -m gen_audio.cli.spectrogram <output.wav> -o <spectrogram.json>",
+      "evidence": "Measured artifact, receipt consistency, identity note, and any reviewer notes.",
+      "blockedWhen": "The artifact lacks provenance or the card claims identity, emotion conditioning, or original speech that is not supported."
+    },
+    {
+      "id": "verify-release",
+      "title": "Verify release gates",
+      "instruction": "Run focused Python and Rust checks, the desktop production build, and the release gate. Push only after the exact commit is built successfully.",
+      "command": "cargo test --workspace --exclude gen-audio-desktop; npm --prefix apps/desktop run build; pwsh -File scripts/lib/release-gate.ps1 -Dist apps/desktop/dist",
+      "evidence": "Passing command output, commit SHA, and successful GitHub CI/CodeQL/Pages runs.",
+      "blockedWhen": "Any build, test, release gate, or GitHub workflow fails."
+    }
+  ]
+}

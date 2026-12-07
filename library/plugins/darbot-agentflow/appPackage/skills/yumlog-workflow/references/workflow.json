@@ -1,0 +1,55 @@
+{
+  "id": "yumlog",
+  "repository": "yumlog",
+  "name": "Yumlog Evidence Flow",
+  "summary": "Capture or ingest evidence, build a resumable handoff, verify hashes and MDKG, export AgentCards, and run the production package gates.",
+  "useWhen": "Use when the user asks to capture, analyze, harvest, hand off, inspect, or release Yumlog evidence.",
+  "repositoryUrl": "https://github.com/DarbotLM/yumlog",
+  "skillName": "yumlog-workflow",
+  "skillPath": "appPackage/skills/yumlog-workflow/SKILL.md",
+  "workflowPath": "appPackage/skills/yumlog-workflow/references/workflow.json",
+  "agentCardPath": "appPackage/skills/yumlog-workflow/references/agent-card.json",
+  "adaptiveCardPath": "appPackage/skills/yumlog-workflow/references/step-card.json",
+  "steps": [
+    {
+      "id": "scope-source",
+      "title": "Scope evidence source",
+      "instruction": "Identify the input images, screenshots, video, recording, or existing MDKG source. Decide the output directory and whether OCR is none, Windows AI, or an explicitly configured host.",
+      "command": "git status --short; dotnet run --project apps/Yumlog.Native/Yumlog.Native.Cli/Yumlog.Native.Cli.fsproj -c Release -- readiness --ocr none",
+      "evidence": "Input count, source paths, output root, OCR mode, and readiness result.",
+      "blockedWhen": "Inputs are missing, output would overwrite existing data, or OCR requirements are not explicitly configured."
+    },
+    {
+      "id": "produce-handoff",
+      "title": "Produce portable handoff",
+      "instruction": "Run the native handoff or harvest operation without provisioning models implicitly. Preserve copied source frames, analysis, session MDKG, and relative paths.",
+      "command": "dotnet run --project apps/Yumlog.Native/Yumlog.Native.Cli/Yumlog.Native.Cli.fsproj -c Release -- handoff --input <screenshots> --out-dir <handoff> --ocr none",
+      "evidence": "handoff.json, handoff.sha256, analysis.json, session.mdkg, copied input count, and output paths.",
+      "blockedWhen": "The run is partial, a promoted output is incomplete, or resume inputs changed."
+    },
+    {
+      "id": "verify-integrity",
+      "title": "Verify manifest and bundle integrity",
+      "instruction": "Verify every listed payload length and SHA-256, reject missing or duplicate entries, and inspect the AgentCard source/provenance fields.",
+      "command": "Paperboy MCP: paperboy.bundle.verify with {\"bundlePath\":\"<handoff-or-bundle>\"}",
+      "evidence": "Passing integrity report, all hashes, MDKG proof result, and source provenance.",
+      "blockedWhen": "A hash, length, duplicate, missing entry, or source binding fails."
+    },
+    {
+      "id": "review-agentcard",
+      "title": "Review AgentCard evidence",
+      "instruction": "Open the card in Yumlog Studio or the website renderer, review front content and schema-backed back content, and confirm no generated claim exceeds the retained evidence.",
+      "command": "dotnet run --project apps/Yumlog.Native/Yumlog.Native.fsproj -c Release",
+      "evidence": "Reviewed card JSON, screenshot/receipt, schema validation result, and human review note.",
+      "blockedWhen": "The card is not schema-valid, provenance is absent, or a displayed claim is unsupported."
+    },
+    {
+      "id": "package-release",
+      "title": "Build and accept production package",
+      "instruction": "Build, test, and install the production package only after component version and digest gates pass. Do not change trust, certificates, or service policy silently.",
+      "command": "launchers\\Build-YumlogProduction.ps1; launchers\\Test-YumlogProductionPackage.ps1",
+      "evidence": "Successful production package build, acceptance report, component versions, payload digests, and commit SHA.",
+      "blockedWhen": "A component gate, signature check, payload digest, or production self-test fails."
+    }
+  ]
+}

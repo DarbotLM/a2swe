@@ -1,0 +1,240 @@
+{
+  "$schema": "./agentplugin.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "com.darbot.agentflow",
+  "displayName": "Darbot Agent Flow",
+  "description": "Evidence-gated step cards and reusable workflows for the gen-audio, yumlog, a2swe, and insurance_progressive repositories.",
+  "developer": {
+    "name": "Darbot Labs",
+    "websiteUrl": "https://github.com/DarbotLM/a2swe/tree/main/library/plugins/darbot-agentflow",
+    "privacyUrl": "https://github.com/DarbotLM/a2swe/blob/main/library/plugins/darbot-agentflow/PRIVACY.md",
+    "termsOfUseUrl": "https://github.com/DarbotLM/a2swe/blob/main/library/plugins/darbot-agentflow/TERMS.md"
+  },
+  "hosts": [
+    "copilot-chat",
+    "microsoft-365-copilot",
+    "teams"
+  ],
+  "workflows": [
+    {
+      "id": "gen-audio",
+      "repository": "gen-audio",
+      "name": "Gen-Audio Production",
+      "summary": "Select an honest waveform engine, synthesize real speech, apply measured cleanup, and verify audio and desktop release gates.",
+      "useWhen": "Use when the user asks to synthesize, inspect, clean, compare, or release audio with gen-audio.",
+      "repositoryUrl": "https://github.com/DarbotLM/gen-audio",
+      "skillName": "gen-audio-workflow",
+      "skillPath": "appPackage/skills/gen-audio-workflow/SKILL.md",
+      "workflowPath": "appPackage/skills/gen-audio-workflow/references/workflow.json",
+      "agentCardPath": "appPackage/skills/gen-audio-workflow/references/agent-card.json",
+      "adaptiveCardPath": "appPackage/skills/gen-audio-workflow/references/step-card.json",
+      "steps": [
+        {
+          "id": "inspect-runtime",
+          "title": "Inspect runtime and evidence",
+          "instruction": "Read the request, selected persona, target duration, output path, and engine capabilities. Confirm that the selected waveform engine is locally available and that Misaki is treated only as G2P preprocessing.",
+          "command": "git status --short; python -m gen_audio.cli.render_speech --help",
+          "evidence": "Selected engine, source text, model/runtime readiness, repository status, and intended output path.",
+          "blockedWhen": "A required model, worker, voice reference, or source text is unavailable; do not invent speech."
+        },
+        {
+          "id": "render-speech",
+          "title": "Render actual speech",
+          "instruction": "Render the requested text through the selected adapter and retain the manifest with engine, voice, sample rate, duration, and speaker offsets.",
+          "command": "python -m gen_audio.cli.render_speech --engine <engine> --voice <voice> --output <output.wav>",
+          "evidence": "Existing WAV, JSON receipt, SHA-256, sample rate, duration, and actual spoken-text provenance.",
+          "blockedWhen": "The engine refuses the request, the output is missing, or the receipt does not claim synthesized speech."
+        },
+        {
+          "id": "improve-audio",
+          "title": "Apply the measured cleanup contract",
+          "instruction": "Use the AgentVoice 24 kHz cleanup profile for voice samples, or the publish profile for other release audio. Record quality-before and quality-after metrics.",
+          "command": "python -m gen_audio.cli.improve <input.wav> -o <output.wav> --profile agentvoice_24k",
+          "evidence": "Cleanup receipt, input/output hashes, spectral and loudness measurements, and 24 kHz output.",
+          "blockedWhen": "Quality measurements regress, the profile is unsupported, or the source/output hashes cannot be recorded."
+        },
+        {
+          "id": "inspect-output",
+          "title": "Inspect waveform and provenance",
+          "instruction": "Review spectrogram, cube or editor measurements as applicable. Confirm that the spoken sample is not presented as an original or cloned identity recording.",
+          "command": "python -m gen_audio.cli.spectrogram <output.wav> -o <spectrogram.json>",
+          "evidence": "Measured artifact, receipt consistency, identity note, and any reviewer notes.",
+          "blockedWhen": "The artifact lacks provenance or the card claims identity, emotion conditioning, or original speech that is not supported."
+        },
+        {
+          "id": "verify-release",
+          "title": "Verify release gates",
+          "instruction": "Run focused Python and Rust checks, the desktop production build, and the release gate. Push only after the exact commit is built successfully.",
+          "command": "cargo test --workspace --exclude gen-audio-desktop; npm --prefix apps/desktop run build; pwsh -File scripts/lib/release-gate.ps1 -Dist apps/desktop/dist",
+          "evidence": "Passing command output, commit SHA, and successful GitHub CI/CodeQL/Pages runs.",
+          "blockedWhen": "Any build, test, release gate, or GitHub workflow fails."
+        }
+      ]
+    },
+    {
+      "id": "yumlog",
+      "repository": "yumlog",
+      "name": "Yumlog Evidence Flow",
+      "summary": "Capture or ingest evidence, build a resumable handoff, verify hashes and MDKG, export AgentCards, and run the production package gates.",
+      "useWhen": "Use when the user asks to capture, analyze, harvest, hand off, inspect, or release Yumlog evidence.",
+      "repositoryUrl": "https://github.com/DarbotLM/yumlog",
+      "skillName": "yumlog-workflow",
+      "skillPath": "appPackage/skills/yumlog-workflow/SKILL.md",
+      "workflowPath": "appPackage/skills/yumlog-workflow/references/workflow.json",
+      "agentCardPath": "appPackage/skills/yumlog-workflow/references/agent-card.json",
+      "adaptiveCardPath": "appPackage/skills/yumlog-workflow/references/step-card.json",
+      "steps": [
+        {
+          "id": "scope-source",
+          "title": "Scope evidence source",
+          "instruction": "Identify the input images, screenshots, video, recording, or existing MDKG source. Decide the output directory and whether OCR is none, Windows AI, or an explicitly configured host.",
+          "command": "git status --short; dotnet run --project apps/Yumlog.Native/Yumlog.Native.Cli/Yumlog.Native.Cli.fsproj -c Release -- readiness --ocr none",
+          "evidence": "Input count, source paths, output root, OCR mode, and readiness result.",
+          "blockedWhen": "Inputs are missing, output would overwrite existing data, or OCR requirements are not explicitly configured."
+        },
+        {
+          "id": "produce-handoff",
+          "title": "Produce portable handoff",
+          "instruction": "Run the native handoff or harvest operation without provisioning models implicitly. Preserve copied source frames, analysis, session MDKG, and relative paths.",
+          "command": "dotnet run --project apps/Yumlog.Native/Yumlog.Native.Cli/Yumlog.Native.Cli.fsproj -c Release -- handoff --input <screenshots> --out-dir <handoff> --ocr none",
+          "evidence": "handoff.json, handoff.sha256, analysis.json, session.mdkg, copied input count, and output paths.",
+          "blockedWhen": "The run is partial, a promoted output is incomplete, or resume inputs changed."
+        },
+        {
+          "id": "verify-integrity",
+          "title": "Verify manifest and bundle integrity",
+          "instruction": "Verify every listed payload length and SHA-256, reject missing or duplicate entries, and inspect the AgentCard source/provenance fields.",
+          "command": "Paperboy MCP: paperboy.bundle.verify with {\"bundlePath\":\"<handoff-or-bundle>\"}",
+          "evidence": "Passing integrity report, all hashes, MDKG proof result, and source provenance.",
+          "blockedWhen": "A hash, length, duplicate, missing entry, or source binding fails."
+        },
+        {
+          "id": "review-agentcard",
+          "title": "Review AgentCard evidence",
+          "instruction": "Open the card in Yumlog Studio or the website renderer, review front content and schema-backed back content, and confirm no generated claim exceeds the retained evidence.",
+          "command": "dotnet run --project apps/Yumlog.Native/Yumlog.Native.fsproj -c Release",
+          "evidence": "Reviewed card JSON, screenshot/receipt, schema validation result, and human review note.",
+          "blockedWhen": "The card is not schema-valid, provenance is absent, or a displayed claim is unsupported."
+        },
+        {
+          "id": "package-release",
+          "title": "Build and accept production package",
+          "instruction": "Build, test, and install the production package only after component version and digest gates pass. Do not change trust, certificates, or service policy silently.",
+          "command": "launchers\\Build-YumlogProduction.ps1; launchers\\Test-YumlogProductionPackage.ps1",
+          "evidence": "Successful production package build, acceptance report, component versions, payload digests, and commit SHA.",
+          "blockedWhen": "A component gate, signature check, payload digest, or production self-test fails."
+        }
+      ]
+    },
+    {
+      "id": "a2swe",
+      "repository": "a2swe",
+      "name": "A2SWE Release Flow",
+      "summary": "Create an evidence-bound project, validate canonical inputs, produce the managed release, and verify every registered output and media receipt.",
+      "useWhen": "Use when the user asks to initialize, produce, review, repair, or release an a2swe project.",
+      "repositoryUrl": "https://github.com/DarbotLM/a2swe",
+      "skillName": "a2swe-workflow",
+      "skillPath": "appPackage/skills/a2swe-workflow/SKILL.md",
+      "workflowPath": "appPackage/skills/a2swe-workflow/references/workflow.json",
+      "agentCardPath": "appPackage/skills/a2swe-workflow/references/agent-card.json",
+      "adaptiveCardPath": "appPackage/skills/a2swe-workflow/references/step-card.json",
+      "steps": [
+        {
+          "id": "initialize-project",
+          "title": "Initialize and scope project",
+          "instruction": "Create or identify the project, persist the generation request, and review the project Runbook and domain state without inventing unsupported entity matches.",
+          "command": "node packages/core/src/cli.ts project-init --id <project-id> --name <name> --kind <kind> --as-of <date> --out projects/<project-id>",
+          "evidence": "Project path, generation request, domain pack state, Runbook, and evidence source inventory.",
+          "blockedWhen": "The project ID collides, domain state is unavailable, or an entity identity remains ambiguous without a decision."
+        },
+        {
+          "id": "validate-inputs",
+          "title": "Validate canonical inputs",
+          "instruction": "Validate DomainPack, ContentIR, RenderSpec, ApprovalManifest, and Runbook; require exact domain/content/approval digest relationships.",
+          "command": "npm run contracts:check; node packages/core/src/cli.ts runbook-verify --root projects/<project-id>",
+          "evidence": "Passing contract and Runbook verification with digests and file paths.",
+          "blockedWhen": "Any schema, digest, claim/evidence, state, approval, or runbook mismatch exists."
+        },
+        {
+          "id": "plan-release",
+          "title": "Plan release outputs",
+          "instruction": "Build the release plan from matched content, render, and approval inputs. Keep human review gates visible and do not treat planning as production.",
+          "command": "node packages/core/src/cli.ts release-plan --content <content-ir.json> --render <render-spec.json> --approval <approval-manifest.json> --out <release-plan.json>",
+          "evidence": "Release plan, selected formats, dependency plan, and any explicit human checkpoint.",
+          "blockedWhen": "The plan requires an unavailable runtime, unapproved asset, or unresolved rights/review decision."
+        },
+        {
+          "id": "produce-release",
+          "title": "Produce managed release",
+          "instruction": "Generate the selected package through the core release path; do not add a parallel renderer or downgrade quality thresholds.",
+          "command": "node packages/core/src/cli.ts release-produce --domain <domain-pack.json> --content <content-ir.json> --render <render-spec.json> --approval <approval-manifest.json> --assets <asset-bundles> --out <release>",
+          "evidence": "Release directory, output digests, parity manifest, asset inventory, and production receipts.",
+          "blockedWhen": "A renderer, asset, speech model, approval, or evidence prerequisite fails."
+        },
+        {
+          "id": "verify-release",
+          "title": "Verify complete release",
+          "instruction": "Rehash all outputs, rerun media QC, inspect real video/subtitles/audio, and report any concrete repair before rerunning the same release path.",
+          "command": "node packages/core/src/cli.ts release-verify --root <release>; npm run validate:all",
+          "evidence": "Release verification receipt, QC index, tests, build output, and all output paths with digests.",
+          "blockedWhen": "A digest, format parity, media QC, contract, build, or test check fails."
+        }
+      ]
+    },
+    {
+      "id": "insurance-progressive",
+      "repository": "insurance_progressive",
+      "name": "Progressive Account Flow",
+      "summary": "Resume a private Progressive project with evidence, privacy, audience, approval, and seven-stage claims checkpoints preserved.",
+      "useWhen": "Use when the user asks to inspect, continue, review, or produce a private Progressive Insurance account project.",
+      "repositoryUrl": "https://github.com/swe-swarm/insurance_progressive",
+      "skillName": "insurance-progressive-workflow",
+      "skillPath": "appPackage/skills/insurance-progressive-workflow/SKILL.md",
+      "workflowPath": "appPackage/skills/insurance-progressive-workflow/references/workflow.json",
+      "agentCardPath": "appPackage/skills/insurance-progressive-workflow/references/agent-card.json",
+      "adaptiveCardPath": "appPackage/skills/insurance-progressive-workflow/references/step-card.json",
+      "steps": [
+        {
+          "id": "select-project-profile",
+          "title": "Select project and agent profile",
+          "instruction": "Identify one of the five account projects and select the appropriate flobot profile. Keep the selected role active for the session and preserve project-relative paths.",
+          "command": "git lfs pull; .\\Flobot.ps1 -Profile flobot-claims",
+          "evidence": "Selected project, profile, checkout status, Git LFS completion, and project path.",
+          "blockedWhen": "The requested project or profile is unknown, LFS content is missing, or authorization to the private account workspace is unavailable."
+        },
+        {
+          "id": "load-account-context",
+          "title": "Load account and claims context",
+          "instruction": "Read account instructions, runbook, claims workflow, canonical inputs, and the project AgentCard. Separate sourced customer context from recommendations and known gaps.",
+          "command": "Get-Content agent/SWE_AGENT.md; Get-Content agent/runbook.json; Get-Content agent/workflows/claims.md",
+          "evidence": "Evidence inventory, current stage, known gaps, audience, and human checkpoints.",
+          "blockedWhen": "Required account guidance is absent or a claim lacks supporting evidence."
+        },
+        {
+          "id": "validate-canonical",
+          "title": "Validate canonical project inputs",
+          "instruction": "Validate the migrated a2swe inputs, source bindings, approvals, and the active project Runbook using the core pipeline.",
+          "command": "npm run contracts:check; node packages/core/src/cli.ts runbook-verify --root projects/<project-id>",
+          "evidence": "Contract and Runbook verification, digests, source references, and approval status.",
+          "blockedWhen": "A source binding, schema, approval, digest, or required checkpoint fails."
+        },
+        {
+          "id": "produce-project",
+          "title": "Produce or resume project outputs",
+          "instruction": "Resume the existing project through the managed release path. Preserve original relative paths and existing render lineage; do not replace private source with synthetic stand-ins.",
+          "command": "node packages/core/src/cli.ts release-produce --domain projects/<project-id>/canonical/domain-pack.json --content projects/<project-id>/canonical/content-ir.json --render projects/<project-id>/canonical/render-spec.json --approval projects/<project-id>/canonical/approval-manifest.json --assets projects/<project-id>/asset-bundles --out projects/<project-id>/release",
+          "evidence": "Updated release outputs, render lineage, parity manifest, and exact files changed.",
+          "blockedWhen": "A model/runtime dependency, approval gate, private source, or evidence checkpoint remains unresolved."
+        },
+        {
+          "id": "review-release",
+          "title": "Complete human release review",
+          "instruction": "Verify the package and audience-specific outputs, explicitly show the next human checkpoint, and do not publish or share private account material without authorization.",
+          "command": "node packages/core/src/cli.ts release-verify --root projects/<project-id>/release; npm run validate:all",
+          "evidence": "Passing validation, reviewer decision, known gaps, audience, authorization state, and final artifact paths.",
+          "blockedWhen": "Validation fails, the human checkpoint is missing, private material is not authorized for the target audience, or a customer-result claim is unsupported."
+        }
+      ]
+    }
+  ]
+}
