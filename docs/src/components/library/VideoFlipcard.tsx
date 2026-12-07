@@ -66,7 +66,7 @@ export function VideoFlipcard({project, video, review, editable, save, close}: P
         {video && <><p>Media SHA-256</p><code className="library-digest">{video.digest}</code></>}
         <ul>{video && <li><SourceLink source={video.source}>Source movie</SourceLink></li>}
           {video?.qc && <li><SourceLink source={video.qc}>Matching media analysis</SourceLink></li>}
-          {[...new Set([...project.evidence, ...(video?.externalEvidence ?? [])])].map((source) => <li key={source}><SourceLink source={source} /></li>)}</ul>
+          {Array.from(new Set(project.evidence.concat(video?.externalEvidence ?? []))).map((source) => <li key={source}><SourceLink source={source} /></li>)}</ul>
         {video && !video.qc && !video.externalEvidence && <p>No matching media analysis recorded.</p>}
       </>}
       {name === 'ranking' && (video ? <>
