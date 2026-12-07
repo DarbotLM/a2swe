@@ -6,7 +6,7 @@ import generatedCatalog from '../../data/library.json';
 import './library.css';
 
 type CatalogProject = (typeof generatedCatalog.projects)[number];
-export type Video = CatalogProject['revisions'][number] & {
+export type Video = Omit<CatalogProject['revisions'][number], 'visualRegeneration'> & {
   externalEvidence?: string[];
   visualLabel?: string;
   visualGroupId?: string;
