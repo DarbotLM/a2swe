@@ -2,7 +2,7 @@ import data from '../../../catalog/agentconker.json';
 import type {Project, Video} from './shared';
 
 const id = 'swe-swarm-agentconker';
-const evidence = [...new Set([data.rightsSource, ...data.videos.flatMap((item) => item.evidence.slice(0, 1))])];
+const evidence = Array.from(new Set([data.rightsSource, ...data.videos.flatMap((item) => item.evidence.slice(0, 1))]));
 export const conkerProject: Project = {
   id, title: data.project, state: 'External source', blockers: [], evidence,
   description: 'Two showcase films and twelve simulated gameplay replays from the public SWE Swarm Film Room.',
