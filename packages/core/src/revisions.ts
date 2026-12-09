@@ -632,12 +632,14 @@ async function assertMovable(directory: string, project: string): Promise<void> 
  * be renamed on Windows, so its contents move individually and the emptied folder stays behind.
  */
 async function moveTree(from: string, to: string): Promise<void> {
+  await mkdir(path.dirname(to), { recursive: true });
   try {
     await rename(from, to);
     return;
   } catch (error) {
     const code = (error as NodeJS.ErrnoException).code ?? '';
-    if (![...LOCK_CODES, 'ENOTEMPTY', 'EEXIST'].includes(code) || !(await stat(from)).isDirectory()) throw error;
+    // ENOENT: the archive parent was removed after an earlier promotion. ENOTEMPTY/EEXIST: merge into the folder that is already there.
+    if (![...LOCK_CODES, 'ENOTEMPTY', 'EEXIST', 'ENOENT'].includes(code) || !(await stat(from)).isDirectory()) throw error;
   }
   await mkdir(to, { recursive: true });
   for (const entry of await readdir(from)) await moveTree(path.join(from, entry), path.join(to, entry));

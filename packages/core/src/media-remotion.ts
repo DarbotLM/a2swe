@@ -868,7 +868,9 @@ def main() -> None:
     require_supported_python()
     configure_native_libraries()
     np, _, _ = import_audio_deps()
-    root = Path(__file__).resolve().parents[1]
+    # resolve() so a mapped drive and its UNC form are the same path before relative_to.
+    script_path = Path(__file__).resolve()
+    root = script_path.parents[1]
     manifest_path = root / (sys.argv[1] if len(sys.argv) > 1 else 'speech/narration-manifest.json')
     payload = json.loads(manifest_path.read_text(encoding='utf-8'))
     text = validate_narration(payload)
@@ -907,7 +909,7 @@ def main() -> None:
         'interpreter': sys.executable,
         'contentDigest': payload['contentDigest'],
         'narrationSha256': payload['narrationSha256'],
-        'audioFile': output_wav.relative_to(root).as_posix(),
+        'audioFile': output_wav.resolve().relative_to(root).as_posix(),
         'audioSha256': sha256_path(output_wav),
         'sampleRate': output_rate,
         'channels': output_channels,
@@ -925,11 +927,11 @@ def main() -> None:
         'rawAudio': {'dc': float(np.mean(samples, dtype=np.float64)),
                      'rms': float(np.sqrt(np.mean(samples.astype(np.float64) ** 2))),
                      'peak': float(np.max(np.abs(samples)))},
-        'producer': Path(__file__).relative_to(root).as_posix(),
-        'producerSha256': sha256_path(Path(__file__)),
+        'producer': script_path.relative_to(root).as_posix(),
+        'producerSha256': sha256_path(script_path),
         'requirementsLockSha256': sha256_path(root / 'requirements.lock.txt'),
         'speechSourcesSha256': sha256_path(root / 'speech-sources.json'),
-        'speechRuntimeSha256': sha256_path(Path(__file__).with_name('speech_runtime.py')),
+        'speechRuntimeSha256': sha256_path(script_path.with_name('speech_runtime.py')),
     }
     write_json_atomic(root / str(payload['metadataPath']), metadata)
     print(json.dumps({'audio': metadata['audioFile'], 'sha256': metadata['audioSha256'], 'durationSeconds': duration, 'engine': engine}, sort_keys=True))
