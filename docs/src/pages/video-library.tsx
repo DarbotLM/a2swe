@@ -86,6 +86,13 @@ function ProjectCard({project, video, onPlay, reviews, ready, save}: {
   </article>;
 }
 
+const whiteout = {
+  title: 'Whiteout / 3D motion guides and single-shot revisions',
+  author: 'Chase AI (@chase.h.ai)',
+  url: 'https://www.instagram.com/p/Dg61ZtSnIhO/',
+  summary: 'Chase AI compares C++, Three.js and Blender for building and revising a motion guide. To fix an early reveal, the creator used two frames to generate a three-second replacement in HappyWan and spliced it into the film with FFmpeg.',
+};
+
 export default function VideoLibrary() {
   const [query, setQuery] = useState('');
   const [source, setSource] = useState('all');
@@ -130,7 +137,11 @@ export default function VideoLibrary() {
     }
   }
 
-  const libraryProjects = source === 'swarm' ? [conkerProject] :
+  const showWhiteout = (source === 'all' || source === 'instagram') &&
+    filter === 'all' && visualFilter === 'all' &&
+    [whiteout.title, whiteout.author, whiteout.summary, whiteout.url, 'Instagram GPT-6.3 Astra']
+      .join(' ').toLowerCase().includes(query.trim().toLowerCase());
+  const libraryProjects = source === 'instagram' ? [] : source === 'swarm' ? [conkerProject] :
     source === 'a2swe' ? catalog.projects : [...catalog.projects, conkerProject];
   const projects = libraryProjects.map((project) => ({...project, revisions: project.revisions.filter((video) =>
     visualFilter === 'all' || (!video.externalEvidence && (video.visualLabel ?? 'Original') === visualFilter))})).filter((project) =>
@@ -145,20 +156,26 @@ export default function VideoLibrary() {
     <Stats items={[{value: videos.length, label: 'Playable A2SWE renders'}, {value: catalog.projects.flatMap((p) => p.revisions).length, label: 'Recorded A2SWE renders'}, {value: catalog.projects.length, label: 'A2SWE projects'}, {value: conkerProject.revisions.length, label: 'SWE Swarm source videos'}]} />
     <p className="library-notice">Every project keeps its render history in <code>renders/&lt;project&gt;-&lt;year&gt;-&lt;NN&gt;/</code>. The current revision provides one full render per narration voice and engine; older revisions remain in the repository with their measured analysis. <Link to="/docs/platform/video-library">Catalog contract</Link></p>
     <div className="library-toolbar">
-      <label className="library-field library-search">Search projects<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Copilot, Datadog, Microsoft..." /></label>
-      <label className="library-field">Production state<select value={filter} onChange={(event) => setFilter(event.target.value)}><option value="all">All projects</option><option value="rendered">Has video</option><option value="blocked">Not rendered</option></select></label>
-      <label className="library-field">Visual version<select value={visualFilter} disabled={source === 'swarm'} onChange={(event) => setVisualFilter(event.target.value)}><option value="all">All visuals</option>{['Original', 'Editorial', 'Studio'].map((label) => <option key={label}>{label}</option>)}</select></label>
-      <label className="library-field">Source<select value={source} onChange={(event) => {setSource(event.target.value); if (event.target.value === 'swarm') setVisualFilter('all');}}><option value="all">All sources</option><option value="a2swe">A2SWE</option><option value="swarm">SWE Swarm</option></select></label>
+      <label className="library-field library-search">Search projects and references<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Copilot, Datadog, Microsoft..." /></label>
+      <label className="library-field">Production state<select value={filter} disabled={source === 'instagram'} onChange={(event) => setFilter(event.target.value)}><option value="all">All projects</option><option value="rendered">Has video</option><option value="blocked">Not rendered</option></select></label>
+      <label className="library-field">Visual version<select value={visualFilter} disabled={source === 'swarm' || source === 'instagram'} onChange={(event) => setVisualFilter(event.target.value)}><option value="all">All visuals</option>{['Original', 'Editorial', 'Studio'].map((label) => <option key={label}>{label}</option>)}</select></label>
+      <label className="library-field">Source<select value={source} onChange={(event) => {setSource(event.target.value); if (['swarm', 'instagram'].includes(event.target.value)) setVisualFilter('all'); if (event.target.value === 'instagram') setFilter('all');}}><option value="all">All sources</option><option value="a2swe">A2SWE</option><option value="swarm">SWE Swarm</option><option value="instagram">Instagram</option></select></label>
       <label className="library-field">Sort<select value={order} onChange={(event) => setOrder(event.target.value)}><option value="catalog">Catalog order</option><option value="ranking">My ranking</option></select></label>
       <label className="library-checkbox"><input type="checkbox" checked={showRevisions} disabled={order === 'ranking'} onChange={(event) => setAllRevisions(event.target.checked)} />Show every render</label>
     </div>
     {storageError && <p role="alert" className="library-error">{storageError}</p>}
     {order === 'ranking' && <p className="library-notice">My ranking shows individual renders. Thumbs up first, then unranked, then thumbs down. Ties keep catalog order. Rankings stay in this browser.</p>}
-    <p role="status">{cards.length} {showRevisions ? 'items' : 'projects'} shown</p>
+    <p role="status">{cards.length} {showRevisions ? 'items' : 'projects'} shown{showWhiteout && ' · 1 external reference'}</p>
+    {showWhiteout && <article id="whiteout" className="library-notice" style={{scrollMarginTop: '6rem'}}>
+      <div className="library-meta">External reference · Instagram · {whiteout.author}</div>
+      <h2>{whiteout.title}</h2>
+      <p>{whiteout.summary}</p>
+      <a href={whiteout.url} target="_blank" rel="noopener noreferrer">View the original post on Instagram ↗</a>
+    </article>}
     <div className="library-grid">{cards.map(({project, video}) =>
       <ProjectCard key={video ? `render:${video.id}` : `project:${project.id}`} project={project} video={video}
         onPlay={setSelected} reviews={reviews} ready={ready} save={saveReview} />)}</div>
-    {!projects.length && <p className="library-empty">No projects match. Change the search or production-state filter.</p>}
+    {!projects.length && !showWhiteout && <p className="library-empty">No projects match. Change the search or production-state filter.</p>}
     {selected && <RevisionViewer video={selected} onClose={() => setSelected(null)} />}
   </LibraryShell>;
 }
