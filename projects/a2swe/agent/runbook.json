@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "runbookId": "a2swe",
+  "projectId": "a2swe",
+  "updatedAt": "2026-12-08T23:13:34.283Z",
+  "domainDigest": "6101120f8f9795ce1dd73803ccaffd1bde876b79b4fe81cd83a70472fabc4ee6",
+  "contentDigest": null,
+  "stage": "research",
+  "gates": [
+    {
+      "name": "domain",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    },
+    {
+      "name": "content",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    },
+    {
+      "name": "release",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    }
+  ],
+  "stages": [
+    {
+      "name": "scaffold",
+      "status": "complete",
+      "owner": null,
+      "dependencies": [],
+      "evidencePaths": [
+        "canonical/domain-pack.json"
+      ]
+    },
+    {
+      "name": "research",
+      "status": "not_started",
+      "owner": null,
+      "dependencies": [
+        "scaffold"
+      ],
+      "evidencePaths": []
+    },
+    {
+      "name": "content",
+      "status": "not_started",
+      "owner": null,
+      "dependencies": [
+        "research"
+      ],
+      "evidencePaths": []
+    },
+    {
+      "name": "render",
+      "status": "not_started",
+      "owner": null,
+      "dependencies": [
+        "content"
+      ],
+      "evidencePaths": []
+    },
+    {
+      "name": "qc",
+      "status": "not_started",
+      "owner": null,
+      "dependencies": [
+        "render"
+      ],
+      "evidencePaths": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "canonical/domain-pack.json",
+      "digest": "9cd90dc5894ed1e394662284e709242ce3a9316a0a8dad5a9c1769bae66997c8",
+      "mediaType": "application/vnd.a2swe.domain+json",
+      "stage": "scaffold"
+    }
+  ],
+  "blockers": [
+    "Domain evidence and release inputs are not complete."
+  ],
+  "nextAction": "Collect sources and evidence for the draft domain."
+}
