@@ -1420,7 +1420,7 @@ export interface BobCharacterDefinition {
   designAssetId: string | null;
 }
 export interface BobSpeechConfig {
-  provider: "kokoro_onnx" | "kokoro" | "azure-speech";
+  provider: "kokoro_onnx" | "kokoro" | "azure-speech" | "vibevoice-realtime" | "gen-audio";
   /**
    * @maxItems 10
    */
@@ -1468,6 +1468,9 @@ export interface BobRoleVoice {
   speakerId: string;
   voiceProfileId?: string;
   azureVoiceId?: string;
+  genAudioEngine?: "kokoro_onnx" | "kokoro_dayour" | "vibevoice_realtime" | "vibevoice" | "magpie" | "pocket_tts";
+  genAudioVoiceId?: string;
+  vibevoiceVoiceId?: string;
   pace?: number;
   pitchSemitones?: number;
 }

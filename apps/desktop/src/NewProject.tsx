@@ -4,7 +4,7 @@ import {listen} from '@tauri-apps/api/event';
 import {invoke} from '@tauri-apps/api/core';
 import {FolderPlus, Sparkles, X} from 'lucide-react';
 import {bridgeRequest, isNative} from './bridge';
-import type {GenerationRequest,BobCharacterDefinition as CharacterDefinition,BobSpeechConfig as SpeechConfig} from '../../../packages/core/src/contracts.generated';
+import type {GenerationRequest,BobCharacterDefinition as CharacterDefinition,BobSpeechConfig as SpeechConfig,BobRoleVoice} from '../../../packages/core/src/contracts.generated';
 import type {LibraryItem, RuntimeStatus} from './types';
 import {NARRATIVE_TONE_OPTIONS, NEW_NARRATIVE_DEFAULTS, ORIGINAL_NARRATIVE_PACK, agentVoiceProfileId, newProjectNarrativeRequest, originalNarrativeCast} from './narrative-request';
 import type {AgentVoiceProfile} from './narrative-request';
@@ -18,6 +18,17 @@ function castForPack(claims: boolean, profiles: AgentVoiceProfile[]): CharacterD
     return character;
   });
 }
+type LocalEngine = NonNullable<BobRoleVoice['genAudioEngine']>;
+const localEngines: {id: LocalEngine; label: string; preset?: string}[] = [
+  {id: 'kokoro_onnx', label: 'Kokoro ONNX'},
+  {id: 'kokoro_dayour', label: 'Kokoro PyTorch'},
+  {id: 'vibevoice_realtime', label: 'VibeVoice Realtime', preset: 'en-Carter_man'},
+  {id: 'vibevoice', label: 'VibeVoice Long-form', preset: 'en-Alice_woman'},
+  {id: 'magpie', label: 'Magpie TTS', preset: 'Sofia'},
+  {id: 'pocket_tts', label: 'Pocket TTS', preset: 'alba'}
+];
+const realtimePresets = {narrator: 'en-Carter_man', lead: 'en-Emma_woman', guide: 'en-Frank_man'};
+
 type OutputFormat = GenerationRequest['formats'][number];
 type GenerationDraft = Partial<Omit<GenerationRequest, 'schemaVersion' | 'sources' | 'libraryPaths' | 'formats'>> & {
   brief: string; sources?: string[]; libraryPaths?: string[]; formats?: OutputFormat[];
@@ -84,6 +95,8 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
   const [narrativeDuration,setNarrativeDuration]=useState(draft?.durationSeconds ?? NEW_NARRATIVE_DEFAULTS.durationTargetSeconds);
   const [storyboardStyle,setStoryboardStyle]=useState<'cutout-office'|'evidence-board'>('cutout-office');
   const [speechProvider,setSpeechProvider]=useState<SpeechConfig['provider']>('kokoro_onnx');
+  const [realtimeVoices, setRealtimeVoices] = useState<Record<string, string>>({});
+  const [localVoices, setLocalVoices] = useState<Record<string, {engine: LocalEngine; preset: string}>>({});
   const [cast,setCast]=useState<CharacterDefinition[]>(() => castForPack(!!draft?.claimsCast, profiles as AgentVoiceProfile[]));
   const [characterPack,setCharacterPack]=useState(draft?.claimsCast ? 'claims-conversation-v1' : ORIGINAL_NARRATIVE_PACK);
   const [demoManifest,setDemoManifest]=useState('');const [sceneApprovalManifest,setSceneApprovalManifest]=useState('');
@@ -117,6 +130,12 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
     void subscribed.then(()=> {if(active) return invoke('report_form',{draftId:draft.draftId,open:true});}).catch(reportError);
     return () => {active=false; void subscribed.then(unlisten=>unlisten()); void invoke('report_form',{draftId:draft.draftId,open:false}).catch(reportError);};
   },[draft,busyAgent,starting,reportError]);
+  function realtimePreset(character: CharacterDefinition) {
+    return realtimeVoices[character.characterId] ?? realtimePresets[character.role];
+  }
+  function localVoice(character: CharacterDefinition) {
+    return localVoices[character.characterId] ?? {engine: 'kokoro_onnx' as const, preset: character.voiceProfileId};
+  }
   async function generate() {
     if(starting || busyAgent) return;
     setError('');
@@ -165,13 +184,29 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
         tone:narrativeTone,storyboardStyle,cast,
           speech:speechProvider==='azure-speech'?{provider:speechProvider,roleVoices:cast.map(character=>({speakerId:character.characterId,azureVoiceId:azureVoices[character.characterId]})),
             azureConsent:{approved:true,textOnly:true,approvedBy:azureApprover.trim(),approvedAt:new Date().toISOString(),costBudgetUsd:azureBudget},credentialRef:azureCredentialRef.trim(),region:azureRegion.trim(),costPerMillionCharactersUsd:azureUnitCost,costRecordingRequired:true,voiceClone:false}
-            :{provider:speechProvider,roleVoices:cast.map(character=>({speakerId:character.characterId,voiceProfileId:character.voiceProfileId})),voiceClone:false}}:{enabled:false}),
+            : {provider: speechProvider, roleVoices: cast.map(character => {
+              const speakerId = character.characterId;
+              if (speechProvider === 'vibevoice-realtime') return {speakerId, vibevoiceVoiceId: realtimePreset(character).trim()};
+              if (speechProvider === 'gen-audio') {
+                const voice = localVoice(character);
+                return {speakerId, genAudioEngine: voice.engine, genAudioVoiceId: voice.preset.trim()};
+              }
+              return {speakerId, voiceProfileId: character.voiceProfileId};
+            }), voiceClone: false}}:{enabled:false}),
       ...(precisionPreset !== 'standard' ? {precisionPreset} : {})
     };
     if(narrativeEnabled){
       if(!Number.isInteger(narrativeDuration)||narrativeDuration<5||narrativeDuration>7200){setError('Choose a narrative duration from 5 to 7200 seconds.');return;}
       if(speechProvider==='azure-speech'&&(!azureConsent||!azureApprover.trim()||!/^[A-Z_][A-Z0-9_]{2,99}$/.test(azureCredentialRef.trim())||!azureRegion.trim()||!Number.isFinite(azureUnitCost)||azureUnitCost<=0||!Number.isFinite(azureBudget)||azureBudget<=0)){
         setError('Azure Speech requires explicit text-only consent, an approver, a region, an environment-secret name, configured character pricing and a positive cost budget.');return;}
+      if (speechProvider === 'vibevoice-realtime' &&
+          cast.some(character => !/^[a-z]{2,3}-[A-Za-z0-9_-]{1,80}$/.test(realtimePreset(character).trim()))) {
+        setError('Enter a stock VibeVoice preset for each character.'); return;
+      }
+      if (speechProvider === 'gen-audio' &&
+          cast.some(character => !/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(localVoice(character).preset.trim()))) {
+        setError('Enter a Gen-Audio voice preset for each character.'); return;
+      }
       try{
         if(demoManifest.trim()){const clips=JSON.parse(demoManifest);if(!Array.isArray(clips))throw new Error('Expected an array of authentic demo clips');request.narrativeVariants!.demoClips=clips;}
         if(sceneApprovalManifest.trim()){const approvals=JSON.parse(sceneApprovalManifest);if(!Array.isArray(approvals))throw new Error('Expected an array of scene approvals');request.narrativeVariants!.sceneApprovals=approvals;}
@@ -254,7 +289,25 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
           <label>Wardrobe label<input aria-label={`${character.characterId} wardrobe label`} maxLength={100} value={character.wardrobeLabel} onChange={event=>setCast(current=>current.map((item,i)=>i===index?{...item,wardrobeLabel:event.target.value}:item))}/></label>
           <label>Voice<select aria-label={`${character.characterId} voice`} value={character.voiceProfileId} onChange={event=>setCast(current=>current.map((item,i)=>i===index?{...item,voiceProfileId:event.target.value}:item))}>
             {!profiles.some(profile=>profile.id===character.voiceProfileId)&&<option value={character.voiceProfileId}>{character.voiceProfileId}</option>}{profiles.map(profile=><option key={profile.id} value={profile.id}>{profile.name??profile.title??profile.id}</option>)}</select></label></div>)}
-        <label>Speech provider<select aria-label="Narrative speech provider" value={speechProvider} onChange={event=>setSpeechProvider(event.target.value as SpeechConfig['provider'])}><option value="kokoro_onnx">Kokoro ONNX · local</option><option value="kokoro">Kokoro PyTorch · local</option><option value="azure-speech">Azure Speech · explicit consent and budget</option></select></label>
+        <label>Speech provider<select aria-label="Narrative speech provider" value={speechProvider} onChange={event=>setSpeechProvider(event.target.value as SpeechConfig['provider'])}><option value="kokoro_onnx">Kokoro ONNX · local</option><option value="kokoro">Kokoro PyTorch · local</option><option value="vibevoice-realtime">VibeVoice Realtime · local</option><option value="gen-audio">Gen-Audio · engine per character</option><option value="azure-speech">Azure Speech · explicit consent and budget</option></select></label>
+        {speechProvider === 'vibevoice-realtime' && cast.map(character =>
+          <label key={character.characterId}>{character.name} VibeVoice preset
+            <input value={realtimePreset(character)} maxLength={84} onChange={event =>
+              setRealtimeVoices(current => ({...current, [character.characterId]: event.target.value}))}/>
+          </label>)}
+        {speechProvider === 'gen-audio' && cast.map(character => {
+          const voice = localVoice(character);
+          return <div key={character.characterId} className="form-row">
+            <label>{character.name} engine<select value={voice.engine} onChange={event => {
+              const choice = localEngines.find(entry => entry.id === event.target.value);
+              if (choice) setLocalVoices(current => ({
+                ...current, [character.characterId]: {engine: choice.id, preset: choice.preset ?? character.voiceProfileId}
+              }));
+            }}>{localEngines.map(entry => <option key={entry.id} value={entry.id}>{entry.label}</option>)}</select></label>
+            <label>{character.name} voice preset<input value={voice.preset} maxLength={96} onChange={event =>
+              setLocalVoices(current => ({...current, [character.characterId]: {...voice, preset: event.target.value}}))}/></label>
+          </div>;
+        })}
         {speechProvider==='azure-speech'&&<><label><span><input type="checkbox" checked={azureConsent} onChange={event=>setAzureConsent(event.target.checked)}/> I approve sending narration text only to Azure Speech. Record costs; use stock voices without voice cloning.</span></label>
           <label>Consent approver<input value={azureApprover} maxLength={160} onChange={event=>setAzureApprover(event.target.value)}/></label><div className="form-row"><label>Secret reference (no key value)<input value={azureCredentialRef} maxLength={200} onChange={event=>setAzureCredentialRef(event.target.value)}/></label><label>Cost budget (USD)<input type="number" min={.01} step={.01} value={azureBudget} onChange={event=>setAzureBudget(Number(event.target.value))}/></label></div>
           <div className="form-row"><label>Azure region<input value={azureRegion} maxLength={100} onChange={event=>setAzureRegion(event.target.value)}/></label><label>Configured USD per million characters<input type="number" min={.01} step={.01} value={azureUnitCost} onChange={event=>setAzureUnitCost(Number(event.target.value))}/></label></div>

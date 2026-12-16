@@ -34,9 +34,10 @@ export interface NarrativeAsset {
   approval: 'review' | 'approved' | 'rejected';
   distribution: 'public' | 'customer' | 'internal';
 }
+export type GenAudioEngine = 'kokoro_onnx' | 'kokoro_dayour' | 'vibevoice_realtime' | 'vibevoice' | 'magpie' | 'pocket_tts';
 export interface SpeechConfig {
-  provider: 'kokoro_onnx' | 'kokoro' | 'azure-speech';
-  roleVoices?: { speakerId: string; voiceProfileId?: string; azureVoiceId?: string; pace?:number; pitchSemitones?:number }[];
+  provider: 'kokoro_onnx' | 'kokoro' | 'azure-speech' | 'vibevoice-realtime' | 'gen-audio';
+  roleVoices?: { speakerId: string; voiceProfileId?: string; azureVoiceId?: string; vibevoiceVoiceId?: string; genAudioEngine?: GenAudioEngine; genAudioVoiceId?: string; pace?:number; pitchSemitones?:number }[];
   azureConsent?: { approved: true; textOnly: true; approvedBy: string; approvedAt: string; costBudgetUsd: number };
   credentialRef?: string | null;
   costRecordingRequired?: true;
@@ -365,12 +366,24 @@ export function validateSpeechPermissions(speech: SpeechConfig, cast: CharacterD
     if (!roles.has(voice.speakerId) || seen.has(voice.speakerId))
       throw new Error(`invalid_role_voice: ${voice.speakerId}`);
     seen.add(voice.speakerId);
-    if (speech.provider === 'azure-speech') {
+    if (speech.provider === 'gen-audio') {
+      if (!voice.genAudioEngine || !voice.genAudioVoiceId || voice.vibevoiceVoiceId || voice.azureVoiceId)
+        throw new Error('gen_audio_engine_and_voice_required');
+    } else if (voice.genAudioEngine || voice.genAudioVoiceId) {
+      throw new Error('gen_audio_role_requires_gen_audio_provider');
+    } else if (speech.provider === 'vibevoice-realtime') {
+      if (!voice.vibevoiceVoiceId || voice.azureVoiceId) throw new Error('vibevoice_stock_preset_required');
+    } else if (voice.vibevoiceVoiceId) {
+      throw new Error('vibevoice_preset_requires_vibevoice_provider');
+    } else if (speech.provider === 'azure-speech') {
       if (!voice.azureVoiceId || !/^[a-z]{2}-[A-Z]{2}-[A-Za-z0-9:-]+Neural$/.test(voice.azureVoiceId))
         throw new Error('azure_stock_voice_required');
     } else if (!voice.voiceProfileId || !profiles.has(voice.voiceProfileId) || voice.azureVoiceId)
       throw new Error('unsupported_role_voice_profile');
   }
+  if ((speech.provider === 'vibevoice-realtime' || speech.provider === 'gen-audio') &&
+      cast.some((character) => !seen.has(character.characterId)))
+    throw new Error('local_speech_role_voice_mapping_incomplete');
   if (speech.provider === 'azure-speech') {
     const consent = speech.azureConsent;
     if (

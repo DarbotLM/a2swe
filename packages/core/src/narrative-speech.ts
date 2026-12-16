@@ -1,10 +1,11 @@
 import { spawnSync } from 'node:child_process';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { digest, sha256File } from './canonical.ts';
 import { renderProjectAudio, voiceProfiles } from './media-remotion.ts';
 import type { ContentIR } from './contracts.ts';
-import type { PerformanceIR, SceneIR, SpeechConfig } from './bob-narrative.ts';
+import type { GenAudioEngine, PerformanceIR, SceneIR, SpeechConfig } from './bob-narrative.ts';
 import type {NarrativeAsset} from './bob-narrative.ts';
 import {applyNarrativePitch,applyNarrativeTempo,mixNarrativeMusic} from './narrative-audio-mix.ts';
 import {conversationalSpeechWindow,energyMouthCues,conversationalGapFrames} from './narrative-performance.ts';
@@ -19,6 +20,75 @@ export function runMedia(command: string, args: string[]) {
   if (result.error || result.status !== 0)
     throw new Error(command + ' failed: ' + (result.error?.message || result.stderr.slice(-2500)));
   return result.stderr;
+}
+
+async function synthesizeGenAudio(text: string, engine: GenAudioEngine, voice: string, wav: string) {
+  // These providers are offered as local voices, without an external transfer grant.
+  const worker = engine === 'vibevoice_realtime' ? process.env.GEN_AUDIO_DLM_SPEECH_URL :
+    engine === 'vibevoice' ? process.env.GEN_AUDIO_VIBEVOICE_WORKER_URL : undefined;
+  if (engine === 'vibevoice_realtime' && !worker?.trim())
+    throw new Error('Set GEN_AUDIO_DLM_SPEECH_URL to the local DLM Speech worker');
+  if (worker?.trim()) {
+    const url = new URL(worker);
+    if (!['http:', 'https:'].includes(url.protocol) || !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) ||
+        url.username || url.password || url.search || url.hash || worker.includes('\\'))
+      throw new Error('VibeVoice requires a loopback speech worker');
+  }
+  const batchPython = engine === 'vibevoice' ? process.env.A2SWE_VIBEVOICE_PYTHON : undefined;
+  const python = batchPython || process.env.A2SWE_GEN_AUDIO_PYTHON;
+  if (!python || !path.isAbsolute(python)) throw new Error('Set A2SWE_GEN_AUDIO_PYTHON to the absolute Gen-Audio Python executable');
+  const batchSource = engine === 'vibevoice' ? process.env.A2SWE_VIBEVOICE_SOURCE : undefined;
+  if (batchSource && !path.isAbsolute(batchSource)) throw new Error('A2SWE_VIBEVOICE_SOURCE must be an absolute path');
+  const env = batchSource ? {
+    ...process.env, PYTHONPATH: [batchSource, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter)
+  } : process.env;
+  const result = spawnSync(python, [
+    '-m', 'gen_audio.cli.render_speech', '--engine', engine, '--voice', voice, '--output', wav
+  ], { env, input: text, encoding: 'utf8', windowsHide: true, timeout: 330_000, maxBuffer: 8 * 1024 * 1024 });
+  if (result.error || result.status !== 0)
+    throw new Error('Gen-Audio synthesis failed: ' + (result.error?.message || result.stderr.slice(-2500)));
+  const receipt = JSON.parse(result.stdout);
+  if (receipt?.engine !== engine || receipt.voice !== voice ||
+      !Number.isSafeInteger(receipt.sampleRate) || receipt.sampleRate <= 0 ||
+      !Number.isFinite(receipt.durationSeconds) || receipt.durationSeconds <= 0 ||
+      receipt.audioSha256 !== await sha256File(wav))
+    throw new Error('Invalid Gen-Audio render receipt');
+  const { sampleRate, durationSeconds, audioSha256 } = receipt;
+  return { engine, voice, sampleRate, durationSeconds, audioSha256, textSha256: digest(text) };
+}
+
+export async function transcribeNarration(source: string, model: string, context?: string) {
+  const python = process.env.A2SWE_GEN_AUDIO_PYTHON;
+  if (!python || !path.isAbsolute(python))
+    throw new Error('Set A2SWE_GEN_AUDIO_PYTHON to the absolute Gen-Audio ASR-HF Python executable');
+  const sourceSha256 = await sha256File(source);
+  const temporary = await mkdtemp(path.join(tmpdir(), 'a2swe-transcript-'));
+  try {
+    const wav = path.join(temporary, 'narration.wav');
+    runMedia(process.env.FFMPEG_PATH || 'ffmpeg', [
+      '-nostdin', '-v', 'error', '-i', source, '-map', '0:a:0',
+      '-t', '121', '-ac', '1', '-ar', '24000', '-c:a', 'pcm_s16le', wav
+    ]);
+    const bytes = (await stat(wav)).size;
+    if (bytes >= 121 * 24000 * 2)
+      throw new Error('Transcription input exceeds the 120-second review limit');
+    const args = ['-m', 'gen_audio.cli.transcribe_vibevoice', wav, '--model', model];
+    if (context) args.push('--context=' + context);
+    const result = spawnSync(python, args, {
+      encoding: 'utf8', windowsHide: true, timeout: 600_000, maxBuffer: 8 * 1024 * 1024,
+    });
+    if (result.error || result.status !== 0)
+      throw new Error('Gen-Audio transcription failed: ' + (result.error?.message || result.stderr.slice(-2500)));
+    const transcript = JSON.parse(result.stdout);
+    if (typeof transcript?.text !== 'string' || !Array.isArray(transcript.segments) ||
+        !Number.isFinite(transcript.audioSeconds) || transcript.audioSeconds <= 0 || transcript.audioSeconds > 120)
+      throw new Error('Invalid Gen-Audio transcription or input longer than 120 seconds');
+    if (await sha256File(source) !== sourceSha256)
+      throw new Error('Source media changed during transcription');
+    return { ...transcript, sourceSha256 };
+  } finally {
+    await rm(temporary, { recursive: true, force: true });
+  }
 }
 
 interface Take {
@@ -48,14 +118,21 @@ export async function scoreNarration(
     sessions.set(id, group);
   }
   for (const [key, group] of sessions) {
-    if (speech.provider === 'azure-speech') {
-      const { synthesizeAzureUtterance } = await import('./azure-narrative-speech.ts');
+    if (speech.provider === 'azure-speech' || speech.provider === 'vibevoice-realtime' || speech.provider === 'gen-audio') {
       for (const item of group) {
         const wav = path.join(directory, 'speech', item.utteranceId + '.wav');
         await mkdir(path.dirname(wav), { recursive: true });
-        const receipt = await synthesizeAzureUtterance(item.text, item.speakerId, speech, wav, {
-          projectRoot: project
-        });
+        let receipt;
+        if (speech.provider === 'azure-speech') {
+          const { synthesizeAzureUtterance } = await import('./azure-narrative-speech.ts');
+          receipt = await synthesizeAzureUtterance(item.text, item.speakerId, speech, wav, { projectRoot: project });
+        } else {
+          const role = speech.roleVoices?.find((entry) => entry.speakerId === item.speakerId);
+          const engine = speech.provider === 'vibevoice-realtime' ? 'vibevoice_realtime' : role?.genAudioEngine;
+          const preset = speech.provider === 'vibevoice-realtime' ? role?.vibevoiceVoiceId : role?.genAudioVoiceId;
+          if (!engine || !preset) throw new Error('Missing Gen-Audio engine or preset for ' + item.speakerId);
+          receipt = { ...(await synthesizeGenAudio(item.text, engine, preset, wav)), provider: speech.provider };
+        }
         const metadata = wav + '.receipt.json';
         await writeFile(metadata, JSON.stringify(receipt, null, 2));
         let processedWav=wav,durationSeconds=receipt.durationSeconds;
@@ -108,6 +185,7 @@ export async function scoreNarration(
   const ffmpeg = process.env.FFMPEG_PATH || 'ffmpeg';
   let cursor = 0;
   const gap = Math.max(1, Math.round(fps * 0.16));
+  const frameSample = (frame: number) => Math.round((frame * 48000) / fps);
   await mkdir(path.join(directory, 'audio'), { recursive: true });
   for (const [n, scene] of inputScenes.entries()) {
     const sceneStart = cursor;
@@ -143,10 +221,10 @@ export async function scoreNarration(
         takeStart +
         ':end=' +
         takeEnd +
-        ',asetpts=PTS-STARTPTS,adelay=' +
-        Math.round((1000 * lead) / fps) +
-        ':all=1,apad,atrim=end_sample=' +
-        Math.round((length * 48000) / fps);
+        ',asetpts=PTS-STARTPTS,aresample=48000,adelay=' +
+        (frameSample(cursor + lead) - frameSample(cursor)) +
+        'S:all=1,apad,atrim=end_sample=' +
+        (frameSample(cursor + length) - frameSample(cursor));
       runMedia(ffmpeg, [
         '-loglevel',
         'error',
