@@ -2,6 +2,23 @@
   "schemaVersion": 1,
   "projects": [
     {
+      "id": "a2swe",
+      "title": "A2SWE",
+      "description": "A seven-slide briefing on the A2SWE repository and its managed presentation pipeline, with source citations pinned to commit 02d9b8b5.",
+      "note": "The narrative, render settings and agent runbook are ready for review. No rendered release or completed quality checks are available.",
+      "evidence": [
+        "projects/a2swe/README.md",
+        "projects/a2swe/canonical/domain-pack.json",
+        "projects/a2swe/canonical/content-ir.json",
+        "projects/a2swe/canonical/render-spec.json",
+        "projects/a2swe/agent/runbook.json",
+        "projects/a2swe/qc/index.json"
+      ],
+      "blockers": [],
+      "revisions": [],
+      "state": "Not rendered"
+    },
+    {
       "id": "agent-365",
       "title": "Agent 365",
       "description": "An executive briefing on Microsoft Agent 365: agent identity, governance and the developer path for connecting existing agents, with a runnable project agent under agent/.",
@@ -11142,6 +11159,21 @@
   ],
   "templates": [
     {
+      "id": "projects/a2swe/agent/SWE_AGENT.md",
+      "title": "A2SWE companion",
+      "category": "Agents",
+      "description": "Project companion instructions and production state. Check the recorded evidence before reuse.",
+      "preview": "agent",
+      "source": "projects/a2swe/agent/SWE_AGENT.md",
+      "symbol": null,
+      "tags": [
+        "a2swe"
+      ],
+      "recipe": null,
+      "image": null,
+      "digest": "5c61de854e618e83beffdc6093d86f2870950fb6642b1193ca89289aca2a6fef"
+    },
+    {
       "id": "library/agents/a2swe-account-weekly.agent.md",
       "title": "a2swe-account-weekly",
       "category": "Agents",
@@ -12414,6 +12446,19 @@
       "digest": "73df8067a112bf87dd5e742d133ec32ccced81ad2d89f519d3e3dfa6283940eb"
     },
     {
+      "id": "library/plugins/darbot-agentflow/appPackage/skills/a2swe-workflow/SKILL.md",
+      "title": "A2swe Workflow",
+      "category": "Plugins",
+      "description": "Plugin integration recipe. Review host and permission requirements before applying.",
+      "preview": "agent",
+      "source": "library/plugins/darbot-agentflow/appPackage/skills/a2swe-workflow/SKILL.md",
+      "symbol": null,
+      "tags": [],
+      "recipe": null,
+      "image": null,
+      "digest": "b939333842576d045b6d4d40cb790b2dadccfb4dfc8fa225ccfd28ce5a8f510b"
+    },
+    {
       "id": "library/plugins/a2swe/agents/a2swe-audio-qa.agent.md",
       "title": "Agents",
       "category": "Plugins",
@@ -12451,6 +12496,71 @@
       "recipe": null,
       "image": null,
       "digest": "3cf2653e25f9403100f5934c5625601e980773fa84b36bb51e7bf5ed7b36fc28"
+    },
+    {
+      "id": "library/plugins/darbot-agentflow/PRIVACY.md",
+      "title": "Darbot Agentflow",
+      "category": "Plugins",
+      "description": "Plugin integration recipe. Review host and permission requirements before applying.",
+      "preview": "agent",
+      "source": "library/plugins/darbot-agentflow/PRIVACY.md",
+      "symbol": null,
+      "tags": [],
+      "recipe": null,
+      "image": null,
+      "digest": "5f5e8c1dd2945e0e88944b0f55a50d9886e24420109d946a2130cc8cc84e5d68"
+    },
+    {
+      "id": "library/plugins/darbot-agentflow/README.md",
+      "title": "Darbot Agentflow",
+      "category": "Plugins",
+      "description": "Plugin integration recipe. Review host and permission requirements before applying.",
+      "preview": "agent",
+      "source": "library/plugins/darbot-agentflow/README.md",
+      "symbol": null,
+      "tags": [],
+      "recipe": null,
+      "image": null,
+      "digest": "91fc5780d9b6cc38439227bcaf531f23811950391f7c160a6bbf22eda0aab7d0"
+    },
+    {
+      "id": "library/plugins/darbot-agentflow/TERMS.md",
+      "title": "Darbot Agentflow",
+      "category": "Plugins",
+      "description": "Plugin integration recipe. Review host and permission requirements before applying.",
+      "preview": "agent",
+      "source": "library/plugins/darbot-agentflow/TERMS.md",
+      "symbol": null,
+      "tags": [],
+      "recipe": null,
+      "image": null,
+      "digest": "4f49b40ae58b4765998908e990a5077f9036f9fb65b383759196308872ac8f76"
+    },
+    {
+      "id": "library/plugins/darbot-agentflow/appPackage/skills/gen-audio-workflow/SKILL.md",
+      "title": "Gen Audio Workflow",
+      "category": "Plugins",
+      "description": "Plugin integration recipe. Review host and permission requirements before applying.",
+      "preview": "agent",
+      "source": "library/plugins/darbot-agentflow/appPackage/skills/gen-audio-workflow/SKILL.md",
+      "symbol": null,
+      "tags": [],
+      "recipe": null,
+      "image": null,
+      "digest": "f88a5048b77a80934de4e4f6933e600f8560f46871c65a78bb7e08e0d63c5a82"
+    },
+    {
+      "id": "library/plugins/darbot-agentflow/appPackage/skills/insurance-progressive-workflow/SKILL.md",
+      "title": "Insurance Progressive Workflow",
+      "category": "Plugins",
+      "description": "Plugin integration recipe. Review host and permission requirements before applying.",
+      "preview": "agent",
+      "source": "library/plugins/darbot-agentflow/appPackage/skills/insurance-progressive-workflow/SKILL.md",
+      "symbol": null,
+      "tags": [],
+      "recipe": null,
+      "image": null,
+      "digest": "02b9428056f3a5848e5946bef6e742d335a139e43a0c76b28721cf24a771d8a9"
     },
     {
       "id": "library/plugins/templates/learn-tech-advisor/README.md",
@@ -12518,6 +12628,19 @@
       "digest": "5c9b4dde5484b1ed8ed4a3f632c4b22ed37cae3ad33adb2af1b4ca5e55080854"
     },
     {
+      "id": "library/plugins/darbot-agentflow/appPackage/skills/yumlog-workflow/SKILL.md",
+      "title": "Yumlog Workflow",
+      "category": "Plugins",
+      "description": "Plugin integration recipe. Review host and permission requirements before applying.",
+      "preview": "agent",
+      "source": "library/plugins/darbot-agentflow/appPackage/skills/yumlog-workflow/SKILL.md",
+      "symbol": null,
+      "tags": [],
+      "recipe": null,
+      "image": null,
+      "digest": "2f7757d7c225e11f69bf4c3196e56ef87ac2a43aa6cba743310314ab5dbc6cb0"
+    },
+    {
       "id": "packages/core/src/cli.ts",
       "title": "Core-managed project scaffold",
       "category": "Projects",
@@ -12541,7 +12664,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "452ceadb05ff554982c3d396549728c26577a32dcc00e7d165c87c76bd4a6236"
+      "digest": "4230ecbc1226ac1a9611df2bbe815497a5635d4dca2b85058d6f8369c9c11254"
     },
     {
       "id": "library/skills/a2swe/SKILL.md",
@@ -14759,6 +14882,21 @@
       },
       "image": null,
       "digest": "7b2750b40b52f18cccaf960275ca05ede14d00095c69fc68899df05e91185267"
+    },
+    {
+      "id": "projects/a2swe/canonical/content-ir.json",
+      "title": "A2SWE storyline",
+      "category": "Storylines",
+      "description": "Adapt the scene sequence and narrative structure. Re-research claims before reuse.",
+      "preview": "storyline",
+      "source": "projects/a2swe/canonical/content-ir.json",
+      "symbol": null,
+      "tags": [
+        "a2swe"
+      ],
+      "recipe": null,
+      "image": null,
+      "digest": "8df30cc160e6ee99dd963ce442a3b27c49872dda07ac382667c0c048dd3b4e15"
     },
     {
       "id": "projects/agent-365/canonical/content-ir.json",
