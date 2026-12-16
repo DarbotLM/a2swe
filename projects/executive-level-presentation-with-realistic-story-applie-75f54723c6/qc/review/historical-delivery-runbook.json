@@ -1,0 +1,271 @@
+{
+  "schemaVersion": "1.0.0",
+  "runbookId": "executive-level-presentation-with-realistic-story-applie-75f54723c6",
+  "projectId": "executive-level-presentation-with-realistic-story-applie-75f54723c6",
+  "updatedAt": "2026-12-08T21:47:41.861Z",
+  "domainDigest": "f0746a43a1bba369dc245912eeb5e07c851e3e09d84905b7391286186da729c3",
+  "contentDigest": "40fa080bf7b11882d5fc52df296c5f135d7940eb0703aae32e43d1235a0295bc",
+  "stage": "delivery",
+  "gates": [
+    {
+      "name": "domain",
+      "status": "passed",
+      "evidencePath": "release/domain-pack.json",
+      "evidenceDigest": "b579e7a14193a105cf4a7e5525a98aad97e149f121e39065109ea4137939e5fd"
+    },
+    {
+      "name": "content",
+      "status": "passed",
+      "evidencePath": "release/content-ir.json",
+      "evidenceDigest": "9801ec47ff35e45291e2e9400d6b946bbe2a3bd06ae4d998cc554ec70ba8395c"
+    },
+    {
+      "name": "audio",
+      "status": "passed",
+      "evidencePath": "release/outputs/remotion/qc/audio-qa.json",
+      "evidenceDigest": "247b5da31d74dbfd19195d72faab18a423b27bca7a9a590aec34f403fed262c6"
+    },
+    {
+      "name": "native-office",
+      "status": "passed",
+      "evidencePath": "qc/native-office/native-render.json",
+      "evidenceDigest": "fe5a17202193a93ebd1cda0e394abb786118447137c846f61c842307ac1a7570"
+    },
+    {
+      "name": "media-analysis",
+      "status": "passed",
+      "evidencePath": "qc/analysis/executive-level-presentation-with-realistic-story-applie-75f54723c6-2026-01/executive-level-presentation-with-realistic-story-applie-75f54723c6-2026-01/analysis.json",
+      "evidenceDigest": "4374d238bb8856680da2a949dc3967f49847217e3031eba3448eb09c33828c93"
+    },
+    {
+      "name": "audience-alignment",
+      "status": "passed",
+      "evidencePath": "qc/alignment/alignment.json",
+      "evidenceDigest": "4440747bd3d32fdd5a49af6b6dc458da57717c67fe5c54e809be92d1095fc415"
+    },
+    {
+      "name": "release",
+      "status": "passed",
+      "evidencePath": "release/parity-manifest.json",
+      "evidenceDigest": "4d52087f95aaa76190cec988d9cb431c4292fe2d9b58fe200b92271a9d8fd8f1"
+    }
+  ],
+  "stages": [
+    {
+      "name": "scaffold",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [],
+      "evidencePaths": [
+        "agent/SWE_AGENT.md"
+      ]
+    },
+    {
+      "name": "research",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "scaffold"
+      ],
+      "evidencePaths": [
+        "canonical/domain-pack.json",
+        "release/domain-pack.json"
+      ]
+    },
+    {
+      "name": "content",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "research"
+      ],
+      "evidencePaths": [
+        "canonical/content-ir.json",
+        "release/content-ir.json",
+        "release/render-spec.json"
+      ]
+    },
+    {
+      "name": "render",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "content"
+      ],
+      "evidencePaths": [
+        "release/outputs/index.html",
+        "release/outputs/deck.deck.json",
+        "release/outputs/deck.pptx",
+        "release/outputs/document.docx",
+        "release/outputs/document.pdf",
+        "release/outputs/raster.png",
+        "release/outputs/raster.jpg",
+        "release/outputs/remotion/dist/render.mp4"
+      ]
+    },
+    {
+      "name": "qc",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "render"
+      ],
+      "evidencePaths": [
+        "release/outputs/remotion/qc/audio-qa.json",
+        "release/outputs/remotion/qc/audio-spectrogram.svg",
+        "release/parity-manifest.json",
+        "qc/native-office/native-render.json",
+        "qc/analysis/executive-level-presentation-with-realistic-story-applie-75f54723c6-2026-01/executive-level-presentation-with-realistic-story-applie-75f54723c6-2026-01/analysis.json",
+        "qc/alignment/alignment.json"
+      ]
+    },
+    {
+      "name": "delivery",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "qc"
+      ],
+      "evidencePaths": [
+        "release/asset-inventory.json",
+        "release/release-plan.json"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "agent/SWE_AGENT.md",
+      "digest": "d91d599e5e335f8513930c84fbdaf9e156e336bbcd7f4da1b1fbbd0cb933738e",
+      "mediaType": "text/markdown",
+      "stage": "scaffold"
+    },
+    {
+      "path": "canonical/domain-pack.json",
+      "digest": "9d6a383d614671493051f457b48bf2030d8b89b5fe8c399e73c20f5c2bb4b346",
+      "mediaType": "application/json",
+      "stage": "research"
+    },
+    {
+      "path": "release/domain-pack.json",
+      "digest": "b579e7a14193a105cf4a7e5525a98aad97e149f121e39065109ea4137939e5fd",
+      "mediaType": "application/json",
+      "stage": "research"
+    },
+    {
+      "path": "canonical/content-ir.json",
+      "digest": "9801ec47ff35e45291e2e9400d6b946bbe2a3bd06ae4d998cc554ec70ba8395c",
+      "mediaType": "application/json",
+      "stage": "content"
+    },
+    {
+      "path": "release/content-ir.json",
+      "digest": "9801ec47ff35e45291e2e9400d6b946bbe2a3bd06ae4d998cc554ec70ba8395c",
+      "mediaType": "application/json",
+      "stage": "content"
+    },
+    {
+      "path": "release/render-spec.json",
+      "digest": "624aa3a8801296ba720c1f997c10592bd12a3e0e420eb4b2960116d6bc60988a",
+      "mediaType": "application/json",
+      "stage": "content"
+    },
+    {
+      "path": "release/outputs/index.html",
+      "digest": "0721cb18108bba6b0543ef176ccd79ccf0f48605e0a7302384e18a9613df76fd",
+      "mediaType": "text/html",
+      "stage": "render"
+    },
+    {
+      "path": "release/outputs/deck.deck.json",
+      "digest": "b876294a54ff56818e4205beab1384a1118acf7b7080b28028c260f59b1778d6",
+      "mediaType": "application/json",
+      "stage": "render"
+    },
+    {
+      "path": "release/outputs/deck.pptx",
+      "digest": "c76be3087b0bd7bc478df7c59ef6a25a70ec2c7024620ce56ba807d1b050eb7d",
+      "mediaType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "stage": "render"
+    },
+    {
+      "path": "release/outputs/document.docx",
+      "digest": "d7d929b3c3827bff9cf1ea48aca3ce528c79636f71d4ddf2d7c0996511e01988",
+      "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "stage": "render"
+    },
+    {
+      "path": "release/outputs/document.pdf",
+      "digest": "3a5a4b22ee8a95ca3446e800680922ea004536371c9fd35d3a9edd0074ffbfab",
+      "mediaType": "application/pdf",
+      "stage": "render"
+    },
+    {
+      "path": "release/outputs/raster.png",
+      "digest": "9a06692c76577074d7509a12fdda770d7f04370fbe87c5cf29840cdc3316ea64",
+      "mediaType": "image/png",
+      "stage": "render"
+    },
+    {
+      "path": "release/outputs/raster.jpg",
+      "digest": "a79f432bd1120d4c16a9686237dad7126dc2baaf5f4e2d75437ed790a170fc8d",
+      "mediaType": "image/jpeg",
+      "stage": "render"
+    },
+    {
+      "path": "release/outputs/remotion/dist/render.mp4",
+      "digest": "8ef1cdfd2a76b86dfc0ec5d02b68901413d6ba7d2b2774970aa35e1023d06c99",
+      "mediaType": "video/mp4",
+      "stage": "render"
+    },
+    {
+      "path": "release/outputs/remotion/qc/audio-qa.json",
+      "digest": "247b5da31d74dbfd19195d72faab18a423b27bca7a9a590aec34f403fed262c6",
+      "mediaType": "application/json",
+      "stage": "qc"
+    },
+    {
+      "path": "release/outputs/remotion/qc/audio-spectrogram.svg",
+      "digest": "e33ce4623786aec5f8c49a4b5c75c86cf586b313fb0b2ae36e34bf05a14d0ea8",
+      "mediaType": "image/svg+xml",
+      "stage": "qc"
+    },
+    {
+      "path": "release/parity-manifest.json",
+      "digest": "4d52087f95aaa76190cec988d9cb431c4292fe2d9b58fe200b92271a9d8fd8f1",
+      "mediaType": "application/json",
+      "stage": "qc"
+    },
+    {
+      "path": "qc/native-office/native-render.json",
+      "digest": "fe5a17202193a93ebd1cda0e394abb786118447137c846f61c842307ac1a7570",
+      "mediaType": "application/json",
+      "stage": "qc"
+    },
+    {
+      "path": "qc/analysis/executive-level-presentation-with-realistic-story-applie-75f54723c6-2026-01/executive-level-presentation-with-realistic-story-applie-75f54723c6-2026-01/analysis.json",
+      "digest": "4374d238bb8856680da2a949dc3967f49847217e3031eba3448eb09c33828c93",
+      "mediaType": "application/json",
+      "stage": "qc"
+    },
+    {
+      "path": "qc/alignment/alignment.json",
+      "digest": "4440747bd3d32fdd5a49af6b6dc458da57717c67fe5c54e809be92d1095fc415",
+      "mediaType": "application/json",
+      "stage": "qc"
+    },
+    {
+      "path": "release/asset-inventory.json",
+      "digest": "69b20e058e7e577da730c27c6bf84339184e40a0d14399e707467c6f64f94e80",
+      "mediaType": "application/json",
+      "stage": "delivery"
+    },
+    {
+      "path": "release/release-plan.json",
+      "digest": "b6d0c43af91185e974cdd9d147469ee39d83605ffc6f16fc5a1c5daf74a98986",
+      "mediaType": "application/json",
+      "stage": "delivery"
+    }
+  ],
+  "blockers": [],
+  "nextAction": "Use the verified release and revision renders for the executive decision; publication and distribution remain outside a2swe."
+}

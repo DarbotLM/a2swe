@@ -1,0 +1,35 @@
+{
+  "round": 2,
+  "lens": "source-grounding",
+  "formatsReviewed": ["html", "adaptiveDeck", "pptx", "docx", "pdf", "png", "jpeg", "remotion"],
+  "findings": [
+    {
+      "id": "numbers-and-dates",
+      "severity": "low",
+      "status": "resolved",
+      "message": "Text extracted from html, adaptiveDeck, pptx, docx and pdf contains only the bulletin adoption date 2023-12-04, the as-of date 2026-12-08 and slide or section ordinals. No unsupported figures, savings, cycle times or percentages appear in any format.",
+      "formats": ["html", "adaptiveDeck", "pptx", "docx", "pdf"]
+    },
+    {
+      "id": "citation-parity",
+      "severity": "low",
+      "status": "resolved",
+      "message": "The NAIC bulletin URL appears as a citation in html, adaptiveDeck, pptx, pdf and as a hyperlink in docx. All four claims c1-c4 match canonical/content-ir.json. Raster formats were inspected as frames only; remotion manifests were present and release-verify passes.",
+      "formats": ["html", "adaptiveDeck", "pptx", "docx", "pdf", "png", "jpeg", "remotion"]
+    },
+    {
+      "id": "proportionality-paraphrase",
+      "severity": "low",
+      "status": "open",
+      "message": "Narration says controls are proportionate to consumer harm. The cited span says controls focus on mitigating Adverse Consumer Outcomes; the proportionality-to-Degree-of-Potential-Harm wording is in the same bulletin section 1.4 but outside the quoted span. Left as an accepted paraphrase.",
+      "formats": ["html", "pptx", "docx", "pdf"]
+    },
+    {
+      "id": "fictional-story-and-proposal",
+      "severity": "low",
+      "status": "open",
+      "message": "The Rae and Quinn story, the pilot owner, one claims line and budget are unsourced by design. They are labeled illustrative or proposal, and the alignment report lists them as weakly grounded warnings, not blockers. The package states that cycle-time and cost evidence is absent.",
+      "formats": ["html", "pptx", "docx", "pdf"]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.0.0",
+  "variants": {
+    "character": [
+      {
+        "id": "c-program",
+        "title": "Written program first",
+        "kind": "setup",
+        "sectionId": "regulator-expects-program",
+        "speakerId": "quinn",
+        "text": "Rae, before the AI drafts anything on a claim, the regulator expects a written program for responsible AI use. The NAIC model bulletin says so.",
+        "claimIds": ["c1"],
+        "disclosure": "Fictional characters Rae and Quinn illustrate a proposed workflow; the NAIC statement is sourced.",
+        "emotionHint": "dry"
+      },
+      {
+        "id": "c-law",
+        "title": "The law ignores the method",
+        "kind": "friction",
+        "sectionId": "claims-law-applies",
+        "speakerId": "rae",
+        "text": "So if software drafts the settlement and it is wrong, that is still our decision?",
+        "claimIds": ["c2"],
+        "disclosure": "Fictional dialogue; the legal point comes from the NAIC bulletin.",
+        "emotionHint": "curious"
+      },
+      {
+        "id": "c-law-answer",
+        "title": "Same test for every decision",
+        "kind": "evidence",
+        "sectionId": "claims-law-applies",
+        "speakerId": "quinn",
+        "text": "Yes. Claims actions must not breach unfair claims practice law whatever the method, and decisions must not be inaccurate, arbitrary, capricious or unfairly discriminatory.",
+        "claimIds": ["c2"],
+        "disclosure": "Fictional character voicing the sourced NAIC statement.",
+        "emotionHint": "neutral"
+      },
+      {
+        "id": "c-owner",
+        "title": "Someone must answer for it",
+        "kind": "intervention",
+        "sectionId": "accountable-executive",
+        "speakerId": "quinn",
+        "text": "Governance, risk controls and internal audit are central, and senior management answers to the board. So I want the reasoning trail before you sign.",
+        "claimIds": ["c3"],
+        "disclosure": "Illustrative scenario, not a customer result; the governance expectation is from the NAIC bulletin.",
+        "emotionHint": "dry"
+      },
+      {
+        "id": "c-pilot",
+        "title": "A bounded pilot",
+        "kind": "outcome",
+        "sectionId": "bounded-pilot",
+        "speakerId": "narrator",
+        "text": "The proposal: one claims line, one named owner, third-party checks, controls proportionate to consumer harm, and a stop-or-expand review. Cycle-time gains are not evidenced here, so the pilot must measure them.",
+        "claimIds": ["c4"],
+        "disclosure": "The pilot design is a proposal; the third-party and proportionality expectations are sourced from the NAIC bulletin.",
+        "emotionHint": "neutral"
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "h-sponsor",
+        "title": "What the sponsor must own",
+        "kind": "setup",
+        "sectionId": "regulator-expects-program",
+        "speakerId": "narrator",
+        "text": "Executive view: the NAIC model bulletin expects a written program for AI systems that make or support regulated insurance decisions. That is the first thing a sponsor should ask to see.",
+        "claimIds": ["c1"],
+        "disclosure": "Narration of a sourced claim; no fictional claim is made.",
+        "emotionHint": "neutral"
+      },
+      {
+        "id": "h-law",
+        "title": "Exposure stays with the insurer",
+        "kind": "evidence",
+        "sectionId": "claims-law-applies",
+        "speakerId": "rae",
+        "text": "From the claims desk: the test is the same however the decision is reached. Not inaccurate, arbitrary, capricious or unfairly discriminatory.",
+        "claimIds": ["c2"],
+        "disclosure": "Fictional claims director Rae restates a sourced NAIC standard.",
+        "emotionHint": "warm"
+      },
+      {
+        "id": "h-audit",
+        "title": "Compliance wants the trail",
+        "kind": "friction",
+        "sectionId": "accountable-executive",
+        "speakerId": "quinn",
+        "text": "From compliance: governance and internal audit are central, and senior management answers to the board. No reasoning trail, no sign-off.",
+        "claimIds": ["c3"],
+        "disclosure": "Illustrative scenario, not a customer result; governance expectation is sourced.",
+        "emotionHint": "dry"
+      },
+      {
+        "id": "h-decision",
+        "title": "The decision for the executive",
+        "kind": "outcome",
+        "sectionId": "bounded-pilot",
+        "speakerId": "narrator",
+        "text": "Decide one owner, one claims line and a budget you set, with third-party checks and a stop-or-expand review. Performance gains are not evidenced here, so the pilot must measure them.",
+        "claimIds": ["c4"],
+        "disclosure": "Proposal; owner, budget and dates are not sourced. Third-party and proportionality expectations come from the NAIC bulletin.",
+        "emotionHint": "neutral"
+      }
+    ]
+  }
+}

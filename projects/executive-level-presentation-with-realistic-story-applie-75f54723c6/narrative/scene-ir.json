@@ -1,0 +1,450 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentDigest": "40fa080bf7b11882d5fc52df296c5f135d7940eb0703aae32e43d1235a0295bc",
+  "scenes": [
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "sceneId": "classic-source-01-narration",
+      "beatId": "source-01-narration",
+      "startFrame": 0,
+      "durationFrames": 92,
+      "shotType": "evidence",
+      "characterStates": [],
+      "props": [],
+      "backgroundRef": "classic-evidence-card",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-accountability",
+        "ev-claims-law",
+        "ev-governance",
+        "ev-proportionate",
+        "ev-standards",
+        "ev-third-party",
+        "ev-written-program"
+      ],
+      "overlayRefs": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "transition": "fade",
+      "label": "evidence",
+      "disclosure": null
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "sceneId": "classic-source-02-regulator-expects-program",
+      "beatId": "source-02-regulator-expects-program",
+      "startFrame": 92,
+      "durationFrames": 148,
+      "shotType": "evidence",
+      "characterStates": [],
+      "props": [],
+      "backgroundRef": "classic-evidence-card",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-written-program"
+      ],
+      "overlayRefs": [
+        "c1"
+      ],
+      "transition": "cut",
+      "label": "1. The regulator expects a written AI program",
+      "disclosure": null
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "sceneId": "classic-source-03-claims-law-applies",
+      "beatId": "source-03-claims-law-applies",
+      "startFrame": 240,
+      "durationFrames": 140,
+      "shotType": "evidence",
+      "characterStates": [],
+      "props": [],
+      "backgroundRef": "classic-evidence-card",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-claims-law",
+        "ev-standards"
+      ],
+      "overlayRefs": [
+        "c2"
+      ],
+      "transition": "cut",
+      "label": "2. Claims law applies, whatever the tool",
+      "disclosure": null
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "sceneId": "classic-source-04-accountable-executive",
+      "beatId": "source-04-accountable-executive",
+      "startFrame": 380,
+      "durationFrames": 292,
+      "shotType": "evidence",
+      "characterStates": [],
+      "props": [],
+      "backgroundRef": "classic-evidence-card",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-accountability",
+        "ev-governance"
+      ],
+      "overlayRefs": [
+        "c3"
+      ],
+      "transition": "cut",
+      "label": "3. One accountable executive, with audit behind them",
+      "disclosure": null
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "sceneId": "classic-source-05-bounded-pilot",
+      "beatId": "source-05-bounded-pilot",
+      "startFrame": 672,
+      "durationFrames": 228,
+      "shotType": "evidence",
+      "characterStates": [],
+      "props": [],
+      "backgroundRef": "classic-evidence-card",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-proportionate",
+        "ev-third-party"
+      ],
+      "overlayRefs": [
+        "c4"
+      ],
+      "transition": "cut",
+      "label": "4. Decide the pilot boundary",
+      "disclosure": null
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "sceneId": "character-turn-c-program",
+      "beatId": "turn-c-program",
+      "startFrame": 0,
+      "durationFrames": 189,
+      "shotType": "character",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "listen",
+          "expression": "neutral",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "present",
+          "expression": "neutral",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "original-office",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-written-program"
+      ],
+      "overlayRefs": [
+        "c1"
+      ],
+      "transition": "fade",
+      "label": "Written program first",
+      "disclosure": "Fictional characters Rae and Quinn illustrate a proposed workflow; the NAIC statement is sourced."
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "sceneId": "character-turn-c-law",
+      "beatId": "turn-c-law",
+      "startFrame": 189,
+      "durationFrames": 113,
+      "shotType": "character",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "think",
+          "expression": "neutral",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "think",
+          "expression": "neutral",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "original-office",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-claims-law",
+        "ev-standards"
+      ],
+      "overlayRefs": [
+        "c2"
+      ],
+      "transition": "cut",
+      "label": "The law ignores the method",
+      "disclosure": "Fictional dialogue; the legal point comes from the NAIC bulletin."
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "sceneId": "character-turn-c-law-answer",
+      "beatId": "turn-c-law-answer",
+      "startFrame": 302,
+      "durationFrames": 181,
+      "shotType": "character",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "listen",
+          "expression": "neutral",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "present",
+          "expression": "neutral",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "original-office",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-claims-law",
+        "ev-standards"
+      ],
+      "overlayRefs": [
+        "c2"
+      ],
+      "transition": "cut",
+      "label": "Same test for every decision",
+      "disclosure": "Fictional character voicing the sourced NAIC statement."
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "sceneId": "character-turn-c-owner",
+      "beatId": "turn-c-owner",
+      "startFrame": 483,
+      "durationFrames": 181,
+      "shotType": "character",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "listen",
+          "expression": "neutral",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "present",
+          "expression": "neutral",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "original-office",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-accountability",
+        "ev-governance"
+      ],
+      "overlayRefs": [
+        "c3"
+      ],
+      "transition": "cut",
+      "label": "Someone must answer for it",
+      "disclosure": "Illustrative scenario, not a customer result; the governance expectation is from the NAIC bulletin."
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "sceneId": "character-turn-c-pilot",
+      "beatId": "turn-c-pilot",
+      "startFrame": 664,
+      "durationFrames": 236,
+      "shotType": "character",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "listen",
+          "expression": "neutral",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "present",
+          "expression": "neutral",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "original-office",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-proportionate",
+        "ev-third-party"
+      ],
+      "overlayRefs": [
+        "c4"
+      ],
+      "transition": "cut",
+      "label": "A bounded pilot",
+      "disclosure": "The pilot design is a proposal; the third-party and proportionality expectations are sourced from the NAIC bulletin."
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "hybrid",
+      "sceneId": "hybrid-turn-h-sponsor",
+      "beatId": "turn-h-sponsor",
+      "startFrame": 0,
+      "durationFrames": 273,
+      "shotType": "hybrid",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "listen",
+          "expression": "neutral",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "present",
+          "expression": "neutral",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "original-office",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-written-program"
+      ],
+      "overlayRefs": [
+        "c1"
+      ],
+      "transition": "fade",
+      "label": "What the sponsor must own",
+      "disclosure": "Narration of a sourced claim; no fictional claim is made."
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "hybrid",
+      "sceneId": "hybrid-turn-h-law",
+      "beatId": "turn-h-law",
+      "startFrame": 273,
+      "durationFrames": 185,
+      "shotType": "evidence",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "listen",
+          "expression": "neutral",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "present",
+          "expression": "neutral",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "classic-evidence-card",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-claims-law",
+        "ev-standards"
+      ],
+      "overlayRefs": [
+        "c2"
+      ],
+      "transition": "cut",
+      "label": "Exposure stays with the insurer",
+      "disclosure": "Fictional claims director Rae restates a sourced NAIC standard."
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "hybrid",
+      "sceneId": "hybrid-turn-h-audit",
+      "beatId": "turn-h-audit",
+      "startFrame": 458,
+      "durationFrames": 176,
+      "shotType": "hybrid",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "think",
+          "expression": "neutral",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "think",
+          "expression": "neutral",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "original-office",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-accountability",
+        "ev-governance"
+      ],
+      "overlayRefs": [
+        "c3"
+      ],
+      "transition": "cut",
+      "label": "Compliance wants the trail",
+      "disclosure": "Illustrative scenario, not a customer result; governance expectation is sourced."
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "hybrid",
+      "sceneId": "hybrid-turn-h-decision",
+      "beatId": "turn-h-decision",
+      "startFrame": 634,
+      "durationFrames": 266,
+      "shotType": "hybrid",
+      "characterStates": [
+        {
+          "characterId": "rae",
+          "pose": "listen",
+          "expression": "neutral",
+          "wardrobeLabel": "Team"
+        },
+        {
+          "characterId": "quinn",
+          "pose": "present",
+          "expression": "neutral",
+          "wardrobeLabel": "Guide"
+        }
+      ],
+      "props": [],
+      "backgroundRef": "original-office",
+      "demoClipRef": null,
+      "evidenceRefs": [
+        "ev-proportionate",
+        "ev-third-party"
+      ],
+      "overlayRefs": [
+        "c4"
+      ],
+      "transition": "cut",
+      "label": "The decision for the executive",
+      "disclosure": "Proposal; owner, budget and dates are not sourced. Third-party and proportionality expectations come from the NAIC bulletin."
+    }
+  ]
+}
