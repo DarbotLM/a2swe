@@ -58,3 +58,22 @@ $env:KOKORO_ONNX_MODEL = 'C:\models\kokoro.onnx'
 $env:KOKORO_ONNX_VOICES = 'C:\models\voices.bin'
 npm run a2swe -- audio-render --root projects\datadog-cowork-plugin --voice am_michael --engine both
 ```
+
+## Gen-Audio narration
+
+- `A2SWE_GEN_AUDIO_PYTHON` points to the absolute Gen-Audio Python executable
+  for narrative jobs using `gen-audio` or `vibevoice-realtime`. The
+  `audio-transcript` review command uses the same Gen-Audio environment
+  and receives the local VibeVoice ASR-HF model directory through `--model`.
+- `A2SWE_VIBEVOICE_PYTHON` and `A2SWE_VIBEVOICE_SOURCE` are absolute paths for a separate
+  Gen-Audio environment and provider source for long-form VibeVoice. Set the
+  matching `GEN_AUDIO_VIBEVOICE_MODEL` and voice library for that runtime.
+- `GEN_AUDIO_DLM_SPEECH_URL` points to the loopback DLM Speech worker for
+  VibeVoice Realtime. The optional `GEN_AUDIO_VIBEVOICE_WORKER_URL` for
+  long-form VibeVoice must also use a loopback address.
+- `GEN_AUDIO_DLM_SPEECH_TOKEN` supplies optional bearer authentication to
+  that worker. It stays in the environment.
+- `GEN_AUDIO_NEMO_SPEECH` selects the local NeMo Speech executable for Magpie
+  when it is outside PATH.
+- `GEN_AUDIO_KOKORO_MODEL` and `GEN_AUDIO_KOKORO_VOICES` select the ONNX model
+  and voice bank for Gen-Audio narrative takes. Use the verified STFT export.
