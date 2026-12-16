@@ -921,6 +921,22 @@ function Install-LockedRenderer {
         Invoke-Logged $git @('clone', '--no-checkout', '--depth=1', 'https://github.com/DarbotLM/kokoro-onnx.git', $exportRoot) -FailCode 2 | Out-Null
         Invoke-Logged $git @('-C', $exportRoot, 'fetch', '--depth=1', 'origin', $revision) -FailCode 2 | Out-Null
         Invoke-Logged $git @('-C', $exportRoot, 'checkout', '--detach', $revision) -FailCode 2 | Out-Null
+        foreach ($forkName in 'kokoro', 'misaki') {
+            $forkSource = (Read-Json $speechSourceLock).$forkName.source
+            if ($forkSource -notmatch "^https://github\.com/DarbotLM/$forkName/commit/([a-f0-9]{40})$") {
+                Fail "Invalid $forkName source revision." 2
+            }
+            $forkRevision = $Matches[1]
+            $forkRoot = Join-Path $script:CacheRoot $forkName
+            Invoke-Logged $git @('clone', '--no-checkout', '--depth=1', "https://github.com/DarbotLM/$forkName.git", $forkRoot) -FailCode 2 | Out-Null
+            Invoke-Logged $git @('-C', $forkRoot, 'fetch', '--depth=1', 'origin', $forkRevision) -FailCode 2 | Out-Null
+            Invoke-Logged $git @('-C', $forkRoot, 'checkout', '--detach', $forkRevision) -FailCode 2 | Out-Null
+        }
+        # The pinned exporter declares this relative uv --find-links directory even when no local wheels are staged.
+        $exportWheelRoot = Join-Path (Split-Path -Parent $exportRoot) 'dist\wheels-cp315'
+        New-Item -ItemType Directory -Force -Path $exportWheelRoot | Out-Null
+        Get-ChildItem -LiteralPath (Join-Path $prefix 'verified-wheels') -Filter '*.whl' -File |
+            Copy-Item -Destination $exportWheelRoot -Force
         $checkpoints = Join-Path $exportRoot 'checkpoints'
         New-Item -ItemType Directory -Force -Path $checkpoints | Out-Null
         foreach ($asset in @(
@@ -944,6 +960,15 @@ function Install-LockedRenderer {
             Copy-Item -LiteralPath $destination -Destination (Join-Path $checkpoints $asset.Name) -Force
         }
         Invoke-Logged $uv @('python', 'install', '3.15') -FailCode 2 | Out-Null
+        $exportProgram = Join-Path $exportRoot 'scripts\export.py'
+        $exportText = Get-Content -LiteralPath $exportProgram -Raw
+        $exportNeedle = '        do_constant_folding=True,'
+        if ([regex]::Matches($exportText, [regex]::Escape($exportNeedle)).Count -ne 1) {
+            Fail 'Unable to locate the unique PyTorch ONNX export compatibility site.' 2
+        }
+        $exportText = $exportText.Replace($exportNeedle, "$exportNeedle`n        dynamo=False,")
+        Set-Content -LiteralPath $exportProgram -Value $exportText -Encoding utf8NoBOM
+        Write-Log 'INFO' 'Pinned export compatibility: use the legacy PyTorch ONNX exporter with torch 2.15.'
         Write-Log 'INFO' 'Exporting the checksum-pinned normalized Kokoro ONNX model.'
         Invoke-Logged $uv @('run', '--python', '3.15', 'scripts/export.py',
             '-c', 'checkpoints\config.json',
