@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "copilot-plugins-2026",
+  "precision": 4,
+  "precisionPreset": "standard",
+  "minReviewRounds": 3,
+  "quality": "full",
+  "timeout": "1h",
+  "bonus": {
+    "review": 10,
+    "quality": 6,
+    "grade": 0,
+    "total": 16,
+    "pendingQuality": 6
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "lens": "draft",
+      "lensTitle": "Draft (discarded)",
+      "startedAt": "2026-11-19T23:49:14.792Z",
+      "endedAt": "2026-11-20T00:12:20.203Z",
+      "draft": true,
+      "gatesPassed": true,
+      "gateMessage": "release-verify passed",
+      "reviewRecord": null,
+      "reviewValid": false,
+      "formatsReviewed": [],
+      "findings": [],
+      "resolved": 0,
+      "openHighMedium": 0,
+      "passed": false,
+      "bonus": {
+        "review": 0,
+        "quality": 0,
+        "grade": 0
+      }
+    },
+    {
+      "round": 2,
+      "lens": "source-grounding",
+      "lensTitle": "Source accuracy and grounding",
+      "startedAt": "2026-11-20T00:12:20.203Z",
+      "endedAt": "2026-11-20T00:14:00.259Z",
+      "draft": false,
+      "gatesPassed": true,
+      "gateMessage": "release-verify passed",
+      "reviewRecord": "projects/copilot-plugins-2026/qc/review/round-2.json",
+      "reviewValid": true,
+      "formatsReviewed": [
+        "remotion"
+      ],
+      "findings": [
+        {
+          "id": "r2-claim-wording-match",
+          "severity": "low",
+          "status": "resolved",
+          "message": "All 8 ContentIR claims (c1-c8) in release/content-ir.json are byte-identical to their bound DomainPack claim wording in release/domain-pack.json (verified by direct text comparison of every claimId; also enforced by canonical-bind at bind time). No paraphrase drift.",
+          "formats": [
+            "remotion"
+          ]
+        },
+        {
+          "id": "r2-citation-metadata-match",
+          "severity": "low",
+          "status": "resolved",
+          "message": "All 18 citations in content-ir.json (ev-01..ev-18) match their domain-pack source's sourceTitle and canonicalUrl exactly across all 4 sources (src-ignite, src-registry, src-cloudblog, src-petri). No orphaned or mismatched evidenceIds.",
+          "formats": [
+            "remotion"
+          ]
+        },
+        {
+          "id": "r2-numbers-and-dates-traced",
+          "severity": "low",
+          "status": "resolved",
+          "message": "Every number and date spoken/shown in the video traces to a cited quote: 'more than 100 plugins' and Plugin Catalog 'Nov 17' launch (ev-03, ev-10), Sep 30/Oct 13/Nov 12-16 2026 publication dates (source metadata), and the two-stage 'late October 2026' / 'late November 2026' rollout timeline (ev-12, verbatim). Scene speakerNotes consistently label each as announced vs independently observed, matching the brief's requirement.",
+          "formats": [
+            "remotion"
+          ]
+        },
+        {
+          "id": "r2-source-internal-date-nuance",
+          "severity": "low",
+          "status": "open",
+          "message": "src-ignite itself has an internal date tension: byline Nov 12, 2026 / updated Nov 16, 2026, yet its own text says the Plugin Catalog 'will launch on Nov 17th at Ignite.' The video quotes this verbatim and labels it 'announced, not independently observed' rather than silently resolving it, since the apparent one-day gap originates in the source, not in this project's authoring. No repair is available within evidence-bound rules (the project cannot alter the source's own dates); left open for visi",
+          "formats": [
+            "remotion"
+          ]
+        }
+      ],
+      "resolved": 3,
+      "openHighMedium": 0,
+      "passed": true,
+      "bonus": {
+        "review": 0,
+        "quality": 3,
+        "grade": 0
+      },
+      "grades": {
+        "audio": {
+          "score": 100,
+          "grade": "A"
+        },
+        "tone": {
+          "score": 72,
+          "grade": "C"
+        },
+        "path": "projects/copilot-plugins-2026/qc/review/grades-round-2.json"
+      }
+    },
+    {
+      "round": 3,
+      "lens": "audience-narrative",
+      "lensTitle": "Audience and executive narrative",
+      "startedAt": "2026-11-20T00:14:00.259Z",
+      "endedAt": "2026-11-20T00:31:08.856Z",
+      "draft": false,
+      "gatesPassed": true,
+      "gateMessage": "release-verify passed",
+      "reviewRecord": "projects/copilot-plugins-2026/qc/review/round-3.json",
+      "reviewValid": true,
+      "formatsReviewed": [
+        "remotion"
+      ],
+      "findings": [
+        {
+          "id": "r3-redundant-opening-repaired",
+          "severity": "medium",
+          "status": "resolved",
+          "message": "The narration opened with a near-duplicate thesis sentence ('Microsoft is consolidating Copilot extensibility under one governed plugin registry...' stated twice back-to-back before the decision line). Repaired at the source in canonical/content-ir.json voice.narration: merged into one bottom-line statement followed directly by a 'why now' clause (registry's September 2026 rollout and Ignite November 2026 reinforcement, both already cited elsewhere in this package) leading into the decision sent",
+          "formats": [
+            "remotion"
+          ]
+        },
+        {
+          "id": "r3-sequencing-decision-first",
+          "severity": "low",
+          "status": "resolved",
+          "message": "Scene order (bottom-line/decision -> what users gain -> what IT governs -> how builders package -> labeled hypothetical workflow -> unresolved boundaries/next actions) leads with the decision and business impact before any capability detail, consistent with the decision-first brief. The users/IT/builders sequence maps directly to the three named audience segments rather than a generic feature list, so it does not read as a feature-by-feature walkthrough.",
+          "formats": [
+            "remotion"
+          ]
+        },
+        {
+          "id": "r3-risks-and-next-actions-present",
+          "severity": "low",
+          "status": "resolved",
+          "message": "The closing scene states concrete next actions (inventory what runs under Agents and Tools, confirm rollout coverage per surface, route new plugins through the registry) and names unresolved host-boundary risk (GitHub Copilot plugins, M365 declarative-agent actions, Dataverse plug-ins remain distinct), matching the 'risks and next actions that change the decision' requirement.",
+          "formats": [
+            "remotion"
+          ]
+        },
+        {
+          "id": "r3-source-internal-date-nuance",
+          "severity": "low",
+          "status": "open",
+          "message": "Carried over from round 2: src-ignite's own text states the Plugin Catalog 'will launch on Nov 17th at Ignite' despite a Nov 12/Nov 16 byline/update date. Quoted verbatim and labeled 'announced, not independently observed.' No repair possible within evidence-bound rules since the nuance originates in the source; left open for visibility only.",
+          "formats": [
+            "remotion"
+          ]
+        }
+      ],
+      "resolved": 3,
+      "openHighMedium": 0,
+      "passed": true,
+      "bonus": {
+        "review": 10,
+        "quality": 3,
+        "grade": 0
+      },
+      "toneFit": {
+        "score": 86,
+        "rubric": "Narration uses measured, analytical phrasing throughout ('consolidating', 'governs', 'Independent reporting observes', 'This format is also not...not...not...') with no hype adjectives (no 'seamless', 'unlock', 'game-changing', 'revolutionary') and no invented superlatives or metrics. It states a clear decision up front and closes with concrete next actions, reading as confident and clear rather than salesy. Score held below 90 only because the repaired opening still carries two consecutive sentences built around the same registry-consolidation idea (bottom-line statement plus timing/decision sentence), which is accurate and non-redundant after the fix but keeps the first beat slightly denser than the rest of the explainer."
+      },
+      "grades": {
+        "audio": {
+          "score": 100,
+          "grade": "A"
+        },
+        "tone": {
+          "score": 76,
+          "grade": "C"
+        },
+        "path": "projects/copilot-plugins-2026/qc/review/grades-round-3.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1978 @@
+{
+  "schemaVersion": "1.0.0",
+  "rubric": {
+    "version": "a2swe-domain-bakeoff-1",
+    "categories": {
+      "context": 20,
+      "story": 20,
+      "agent": 20,
+      "output": 20,
+      "media": 20
+    },
+    "minimumTranscriptWords": 60,
+    "minimumUniqueWords": 24,
+    "maximumTranscriptTrigramJaccard": 0.65,
+    "maximumPerspectiveWordJaccard": 0.75,
+    "maximumStoryTrigramJaccard": 0.85,
+    "minimumPaceRelativeDifference": 0.08,
+    "energyAlternatives": {
+      "speechRmsDb": 0.75,
+      "loudnessRangeLu": 0.5,
+      "speechRatio": 0.04,
+      "centroidHz": 120
+    },
+    "policy": "The first original by archived revision sequence is always rejected and retained. Every selected pair, including the original, must differ in all four dimensions. Intent labels do not substitute for measured differences. Missing evidence fails closed. Scores are evidence checks, not human editorial approval."
+  },
+  "project": "gen-audio",
+  "manifest": {
+    "file": "qc/bakeoff-treatments.json",
+    "sha256": "9e0b09a464e46e36ca939f5540a60da8005b23a34514985ee3546558b7a48122"
+  },
+  "producer": {
+    "module": "packages/core/src/bakeoff.ts",
+    "sha256": "6a625541a3c89c3c184add20b121fd54cd6723f861f7ff5f1f320d0248a59bd9"
+  },
+  "evidenceDigest": "5126dd9ee1cdc9001cdc24bd183aa2d3ca5dbbce53c8f650a90804bf6483e2a0",
+  "originalRevision": "gen-audio-2026-01",
+  "generatedAt": "2026-11-20T13:42:43.244Z",
+  "pairs": [
+    {
+      "a": "gen-audio-2026-01",
+      "b": "gen-audio-2026-03",
+      "pass": true,
+      "dimensions": {
+        "transcript": true,
+        "perspective": true,
+        "energy": true,
+        "visuals": true
+      },
+      "transcriptSimilarity": 0.013,
+      "perspectiveSimilarity": 0.122,
+      "storySimilarity": 0.0232,
+      "paceRelativeDifference": 0.3075,
+      "energyDifferences": {
+        "speechRmsDb": 0.21999999999999886,
+        "loudnessRangeLu": 1.2999999999999998,
+        "speechRatio": 0.009099999999999997,
+        "centroidHz": 208.10000000000002
+      },
+      "sharedVisualSources": [],
+      "sharedVisualFiles": [],
+      "reasons": []
+    },
+    {
+      "a": "gen-audio-2026-01",
+      "b": "gen-audio-2026-04",
+      "pass": true,
+      "dimensions": {
+        "transcript": true,
+        "perspective": true,
+        "energy": true,
+        "visuals": true
+      },
+      "transcriptSimilarity": 0.0067,
+      "perspectiveSimilarity": 0.0426,
+      "storySimilarity": 0.0169,
+      "paceRelativeDifference": 0.2777,
+      "energyDifferences": {
+        "speechRmsDb": 0.0799999999999983,
+        "loudnessRangeLu": 3.9000000000000004,
+        "speechRatio": 0.012700000000000045,
+        "centroidHz": 50.19999999999999
+      },
+      "sharedVisualSources": [],
+      "sharedVisualFiles": [],
+      "reasons": []
+    },
+    {
+      "a": "gen-audio-2026-03",
+      "b": "gen-audio-2026-04",
+      "pass": true,
+      "dimensions": {
+        "transcript": true,
+        "perspective": true,
+        "energy": true,
+        "visuals": true
+      },
+      "transcriptSimilarity": 0,
+      "perspectiveSimilarity": 0.0408,
+      "storySimilarity": 0.0117,
+      "paceRelativeDifference": 0.4998,
+      "energyDifferences": {
+        "speechRmsDb": 0.14000000000000057,
+        "loudnessRangeLu": 2.6000000000000005,
+        "speechRatio": 0.0036000000000000476,
+        "centroidHz": 157.90000000000003
+      },
+      "sharedVisualSources": [],
+      "sharedVisualFiles": [],
+      "reasons": []
+    }
+  ],
+  "candidates": [
+    {
+      "revisionTitle": "gen-audio-2026-01",
+      "original": true,
+      "perspective": "Rejected integration-boundary baseline: a measured top-down technical leadership briefing tracing the Python pipeline, per-node service model, digest-bound assets, and named production gate.",
+      "paceIntent": "Measured host pace at 1.0 speed with Anton; establishes the original baseline.",
+      "transcript": "Bottom line: approve an integration validation, not a production claim. The repository supplies a Python audio chain and honest connector contracts, but owners must still prove model access, node reachability, APIM policy, desktop packaging and the chosen live adapters.\n\nThe pinned framework defines a Python 3.14 path: parse a labeled cast, synthesize each turn through an available engine, concatenate with gaps, then run the ordered publish chain to mono 24 kHz. Engine registration is discovery, not loading; weights and checkpoints stay outside the repository.\n\nA Power Table row identifies one process at port 8002 under the service prefix. Health is liveness, readiness is separate, and APIM should address nodes rather than let a shared gateway hide a dead origin. MCP initialize stores no session, while ACP carries an in-memory session identifier until cancellation.\n\nThe asset envelope binds identity to canonical fields, media hashes and derived parents. An allowlisted projection produces the stable identifier; relations, display metadata and extensions remain outside that identity hash. This gives reviewers a lineage question: which immutable bytes and parent assets produced this output?\n\nLive vendor calls require both credentials and an explicit connector-live flag. Agent Yankers checks recorded consent for every mark and leaves real transport, show audio, Windows installer proof and several production controls as named work. The next gate is evidence: a packaged build, reachable node, policy, model file hashes, connector probes and refusal tests.",
+      "story": "Gen-Audio: validate the integration boundary before production\nBottom line: approve an integration validation, not a production claim. The repository supplies a Python audio chain and honest connector contracts, but owners must still prove model access, node reachability, APIM policy, desktop packaging and the chosen live adapters.\nTechnical leaders, platform operators, engineering managers, and bakeoff reviewers\nTreat Gen-Audio as an integration framework with explicit local, configured and open-production boundaries; assign the platform owner to prove the next operational gate with real artifacts.\n1. Trace the audio path before choosing an engine\nThe pinned framework defines a Python 3.14 path: parse a labeled cast, synthesize each turn through an available engine, concatenate with gaps, then run the ordered publish chain to mono 24 kHz. Engine registration is discovery, not loading; weights and checkpoints stay outside the repository.\n2. Keep node, gateway and protocol state explicit\nA Power Table row identifies one process at port 8002 under the service prefix. Health is liveness, readiness is separate, and APIM should address nodes rather than let a shared gateway hide a dead origin. MCP initialize stores no session, while ACP carries an in-memory session identifier until cancellation.\n3. Verify lineage, not just the rendered file\nThe asset envelope binds identity to canonical fields, media hashes and derived parents. An allowlisted projection produces the stable identifier; relations, display metadata and extensions remain outside that identity hash. This gives reviewers a lineage question: which immutable bytes and parent assets produced this output?\n4. Assign the production gate to an engineering owner\nLive vendor calls require both credentials and an explicit connector-live flag. Agent Yankers checks recorded consent for every mark and leaves real transport, show audio, Windows installer proof and several production controls as named work. The next gate is evidence: a packaged build, reachable node, policy, model file hashes, connector probes and refusal tests.",
+      "checks": [
+        {
+          "category": "story",
+          "code": "treatment_declared",
+          "pass": true,
+          "reason": "A substantive perspective annotation is required; labels alone cannot establish story differences."
+        },
+        {
+          "category": "output",
+          "code": "archived_video_digest",
+          "pass": true,
+          "reason": "Archived original MP4 bytes must match revision digest and byte size."
+        },
+        {
+          "category": "context",
+          "code": "domain_grounding",
+          "pass": true,
+          "reason": "Packaged ready domain, actual evidence IDs and source receipts must bind to this content."
+        },
+        {
+          "category": "context",
+          "code": "source_dates_and_citations",
+          "pass": true,
+          "reason": "Source retrievals cannot postdate domain as-of; citations must identify packaged evidence. Undated pages remain explicitly undated."
+        },
+        {
+          "category": "context",
+          "code": "source_receipt_integrity",
+          "pass": true,
+          "reason": "7 local source captures hashed against DomainPack contentHash."
+        },
+        {
+          "category": "story",
+          "code": "substantive_transcript",
+          "pass": true,
+          "reason": "233 words; 180 unique words. Minimum 60/24."
+        },
+        {
+          "category": "story",
+          "code": "decision_and_structure",
+          "pass": true,
+          "reason": "Require a specific decision and at least three supported sections with narration notes."
+        },
+        {
+          "category": "agent",
+          "code": "digest_chain",
+          "pass": true,
+          "reason": "Archived content/domain/render/approval/inventory/plan/parity and selected video release receipts must agree."
+        },
+        {
+          "category": "output",
+          "code": "package_output_receipts",
+          "pass": true,
+          "reason": "Every archived output is hashed against parity; packaged and archived MP4 must be identical."
+        },
+        {
+          "category": "output",
+          "code": "requested_formats",
+          "pass": true,
+          "reason": "Requested formats html, adaptiveDeck, pptx, docx, pdf, png, jpeg, remotion must exist in the archived parity receipts."
+        },
+        {
+          "category": "agent",
+          "code": "authored_visual_receipts",
+          "pass": true,
+          "reason": "Non-logo authored visual source bytes and actual rendered assets must exist and bind to the packaged story; IDs are ignored for diversity."
+        },
+        {
+          "category": "agent",
+          "code": "speech_receipts",
+          "pass": true,
+          "reason": "Actual narration WAV, transcript/profile and local model/fork provenance must bind to this treatment."
+        },
+        {
+          "category": "media",
+          "code": "media_streams",
+          "pass": true,
+          "reason": "Decoded media must contain 1080p video and 48kHz stereo audio."
+        },
+        {
+          "category": "media",
+          "code": "media_quality",
+          "pass": true,
+          "reason": "No media error findings or clipping; true peak <= -1 dBTP and loudness -16 +/-4 LUFS. Warnings retained for review."
+        },
+        {
+          "category": "media",
+          "code": "measured_energy_and_pace",
+          "pass": true,
+          "reason": "Pace is words per decoded minute; speech pace/dynamics/activity/spectrum are measured, not inferred from voice IDs or intent labels."
+        }
+      ],
+      "visualSourceHashes": [
+        "30062ae8757be5df18e45da484228a800fd0cb5a74551ee87d7f19aa70b4b892",
+        "3d8f57b5102012cb1b3f6a3950c3200590599613d78b7201ad0b594785bb5429",
+        "8f5cd977312bc0267b1d50e71b931611d4feb624b7fe606f3c1da7fbaaddaf02",
+        "c6c1c2ec675b01111b4d07908cfbdb2007faaba9bfeffd3ffea3bad3b08c5379"
+      ],
+      "visualFileHashes": [
+        "19ff1839706bfbb9ea02160bd7723de754d2d98508f1fc48c5fafa5e036a0f0a",
+        "3a7fc688d294a81c97c2c622ba0bf07bba0f497fd34616265f4b0a5b33afb299",
+        "7674f0af24384219d12ecfd9ef4ec49f341295854d4017666d3c5bd4cf7e639a",
+        "e413960273fb3d74679fc34f45d26563ef6f2c5438ed9a8c1b6b40d741dbdbcb"
+      ],
+      "audio": {
+        "wordsPerMinute": 153.7936876381998,
+        "speechWordsPerMinute": 179.4768206770916,
+        "speechRmsDbfs": -18.25,
+        "loudnessRangeLu": 2.5,
+        "speechRatio": 0.8569,
+        "centroidHz": 423
+      },
+      "receipts": [
+        {
+          "path": "renders/gen-audio-2026-01/revision.json",
+          "sha256": "b71dab2b8a9f0b245e4821d620c11441ac7706e74147c585d06061b99534a1a2",
+          "byteSize": 2052
+        },
+        {
+          "path": "renders/gen-audio-2026-01/gen-audio-2026-01-anton-kokoro_onnx.mp4",
+          "sha256": "8c17c2fa0d133100b99e7690c64a8f54b1e34e82824f8c81517dca2d705d3924",
+          "byteSize": 12973934
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/content-ir.json",
+          "sha256": "379423e49200f65de163fb2699d2b8ace17e114cbecee4635cb1e6f6aebba887",
+          "byteSize": 13021
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/domain-pack.json",
+          "sha256": "7feaa5819a8702057c89b7575ea03d06de5d6743c4b9e15f3cd41ef6ead8832e",
+          "byteSize": 16423
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/render-spec.json",
+          "sha256": "6c1ac86cb757c2b21dac65b0acca19499d9cf06d4aef0f48e6ccf75c2ccf8c33",
+          "byteSize": 1423
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/parity-manifest.json",
+          "sha256": "1fad3858759391a7cedecd75efd6fdc0e66af958532951f9ee1c67dcb5a2031c",
+          "byteSize": 16387
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/asset-inventory.json",
+          "sha256": "89d17cd4746bb85f91a935daf3cfcdc5c206303c6a1766e2a12c65efafcda721",
+          "byteSize": 1577
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/release-plan.json",
+          "sha256": "90010e6f3bbf581c2ffff5afa531a74e2795bc1314a01b3c98937d6846aaf8f3",
+          "byteSize": 764
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/approval-manifest.json",
+          "sha256": "494e28b7dbe0325d00ae84aa4337b462a87b5fd52818033076e3e6ecac7f9b31",
+          "byteSize": 308
+        },
+        {
+          "path": "qc/bakeoff-sources/src-architecture.txt",
+          "sha256": "f87057ca24b1c387700525d9a6a142330662a8beb33ef458b0ff667732a6d230",
+          "byteSize": 16274
+        },
+        {
+          "path": "qc/bakeoff-sources/src-serve-apim.txt",
+          "sha256": "85e245671459add32fa1b7d91092450f7b8888f1dfe76c2467875ca64106bf57",
+          "byteSize": 4519
+        },
+        {
+          "path": "qc/bakeoff-sources/src-connectors.txt",
+          "sha256": "85f150cdc7425ed20e098d3a44468d152932d1cd2b7bc05ecfa8482d9b0aa3bf",
+          "byteSize": 3940
+        },
+        {
+          "path": "qc/bakeoff-sources/src-assets.txt",
+          "sha256": "c99bdb6c3136f449a7f9ab81a023e29cda303a26e15271ab5b46884dfd7e116e",
+          "byteSize": 31128
+        },
+        {
+          "path": "qc/bakeoff-sources/src-agent-yankers.txt",
+          "sha256": "d71b0f9dba6ed2d15745b260f4b6da7558d5a8b041a259dea87857b9e0149ec5",
+          "byteSize": 7079
+        },
+        {
+          "path": "qc/bakeoff-sources/src-production.txt",
+          "sha256": "b8c22363ca25833c4027185046cb2ddbd392259e4ecb0cb05540b9a13750664b",
+          "byteSize": 8205
+        },
+        {
+          "path": "qc/bakeoff-sources/src-voices.txt",
+          "sha256": "323262c31e2db8016ca078202c3605928f5302b3ad60ecce1852d345f4a0c776",
+          "byteSize": 17224
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/index.html",
+          "sha256": "cfab3e27d24af96d93385aa496680703aea90cba78280612da715c1dd7af4b35",
+          "byteSize": 278776
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/deck.deck.json",
+          "sha256": "f2a5284bc4a21246c517fa0c40449946233be2fbc992c0880ea0cd10fe315f69",
+          "byteSize": 288031
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/deck.pptx",
+          "sha256": "df623b7d31f99a496d016ce900eb69c612591dd456297c65920760646aef2f4b",
+          "byteSize": 286265
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/document.docx",
+          "sha256": "4fea7fd93fb78160a7118551fb90fca772bf8f9f77008192f8f8fe2b9022a7b1",
+          "byteSize": 220991
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/document.pdf",
+          "sha256": "50745726f2a253c00118f3e9b4f7fe1ca599c58c08a88582a5cba7d7931b273f",
+          "byteSize": 199228
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/raster.png",
+          "sha256": "4f30f5398daff74efb33f44e0c33a1a6d39f148e8422d1c8138f80ab2636e1d7",
+          "byteSize": 265696
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/raster.jpg",
+          "sha256": "f4973d1d6769b2e7a92dd9e3cab6fd10cf8a85606f928c2c8ea7f965cb0bbc7b",
+          "byteSize": 272901
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/render-plan.json",
+          "sha256": "96ff8d4421a8c73c08c04241beb193db30b5764501c409686df0d019b56e9d59",
+          "byteSize": 2036
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/package.json",
+          "sha256": "546b03e773df0a5a6f92943964115278c06e32d794a9ec8842e4292f57f41187",
+          "byteSize": 677
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/requirements.lock.txt",
+          "sha256": "0dad9987e0adc0574ed09bfa475005edf2828c21ac06f168664384bb5fb58d8c",
+          "byteSize": 1733
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/timeline.json",
+          "sha256": "097cfa0fc7febb1cf562f044d51d6aac299465365ba7117c9a39ea4a9500eec5",
+          "byteSize": 21778
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/asset-manifest.json",
+          "sha256": "2fedbaae49ca5c74006dc77cf9f3fc6b0c1dd9a57ebc906afcca0d2e38452530",
+          "byteSize": 1240
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/speech/narration-manifest.json",
+          "sha256": "74f97fbb35d2a89a980101d2f422b123de7bd88e026c92a6ac9b3690078f9c4f",
+          "byteSize": 4701
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/tsconfig.json",
+          "sha256": "173b7308d4da5541c033e42746ff638d1da41d98f64ca976893255a05bdf0c0e",
+          "byteSize": 397
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/remotion.config.ts",
+          "sha256": "6390bc29cd9b1db2a6a1470e4760f20b22d99e11d166a92d66dee067768f6383",
+          "byteSize": 351
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/scripts/synthesize-audio.mjs",
+          "sha256": "8c5964e61abdca576283fecf863f97e4c0647b128f6a04aa0c3aa475525eedc9",
+          "byteSize": 1708
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/scripts/synthesize-audio.py",
+          "sha256": "047e49e7d51cdc2cf04f58950b27d329f9c1ca61849bd7c3a5afa81338cfdea9",
+          "byteSize": 28717
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/scripts/speech_runtime.py",
+          "sha256": "a9e6106191c935032636fc52d1b15feb26695b8c6ac0aefa59e96c1d783923a7",
+          "byteSize": 6092
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/speech-sources.json",
+          "sha256": "99a2b9ae4160db8d625c38b32ad0ac488d4b3174170500ac88912f446ed3191a",
+          "byteSize": 307
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/scripts/audio-qa.mjs",
+          "sha256": "6aac526b1f03ed0374767921119ef401ff7893fc41f094d7d38252cdabde313d",
+          "byteSize": 18604
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/scripts/render-mp4.mjs",
+          "sha256": "9e4b367e43404465f5a101e89eb4707dd7dd2bfe2ae2fe546cb649a0bea74d9e",
+          "byteSize": 15454
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/scripts/verify-mp4.mjs",
+          "sha256": "ccbf25f5c1cd14dc1e4f4d645d3ad3f7f9edc7464c7685693e4ff7596b16e18c",
+          "byteSize": 5728
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/src/content.json",
+          "sha256": "379423e49200f65de163fb2699d2b8ace17e114cbecee4635cb1e6f6aebba887",
+          "byteSize": 13021
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/src/index.tsx",
+          "sha256": "98b03b1da7aa397e0fc89cb4600c418d3572b389cb1831b1e72e9b4400a5a34e",
+          "byteSize": 93
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/src/Root.tsx",
+          "sha256": "b444f2cd30e62ee7626981babdf149499f8e3a3461a2b1fe2d6bf126d0e63bcd",
+          "byteSize": 15083
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/src/palette.ts",
+          "sha256": "9517f10023e65d29d7b9c78c3612e3c8346211bbdac84ad498caa45266627f40",
+          "byteSize": 3775
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/src/Visuals.tsx",
+          "sha256": "4a65117c290e571c27c17785f7d0b61046e7e8b78d535b39211082305750dd6a",
+          "byteSize": 15237
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/visuals/01-pipeline.mmd",
+          "sha256": "3ff55704239edd8fa3153406e4ec988e92e2b26ae94692b5966069ad069d7309",
+          "byteSize": 203
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/visuals/02-boundaries.mmd",
+          "sha256": "57487ca6fb07cc93c0d189cffa0ee5904e22b5cdb3b6b7d244cd1e5aace71a52",
+          "byteSize": 221
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/visuals/03-assets.mmd",
+          "sha256": "cd153b3ea268f6fb3590449937e2dfa862a9bde6fa87e32e747b8d3c05285cdc",
+          "byteSize": 205
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/visuals/04-gate.marp.md",
+          "sha256": "b79b96f501b45034448478e55ae9bef08cafb93d27171a596f6cd62621b08e34",
+          "byteSize": 212
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/visuals/01-pipeline.png",
+          "sha256": "7c50b96f21b146161d3d6ec306fc6e529a5e361e0638f2f9085795b8b10f65ff",
+          "byteSize": 29668
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/visuals/02-boundaries.png",
+          "sha256": "b16e66c3513ed27a17d01ba561916616ef21788483e5a1e094e1a7224fd37640",
+          "byteSize": 62197
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/visuals/03-assets.png",
+          "sha256": "93f6a51fbdd84a34ebe90d8dc26c0e7019474f57ac5c15e2a7e7aaf6d87e84c1",
+          "byteSize": 52538
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/visuals/04-gate.png",
+          "sha256": "b1a648b0145ab3636b5e2824a2b9d64aee4a53f29153df8863024e4d5ffe5a0a",
+          "byteSize": 52354
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/public/assets/gen-audio/audio.wav",
+          "sha256": "b23f37844afe6a05a59760eaa26215592827aa2b8035f79ca4f820930dfc6793",
+          "byteSize": 17452844
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/audio/narration-metadata.json",
+          "sha256": "cf693f1f1818d55dfd88ccb86b64b2298d948f006be1c3d6dcd1c3ae882b6fa2",
+          "byteSize": 14107
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/dist/render.mp4",
+          "sha256": "8c17c2fa0d133100b99e7690c64a8f54b1e34e82824f8c81517dca2d705d3924",
+          "byteSize": 12973934
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/qc/render-receipt.json",
+          "sha256": "6bacdaabc2d3a74a442a1a1b73432b8be52a605b7b1da26a44f9fb04b633e1b4",
+          "byteSize": 368
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/qc/audio-qa.json",
+          "sha256": "ef55547e281cbfe6ca73098fce2540a8258710ab7bccfda8169efa9f41c414c4",
+          "byteSize": 7065
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/qc/audio-spectrogram.svg",
+          "sha256": "2a605a09f9d4914e65366e733b47664e5b4ce73d87d2e0c33723430c5ef25ee3",
+          "byteSize": 447018
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/qc/mp4-qc.json",
+          "sha256": "519c54b745e8357253b058f1764c40d2744d68cf3d24a4ee159cbe6bc05661dc",
+          "byteSize": 3596
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/dist/render.mp4",
+          "sha256": "8c17c2fa0d133100b99e7690c64a8f54b1e34e82824f8c81517dca2d705d3924",
+          "byteSize": 12973934
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/visuals/01-pipeline.png",
+          "sha256": "7c50b96f21b146161d3d6ec306fc6e529a5e361e0638f2f9085795b8b10f65ff",
+          "byteSize": 29668
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/visuals/01-pipeline.mmd",
+          "sha256": "3ff55704239edd8fa3153406e4ec988e92e2b26ae94692b5966069ad069d7309",
+          "byteSize": 203
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/visuals/02-boundaries.png",
+          "sha256": "b16e66c3513ed27a17d01ba561916616ef21788483e5a1e094e1a7224fd37640",
+          "byteSize": 62197
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/visuals/02-boundaries.mmd",
+          "sha256": "57487ca6fb07cc93c0d189cffa0ee5904e22b5cdb3b6b7d244cd1e5aace71a52",
+          "byteSize": 221
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/visuals/03-assets.png",
+          "sha256": "93f6a51fbdd84a34ebe90d8dc26c0e7019474f57ac5c15e2a7e7aaf6d87e84c1",
+          "byteSize": 52538
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/visuals/03-assets.mmd",
+          "sha256": "cd153b3ea268f6fb3590449937e2dfa862a9bde6fa87e32e747b8d3c05285cdc",
+          "byteSize": 205
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/visuals/04-gate.png",
+          "sha256": "b1a648b0145ab3636b5e2824a2b9d64aee4a53f29153df8863024e4d5ffe5a0a",
+          "byteSize": 52354
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/visuals/04-gate.marp.md",
+          "sha256": "b79b96f501b45034448478e55ae9bef08cafb93d27171a596f6cd62621b08e34",
+          "byteSize": 212
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/speech/narration-manifest.json",
+          "sha256": "74f97fbb35d2a89a980101d2f422b123de7bd88e026c92a6ac9b3690078f9c4f",
+          "byteSize": 4701
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/audio/narration-metadata.json",
+          "sha256": "cf693f1f1818d55dfd88ccb86b64b2298d948f006be1c3d6dcd1c3ae882b6fa2",
+          "byteSize": 14107
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-01/anton-kokoro_onnx/outputs/remotion/public/assets/gen-audio/audio.wav",
+          "sha256": "b23f37844afe6a05a59760eaa26215592827aa2b8035f79ca4f820930dfc6793",
+          "byteSize": 17452844
+        },
+        {
+          "path": "qc/analysis/gen-audio-2026-01/gen-audio-2026-01-anton-kokoro_onnx/analysis.json",
+          "sha256": "be963658e938d0a1ea43679e49f2d2cf67b52a3a5b448169a007b2dab1ef57b3",
+          "byteSize": 15904
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "src-architecture",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ARCHITECTURE.md",
+          "contentHash": "f87057ca24b1c387700525d9a6a142330662a8beb33ef458b0ff667732a6d230",
+          "retrievedAt": "2026-11-20T12:24:19.510Z",
+          "publicationDate": null,
+          "distribution": "public"
+        },
+        {
+          "sourceId": "src-serve-apim",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/SERVE_APIM.md",
+          "contentHash": "85e245671459add32fa1b7d91092450f7b8888f1dfe76c2467875ca64106bf57",
+          "retrievedAt": "2026-11-20T12:24:19.518Z",
+          "publicationDate": null,
+          "distribution": "public"
+        },
+        {
+          "sourceId": "src-connectors",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/CONNECTORS.md",
+          "contentHash": "85f150cdc7425ed20e098d3a44468d152932d1cd2b7bc05ecfa8482d9b0aa3bf",
+          "retrievedAt": "2026-11-20T12:24:19.529Z",
+          "publicationDate": null,
+          "distribution": "public"
+        },
+        {
+          "sourceId": "src-assets",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ASSET_OBJECT_MODEL.md",
+          "contentHash": "c99bdb6c3136f449a7f9ab81a023e29cda303a26e15271ab5b46884dfd7e116e",
+          "retrievedAt": "2026-11-20T12:24:19.543Z",
+          "publicationDate": null,
+          "distribution": "public"
+        },
+        {
+          "sourceId": "src-agent-yankers",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/AGENT_YANKERS.md",
+          "contentHash": "d71b0f9dba6ed2d15745b260f4b6da7558d5a8b041a259dea87857b9e0149ec5",
+          "retrievedAt": "2026-11-20T12:24:19.562Z",
+          "publicationDate": null,
+          "distribution": "public"
+        },
+        {
+          "sourceId": "src-production",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/PRODUCTION_COMPLETION_SPEC.md",
+          "contentHash": "b8c22363ca25833c4027185046cb2ddbd392259e4ecb0cb05540b9a13750664b",
+          "retrievedAt": "2026-11-20T12:24:19.571Z",
+          "publicationDate": null,
+          "distribution": "public"
+        },
+        {
+          "sourceId": "src-voices",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/VOICES.md",
+          "contentHash": "323262c31e2db8016ca078202c3605928f5302b3ad60ecce1852d345f4a0c776",
+          "retrievedAt": "2026-11-20T12:24:19.589Z",
+          "publicationDate": null,
+          "distribution": "public"
+        }
+      ],
+      "media": {
+        "analysis": "qc/analysis/gen-audio-2026-01/gen-audio-2026-01-anton-kokoro_onnx/analysis.json",
+        "reusedDigestBoundAnalysis": true,
+        "input": {
+          "file": "gen-audio-2026-01-anton-kokoro_onnx.mp4",
+          "sha256": "8c17c2fa0d133100b99e7690c64a8f54b1e34e82824f8c81517dca2d705d3924",
+          "byteSize": 12973934
+        },
+        "probe": {
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "durationSeconds": 90.901,
+          "bitRate": 1141807,
+          "video": {
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "fps": 30,
+            "pixelFormat": "yuv420p",
+            "bitRate": 815409,
+            "frames": 2727
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": 2,
+            "bitRate": 317376
+          }
+        },
+        "findings": [
+          {
+            "severity": "info",
+            "code": "dual-mono",
+            "message": "Left and right channels carry identical mono narration."
+          },
+          {
+            "severity": "info",
+            "code": "static-hold",
+            "message": "No visible motion for 11.367 s from 4.367 s.",
+            "value": 11.367,
+            "threshold": 8
+          },
+          {
+            "severity": "info",
+            "code": "static-hold",
+            "message": "No visible motion for 8.633 s from 75.233 s.",
+            "value": 8.633,
+            "threshold": 8
+          }
+        ],
+        "method": {
+          "spectrogram": "FFmpeg showspectrumpic, Hann window, logarithmic magnitude with 120 dB range, legend axes in Hz/seconds/dBFS; speech view uses 60 Hz-12 kHz log frequency.",
+          "spectrum": "Welch average, 4096-point Hann FFT, 2048-sample hop at 48000 Hz, split by narration activity.",
+          "activity": "50 ms RMS windows every 25 ms; active above max(-55 dBFS, p95 - 28 dB); dips under 150 ms bridged.",
+          "loudness": "FFmpeg ebur128 integrated loudness, loudness range and true peak (ITU-R BS.1770).",
+          "layers": "384x216 luma at 5 fps; per-zone mean absolute frame difference (motion) and gradient magnitude (detail).",
+          "videoSpectrogram": "96x54 luma at the native frame rate; per-pixel 64-frame Hann STFT, 16-frame hop, power averaged per layout zone; flicker = a peak at 3 Hz or above standing 12 dB over its band and carrying 15% of the window's motion, sustained.",
+          "spatialSpectrogram": "1024x576 luma at 2 fps; 1024-point Hann FFT of every second row per content band; fine-detail share above 0.18 cycles/px.",
+          "video": "FFmpeg scdet scene changes, blackdetect and freezedetect on a 640 px proxy."
+        }
+      },
+      "eligible": false,
+      "scores": {
+        "context": 20,
+        "story": 20,
+        "agent": 20,
+        "output": 20,
+        "media": 20
+      },
+      "totalScore": 100,
+      "reasons": [
+        "original_rejected: first original retained for comparison; never eligible"
+      ]
+    },
+    {
+      "revisionTitle": "gen-audio-2026-03",
+      "original": false,
+      "perspective": "Governance-and-provenance challenger: reviewers follow an audit spine from pinned source through external model dependencies, consent refusals, immutable asset identity, and a named evidence-owner gate.",
+      "paceIntent": "Deliberate 0.72-speed evidence-led review with Ivo, longer measured beats and explicit negative-evidence framing.",
+      "transcript": "Governance view: every apparent capability should answer three questions. What code implements it, what external dependency can execute it, and what immutable evidence proves the result? A fixture, mock response or configured adapter does not answer those questions by itself.\n\nAt the pinned commit, the Python package and its Tauri shell define contracts and orchestration. They do not bundle model weights, vendor secrets or a private production node. The engineering reviewer must therefore pair each code claim with the external artifact that makes that path executable.\n\nThe asset envelope turns canonical fields, media checksums and parent identifiers into a stable unit of identity. Relations remain available for inspection, but they do not silently rewrite that identity. A reviewer can follow which script, source, model record and generated media contributed to a published WAV without trusting a display title.\n\nConnector credentials do not authorize a call unless the explicit live switch is also set. Missing consent blocks Agent Yankers before transport probing, and the default transport refuses to open a real call. These are meaningful negative receipts: the platform remains safe precisely because unavailable, mock and refused states stay visible.\n\nThe platform owner records the Windows NSIS and MSI outputs, sidecar protocol handshake, per-node health and readiness, APIM backend policy, model hashes, connector probes and refusal tests. Open controls remain open. The pilot advances only when each row has a digest, a result and an accountable verifier; otherwise the board blocks.",
+      "story": "Gen-Audio governance case: prove every artifact before it can speak\nGovernance view: every apparent capability should answer three questions. What code implements it, what external dependency can execute it, and what immutable evidence proves the result? A fixture, mock response or configured adapter does not answer those questions by itself.\nTechnical leaders, platform operators, engineering managers, and bakeoff reviewers\nAccept Gen-Audio for a governed pilot only when source, model, connector, node, consent and output evidence form one reviewable chain owned by the platform engineering gatekeeper.\n1. Separate source-backed code from external execution\nAt the pinned commit, the Python package and its Tauri shell define contracts and orchestration. They do not bundle model weights, vendor secrets or a private production node. The engineering reviewer must therefore pair each code claim with the external artifact that makes that path executable.\n2. Make the asset graph the audit spine\nThe asset envelope turns canonical fields, media checksums and parent identifiers into a stable unit of identity. Relations remain available for inspection, but they do not silently rewrite that identity. A reviewer can follow which script, source, model record and generated media contributed to a published WAV without trusting a display title.\n3. Preserve honest negative evidence\nConnector credentials do not authorize a call unless the explicit live switch is also set. Missing consent blocks Agent Yankers before transport probing, and the default transport refuses to open a real call. These are meaningful negative receipts: the platform remains safe precisely because unavailable, mock and refused states stay visible.\n4. Use a gate board with named evidence owners\nThe platform owner records the Windows NSIS and MSI outputs, sidecar protocol handshake, per-node health and readiness, APIM backend policy, model hashes, connector probes and refusal tests. Open controls remain open. The pilot advances only when each row has a digest, a result and an accountable verifier; otherwise the board blocks.",
+      "checks": [
+        {
+          "category": "story",
+          "code": "treatment_declared",
+          "pass": true,
+          "reason": "A substantive perspective annotation is required; labels alone cannot establish story differences."
+        },
+        {
+          "category": "output",
+          "code": "archived_video_digest",
+          "pass": true,
+          "reason": "Archived original MP4 bytes must match revision digest and byte size."
+        },
+        {
+          "category": "context",
+          "code": "domain_grounding",
+          "pass": true,
+          "reason": "Packaged ready domain, actual evidence IDs and source receipts must bind to this content."
+        },
+        {
+          "category": "context",
+          "code": "source_dates_and_citations",
+          "pass": true,
+          "reason": "Source retrievals cannot postdate domain as-of; citations must identify packaged evidence. Undated pages remain explicitly undated."
+        },
+        {
+          "category": "context",
+          "code": "source_receipt_integrity",
+          "pass": true,
+          "reason": "7 local source captures hashed against DomainPack contentHash."
+        },
+        {
+          "category": "story",
+          "code": "substantive_transcript",
+          "pass": true,
+          "reason": "240 words; 175 unique words. Minimum 60/24."
+        },
+        {
+          "category": "story",
+          "code": "decision_and_structure",
+          "pass": true,
+          "reason": "Require a specific decision and at least three supported sections with narration notes."
+        },
+        {
+          "category": "agent",
+          "code": "digest_chain",
+          "pass": true,
+          "reason": "Archived content/domain/render/approval/inventory/plan/parity and selected video release receipts must agree."
+        },
+        {
+          "category": "output",
+          "code": "package_output_receipts",
+          "pass": true,
+          "reason": "Every archived output is hashed against parity; packaged and archived MP4 must be identical."
+        },
+        {
+          "category": "output",
+          "code": "requested_formats",
+          "pass": true,
+          "reason": "Requested formats html, adaptiveDeck, pptx, docx, pdf, png, jpeg, remotion must exist in the archived parity receipts."
+        },
+        {
+          "category": "agent",
+          "code": "authored_visual_receipts",
+          "pass": true,
+          "reason": "Non-logo authored visual source bytes and actual rendered assets must exist and bind to the packaged story; IDs are ignored for diversity."
+        },
+        {
+          "category": "agent",
+          "code": "speech_receipts",
+          "pass": true,
+          "reason": "Actual narration WAV, transcript/profile and local model/fork provenance must bind to this treatment."
+        },
+        {
+          "category": "media",
+          "code": "media_streams",
+          "pass": true,
+          "reason": "Decoded media must contain 1080p video and 48kHz stereo audio."
+        },
+        {
+          "category": "media",
+          "code": "media_quality",
+          "pass": true,
+          "reason": "No media error findings or clipping; true peak <= -1 dBTP and loudness -16 +/-4 LUFS. Warnings retained for review."
+        },
+        {
+          "category": "media",
+          "code": "measured_energy_and_pace",
+          "pass": true,
+          "reason": "Pace is words per decoded minute; speech pace/dynamics/activity/spectrum are measured, not inferred from voice IDs or intent labels."
+        }
+      ],
+      "visualSourceHashes": [
+        "082d07bfbfb339ce2ddb7db49a379b4b16f4ea38b45aac5106dbcd554f0900b3",
+        "08e582dc8262e28b3cb1e5a0311b3c74bc00c95bb59d23d45d49ff71cb9ccc7d",
+        "4bcd015c42578916b46d927927a5d0704b91ed4d0ea70530bf77d14534547a29",
+        "5e3e009d7e0241b6d56da8ba9265096340352d95e6b477a71be0295707cc617a"
+      ],
+      "visualFileHashes": [
+        "3abebc68728e66cb606626671873bc774ccc31f373582584edfd689ab4c27752",
+        "454bb8938d0af3e50f060aa9d4e2a350f4a03b4a1f49f5a160bf6c3375d14909",
+        "71ddced2cfcf5639f4233a98a6a327999937311dc0fd92104e7307a371a329fa",
+        "d022448ee4d576b501a6b4c3894da346542456e9e4cc6a6b0bd083dcabad2c9e"
+      ],
+      "audio": {
+        "wordsPerMinute": 106.50021078166716,
+        "speechWordsPerMinute": 125.61949844499549,
+        "speechRmsDbfs": -18.47,
+        "loudnessRangeLu": 3.8,
+        "speechRatio": 0.8478,
+        "centroidHz": 631.1
+      },
+      "receipts": [
+        {
+          "path": "renders/gen-audio-2026-03/revision.json",
+          "sha256": "c8409a3d0cc5369a8ff3f574ee973254cd7cd75699190d7bba080c4e9b646b17",
+          "byteSize": 2591
+        },
+        {
+          "path": "renders/gen-audio-2026-03/gen-audio-2026-03-ivo-kokoro_onnx.mp4",
+          "sha256": "6f91ccc83907b127809addb36266874a1629a4e99cb449a190b6291c4c0e165d",
+          "byteSize": 17429640
+        },
+        {
+          "path": "release/content-ir.json",
+          "sha256": "1f5b6c579c19a8488bdc6602815e730d6d16f2ee7b89243f51691d2c3a47e907",
+          "byteSize": 13414
+        },
+        {
+          "path": "release/domain-pack.json",
+          "sha256": "7feaa5819a8702057c89b7575ea03d06de5d6743c4b9e15f3cd41ef6ead8832e",
+          "byteSize": 16423
+        },
+        {
+          "path": "release/render-spec.json",
+          "sha256": "168a6a164448ed1a44d48924ac8bae282a91ba06e41429561d26835f0af7f783",
+          "byteSize": 1421
+        },
+        {
+          "path": "release/parity-manifest.json",
+          "sha256": "7189efd69385cf3d93803172bb2f024e995ecb81e126ab854bbccd442d9a0c33",
+          "byteSize": 16454
+        },
+        {
+          "path": "release/asset-inventory.json",
+          "sha256": "467103cb1efd431af59a91e70918b831a3674578008ec1d0d67cffb6f0c0467b",
+          "byteSize": 1667
+        },
+        {
+          "path": "release/release-plan.json",
+          "sha256": "09712ff65afff79af26479e1dc762caf53b79d3493865fc4208863cf79b63926",
+          "byteSize": 764
+        },
+        {
+          "path": "release/approval-manifest.json",
+          "sha256": "eb453e8545fac3794c93a382467e9b6cb999305a928e39a23e74b2545f77c27b",
+          "byteSize": 308
+        },
+        {
+          "path": "qc/bakeoff-sources/src-architecture.txt",
+          "sha256": "f87057ca24b1c387700525d9a6a142330662a8beb33ef458b0ff667732a6d230",
+          "byteSize": 16274
+        },
+        {
+          "path": "qc/bakeoff-sources/src-serve-apim.txt",
+          "sha256": "85e245671459add32fa1b7d91092450f7b8888f1dfe76c2467875ca64106bf57",
+          "byteSize": 4519
+        },
+        {
+          "path": "qc/bakeoff-sources/src-connectors.txt",
+          "sha256": "85f150cdc7425ed20e098d3a44468d152932d1cd2b7bc05ecfa8482d9b0aa3bf",
+          "byteSize": 3940
+        },
+        {
+          "path": "qc/bakeoff-sources/src-assets.txt",
+          "sha256": "c99bdb6c3136f449a7f9ab81a023e29cda303a26e15271ab5b46884dfd7e116e",
+          "byteSize": 31128
+        },
+        {
+          "path": "qc/bakeoff-sources/src-agent-yankers.txt",
+          "sha256": "d71b0f9dba6ed2d15745b260f4b6da7558d5a8b041a259dea87857b9e0149ec5",
+          "byteSize": 7079
+        },
+        {
+          "path": "qc/bakeoff-sources/src-production.txt",
+          "sha256": "b8c22363ca25833c4027185046cb2ddbd392259e4ecb0cb05540b9a13750664b",
+          "byteSize": 8205
+        },
+        {
+          "path": "qc/bakeoff-sources/src-voices.txt",
+          "sha256": "323262c31e2db8016ca078202c3605928f5302b3ad60ecce1852d345f4a0c776",
+          "byteSize": 17224
+        },
+        {
+          "path": "release/outputs/index.html",
+          "sha256": "c6338f262f33e0748cbeac4836509c3c42ea0124637e5b8244c3fb731388718a",
+          "byteSize": 310393
+        },
+        {
+          "path": "release/outputs/deck.deck.json",
+          "sha256": "fe8c78c4a6ff7075e687bd3f9fed3420b4382eae7080848cebd27db70b72cbbe",
+          "byteSize": 319946
+        },
+        {
+          "path": "release/outputs/deck.pptx",
+          "sha256": "ad2872b8fe5f31519c10b6cad8eb559b679cd54a900a99318af547db90a9ef90",
+          "byteSize": 310723
+        },
+        {
+          "path": "release/outputs/document.docx",
+          "sha256": "743f78043d9a20262ed894ec4dbbd21f788535b463e1766a50bee1272e2156bf",
+          "byteSize": 244756
+        },
+        {
+          "path": "release/outputs/document.pdf",
+          "sha256": "18f0419d8715713af6ea69cce027a12ba331434091c06d451e9c4be1fe4135e9",
+          "byteSize": 225856
+        },
+        {
+          "path": "release/outputs/raster.png",
+          "sha256": "a290a9e4c0a0cd63bc522dc8b8ce0f842f830e65a79d866ecd5f2a2ec0b01537",
+          "byteSize": 279913
+        },
+        {
+          "path": "release/outputs/raster.jpg",
+          "sha256": "dfb1e73519f4f699b14b2c42075a8c9126e44bc8de422f6661e76a16eec99a06",
+          "byteSize": 290000
+        },
+        {
+          "path": "release/outputs/remotion/render-plan.json",
+          "sha256": "4c10fdca761a04d2a34c0029f9a1f08b1296bed8d0a907e459a4fbb4e5405c2e",
+          "byteSize": 2036
+        },
+        {
+          "path": "release/outputs/remotion/package.json",
+          "sha256": "546b03e773df0a5a6f92943964115278c06e32d794a9ec8842e4292f57f41187",
+          "byteSize": 677
+        },
+        {
+          "path": "release/outputs/remotion/requirements.lock.txt",
+          "sha256": "0dad9987e0adc0574ed09bfa475005edf2828c21ac06f168664384bb5fb58d8c",
+          "byteSize": 1733
+        },
+        {
+          "path": "release/outputs/remotion/timeline.json",
+          "sha256": "06f77f8d58390c62d4ba587d0fdc70b5168745a73cbb70e4c0898c650d82c10e",
+          "byteSize": 23355
+        },
+        {
+          "path": "release/outputs/remotion/asset-manifest.json",
+          "sha256": "a05389b3395c97ec7fc6ba5712b14306e50445311742c1cd845dde410e39800a",
+          "byteSize": 1250
+        },
+        {
+          "path": "release/outputs/remotion/speech/narration-manifest.json",
+          "sha256": "44a67c1159bb0f78c78c237bef5f1081138da4d70afbe6e6fada7ae35ee25e82",
+          "byteSize": 4798
+        },
+        {
+          "path": "release/outputs/remotion/tsconfig.json",
+          "sha256": "173b7308d4da5541c033e42746ff638d1da41d98f64ca976893255a05bdf0c0e",
+          "byteSize": 397
+        },
+        {
+          "path": "release/outputs/remotion/remotion.config.ts",
+          "sha256": "6390bc29cd9b1db2a6a1470e4760f20b22d99e11d166a92d66dee067768f6383",
+          "byteSize": 351
+        },
+        {
+          "path": "release/outputs/remotion/scripts/synthesize-audio.mjs",
+          "sha256": "8c5964e61abdca576283fecf863f97e4c0647b128f6a04aa0c3aa475525eedc9",
+          "byteSize": 1708
+        },
+        {
+          "path": "release/outputs/remotion/scripts/synthesize-audio.py",
+          "sha256": "047e49e7d51cdc2cf04f58950b27d329f9c1ca61849bd7c3a5afa81338cfdea9",
+          "byteSize": 28717
+        },
+        {
+          "path": "release/outputs/remotion/scripts/speech_runtime.py",
+          "sha256": "a9e6106191c935032636fc52d1b15feb26695b8c6ac0aefa59e96c1d783923a7",
+          "byteSize": 6092
+        },
+        {
+          "path": "release/outputs/remotion/speech-sources.json",
+          "sha256": "99a2b9ae4160db8d625c38b32ad0ac488d4b3174170500ac88912f446ed3191a",
+          "byteSize": 307
+        },
+        {
+          "path": "release/outputs/remotion/scripts/audio-qa.mjs",
+          "sha256": "6aac526b1f03ed0374767921119ef401ff7893fc41f094d7d38252cdabde313d",
+          "byteSize": 18604
+        },
+        {
+          "path": "release/outputs/remotion/scripts/render-mp4.mjs",
+          "sha256": "9e4b367e43404465f5a101e89eb4707dd7dd2bfe2ae2fe546cb649a0bea74d9e",
+          "byteSize": 15454
+        },
+        {
+          "path": "release/outputs/remotion/scripts/verify-mp4.mjs",
+          "sha256": "ccbf25f5c1cd14dc1e4f4d645d3ad3f7f9edc7464c7685693e4ff7596b16e18c",
+          "byteSize": 5728
+        },
+        {
+          "path": "release/outputs/remotion/src/content.json",
+          "sha256": "1f5b6c579c19a8488bdc6602815e730d6d16f2ee7b89243f51691d2c3a47e907",
+          "byteSize": 13414
+        },
+        {
+          "path": "release/outputs/remotion/src/index.tsx",
+          "sha256": "98b03b1da7aa397e0fc89cb4600c418d3572b389cb1831b1e72e9b4400a5a34e",
+          "byteSize": 93
+        },
+        {
+          "path": "release/outputs/remotion/src/Root.tsx",
+          "sha256": "b444f2cd30e62ee7626981babdf149499f8e3a3461a2b1fe2d6bf126d0e63bcd",
+          "byteSize": 15083
+        },
+        {
+          "path": "release/outputs/remotion/src/palette.ts",
+          "sha256": "9517f10023e65d29d7b9c78c3612e3c8346211bbdac84ad498caa45266627f40",
+          "byteSize": 3775
+        },
+        {
+          "path": "release/outputs/remotion/src/Visuals.tsx",
+          "sha256": "4a65117c290e571c27c17785f7d0b61046e7e8b78d535b39211082305750dd6a",
+          "byteSize": 15237
+        },
+        {
+          "path": "release/outputs/remotion/visuals/01-source-contract.marp.md",
+          "sha256": "d920b0d4cfa12952a20b1e515a30a343826b989340b70c2f7d70995864ae5d44",
+          "byteSize": 253
+        },
+        {
+          "path": "release/outputs/remotion/visuals/02-identity-chain.mmd",
+          "sha256": "d5c2bb0c2bc6d896c0103fd490811a7f5587c32aa57e61eccee6874e23a1378d",
+          "byteSize": 252
+        },
+        {
+          "path": "release/outputs/remotion/visuals/03-permission-chain.mmd",
+          "sha256": "0af18c474b19598330457c817887568a05644de97c415bd81641e0a0095d60b9",
+          "byteSize": 359
+        },
+        {
+          "path": "release/outputs/remotion/visuals/04-release-board.marp.md",
+          "sha256": "66c7a4f88c4641295479b9b080d1bc8b2050a52dd1e0424f61f150b423d26376",
+          "byteSize": 355
+        },
+        {
+          "path": "release/outputs/remotion/visuals/01-source-contract.png",
+          "sha256": "9ecc1bf45e378eb19c8ef30d557f86eed3f13a5c5f8a0b8a0edb8e4dbf9cebf0",
+          "byteSize": 57618
+        },
+        {
+          "path": "release/outputs/remotion/visuals/02-identity-chain.png",
+          "sha256": "28d882a68e64aaa70de217cf3ddb5aac84dce5ead8c6e90460f0dafc403dfd7c",
+          "byteSize": 43625
+        },
+        {
+          "path": "release/outputs/remotion/visuals/03-permission-chain.png",
+          "sha256": "b225ef9b006a5bdb48963768d674afdd8c6820823b467c77141a366559f6d17b",
+          "byteSize": 45331
+        },
+        {
+          "path": "release/outputs/remotion/visuals/04-release-board.png",
+          "sha256": "18c170afd21b292393cc4198f7252036a02bdba1776e47f21155ac46ef871f0f",
+          "byteSize": 73609
+        },
+        {
+          "path": "release/outputs/remotion/public/assets/gen-audio/audio.wav",
+          "sha256": "b0f14d7ca80affacd0b0b1e9eb33c4c942321007ae556ae286d85b9425d62106",
+          "byteSize": 25953644
+        },
+        {
+          "path": "release/outputs/remotion/audio/narration-metadata.json",
+          "sha256": "7da416f90ab5048324ed191b61202a1df42dedc047deef09587bef19a34f12a6",
+          "byteSize": 14180
+        },
+        {
+          "path": "release/outputs/remotion/dist/render.mp4",
+          "sha256": "6f91ccc83907b127809addb36266874a1629a4e99cb449a190b6291c4c0e165d",
+          "byteSize": 17429640
+        },
+        {
+          "path": "release/outputs/remotion/qc/render-receipt.json",
+          "sha256": "c185ee76c370bb23c6b2d95b0b3bb8143ffad1a69852b27c1c8166de9d7beac9",
+          "byteSize": 368
+        },
+        {
+          "path": "release/outputs/remotion/qc/audio-qa.json",
+          "sha256": "37613352bd4fc763b6a2e9297ec4f98ab20adfe2fa7e06d86ff4aa07ac49e168",
+          "byteSize": 7114
+        },
+        {
+          "path": "release/outputs/remotion/qc/audio-spectrogram.svg",
+          "sha256": "1b2ad397aef2a1baaec63d4f458396379f368c84e59c2e38c81bd5ce63bd533b",
+          "byteSize": 447612
+        },
+        {
+          "path": "release/outputs/remotion/qc/mp4-qc.json",
+          "sha256": "bbea6bf49ee1f4691999e3fde7e1e2ab28f286d8f117c04e0ee1d29708a6e501",
+          "byteSize": 3600
+        },
+        {
+          "path": "release/outputs/remotion/dist/render.mp4",
+          "sha256": "6f91ccc83907b127809addb36266874a1629a4e99cb449a190b6291c4c0e165d",
+          "byteSize": 17429640
+        },
+        {
+          "path": "release/outputs/remotion/visuals/01-source-contract.png",
+          "sha256": "9ecc1bf45e378eb19c8ef30d557f86eed3f13a5c5f8a0b8a0edb8e4dbf9cebf0",
+          "byteSize": 57618
+        },
+        {
+          "path": "release/outputs/remotion/visuals/01-source-contract.marp.md",
+          "sha256": "d920b0d4cfa12952a20b1e515a30a343826b989340b70c2f7d70995864ae5d44",
+          "byteSize": 253
+        },
+        {
+          "path": "release/outputs/remotion/visuals/02-identity-chain.png",
+          "sha256": "28d882a68e64aaa70de217cf3ddb5aac84dce5ead8c6e90460f0dafc403dfd7c",
+          "byteSize": 43625
+        },
+        {
+          "path": "release/outputs/remotion/visuals/02-identity-chain.mmd",
+          "sha256": "d5c2bb0c2bc6d896c0103fd490811a7f5587c32aa57e61eccee6874e23a1378d",
+          "byteSize": 252
+        },
+        {
+          "path": "release/outputs/remotion/visuals/03-permission-chain.png",
+          "sha256": "b225ef9b006a5bdb48963768d674afdd8c6820823b467c77141a366559f6d17b",
+          "byteSize": 45331
+        },
+        {
+          "path": "release/outputs/remotion/visuals/03-permission-chain.mmd",
+          "sha256": "0af18c474b19598330457c817887568a05644de97c415bd81641e0a0095d60b9",
+          "byteSize": 359
+        },
+        {
+          "path": "release/outputs/remotion/visuals/04-release-board.png",
+          "sha256": "18c170afd21b292393cc4198f7252036a02bdba1776e47f21155ac46ef871f0f",
+          "byteSize": 73609
+        },
+        {
+          "path": "release/outputs/remotion/visuals/04-release-board.marp.md",
+          "sha256": "66c7a4f88c4641295479b9b080d1bc8b2050a52dd1e0424f61f150b423d26376",
+          "byteSize": 355
+        },
+        {
+          "path": "release/outputs/remotion/speech/narration-manifest.json",
+          "sha256": "44a67c1159bb0f78c78c237bef5f1081138da4d70afbe6e6fada7ae35ee25e82",
+          "byteSize": 4798
+        },
+        {
+          "path": "release/outputs/remotion/audio/narration-metadata.json",
+          "sha256": "7da416f90ab5048324ed191b61202a1df42dedc047deef09587bef19a34f12a6",
+          "byteSize": 14180
+        },
+        {
+          "path": "release/outputs/remotion/public/assets/gen-audio/audio.wav",
+          "sha256": "b0f14d7ca80affacd0b0b1e9eb33c4c942321007ae556ae286d85b9425d62106",
+          "byteSize": 25953644
+        },
+        {
+          "path": "qc/analysis/gen-audio-2026-03/gen-audio-2026-03-ivo-kokoro_onnx/analysis.json",
+          "sha256": "c7d2d37da3e9dcb3389bfdd473f1084f0e35c04b274818cdf35ce0ebbb40c795",
+          "byteSize": 17186
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "src-architecture",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ARCHITECTURE.md",
+          "contentHash": "f87057ca24b1c387700525d9a6a142330662a8beb33ef458b0ff667732a6d230",
+          "retrievedAt": "2026-11-20T12:24:19.510Z",
+          "publicationDate": null,
+          "distribution": "public"
+        },
+        {
+          "sourceId": "src-serve-apim",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/SERVE_APIM.md",
+          "contentHash": "85e245671459add32fa1b7d91092450f7b8888f1dfe76c2467875ca64106bf57",
+          "retrievedAt": "2026-11-20T12:24:19.518Z",
+          "publicationDate": null,
+          "distribution": "public"
+        },
+        {
+          "sourceId": "src-connectors",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/CONNECTORS.md",
+          "contentHash": "85f150cdc7425ed20e098d3a44468d152932d1cd2b7bc05ecfa8482d9b0aa3bf",
+          "retrievedAt": "2026-11-20T12:24:19.529Z",
+          "publicationDate": null,
+          "distribution": "public"
+        },
+        {
+          "sourceId": "src-assets",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ASSET_OBJECT_MODEL.md",
+          "contentHash": "c99bdb6c3136f449a7f9ab81a023e29cda303a26e15271ab5b46884dfd7e116e",
+          "retrievedAt": "2026-11-20T12:24:19.543Z",
+          "publicationDate": null,
+          "distribution": "public"
+        },
+        {
+          "sourceId": "src-agent-yankers",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/AGENT_YANKERS.md",
+          "contentHash": "d71b0f9dba6ed2d15745b260f4b6da7558d5a8b041a259dea87857b9e0149ec5",
+          "retrievedAt": "2026-11-20T12:24:19.562Z",
+          "publicationDate": null,
+          "distribution": "public"
+        },
+        {
+          "sourceId": "src-production",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/PRODUCTION_COMPLETION_SPEC.md",
+          "contentHash": "b8c22363ca25833c4027185046cb2ddbd392259e4ecb0cb05540b9a13750664b",
+          "retrievedAt": "2026-11-20T12:24:19.571Z",
+          "publicationDate": null,
+          "distribution": "public"
+        },
+        {
+          "sourceId": "src-voices",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/VOICES.md",
+          "contentHash": "323262c31e2db8016ca078202c3605928f5302b3ad60ecce1852d345f4a0c776",
+          "retrievedAt": "2026-11-20T12:24:19.589Z",
+          "publicationDate": null,
+          "distribution": "public"
+        }
+      ],
+      "media": {
+        "analysis": "qc/analysis/gen-audio-2026-03/gen-audio-2026-03-ivo-kokoro_onnx/analysis.json",
+        "reusedDigestBoundAnalysis": true,
+        "input": {
+          "file": "gen-audio-2026-03-ivo-kokoro_onnx.mp4",
+          "sha256": "6f91ccc83907b127809addb36266874a1629a4e99cb449a190b6291c4c0e165d",
+          "byteSize": 17429640
+        },
+        "probe": {
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "durationSeconds": 135.211,
+          "bitRate": 1031255,
+          "video": {
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "fps": 30,
+            "pixelFormat": "yuv420p",
+            "bitRate": 704978,
+            "frames": 4056
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": 2,
+            "bitRate": 317374
+          }
+        },
+        "findings": [
+          {
+            "severity": "info",
+            "code": "dual-mono",
+            "message": "Left and right channels carry identical mono narration."
+          },
+          {
+            "severity": "info",
+            "code": "static-hold",
+            "message": "No visible motion for 9.2 s from 6.267 s.",
+            "value": 9.2,
+            "threshold": 8
+          },
+          {
+            "severity": "info",
+            "code": "static-hold",
+            "message": "No visible motion for 9.4 s from 37 s.",
+            "value": 9.4,
+            "threshold": 8
+          },
+          {
+            "severity": "info",
+            "code": "static-hold",
+            "message": "No visible motion for 8.167 s from 48.4 s.",
+            "value": 8.167,
+            "threshold": 8
+          },
+          {
+            "severity": "info",
+            "code": "static-hold",
+            "message": "No visible motion for 11.9 s from 64.2 s.",
+            "value": 11.9,
+            "threshold": 8
+          },
+          {
+            "severity": "info",
+            "code": "static-hold",
+            "message": "No visible motion for 9.533 s from 84.033 s.",
+            "value": 9.533,
+            "threshold": 8
+          },
+          {
+            "severity": "info",
+            "code": "static-hold",
+            "message": "No visible motion for 10.9 s from 93.567 s.",
+            "value": 10.9,
+            "threshold": 8
+          },
+          {
+            "severity": "info",
+            "code": "static-hold",
+            "message": "No visible motion for 14.9 s from 107.067 s.",
+            "value": 14.9,
+            "threshold": 8
+          },
+          {
+            "severity": "info",
+            "code": "static-hold",
+            "message": "No visible motion for 10.4 s from 124.267 s.",
+            "value": 10.4,
+            "threshold": 8
+          }
+        ],
+        "method": {
+          "spectrogram": "FFmpeg showspectrumpic, Hann window, logarithmic magnitude with 120 dB range, legend axes in Hz/seconds/dBFS; speech view uses 60 Hz-12 kHz log frequency.",
+          "spectrum": "Welch average, 4096-point Hann FFT, 2048-sample hop at 48000 Hz, split by narration activity.",
+          "activity": "50 ms RMS windows every 25 ms; active above max(-55 dBFS, p95 - 28 dB); dips under 150 ms bridged.",
+          "loudness": "FFmpeg ebur128 integrated loudness, loudness range and true peak (ITU-R BS.1770).",
+          "layers": "384x216 luma at 5 fps; per-zone mean absolute frame difference (motion) and gradient magnitude (detail).",
+          "videoSpectrogram": "96x54 luma at the native frame rate; per-pixel 64-frame Hann STFT, 16-frame hop, power averaged per layout zone; flicker = a peak at 3 Hz or above standing 12 dB over its band and carrying 15% of the window's motion, sustained.",
+          "spatialSpectrogram": "1024x576 luma at 2 fps; 1024-point Hann FFT of every second row per content band; fine-detail share above 0.18 cycles/px.",
+          "video": "FFmpeg scdet scene changes, blackdetect and freezedetect on a 640 px proxy."
+        }
+      },
+      "eligible": true,
+      "scores": {
+        "context": 20,
+        "story": 20,
+        "agent": 20,
+        "output": 20,
+        "media": 20
+      },
+      "totalScore": 100,
+      "reasons": []
+    },
+    {
+      "revisionTitle": "gen-audio-2026-04",
+      "original": false,
+      "perspective": "Incident-triage challenger: operators localize the first unavailable boundary across cast validity, local weights, node liveness, speech readiness, protocol state, and mocked connector behavior before deciding to release.",
+      "paceIntent": "Repaired brisk 1.5-speed failure-boundary walkthrough with Khortana, producing a measured pace shift above the fixed threshold.",
+      "transcript": "Operator view: a green endpoint is not enough. Separate a valid script from model availability, a listening MCP process from a speech-ready node, a credential from a live connector, and a polished output from a digest-bound source chain.\n\nA cast can be valid while synthesis is still unavailable. Python 3.14 runs the parser and ordered publish steps, yet an engine registry does not load weights. Inspect the model path and engine adapter before treating a fixture, compare-list entry or generated metadata as speech.\n\nProbe the service-specific node route, not a neighboring process on the same port. A shared-gateway response cannot certify every Power Table origin. Record liveness, readiness, route prefix, node identity and artifact state separately so one dead speech node cannot disappear behind a healthy hop.\n\nMCP initialization creates no stored client session, and its control stream is a process-local command snapshot rather than a remote conversation. ACP does require an in-memory session identifier, then removes it on cancellation. Vendor connector health and prompt completion are separate: a token without the live flag remains mock.\n\nThe owner closes the loop with retained evidence: Windows installer and sidecar handshake, per-node probes, APIM policy, model digests, connector-live result, asset lineage and consent refusal. Agent Yankers refuses missing consent and unavailable transport; those refusals are success conditions for a safe boundary, not product defects to hide.",
+      "story": "Gen-Audio operational brief: find the failure boundary first\nOperator view: a green endpoint is not enough. Separate a valid script from model availability, a listening MCP process from a speech-ready node, a credential from a live connector, and a polished output from a digest-bound source chain.\nTechnical leaders, platform operators, engineering managers, and bakeoff reviewers\nAdvance only when operators can localize failures across script, model, process, protocol, gateway, and artifact boundaries; the next owner must run and retain that incident packet.\n1. Start triage at the first non-executable boundary\nA cast can be valid while synthesis is still unavailable. Python 3.14 runs the parser and ordered publish steps, yet an engine registry does not load weights. Inspect the model path and engine adapter before treating a fixture, compare-list entry or generated metadata as speech.\n2. Split listener, gateway and speech readiness\nProbe the service-specific node route, not a neighboring process on the same port. A shared-gateway response cannot certify every Power Table origin. Record liveness, readiness, route prefix, node identity and artifact state separately so one dead speech node cannot disappear behind a healthy hop.\n3. Match the protocol to its state model\nMCP initialization creates no stored client session, and its control stream is a process-local command snapshot rather than a remote conversation. ACP does require an in-memory session identifier, then removes it on cancellation. Vendor connector health and prompt completion are separate: a token without the live flag remains mock.\n4. Gate on an executable incident packet\nThe owner closes the loop with retained evidence: Windows installer and sidecar handshake, per-node probes, APIM policy, model digests, connector-live result, asset lineage and consent refusal. Agent Yankers refuses missing consent and unavailable transport; those refusals are success conditions for a safe boundary, not product defects to hide.",
+      "checks": [
+        {
+          "category": "story",
+          "code": "treatment_declared",
+          "pass": true,
+          "reason": "A substantive perspective annotation is required; labels alone cannot establish story differences."
+        },
+        {
+          "category": "output",
+          "code": "archived_video_digest",
+          "pass": true,
+          "reason": "Archived original MP4 bytes must match revision digest and byte size."
+        },
+        {
+          "category": "context",
+          "code": "domain_grounding",
+          "pass": true,
+          "reason": "Packaged ready domain, actual evidence IDs and source receipts must bind to this content."
+        },
+        {
+          "category": "context",
+          "code": "source_dates_and_citations",
+          "pass": true,
+          "reason": "Source retrievals cannot postdate domain as-of; citations must identify packaged evidence. Undated pages remain explicitly undated."
+        },
+        {
+          "category": "context",
+          "code": "source_receipt_integrity",
+          "pass": true,
+          "reason": "7 local source captures hashed against DomainPack contentHash."
+        },
+        {
+          "category": "story",
+          "code": "substantive_transcript",
+          "pass": true,
+          "reason": "225 words; 165 unique words. Minimum 60/24."
+        },
+        {
+          "category": "story",
+          "code": "decision_and_structure",
+          "pass": true,
+          "reason": "Require a specific decision and at least three supported sections with narration notes."
+        },
+        {
+          "category": "agent",
+          "code": "digest_chain",
+          "pass": true,
+          "reason": "Archived content/domain/render/approval/inventory/plan/parity and selected video release receipts must agree."
+        },
+        {
+          "category": "output",
+          "code": "package_output_receipts",
+          "pass": true,
+          "reason": "Every archived output is hashed against parity; packaged and archived MP4 must be identical."
+        },
+        {
+          "category": "output",
+          "code": "requested_formats",
+          "pass": true,
+          "reason": "Requested formats html, adaptiveDeck, pptx, docx, pdf, png, jpeg, remotion must exist in the archived parity receipts."
+        },
+        {
+          "category": "agent",
+          "code": "authored_visual_receipts",
+          "pass": true,
+          "reason": "Non-logo authored visual source bytes and actual rendered assets must exist and bind to the packaged story; IDs are ignored for diversity."
+        },
+        {
+          "category": "agent",
+          "code": "speech_receipts",
+          "pass": true,
+          "reason": "Actual narration WAV, transcript/profile and local model/fork provenance must bind to this treatment."
+        },
+        {
+          "category": "media",
+          "code": "media_streams",
+          "pass": true,
+          "reason": "Decoded media must contain 1080p video and 48kHz stereo audio."
+        },
+        {
+          "category": "media",
+          "code": "media_quality",
+          "pass": true,
+          "reason": "No media error findings or clipping; true peak <= -1 dBTP and loudness -16 +/-4 LUFS. Warnings retained for review."
+        },
+        {
+          "category": "media",
+          "code": "measured_energy_and_pace",
+          "pass": true,
+          "reason": "Pace is words per decoded minute; speech pace/dynamics/activity/spectrum are measured, not inferred from voice IDs or intent labels."
+        }
+      ],
+      "visualSourceHashes": [
+        "3ce8f0b3b989976242e321aaed1f70c21bddf3a83eb83327e322c83d7b377915",
+        "79f2553eeb1f59b49b5dc465d91823cb7fa0c2a90f4732d0bb6c59e161d9f10d",
+        "caffc482a8bbf26dc0582f9e7e6b17ca34150895b2c04adb24871e247818833d",
+        "f85b710af344761f7b1908cfe9d7ac6ce07505d15c865c4f4e5d8216da775efb"
+      ],
+      "visualFileHashes": [
+        "1fb4fd7e8e9370382a52dbc32b2dce69ac76acec7b3f3ecc220b4d01e42c54a0",
+        "50155e2169ebfef20980dcda93abda590ba294430384d00c22886fbe8e1ccdb4",
+        "888c5dacd3ea939932c36bb64d04e03d7a5782c2990fb0a8a5d03614465e15f2",
+        "ab424a5fe96faad95f0629ed708bcba1ecc300a558e5866000fd293687c0b0b2"
+      ],
+      "audio": {
+        "wordsPerMinute": 212.9236786902828,
+        "speechWordsPerMinute": 252.21947250685005,
+        "speechRmsDbfs": -18.33,
+        "loudnessRangeLu": 6.4,
+        "speechRatio": 0.8442,
+        "centroidHz": 473.2
+      },
+      "receipts": [
+        {
+          "path": "renders/gen-audio-2026-04/revision.json",
+          "sha256": "22b02c94ad9b5cca7394ad0117dc45275ef1e97685449fe11df60a814d48202e",
+          "byteSize": 2086
+        },
+        {
+          "path": "renders/gen-audio-2026-04/gen-audio-2026-04-khortana-kokoro_onnx.mp4",
+          "sha256": "2f53723225b4938edee885ab8bdd6b33c11dd9b3881d2c16ed0e9969575637bd",
+          "byteSize": 9936417
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/content-ir.json",
+          "sha256": "616c73c8ef7bb5246b7998d4369583fdde42ad2f7ab320a89e6090a7f50e7a38",
+          "byteSize": 13091
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/domain-pack.json",
+          "sha256": "7feaa5819a8702057c89b7575ea03d06de5d6743c4b9e15f3cd41ef6ead8832e",
+          "byteSize": 16423
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/render-spec.json",
+          "sha256": "b2b99269b72f740cf813712f271dfba4fb33fc3ba9baff96ca609e14031698ea",
+          "byteSize": 1426
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/parity-manifest.json",
+          "sha256": "1b40400e21893ac5edd7e5ef24499d63a97cc852bf8f710f4539e3507206c195",
+          "byteSize": 16436
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/asset-inventory.json",
+          "sha256": "ed1ea681197875959b5f4efcf3f9ac23188acffcf396a42e2e478405f649183d",
+          "byteSize": 1652
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/release-plan.json",
+          "sha256": "d0b50fdf8c4c8ef43e4824ddcd9510cb5cb62d4a3bdeeca9c74d55653bba5fcf",
+          "byteSize": 764
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/approval-manifest.json",
+          "sha256": "bbede8d5e8501da2e6fc961e53229738e033c33fec9b8c95c6beb0706b5bd64e",
+          "byteSize": 308
+        },
+        {
+          "path": "qc/bakeoff-sources/src-architecture.txt",
+          "sha256": "f87057ca24b1c387700525d9a6a142330662a8beb33ef458b0ff667732a6d230",
+          "byteSize": 16274
+        },
+        {
+          "path": "qc/bakeoff-sources/src-serve-apim.txt",
+          "sha256": "85e245671459add32fa1b7d91092450f7b8888f1dfe76c2467875ca64106bf57",
+          "byteSize": 4519
+        },
+        {
+          "path": "qc/bakeoff-sources/src-connectors.txt",
+          "sha256": "85f150cdc7425ed20e098d3a44468d152932d1cd2b7bc05ecfa8482d9b0aa3bf",
+          "byteSize": 3940
+        },
+        {
+          "path": "qc/bakeoff-sources/src-assets.txt",
+          "sha256": "c99bdb6c3136f449a7f9ab81a023e29cda303a26e15271ab5b46884dfd7e116e",
+          "byteSize": 31128
+        },
+        {
+          "path": "qc/bakeoff-sources/src-agent-yankers.txt",
+          "sha256": "d71b0f9dba6ed2d15745b260f4b6da7558d5a8b041a259dea87857b9e0149ec5",
+          "byteSize": 7079
+        },
+        {
+          "path": "qc/bakeoff-sources/src-production.txt",
+          "sha256": "b8c22363ca25833c4027185046cb2ddbd392259e4ecb0cb05540b9a13750664b",
+          "byteSize": 8205
+        },
+        {
+          "path": "qc/bakeoff-sources/src-voices.txt",
+          "sha256": "323262c31e2db8016ca078202c3605928f5302b3ad60ecce1852d345f4a0c776",
+          "byteSize": 17224
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/index.html",
+          "sha256": "1f37efe9d564f364ea435db8ade55ce6c298bacf80e4ad30f2d85be501db41a2",
+          "byteSize": 274924
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/deck.deck.json",
+          "sha256": "824f3c658deed4bdf50bf0b6cdb391ee22ea2bab52bf4500816f98cc191b00cf",
+          "byteSize": 283860
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/deck.pptx",
+          "sha256": "b6fcb5cc50fb131af6bbe76e3f3304a75b4bb38141921cb98ce30135033a42e4",
+          "byteSize": 283262
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/document.docx",
+          "sha256": "18146100145e0049ba35a990d75ee326dc554fdd119850194437a1fa2767963e",
+          "byteSize": 218028
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/document.pdf",
+          "sha256": "8446a1165d72d507317f559c3b8e0ce15dc72aa27dee77a460745f90f82f667b",
+          "byteSize": 196386
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/raster.png",
+          "sha256": "acd740f9e4b499e818325216f214668f86d71b2090fa8728fee0919855a2b63d",
+          "byteSize": 262075
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/raster.jpg",
+          "sha256": "abc1dc8dc05d364fe29388e079dcc41e1d739c89ed69b578b4905da1f721cbb6",
+          "byteSize": 272543
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/render-plan.json",
+          "sha256": "2bde733ea58687575b49647bb057c4b8a2b0d1874e6619f5aa61069b251d45fb",
+          "byteSize": 2036
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/package.json",
+          "sha256": "546b03e773df0a5a6f92943964115278c06e32d794a9ec8842e4292f57f41187",
+          "byteSize": 677
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/requirements.lock.txt",
+          "sha256": "0dad9987e0adc0574ed09bfa475005edf2828c21ac06f168664384bb5fb58d8c",
+          "byteSize": 1733
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/timeline.json",
+          "sha256": "6797aed128e1827f18f68d1ece2f6d62e4303d2d72f32c08fcf49faf3b97324c",
+          "byteSize": 21913
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/asset-manifest.json",
+          "sha256": "ddcc470242eb580e1fc00ec787c80f826cf0fc2e505e6034352e35d967d3a8b6",
+          "byteSize": 1251
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/speech/narration-manifest.json",
+          "sha256": "c7863746be3e35615ff84c6401ca63d4e8d52a4f195c44e61e91e6ce7f468bb6",
+          "byteSize": 4589
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/tsconfig.json",
+          "sha256": "173b7308d4da5541c033e42746ff638d1da41d98f64ca976893255a05bdf0c0e",
+          "byteSize": 397
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/remotion.config.ts",
+          "sha256": "6390bc29cd9b1db2a6a1470e4760f20b22d99e11d166a92d66dee067768f6383",
+          "byteSize": 351
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/scripts/synthesize-audio.mjs",
+          "sha256": "8c5964e61abdca576283fecf863f97e4c0647b128f6a04aa0c3aa475525eedc9",
+          "byteSize": 1708
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/scripts/synthesize-audio.py",
+          "sha256": "047e49e7d51cdc2cf04f58950b27d329f9c1ca61849bd7c3a5afa81338cfdea9",
+          "byteSize": 28717
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/scripts/speech_runtime.py",
+          "sha256": "a9e6106191c935032636fc52d1b15feb26695b8c6ac0aefa59e96c1d783923a7",
+          "byteSize": 6092
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/speech-sources.json",
+          "sha256": "99a2b9ae4160db8d625c38b32ad0ac488d4b3174170500ac88912f446ed3191a",
+          "byteSize": 307
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/scripts/audio-qa.mjs",
+          "sha256": "6aac526b1f03ed0374767921119ef401ff7893fc41f094d7d38252cdabde313d",
+          "byteSize": 18604
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/scripts/render-mp4.mjs",
+          "sha256": "9e4b367e43404465f5a101e89eb4707dd7dd2bfe2ae2fe546cb649a0bea74d9e",
+          "byteSize": 15454
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/scripts/verify-mp4.mjs",
+          "sha256": "ccbf25f5c1cd14dc1e4f4d645d3ad3f7f9edc7464c7685693e4ff7596b16e18c",
+          "byteSize": 5728
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/src/content.json",
+          "sha256": "616c73c8ef7bb5246b7998d4369583fdde42ad2f7ab320a89e6090a7f50e7a38",
+          "byteSize": 13091
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/src/index.tsx",
+          "sha256": "98b03b1da7aa397e0fc89cb4600c418d3572b389cb1831b1e72e9b4400a5a34e",
+          "byteSize": 93
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/src/Root.tsx",
+          "sha256": "b444f2cd30e62ee7626981babdf149499f8e3a3461a2b1fe2d6bf126d0e63bcd",
+          "byteSize": 15083
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/src/palette.ts",
+          "sha256": "9517f10023e65d29d7b9c78c3612e3c8346211bbdac84ad498caa45266627f40",
+          "byteSize": 3775
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/src/Visuals.tsx",
+          "sha256": "4a65117c290e571c27c17785f7d0b61046e7e8b78d535b39211082305750dd6a",
+          "byteSize": 15237
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/visuals/01-triage-audio.mmd",
+          "sha256": "3805e43e237e524cc7be4cc5794ef6c537e749542db11a2d7fbb46b196fe0031",
+          "byteSize": 294
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/visuals/02-split-health.marp.md",
+          "sha256": "c8a421ca9a2f6417fb20310876089e9a403b91eeec2b3931b83bb38dd749c60d",
+          "byteSize": 212
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/visuals/03-protocol-state.mmd",
+          "sha256": "df04831a0cea6efdf008df60579a6a57c0fcdf3ce63bfa307a7396cad01349c6",
+          "byteSize": 321
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/visuals/04-incident-packet.mmd",
+          "sha256": "f92f31677b1e43630a057cce169fb497b79f0d050e9b76020ea47ebbdbff7b33",
+          "byteSize": 305
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/visuals/01-triage-audio.png",
+          "sha256": "27b1ce5acf6357d10464e31f3a55703246fb8d44037380fa7bde3807d7b03c94",
+          "byteSize": 60579
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/visuals/02-split-health.png",
+          "sha256": "762c2ab702c9b382e4642d5a0ac3b91551a202fab04aeedd288de5eb666d8cb5",
+          "byteSize": 60880
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/visuals/03-protocol-state.png",
+          "sha256": "4b83522aeb780e6e5fd1a6d7a95b6de28163b1bfec835190655dd8d211a779d8",
+          "byteSize": 38131
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/visuals/04-incident-packet.png",
+          "sha256": "ec206db5d421ee7d428708e0ef278a869b7551cac038de24eb4010f52984bd7f",
+          "byteSize": 34314
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/public/assets/gen-audio/audio.wav",
+          "sha256": "0cb127bcbac61436d410931111cc4ebd07d629d6b89fe5a753a6575e2279db32",
+          "byteSize": 12168044
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/audio/narration-metadata.json",
+          "sha256": "68b89d0a7f2beec5d2b2f8b023bb0e4b4f586a39cfb66b9592ead83a7ec0a556",
+          "byteSize": 13697
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/dist/render.mp4",
+          "sha256": "2f53723225b4938edee885ab8bdd6b33c11dd9b3881d2c16ed0e9969575637bd",
+          "byteSize": 9936417
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/qc/render-receipt.json",
+          "sha256": "95eafb8ea2e89fbec18fd590f26d16beb7a1a4bfd8b19864724e8839a22b30b9",
+          "byteSize": 368
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/qc/audio-qa.json",
+          "sha256": "86decf73c967e3a2d5b99e229a0be00dbdd6865e2496b8a3ac1bd94882d59a3e",
+          "byteSize": 6860
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/qc/audio-spectrogram.svg",
+          "sha256": "238dc0c97e80eb20d90c2c9449652422459c12c189ce1490b997bf26bcb534af",
+          "byteSize": 445354
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/qc/mp4-qc.json",
+          "sha256": "a56b9c1d3a3ba5f2b7fd587428d762bd5819c9b62914049679019a3a24394f27",
+          "byteSize": 3595
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/dist/render.mp4",
+          "sha256": "2f53723225b4938edee885ab8bdd6b33c11dd9b3881d2c16ed0e9969575637bd",
+          "byteSize": 9936417
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/visuals/01-triage-audio.png",
+          "sha256": "27b1ce5acf6357d10464e31f3a55703246fb8d44037380fa7bde3807d7b03c94",
+          "byteSize": 60579
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/visuals/01-triage-audio.mmd",
+          "sha256": "3805e43e237e524cc7be4cc5794ef6c537e749542db11a2d7fbb46b196fe0031",
+          "byteSize": 294
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/visuals/02-split-health.png",
+          "sha256": "762c2ab702c9b382e4642d5a0ac3b91551a202fab04aeedd288de5eb666d8cb5",
+          "byteSize": 60880
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/visuals/02-split-health.marp.md",
+          "sha256": "c8a421ca9a2f6417fb20310876089e9a403b91eeec2b3931b83bb38dd749c60d",
+          "byteSize": 212
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/visuals/03-protocol-state.png",
+          "sha256": "4b83522aeb780e6e5fd1a6d7a95b6de28163b1bfec835190655dd8d211a779d8",
+          "byteSize": 38131
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/visuals/03-protocol-state.mmd",
+          "sha256": "df04831a0cea6efdf008df60579a6a57c0fcdf3ce63bfa307a7396cad01349c6",
+          "byteSize": 321
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/visuals/04-incident-packet.png",
+          "sha256": "ec206db5d421ee7d428708e0ef278a869b7551cac038de24eb4010f52984bd7f",
+          "byteSize": 34314
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/visuals/04-incident-packet.mmd",
+          "sha256": "f92f31677b1e43630a057cce169fb497b79f0d050e9b76020ea47ebbdbff7b33",
+          "byteSize": 305
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/speech/narration-manifest.json",
+          "sha256": "c7863746be3e35615ff84c6401ca63d4e8d52a4f195c44e61e91e6ce7f468bb6",
+          "byteSize": 4589
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/audio/narration-metadata.json",
+          "sha256": "68b89d0a7f2beec5d2b2f8b023bb0e4b4f586a39cfb66b9592ead83a7ec0a556",
+          "byteSize": 13697
+        },
+        {
+          "path": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx/outputs/remotion/public/assets/gen-audio/audio.wav",
+          "sha256": "0cb127bcbac61436d410931111cc4ebd07d629d6b89fe5a753a6575e2279db32",
+          "byteSize": 12168044
+        },
+        {
+          "path": "qc/analysis/gen-audio-2026-04/gen-audio-2026-04-khortana-kokoro_onnx/analysis.json",
+          "sha256": "c6f1fe3693836688850d3d05b3121d49991747b9e83c9cf07932882c32a50583",
+          "byteSize": 15728
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "src-architecture",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ARCHITECTURE.md",
+          "contentHash": "f87057ca24b1c387700525d9a6a142330662a8beb33ef458b0ff667732a6d230",
+          "retrievedAt": "2026-11-20T12:24:19.510Z",
+          "publicationDate": null,
+          "distribution": "public"
+        },
+        {
+          "sourceId": "src-serve-apim",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/SERVE_APIM.md",
+          "contentHash": "85e245671459add32fa1b7d91092450f7b8888f1dfe76c2467875ca64106bf57",
+          "retrievedAt": "2026-11-20T12:24:19.518Z",
+          "publicationDate": null,
+          "distribution": "public"
+        },
+        {
+          "sourceId": "src-connectors",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/CONNECTORS.md",
+          "contentHash": "85f150cdc7425ed20e098d3a44468d152932d1cd2b7bc05ecfa8482d9b0aa3bf",
+          "retrievedAt": "2026-11-20T12:24:19.529Z",
+          "publicationDate": null,
+          "distribution": "public"
+        },
+        {
+          "sourceId": "src-assets",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ASSET_OBJECT_MODEL.md",
+          "contentHash": "c99bdb6c3136f449a7f9ab81a023e29cda303a26e15271ab5b46884dfd7e116e",
+          "retrievedAt": "2026-11-20T12:24:19.543Z",
+          "publicationDate": null,
+          "distribution": "public"
+        },
+        {
+          "sourceId": "src-agent-yankers",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/AGENT_YANKERS.md",
+          "contentHash": "d71b0f9dba6ed2d15745b260f4b6da7558d5a8b041a259dea87857b9e0149ec5",
+          "retrievedAt": "2026-11-20T12:24:19.562Z",
+          "publicationDate": null,
+          "distribution": "public"
+        },
+        {
+          "sourceId": "src-production",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/PRODUCTION_COMPLETION_SPEC.md",
+          "contentHash": "b8c22363ca25833c4027185046cb2ddbd392259e4ecb0cb05540b9a13750664b",
+          "retrievedAt": "2026-11-20T12:24:19.571Z",
+          "publicationDate": null,
+          "distribution": "public"
+        },
+        {
+          "sourceId": "src-voices",
+          "url": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/VOICES.md",
+          "contentHash": "323262c31e2db8016ca078202c3605928f5302b3ad60ecce1852d345f4a0c776",
+          "retrievedAt": "2026-11-20T12:24:19.589Z",
+          "publicationDate": null,
+          "distribution": "public"
+        }
+      ],
+      "media": {
+        "analysis": "qc/analysis/gen-audio-2026-04/gen-audio-2026-04-khortana-kokoro_onnx/analysis.json",
+        "reusedDigestBoundAnalysis": true,
+        "input": {
+          "file": "gen-audio-2026-04-khortana-kokoro_onnx.mp4",
+          "sha256": "2f53723225b4938edee885ab8bdd6b33c11dd9b3881d2c16ed0e9969575637bd",
+          "byteSize": 9936417
+        },
+        "probe": {
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "durationSeconds": 63.403,
+          "bitRate": 1253747,
+          "video": {
+            "codec": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "fps": 30,
+            "pixelFormat": "yuv420p",
+            "bitRate": 927296,
+            "frames": 1902
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": 2,
+            "bitRate": 317373
+          }
+        },
+        "findings": [
+          {
+            "severity": "warning",
+            "code": "hum",
+            "message": "Tonal component at 100 Hz is 12.39 dB above neighbors.",
+            "value": 12.39,
+            "threshold": 12
+          },
+          {
+            "severity": "info",
+            "code": "dual-mono",
+            "message": "Left and right channels carry identical mono narration."
+          },
+          {
+            "severity": "info",
+            "code": "static-hold",
+            "message": "No visible motion for 8.033 s from 2.233 s.",
+            "value": 8.033,
+            "threshold": 8
+          }
+        ],
+        "method": {
+          "spectrogram": "FFmpeg showspectrumpic, Hann window, logarithmic magnitude with 120 dB range, legend axes in Hz/seconds/dBFS; speech view uses 60 Hz-12 kHz log frequency.",
+          "spectrum": "Welch average, 4096-point Hann FFT, 2048-sample hop at 48000 Hz, split by narration activity.",
+          "activity": "50 ms RMS windows every 25 ms; active above max(-55 dBFS, p95 - 28 dB); dips under 150 ms bridged.",
+          "loudness": "FFmpeg ebur128 integrated loudness, loudness range and true peak (ITU-R BS.1770).",
+          "layers": "384x216 luma at 5 fps; per-zone mean absolute frame difference (motion) and gradient magnitude (detail).",
+          "videoSpectrogram": "96x54 luma at the native frame rate; per-pixel 64-frame Hann STFT, 16-frame hop, power averaged per layout zone; flicker = a peak at 3 Hz or above standing 12 dB over its band and carrying 15% of the window's motion, sustained.",
+          "spatialSpectrogram": "1024x576 luma at 2 fps; 1024-point Hann FFT of every second row per content band; fine-detail share above 0.18 cycles/px.",
+          "video": "FFmpeg scdet scene changes, blackdetect and freezedetect on a 640 px proxy."
+        }
+      },
+      "eligible": true,
+      "scores": {
+        "context": 20,
+        "story": 20,
+        "agent": 20,
+        "output": 20,
+        "media": 20
+      },
+      "totalScore": 100,
+      "reasons": []
+    }
+  ],
+  "recommendedRevision": "gen-audio-2026-03",
+  "decision": "eligible_candidates_available"
+}

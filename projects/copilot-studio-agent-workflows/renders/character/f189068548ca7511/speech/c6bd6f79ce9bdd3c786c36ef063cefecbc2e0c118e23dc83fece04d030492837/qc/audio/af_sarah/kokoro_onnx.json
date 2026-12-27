@@ -1,0 +1,164 @@
+{
+  "audioCleanup": {
+    "actions": [],
+    "after": {
+      "dcOffset": 0.000010455968549649697,
+      "highFrequencyRatio8k": 0.00890306053387599,
+      "rmsDbfs": -24.42489592065013,
+      "spectralFlatness": 3.632438723856994e-7
+    },
+    "before": {
+      "dcOffset": 0.000010455968549649697,
+      "highFrequencyRatio8k": 0.00890306053387599,
+      "rmsDbfs": -24.42489592065013,
+      "spectralFlatness": 3.632438723856994e-7
+    },
+    "mode": "off",
+    "policy": {
+      "lowpassHz": "11500",
+      "mode": "off"
+    }
+  },
+  "audioFile": "kokoro_onnx.wav",
+  "audioSha256": "227a96a9d986463f7c6590f38b12fab73a4163fc0d0b50513a1730fd89ad5dc3",
+  "channels": 2,
+  "cleanupPolicy": {
+    "lowpassHz": "11500",
+    "mode": "off"
+  },
+  "contentDigest": "56d78497aec7f78654c3237afe3ee8a15e313335b6f739ae93d02017dcfbae8d",
+  "durationSeconds": 47.325,
+  "engine": "kokoro_onnx",
+  "forks": {
+    "kokoro": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro-0.9.4-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "b0ea575ec5f6a15370df4a966ea83435bf0154e04734e5d78ff6b0b059b6b4dc",
+      "url": "https://github.com/DarbotLM/kokoro/commit/af3f19bff5ecc3cdba4a7be3cbb242ef59f632da",
+      "version": "0.9.4"
+    },
+    "kokoro-onnx": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro_onnx-0.6.1-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "94e3584e4b514896b43cd1fd851b160ead3a30b76b7c0144ab50fb86d2c1b702",
+      "url": "https://github.com/DarbotLM/kokoro-onnx/commit/40906b172c7cecff3713f8ecae2e5c9a12687717",
+      "version": "0.6.1"
+    },
+    "misaki": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/misaki-0.9.4+py315.1-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "4d1dc31ddc95237dee127777154a168fa9d88bad43a5d8a7a5a2baf0153c7581",
+      "url": "https://github.com/DarbotLM/misaki/commit/71ce0f636d5ea3ce58dd9b94e35a99f519f2197c",
+      "version": "0.9.4+py315.1"
+    }
+  },
+  "inputSampleRate": 24000,
+  "interpreter": "G:\\a2swe\\.a2swe\\speech315\\python.exe",
+  "mastering": {
+    "gainDb": 4.73,
+    "inputLufs": -20.73,
+    "limitedSampleRatio": 0.00974,
+    "maxLimiterReductionDb": 2.82,
+    "outputLufs": -16.03,
+    "outputTruePeakDbtp": -1.5,
+    "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
+    "targetLufs": -16,
+    "truePeakCeilingDbtp": -1.5
+  },
+  "models": {
+    "voices": {
+      "path": "C:\\Users\\darbot\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
+      "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+    },
+    "weights": {
+      "path": "C:\\Users\\darbot\\AppData\\Local\\a2swe\\toolbox\\models\\kokoro-v1.0.onnx",
+      "sha256": "de99a5b87963ecf31efd0bf02f0f61b79fb03de061273cb1caaea8d90f7d27a4"
+    }
+  },
+  "narrationSha256": "56d78497aec7f78654c3237afe3ee8a15e313335b6f739ae93d02017dcfbae8d",
+  "producer": "../../../../../../../../../../packages/core/src/media-remotion.ts",
+  "producerSha256": "80fa23159a4d6f46b4e8b0d4c603dda8c1eed683dc511ec7024ff102235b1da6",
+  "python": "3.15.2",
+  "rawAudio": {
+    "dc": 0.000010455968345937805,
+    "peak": 0.670567512512207,
+    "rms": 0.060084687680312575
+  },
+  "requestedDurationSeconds": 47.2,
+  "requirementsLockSha256": "0dad9987e0adc0574ed09bfa475005edf2828c21ac06f168664384bb5fb58d8c",
+  "sampleRate": 48000,
+  "schemaVersion": "1.0.0",
+  "segments": [
+    {
+      "endSeconds": 15.5,
+      "index": 0,
+      "startSeconds": 0.25,
+      "text": "Build the deterministic spine with agent flows, and add agents only where judgment is needed. Both now live in one studio: a flow starts from a trigger, runs actions, and can run prompts, call agents and pause for human review."
+    },
+    {
+      "endSeconds": 29.625,
+      "index": 1,
+      "startSeconds": 16.05,
+      "text": "So when do we split the work? Agents can hand off to each other. Child agents stay lightweight inside the main agent; connected agents live outside it. Multi-agent orchestration is a design choice, not the default."
+    },
+    {
+      "endSeconds": 46.825,
+      "index": 2,
+      "startSeconds": 30.175,
+      "text": "Raybot proves the pattern end to end: a Coral-runtime agent on Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in its tools and an audit of the new Workflows designer. Start there, then add agents only where they earn it."
+    }
+  ],
+  "speechRuntimeSha256": "a9e6106191c935032636fc52d1b15feb26695b8c6ac0aefa59e96c1d783923a7",
+  "speechSourcesSha256": "99a2b9ae4160db8d625c38b32ad0ac488d4b3174170500ac88912f446ed3191a",
+  "voice": {
+    "lang": "a",
+    "phonemeSegments": [
+      [
+        "bˈɪld ðə dətˌɜɹmənˈɪstɪk spˈIn wɪð ˈAʤᵊnt flˈOz, ænd ˈæd ˈAʤᵊnts ˈOnli wˌɛɹ ʤˈʌʤmənt ɪz nˈidᵻd. bˈOθ nˈW lˈɪv ɪn wˈʌn stˈudiO: ɐ flˈO stˈɑɹts fɹʌm ɐ tɹˈɪɡəɹ, ɹˈʌnz ˈækʃənz, ænd kæn ɹˈʌn pɹˈɑmpts, kˈɔl ˈAʤᵊnts ænd pˈɔz fɔɹ hjˈumən ɹəvjˈu."
+      ],
+      [
+        "sˌO wˌɛn dˈu wi splˈɪt ðə wˈɜɹk? ˈAʤᵊnts kæn hˈænd ˈɔf tʊ ˈiʧ ˈʌðəɹ. ʧˈIld ˈAʤᵊnts stˈA lˈItwˌAt ɪnsˈId ðə mˈAn ˈAʤᵊnt; kənˈɛktᵻd ˈAʤᵊnts lˈɪv ˌWtsˈId ɪt. mˌʌltiˈAʤᵊnt ˌɔɹkəstɹˈAʃən ɪz ɐ dəzˈIn ʧˈYs, nˌɑt ðə dəfˈɔlt."
+      ],
+      [
+        "ɹˈA bˈɑt pɹˈuvz ðə pˈæTəɹn ˈɛnd tʊ ˈɛnd: ɐ kˌɔɹəlɹˈʌntIm ˈAʤᵊnt ˌɔn klˈɔd sˈɑnət fˈɔɹ pˈYnt sˈɪks, bˈɪlt θɹu plˈAɹˌIt ˈɛm sˈi pˈi, wɪð ˈAʤᵊnt wˈɜɹkflˌOz ɪn ɪts tˈulz ænd ɐn ˈɔdət ʌv ðə nˈu wˈɜɹkflˌOz dəzˈInəɹ. stˈɑɹt ðˈɛɹ, ðˈɛn ˈæd ˈAʤᵊnts ˈOnli wˌɛɹ ðA ˈɜɹn ɪt."
+      ]
+    ],
+    "phonemesSha256": "5b490f8940fec2b61f91dc8eab734dde2c00674d589ca8b83c17d506f67f729b",
+    "phonemizer": "misaki",
+    "profileId": "af_sarah",
+    "recipe": [
+      {
+        "voiceId": "af_sarah",
+        "weight": 1
+      }
+    ],
+    "speed": 1,
+    "spokenSegments": [
+      "Build the deterministic spine with agent flows, and add agents only where judgment is needed. Both now live in one studio: a flow starts from a trigger, runs actions, and can run prompts, call agents and pause for human review.",
+      "So when do we split the work? Agents can hand off to each other. Child agents stay lightweight inside the main agent; connected agents live outside it. Multi-agent orchestration is a design choice, not the default.",
+      "Ray bot proves the pattern end to end: a Coral-runtime agent on Claude Sonnet four point six, built through Playwright M C P, with agent workflows in its tools and an audit of the new Workflows designer. Start there, then add agents only where they earn it."
+    ],
+    "voiceTensorSha256": "4409fbc125afabacc615d94db5398d847006a737b0247d6892b7a9a0007a2f0a"
+  },
+  "voiceProfile": {
+    "description": "Stock Kokoro English style pack.",
+    "id": "af_sarah",
+    "kind": "stock",
+    "language": "a",
+    "name": "Sarah (stock, US)",
+    "pronunciations": {
+      "Claude Sonnet 4.6": "Claude Sonnet four point six",
+      "Cowork": "co-work",
+      "MCP": "M C P",
+      "Raybot": "Ray bot"
+    },
+    "speed": 1
+  },
+  "generatedProducerSha256": "047e49e7d51cdc2cf04f58950b27d329f9c1ca61849bd7c3a5afa81338cfdea9"
+}

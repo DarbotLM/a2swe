@@ -282,6 +282,33 @@ test('rejected or restricted assets, unsupported role voices, and unconsented ex
   );
 });
 
+test('local narration requires a complete cast with provider-specific stock presets', () => {
+  const roleVoices = ORIGINAL_CHARACTER_CAST.map(({ characterId }, index) => ({
+    speakerId: characterId,
+    genAudioEngine: index === 0 ? 'pocket_tts' as const : 'kokoro_onnx' as const,
+    genAudioVoiceId: index === 0 ? 'alba' : 'af_heart'
+  }));
+  const speech = { provider: 'gen-audio' as const, roleVoices };
+  const realtime = {
+    provider: 'vibevoice-realtime' as const,
+    roleVoices: roleVoices.map(({ speakerId }) => ({ speakerId, vibevoiceVoiceId: 'en-Carter_man' }))
+  };
+  for (const settings of [speech, realtime]) {
+    assert.doesNotThrow(() => validateSpeechPermissions(settings, ORIGINAL_CHARACTER_CAST));
+    assert.throws(
+      () => validateSpeechPermissions({ ...settings, roleVoices: settings.roleVoices.slice(1) }, ORIGINAL_CHARACTER_CAST),
+      /local_speech_role_voice_mapping_incomplete/
+    );
+  }
+  assert.throws(() => validateSpeechPermissions({ ...speech, roleVoices: realtime.roleVoices }, ORIGINAL_CHARACTER_CAST),
+    /gen_audio_engine_and_voice_required/);
+  assert.throws(() => validateSpeechPermissions({ ...realtime, roleVoices }, ORIGINAL_CHARACTER_CAST),
+    /gen_audio_role_requires_gen_audio_provider/);
+  assert.throws(() => validateBobContract('SpeechConfig', {
+    provider: 'gen-audio', roleVoices: [{ ...roleVoices[0], genAudioVoiceId: '../recording.wav' }]
+  }), /invalid_bob_contract/);
+});
+
 test('shirt-label and asset changes invalidate only dependent scenes and final plans', async () => {
   const input = fixture(),
     compiled = await compileBobNarrative(input),

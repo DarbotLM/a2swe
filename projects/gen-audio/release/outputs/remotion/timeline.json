@@ -1,0 +1,432 @@
+{
+  "schemaVersion": "1.0.0",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "sampleRate": 48000,
+  "durationInFrames": 4056,
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "title": "Gen-Audio governance case: prove every artifact before it can speak",
+      "body": "Governance view: every apparent capability should answer three questions. What code implements it, what external dependency can execute it, and what immutable evidence proves the result? A fixture, mock response or configured adapter does not answer those questions by itself.",
+      "narration": "Governance view: every apparent capability should answer three questions. What code implements it, what external dependency can execute it, and what immutable evidence proves the result? A fixture, mock response or configured adapter does not answer those questions by itself.",
+      "claims": [
+        "gen-audio is a Python 3.14 toolkit whose publish chain produces mono 24 kHz audio; cube revision is a separate heuristic and does not replace that chain.",
+        "The engine registry is not a runtime loader, and model packs, checkpoints, ONNX files and PersonaPlex weights remain outside the repository.",
+        "The repository builds per-node service URLs, health and readiness JSON, and Power Table rows, but it does not include an APIM policy or start a production Serve deployment.",
+        "Vendor connectors return mock envelopes unless the explicit live flag and credentials enable an HTTP call; MCP initialize is stateless, while ACP maintains an in-memory session identifier until cancellation.",
+        "The asset model derives a stable identifier from an allowlisted, digest-bound identity projection, separating hashed identity from unhashed relations, display and extensions.",
+        "Agent Yankers enforces recorded consent for both agents and people; the default transport and show-audio adapters are not production call or speech runtimes.",
+        "Windows packaging is defined around a Tauri NSIS/MSI build and sidecar MCP handshake, while MP3, LUFS, endpoint auth, GPU cancellation and chunk-and-stitch remain open production work."
+      ],
+      "claimSources": [
+        "Architecture",
+        "Architecture",
+        "Per-node Serve and APIM",
+        "Connectors",
+        "Asset object model v1",
+        "Agent Yankers",
+        "Production completion"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-python",
+          "sourceTitle": "Architecture",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ARCHITECTURE.md"
+        },
+        {
+          "evidenceId": "ev-publish",
+          "sourceTitle": "Architecture",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ARCHITECTURE.md"
+        },
+        {
+          "evidenceId": "ev-registry",
+          "sourceTitle": "Architecture",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ARCHITECTURE.md"
+        },
+        {
+          "evidenceId": "ev-weights",
+          "sourceTitle": "Voices",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/VOICES.md"
+        },
+        {
+          "evidenceId": "ev-serve",
+          "sourceTitle": "Per-node Serve and APIM",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/SERVE_APIM.md"
+        },
+        {
+          "evidenceId": "ev-power",
+          "sourceTitle": "Per-node Serve and APIM",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/SERVE_APIM.md"
+        },
+        {
+          "evidenceId": "ev-live",
+          "sourceTitle": "Connectors",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/CONNECTORS.md"
+        },
+        {
+          "evidenceId": "ev-mcp",
+          "sourceTitle": "Connectors",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/CONNECTORS.md"
+        },
+        {
+          "evidenceId": "ev-acp",
+          "sourceTitle": "Architecture",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ARCHITECTURE.md"
+        },
+        {
+          "evidenceId": "ev-asset",
+          "sourceTitle": "Asset object model v1",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ASSET_OBJECT_MODEL.md"
+        },
+        {
+          "evidenceId": "ev-consent",
+          "sourceTitle": "Agent Yankers",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/AGENT_YANKERS.md"
+        },
+        {
+          "evidenceId": "ev-stub",
+          "sourceTitle": "Agent Yankers",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/AGENT_YANKERS.md"
+        },
+        {
+          "evidenceId": "ev-windows",
+          "sourceTitle": "Production completion",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/PRODUCTION_COMPLETION_SPEC.md"
+        },
+        {
+          "evidenceId": "ev-open",
+          "sourceTitle": "Production completion",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/PRODUCTION_COMPLETION_SPEC.md"
+        }
+      ],
+      "assetIds": [],
+      "visual": null,
+      "visualId": null,
+      "decision": "Accept Gen-Audio for a governed pilot only when source, model, connector, node, consent and output evidence form one reviewable chain owned by the platform engineering gatekeeper.",
+      "startFrame": 0,
+      "durationInFrames": 691,
+      "endFrame": 691,
+      "speechStartFrame": 8,
+      "speechEndFrame": 683
+    },
+    {
+      "id": "source-contract",
+      "kind": "section",
+      "title": "1. Separate source-backed code from external execution",
+      "body": "At the pinned commit, the Python package and its Tauri shell define contracts and orchestration. They do not bundle model weights, vendor secrets or a private production node. The engineering reviewer must therefore pair each code claim with the external artifact that makes that path executable.",
+      "narration": "At the pinned commit, the Python package and its Tauri shell define contracts and orchestration. They do not bundle model weights, vendor secrets or a private production node. The engineering reviewer must therefore pair each code claim with the external artifact that makes that path executable.",
+      "claims": [
+        "The engine registry is not a runtime loader, and model packs, checkpoints, ONNX files and PersonaPlex weights remain outside the repository.",
+        "Windows packaging is defined around a Tauri NSIS/MSI build and sidecar MCP handshake, while MP3, LUFS, endpoint auth, GPU cancellation and chunk-and-stitch remain open production work."
+      ],
+      "claimSources": [
+        "Architecture",
+        "Production completion"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-registry",
+          "sourceTitle": "Architecture",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ARCHITECTURE.md"
+        },
+        {
+          "evidenceId": "ev-weights",
+          "sourceTitle": "Voices",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/VOICES.md"
+        },
+        {
+          "evidenceId": "ev-windows",
+          "sourceTitle": "Production completion",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/PRODUCTION_COMPLETION_SPEC.md"
+        },
+        {
+          "evidenceId": "ev-open",
+          "sourceTitle": "Production completion",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/PRODUCTION_COMPLETION_SPEC.md"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "marp",
+        "source": "# EVIDENCE CLASSES\n\n| IMPLEMENTED | CONFIGURED | NOT INCLUDED |\n|---|---|---|\n| parser + publish | endpoint env | model weights |\n| per-node URL | APIM rows | credentials |\n| protocol tools | live flag | private node |\n\n## REVIEW EACH CLASS DIFFERENTLY",
+        "caption": "Governance starts by preventing implemented, configured and absent dependencies from collapsing together."
+      },
+      "visualId": "01-source-contract",
+      "decision": "Accept Gen-Audio for a governed pilot only when source, model, connector, node, consent and output evidence form one reviewable chain owned by the platform engineering gatekeeper.",
+      "startFrame": 691,
+      "durationInFrames": 711,
+      "endFrame": 1402,
+      "speechStartFrame": 699,
+      "speechEndFrame": 1394
+    },
+    {
+      "id": "identity-chain",
+      "kind": "section",
+      "title": "2. Make the asset graph the audit spine",
+      "body": "The asset envelope turns canonical fields, media checksums and parent identifiers into a stable unit of identity. Relations remain available for inspection, but they do not silently rewrite that identity. A reviewer can follow which script, source, model record and generated media contributed to a published WAV without trusting a display title.",
+      "narration": "The asset envelope turns canonical fields, media checksums and parent identifiers into a stable unit of identity. Relations remain available for inspection, but they do not silently rewrite that identity. A reviewer can follow which script, source, model record and generated media contributed to a published WAV without trusting a display title.",
+      "claims": [
+        "The asset model derives a stable identifier from an allowlisted, digest-bound identity projection, separating hashed identity from unhashed relations, display and extensions.",
+        "gen-audio is a Python 3.14 toolkit whose publish chain produces mono 24 kHz audio; cube revision is a separate heuristic and does not replace that chain."
+      ],
+      "claimSources": [
+        "Asset object model v1",
+        "Architecture"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-asset",
+          "sourceTitle": "Asset object model v1",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ASSET_OBJECT_MODEL.md"
+        },
+        {
+          "evidenceId": "ev-python",
+          "sourceTitle": "Architecture",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ARCHITECTURE.md"
+        },
+        {
+          "evidenceId": "ev-publish",
+          "sourceTitle": "Architecture",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ARCHITECTURE.md"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "mermaid",
+        "source": "graph LR\n source[\"PINNED SOURCE\"] --> script[\"SCRIPT / CAST\"]\n model[\"MODEL BYTES\"] --> render[\"RENDER\"]\n script --> render\n render --> media[\"AUDIO SHA256\"]\n source --> media\n media --> package[\"ASSET UID\"]\n package --> reviewer[\"REVIEWABLE LINEAGE\"]",
+        "caption": "The audit spine links pinned inputs and generated bytes to a stable asset identity."
+      },
+      "visualId": "02-identity-chain",
+      "decision": "Accept Gen-Audio for a governed pilot only when source, model, connector, node, consent and output evidence form one reviewable chain owned by the platform engineering gatekeeper.",
+      "startFrame": 1402,
+      "durationInFrames": 891,
+      "endFrame": 2293,
+      "speechStartFrame": 1410,
+      "speechEndFrame": 2285
+    },
+    {
+      "id": "permission-chain",
+      "kind": "section",
+      "title": "3. Preserve honest negative evidence",
+      "body": "Connector credentials do not authorize a call unless the explicit live switch is also set. Missing consent blocks Agent Yankers before transport probing, and the default transport refuses to open a real call. These are meaningful negative receipts: the platform remains safe precisely because unavailable, mock and refused states stay visible.",
+      "narration": "Connector credentials do not authorize a call unless the explicit live switch is also set. Missing consent blocks Agent Yankers before transport probing, and the default transport refuses to open a real call. These are meaningful negative receipts: the platform remains safe precisely because unavailable, mock and refused states stay visible.",
+      "claims": [
+        "Vendor connectors return mock envelopes unless the explicit live flag and credentials enable an HTTP call; MCP initialize is stateless, while ACP maintains an in-memory session identifier until cancellation.",
+        "Agent Yankers enforces recorded consent for both agents and people; the default transport and show-audio adapters are not production call or speech runtimes."
+      ],
+      "claimSources": [
+        "Connectors",
+        "Agent Yankers"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-live",
+          "sourceTitle": "Connectors",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/CONNECTORS.md"
+        },
+        {
+          "evidenceId": "ev-mcp",
+          "sourceTitle": "Connectors",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/CONNECTORS.md"
+        },
+        {
+          "evidenceId": "ev-acp",
+          "sourceTitle": "Architecture",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ARCHITECTURE.md"
+        },
+        {
+          "evidenceId": "ev-consent",
+          "sourceTitle": "Agent Yankers",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/AGENT_YANKERS.md"
+        },
+        {
+          "evidenceId": "ev-stub",
+          "sourceTitle": "Agent Yankers",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/AGENT_YANKERS.md"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart TD\n request[\"REQUEST\"] --> credential{\"CREDENTIAL + LIVE?\"}\n credential -->|no| mock[\"MOCK / TOKEN PRESENT\"]\n credential -->|yes| call[\"LIVE CALL\"]\n request --> consent{\"RECORDED CONSENT?\"}\n consent -->|no| refuse[\"REFUSE BEFORE TRANSPORT\"]\n consent -->|yes| transport{\"RUNTIME AVAILABLE?\"}\n transport -->|no| unavailable[\"INTEGRATION UNAVAILABLE\"]",
+        "caption": "Honest refusal and mock states are retained as governance evidence."
+      },
+      "visualId": "03-permission-chain",
+      "decision": "Accept Gen-Audio for a governed pilot only when source, model, connector, node, consent and output evidence form one reviewable chain owned by the platform engineering gatekeeper.",
+      "startFrame": 2293,
+      "durationInFrames": 851,
+      "endFrame": 3144,
+      "speechStartFrame": 2301,
+      "speechEndFrame": 3135
+    },
+    {
+      "id": "release-board",
+      "kind": "section",
+      "title": "4. Use a gate board with named evidence owners",
+      "body": "The platform owner records the Windows NSIS and MSI outputs, sidecar protocol handshake, per-node health and readiness, APIM backend policy, model hashes, connector probes and refusal tests. Open controls remain open. The pilot advances only when each row has a digest, a result and an accountable verifier; otherwise the board blocks.",
+      "narration": "The platform owner records the Windows NSIS and MSI outputs, sidecar protocol handshake, per-node health and readiness, APIM backend policy, model hashes, connector probes and refusal tests. Open controls remain open. The pilot advances only when each row has a digest, a result and an accountable verifier; otherwise the board blocks.",
+      "claims": [
+        "The repository builds per-node service URLs, health and readiness JSON, and Power Table rows, but it does not include an APIM policy or start a production Serve deployment.",
+        "Windows packaging is defined around a Tauri NSIS/MSI build and sidecar MCP handshake, while MP3, LUFS, endpoint auth, GPU cancellation and chunk-and-stitch remain open production work."
+      ],
+      "claimSources": [
+        "Per-node Serve and APIM",
+        "Production completion"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-serve",
+          "sourceTitle": "Per-node Serve and APIM",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/SERVE_APIM.md"
+        },
+        {
+          "evidenceId": "ev-power",
+          "sourceTitle": "Per-node Serve and APIM",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/SERVE_APIM.md"
+        },
+        {
+          "evidenceId": "ev-windows",
+          "sourceTitle": "Production completion",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/PRODUCTION_COMPLETION_SPEC.md"
+        },
+        {
+          "evidenceId": "ev-open",
+          "sourceTitle": "Production completion",
+          "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/PRODUCTION_COMPLETION_SPEC.md"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "marp",
+        "source": "# PILOT RELEASE BOARD\n\n| CONTROL | EVIDENCE | OWNER |\n|---|---|---|\n| Windows package | NSIS + MSI hashes | platform |\n| Node service | health + ready probes | operator |\n| APIM path | policy + backend row | gateway |\n| Connectors | live or explicit mock | integration |\n| Assets | media + lineage digests | producer |\n\n**NO DIGEST, NO RESULT, NO GATE.**",
+        "caption": "Named owners convert the architecture into a reviewable production gate."
+      },
+      "visualId": "04-release-board",
+      "decision": "Accept Gen-Audio for a governed pilot only when source, model, connector, node, consent and output evidence form one reviewable chain owned by the platform engineering gatekeeper.",
+      "startFrame": 3144,
+      "durationInFrames": 912,
+      "endFrame": 4056,
+      "speechStartFrame": 3152,
+      "speechEndFrame": 4040
+    }
+  ],
+  "subtitleCues": [
+    {
+      "text": "Governance view: every apparent capability should answer three questions.",
+      "startFrame": 8,
+      "endFrame": 188,
+      "sourceSegmentIndex": 0,
+      "sceneId": "title"
+    },
+    {
+      "text": "What code implements it, what external dependency can execute it, and what immutable evidence proves the result?",
+      "startFrame": 188,
+      "endFrame": 464,
+      "sourceSegmentIndex": 0,
+      "sceneId": "title"
+    },
+    {
+      "text": "A fixture, mock response or configured adapter does not answer those questions by itself.",
+      "startFrame": 464,
+      "endFrame": 683,
+      "sourceSegmentIndex": 0,
+      "sceneId": "title"
+    },
+    {
+      "text": "At the pinned commit, the Python package and its Tauri shell define contracts and orchestration.",
+      "startFrame": 699,
+      "endFrame": 926,
+      "sourceSegmentIndex": 1,
+      "sceneId": "source-contract"
+    },
+    {
+      "text": "They do not bundle model weights, vendor secrets or a private production node.",
+      "startFrame": 926,
+      "endFrame": 1110,
+      "sourceSegmentIndex": 1,
+      "sceneId": "source-contract"
+    },
+    {
+      "text": "The engineering reviewer must therefore pair each code claim with the external artifact that makes that path executable.",
+      "startFrame": 1110,
+      "endFrame": 1394,
+      "sourceSegmentIndex": 1,
+      "sceneId": "source-contract"
+    },
+    {
+      "text": "The asset envelope turns canonical fields, media checksums and parent identifiers into a stable unit of identity.",
+      "startFrame": 1410,
+      "endFrame": 1697,
+      "sourceSegmentIndex": 2,
+      "sceneId": "identity-chain"
+    },
+    {
+      "text": "Relations remain available for inspection, but they do not silently rewrite that identity.",
+      "startFrame": 1697,
+      "endFrame": 1926,
+      "sourceSegmentIndex": 2,
+      "sceneId": "identity-chain"
+    },
+    {
+      "text": "A reviewer can follow which script, source, model record and generated media contributed to a published WAV without trusting a display title.",
+      "startFrame": 1926,
+      "endFrame": 2285,
+      "sourceSegmentIndex": 2,
+      "sceneId": "identity-chain"
+    },
+    {
+      "text": "Connector credentials do not authorize a call unless the explicit live switch is also set.",
+      "startFrame": 2301,
+      "endFrame": 2521,
+      "sourceSegmentIndex": 3,
+      "sceneId": "permission-chain"
+    },
+    {
+      "text": "Missing consent blocks Agent Yankers before transport probing, and the default transport refuses to open a real call.",
+      "startFrame": 2521,
+      "endFrame": 2807,
+      "sourceSegmentIndex": 3,
+      "sceneId": "permission-chain"
+    },
+    {
+      "text": "These are meaningful negative receipts: the platform remains safe precisely because unavailable, mock and refused states stay visible.",
+      "startFrame": 2807,
+      "endFrame": 3135,
+      "sourceSegmentIndex": 3,
+      "sceneId": "permission-chain"
+    },
+    {
+      "text": "The platform owner records the Windows NSIS and MSI outputs, sidecar protocol handshake, per-node health and readiness, APIM backend policy, model hashes, connector probes and refusal tests.",
+      "startFrame": 3152,
+      "endFrame": 3659,
+      "sourceSegmentIndex": 4,
+      "sceneId": "release-board"
+    },
+    {
+      "text": "Open controls remain open.",
+      "startFrame": 3659,
+      "endFrame": 3728,
+      "sourceSegmentIndex": 4,
+      "sceneId": "release-board"
+    },
+    {
+      "text": "The pilot advances only when each row has a digest, a result and an accountable verifier; otherwise the board blocks.",
+      "startFrame": 3728,
+      "endFrame": 4040,
+      "sourceSegmentIndex": 4,
+      "sceneId": "release-board"
+    }
+  ],
+  "narrationTimingProvenance": {
+    "source": "audio/narration-metadata.json",
+    "cueSource": "narration-metadata.segments",
+    "cueMode": "global-subtitle-cues",
+    "sceneTimingMode": "metadata-scene-id-ranges",
+    "sceneIdsPresent": true,
+    "segmentCount": 5,
+    "cueCount": 15
+  }
+}

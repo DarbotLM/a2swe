@@ -6,7 +6,8 @@ import generatedCatalog from '../../data/library.json';
 import './library.css';
 
 type CatalogProject = (typeof generatedCatalog.projects)[number];
-export type Video = CatalogProject['revisions'][number] & {
+export type Video = Omit<CatalogProject['revisions'][number], 'visualRegeneration'> & {
+  externalEvidence?: string[];
   visualLabel?: string;
   visualGroupId?: string;
   originalSource?: string;
@@ -22,6 +23,7 @@ export type Template = Omit<(typeof catalog.templates)[number], 'image'> & {
 };
 export const videos = catalog.projects.flatMap((project) => project.revisions).filter((video) => video.movie);
 export const sourceUrl = (source: string) =>
+  /^https:\/\/github\.com\/swe-swarm\/agentconker\/blob\/[a-f0-9]{40}\//.test(source) ? source :
   `https://github.com/DarbotLM/a2swe/blob/main/${source.split('/').map(encodeURIComponent).join('/')}`;
 export const minutes = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, '0')}`;
 
@@ -53,6 +55,7 @@ export function SourceLink({source, children}: {source: string; children?: React
 
 export function Poster({video}: {video: Video}) {
   const src = useBaseUrl(`/${video.poster}`);
+  if (!video.poster) return <div className="library-unrendered"><strong>SWE Swarm source</strong><p>Simulated gameplay</p></div>;
   return <img className="library-poster" src={src} alt={`${video.title}, frame captured at two seconds`} loading="lazy" width={640} height={360} />;
 }
 

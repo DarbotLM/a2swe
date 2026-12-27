@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "1.0.0",
+  "audience": {
+    "schemaVersion": "1.0.0",
+    "profile": "technical-leader",
+    "label": "Technical leaders, platform operators, engineering managers, and bakeoff reviewers",
+    "context": "general"
+  },
+  "provenance": {
+    "contentId": "gen-audio",
+    "contentDigest": "c63dd94d1e4194c76b1744edcf08c000c2700a9e3494db83fd07caf780bd9348",
+    "domainDigest": "6dce1f7d7e57a96d11d4bc34c94b1d76dba0e846a06aa11ca60a7038f0c4e9aa",
+    "canonicalFacts": "canonical/content-ir.json",
+    "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
+  },
+  "authoringInstructions": "Target audience: Technical leaders, platform operators, engineering managers, and bakeoff reviewers. Context: General project. Lead with architectural fit and the engineering decision. Explain integration boundaries, dependencies, validation criteria and failure modes with source-backed detail. Decision focus: Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate. Keep research and canonical claim wording/evidence unchanged across audiences. Store perspective in agent/audience-perspective.json; use the overlay for narrative, questions and implications, never as a source of facts. EBC uses Present slides, humans use the wiki and agents use agent cards. Read release/outputs/audience/technical-leader/generation-handoff.json when adapting future video scripts, narration or presentations.",
+  "decision": {
+    "canonical": "Accept Gen-Audio for a governed pilot only when source, model, connector, node, consent and output evidence form one reviewable chain owned by the platform engineering gatekeeper.",
+    "perspective": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate."
+  },
+  "title": "Gen-Audio governance case: prove every artifact before it can speak",
+  "summary": "Governance view: every apparent capability should answer three questions. What code implements it, what external dependency can execute it, and what immutable evidence proves the result? A fixture, mock response or configured adapter does not answer those questions by itself.",
+  "videoScript": {
+    "narrativeGuidance": "Lead with architectural fit and the engineering decision. Explain integration boundaries, dependencies, validation criteria and failure modes with source-backed detail.",
+    "canonicalNarration": "Governance view: every apparent capability should answer three questions. What code implements it, what external dependency can execute it, and what immutable evidence proves the result? A fixture, mock response or configured adapter does not answer those questions by itself.\n\nAt the pinned commit, the Python package and its Tauri shell define contracts and orchestration. They do not bundle model weights, vendor secrets or a private production node. The engineering reviewer must therefore pair each code claim with the external artifact that makes that path executable.\n\nThe asset envelope turns canonical fields, media checksums and parent identifiers into a stable unit of identity. Relations remain available for inspection, but they do not silently rewrite that identity. A reviewer can follow which script, source, model record and generated media contributed to a published WAV without trusting a display title.\n\nConnector credentials do not authorize a call unless the explicit live switch is also set. Missing consent blocks Agent Yankers before transport probing, and the default transport refuses to open a real call. These are meaningful negative receipts: the platform remains safe precisely because unavailable, mock and refused states stay visible.\n\nThe platform owner records the Windows NSIS and MSI outputs, sidecar protocol handshake, per-node health and readiness, APIM backend policy, model hashes, connector probes and refusal tests. Open controls remain open. The pilot advances only when each row has a digest, a result and an accountable verifier; otherwise the board blocks.",
+    "scenes": [
+      {
+        "sectionId": "source-contract",
+        "title": "1. Separate source-backed code from external execution",
+        "sourceNarration": "At the pinned commit, the Python package and its Tauri shell define contracts and orchestration. They do not bundle model weights, vendor secrets or a private production node. The engineering reviewer must therefore pair each code claim with the external artifact that makes that path executable.",
+        "speakerNotes": "Code presence is not equivalent to deployment capability.",
+        "claimIds": [
+          "c2",
+          "c7"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "1. Separate source-backed code from external execution: What architecture and integration assumptions need validation?",
+            "1. Separate source-backed code from external execution: Which dependencies, failure modes and security boundaries affect adoption?",
+            "1. Separate source-backed code from external execution: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      },
+      {
+        "sectionId": "identity-chain",
+        "title": "2. Make the asset graph the audit spine",
+        "sourceNarration": "The asset envelope turns canonical fields, media checksums and parent identifiers into a stable unit of identity. Relations remain available for inspection, but they do not silently rewrite that identity. A reviewer can follow which script, source, model record and generated media contributed to a published WAV without trusting a display title.",
+        "speakerNotes": "The stable identifier is a provenance control, not proof that the underlying model was available.",
+        "claimIds": [
+          "c5",
+          "c1"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "2. Make the asset graph the audit spine: What architecture and integration assumptions need validation?",
+            "2. Make the asset graph the audit spine: Which dependencies, failure modes and security boundaries affect adoption?",
+            "2. Make the asset graph the audit spine: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      },
+      {
+        "sectionId": "permission-chain",
+        "title": "3. Preserve honest negative evidence",
+        "sourceNarration": "Connector credentials do not authorize a call unless the explicit live switch is also set. Missing consent blocks Agent Yankers before transport probing, and the default transport refuses to open a real call. These are meaningful negative receipts: the platform remains safe precisely because unavailable, mock and refused states stay visible.",
+        "speakerNotes": "Do not replace a refusal with synthetic speech, invented connector output or a success-shaped placeholder.",
+        "claimIds": [
+          "c4",
+          "c6"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "3. Preserve honest negative evidence: What architecture and integration assumptions need validation?",
+            "3. Preserve honest negative evidence: Which dependencies, failure modes and security boundaries affect adoption?",
+            "3. Preserve honest negative evidence: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      },
+      {
+        "sectionId": "release-board",
+        "title": "4. Use a gate board with named evidence owners",
+        "sourceNarration": "The platform owner records the Windows NSIS and MSI outputs, sidecar protocol handshake, per-node health and readiness, APIM backend policy, model hashes, connector probes and refusal tests. Open controls remain open. The pilot advances only when each row has a digest, a result and an accountable verifier; otherwise the board blocks.",
+        "speakerNotes": "Proposed ownership: platform engineering owns deployment and the release gate; artifact authors own their source receipts.",
+        "claimIds": [
+          "c3",
+          "c7"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "4. Use a gate board with named evidence owners: What architecture and integration assumptions need validation?",
+            "4. Use a gate board with named evidence owners: Which dependencies, failure modes and security boundaries affect adoption?",
+            "4. Use a gate board with named evidence owners: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      }
+    ]
+  },
+  "presentation": {
+    "view": "present.html",
+    "slideOrder": [
+      "source-contract",
+      "identity-chain",
+      "permission-chain",
+      "release-board"
+    ]
+  },
+  "citations": [
+    {
+      "evidenceId": "ev-python",
+      "sourceTitle": "Architecture",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ARCHITECTURE.md",
+      "retrievedAt": "2026-11-20T12:24:19.510Z"
+    },
+    {
+      "evidenceId": "ev-publish",
+      "sourceTitle": "Architecture",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ARCHITECTURE.md",
+      "retrievedAt": "2026-11-20T12:24:19.510Z"
+    },
+    {
+      "evidenceId": "ev-registry",
+      "sourceTitle": "Architecture",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ARCHITECTURE.md",
+      "retrievedAt": "2026-11-20T12:24:19.510Z"
+    },
+    {
+      "evidenceId": "ev-weights",
+      "sourceTitle": "Voices",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/VOICES.md",
+      "retrievedAt": "2026-11-20T12:24:19.589Z"
+    },
+    {
+      "evidenceId": "ev-serve",
+      "sourceTitle": "Per-node Serve and APIM",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/SERVE_APIM.md",
+      "retrievedAt": "2026-11-20T12:24:19.518Z"
+    },
+    {
+      "evidenceId": "ev-power",
+      "sourceTitle": "Per-node Serve and APIM",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/SERVE_APIM.md",
+      "retrievedAt": "2026-11-20T12:24:19.518Z"
+    },
+    {
+      "evidenceId": "ev-live",
+      "sourceTitle": "Connectors",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/CONNECTORS.md",
+      "retrievedAt": "2026-11-20T12:24:19.529Z"
+    },
+    {
+      "evidenceId": "ev-mcp",
+      "sourceTitle": "Connectors",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/CONNECTORS.md",
+      "retrievedAt": "2026-11-20T12:24:19.529Z"
+    },
+    {
+      "evidenceId": "ev-acp",
+      "sourceTitle": "Architecture",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ARCHITECTURE.md",
+      "retrievedAt": "2026-11-20T12:24:19.510Z"
+    },
+    {
+      "evidenceId": "ev-asset",
+      "sourceTitle": "Asset object model v1",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/ASSET_OBJECT_MODEL.md",
+      "retrievedAt": "2026-11-20T12:24:19.543Z"
+    },
+    {
+      "evidenceId": "ev-consent",
+      "sourceTitle": "Agent Yankers",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/AGENT_YANKERS.md",
+      "retrievedAt": "2026-11-20T12:24:19.562Z"
+    },
+    {
+      "evidenceId": "ev-stub",
+      "sourceTitle": "Agent Yankers",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/AGENT_YANKERS.md",
+      "retrievedAt": "2026-11-20T12:24:19.562Z"
+    },
+    {
+      "evidenceId": "ev-windows",
+      "sourceTitle": "Production completion",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/PRODUCTION_COMPLETION_SPEC.md",
+      "retrievedAt": "2026-11-20T12:24:19.571Z"
+    },
+    {
+      "evidenceId": "ev-open",
+      "sourceTitle": "Production completion",
+      "canonicalUrl": "https://raw.githubusercontent.com/darbotlabs/gen-audio/1ade3411d21b13c87032635e7c19d755e20a3841/docs/PRODUCTION_COMPLETION_SPEC.md",
+      "retrievedAt": "2026-11-20T12:24:19.571Z"
+    }
+  ]
+}

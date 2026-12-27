@@ -78,7 +78,8 @@ class PipelineTests(unittest.TestCase):
         self.assertIn('No frames', result.stdout + result.stderr)
 
     def test_english_chunks_and_generated_timeline(self):
-        module = self.load_tts()
+        with patch.dict(os.environ, {'KOKORO_VOICE': 'am_liam'}):
+            module = self.load_tts()
         chunks_seen = []
 
         async def fake_synthesis(chunks, sep=' '):

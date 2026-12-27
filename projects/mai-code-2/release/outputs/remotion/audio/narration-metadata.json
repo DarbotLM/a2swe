@@ -94,7 +94,7 @@
     "rms": 0.03902179880676372
   },
   "requestedDurationSeconds": 108.0,
-  "requirementsLockSha256": "0dad9987e0adc0574ed09bfa475005edf2828c21ac06f168664384bb5fb58d8c",
+  "requirementsLockSha256": "645edd503b8edc2e568125728fd8b2a3a722fe5fbd808a98723b5a71d73d6228",
   "sampleRate": 48000,
   "schemaVersion": "1.0.0",
   "segments": [
@@ -167,14 +167,14 @@
     ],
     "phonemesSha256": "b27be48188bd8fba0eb130f5a9d129b0881feaeb5a45ae3ecc18e5a27655ff06",
     "phonemizer": "misaki",
-    "profileId": "am_michael",
+    "profileId": "optimus",
     "recipe": [
       {
-        "voiceId": "am_michael",
+        "voiceId": "am_fenrir",
         "weight": 1.0
       }
     ],
-    "speed": 1,
+    "speed": 0.97,
     "spokenSegments": [
       "Send hard multi-file work to M A I code two and routine volume to code two flash.",
       "Use Code 2 for refactors. Use Flash for explanations and routine fixes.",
@@ -183,14 +183,14 @@
       "Code 2 is in GitHub Copilot. Flash is limited Foundry preview.",
       "Review output in a sandbox with least privilege. Jailbreak risk remains."
     ],
-    "voiceTensorSha256": "1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1"
+    "voiceTensorSha256": "c27989f741f7ee34d273a39d8a595cc0837d35f5ced9a29b7cc162614616df43"
   },
   "voiceProfile": {
-    "description": "Stock Kokoro English style pack.",
-    "id": "am_michael",
-    "kind": "stock",
+    "description": "Assertive product review.",
+    "id": "optimus",
+    "kind": "persona",
     "language": "a",
-    "name": "Michael (stock, US)",
+    "name": "Optimus Timelarp (Gen-Audio persona)",
     "pronunciations": {
       "Code 2 Flash": "code two flash",
       "Cowork": "co-work",
@@ -198,6 +198,8 @@
       "MAI Code 2": "M A I code two",
       "SWE Atlas": "S W E atlas"
     },
-    "speed": 1
+    "source": "Gen-Audio persona; a2swe stock-pack interpretation",
+    "speed": 0.97,
+    "voiceId": "am_fenrir"
   }
 }

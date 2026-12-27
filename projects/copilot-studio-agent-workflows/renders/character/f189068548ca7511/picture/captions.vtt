@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.167 --> 00:00:03.967
+Build the deterministic spine with agent flows, and add agents
+
+00:00:03.967 --> 00:00:07.800
+only where judgment is needed. Both now live in one
+
+00:00:07.800 --> 00:00:11.600
+studio: a flow starts from a trigger, runs actions, and
+
+00:00:11.600 --> 00:00:15.433
+can run prompts, call agents and pause for human review.
+
+00:00:15.767 --> 00:00:20.033
+Generative orchestration does the routing. For each request or event it picks
+
+00:00:20.033 --> 00:00:24.300
+the tools, knowledge, topics and other agents to use. If an environment
+
+00:00:24.300 --> 00:00:28.567
+needs predictable trigger phrases, an admin can hold it to classic orchestration.
+
+00:00:28.900 --> 00:00:33.433
+So when do we split the work? Agents can hand off to
+
+00:00:33.433 --> 00:00:37.967
+each other. Child agents stay lightweight inside the main agent; connected agents
+
+00:00:37.967 --> 00:00:42.500
+live outside it. Multi-agent orchestration is a design choice, not the default.
+
+00:00:42.833 --> 00:00:46.900
+Connect an MCP server and every tool and resource it publishes
+
+00:00:46.900 --> 00:00:50.967
+shows up in Copilot Studio, and stays current as the server
+
+00:00:50.967 --> 00:00:55.033
+changes. The catch is trust: external servers are the maker's responsibility.
+
+00:00:55.367 --> 00:00:59.000
+The open question is ownership. Before a server joins the
+
+00:00:59.000 --> 00:01:02.300
+agent's tools, someone has to vouch for it, because
+
+00:01:02.300 --> 00:01:05.600
+the tool list will change whenever that server does.
+
+00:01:05.933 --> 00:01:10.267
+Raybot proves the pattern end to end: a Coral-runtime agent on
+
+00:01:10.267 --> 00:01:14.633
+Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in
+
+00:01:14.633 --> 00:01:18.600
+its tools and an audit of the new Workflows designer.
+
+00:01:18.600 --> 00:01:22.600
+Start there, then add agents only where they earn it.

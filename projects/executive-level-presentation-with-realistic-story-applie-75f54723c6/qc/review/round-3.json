@@ -1,0 +1,39 @@
+{
+  "round": 3,
+  "lens": "audience-narrative",
+  "formatsReviewed": ["html", "adaptiveDeck", "pptx", "docx", "pdf", "png", "jpeg", "remotion"],
+  "findings": [
+    {
+      "id": "opening",
+      "severity": "low",
+      "status": "resolved",
+      "message": "Narration, summary, slide 1 and the executive Present view all open with the decision in plain words (approve one bounded AI-assisted claims pilot once a named executive owns it and regulator-expected governance is in place). The opening is not a banned stock opener from library/assets/narration-style.json and is not taken from another project.",
+      "formats": ["html", "adaptiveDeck", "pptx", "docx", "pdf", "remotion"]
+    },
+    {
+      "id": "sequencing",
+      "severity": "low",
+      "status": "resolved",
+      "message": "Order is decision, regulatory expectation, claims-law exposure, accountable executive with an illustrative story, then pilot boundary and next action. It follows the executive decision focus (outcome, sponsor, investment boundary, evidence) and avoids a feature walkthrough. The four sections are consistent across formats and with canonical/content-ir.json.",
+      "formats": ["html", "adaptiveDeck", "pptx", "docx", "pdf"]
+    },
+    {
+      "id": "business-impact-thin",
+      "severity": "medium",
+      "status": "open",
+      "message": "Business impact is argued through regulatory exposure and accountability, not through productivity or cost. This is deliberate: the sole source supports no outcome figures and none were invented. The deck says outcome evidence is absent and the pilot must measure it. A second, authoritative outcome source would strengthen the case if it becomes available.",
+      "formats": ["html", "pptx", "docx", "pdf"]
+    },
+    {
+      "id": "carried-over-proposal-and-paraphrase",
+      "severity": "low",
+      "status": "open",
+      "message": "Carried over from round 2: the proportionality paraphrase and the unsourced but labeled story and pilot proposal remain accepted. The Character and Hybrid treatments repeat the same disclosures.",
+      "formats": ["html", "pptx", "docx", "pdf"]
+    }
+  ],
+  "toneFit": {
+    "score": 82,
+    "rubric": "Confident, plain and non-salesy: declarative sentences, explicit labels for proposal versus finding, no hype or invented numbers. Points withheld because the second half leans on compliance phrasing and the business upside is stated only by absence of evidence."
+  }
+}

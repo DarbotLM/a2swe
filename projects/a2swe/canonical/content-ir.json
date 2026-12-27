@@ -1,0 +1,305 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentId": "a2swe",
+  "domainDigest": "d8195fc9ce717e3de3a15283895e5ab704c0564a50b4f73a1a7e75c8f81ee59d",
+  "title": "a2swe: ground the agent, verify the explainer",
+  "audience": "Repository owners, engineering leaders, platform teams and presentation producers",
+  "decision": "Adopt the a2swe managed pipeline for one repository-backed pilot: bind claims to pinned evidence, generate the complete eight-format release from one brand theme, verify the package, then keep human review and publication as separate decisions.",
+  "language": "en",
+  "summary": "Use one repository-bound a2swe project to prove the evidence chain, generate the full eight-format release, inspect the editable and rendered surfaces, and hold publication separate from verification.",
+  "claims": [
+    {
+      "claimId": "c1",
+      "text": "a2swe is an evidence-bound research and development toolkit for domain SWE agents and eight-format explainer generation, spanning HTML, AdaptiveDeck, PPTX, DOCX, searchable PDF, PNG/JPEG overviews and a managed 1080p Remotion path.",
+      "evidenceIds": [
+        "ev-agent-first",
+        "ev-eight-formats"
+      ]
+    },
+    {
+      "claimId": "c2",
+      "text": "The managed architecture binds a ready DomainPack, matched ContentIR, RenderSpec and ApprovalManifest to one release, making the recorded digests the release authority rather than publication authorization.",
+      "evidenceIds": [
+        "ev-release-chain",
+        "ev-release-authority"
+      ]
+    },
+    {
+      "claimId": "c3",
+      "text": "The local workspace and floating widget share one bridge and agent session, and the one-prompt Generate path creates a domain SWE agent plus all eight formats with graded verification rounds.",
+      "evidenceIds": [
+        "ev-shared-bridge",
+        "ev-generate-all",
+        "ev-review-rounds"
+      ]
+    },
+    {
+      "claimId": "c4",
+      "text": "The Video Library's current Flipcard, ranking and SWE Swarm surfaces expose evidence, schema export, browser-local preferences and commit-pinned source media without turning those items into A2SWE QC scores or retained copies.",
+      "evidenceIds": [
+        "ev-flipcard-details",
+        "ev-local-ranking",
+        "ev-swarm-media"
+      ]
+    },
+    {
+      "claimId": "c5",
+      "text": "Darbot Agent Flow is a WIQD-compatible Microsoft 365 app package with four evidence-gated workflows, including an a2swe workflow for project creation, validation, release production and registered-output verification; tenant provisioning, validation, sharing and publishing still require authorization.",
+      "evidenceIds": [
+        "ev-agentflow-package",
+        "ev-agentflow-a2swe",
+        "ev-agentflow-gates"
+      ]
+    },
+    {
+      "claimId": "c6",
+      "text": "Bob can derive Classic, Character Story and Hybrid treatments from canonical project evidence and generation settings, with each treatment producing the same HTML, AdaptiveDeck, PowerPoint, Word, PDF, PNG, JPEG and narrated MP4 set.",
+      "evidenceIds": [
+        "ev-bob-treatments",
+        "ev-bob-formats"
+      ]
+    },
+    {
+      "claimId": "c7",
+      "text": "a2swe separates release integrity from publication authority: evidence freshness, independent evaluation and human approval remain prerequisites, and generating a package does not confer sharing or reuse rights.",
+      "evidenceIds": [
+        "ev-release-authority",
+        "ev-distribution-boundary",
+        "ev-prerequisites"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "evidenceId": "ev-agent-first",
+      "sourceTitle": "a2swe README",
+      "canonicalUrl": "https://github.com/DarbotLM/a2swe/blob/02d9b8b5e1b087cba6ed418c8854af17c776525d/README.md",
+      "retrievedAt": "2026-12-08T23:16:15.507Z"
+    },
+    {
+      "evidenceId": "ev-eight-formats",
+      "sourceTitle": "a2swe README",
+      "canonicalUrl": "https://github.com/DarbotLM/a2swe/blob/02d9b8b5e1b087cba6ed418c8854af17c776525d/README.md",
+      "retrievedAt": "2026-12-08T23:16:15.507Z"
+    },
+    {
+      "evidenceId": "ev-distribution-boundary",
+      "sourceTitle": "a2swe README",
+      "canonicalUrl": "https://github.com/DarbotLM/a2swe/blob/02d9b8b5e1b087cba6ed418c8854af17c776525d/README.md",
+      "retrievedAt": "2026-12-08T23:16:15.507Z"
+    },
+    {
+      "evidenceId": "ev-release-chain",
+      "sourceTitle": "System overview",
+      "canonicalUrl": "https://github.com/DarbotLM/a2swe/blob/02d9b8b5e1b087cba6ed418c8854af17c776525d/docs/content/architecture/system-overview.md",
+      "retrievedAt": "2026-12-08T23:16:15.507Z"
+    },
+    {
+      "evidenceId": "ev-release-authority",
+      "sourceTitle": "System overview",
+      "canonicalUrl": "https://github.com/DarbotLM/a2swe/blob/02d9b8b5e1b087cba6ed418c8854af17c776525d/docs/content/architecture/system-overview.md",
+      "retrievedAt": "2026-12-08T23:16:15.507Z"
+    },
+    {
+      "evidenceId": "ev-shared-bridge",
+      "sourceTitle": "Native desktop and agent widget",
+      "canonicalUrl": "https://github.com/DarbotLM/a2swe/blob/02d9b8b5e1b087cba6ed418c8854af17c776525d/docs/content/platform/desktop.md",
+      "retrievedAt": "2026-12-08T23:16:15.507Z"
+    },
+    {
+      "evidenceId": "ev-generate-all",
+      "sourceTitle": "Native desktop and agent widget",
+      "canonicalUrl": "https://github.com/DarbotLM/a2swe/blob/02d9b8b5e1b087cba6ed418c8854af17c776525d/docs/content/platform/desktop.md",
+      "retrievedAt": "2026-12-08T23:16:15.507Z"
+    },
+    {
+      "evidenceId": "ev-review-rounds",
+      "sourceTitle": "Native desktop and agent widget",
+      "canonicalUrl": "https://github.com/DarbotLM/a2swe/blob/02d9b8b5e1b087cba6ed418c8854af17c776525d/docs/content/platform/desktop.md",
+      "retrievedAt": "2026-12-08T23:16:15.507Z"
+    },
+    {
+      "evidenceId": "ev-flipcard-details",
+      "sourceTitle": "Video Library",
+      "canonicalUrl": "https://github.com/DarbotLM/a2swe/blob/02d9b8b5e1b087cba6ed418c8854af17c776525d/docs/content/platform/video-library.md",
+      "retrievedAt": "2026-12-08T23:16:15.507Z"
+    },
+    {
+      "evidenceId": "ev-local-ranking",
+      "sourceTitle": "Video Library",
+      "canonicalUrl": "https://github.com/DarbotLM/a2swe/blob/02d9b8b5e1b087cba6ed418c8854af17c776525d/docs/content/platform/video-library.md",
+      "retrievedAt": "2026-12-08T23:16:15.507Z"
+    },
+    {
+      "evidenceId": "ev-swarm-media",
+      "sourceTitle": "Video Library",
+      "canonicalUrl": "https://github.com/DarbotLM/a2swe/blob/02d9b8b5e1b087cba6ed418c8854af17c776525d/docs/content/platform/video-library.md",
+      "retrievedAt": "2026-12-08T23:16:15.507Z"
+    },
+    {
+      "evidenceId": "ev-agentflow-package",
+      "sourceTitle": "Darbot Agent Flow",
+      "canonicalUrl": "https://github.com/DarbotLM/a2swe/blob/02d9b8b5e1b087cba6ed418c8854af17c776525d/library/plugins/darbot-agentflow/README.md",
+      "retrievedAt": "2026-12-08T23:16:15.507Z"
+    },
+    {
+      "evidenceId": "ev-agentflow-a2swe",
+      "sourceTitle": "Darbot Agent Flow",
+      "canonicalUrl": "https://github.com/DarbotLM/a2swe/blob/02d9b8b5e1b087cba6ed418c8854af17c776525d/library/plugins/darbot-agentflow/README.md",
+      "retrievedAt": "2026-12-08T23:16:15.507Z"
+    },
+    {
+      "evidenceId": "ev-agentflow-gates",
+      "sourceTitle": "Darbot Agent Flow",
+      "canonicalUrl": "https://github.com/DarbotLM/a2swe/blob/02d9b8b5e1b087cba6ed418c8854af17c776525d/library/plugins/darbot-agentflow/README.md",
+      "retrievedAt": "2026-12-08T23:16:15.507Z"
+    },
+    {
+      "evidenceId": "ev-bob-treatments",
+      "sourceTitle": "Avatar and Bob production workflows",
+      "canonicalUrl": "https://github.com/DarbotLM/a2swe/blob/02d9b8b5e1b087cba6ed418c8854af17c776525d/docs/content/pipeline/narrative-production.md",
+      "retrievedAt": "2026-12-08T23:16:15.507Z"
+    },
+    {
+      "evidenceId": "ev-bob-formats",
+      "sourceTitle": "Avatar and Bob production workflows",
+      "canonicalUrl": "https://github.com/DarbotLM/a2swe/blob/02d9b8b5e1b087cba6ed418c8854af17c776525d/docs/content/pipeline/narrative-production.md",
+      "retrievedAt": "2026-12-08T23:16:15.507Z"
+    },
+    {
+      "evidenceId": "ev-prerequisites",
+      "sourceTitle": "a2swe Brand and Content Specification",
+      "canonicalUrl": "https://github.com/DarbotLM/a2swe/blob/02d9b8b5e1b087cba6ed418c8854af17c776525d/BRAND_CONTENT_SPEC.md",
+      "retrievedAt": "2026-12-08T23:16:15.507Z"
+    }
+  ],
+  "assets": [],
+  "sections": [
+    {
+      "sectionId": "evidence-first",
+      "title": "1. Ground the agent before the explainer",
+      "body": "a2swe starts with a named domain and source-bounded claims. A ready DomainPack becomes the shared input for ContentIR, presentation output and quality gates, so the agent, the deck and the narrated release trace to one evidence contract.",
+      "claimIds": [
+        "c1",
+        "c2"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Evidence: README overview and generation formats; System overview architecture and release authority. The project is pinned to commit 02d9b8b5e1b087cba6ed418c8854af17c776525d.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  sources[\"PINNED SOURCES\"] --> domain[\"READY DOMAINPACK\"]\n  domain --> content[\"CONTENTIR\"]\n  content --> release[\"DIGEST-BOUND RELEASE\"]\n  release --> formats[\"EIGHT FORMATS\"]",
+        "caption": "Pinned sources feed one ready domain, one content model and one digest-bound release."
+      }
+    },
+    {
+      "sectionId": "controlled-workspace",
+      "title": "2. One local workspace, one shared agent path",
+      "body": "The Tauri workspace and floating widget share one bridge and agent session. From one prompt, the Generate path can build the domain agent, create the presentation set and run graded checks without giving the UI a separate copy of project state.",
+      "claimIds": [
+        "c3"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Evidence: Native desktop and agent widget, Runtime boundaries and Workspace and agent context sections. This describes the checked-in implementation and documented local workflow, not an independent deployment certification.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  prompt[\"ONE PROMPT\"] --> bridge[\"SHARED BRIDGE\"]\n  bridge --> workspace[\"TAURI WORKSPACE\"]\n  bridge --> widget[\"FLOATING WIDGET\"]\n  bridge --> tools[\"CLI + MCP + ACP\"]\n  tools --> verify[\"GRADED CHECKS\"]",
+        "caption": "One prompt enters the same local bridge used by the workspace, widget and protocol surfaces."
+      }
+    },
+    {
+      "sectionId": "format-parity",
+      "title": "3. One theme, eight outputs, one parity manifest",
+      "body": "The managed pipeline emits web, editable Office, searchable document, raster and narrated video surfaces from the same canonical records. The parity manifest binds every output digest, while the terminal brand applies one palette, font hierarchy and visual system across the set.",
+      "claimIds": [
+        "c1",
+        "c2"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Evidence: README generation formats and System overview shared records. The current project intentionally uses the A2SWE terminal palette from the checked-in brand profile.",
+      "visual": {
+        "kind": "marp",
+        "source": "# COMPLETE RESOURCE SET\n\n| SOURCE | EDITABLE | REVIEW |\n|---|---|---|\n| HTML + AdaptiveDeck | PPTX + DOCX | PDF |\n| PNG + JPEG | Remotion project | narrated MP4 |\n\n**ONE CONTENT DIGEST**",
+        "caption": "Eight output formats remain bound to one content digest, brand theme and parity manifest."
+      }
+    },
+    {
+      "sectionId": "video-library",
+      "title": "4. The library explains evidence, not just playback",
+      "body": "The current Video Library adds Flipcard details with Overview, Evidence, Ranking, Comments and Schema tabs. Personal ranking stays local to the browser, and the SWE Swarm filter links to commit-pinned source media without rehosting it or treating the clips as A2SWE QC evidence.",
+      "claimIds": [
+        "c4"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Evidence: Video Library Flipcards and ranking and SWE Swarm source videos sections. Ranking is explicitly a personal preference, not a release approval or quality verdict.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart TB\n  catalog[\"VIDEO CATALOG\"] --> flipcard[\"FLIPCARD\"]\n  flipcard --> evidence[\"OVERVIEW + EVIDENCE\"]\n  flipcard --> ranking[\"BROWSER-LOCAL RANKING\"]\n  flipcard --> schema[\"FLIPCARD v0.1\"]\n  catalog --> swarm[\"PINNED SWE SWARM LINKS\"]",
+        "caption": "The library connects playback to evidence and schema while keeping preferences and external source media clearly scoped."
+      }
+    },
+    {
+      "sectionId": "agent-flow",
+      "title": "5. Agent Flow packages governed M365 workflows",
+      "body": "Darbot Agent Flow adds a WIQD-compatible package with gen-audio, yumlog, a2swe and insurance_progressive workflows. The a2swe skill creates and verifies an evidence-bound release, while provisioning, validation, sharing and publishing remain separately authorized Microsoft 365 lifecycle steps.",
+      "claimIds": [
+        "c5"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Evidence: Darbot Agent Flow overview, a2swe workflow and WIQD lifecycle sections. Source generation does not prove tenant policy, Store approval or runtime availability.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  package[\"DARBOT AGENT FLOW\"] --> audio[\"GEN-AUDIO\"]\n  package --> yumlog[\"YUMLOG\"]\n  package --> a2swe[\"A2SWE\"]\n  package --> insurance[\"INSURANCE PROGRESSIVE\"]\n  a2swe --> verify[\"VERIFY OUTPUTS\"]\n  verify --> lifecycle[\"EXPLICIT M365 AUTH\"]",
+        "caption": "Four evidence-gated workflows share one app package, with a separate authorization boundary for tenant lifecycle actions."
+      }
+    },
+    {
+      "sectionId": "narrative-options",
+      "title": "6. Expand the treatment, preserve the evidence",
+      "body": "Bob can turn one canonical project into Classic, Character Story and Hybrid treatments. Each treatment keeps the same eight-format delivery model, so narrative style changes without creating a second factual contract or bypassing the package's supported claims.",
+      "claimIds": [
+        "c6",
+        "c7"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Evidence: Avatar and Bob production workflows. The variants are narrative treatments; they do not create new evidence or publication authority.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart TB\n  canonical[\"ONE CANONICAL EVIDENCE CHAIN\"] --> classic[\"CLASSIC\"]\n  canonical --> character[\"CHARACTER STORY\"]\n  canonical --> hybrid[\"HYBRID\"]\n  classic --> outputs[\"8 SHARED FORMATS\"]\n  character --> outputs\n  hybrid --> outputs",
+        "caption": "Narrative treatments branch from one evidence chain and converge on the same eight-format delivery model."
+      }
+    },
+    {
+      "sectionId": "pilot-gate",
+      "title": "7. Pilot once, verify fully, decide separately",
+      "body": "Start with this repository project. Confirm the canonical inputs, generate the complete release, inspect the editable deck and documents, review the rendered overview and media, then record a distinct human and publication decision. A passing digest check proves integrity, not permission to share.",
+      "claimIds": [
+        "c2",
+        "c3",
+        "c7"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Recommended operating sequence derived from the checked-in lifecycle and review model. The final human review and publication decision remain outside the automated release gate.",
+      "visual": {
+        "kind": "marp",
+        "source": "# REPOSITORY PILOT GATE\n\n| BIND | PRODUCE | VERIFY | DECIDE |\n|---|---|---|---|\n| Pinned evidence | Eight formats | Digests + QC | Human + rights |\n\n**INTEGRITY DOES NOT EQUAL AUTHORIZATION**",
+        "caption": "A bounded pilot ends with both technical verification and a separately owned decision."
+      }
+    }
+  ],
+  "voice": {
+    "style": "calm, precise product and engineering executive briefing",
+    "profileId": "optimus",
+    "pronunciations": {
+      "a2swe": "a two S W E",
+      "A2SWE": "a two S W E",
+      "WIQD": "W I Q D",
+      "M365": "Microsoft three sixty five",
+      "ContentIR": "content I R",
+      "DomainPack": "domain pack",
+      "RenderSpec": "render spec"
+    },
+    "narration": "Use one repository-bound a2swe project to prove the evidence chain, generate the full eight-format release, inspect the editable and rendered surfaces, and hold publication separate from verification.\n\na2swe starts with a named domain and source-bounded claims. A ready DomainPack becomes the shared input for ContentIR, presentation output and quality gates, so the agent, the deck and the narrated release trace to one evidence contract.\n\nThe Tauri workspace and floating widget share one bridge and agent session. From one prompt, the Generate path can build the domain agent, create the presentation set and run graded checks without giving the UI a separate copy of project state.\n\nThe managed pipeline emits web, editable Office, searchable document, raster and narrated video surfaces from the same canonical records. The parity manifest binds every output digest, while the terminal brand applies one palette, font hierarchy and visual system across the set.\n\nThe current Video Library adds Flipcard details with Overview, Evidence, Ranking, Comments and Schema tabs. Personal ranking stays local to the browser, and the SWE Swarm filter links to commit-pinned source media without rehosting it or treating the clips as A2SWE QC evidence.\n\nDarbot Agent Flow adds a WIQD-compatible package with gen-audio, yumlog, a2swe and insurance_progressive workflows. The a2swe skill creates and verifies an evidence-bound release, while provisioning, validation, sharing and publishing remain separately authorized Microsoft 365 lifecycle steps.\n\nBob can turn one canonical project into Classic, Character Story and Hybrid treatments. Each treatment keeps the same eight-format delivery model, so narrative style changes without creating a second factual contract or bypassing the package's supported claims.\n\nStart with this repository project. Confirm the canonical inputs, generate the complete release, inspect the editable deck and documents, review the rendered overview and media, then record a distinct human and publication decision. A passing digest check proves integrity, not permission to share.",
+    "externalTransfer": false
+  },
+  "distribution": "external"
+}

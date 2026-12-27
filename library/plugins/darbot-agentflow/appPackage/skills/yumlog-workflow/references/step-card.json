@@ -1,0 +1,325 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "rtl": false,
+  "fallbackText": "Yumlog Evidence Flow: complete the evidence-gated workflow in the agent conversation.",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Yumlog Evidence Flow",
+      "weight": "Bolder",
+      "size": "Large",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Capture or ingest evidence, build a resumable handoff, verify hashes and MDKG, export AgentCards, and run the production package gates.",
+      "wrap": true,
+      "isSubtle": true,
+      "spacing": "Small"
+    },
+    {
+      "type": "TextBlock",
+      "text": "Mark a step complete only after its named evidence exists. A submitted card is a request to update the conversation state, not proof that commands ran.",
+      "wrap": true,
+      "spacing": "Medium"
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": false,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "1. Scope evidence source",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Identify the input images, screenshots, video, recording, or existing MDKG source. Decide the output directory and whether OCR is none, Windows AI, or an explicitly configured host.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "git status --short; dotnet run --project apps/Yumlog.Native/Yumlog.Native.Cli/Yumlog.Native.Cli.fsproj -c Release -- readiness --ocr none"
+            },
+            {
+              "title": "Evidence",
+              "value": "Input count, source paths, output root, OCR mode, and readiness result."
+            },
+            {
+              "title": "Blocked",
+              "value": "Inputs are missing, output would overwrite existing data, or OCR requirements are not explicitly configured."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "scope-source_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "scope-source_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "2. Produce portable handoff",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Run the native handoff or harvest operation without provisioning models implicitly. Preserve copied source frames, analysis, session MDKG, and relative paths.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "dotnet run --project apps/Yumlog.Native/Yumlog.Native.Cli/Yumlog.Native.Cli.fsproj -c Release -- handoff --input <screenshots> --out-dir <handoff> --ocr none"
+            },
+            {
+              "title": "Evidence",
+              "value": "handoff.json, handoff.sha256, analysis.json, session.mdkg, copied input count, and output paths."
+            },
+            {
+              "title": "Blocked",
+              "value": "The run is partial, a promoted output is incomplete, or resume inputs changed."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "produce-handoff_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "produce-handoff_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "3. Verify manifest and bundle integrity",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Verify every listed payload length and SHA-256, reject missing or duplicate entries, and inspect the AgentCard source/provenance fields.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "Paperboy MCP: paperboy.bundle.verify with {\"bundlePath\":\"<handoff-or-bundle>\"}"
+            },
+            {
+              "title": "Evidence",
+              "value": "Passing integrity report, all hashes, MDKG proof result, and source provenance."
+            },
+            {
+              "title": "Blocked",
+              "value": "A hash, length, duplicate, missing entry, or source binding fails."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "verify-integrity_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "verify-integrity_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "4. Review AgentCard evidence",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Open the card in Yumlog Studio or the website renderer, review front content and schema-backed back content, and confirm no generated claim exceeds the retained evidence.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "dotnet run --project apps/Yumlog.Native/Yumlog.Native.fsproj -c Release"
+            },
+            {
+              "title": "Evidence",
+              "value": "Reviewed card JSON, screenshot/receipt, schema validation result, and human review note."
+            },
+            {
+              "title": "Blocked",
+              "value": "The card is not schema-valid, provenance is absent, or a displayed claim is unsupported."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "review-agentcard_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "review-agentcard_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "5. Build and accept production package",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Build, test, and install the production package only after component version and digest gates pass. Do not change trust, certificates, or service policy silently.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "launchers\\Build-YumlogProduction.ps1; launchers\\Test-YumlogProductionPackage.ps1"
+            },
+            {
+              "title": "Evidence",
+              "value": "Successful production package build, acceptance report, component versions, payload digests, and commit SHA."
+            },
+            {
+              "title": "Blocked",
+              "value": "A component gate, signature check, payload digest, or production self-test fails."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "package-release_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "package-release_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Input.Text",
+      "id": "workflow_notes",
+      "placeholder": "Blockers, decisions, or the next requested outcome.",
+      "isMultiline": true,
+      "maxLength": 4000,
+      "spacing": "Medium"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Submit workflow progress",
+      "data": {
+        "operation": "workflow.update",
+        "pluginId": "com.darbot.agentflow",
+        "agentId": "yumlog",
+        "workflowId": "yumlog",
+        "schemaVersion": "1.0.0"
+      }
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open repository",
+      "url": "https://github.com/DarbotLM/yumlog"
+    }
+  ]
+}

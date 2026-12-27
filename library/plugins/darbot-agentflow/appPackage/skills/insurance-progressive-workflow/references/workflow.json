@@ -1,0 +1,55 @@
+{
+  "id": "insurance-progressive",
+  "repository": "insurance_progressive",
+  "name": "Progressive Account Flow",
+  "summary": "Resume a private Progressive project with evidence, privacy, audience, approval, and seven-stage claims checkpoints preserved.",
+  "useWhen": "Use when the user asks to inspect, continue, review, or produce a private Progressive Insurance account project.",
+  "repositoryUrl": "https://github.com/swe-swarm/insurance_progressive",
+  "skillName": "insurance-progressive-workflow",
+  "skillPath": "appPackage/skills/insurance-progressive-workflow/SKILL.md",
+  "workflowPath": "appPackage/skills/insurance-progressive-workflow/references/workflow.json",
+  "agentCardPath": "appPackage/skills/insurance-progressive-workflow/references/agent-card.json",
+  "adaptiveCardPath": "appPackage/skills/insurance-progressive-workflow/references/step-card.json",
+  "steps": [
+    {
+      "id": "select-project-profile",
+      "title": "Select project and agent profile",
+      "instruction": "Identify one of the five account projects and select the appropriate flobot profile. Keep the selected role active for the session and preserve project-relative paths.",
+      "command": "git lfs pull; .\\Flobot.ps1 -Profile flobot-claims",
+      "evidence": "Selected project, profile, checkout status, Git LFS completion, and project path.",
+      "blockedWhen": "The requested project or profile is unknown, LFS content is missing, or authorization to the private account workspace is unavailable."
+    },
+    {
+      "id": "load-account-context",
+      "title": "Load account and claims context",
+      "instruction": "Read account instructions, runbook, claims workflow, canonical inputs, and the project AgentCard. Separate sourced customer context from recommendations and known gaps.",
+      "command": "Get-Content agent/SWE_AGENT.md; Get-Content agent/runbook.json; Get-Content agent/workflows/claims.md",
+      "evidence": "Evidence inventory, current stage, known gaps, audience, and human checkpoints.",
+      "blockedWhen": "Required account guidance is absent or a claim lacks supporting evidence."
+    },
+    {
+      "id": "validate-canonical",
+      "title": "Validate canonical project inputs",
+      "instruction": "Validate the migrated a2swe inputs, source bindings, approvals, and the active project Runbook using the core pipeline.",
+      "command": "npm run contracts:check; node packages/core/src/cli.ts runbook-verify --root projects/<project-id>",
+      "evidence": "Contract and Runbook verification, digests, source references, and approval status.",
+      "blockedWhen": "A source binding, schema, approval, digest, or required checkpoint fails."
+    },
+    {
+      "id": "produce-project",
+      "title": "Produce or resume project outputs",
+      "instruction": "Resume the existing project through the managed release path. Preserve original relative paths and existing render lineage; do not replace private source with synthetic stand-ins.",
+      "command": "node packages/core/src/cli.ts release-produce --domain projects/<project-id>/canonical/domain-pack.json --content projects/<project-id>/canonical/content-ir.json --render projects/<project-id>/canonical/render-spec.json --approval projects/<project-id>/canonical/approval-manifest.json --assets projects/<project-id>/asset-bundles --out projects/<project-id>/release",
+      "evidence": "Updated release outputs, render lineage, parity manifest, and exact files changed.",
+      "blockedWhen": "A model/runtime dependency, approval gate, private source, or evidence checkpoint remains unresolved."
+    },
+    {
+      "id": "review-release",
+      "title": "Complete human release review",
+      "instruction": "Verify the package and audience-specific outputs, explicitly show the next human checkpoint, and do not publish or share private account material without authorization.",
+      "command": "node packages/core/src/cli.ts release-verify --root projects/<project-id>/release; npm run validate:all",
+      "evidence": "Passing validation, reviewer decision, known gaps, audience, authorization state, and final artifact paths.",
+      "blockedWhen": "Validation fails, the human checkpoint is missing, private material is not authorized for the target audience, or a customer-result claim is unsupported."
+    }
+  ]
+}

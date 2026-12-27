@@ -54,7 +54,7 @@ test(
   'source-only workspace registration supports spaces and relocation without Git, dependencies or a build-machine path',
   { skip: !available },
   async () => {
-    const temporary = await mkdtemp(path.join(tmpdir(), 'a2swe-workspace-registration-'));
+    const temporary = await mkdtemp(path.join(await realpath(tmpdir()), 'a2swe-workspace-registration-'));
     try {
       const source = path.join(temporary, 'Source With Spaces');
       await fixture(source);
@@ -87,7 +87,7 @@ test(
   'toolbox Workspace step only registers the chosen extracted checkout and has no installation or launch side effects',
   { skip: !available },
   async () => {
-    const temporary = await mkdtemp(path.join(tmpdir(), 'a2swe-toolbox-workspace-'));
+    const temporary = await mkdtemp(path.join(await realpath(tmpdir()), 'a2swe-toolbox-workspace-'));
     try {
       const source = path.join(temporary, 'extracted');
       await fixture(source);

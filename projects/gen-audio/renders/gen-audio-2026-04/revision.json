@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "gen-audio",
+  "title": "gen-audio-2026-04",
+  "year": 2026,
+  "number": 4,
+  "createdAt": "2026-11-20T13:03:17.844Z",
+  "pipeline": "core-release",
+  "status": "superseded",
+  "source": "qc/revisions/gen-audio-2026-04",
+  "contentDigest": "aea6820ed0ad9cce8b83f97dffb5dcb2a768b368dc8f0af7866dd2bda600be30",
+  "outputs": [
+    {
+      "path": "gen-audio-2026-04-khortana-kokoro_onnx.vtt",
+      "role": "captions",
+      "digest": "adbd1caf46eacf7c73c2f1308c86ab51de07da97a246ef4aed2b6f5e53868297",
+      "byteSize": 1908,
+      "mediaType": "text/vtt"
+    },
+    {
+      "path": "gen-audio-2026-04-khortana-kokoro_onnx.mp4",
+      "role": "video",
+      "digest": "2f53723225b4938edee885ab8bdd6b33c11dd9b3881d2c16ed0e9969575637bd",
+      "byteSize": 9936417,
+      "mediaType": "video/mp4",
+      "durationSeconds": 63.403,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro_onnx",
+        "profileId": "khortana",
+        "voiceName": "Khortana (Gen-Audio persona)"
+      },
+      "releaseDigest": "01bad4d4e078b6bbacae4409c27568778d4028662fbaa5b4f1ec8c86a6c0a777",
+      "package": "qc/revisions/gen-audio-2026-04/khortana-kokoro_onnx",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 10.6
+        },
+        {
+          "id": "triage-audio",
+          "startSeconds": 10.6,
+          "endSeconds": 22.933
+        },
+        {
+          "id": "split-health",
+          "startSeconds": 22.933,
+          "endSeconds": 35.367
+        },
+        {
+          "id": "protocol-state",
+          "startSeconds": 35.367,
+          "endSeconds": 49.3
+        },
+        {
+          "id": "incident-packet",
+          "startSeconds": 49.3,
+          "endSeconds": 63.4
+        }
+      ],
+      "captions": "gen-audio-2026-04-khortana-kokoro_onnx.vtt"
+    }
+  ],
+  "notes": [
+    "Rendered 1 complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.",
+    "Render profile: full (30 fps)."
+  ]
+}

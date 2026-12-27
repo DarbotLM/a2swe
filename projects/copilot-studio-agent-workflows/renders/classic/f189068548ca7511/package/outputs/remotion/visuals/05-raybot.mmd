@@ -1,0 +1,5 @@
+flowchart LR
+  pw["PLAYWRIGHT MCP"] --> build["RAYBOT<br/>Coral runtime"]
+  model["CLAUDE SONNET 4.6"] --> build
+  build --> wf["AGENT WORKFLOWS"]
+  build --> audit["WORKFLOWS DESIGNER<br/>AUDIT"]

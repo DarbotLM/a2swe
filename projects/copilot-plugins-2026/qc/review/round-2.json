@@ -1,0 +1,40 @@
+{
+  "round": 2,
+  "lens": "source-grounding",
+  "formatsReviewed": ["remotion"],
+  "findings": [
+    {
+      "id": "r2-claim-wording-match",
+      "severity": "low",
+      "status": "resolved",
+      "message": "All 8 ContentIR claims (c1-c8) in release/content-ir.json are byte-identical to their bound DomainPack claim wording in release/domain-pack.json (verified by direct text comparison of every claimId; also enforced by canonical-bind at bind time). No paraphrase drift.",
+      "formats": ["remotion"]
+    },
+    {
+      "id": "r2-citation-metadata-match",
+      "severity": "low",
+      "status": "resolved",
+      "message": "All 18 citations in content-ir.json (ev-01..ev-18) match their domain-pack source's sourceTitle and canonicalUrl exactly across all 4 sources (src-ignite, src-registry, src-cloudblog, src-petri). No orphaned or mismatched evidenceIds.",
+      "formats": ["remotion"]
+    },
+    {
+      "id": "r2-numbers-and-dates-traced",
+      "severity": "low",
+      "status": "resolved",
+      "message": "Every number and date spoken/shown in the video traces to a cited quote: 'more than 100 plugins' and Plugin Catalog 'Nov 17' launch (ev-03, ev-10), Sep 30/Oct 13/Nov 12-16 2026 publication dates (source metadata), and the two-stage 'late October 2026' / 'late November 2026' rollout timeline (ev-12, verbatim). Scene speakerNotes consistently label each as announced vs independently observed, matching the brief's requirement.",
+      "formats": ["remotion"]
+    },
+    {
+      "id": "r2-source-internal-date-nuance",
+      "severity": "low",
+      "status": "open",
+      "message": "src-ignite itself has an internal date tension: byline Nov 12, 2026 / updated Nov 16, 2026, yet its own text says the Plugin Catalog 'will launch on Nov 17th at Ignite.' The video quotes this verbatim and labels it 'announced, not independently observed' rather than silently resolving it, since the apparent one-day gap originates in the source, not in this project's authoring. No repair is available within evidence-bound rules (the project cannot alter the source's own dates); left open for visibility only, not a grounding defect.",
+      "formats": ["remotion"]
+    }
+  ],
+  "noRepairNeeded": true,
+  "rerunVerification": {
+    "runbookProject": {"digest": "73c8f23bfad3ddce04cd9581f8aef3d9cde1ef63d2f97612ad3552ef9ade878b", "verifiedArtifacts": 14, "passedGateReferences": 6},
+    "releaseVerify": {"valid": true, "releaseDigest": "cad4094f869cf18ebb0cd6e051c8cb420666d350948ad65cdc9a7830fce8c95c", "outputs": 39, "mediaProbe": "verified"}
+  }
+}

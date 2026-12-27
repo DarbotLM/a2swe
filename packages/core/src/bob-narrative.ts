@@ -34,9 +34,10 @@ export interface NarrativeAsset {
   approval: 'review' | 'approved' | 'rejected';
   distribution: 'public' | 'customer' | 'internal';
 }
+export type GenAudioEngine = 'kokoro_onnx' | 'kokoro_dayour' | 'vibevoice_realtime' | 'vibevoice' | 'magpie' | 'pocket_tts';
 export interface SpeechConfig {
-  provider: 'kokoro_onnx' | 'kokoro' | 'azure-speech';
-  roleVoices?: { speakerId: string; voiceProfileId?: string; azureVoiceId?: string; pace?:number; pitchSemitones?:number }[];
+  provider: 'kokoro_onnx' | 'kokoro' | 'azure-speech' | 'vibevoice-realtime' | 'gen-audio';
+  roleVoices?: { speakerId: string; voiceProfileId?: string; azureVoiceId?: string; vibevoiceVoiceId?: string; genAudioEngine?: GenAudioEngine; genAudioVoiceId?: string; pace?:number; pitchSemitones?:number }[];
   azureConsent?: { approved: true; textOnly: true; approvedBy: string; approvedAt: string; costBudgetUsd: number };
   credentialRef?: string | null;
   costRecordingRequired?: true;
@@ -183,6 +184,25 @@ export interface NarrativeIR {
   demoTrack: DemoTrackEntry[];
   disclosures: string[];
   assetRefs: string[];
+}
+const GESTURE_ARCS: Record<NarrativeBeat['kind'], PerformanceIR['gestureCues'][number]['gesture'][]> = {
+  setup: ['present', 'nod', 'point', 'present'],
+  friction: ['nod', 'rest', 'present', 'nod'],
+  intervention: ['present', 'point', 'nod', 'point'],
+  evidence: ['point', 'present', 'point', 'nod'],
+  outcome: ['present', 'nod', 'present', 'rest'],
+  demo: ['point', 'present', 'point', 'nod']
+};
+/** Clause-timed gesture beats: a new gesture at each clause boundary, at least 1.2 s apart, following the beat's arc. */
+export function gestureCuesFor(text: string, durationFrames: number, fps: number, kind: NarrativeBeat['kind']): PerformanceIR['gestureCues'] {
+  const arc = GESTURE_ARCS[kind], cues: PerformanceIR['gestureCues'] = [{ frame: 0, gesture: arc[0] }];
+  const minimumGap = Math.round(fps * 1.2), length = Math.max(1, text.length);
+  for (const match of text.matchAll(/[,.;:!?—–](?=\s+\S)/g)) {
+    const frame = Math.round(((match.index! + 1) / length) * durationFrames);
+    if (frame - cues.at(-1)!.frame < minimumGap || durationFrames - frame < Math.round(fps * 0.6) || cues.length >= 100) continue;
+    cues.push({ frame, gesture: arc[cues.length % arc.length] });
+  }
+  return cues;
 }
 export interface PlanDependency {
   id: string;
@@ -346,12 +366,24 @@ export function validateSpeechPermissions(speech: SpeechConfig, cast: CharacterD
     if (!roles.has(voice.speakerId) || seen.has(voice.speakerId))
       throw new Error(`invalid_role_voice: ${voice.speakerId}`);
     seen.add(voice.speakerId);
-    if (speech.provider === 'azure-speech') {
+    if (speech.provider === 'gen-audio') {
+      if (!voice.genAudioEngine || !voice.genAudioVoiceId || voice.vibevoiceVoiceId || voice.azureVoiceId)
+        throw new Error('gen_audio_engine_and_voice_required');
+    } else if (voice.genAudioEngine || voice.genAudioVoiceId) {
+      throw new Error('gen_audio_role_requires_gen_audio_provider');
+    } else if (speech.provider === 'vibevoice-realtime') {
+      if (!voice.vibevoiceVoiceId || voice.azureVoiceId) throw new Error('vibevoice_stock_preset_required');
+    } else if (voice.vibevoiceVoiceId) {
+      throw new Error('vibevoice_preset_requires_vibevoice_provider');
+    } else if (speech.provider === 'azure-speech') {
       if (!voice.azureVoiceId || !/^[a-z]{2}-[A-Z]{2}-[A-Za-z0-9:-]+Neural$/.test(voice.azureVoiceId))
         throw new Error('azure_stock_voice_required');
     } else if (!voice.voiceProfileId || !profiles.has(voice.voiceProfileId) || voice.azureVoiceId)
       throw new Error('unsupported_role_voice_profile');
   }
+  if ((speech.provider === 'vibevoice-realtime' || speech.provider === 'gen-audio') &&
+      cast.some((character) => !seen.has(character.characterId)))
+    throw new Error('local_speech_role_voice_mapping_incomplete');
   if (speech.provider === 'azure-speech') {
     const consent = speech.azureConsent;
     if (
@@ -936,7 +968,7 @@ export async function compileBobNarrative(input: BobCompileInput): Promise<Narra
           emotionHint: direction?.emotionHint ?? (variantId!=='classic'&&tonePreset?tonePreset:beat.kind === 'friction' ? 'curious' : beat.kind === 'outcome' ? 'warm' : 'dry'),
           pace: direction?.pace ?? pace,
           pitchSemitones: variantId==='classic'?0:(role?.pitchSemitones??0),
-          gestureCues: [{ frame: 0, gesture: beat.kind === 'friction' ? 'rest' : 'present' }],
+          gestureCues: gestureCuesFor(beat.text, durationFrames, fps, beat.kind),
           evidenceRefs: clone(beat.evidenceRefs)
         } as PerformanceIR)
       );

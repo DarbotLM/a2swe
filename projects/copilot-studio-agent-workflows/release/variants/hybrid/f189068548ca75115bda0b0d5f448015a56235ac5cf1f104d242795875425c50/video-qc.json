@@ -1,0 +1,232 @@
+{
+  "schemaVersion": "1.0.0",
+  "passed": true,
+  "errors": [],
+  "movieSha256": "a871b50c8061a1dc9e279998bd6259d5097e65ac1251acc3d3731c2ee38f418a",
+  "captionSha256": "fe52d30513f4ba303e30f6859f9204ac6508162fb40fae45bf557a80a61b4f71",
+  "durationSeconds": 65.6,
+  "captions": {
+    "passed": true,
+    "errors": [],
+    "cueCount": 15,
+    "maximumLineWidthPixels": 1160.9366,
+    "safeWidthPixels": 1690,
+    "maximumLines": 2,
+    "font": {
+      "family": "A2SWE Caption Noto Sans SC",
+      "path": "template/public/fonts/NotoSansSC.ttf",
+      "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+      "license": "SIL Open Font License 1.1",
+      "licensePath": "template/public/fonts/LICENSE.md"
+    },
+    "measuredDurationSeconds": 65.6,
+    "cues": [
+      {
+        "startSeconds": 0.167,
+        "endSeconds": 4.767,
+        "text": "Maker view: use agent flows for the deterministic spine. A flow starts",
+        "lines": [
+          "Maker view: use agent flows for the deterministic spine. A flow starts"
+        ],
+        "maximumWidthPixels": 1054.2867
+      },
+      {
+        "startSeconds": 4.767,
+        "endSeconds": 9.367,
+        "text": "from a trigger, runs actions, and can run prompts, call agents and",
+        "lines": [
+          "from a trigger, runs actions, and can run prompts, call agents and"
+        ],
+        "maximumWidthPixels": 1004.0879
+      },
+      {
+        "startSeconds": 9.367,
+        "endSeconds": 13.6,
+        "text": "include human review, all in the same studio as the agent.",
+        "lines": [
+          "include human review, all in the same studio as the agent."
+        ],
+        "maximumWidthPixels": 892.563
+      },
+      {
+        "startSeconds": 13.933,
+        "endSeconds": 17.633,
+        "text": "Admin view: generative orchestration chooses tools, knowledge, topics and",
+        "lines": [
+          "Admin view: generative orchestration chooses tools, knowledge, topics and"
+        ],
+        "maximumWidthPixels": 1160.9366
+      },
+      {
+        "startSeconds": 17.633,
+        "endSeconds": 21.333,
+        "text": "agents per request or event trigger. Where predictability matters",
+        "lines": [
+          "agents per request or event trigger. Where predictability matters"
+        ],
+        "maximumWidthPixels": 991.6418
+      },
+      {
+        "startSeconds": 21.333,
+        "endSeconds": 25.067,
+        "text": "more, the environment can be restricted to classic orchestration.",
+        "lines": [
+          "more, the environment can be restricted to classic orchestration."
+        ],
+        "maximumWidthPixels": 998.7501
+      },
+      {
+        "startSeconds": 25.4,
+        "endSeconds": 29.867,
+        "text": "Architect view: child agents are lightweight agents inside the main agent,",
+        "lines": [
+          "Architect view: child agents are lightweight agents inside the main agent,"
+        ],
+        "maximumWidthPixels": 1127.5959
+      },
+      {
+        "startSeconds": 29.867,
+        "endSeconds": 34.333,
+        "text": "and agents can hand off to each other. Treat multi-agent orchestration",
+        "lines": [
+          "and agents can hand off to each other. Treat multi-agent orchestration"
+        ],
+        "maximumWidthPixels": 1079.5574
+      },
+      {
+        "startSeconds": 34.333,
+        "endSeconds": 38.8,
+        "text": "as a design choice made when one agent is not enough.",
+        "lines": [
+          "as a design choice made when one agent is not enough."
+        ],
+        "maximumWidthPixels": 853.3917
+      },
+      {
+        "startSeconds": 39.133,
+        "endSeconds": 43.5,
+        "text": "Security view: MCP servers publish tools and resources that Copilot",
+        "lines": [
+          "Security view: MCP servers publish tools and resources that Copilot"
+        ],
+        "maximumWidthPixels": 1036.363
+      },
+      {
+        "startSeconds": 43.5,
+        "endSeconds": 47.867,
+        "text": "Studio picks up and keeps current. That convenience moves risk",
+        "lines": [
+          "Studio picks up and keeps current. That convenience moves risk"
+        ],
+        "maximumWidthPixels": 985.8971
+      },
+      {
+        "startSeconds": 47.867,
+        "endSeconds": 52.233,
+        "text": "to the maker, who must connect only servers they trust.",
+        "lines": [
+          "to the maker, who must connect only servers they trust."
+        ],
+        "maximumWidthPixels": 857.6628
+      },
+      {
+        "startSeconds": 52.567,
+        "endSeconds": 56.967,
+        "text": "Builder view: Raybot runs on the Coral runtime with Claude Sonnet 4.6,",
+        "lines": [
+          "Builder view: Raybot runs on the Coral runtime with Claude Sonnet 4.6,"
+        ],
+        "maximumWidthPixels": 1098.9778
+      },
+      {
+        "startSeconds": 56.967,
+        "endSeconds": 61.367,
+        "text": "was built through Playwright MCP, carries agent workflows in its tools, and",
+        "lines": [
+          "was built through Playwright MCP, carries agent workflows in its tools, and"
+        ],
+        "maximumWidthPixels": 1151.9962
+      },
+      {
+        "startSeconds": 61.367,
+        "endSeconds": 65.433,
+        "text": "audits the new Workflows designer. Copy that path before scaling out.",
+        "lines": [
+          "audits the new Workflows designer. Copy that path before scaling out."
+        ],
+        "maximumWidthPixels": 1078.3088
+      }
+    ]
+  },
+  "video": {
+    "intervals": [],
+    "decodedFrames": 656,
+    "samplingFps": 10,
+    "mask": "central picture only: crop x2%-98%, y22%-80%; excludes captions/header/progress",
+    "motionThreshold": {
+      "meanAbsoluteGrayDelta": 0.015,
+      "minimumPixelsChangingByThree": 5
+    },
+    "maximumUnexpectedStillSeconds": 2,
+    "classifications": [
+      {
+        "sceneId": "hybrid-turn-hyb-maker",
+        "startSeconds": 0,
+        "endSeconds": 13.766666666666667,
+        "kind": "animated",
+        "activeWindows": [
+          {
+            "startSeconds": 0.16666666666666666,
+            "endSeconds": 13.6
+          }
+        ]
+      },
+      {
+        "sceneId": "hybrid-turn-hyb-admin",
+        "startSeconds": 13.766666666666667,
+        "endSeconds": 25.233333333333334,
+        "kind": "animated",
+        "activeWindows": [
+          {
+            "startSeconds": 13.933333333333334,
+            "endSeconds": 25.066666666666666
+          }
+        ]
+      },
+      {
+        "sceneId": "hybrid-turn-hyb-architect",
+        "startSeconds": 25.233333333333334,
+        "endSeconds": 38.96666666666667,
+        "kind": "illustrated",
+        "activeWindows": [],
+        "holdReason": "Documented off-screen narration over authored illustration"
+      },
+      {
+        "sceneId": "hybrid-turn-hyb-security",
+        "startSeconds": 38.96666666666667,
+        "endSeconds": 52.4,
+        "kind": "animated",
+        "activeWindows": [
+          {
+            "startSeconds": 39.13333333333333,
+            "endSeconds": 52.233333333333334
+          }
+        ]
+      },
+      {
+        "sceneId": "hybrid-turn-hyb-builder",
+        "startSeconds": 52.4,
+        "endSeconds": 65.6,
+        "kind": "animated",
+        "activeWindows": [
+          {
+            "startSeconds": 52.56666666666667,
+            "endSeconds": 65.43333333333334
+          }
+        ]
+      }
+    ],
+    "freezes": []
+  },
+  "scope": "Objective caption geometry/timing/text coverage and decoded unexpected stillness; no human editorial or lip-sync approval implied."
+}

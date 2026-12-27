@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.167 --> 00:00:04.767
+Maker view: use agent flows for the deterministic spine. A flow starts
+
+00:00:04.767 --> 00:00:09.367
+from a trigger, runs actions, and can run prompts, call agents and
+
+00:00:09.367 --> 00:00:13.600
+include human review, all in the same studio as the agent.
+
+00:00:13.933 --> 00:00:17.633
+Admin view: generative orchestration chooses tools, knowledge, topics and
+
+00:00:17.633 --> 00:00:21.333
+agents per request or event trigger. Where predictability matters
+
+00:00:21.333 --> 00:00:25.067
+more, the environment can be restricted to classic orchestration.
+
+00:00:25.400 --> 00:00:29.867
+Architect view: child agents are lightweight agents inside the main agent,
+
+00:00:29.867 --> 00:00:34.333
+and agents can hand off to each other. Treat multi-agent orchestration
+
+00:00:34.333 --> 00:00:38.800
+as a design choice made when one agent is not enough.
+
+00:00:39.133 --> 00:00:43.500
+Security view: MCP servers publish tools and resources that Copilot
+
+00:00:43.500 --> 00:00:47.867
+Studio picks up and keeps current. That convenience moves risk
+
+00:00:47.867 --> 00:00:52.233
+to the maker, who must connect only servers they trust.
+
+00:00:52.567 --> 00:00:56.967
+Builder view: Raybot runs on the Coral runtime with Claude Sonnet 4.6,
+
+00:00:56.967 --> 00:01:01.367
+was built through Playwright MCP, carries agent workflows in its tools, and
+
+00:01:01.367 --> 00:01:05.433
+audits the new Workflows designer. Copy that path before scaling out.

@@ -1,0 +1,145 @@
+{
+  "brand": "A2SWE",
+  "assets": [
+    {
+      "path": "identity/entra/tenant-logo-215.png",
+      "dimensionsPx": [
+        215,
+        215
+      ],
+      "usage": "Enterprise application / My Apps logo. Opaque background.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/application-properties"
+    },
+    {
+      "path": "identity/entra/gallery-215.png",
+      "dimensionsPx": [
+        215,
+        215
+      ],
+      "usage": "Square transparent gallery submission.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/publish-app-gallery"
+    },
+    {
+      "path": "identity/entra/gallery-150x122.png",
+      "dimensionsPx": [
+        150,
+        122
+      ],
+      "usage": "Rectangular transparent gallery submission.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/publish-app-gallery"
+    },
+    {
+      "path": "marketplace/saas/logo-48.png",
+      "dimensionsPx": [
+        48,
+        48
+      ],
+      "usage": "Microsoft Marketplace SaaS offer logo. The large upload drives auto-generated medium and small sizes.",
+      "source": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/create-new-saas-offer-listing"
+    },
+    {
+      "path": "marketplace/saas/logo-90.png",
+      "dimensionsPx": [
+        90,
+        90
+      ],
+      "usage": "Microsoft Marketplace SaaS offer logo. The large upload drives auto-generated medium and small sizes.",
+      "source": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/create-new-saas-offer-listing"
+    },
+    {
+      "path": "marketplace/saas/logo-300.png",
+      "dimensionsPx": [
+        300,
+        300
+      ],
+      "usage": "Microsoft Marketplace SaaS offer logo. The large upload drives auto-generated medium and small sizes.",
+      "source": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/create-new-saas-offer-listing"
+    },
+    {
+      "path": "developer/vscode/media/a2swe.png",
+      "dimensionsPx": [
+        256,
+        256
+      ],
+      "usage": "VS Code extension package.json icon.",
+      "source": "https://code.visualstudio.com/api/references/extension-manifest"
+    },
+    {
+      "path": "developer/vscode/media/activity.svg",
+      "dimensionsPx": [
+        24,
+        24
+      ],
+      "usage": "Single-color Activity Bar container icon.",
+      "source": "https://code.visualstudio.com/api/references/contribution-points#contributes.viewsContainers"
+    },
+    {
+      "path": "developer/visual-studio/icon-32.png",
+      "dimensionsPx": [
+        32,
+        32
+      ],
+      "usage": "VS extension list, Marketplace and preview artwork.",
+      "source": "https://learn.microsoft.com/en-us/visualstudio/extensibility/vsix-extension-schema-2-0-reference"
+    },
+    {
+      "path": "developer/visual-studio/icon-90.png",
+      "dimensionsPx": [
+        90,
+        90
+      ],
+      "usage": "VS extension list, Marketplace and preview artwork.",
+      "source": "https://learn.microsoft.com/en-us/visualstudio/extensibility/vsix/publish/checklist"
+    },
+    {
+      "path": "developer/visual-studio/icon-200.png",
+      "dimensionsPx": [
+        200,
+        200
+      ],
+      "usage": "VS extension list, Marketplace and preview artwork.",
+      "source": "https://learn.microsoft.com/en-us/visualstudio/extensibility/vsix-extension-schema-2-0-reference"
+    },
+    {
+      "path": "developer/azure-devops/images/a2swe.png",
+      "dimensionsPx": [
+        128,
+        128
+      ],
+      "usage": "Azure DevOps extension default icon.",
+      "source": "https://learn.microsoft.com/en-us/azure/devops/extend/develop/manifest"
+    },
+    {
+      "path": "developer/nuget/icon.png",
+      "dimensionsPx": [
+        128,
+        128
+      ],
+      "usage": "Embedded NuGet package icon with transparent exterior.",
+      "source": "https://learn.microsoft.com/en-us/nuget/create-packages/package-authoring-best-practices"
+    },
+    {
+      "path": "developer/dotnet-maui/Resources/AppIcon/appicon.svg",
+      "dimensionsPx": [
+        128,
+        128
+      ],
+      "usage": "Windows-specific, font-independent MAUI app icon source.",
+      "source": "https://learn.microsoft.com/en-us/dotnet/maui/user-interface/images/app-icons"
+    },
+    {
+      "path": "developer/winget/a2swe-256.png",
+      "dimensionsPx": [
+        256,
+        256
+      ],
+      "usage": "Upload these exact bytes at your release URL and insert the icon entry in the defaultLocale manifest.",
+      "source": "https://github.com/microsoft/winget-cli/tree/master/schemas/JSON/manifests"
+    }
+  ],
+  "integrationNotes": [
+    "Fragments contain icon-related fields only. Merge fields into the project metadata.",
+    "For MAUI, replace the existing Windows MauiIcon item or narrow its condition to avoid declaring two Windows app icons.",
+    "For NuGet, place icon.png in the project root. Merge or import PackageIcon.props in an SDK-style project."
+  ]
+}

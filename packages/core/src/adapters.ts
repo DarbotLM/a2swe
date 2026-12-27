@@ -486,7 +486,8 @@ function pptSlideXml(slide: PptSlideInput, spec: RenderSpec, index: number, tota
   const radius = Math.max(2000, Math.min(16000, tokens.radius * 600));
   const [lead, tail] = headlineParts(slide.title);
   const headline = (box: { cx: number; cy: number }, maxSize: number, minSize: number) => {
-    const fit = pptFit(slide.title, box.cx, box.cy, maxSize, minSize);
+    const fit = pptFit(slide.title, box.cx, box.cy, maxSize, Math.min(minSize, 1800));
+    if (fit.text !== slide.title) throw new Error('ppt_title_too_long: shorten the authored heading instead of clipping it');
     const [fitLead, fitTail] = fit.text === slide.title ? [lead, tail] : [fit.text, ''];
     return pptParagraph(pptRun(fitLead, fit.size, true, foreground, true) + (fitTail ? pptRun(` ${fitTail}`, fit.size, true, accent, true) : ''));
   };
@@ -518,7 +519,6 @@ function pptSlideXml(slide: PptSlideInput, spec: RenderSpec, index: number, tota
     const bodyWidth = picture ? 3900000 : 5300000;
     const body = pptFit(slide.body, bodyWidth, bodyHeight, 2600, 1800);
     shapes.push(pptShape(id++, 'Body', left, top, bodyWidth, bodyHeight, [pptParagraph(pptRun(body.text, body.size, false, foreground))]));
-    shapes.push(pptRect(id++, 'Accent rule', left - 137160, top + 50000, 45720, bodyHeight - 100000, accent));
     if (picture) {
       const maxWidth = 6500000;
       const maxHeight = 4200000;

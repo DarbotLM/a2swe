@@ -1,0 +1,35 @@
+{
+  "round": 4,
+  "lens": "brand-theme",
+  "formatsReviewed": ["html", "adaptiveDeck", "pptx", "docx", "pdf", "png", "jpeg", "remotion"],
+  "findings": [
+    {
+      "id": "theme-tokens",
+      "severity": "low",
+      "status": "resolved",
+      "message": "html, pptx and docx use the canonical/render-theme.json tokens: background #0F172A, foreground #F8FAFC, accent #5EEAD4 and Segoe UI (pptx inherits the theme font). The other colors seen are renderer-derived neutrals and tints, not hand-picked brand tokens. Video, png and jpeg frames were inspected visually and show the same dark navy and teal palette.",
+      "formats": ["html", "adaptiveDeck", "pptx", "docx", "pdf", "png", "jpeg", "remotion"]
+    },
+    {
+      "id": "default-theme-no-brand",
+      "severity": "low",
+      "status": "resolved",
+      "message": "The brief names no owning organization or product with an official site, so no brand-theme run was warranted. The installed a2swe-executive default theme is used and no vendor marks appear, so none are implied.",
+      "formats": ["html", "pptx", "docx", "pdf", "png", "jpeg"]
+    },
+    {
+      "id": "business-impact-evidence-limitation",
+      "severity": "medium",
+      "status": "resolved",
+      "message": "Round 3 medium finding handled by disclosure. The sole authoritative source supports no outcome figures, and attempts to fetch outcome sources (McKinsey, J.D. Power, Aviva) failed with timeouts, 403 and 404, so no unsupported figure was added. The limitation is stated in domain-pack knownGaps and in the deck, which says the pilot must measure cycle-time and cost gains. Adding a source later would be a new authoring cycle.",
+      "formats": ["html", "pptx", "docx", "pdf"]
+    },
+    {
+      "id": "carried-over-low",
+      "severity": "low",
+      "status": "open",
+      "message": "Accepted low items remain: the proportionality paraphrase and the labeled unsourced story and pilot proposal.",
+      "formats": ["html", "pptx", "docx", "pdf"]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "kind": "CopilotStudioAgentCard",
+  "schemaVersion": "3.1",
+  "name": "Gen-Audio Production",
+  "id": "com.darbot.agentflow.agents.gen-audio",
+  "description": "Select an honest waveform engine, synthesize real speech, apply measured cleanup, and verify audio and desktop release gates.",
+  "language": "en-US",
+  "instructions": "Use the gen-audio-workflow skill when a request matches this workflow. Maintain one evidence-gated checklist and one current step. Never mark a step complete without the evidence named in the workflow. When a requested action is blocked, keep it explicit and state the next honest action.",
+  "topics": [
+    {
+      "kind": "AdaptiveDialog",
+      "id": "gen-audio.workflow",
+      "displayName": "Gen-Audio Production",
+      "isEnabled": true,
+      "triggers": [
+        {
+          "kind": "OnIntent",
+          "intent": "run-gen-audio",
+          "phrases": [
+            "Use when the user asks to synthesize, inspect, clean, compare, or release audio with gen-audio.",
+            "start the gen-audio workflow"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "kind": "SendMessage",
+          "id": "gen-audio.card",
+          "text": "Present the workflow step card, ask for the current repository path and goal, and identify the first incomplete step."
+        },
+        {
+          "kind": "Question",
+          "id": "gen-audio.evidence",
+          "prompt": "Provide the command output, receipt, path, hash, or review decision that proves the current step."
+        },
+        {
+          "kind": "SendMessage",
+          "id": "gen-audio.receipt",
+          "text": "Return status, evidence, blockers, and the next action for the workflow."
+        }
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "kind": "OnIntent",
+      "intent": "gen-audio.workflow.update",
+      "phrases": [
+        "complete a gen-audio step",
+        "resume gen-audio"
+      ]
+    }
+  ],
+  "metadata": {
+    "pluginId": "com.darbot.agentflow",
+    "repository": "gen-audio",
+    "repositoryUrl": "https://github.com/DarbotLM/gen-audio",
+    "skillName": "gen-audio-workflow",
+    "cardVersion": "1.5",
+    "executionModel": "evidence-gated",
+    "supportsCopilotChat": "true",
+    "supportsTeams": "true"
+  }
+}

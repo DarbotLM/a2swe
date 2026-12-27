@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "gen-audio",
+  "title": "gen-audio-2026-02",
+  "year": 2026,
+  "number": 2,
+  "createdAt": "2026-11-20T12:40:52.609Z",
+  "pipeline": "core-release",
+  "status": "superseded",
+  "source": "qc/revisions/gen-audio-2026-02",
+  "contentDigest": "22481a07997a04bd89715faf067b3c24f394664f95d08eebb2aa9c086e610588",
+  "outputs": [
+    {
+      "path": "gen-audio-2026-02-khortana-kokoro_onnx.vtt",
+      "role": "captions",
+      "digest": "b81754ce87c9c0213cd2098afb2c41c8ece3c7351beb293027c04ba34e07a7ca",
+      "byteSize": 1908,
+      "mediaType": "text/vtt"
+    },
+    {
+      "path": "gen-audio-2026-02-khortana-kokoro_onnx.mp4",
+      "role": "video",
+      "digest": "278492bdfe6c459d9f7ffb3ddc834d8fbe37a98248a56d8bbeedafccfe714aa8",
+      "byteSize": 11868115,
+      "mediaType": "video/mp4",
+      "durationSeconds": 81.152,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro_onnx",
+        "profileId": "khortana",
+        "voiceName": "Khortana (Gen-Audio persona)"
+      },
+      "releaseDigest": "125931eb69833173b178b2b4edaa912db1e7d86d8c718af684618b086371c405",
+      "package": "qc/revisions/gen-audio-2026-02/khortana-kokoro_onnx",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 13.4
+        },
+        {
+          "id": "triage-audio",
+          "startSeconds": 13.4,
+          "endSeconds": 29.5
+        },
+        {
+          "id": "split-health",
+          "startSeconds": 29.5,
+          "endSeconds": 45.4
+        },
+        {
+          "id": "protocol-state",
+          "startSeconds": 45.4,
+          "endSeconds": 63.1
+        },
+        {
+          "id": "incident-packet",
+          "startSeconds": 63.1,
+          "endSeconds": 81.133
+        }
+      ],
+      "captions": "gen-audio-2026-02-khortana-kokoro_onnx.vtt"
+    }
+  ],
+  "notes": [
+    "Rendered 1 complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.",
+    "Render profile: full (30 fps)."
+  ]
+}

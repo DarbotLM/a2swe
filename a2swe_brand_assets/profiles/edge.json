@@ -1,0 +1,141 @@
+{
+  "brand": "A2SWE",
+  "assetsRoot": "edge/",
+  "pwa": {
+    "directory": "pwa/",
+    "manifestProperties": "icons.webmanifest",
+    "favicon": "favicon.ico",
+    "faviconFramesPx": [
+      16,
+      24,
+      32,
+      48,
+      64
+    ],
+    "squareAnySizesPx": [
+      16,
+      20,
+      24,
+      30,
+      32,
+      36,
+      40,
+      44,
+      48,
+      50,
+      55,
+      60,
+      63,
+      64,
+      66,
+      71,
+      72,
+      75,
+      80,
+      88,
+      89,
+      96,
+      100,
+      107,
+      128,
+      142,
+      150,
+      176,
+      188,
+      192,
+      200,
+      225,
+      256,
+      284,
+      300,
+      310,
+      384,
+      388,
+      465,
+      512,
+      600,
+      620,
+      1240
+    ],
+    "rectangularAnySizesPx": [
+      [
+        310,
+        150
+      ],
+      [
+        388,
+        188
+      ],
+      [
+        465,
+        225
+      ],
+      [
+        620,
+        300
+      ],
+      [
+        1240,
+        600
+      ],
+      [
+        775,
+        375
+      ],
+      [
+        930,
+        450
+      ],
+      [
+        2480,
+        1200
+      ]
+    ],
+    "coverage": "Edge Level 4 dimensions for targets, tiles, display scales and classic splash screens. Equal dimensions shared by multiple slots reuse one bitmap.",
+    "maskable": {
+      "sizesPx": [
+        192,
+        512
+      ],
+      "background": "opaque black",
+      "minimumSafeCircleRadiusFraction": 0.4,
+      "symbolBoundingSquareMaxFraction": 0.55
+    },
+    "monochrome": {
+      "sizesPx": [
+        192,
+        512
+      ],
+      "method": "Alpha carries the full two-line mark for host tinting."
+    },
+    "integration": "Merge the members of icons.webmanifest into the site's existing web app manifest. Copy icons/ alongside that manifest so relative src entries resolve. Set the site's favicon link to favicon.ico.",
+    "sources": [
+      "https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps/how-to/icon-theme-color",
+      "https://www.w3.org/TR/appmanifest/#icon-masks"
+    ]
+  },
+  "extension": {
+    "directory": "extension/",
+    "manifestProperties": "icons.fragment.json",
+    "iconSizesPx": [
+      16,
+      20,
+      24,
+      32,
+      40,
+      48,
+      64,
+      128
+    ],
+    "storeLogo": "store/logo-300.png",
+    "optionalPromotionalTiles": [
+      "store/promo-440x280.png",
+      "store/promo-1400x560.png"
+    ],
+    "integration": "Copy icons/ into the extension root and merge icons and action.default_icon from the fragment. Upload the logo through the Edge Add-ons listing and choose the promotional tiles if needed.",
+    "sources": [
+      "https://learn.microsoft.com/en-us/microsoft-edge/extensions/samples/picture-viewer-popup-webpage",
+      "https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/publish-extension"
+    ]
+  }
+}

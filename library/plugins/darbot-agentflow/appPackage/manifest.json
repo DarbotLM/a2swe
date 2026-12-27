@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.29",
+  "version": "1.0.0",
+  "id": "${{TEAMS_APP_ID}}",
+  "developer": {
+    "name": "Darbot Labs",
+    "websiteUrl": "https://github.com/DarbotLM/a2swe/tree/main/library/plugins/darbot-agentflow",
+    "privacyUrl": "https://github.com/DarbotLM/a2swe/blob/main/library/plugins/darbot-agentflow/PRIVACY.md",
+    "termsOfUseUrl": "https://github.com/DarbotLM/a2swe/blob/main/library/plugins/darbot-agentflow/TERMS.md"
+  },
+  "name": {
+    "short": "Darbot Agent Flow",
+    "full": "Darbot Agent Flow for repository delivery steps"
+  },
+  "description": {
+    "short": "Evidence-gated AgentCards for four Darbot repositories.",
+    "full": "Evidence-gated step cards and reusable workflows for the gen-audio, yumlog, a2swe, and insurance_progressive repositories."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#2EC4B6",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "darbotAgentFlow",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "agentSkills": [
+    {
+      "folder": "skills/gen-audio-workflow"
+    },
+    {
+      "folder": "skills/yumlog-workflow"
+    },
+    {
+      "folder": "skills/a2swe-workflow"
+    },
+    {
+      "folder": "skills/insurance-progressive-workflow"
+    }
+  ],
+  "permissions": [
+    "identity"
+  ],
+  "validDomains": []
+}

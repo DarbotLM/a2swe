@@ -11,6 +11,10 @@ import { digest, sha256, sha256File } from './canonical.ts';
 import {CLAIMS_CHARACTER_PACK,CLAIMS_ART_VERSION,claimsCharacterSvg,claimsCharacterSideSvg,claimsActorPanels} from './avatar-claims-art.ts';
 import type { RenderTheme } from './contracts.ts';
 import type { SceneIR, PerformanceIR, DemoClip } from './bob-narrative.ts';
+import {
+  GESTURE_ARM, SUPPORT_ARM, blockingTransform, cameraTransform, characterBlocking, domainSetFor, domainSetPieceSvg, stageGesture, stageTone
+} from './avatar-staging.ts';
+import type { ArmGeometry } from './avatar-staging.ts';
 
 export const AVATAR_ADAPTER_VERSION = 'a2swe-avatar-1.0.0';
 export const AVATAR_PACK_ID = 'rae-quinn-original-v1';
@@ -186,23 +190,22 @@ function textBlock(
 /** All drawings are original normalized cutout geometry. No third-party character or product UI is used. */
 export function avatarCharacterSvg(
   character: AvatarCharacter,
-  state: { pose?: Pose; expression?: Expression; wardrobeLabel?: string; mouth?: Mouth; blink?: boolean;artStyle?:'claims';headTilt?:number;speaking?:boolean },
+  state: { pose?: Pose; expression?: Expression; wardrobeLabel?: string; mouth?: Mouth; blink?: boolean;artStyle?:'claims';headTilt?:number;speaking?:boolean;
+    /** Staged arm geometry (rig canvas) overriding the pose's fixed path; gestureSide 'left' mirrors the gesturing arm toward screen-left. */
+    gestureArm?: ArmGeometry; supportArm?: ArmGeometry; gestureSide?: 'left' | 'right'; stride?: number },
   transform = ''
 ): string {
   if(state.artStyle==='claims')return claimsCharacterSvg(character,state,transform);
   const pose = state.pose ?? 'neutral',
     expression = state.expression ?? 'neutral',
     mouth = state.mouth ?? 'rest';
-  const right =
-    pose === 'point'
-      ? 'M250 235 Q296 217 335 174'
-      : pose === 'present'
-        ? 'M250 235 Q295 274 328 232'
-        : pose === 'think'
-          ? 'M250 235 Q290 220 222 165'
-          : 'M250 235 Q286 298 268 355';
-  const hand =
-    pose === 'point' ? [335, 174] : pose === 'present' ? [328, 232] : pose === 'think' ? [222, 165] : [268, 355];
+  const mx = (x: number) => (state.gestureSide === 'left' ? 362 - x : x);
+  const gesture = state.gestureArm ?? GESTURE_ARM[pose], support = state.supportArm ?? SUPPORT_ARM[state.gestureArm ? pose : 'neutral'];
+  const right = `M${mx(250)} 235 Q${mx(gesture.c[0])} ${gesture.c[1]} ${mx(gesture.e[0])} ${gesture.e[1]}`;
+  const hand = [mx(gesture.e[0]), gesture.e[1]];
+  const left = `M${mx(112)} 236 Q${mx(support.c[0])} ${support.c[1]} ${mx(support.e[0])} ${support.e[1]}`;
+  const supportHand = [mx(support.e[0]), support.e[1] + (state.supportArm ? 0 : 8)];
+  const stride = Math.round((state.stride ?? 0) * 18 * 10) / 10;
   const brow =
     expression === 'concerned'
       ? '<path d="M144 99l23 8M195 107l23-8"/>'
@@ -216,8 +219,8 @@ export function avatarCharacterSvg(
         ? '<path d="M166 154h30" stroke="#4A2630" stroke-width="5"/>'
         : `<ellipse cx="181" cy="154" rx="${mouth === 'wide' ? 22 : mouth === 'e' ? 20 : mouth === 'o' ? 10 : 16}" ry="${mouth === 'e' ? 7 : mouth === 'wide' ? 11 : 17}" fill="#452632"/><path d="M168 146h25" stroke="#FFFFFF" stroke-width="4"/>`;
   return `<g transform="${transform}"><ellipse cx="183" cy="602" rx="121" ry="18" fill="#071C33" opacity=".12"/>
-    <path d="M143 405v165M217 405v165" stroke="#25364A" stroke-width="42" stroke-linecap="round"/><path d="M142 579h-33M217 579h34" stroke="#142337" stroke-width="25" stroke-linecap="round"/>
-    <path d="M112 236 Q79 293 96 357" fill="none" stroke="${character.costume}" stroke-width="35" stroke-linecap="round"/><circle cx="96" cy="365" r="20" fill="${character.skin}"/>
+    <path d="M143 405L${143 + stride} 570M217 405L${217 - stride} 570" stroke="#25364A" stroke-width="42" stroke-linecap="round"/><path d="M${142 + stride} 579h-33M${217 - stride} 579h34" stroke="#142337" stroke-width="25" stroke-linecap="round"/>
+    <path d="${left}" fill="none" stroke="${character.costume}" stroke-width="35" stroke-linecap="round"/><circle cx="${supportHand[0]}" cy="${supportHand[1]}" r="20" fill="${character.skin}"/>
     <path d="${right}" fill="none" stroke="${character.costume}" stroke-width="35" stroke-linecap="round"/><circle cx="${hand[0]}" cy="${hand[1]}" r="20" fill="${character.skin}"/>
     <rect x="105" y="208" width="150" height="222" rx="44" fill="${character.costume}"/><path d="M180 221v196" stroke="${character.accent}" stroke-width="5"/><rect x="119" y="280" width="124" height="34" rx="8" fill="#FFFFFF" opacity=".94"/>
     ${textBlock(state.wardrobeLabel ?? character.wardrobeLabel, 181, 304, 16, 16, '#123147', 1, 700).replace('<text ', '<text text-anchor="middle" ')}
@@ -360,7 +363,7 @@ export async function buildAvatarKit(
   );
   await put(
     'character-bible.md',
-    claimsStyle?`# ${cast.map(character=>character.name).join(' & ')} — original claims conversation\n\n${cast[0].name} is the claimant and ${cast[1].name} is the accountable human adjuster. This is original editorial character art with plain role badges, not a real spokesperson or brand uniform. Speaker gestures never mirror onto the listener. Restrained nods and asynchronous blinks support authored dialogue beats. Preserve silhouettes, skin, wardrobe and facial anchors across frames. Speech mouth shapes are illustrative unless a measured timing source is explicitly supplied.\n`:'# Rae & Quinn — original office cast\n\nRae is the inquisitive team lead; Quinn is the practical platform guide. Their clothing labels identify roles, not brands. Preserve face, body, skin, hair and wardrobe geometry across shots. Expressions change eyebrows, eyes and mouth only. Arm poses use fixed shoulder/elbow/hand paths within the documented reach. Side views are editable stylized profiles, not anatomical claims.\n\nNo third-party likenesses, trademarks, proprietary Bob, Clippy or CAT assets are included.\n'
+    claimsStyle?`# ${cast.map(character=>character.name).join(' & ')} — original claims conversation\n\n${cast[0].name} is the claimant and ${cast[1].name} is the accountable human adjuster. This is original editorial character art with plain role badges, not a real spokesperson or brand uniform. Speaker gestures never mirror onto the listener. Restrained nods and asynchronous blinks support authored dialogue beats. Preserve silhouettes, skin, wardrobe and facial anchors across frames. Speech mouth shapes are illustrative unless a measured timing source is explicitly supplied.\n`:'# Rae & Quinn — original office cast\n\nRae is the inquisitive team lead; Quinn is the practical platform guide. Their clothing labels identify roles, not brands. Preserve face, body, skin, hair and wardrobe geometry across shots. Expressions change eyebrows, eyes and mouth only. Arm poses ease between documented shoulder/elbow/hand paths within the rig reach; the speaker steps in to take the floor, walks to the domain set piece when pointing at it, listeners turn toward the speaker, and both breathe and shift weight. Side views are editable stylized profiles, not anatomical claims.\n\nNo third-party likenesses, trademarks, proprietary Bob, Clippy or CAT assets are included.\n'
   );
   await put(
     'LICENSE.txt',
@@ -668,6 +671,12 @@ function frameSvg(
   body += measuredField(scene.label,78,183,1760,40,ink,2,frame,scene.durationFrames,700);
   if(claimsStyle&&!hybrid&&!fullDemo&&!evidenceBoard)body+=claimsActorPanels(active?.speakerId,blue);
   const states = scene.characterStates.slice(0, 2);
+  const staged = !claimsStyle && !fullDemo && !evidenceBoard && states.length > 0;
+  const speakerIndex = states.findIndex((state) => state.characterId === active?.speakerId);
+  const tone = stageTone(scene);
+  const twoShotSlots = states.length === 1 ? [300] : [150, 1450];
+  const setPiece = staged && !hybrid ? { x: states.length === 1 ? 820 : 640, y: 262, width: 640, height: 520 } : null;
+  let stage = '', pointing = false, focusX = 960;
   states.forEach((state, i) => {
     const definition = kit.characters.find((c) => c.id === state.characterId)!;
     const talking = active?.speakerId === state.characterId,
@@ -682,13 +691,36 @@ function frameSvg(
         ? (timedMouth.cues.find((c) => relative >= c.startFrame && relative < c.endFrame)?.shape ?? 'rest')
         : mouthOrder[Math.floor(relative / Math.max(2, Math.round(options.fps / 8))) % mouthOrder.length];
     const scale = fullDemo ? claimsStyle?.28:.34 : hybrid ? 0.78 : claimsStyle?.93:.88,
-      left = fullDemo ? 15 + i * 1760 : hybrid ? 50 + i * 275 : claimsStyle?350+i*850:300 + i * 820;
+      left = fullDemo ? 15 + i * 1760 : hybrid ? 50 + i * 275 : claimsStyle?350+i*850:staged?twoShotSlots[i]:300 + i * 820;
     const bob = talking ? Math.sin(relative * 0.16) * 2 : 0;
+    const expressionNow = avatarExpressionForState(state.expression, talking ? active?.emotionHint : undefined);
+    if (staged) {
+      const towardCentre = hybrid ? 1 : states.length === 1 ? 1 : i === 0 ? 1 : -1;
+      const gesture = stageGesture(talking ? active!.gestureCues : [], state.pose, relative, options.fps, talking);
+      const blocking = characterBlocking({
+        index: i, baseX: left, baseY: hybrid ? 365 : 250 + bob, frame, fps: options.fps, durationFrames: scene.durationFrames,
+        talking, speakerIndex, towardCentre, entrance: scene.transition === 'fade',
+        walkToSetPiece: talking && !!active?.gestureCues.some((c) => c.gesture === 'point'),
+        regroup: tone === 'resolved', compact: hybrid
+      });
+      if (talking) { pointing = gesture.pointing; focusX = blocking.x + 159; }
+      stage += avatarCharacterSvg(
+        definition,
+        {
+          pose: gesture.pose as Pose, expression: expressionNow, wardrobeLabel: state.wardrobeLabel, mouth: localMouth,
+          blink: (frame + i * 61) % 137 < 3, gestureArm: gesture.gestureArm, supportArm: gesture.supportArm,
+          gestureSide: towardCentre > 0 ? 'right' : 'left', stride: blocking.stride
+        },
+        blockingTransform({ ...blocking, y: blocking.y + gesture.nod }, scale)
+      );
+      stage += textBlock(`${definition.name} · ${definition.role}`, blocking.x + 80 * scale, hybrid ? 885 : 832, 32, hybrid ? 23 : 25, ink, 1, 700);
+      return;
+    }
     body += avatarCharacterSvg(
       definition,
       {
         pose: pose as Pose,
-        expression: avatarExpressionForState(state.expression, talking ? active?.emotionHint : undefined),
+        expression: expressionNow,
         wardrobeLabel: state.wardrobeLabel,
         mouth: localMouth,
         blink: (frame+i*61) % 137 < 3,
@@ -708,6 +740,13 @@ function frameSvg(
         700
       );
   });
+  if (staged) {
+    const spoken = performances.filter((p) => p.sceneId === scene.sceneId).map((p) => p.text).join(' ');
+    const piece = setPiece
+      ? domainSetPieceSvg(domainSetFor(scene.label, spoken), setPiece, theme, frame, options.fps, scene.durationFrames, tone, pointing)
+      : '';
+    body += hybrid ? stage : `<g transform="${cameraTransform(frame, scene.durationFrames, focusX, tone)}">${piece}${stage}</g>`;
+  }
   if ((hybrid&&!fullDemo) || evidenceBoard) {
     body += `<rect x="${cardsOnly ? 80 : 695}" y="270" width="${cardsOnly ? 1765 : 1150}" height="610" rx="32" fill="${panel}" stroke="${theme.palette?.line ?? '#CBDCE9'}" stroke-width="3"/>`;
     if (demoPng)
@@ -959,7 +998,7 @@ export async function renderAvatarScene(
   const dependencyDigest = digest({
     adapter: AVATAR_ADAPTER_VERSION,
     engineSha256,
-    ...(kit.packId===CLAIMS_CHARACTER_PACK?{artEngineSha256:await sha256File(fileURLToPath(new URL('./avatar-claims-art.ts',import.meta.url)))}:{}),
+    ...(kit.packId===CLAIMS_CHARACTER_PACK?{artEngineSha256:await sha256File(fileURLToPath(new URL('./avatar-claims-art.ts',import.meta.url)))}:{stagingEngineSha256:await sha256File(fileURLToPath(new URL('./avatar-staging.ts',import.meta.url)))}),
     textEngineSha256: sha256(readFileSync(new URL('./narrative-caption-font.ts',import.meta.url))),
     bundledTextFont: NARRATIVE_CAPTION_FONT_RECEIPT,
     scene: localScene,

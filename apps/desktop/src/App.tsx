@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useState} from 'react';
 import {VideoContextCards} from './VideoContextCards';
-import {ArrowUpRight, BookOpen, Bot, CircleAlert, Film, FolderOpen, FolderPlus, Library, MessageSquare, Search, Send, Settings2, ShieldCheck, Sparkles, Square, Waves, Wrench, X} from 'lucide-react';
+import {ArrowUpRight, BookOpen, Bot, CircleAlert, Film, FolderOpen, FolderPlus, Library, MessageSquare, Search, Send, Settings2, ShieldCheck, Square, Waves, Wrench, X} from 'lucide-react';
 import {invoke} from '@tauri-apps/api/core';
 import {listen} from '@tauri-apps/api/event';
 import {getCurrentWindow} from '@tauri-apps/api/window';
@@ -69,7 +69,7 @@ function Widget() {
       event.preventDefault();
       void getCurrentWindow().startDragging().catch(agent.reportError);
     }}>
-      <div className="brand-mark small"><Sparkles size={14}/></div><div className="widget-title"><strong>a2swe</strong><span>{agent.state}{agent.activeProjectId ? ` · ${agent.activeProjectId}` : ''}</span>
+      <img className="brand-mark small" src="/brand/a2swe-24.png" alt="" draggable={false}/><div className="widget-title"><strong>a2swe</strong><span>{agent.state}{agent.activeProjectId ? ` · ${agent.activeProjectId}` : ''}</span>
         {agent.activities[0] && <span>{agent.activities[0].name} · {agent.activities[0].status}</span>}</div>
       <button className="icon-button" title="Stop agent" onClick={() => void bridgeRequest('agent.abort', {projectId: agent.activeProjectId}).catch(agent.reportError)}><Square size={13}/></button>
       <button className="icon-button" title="Open console" onClick={() => void focusMain().catch(agent.reportError)}><ArrowUpRight size={15}/></button>
@@ -161,7 +161,7 @@ function Console() {
   const recovering = earlierFailure && agent.state === 'running' && selectedProject === agent.activeProjectId;
   const items = searchResults ?? library.filter(item => !search || `${item.title ?? item.name} ${item.description ?? ''} ${item.tags?.join(' ') ?? ''}`.toLowerCase().includes(search.toLowerCase()));
   return <div className={`app-shell ${activeTab === 'studio' ? 'studio-mode' : ''}`}>
-    <header className="topbar"><div className="brand-lockup"><div className="brand-mark"><Sparkles size={17}/></div><div><strong>a2swe</strong><span>native production workspace</span></div></div>
+    <header className="topbar"><div className="brand-lockup"><img className="brand-mark" src="/brand/a2swe-compact.svg" alt=""/><div><strong>a2swe</strong><span>native production workspace</span></div></div>
       <div className="topbar-center"><span className={`status-dot ${status?.connected ? '' : 'danger'}`}/>{status?.connected ? `${status.authenticated ? 'Copilot connected' : 'Sign in to Copilot'} · ${agent.state}` : 'Disconnected'}</div>
       <div className="topbar-actions"><button className="secondary-button" disabled={!isNative} onClick={() => void showWidget().catch(agent.reportError)}><Bot size={15}/> Floating agent</button>
         <button className="icon-button" title="Workspace settings" onClick={() => setSettingsOpen(true)}><Settings2 size={17}/></button></div>
@@ -170,7 +170,10 @@ function Console() {
       <button className="workspace-card" onClick={() => setSettingsOpen(true)}><FolderOpen size={17}/><span className="workspace-copy">{settings?.workspace ?? 'Select checkout'}</span></button>
       <div className="sidebar-section-title projects-heading">Project / Workspace · {projects.length}</div>
       <div className="project-list" aria-label="Projects and workspaces">{projects.map(project =>
-        <button key={project.id} className={`project-item ${selectedProject === project.id ? 'selected' : ''}`} title={project.path} onClick={() => setSelectedProject(project.id)}><span className="project-avatar">{project.name[0]}</span><span>{project.name}</span></button>
+        <button key={project.id} className={`project-item ${selectedProject === project.id ? 'selected' : ''}`} aria-pressed={selectedProject === project.id} title={`${project.name}\n${project.path}`} onClick={() => setSelectedProject(project.id)}>
+          <span className="project-initial" aria-hidden="true">{Array.from(project.name.trim())[0]}</span>
+          <span className="project-name">{project.name}</span>
+        </button>
       )}</div>
       <button className="primary-button new-project-button" disabled={!isNative} onClick={() => setNewProjectOpen(true)}><FolderPlus size={15}/> New project</button>
       <button className="secondary-button" disabled={!isNative || busy} onClick={() => void action(refresh)}>Refresh context</button>

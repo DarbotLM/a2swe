@@ -80,8 +80,9 @@ export async function projectRunbook(rootPath: string) {
   }
   const projectId: string = domain.domainId;
   const outputDigest = (relative: string) => parity.outputs.find((output) => output.path === relative)?.digest;
+  const hasOfficeOutputs = Boolean(outputDigest('outputs/deck.pptx') || outputDigest('outputs/document.docx'));
   const audio = JSON.parse(await readFile(path.join(root, 'release', 'outputs', 'remotion', 'qc', 'audio-qa.json'), 'utf8')) as { valid?: boolean };
-  const office = exists('qc/native-office/native-render.json')
+  const office = hasOfficeOutputs && exists('qc/native-office/native-render.json')
     ? JSON.parse(await readFile(path.join(root, 'qc', 'native-office', 'native-render.json'), 'utf8')) as { pptx?: { sha256?: string; overflow?: unknown[] }; docx?: { sha256?: string } }
     : null;
   const officeCurrent = Boolean(office && office.pptx?.sha256 === outputDigest('outputs/deck.pptx') && office.docx?.sha256 === outputDigest('outputs/document.docx')
@@ -132,7 +133,7 @@ export async function projectRunbook(rootPath: string) {
     gate('domain', domain.state === 'ready', 'release/domain-pack.json'),
     gate('content', true, 'release/content-ir.json'),
     gate('audio', audio.valid === true, 'release/outputs/remotion/qc/audio-qa.json'),
-    gate('native-office', officeCurrent, 'qc/native-office/native-render.json'),
+    ...(hasOfficeOutputs ? [gate('native-office', officeCurrent, 'qc/native-office/native-render.json')] : []),
     gate('media-analysis', Boolean(analysisPath), analysisPath ?? 'qc/analysis'),
     gate('audience-alignment', alignmentCurrent, 'qc/alignment/alignment.json'),
     gate('release', true, 'release/parity-manifest.json')

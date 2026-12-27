@@ -58,3 +58,27 @@ contact sheets remain versioned; generated variation thumbnails stay local.
 4. Record limitations and unresolved gaps.
 
 Sharing or publication decisions remain external to the library.
+
+## Flipcards and ranking
+
+Choose **Flipcard details** on a project or render. The back has Overview,
+Evidence, Ranking, Comments, and Schema tabs. Use the arrow keys to move between
+tabs. Download the selected revision's Microsoft Flipcard v0.1 manifest from
+Schema. A project with no render has a project manifest with no video asset.
+
+**My ranking** switches to individual renders and puts thumbs up (+1) before
+unranked (0) before thumbs down (−1). Ties retain catalog order; projects without
+renders come last. Click the active vote again to clear it. Votes and the optional
+revision note are tied to the render ID and movie SHA-256. They stay in the
+current browser and are not included in the manifest. This ranking is a personal
+preference, not a QC score or approval. Use the Tagging workspace for timecoded
+and pairwise feedback.
+
+## SWE Swarm source videos
+
+Filter **Source → SWE Swarm** to browse the public Agent Conker Film Room.
+The two showcase films and twelve simulated replays link to the original,
+commit-pinned GitHub media. They do not count as A2SWE renders, and the site
+does not rehost their media. Select **Show every render** to see each clip.
+Flipcard notes and rankings work locally; timecoded Tagging remains limited
+to the A2SWE playback catalog.

@@ -1,0 +1,7 @@
+{
+  "revision": "copilot-plugins-2026-04",
+  "videoSha256": "a49f9660b0e72e4cc601f00034a69e982628de94b6bd3c8d9da2fbd5ecb53722",
+  "method": "Decoded one frame at the temporal midpoint of each of the seven scenes and compared the invoice caption with the complete VTT cue.",
+  "finding": "At the 97-second midpoint, the invoice caption ended with an ellipsis before the end of the spoken sentence. The VTT contained the complete wording.",
+  "correction": "Split the invoice example and host-boundary narration into shorter spoken sentences in the canonical source. Render and inspect the successor."
+}

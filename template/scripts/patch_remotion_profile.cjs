@@ -15,7 +15,7 @@ const path = require('node:path');
 
 const MARK = '/* a2swe:profile */';
 const HELPER = 'a2swe-profile.js';
-const TESTED_VERSION = '4.0.545';
+const TESTED_VERSION = '4.0.548';
 const ACQUIRE = /^([ \t]*)const userDataDir = await [^\n]*$/gm;
 const WS_ENDPOINT = /^([ \t]*)const browserWSEndpoint = await waitForWSEndpoint\(\{/gm;
 const SPAWN = 'const proc = childProcess.spawn(';

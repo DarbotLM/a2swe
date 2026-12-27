@@ -7,11 +7,15 @@ installation tutorial, customer case study, or independent benchmark. Its useful
 contribution is separating user, administrator and builder decisions while
 warning against universal plugin-format compatibility.
 
-**Delivered revision:** `copilot-plugins-2026-03`, generated from the installed
-0.5.1 application's Tools UI and promoted to `release`. The source/package
+**Archived revision:** `copilot-plugins-2026-03`, generated from the installed
+0.5.1 application's Tools UI and originally promoted to `release`. The source/package
 mismatch is resolved by producing a new package, not by weakening its manifest.
 
-**Video:** `Q:\a2swe\projects\copilot-plugins-2026\release\outputs\remotion\dist\render.mp4`
+**Video:** [Archived revision 03](../releases/copilot-plugins-2026-03/outputs/remotion/dist/render.mp4)
+
+The archive preserves the original content and playback receipts.
+[Current revision 05](../../release/outputs/remotion/dist/render.mp4) uses the DarbotLM narrator.
+Its [release review](../review/revision-05-release-review.json) records the caption correction and verification results.
 
 The comparison covers the complete generated narration, every scene, full-track
 audio measurements and full-duration decoded video. Revision 03 also played
@@ -38,8 +42,7 @@ claimed.
 | Native playback | Reached 164.224 seconds and `ended=true`, with no media error |
 | MP4 SHA-256 | `24535e4c163dffd474fd8e9404f10f07be8afbe5b162d4cfe26af403a61ef160` |
 
-Original generated PNGs are in
-`Q:\a2swe\projects\copilot-plugins-2026\release\outputs\remotion\visuals`:
+[The archived visuals](../releases/copilot-plugins-2026-03/outputs/remotion/visuals) include
 `01-bottom-line.png`, `02-what-users-gain.png`, `03-what-it-governs.png`,
 `04-how-builders-package.png`, `05-hypothetical-workflow.png`, and
 `06-boundaries-next-actions.png`.

@@ -1,4 +1,18 @@
 {
+  "a2swe": {
+    "title": "A2SWE",
+    "description": "A seven-slide briefing on the A2SWE repository and its managed presentation pipeline, with source citations pinned to commit 02d9b8b5.",
+    "note": "The narrative, render settings and agent runbook are ready for review. No rendered release or completed quality checks are available.",
+    "evidence": [
+      "README.md",
+      "canonical/domain-pack.json",
+      "canonical/content-ir.json",
+      "canonical/render-spec.json",
+      "agent/runbook.json",
+      "qc/index.json"
+    ],
+    "blockers": []
+  },
   "copilot-code": {
     "title": "Copilot Code",
     "description": "A decision-first executive briefing on Copilot Code, the Frontier preview build experience in the Microsoft Copilot app, and one bounded pilot gated on IT execution, permission, data, GitHub and spend policies. Copilot Code is kept distinct from GitHub Copilot and Copilot Studio.",
@@ -132,6 +146,78 @@
       "agent/runbook.json",
       "qc/analysis/report.md",
       "agent/README.md"
+    ],
+    "blockers": []
+  },
+  "gen-audio": {
+    "title": "Gen-Audio",
+    "description": "Engineering review of the pinned Gen-Audio framework, covering the Python audio pipeline, node routing, connector readiness and evidence needed for a production handoff.",
+    "note": "The original bakeoff retained four narrated revisions and selected revision 03 (Ivo). The historical release contains eight formats. Its recorded file hashes match, while current adapters produce different output manifests.",
+    "evidence": [
+      "canonical/domain-pack.json",
+      "agent/runbook.json",
+      "qc/bakeoff/report.md",
+      "qc/analysis/report.md",
+      "release/parity-manifest.json"
+    ],
+    "blockers": []
+  },
+  "copilot-plugins-2026": {
+    "title": "Copilot Plugins",
+    "description": "A narrated briefing on the plugin registry announced at Ignite 2026, the roles of users, administrators and builders, and the limits of cross-host compatibility.",
+    "note": "The November source comparison documents the earlier native-app render. The revision history records the subsequent DarbotLM narration and caption review.",
+    "evidence": [
+      "canonical/domain-pack.json",
+      "agent/runbook.json",
+      "qc/comparison/review.md",
+      "qc/analysis/report.md",
+      "qc/alignment/report.md"
+    ],
+    "blockers": []
+  },
+  "agentyankers": {
+    "title": "AgentYankers",
+    "description": "Local production and QA for the AgentYankers consent-gated podcast, including a fictional fixture episode and highlighted audio review workflow.",
+    "note": "The fixture episode validates recording disclosure, consent, audio quality, chapter agreement and deterministic highlight planning without publishing a real call.",
+    "evidence": [
+      "README.md",
+      "agent/runbook.json",
+      "episodes/ep-fixture-moonlight/show_notes.json",
+      "qc/episode-review.json",
+      "qc/highlights/highlight-plan.json"
+    ],
+    "blockers": []
+  },
+  "copilot-studio-agent-workflows": {
+    "title": "Copilot Studio Agent Workflows",
+    "description": "A source-grounded briefing on agent flows, generative orchestration, child and connected agents, MCP tools and the Raybot Coral-runtime implementation.",
+    "note": "The project retains Classic, Character Story and Hybrid treatments with local Kokoro ONNX narration and no cloud speech or model calls.",
+    "evidence": [
+      "README.md",
+      "canonical/domain-pack.json",
+      "canonical/content-ir.json",
+      "agent/runbook.json"
+    ],
+    "blockers": []
+  },
+  "executive-level-presentation-with-realistic-story-applie-75f54723c6": {
+    "title": "Governing AI-assisted claims processing",
+    "description": "An executive pilot decision illustrated by a fictional claims team and grounded in the NAIC Model Bulletin.",
+    "note": "Source inputs and historical review only; regenerate and verify the media before delivery.",
+    "evidence": ["README.md", "canonical/domain-pack.json", "canonical/content-ir.json", "narrative/authored-story.json", "agent/runbook.json"],
+    "blockers": []
+  },
+  "ignite-copilot": {
+    "title": "Ignite Copilot",
+    "description": "An internal evidence-first briefing built from a supplied recording, Yumlog receipts, OCR, local transcription, semantic retrieval and native output review.",
+    "note": "The source recording is local and cited by digest; generated outputs do not reuse meeting footage or speaker voice, and editorial transcription review remains pending.",
+    "evidence": [
+      "README.md",
+      "canonical/domain-pack.json",
+      "canonical/content-ir.json",
+      "agent/runbook.json",
+      "qc/canonical-validation.json",
+      "qc/implementation-report.json"
     ],
     "blockers": []
   }

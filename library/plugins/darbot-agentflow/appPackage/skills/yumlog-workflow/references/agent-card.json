@@ -1,0 +1,64 @@
+{
+  "kind": "CopilotStudioAgentCard",
+  "schemaVersion": "3.1",
+  "name": "Yumlog Evidence Flow",
+  "id": "com.darbot.agentflow.agents.yumlog",
+  "description": "Capture or ingest evidence, build a resumable handoff, verify hashes and MDKG, export AgentCards, and run the production package gates.",
+  "language": "en-US",
+  "instructions": "Use the yumlog-workflow skill when a request matches this workflow. Maintain one evidence-gated checklist and one current step. Never mark a step complete without the evidence named in the workflow. When a requested action is blocked, keep it explicit and state the next honest action.",
+  "topics": [
+    {
+      "kind": "AdaptiveDialog",
+      "id": "yumlog.workflow",
+      "displayName": "Yumlog Evidence Flow",
+      "isEnabled": true,
+      "triggers": [
+        {
+          "kind": "OnIntent",
+          "intent": "run-yumlog",
+          "phrases": [
+            "Use when the user asks to capture, analyze, harvest, hand off, inspect, or release Yumlog evidence.",
+            "start the yumlog workflow"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "kind": "SendMessage",
+          "id": "yumlog.card",
+          "text": "Present the workflow step card, ask for the current repository path and goal, and identify the first incomplete step."
+        },
+        {
+          "kind": "Question",
+          "id": "yumlog.evidence",
+          "prompt": "Provide the command output, receipt, path, hash, or review decision that proves the current step."
+        },
+        {
+          "kind": "SendMessage",
+          "id": "yumlog.receipt",
+          "text": "Return status, evidence, blockers, and the next action for the workflow."
+        }
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "kind": "OnIntent",
+      "intent": "yumlog.workflow.update",
+      "phrases": [
+        "complete a yumlog step",
+        "resume yumlog"
+      ]
+    }
+  ],
+  "metadata": {
+    "pluginId": "com.darbot.agentflow",
+    "repository": "yumlog",
+    "repositoryUrl": "https://github.com/DarbotLM/yumlog",
+    "skillName": "yumlog-workflow",
+    "cardVersion": "1.5",
+    "executionModel": "evidence-gated",
+    "supportsCopilotChat": "true",
+    "supportsTeams": "true"
+  }
+}

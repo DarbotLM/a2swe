@@ -1,0 +1,606 @@
+{
+  "schemaVersion": "1.0.0",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "sampleRate": 48000,
+  "durationInFrames": 4925,
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "title": "Copilot Plugins: one registry, three audiences, still-open boundaries",
+      "body": "Microsoft's September and November 2026 announcements describe one governed registry for users, IT and builders, not one universal plugin format.",
+      "narration": "Microsoft's September and November 2026 announcements describe one governed registry for users, IT and builders, not one universal plugin format.",
+      "claims": [
+        "A Copilot plugin can contain any combination of skills (reusable instructions), tools (defined inputs/outputs/permissions, including connectors), and agents that orchestrate toward a goal.",
+        "The September 30, 2026 announcement describes a shared plugin catalog for Home (Chat and Cowork), Code, Autopilot, select Microsoft 365 apps and SharePoint, and names Copilot Studio, GitHub Copilot and Microsoft Foundry as future experiences at that time; it does not independently establish current tenant coverage.",
+        "IT governs plugins centrally: admins review, approve, assign and enable or disable Microsoft, custom-built and partner plugins under Agents > Tools in the Microsoft 365 admin center / Agent 365 experience.",
+        "Builders package skills, connectors and MCP server metadata/configuration into one plugin and publish that package once for admin review, rather than maintaining separate deployment artifacts per Copilot experience.",
+        "Microsoft reported more than 100 plugins at registry introduction and announced a public Plugin Catalog at aka.ms/plugins for Nov 17, 2026; these are announcement claims, not independently observed availability.",
+        "Independent reporting frames the registry rollout as administrative relabeling as much as new capability: a Message Center post describes a two-stage timeline (registry by late October 2026, UI button renames by late November 2026) that replaces Agents, Agents & Skills and Customize with a single Plugins button, which one independent commentator called sensible but still another terminology change to absorb.",
+        "Separately, Copilot Cowork reached general availability with third-party plugin support (including Miro and Monday.com) and usage-based Copilot Credits pricing, per independent reporting citing a Microsoft GA announcement and an EVP quote.",
+        "This evolving Copilot plugin concept is distinct from GitHub Copilot plugin formats (Agent Plugins 1.0 / legacy GitHub Copilot plugins), Microsoft 365 declarative-agent MCP/API actions, and Dataverse .NET plug-ins; the selected sources describe the Microsoft Copilot registry's own skills/tools/agents packaging and do not establish cross-host or cross-format interchangeability."
+      ],
+      "claimSources": [
+        "Plugins at Microsoft Ignite 2026",
+        "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+        "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+        "Plugins at Microsoft Ignite 2026",
+        "Plugins at Microsoft Ignite 2026",
+        "Microsoft adds a plugin registry for Copilot",
+        "Copilot Cowork reaches general availability with plugin support",
+        "Plugins at Microsoft Ignite 2026"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-01",
+          "sourceTitle": "Plugins at Microsoft Ignite 2026",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/plugins-at-microsoft-ignite-2026/4569951"
+        },
+        {
+          "evidenceId": "ev-03",
+          "sourceTitle": "Plugins at Microsoft Ignite 2026",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/plugins-at-microsoft-ignite-2026/4569951"
+        },
+        {
+          "evidenceId": "ev-04",
+          "sourceTitle": "Plugins at Microsoft Ignite 2026",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/plugins-at-microsoft-ignite-2026/4569951"
+        },
+        {
+          "evidenceId": "ev-05",
+          "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682"
+        },
+        {
+          "evidenceId": "ev-06",
+          "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682"
+        },
+        {
+          "evidenceId": "ev-07",
+          "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682"
+        },
+        {
+          "evidenceId": "ev-08",
+          "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682"
+        },
+        {
+          "evidenceId": "ev-09",
+          "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682"
+        },
+        {
+          "evidenceId": "ev-10",
+          "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682"
+        },
+        {
+          "evidenceId": "ev-11",
+          "sourceTitle": "Microsoft adds a plugin registry for Copilot",
+          "canonicalUrl": "https://themicrosoftcloudblog.com/2026/10/microsoft-adds-a-plugin-registry-for-copilot/"
+        },
+        {
+          "evidenceId": "ev-12",
+          "sourceTitle": "Microsoft adds a plugin registry for Copilot",
+          "canonicalUrl": "https://themicrosoftcloudblog.com/2026/10/microsoft-adds-a-plugin-registry-for-copilot/"
+        },
+        {
+          "evidenceId": "ev-13",
+          "sourceTitle": "Microsoft adds a plugin registry for Copilot",
+          "canonicalUrl": "https://themicrosoftcloudblog.com/2026/10/microsoft-adds-a-plugin-registry-for-copilot/"
+        },
+        {
+          "evidenceId": "ev-14",
+          "sourceTitle": "Microsoft adds a plugin registry for Copilot",
+          "canonicalUrl": "https://themicrosoftcloudblog.com/2026/10/microsoft-adds-a-plugin-registry-for-copilot/"
+        },
+        {
+          "evidenceId": "ev-15",
+          "sourceTitle": "Microsoft adds a plugin registry for Copilot",
+          "canonicalUrl": "https://themicrosoftcloudblog.com/2026/10/microsoft-adds-a-plugin-registry-for-copilot/"
+        },
+        {
+          "evidenceId": "ev-16",
+          "sourceTitle": "Copilot Cowork reaches general availability with plugin support",
+          "canonicalUrl": "https://petri.com/copilot-cowork-task-automation-microsoft-365/"
+        },
+        {
+          "evidenceId": "ev-17",
+          "sourceTitle": "Copilot Cowork reaches general availability with plugin support",
+          "canonicalUrl": "https://petri.com/copilot-cowork-task-automation-microsoft-365/"
+        },
+        {
+          "evidenceId": "ev-18",
+          "sourceTitle": "Copilot Cowork reaches general availability with plugin support",
+          "canonicalUrl": "https://petri.com/copilot-cowork-task-automation-microsoft-365/"
+        }
+      ],
+      "assetIds": [],
+      "visual": null,
+      "visualId": null,
+      "decision": "Treat the Microsoft Copilot plugin registry as a governance and inventory decision, not a universal package format.",
+      "startFrame": 0,
+      "durationInFrames": 393,
+      "endFrame": 393,
+      "speechStartFrame": 8,
+      "speechEndFrame": 384
+    },
+    {
+      "id": "bottom-line",
+      "kind": "section",
+      "title": "1. The decision: govern, don't assume one format",
+      "body": "The decision is governance and inventory: identify supported hosts, assign ownership, and confirm tenant availability before adopting a package. Do not interpret shared discovery as cross-host package compatibility.",
+      "narration": "The decision is governance and inventory: identify supported hosts, assign ownership, and confirm tenant availability before adopting a package. Do not interpret shared discovery as cross-host package compatibility.",
+      "claims": [
+        "The September 30, 2026 announcement describes a shared plugin catalog for Home (Chat and Cowork), Code, Autopilot, select Microsoft 365 apps and SharePoint, and names Copilot Studio, GitHub Copilot and Microsoft Foundry as future experiences at that time; it does not independently establish current tenant coverage.",
+        "This evolving Copilot plugin concept is distinct from GitHub Copilot plugin formats (Agent Plugins 1.0 / legacy GitHub Copilot plugins), Microsoft 365 declarative-agent MCP/API actions, and Dataverse .NET plug-ins; the selected sources describe the Microsoft Copilot registry's own skills/tools/agents packaging and do not establish cross-host or cross-format interchangeability."
+      ],
+      "claimSources": [
+        "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+        "Plugins at Microsoft Ignite 2026"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-05",
+          "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682"
+        },
+        {
+          "evidenceId": "ev-06",
+          "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682"
+        },
+        {
+          "evidenceId": "ev-01",
+          "sourceTitle": "Plugins at Microsoft Ignite 2026",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/plugins-at-microsoft-ignite-2026/4569951"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "marp",
+        "caption": "One governed registry, not one universal plugin format.",
+        "source": "# COPILOT PLUGIN REGISTRY\n\n## GOVERNANCE AND INVENTORY DECISION\n\n| NOT | IS |\n|---|---|\n| One universal format | One governed registry |\n\nSources: Microsoft Tech Community, Sep 30 + Nov 12, 2026 (announced)"
+      },
+      "visualId": "01-bottom-line",
+      "decision": "Treat the Microsoft Copilot plugin registry as a governance and inventory decision, not a universal package format.",
+      "startFrame": 393,
+      "durationInFrames": 505,
+      "endFrame": 898,
+      "speechStartFrame": 401,
+      "speechEndFrame": 890
+    },
+    {
+      "id": "what-users-gain",
+      "kind": "section",
+      "title": "2. What users gain",
+      "body": "A plugin can contain any combination of reusable skills, tools including connectors, and agents that orchestrate toward a goal. Microsoft announced Plugins navigation in Copilot Home and a public Plugin Catalog for November 17. These announcements do not establish availability in your tenant.",
+      "narration": "A plugin can contain any combination of reusable skills, tools including connectors, and agents that orchestrate toward a goal. Microsoft announced Plugins navigation in Copilot Home and a public Plugin Catalog for November 17. These announcements do not establish availability in your tenant.",
+      "claims": [
+        "A Copilot plugin can contain any combination of skills (reusable instructions), tools (defined inputs/outputs/permissions, including connectors), and agents that orchestrate toward a goal.",
+        "Microsoft reported more than 100 plugins at registry introduction and announced a public Plugin Catalog at aka.ms/plugins for Nov 17, 2026; these are announcement claims, not independently observed availability."
+      ],
+      "claimSources": [
+        "Plugins at Microsoft Ignite 2026",
+        "Plugins at Microsoft Ignite 2026"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-01",
+          "sourceTitle": "Plugins at Microsoft Ignite 2026",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/plugins-at-microsoft-ignite-2026/4569951"
+        },
+        {
+          "evidenceId": "ev-07",
+          "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682"
+        },
+        {
+          "evidenceId": "ev-03",
+          "sourceTitle": "Plugins at Microsoft Ignite 2026",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/plugins-at-microsoft-ignite-2026/4569951"
+        },
+        {
+          "evidenceId": "ev-10",
+          "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "excalidraw",
+        "caption": "Optional components: a plugin can contain any combination.",
+        "source": "[{\"type\":\"rectangle\",\"id\":\"skills\",\"x\":80,\"y\":40,\"width\":960,\"height\":110,\"strokeColor\":\"#006EC3\",\"backgroundColor\":\"#0E1726\",\"fillStyle\":\"solid\",\"roughness\":0,\"strokeWidth\":4,\"label\":{\"text\":\"OPTIONAL: SKILLS\\nReusable instructions\",\"fontSize\":32,\"fontFamily\":2,\"strokeColor\":\"#F8FAFC\"}},{\"type\":\"rectangle\",\"id\":\"tools\",\"x\":80,\"y\":210,\"width\":960,\"height\":110,\"strokeColor\":\"#006EC3\",\"backgroundColor\":\"#0E1726\",\"fillStyle\":\"solid\",\"roughness\":0,\"strokeWidth\":4,\"label\":{\"text\":\"OPTIONAL: TOOLS\\nConnectors, inputs, outputs, permissions\",\"fontSize\":32,\"fontFamily\":2,\"strokeColor\":\"#F8FAFC\"}},{\"type\":\"rectangle\",\"id\":\"agents\",\"x\":80,\"y\":380,\"width\":960,\"height\":110,\"strokeColor\":\"#006EC3\",\"backgroundColor\":\"#0E1726\",\"fillStyle\":\"solid\",\"roughness\":0,\"strokeWidth\":4,\"label\":{\"text\":\"OPTIONAL: AGENTS\\nOrchestrate toward a goal\",\"fontSize\":32,\"fontFamily\":2,\"strokeColor\":\"#F8FAFC\"}}]"
+      },
+      "visualId": "02-what-users-gain",
+      "decision": "Treat the Microsoft Copilot plugin registry as a governance and inventory decision, not a universal package format.",
+      "startFrame": 898,
+      "durationInFrames": 659,
+      "endFrame": 1557,
+      "speechStartFrame": 906,
+      "speechEndFrame": 1548
+    },
+    {
+      "id": "what-it-governs",
+      "kind": "section",
+      "title": "3. What IT governs",
+      "body": "The announcement places admin review under Agents and Tools in the Microsoft 365 admin center. Admins can enable, disable, block or assign plugins. Richard Hogan reports separate registry and interface rollout stages through late November 2026. Prepare user guidance as labels change; this is reporting, not a tenant test.",
+      "narration": "The announcement places admin review under Agents and Tools in the Microsoft 365 admin center. Admins can enable, disable, block or assign plugins. Richard Hogan reports separate registry and interface rollout stages through late November 2026. Prepare user guidance as labels change; this is reporting, not a tenant test.",
+      "claims": [
+        "IT governs plugins centrally: admins review, approve, assign and enable or disable Microsoft, custom-built and partner plugins under Agents > Tools in the Microsoft 365 admin center / Agent 365 experience.",
+        "Independent reporting frames the registry rollout as administrative relabeling as much as new capability: a Message Center post describes a two-stage timeline (registry by late October 2026, UI button renames by late November 2026) that replaces Agents, Agents & Skills and Customize with a single Plugins button, which one independent commentator called sensible but still another terminology change to absorb."
+      ],
+      "claimSources": [
+        "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+        "Microsoft adds a plugin registry for Copilot"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-07",
+          "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682"
+        },
+        {
+          "evidenceId": "ev-08",
+          "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682"
+        },
+        {
+          "evidenceId": "ev-11",
+          "sourceTitle": "Microsoft adds a plugin registry for Copilot",
+          "canonicalUrl": "https://themicrosoftcloudblog.com/2026/10/microsoft-adds-a-plugin-registry-for-copilot/"
+        },
+        {
+          "evidenceId": "ev-12",
+          "sourceTitle": "Microsoft adds a plugin registry for Copilot",
+          "canonicalUrl": "https://themicrosoftcloudblog.com/2026/10/microsoft-adds-a-plugin-registry-for-copilot/"
+        },
+        {
+          "evidenceId": "ev-13",
+          "sourceTitle": "Microsoft adds a plugin registry for Copilot",
+          "canonicalUrl": "https://themicrosoftcloudblog.com/2026/10/microsoft-adds-a-plugin-registry-for-copilot/"
+        },
+        {
+          "evidenceId": "ev-14",
+          "sourceTitle": "Microsoft adds a plugin registry for Copilot",
+          "canonicalUrl": "https://themicrosoftcloudblog.com/2026/10/microsoft-adds-a-plugin-registry-for-copilot/"
+        },
+        {
+          "evidenceId": "ev-15",
+          "sourceTitle": "Microsoft adds a plugin registry for Copilot",
+          "canonicalUrl": "https://themicrosoftcloudblog.com/2026/10/microsoft-adds-a-plugin-registry-for-copilot/"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  a[\"AGENTS<br/>page (legacy)\"] --> b[\"PLUGINS<br/>button (rollout)\"]\n  b --> c[\"ADMIN REVIEW<br/>Agents > Tools\"]\n  c --> d[\"ASSIGN / BLOCK<br/>users or groups\"]",
+        "caption": "Reported rollout: label changes and central admin review."
+      },
+      "visualId": "03-what-it-governs",
+      "decision": "Treat the Microsoft Copilot plugin registry as a governance and inventory decision, not a universal package format.",
+      "startFrame": 1557,
+      "durationInFrames": 767,
+      "endFrame": 2324,
+      "speechStartFrame": 1565,
+      "speechEndFrame": 2315
+    },
+    {
+      "id": "how-builders-package",
+      "kind": "section",
+      "title": "4. How builders package capabilities",
+      "body": "Builders package related capabilities and connector or MCP configuration for one admin review, across supported surfaces. Microsoft reported more than 100 plugins at registry introduction; that is an announced count. Earlier Cowork reporting also highlights usage-based charges. Check current rates, permissions and lifecycle ownership before budgeting.",
+      "narration": "Builders package related capabilities and connector or MCP configuration for one admin review, across supported surfaces. Microsoft reported more than 100 plugins at registry introduction; that is an announced count. Earlier Cowork reporting also highlights usage-based charges. Check current rates, permissions and lifecycle ownership before budgeting.",
+      "claims": [
+        "Builders package skills, connectors and MCP server metadata/configuration into one plugin and publish that package once for admin review, rather than maintaining separate deployment artifacts per Copilot experience.",
+        "Microsoft reported more than 100 plugins at registry introduction and announced a public Plugin Catalog at aka.ms/plugins for Nov 17, 2026; these are announcement claims, not independently observed availability.",
+        "Separately, Copilot Cowork reached general availability with third-party plugin support (including Miro and Monday.com) and usage-based Copilot Credits pricing, per independent reporting citing a Microsoft GA announcement and an EVP quote."
+      ],
+      "claimSources": [
+        "Plugins at Microsoft Ignite 2026",
+        "Plugins at Microsoft Ignite 2026",
+        "Copilot Cowork reaches general availability with plugin support"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-04",
+          "sourceTitle": "Plugins at Microsoft Ignite 2026",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/plugins-at-microsoft-ignite-2026/4569951"
+        },
+        {
+          "evidenceId": "ev-09",
+          "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682"
+        },
+        {
+          "evidenceId": "ev-03",
+          "sourceTitle": "Plugins at Microsoft Ignite 2026",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/plugins-at-microsoft-ignite-2026/4569951"
+        },
+        {
+          "evidenceId": "ev-10",
+          "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682"
+        },
+        {
+          "evidenceId": "ev-16",
+          "sourceTitle": "Copilot Cowork reaches general availability with plugin support",
+          "canonicalUrl": "https://petri.com/copilot-cowork-task-automation-microsoft-365/"
+        },
+        {
+          "evidenceId": "ev-17",
+          "sourceTitle": "Copilot Cowork reaches general availability with plugin support",
+          "canonicalUrl": "https://petri.com/copilot-cowork-task-automation-microsoft-365/"
+        },
+        {
+          "evidenceId": "ev-18",
+          "sourceTitle": "Copilot Cowork reaches general availability with plugin support",
+          "canonicalUrl": "https://petri.com/copilot-cowork-task-automation-microsoft-365/"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "marp",
+        "caption": "One package, published once, reviewed centrally.",
+        "source": "# BUILD ONCE, PUBLISH ONCE\n\n| PACKAGE CONTENTS | PUBLISH PATH |\n|---|---|\n| Skills + connectors + MCP config | One submission for admin review |\n\n100+ plugins listed at registry launch (announced, Sep 30, 2026)"
+      },
+      "visualId": "04-how-builders-package",
+      "decision": "Treat the Microsoft Copilot plugin registry as a governance and inventory decision, not a universal package format.",
+      "startFrame": 2324,
+      "durationInFrames": 784,
+      "endFrame": 3108,
+      "speechStartFrame": 2332,
+      "speechEndFrame": 3099
+    },
+    {
+      "id": "hypothetical-workflow",
+      "kind": "section",
+      "title": "5. Hypothetical: invoice exceptions",
+      "body": "Hypothetical example: a finance team's plugin bundles a skill for expense policy, a connector tool for invoice data, and an agent that reconciles items and flags exceptions for human approval, one package, one admin approval, one place to manage updates. This illustrates components working together; it is not a shipped integration, a customer deployment or a measured productivity result.",
+      "narration": "Hypothetical example: a finance team's plugin bundles a skill for expense policy, a connector tool for invoice data, and an agent that reconciles items and flags exceptions for human approval, one package, one admin approval, one place to manage updates. This illustrates components working together; it is not a shipped integration, a customer deployment or a measured productivity result.",
+      "claims": [
+        "A Copilot plugin can contain any combination of skills (reusable instructions), tools (defined inputs/outputs/permissions, including connectors), and agents that orchestrate toward a goal.",
+        "Builders package skills, connectors and MCP server metadata/configuration into one plugin and publish that package once for admin review, rather than maintaining separate deployment artifacts per Copilot experience."
+      ],
+      "claimSources": [
+        "Plugins at Microsoft Ignite 2026",
+        "Plugins at Microsoft Ignite 2026"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-01",
+          "sourceTitle": "Plugins at Microsoft Ignite 2026",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/plugins-at-microsoft-ignite-2026/4569951"
+        },
+        {
+          "evidenceId": "ev-07",
+          "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682"
+        },
+        {
+          "evidenceId": "ev-04",
+          "sourceTitle": "Plugins at Microsoft Ignite 2026",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/plugins-at-microsoft-ignite-2026/4569951"
+        },
+        {
+          "evidenceId": "ev-09",
+          "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "excalidraw",
+        "caption": "HYPOTHETICAL EXAMPLE: a labeled illustration, not a real deployment.",
+        "source": "[{\"type\":\"rectangle\",\"id\":\"skill\",\"x\":60,\"y\":60,\"width\":300,\"height\":140,\"strokeColor\":\"#006EC3\",\"backgroundColor\":\"#0E1726\",\"fillStyle\":\"solid\",\"roughness\":0,\"strokeWidth\":4,\"label\":{\"text\":\"SKILL\\nExpense policy\",\"fontSize\":28,\"strokeColor\":\"#F8FAFC\"}},{\"type\":\"rectangle\",\"id\":\"tool\",\"x\":420,\"y\":60,\"width\":300,\"height\":140,\"strokeColor\":\"#006EC3\",\"backgroundColor\":\"#0E1726\",\"fillStyle\":\"solid\",\"roughness\":0,\"strokeWidth\":4,\"label\":{\"text\":\"TOOL\\nInvoice data connector\",\"fontSize\":28,\"strokeColor\":\"#F8FAFC\"}},{\"type\":\"rectangle\",\"id\":\"agent\",\"x\":780,\"y\":60,\"width\":300,\"height\":140,\"strokeColor\":\"#006EC3\",\"backgroundColor\":\"#0E1726\",\"fillStyle\":\"solid\",\"roughness\":0,\"strokeWidth\":4,\"label\":{\"text\":\"AGENT\\nReconcile + flag exceptions\",\"fontSize\":28,\"strokeColor\":\"#F8FAFC\"}},{\"type\":\"rectangle\",\"id\":\"human\",\"x\":420,\"y\":320,\"width\":300,\"height\":120,\"strokeColor\":\"#B42318\",\"backgroundColor\":\"#2A1414\",\"fillStyle\":\"solid\",\"roughness\":0,\"strokeWidth\":4,\"label\":{\"text\":\"HUMAN APPROVAL\\nException review\",\"fontSize\":26,\"strokeColor\":\"#F8FAFC\"}},{\"type\":\"arrow\",\"x\":360,\"y\":130,\"width\":60,\"height\":0,\"start\":{\"id\":\"skill\"},\"end\":{\"id\":\"tool\"},\"strokeColor\":\"#006EC3\",\"strokeWidth\":5,\"roughness\":0},{\"type\":\"arrow\",\"x\":720,\"y\":130,\"width\":60,\"height\":0,\"start\":{\"id\":\"tool\"},\"end\":{\"id\":\"agent\"},\"strokeColor\":\"#006EC3\",\"strokeWidth\":5,\"roughness\":0},{\"type\":\"arrow\",\"x\":930,\"y\":200,\"width\":-360,\"height\":120,\"start\":{\"id\":\"agent\"},\"end\":{\"id\":\"human\"},\"strokeColor\":\"#B42318\",\"strokeWidth\":5,\"roughness\":0}]"
+      },
+      "visualId": "05-hypothetical-workflow",
+      "decision": "Treat the Microsoft Copilot plugin registry as a governance and inventory decision, not a universal package format.",
+      "startFrame": 3108,
+      "durationInFrames": 852,
+      "endFrame": 3960,
+      "speechStartFrame": 3116,
+      "speechEndFrame": 3952
+    },
+    {
+      "id": "boundaries-next-actions",
+      "kind": "section",
+      "title": "6. Boundaries and next actions",
+      "body": "The September announcement names Home, Code, Autopilot, selected Microsoft 365 apps and SharePoint, with Studio, GitHub Copilot and Foundry described as future experiences. Verify current coverage rather than treating that dated list as today's guarantee. GitHub plugins, declarative-agent actions and Dataverse plug-ins remain distinct. Next: inventory your extensions, confirm rollout and permissions, prepare user guidance, and govern supported plugins centrally.",
+      "narration": "The September announcement names Home, Code, Autopilot, selected Microsoft 365 apps and SharePoint, with Studio, GitHub Copilot and Foundry described as future experiences. Verify current coverage rather than treating that dated list as today's guarantee. GitHub plugins, declarative-agent actions and Dataverse plug-ins remain distinct. Next: inventory your extensions, confirm rollout and permissions, prepare user guidance, and govern supported plugins centrally.",
+      "claims": [
+        "The September 30, 2026 announcement describes a shared plugin catalog for Home (Chat and Cowork), Code, Autopilot, select Microsoft 365 apps and SharePoint, and names Copilot Studio, GitHub Copilot and Microsoft Foundry as future experiences at that time; it does not independently establish current tenant coverage.",
+        "This evolving Copilot plugin concept is distinct from GitHub Copilot plugin formats (Agent Plugins 1.0 / legacy GitHub Copilot plugins), Microsoft 365 declarative-agent MCP/API actions, and Dataverse .NET plug-ins; the selected sources describe the Microsoft Copilot registry's own skills/tools/agents packaging and do not establish cross-host or cross-format interchangeability."
+      ],
+      "claimSources": [
+        "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+        "Plugins at Microsoft Ignite 2026"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-05",
+          "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682"
+        },
+        {
+          "evidenceId": "ev-06",
+          "sourceTitle": "Introducing the plugin registry - one place to discover and govern plugins for Microsoft Copilot",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-the-plugin-registry---one-place-to-discover-and-govern-plugins-for-m/4559682"
+        },
+        {
+          "evidenceId": "ev-01",
+          "sourceTitle": "Plugins at Microsoft Ignite 2026",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/plugins-at-microsoft-ignite-2026/4569951"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "marp",
+        "caption": "Host boundaries stay distinct; rollout coverage is still expanding.",
+        "source": "# CHECK HOST BOUNDARIES\n\n| ANNOUNCED SEP 30 | NAMED FUTURE THEN | DISTINCT FORMATS |\n|---|---|---|\n| Home, Code, Autopilot, M365 apps, SharePoint | Studio, GitHub Copilot, Foundry | GitHub plugins, declarative-agent actions, Dataverse plug-ins |\n\n## INVENTORY. VERIFY ROLLOUT. GOVERN SUPPORTED PLUGINS."
+      },
+      "visualId": "06-boundaries-next-actions",
+      "decision": "Treat the Microsoft Copilot plugin registry as a governance and inventory decision, not a universal package format.",
+      "startFrame": 3960,
+      "durationInFrames": 965,
+      "endFrame": 4925,
+      "speechStartFrame": 3968,
+      "speechEndFrame": 4910
+    }
+  ],
+  "subtitleCues": [
+    {
+      "text": "Microsoft's September and November 2026 announcements describe one governed registry for users, IT and builders, not one universal plugin format.",
+      "startFrame": 8,
+      "endFrame": 384,
+      "sourceSegmentIndex": 0,
+      "sceneId": "title"
+    },
+    {
+      "text": "The decision is governance and inventory: identify supported hosts, assign ownership, and confirm tenant availability before adopting a package.",
+      "startFrame": 401,
+      "endFrame": 730,
+      "sourceSegmentIndex": 1,
+      "sceneId": "bottom-line"
+    },
+    {
+      "text": "Do not interpret shared discovery as cross-host package compatibility.",
+      "startFrame": 730,
+      "endFrame": 890,
+      "sourceSegmentIndex": 1,
+      "sceneId": "bottom-line"
+    },
+    {
+      "text": "A plugin can contain any combination of reusable skills, tools including connectors, and agents that orchestrate toward a goal.",
+      "startFrame": 906,
+      "endFrame": 1186,
+      "sourceSegmentIndex": 2,
+      "sceneId": "what-users-gain"
+    },
+    {
+      "text": "Microsoft announced Plugins navigation in Copilot Home and a public Plugin Catalog for November 17.",
+      "startFrame": 1186,
+      "endFrame": 1404,
+      "sourceSegmentIndex": 2,
+      "sceneId": "what-users-gain"
+    },
+    {
+      "text": "These announcements do not establish availability in your tenant.",
+      "startFrame": 1404,
+      "endFrame": 1548,
+      "sourceSegmentIndex": 2,
+      "sceneId": "what-users-gain"
+    },
+    {
+      "text": "The announcement places admin review under Agents and Tools in the Microsoft 365 admin center.",
+      "startFrame": 1565,
+      "endFrame": 1786,
+      "sourceSegmentIndex": 3,
+      "sceneId": "what-it-governs"
+    },
+    {
+      "text": "Admins can enable, disable, block or assign plugins.",
+      "startFrame": 1786,
+      "endFrame": 1908,
+      "sourceSegmentIndex": 3,
+      "sceneId": "what-it-governs"
+    },
+    {
+      "text": "Richard Hogan reports separate registry and interface rollout stages through late November 2026.",
+      "startFrame": 1908,
+      "endFrame": 2134,
+      "sourceSegmentIndex": 3,
+      "sceneId": "what-it-governs"
+    },
+    {
+      "text": "Prepare user guidance as labels change; this is reporting, not a tenant test.",
+      "startFrame": 2134,
+      "endFrame": 2315,
+      "sourceSegmentIndex": 3,
+      "sceneId": "what-it-governs"
+    },
+    {
+      "text": "Builders package related capabilities and connector or MCP configuration for one admin review, across supported surfaces.",
+      "startFrame": 2332,
+      "endFrame": 2597,
+      "sourceSegmentIndex": 4,
+      "sceneId": "how-builders-package"
+    },
+    {
+      "text": "Microsoft reported more than 100 plugins at registry introduction; that is an announced count.",
+      "startFrame": 2597,
+      "endFrame": 2803,
+      "sourceSegmentIndex": 4,
+      "sceneId": "how-builders-package"
+    },
+    {
+      "text": "Earlier Cowork reporting also highlights usage-based charges.",
+      "startFrame": 2803,
+      "endFrame": 2937,
+      "sourceSegmentIndex": 4,
+      "sceneId": "how-builders-package"
+    },
+    {
+      "text": "Check current rates, permissions and lifecycle ownership before budgeting.",
+      "startFrame": 2937,
+      "endFrame": 3099,
+      "sourceSegmentIndex": 4,
+      "sceneId": "how-builders-package"
+    },
+    {
+      "text": "Hypothetical example: a finance team's plugin bundles a skill for expense policy, a connector tool for invoice data, and an agent that reconciles items and flags exceptions for human approval, one package, one admin approval, one place to manage updates.",
+      "startFrame": 3116,
+      "endFrame": 3662,
+      "sourceSegmentIndex": 5,
+      "sceneId": "hypothetical-workflow"
+    },
+    {
+      "text": "This illustrates components working together; it is not a shipped integration, a customer deployment or a measured productivity result.",
+      "startFrame": 3662,
+      "endFrame": 3952,
+      "sourceSegmentIndex": 5,
+      "sceneId": "hypothetical-workflow"
+    },
+    {
+      "text": "The September announcement names Home, Code, Autopilot, selected Microsoft 365 apps and SharePoint, with Studio, GitHub Copilot and Foundry described as future experiences.",
+      "startFrame": 3968,
+      "endFrame": 4318,
+      "sourceSegmentIndex": 6,
+      "sceneId": "boundaries-next-actions"
+    },
+    {
+      "text": "Verify current coverage rather than treating that dated list as today's guarantee.",
+      "startFrame": 4318,
+      "endFrame": 4485,
+      "sourceSegmentIndex": 6,
+      "sceneId": "boundaries-next-actions"
+    },
+    {
+      "text": "GitHub plugins, declarative-agent actions and Dataverse plug-ins remain distinct.",
+      "startFrame": 4485,
+      "endFrame": 4650,
+      "sourceSegmentIndex": 6,
+      "sceneId": "boundaries-next-actions"
+    },
+    {
+      "text": "Next: inventory your extensions, confirm rollout and permissions, prepare user guidance, and govern supported plugins centrally.",
+      "startFrame": 4650,
+      "endFrame": 4910,
+      "sourceSegmentIndex": 6,
+      "sceneId": "boundaries-next-actions"
+    }
+  ],
+  "narrationTimingProvenance": {
+    "source": "audio/narration-metadata.json",
+    "cueSource": "narration-metadata.segments",
+    "cueMode": "global-subtitle-cues",
+    "sceneTimingMode": "metadata-scene-id-ranges",
+    "sceneIdsPresent": true,
+    "segmentCount": 7,
+    "cueCount": 20
+  }
+}

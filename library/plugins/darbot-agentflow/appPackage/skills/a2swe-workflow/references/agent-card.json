@@ -1,0 +1,64 @@
+{
+  "kind": "CopilotStudioAgentCard",
+  "schemaVersion": "3.1",
+  "name": "A2SWE Release Flow",
+  "id": "com.darbot.agentflow.agents.a2swe",
+  "description": "Create an evidence-bound project, validate canonical inputs, produce the managed release, and verify every registered output and media receipt.",
+  "language": "en-US",
+  "instructions": "Use the a2swe-workflow skill when a request matches this workflow. Maintain one evidence-gated checklist and one current step. Never mark a step complete without the evidence named in the workflow. When a requested action is blocked, keep it explicit and state the next honest action.",
+  "topics": [
+    {
+      "kind": "AdaptiveDialog",
+      "id": "a2swe.workflow",
+      "displayName": "A2SWE Release Flow",
+      "isEnabled": true,
+      "triggers": [
+        {
+          "kind": "OnIntent",
+          "intent": "run-a2swe",
+          "phrases": [
+            "Use when the user asks to initialize, produce, review, repair, or release an a2swe project.",
+            "start the a2swe workflow"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "kind": "SendMessage",
+          "id": "a2swe.card",
+          "text": "Present the workflow step card, ask for the current repository path and goal, and identify the first incomplete step."
+        },
+        {
+          "kind": "Question",
+          "id": "a2swe.evidence",
+          "prompt": "Provide the command output, receipt, path, hash, or review decision that proves the current step."
+        },
+        {
+          "kind": "SendMessage",
+          "id": "a2swe.receipt",
+          "text": "Return status, evidence, blockers, and the next action for the workflow."
+        }
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "kind": "OnIntent",
+      "intent": "a2swe.workflow.update",
+      "phrases": [
+        "complete a a2swe step",
+        "resume a2swe"
+      ]
+    }
+  ],
+  "metadata": {
+    "pluginId": "com.darbot.agentflow",
+    "repository": "a2swe",
+    "repositoryUrl": "https://github.com/DarbotLM/a2swe",
+    "skillName": "a2swe-workflow",
+    "cardVersion": "1.5",
+    "executionModel": "evidence-gated",
+    "supportsCopilotChat": "true",
+    "supportsTeams": "true"
+  }
+}

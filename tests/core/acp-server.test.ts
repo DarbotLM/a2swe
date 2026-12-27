@@ -104,14 +104,19 @@ test('stale lease claimant restores and preserves a replacement owner', async ()
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
 
-test('active ACP repository lease excludes another ACP server', async () => {
+test('active ACP repository lease excludes another ACP server even after a day', async () => {
   const directory = await mkdtemp(path.join(tmpdir(), 'a2swe-acp-repository-lease-'));
   const first = await startAcpServer({ bridge: new FakeBridge(), token: TOKEN, workspace: directory });
   try {
+    const ownerFile = path.join(directory, '.a2swe', 'runtime', 'repository-lease', 'owner.json');
+    const owner = JSON.parse(await readFile(ownerFile, 'utf8'));
+    owner.acquiredAt = '2000-01-01T00:00:00.000Z';
+    await writeFile(ownerFile, JSON.stringify(owner));
     await assert.rejects(
       startAcpServer({ bridge: new FakeBridge(), token: 'second-token-0123456789', workspace: directory }),
       /ACP lease/
     );
+    assert.deepEqual(JSON.parse(await readFile(ownerFile, 'utf8')), owner);
   } finally {
     await first.close();
     await rm(directory, { recursive: true, force: true });

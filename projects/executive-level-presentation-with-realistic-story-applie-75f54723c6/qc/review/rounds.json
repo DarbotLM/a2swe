@@ -1,0 +1,335 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "executive-level-presentation-with-realistic-story-applie-75f54723c6",
+  "precision": 4,
+  "precisionPreset": "standard",
+  "minReviewRounds": 3,
+  "quality": "full",
+  "timeout": "1h",
+  "bonus": {
+    "review": 0,
+    "quality": 5,
+    "grade": 5,
+    "total": 10,
+    "pendingQuality": 5
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "lens": "draft",
+      "lensTitle": "Draft (discarded)",
+      "startedAt": "2026-12-08T21:25:52.493Z",
+      "endedAt": "2026-12-08T21:48:10.146Z",
+      "draft": true,
+      "gatesPassed": true,
+      "gateMessage": "release-verify passed",
+      "reviewRecord": null,
+      "reviewValid": false,
+      "formatsReviewed": [],
+      "findings": [],
+      "resolved": 0,
+      "openHighMedium": 0,
+      "passed": false,
+      "bonus": {
+        "review": 0,
+        "quality": 0,
+        "grade": 0
+      }
+    },
+    {
+      "round": 2,
+      "lens": "source-grounding",
+      "lensTitle": "Source accuracy and grounding",
+      "startedAt": "2026-12-08T21:48:10.146Z",
+      "endedAt": "2026-12-08T21:49:11.909Z",
+      "draft": false,
+      "gatesPassed": true,
+      "gateMessage": "release-verify passed",
+      "reviewRecord": "projects/executive-level-presentation-with-realistic-story-applie-75f54723c6/qc/review/round-2.json",
+      "reviewValid": true,
+      "formatsReviewed": [
+        "html",
+        "adaptiveDeck",
+        "pptx",
+        "docx",
+        "pdf",
+        "png",
+        "jpeg",
+        "remotion"
+      ],
+      "findings": [
+        {
+          "id": "numbers-and-dates",
+          "severity": "low",
+          "status": "resolved",
+          "message": "Text extracted from html, adaptiveDeck, pptx, docx and pdf contains only the bulletin adoption date 2023-12-04, the as-of date 2026-12-08 and slide or section ordinals. No unsupported figures, savings, cycle times or percentages appear in any format.",
+          "formats": [
+            "html",
+            "adaptiveDeck",
+            "pptx",
+            "docx",
+            "pdf"
+          ]
+        },
+        {
+          "id": "citation-parity",
+          "severity": "low",
+          "status": "resolved",
+          "message": "The NAIC bulletin URL appears as a citation in html, adaptiveDeck, pptx, pdf and as a hyperlink in docx. All four claims c1-c4 match canonical/content-ir.json. Raster formats were inspected as frames only; remotion manifests were present and release-verify passes.",
+          "formats": [
+            "html",
+            "adaptiveDeck",
+            "pptx",
+            "docx",
+            "pdf",
+            "png",
+            "jpeg",
+            "remotion"
+          ]
+        },
+        {
+          "id": "proportionality-paraphrase",
+          "severity": "low",
+          "status": "open",
+          "message": "Narration says controls are proportionate to consumer harm. The cited span says controls focus on mitigating Adverse Consumer Outcomes; the proportionality-to-Degree-of-Potential-Harm wording is in the same bulletin section 1.4 but outside the quoted span. Left as an accepted paraphrase.",
+          "formats": [
+            "html",
+            "pptx",
+            "docx",
+            "pdf"
+          ]
+        },
+        {
+          "id": "fictional-story-and-proposal",
+          "severity": "low",
+          "status": "open",
+          "message": "The Rae and Quinn story, the pilot owner, one claims line and budget are unsourced by design. They are labeled illustrative or proposal, and the alignment report lists them as weakly grounded warnings, not blockers. The package states that cycle-time and cost evidence is absent.",
+          "formats": [
+            "html",
+            "pptx",
+            "docx",
+            "pdf"
+          ]
+        }
+      ],
+      "resolved": 2,
+      "openHighMedium": 0,
+      "passed": true,
+      "bonus": {
+        "review": 0,
+        "quality": 2,
+        "grade": 5
+      },
+      "grades": {
+        "audio": {
+          "score": 100,
+          "grade": "A"
+        },
+        "tone": {
+          "score": 100,
+          "grade": "A"
+        },
+        "path": "projects/executive-level-presentation-with-realistic-story-applie-75f54723c6/qc/review/grades-round-2.json"
+      }
+    },
+    {
+      "round": 3,
+      "lens": "audience-narrative",
+      "lensTitle": "Audience and executive narrative",
+      "startedAt": "2026-12-08T21:49:11.909Z",
+      "endedAt": "2026-12-08T21:49:44.228Z",
+      "draft": false,
+      "gatesPassed": true,
+      "gateMessage": "release-verify passed",
+      "reviewRecord": "projects/executive-level-presentation-with-realistic-story-applie-75f54723c6/qc/review/round-3.json",
+      "reviewValid": true,
+      "formatsReviewed": [
+        "html",
+        "adaptiveDeck",
+        "pptx",
+        "docx",
+        "pdf",
+        "png",
+        "jpeg",
+        "remotion"
+      ],
+      "findings": [
+        {
+          "id": "opening",
+          "severity": "low",
+          "status": "resolved",
+          "message": "Narration, summary, slide 1 and the executive Present view all open with the decision in plain words (approve one bounded AI-assisted claims pilot once a named executive owns it and regulator-expected governance is in place). The opening is not a banned stock opener from library/assets/narration-style.json and is not taken from another project.",
+          "formats": [
+            "html",
+            "adaptiveDeck",
+            "pptx",
+            "docx",
+            "pdf",
+            "remotion"
+          ]
+        },
+        {
+          "id": "sequencing",
+          "severity": "low",
+          "status": "resolved",
+          "message": "Order is decision, regulatory expectation, claims-law exposure, accountable executive with an illustrative story, then pilot boundary and next action. It follows the executive decision focus (outcome, sponsor, investment boundary, evidence) and avoids a feature walkthrough. The four sections are consistent across formats and with canonical/content-ir.json.",
+          "formats": [
+            "html",
+            "adaptiveDeck",
+            "pptx",
+            "docx",
+            "pdf"
+          ]
+        },
+        {
+          "id": "business-impact-thin",
+          "severity": "medium",
+          "status": "open",
+          "message": "Business impact is argued through regulatory exposure and accountability, not through productivity or cost. This is deliberate: the sole source supports no outcome figures and none were invented. The deck says outcome evidence is absent and the pilot must measure it. A second, authoritative outcome source would strengthen the case if it becomes available.",
+          "formats": [
+            "html",
+            "pptx",
+            "docx",
+            "pdf"
+          ]
+        },
+        {
+          "id": "carried-over-proposal-and-paraphrase",
+          "severity": "low",
+          "status": "open",
+          "message": "Carried over from round 2: the proportionality paraphrase and the unsourced but labeled story and pilot proposal remain accepted. The Character and Hybrid treatments repeat the same disclosures.",
+          "formats": [
+            "html",
+            "pptx",
+            "docx",
+            "pdf"
+          ]
+        }
+      ],
+      "resolved": 2,
+      "openHighMedium": 1,
+      "passed": false,
+      "bonus": {
+        "review": 0,
+        "quality": 0,
+        "grade": 5
+      },
+      "toneFit": {
+        "score": 82,
+        "rubric": "Confident, plain and non-salesy: declarative sentences, explicit labels for proposal versus finding, no hype or invented numbers. Points withheld because the second half leans on compliance phrasing and the business upside is stated only by absence of evidence."
+      },
+      "grades": {
+        "audio": {
+          "score": 100,
+          "grade": "A"
+        },
+        "tone": {
+          "score": 95,
+          "grade": "A"
+        },
+        "path": "projects/executive-level-presentation-with-realistic-story-applie-75f54723c6/qc/review/grades-round-3.json"
+      }
+    },
+    {
+      "round": 4,
+      "lens": "brand-theme",
+      "lensTitle": "Brand and theme fidelity",
+      "startedAt": "2026-12-08T21:49:44.228Z",
+      "endedAt": "2026-12-08T21:50:20.969Z",
+      "draft": false,
+      "gatesPassed": true,
+      "gateMessage": "release-verify passed",
+      "reviewRecord": "projects/executive-level-presentation-with-realistic-story-applie-75f54723c6/qc/review/round-4.json",
+      "reviewValid": true,
+      "formatsReviewed": [
+        "html",
+        "adaptiveDeck",
+        "pptx",
+        "docx",
+        "pdf",
+        "png",
+        "jpeg",
+        "remotion"
+      ],
+      "findings": [
+        {
+          "id": "theme-tokens",
+          "severity": "low",
+          "status": "resolved",
+          "message": "html, pptx and docx use the canonical/render-theme.json tokens: background #0F172A, foreground #F8FAFC, accent #5EEAD4 and Segoe UI (pptx inherits the theme font). The other colors seen are renderer-derived neutrals and tints, not hand-picked brand tokens. Video, png and jpeg frames were inspected visually and show the same dark navy and teal palette.",
+          "formats": [
+            "html",
+            "adaptiveDeck",
+            "pptx",
+            "docx",
+            "pdf",
+            "png",
+            "jpeg",
+            "remotion"
+          ]
+        },
+        {
+          "id": "default-theme-no-brand",
+          "severity": "low",
+          "status": "resolved",
+          "message": "The brief names no owning organization or product with an official site, so no brand-theme run was warranted. The installed a2swe-executive default theme is used and no vendor marks appear, so none are implied.",
+          "formats": [
+            "html",
+            "pptx",
+            "docx",
+            "pdf",
+            "png",
+            "jpeg"
+          ]
+        },
+        {
+          "id": "business-impact-evidence-limitation",
+          "severity": "medium",
+          "status": "resolved",
+          "message": "Round 3 medium finding handled by disclosure. The sole authoritative source supports no outcome figures, and attempts to fetch outcome sources (McKinsey, J.D. Power, Aviva) failed with timeouts, 403 and 404, so no unsupported figure was added. The limitation is stated in domain-pack knownGaps and in the deck, which says the pilot must measure cycle-time and cost gains. Adding a source later would be a new authoring cycle.",
+          "formats": [
+            "html",
+            "pptx",
+            "docx",
+            "pdf"
+          ]
+        },
+        {
+          "id": "carried-over-low",
+          "severity": "low",
+          "status": "open",
+          "message": "Accepted low items remain: the proportionality paraphrase and the labeled unsourced story and pilot proposal.",
+          "formats": [
+            "html",
+            "pptx",
+            "docx",
+            "pdf"
+          ]
+        }
+      ],
+      "resolved": 3,
+      "openHighMedium": 0,
+      "passed": true,
+      "bonus": {
+        "review": 0,
+        "quality": 3,
+        "grade": 5
+      },
+      "toneFit": {
+        "score": 82,
+        "rubric": "Confident, plain and non-salesy: declarative sentences, explicit labels for proposal versus finding, no hype or invented numbers. Points withheld because the second half leans on compliance phrasing and the business upside is stated only by absence of evidence."
+      },
+      "grades": {
+        "audio": {
+          "score": 100,
+          "grade": "A"
+        },
+        "tone": {
+          "score": 95,
+          "grade": "A"
+        },
+        "path": "projects/executive-level-presentation-with-realistic-story-applie-75f54723c6/qc/review/grades-round-4.json"
+      }
+    }
+  ]
+}

@@ -2,6 +2,23 @@
   "schemaVersion": 1,
   "projects": [
     {
+      "id": "a2swe",
+      "title": "A2SWE",
+      "description": "A seven-slide briefing on the A2SWE repository and its managed presentation pipeline, with source citations pinned to commit 02d9b8b5.",
+      "note": "The narrative, render settings and agent runbook are ready for review. No rendered release or completed quality checks are available.",
+      "evidence": [
+        "projects/a2swe/README.md",
+        "projects/a2swe/canonical/domain-pack.json",
+        "projects/a2swe/canonical/content-ir.json",
+        "projects/a2swe/canonical/render-spec.json",
+        "projects/a2swe/agent/runbook.json",
+        "projects/a2swe/qc/index.json"
+      ],
+      "blockers": [],
+      "revisions": [],
+      "state": "Not rendered"
+    },
+    {
       "id": "agent-365",
       "title": "Agent 365",
       "description": "An executive briefing on Microsoft Agent 365: agent identity, governance and the developer path for connecting existing agents, with a runnable project agent under agent/.",
@@ -819,11 +836,17 @@
     },
     {
       "id": "agentyankers",
-      "title": "Agentyankers",
-      "description": "Repository project.",
-      "note": "No curated completion record.",
+      "title": "AgentYankers",
+      "description": "Local production and QA for the AgentYankers consent-gated podcast, including a fictional fixture episode and highlighted audio review workflow.",
+      "note": "The fixture episode validates recording disclosure, consent, audio quality, chapter agreement and deterministic highlight planning without publishing a real call.",
+      "evidence": [
+        "projects/agentyankers/README.md",
+        "projects/agentyankers/agent/runbook.json",
+        "projects/agentyankers/episodes/ep-fixture-moonlight/show_notes.json",
+        "projects/agentyankers/qc/episode-review.json",
+        "projects/agentyankers/qc/highlights/highlight-plan.json"
+      ],
       "blockers": [],
-      "evidence": [],
       "revisions": [],
       "state": "Not rendered"
     },
@@ -2503,23 +2526,133 @@
     },
     {
       "id": "copilot-plugins-2026",
-      "title": "Copilot Plugins 2026",
-      "description": "Repository project.",
-      "note": "No curated completion record.",
+      "title": "Copilot Plugins",
+      "description": "A narrated briefing on the plugin registry announced at Ignite 2026, the roles of users, administrators and builders, and the limits of cross-host compatibility.",
+      "note": "The November source comparison documents the earlier native-app render. The revision history records the subsequent DarbotLM narration and caption review.",
+      "evidence": [
+        "projects/copilot-plugins-2026/canonical/domain-pack.json",
+        "projects/copilot-plugins-2026/agent/runbook.json",
+        "projects/copilot-plugins-2026/qc/comparison/review.md",
+        "projects/copilot-plugins-2026/qc/analysis/report.md",
+        "projects/copilot-plugins-2026/qc/alignment/report.md"
+      ],
       "blockers": [],
-      "evidence": [],
       "revisions": [
+        {
+          "id": "copilot-plugins-2026/copilot-plugins-2026-05-agent-darbotlm-kokoro.mp4",
+          "projectId": "copilot-plugins-2026",
+          "title": "Copilot Plugins copilot-plugins-2026-05 (DarbotLM (node agent) / kokoro) / Original",
+          "revision": "copilot-plugins-2026-05-agent-darbotlm-kokoro",
+          "revisionTitle": "copilot-plugins-2026-05",
+          "voice": "DarbotLM (node agent) / kokoro",
+          "source": "projects/copilot-plugins-2026/renders/copilot-plugins-2026-05/copilot-plugins-2026-05-agent-darbotlm-kokoro.mp4",
+          "movie": "library/videos/copilot-plugins-2026/copilot-plugins-2026-05-agent-darbotlm-kokoro.mp4",
+          "poster": "library/posters/copilot-plugins-2026-copilot-plugins-2026-05-agent-darbotlm-kokoro.mp4.jpg",
+          "captions": "library/captions/copilot-plugins-2026/copilot-plugins-2026-05-agent-darbotlm-kokoro.vtt",
+          "digest": "13bebddbcd71e5b9d18e6b823212f2843ee0a2ef800d402cea956968694007bf",
+          "bytes": 19413509,
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "duration": 135.4,
+          "codec": "h264",
+          "visualLabel": "Original",
+          "visualGroupId": "copilot-plugins-2026/copilot-plugins-2026-05/copilot-plugins-2026-05-agent-darbotlm-kokoro.mp4",
+          "originalSource": "projects/copilot-plugins-2026/renders/copilot-plugins-2026-05/copilot-plugins-2026-05-agent-darbotlm-kokoro.mp4",
+          "visualRegeneration": null,
+          "latest": true,
+          "qc": "projects/copilot-plugins-2026/qc/analysis/copilot-plugins-2026-05/copilot-plugins-2026-05-agent-darbotlm-kokoro/analysis.json",
+          "state": "Current revision"
+        },
+        {
+          "id": "copilot-plugins-2026/copilot-plugins-2026-04-agent-darbotlm-kokoro.mp4",
+          "projectId": "copilot-plugins-2026",
+          "title": "Copilot Plugins copilot-plugins-2026-04 (DarbotLM (node agent) / kokoro) / Original",
+          "revision": "copilot-plugins-2026-04-agent-darbotlm-kokoro",
+          "revisionTitle": "copilot-plugins-2026-04",
+          "voice": "DarbotLM (node agent) / kokoro",
+          "source": "projects/copilot-plugins-2026/renders/copilot-plugins-2026-04/copilot-plugins-2026-04-agent-darbotlm-kokoro.mp4",
+          "movie": "library/videos/copilot-plugins-2026/copilot-plugins-2026-04-agent-darbotlm-kokoro.mp4",
+          "poster": "library/posters/copilot-plugins-2026-copilot-plugins-2026-04-agent-darbotlm-kokoro.mp4.jpg",
+          "captions": "library/captions/copilot-plugins-2026/copilot-plugins-2026-04-agent-darbotlm-kokoro.vtt",
+          "digest": "a49f9660b0e72e4cc601f00034a69e982628de94b6bd3c8d9da2fbd5ecb53722",
+          "bytes": 19432487,
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "duration": 135.3,
+          "codec": "h264",
+          "visualLabel": "Original",
+          "visualGroupId": "copilot-plugins-2026/copilot-plugins-2026-04/copilot-plugins-2026-04-agent-darbotlm-kokoro.mp4",
+          "originalSource": "projects/copilot-plugins-2026/renders/copilot-plugins-2026-04/copilot-plugins-2026-04-agent-darbotlm-kokoro.mp4",
+          "visualRegeneration": null,
+          "latest": false,
+          "qc": "projects/copilot-plugins-2026/qc/analysis/copilot-plugins-2026-04/copilot-plugins-2026-04-agent-darbotlm-kokoro/analysis.json",
+          "state": "Historical revision"
+        },
+        {
+          "id": "copilot-plugins-2026/copilot-plugins-2026-03-am_michael-kokoro.mp4",
+          "projectId": "copilot-plugins-2026",
+          "title": "Copilot Plugins copilot-plugins-2026-03 (Michael (stock, US) / kokoro) / Original",
+          "revision": "copilot-plugins-2026-03-am_michael-kokoro",
+          "revisionTitle": "copilot-plugins-2026-03",
+          "voice": "Michael (stock, US) / kokoro",
+          "source": "projects/copilot-plugins-2026/renders/copilot-plugins-2026-03/copilot-plugins-2026-03-am_michael-kokoro.mp4",
+          "movie": null,
+          "poster": "library/posters/copilot-plugins-2026-copilot-plugins-2026-03-am_michael-kokoro.mp4.jpg",
+          "captions": null,
+          "digest": "24535e4c163dffd474fd8e9404f10f07be8afbe5b162d4cfe26af403a61ef160",
+          "bytes": 22176178,
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "duration": 164.166667,
+          "codec": "h264",
+          "visualLabel": "Original",
+          "visualGroupId": "copilot-plugins-2026/copilot-plugins-2026-03/copilot-plugins-2026-03-am_michael-kokoro.mp4",
+          "originalSource": "projects/copilot-plugins-2026/renders/copilot-plugins-2026-03/copilot-plugins-2026-03-am_michael-kokoro.mp4",
+          "visualRegeneration": null,
+          "latest": false,
+          "qc": "projects/copilot-plugins-2026/qc/analysis/copilot-plugins-2026-03/copilot-plugins-2026-03-am_michael-kokoro/analysis.json",
+          "state": "Historical revision"
+        },
+        {
+          "id": "copilot-plugins-2026/copilot-plugins-2026-02-am_michael-kokoro.mp4",
+          "projectId": "copilot-plugins-2026",
+          "title": "Copilot Plugins copilot-plugins-2026-02 (Michael / kokoro) / Original",
+          "revision": "copilot-plugins-2026-02-am_michael-kokoro",
+          "revisionTitle": "copilot-plugins-2026-02",
+          "voice": "Michael / kokoro",
+          "source": "projects/copilot-plugins-2026/renders/copilot-plugins-2026-02/copilot-plugins-2026-02-am_michael-kokoro.mp4",
+          "movie": null,
+          "poster": "library/posters/copilot-plugins-2026-copilot-plugins-2026-02-am_michael-kokoro.mp4.jpg",
+          "captions": null,
+          "digest": "ab2f684f18f5b6443559c21a65e7267df8548b6bc864e161e751ad72e14fdf54",
+          "bytes": 22887127,
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "duration": 166.5,
+          "codec": "h264",
+          "visualLabel": "Original",
+          "visualGroupId": "copilot-plugins-2026/copilot-plugins-2026-02/copilot-plugins-2026-02-am_michael-kokoro.mp4",
+          "originalSource": "projects/copilot-plugins-2026/renders/copilot-plugins-2026-02/copilot-plugins-2026-02-am_michael-kokoro.mp4",
+          "visualRegeneration": null,
+          "latest": false,
+          "qc": "projects/copilot-plugins-2026/qc/analysis/copilot-plugins-2026-02/copilot-plugins-2026-02-am_michael-kokoro/analysis.json",
+          "state": "Historical revision"
+        },
         {
           "id": "copilot-plugins-2026/copilot-plugins-2026-01-am_michael-kokoro_onnx.mp4",
           "projectId": "copilot-plugins-2026",
-          "title": "Copilot Plugins 2026 copilot-plugins-2026-01 (Michael (stock, US) / kokoro_onnx) / Original",
+          "title": "Copilot Plugins copilot-plugins-2026-01 (Michael (stock, US) / kokoro_onnx) / Original",
           "revision": "copilot-plugins-2026-01-am_michael-kokoro_onnx",
           "revisionTitle": "copilot-plugins-2026-01",
           "voice": "Michael (stock, US) / kokoro_onnx",
           "source": "projects/copilot-plugins-2026/renders/copilot-plugins-2026-01/copilot-plugins-2026-01-am_michael-kokoro_onnx.mp4",
-          "movie": "library/videos/copilot-plugins-2026/copilot-plugins-2026-01-am_michael-kokoro_onnx.mp4",
+          "movie": null,
           "poster": "library/posters/copilot-plugins-2026-copilot-plugins-2026-01-am_michael-kokoro_onnx.mp4.jpg",
-          "captions": "library/captions/copilot-plugins-2026/copilot-plugins-2026-01-am_michael-kokoro_onnx.vtt",
+          "captions": null,
           "digest": "b500f47556626643a474f1dd4d8d034f45af3c0edf88bf779c34bfdf7d3b2e00",
           "bytes": 8712227,
           "width": 1920,
@@ -2531,9 +2664,9 @@
           "visualGroupId": "copilot-plugins-2026/copilot-plugins-2026-01/copilot-plugins-2026-01-am_michael-kokoro_onnx.mp4",
           "originalSource": "projects/copilot-plugins-2026/renders/copilot-plugins-2026-01/copilot-plugins-2026-01-am_michael-kokoro_onnx.mp4",
           "visualRegeneration": null,
-          "latest": true,
+          "latest": false,
           "qc": null,
-          "state": "Current revision"
+          "state": "Historical revision"
         }
       ],
       "state": "Generated"
@@ -3802,10 +3935,15 @@
     {
       "id": "copilot-studio-agent-workflows",
       "title": "Copilot Studio Agent Workflows",
-      "description": "Repository project.",
-      "note": "No curated completion record.",
+      "description": "A source-grounded briefing on agent flows, generative orchestration, child and connected agents, MCP tools and the Raybot Coral-runtime implementation.",
+      "note": "The project retains Classic, Character Story and Hybrid treatments with local Kokoro ONNX narration and no cloud speech or model calls.",
+      "evidence": [
+        "projects/copilot-studio-agent-workflows/README.md",
+        "projects/copilot-studio-agent-workflows/canonical/domain-pack.json",
+        "projects/copilot-studio-agent-workflows/canonical/content-ir.json",
+        "projects/copilot-studio-agent-workflows/agent/runbook.json"
+      ],
       "blockers": [],
-      "evidence": [],
       "revisions": [
         {
           "id": "copilot-studio-agent-workflows/copilot-studio-agent-workflows-2026-01-am_michael-kokoro_onnx.mp4",
@@ -4965,12 +5103,156 @@
       "state": "Generated"
     },
     {
+      "id": "executive-level-presentation-with-realistic-story-applie-75f54723c6",
+      "title": "Governing AI-assisted claims processing",
+      "description": "An executive pilot decision illustrated by a fictional claims team and grounded in the NAIC Model Bulletin.",
+      "note": "Source inputs and historical review only; regenerate and verify the media before delivery.",
+      "evidence": [
+        "projects/executive-level-presentation-with-realistic-story-applie-75f54723c6/README.md",
+        "projects/executive-level-presentation-with-realistic-story-applie-75f54723c6/canonical/domain-pack.json",
+        "projects/executive-level-presentation-with-realistic-story-applie-75f54723c6/canonical/content-ir.json",
+        "projects/executive-level-presentation-with-realistic-story-applie-75f54723c6/narrative/authored-story.json",
+        "projects/executive-level-presentation-with-realistic-story-applie-75f54723c6/agent/runbook.json"
+      ],
+      "blockers": [],
+      "revisions": [],
+      "state": "Not rendered"
+    },
+    {
+      "id": "gen-audio",
+      "title": "Gen-Audio",
+      "description": "Engineering review of the pinned Gen-Audio framework, covering the Python audio pipeline, node routing, connector readiness and evidence needed for a production handoff.",
+      "note": "The original bakeoff retained four narrated revisions and selected revision 03 (Ivo). The historical release contains eight formats. Its recorded file hashes match, while current adapters produce different output manifests.",
+      "evidence": [
+        "projects/gen-audio/canonical/domain-pack.json",
+        "projects/gen-audio/agent/runbook.json",
+        "projects/gen-audio/qc/bakeoff/report.md",
+        "projects/gen-audio/qc/analysis/report.md",
+        "projects/gen-audio/release/parity-manifest.json"
+      ],
+      "blockers": [],
+      "revisions": [
+        {
+          "id": "gen-audio/gen-audio-2026-04-khortana-kokoro_onnx.mp4",
+          "projectId": "gen-audio",
+          "title": "Gen-Audio gen-audio-2026-04 (Khortana (Gen-Audio persona) / kokoro_onnx) / Original",
+          "revision": "gen-audio-2026-04-khortana-kokoro_onnx",
+          "revisionTitle": "gen-audio-2026-04",
+          "voice": "Khortana (Gen-Audio persona) / kokoro_onnx",
+          "source": "projects/gen-audio/renders/gen-audio-2026-04/gen-audio-2026-04-khortana-kokoro_onnx.mp4",
+          "movie": "library/videos/gen-audio/gen-audio-2026-04-khortana-kokoro_onnx.mp4",
+          "poster": "library/posters/gen-audio-gen-audio-2026-04-khortana-kokoro_onnx.mp4.jpg",
+          "captions": "library/captions/gen-audio/gen-audio-2026-04-khortana-kokoro_onnx.vtt",
+          "digest": "2f53723225b4938edee885ab8bdd6b33c11dd9b3881d2c16ed0e9969575637bd",
+          "bytes": 9936417,
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "duration": 63.4,
+          "codec": "h264",
+          "visualLabel": "Original",
+          "visualGroupId": "gen-audio/gen-audio-2026-04/gen-audio-2026-04-khortana-kokoro_onnx.mp4",
+          "originalSource": "projects/gen-audio/renders/gen-audio-2026-04/gen-audio-2026-04-khortana-kokoro_onnx.mp4",
+          "visualRegeneration": null,
+          "latest": false,
+          "qc": "projects/gen-audio/qc/analysis/gen-audio-2026-04/gen-audio-2026-04-khortana-kokoro_onnx/analysis.json",
+          "state": "Historical revision"
+        },
+        {
+          "id": "gen-audio/gen-audio-2026-03-ivo-kokoro_onnx.mp4",
+          "projectId": "gen-audio",
+          "title": "Gen-Audio gen-audio-2026-03 (Ivo (Gen-Audio persona) / kokoro_onnx) / Original",
+          "revision": "gen-audio-2026-03-ivo-kokoro_onnx",
+          "revisionTitle": "gen-audio-2026-03",
+          "voice": "Ivo (Gen-Audio persona) / kokoro_onnx",
+          "source": "projects/gen-audio/renders/gen-audio-2026-03/gen-audio-2026-03-ivo-kokoro_onnx.mp4",
+          "movie": "library/videos/gen-audio/gen-audio-2026-03-ivo-kokoro_onnx.mp4",
+          "poster": "library/posters/gen-audio-gen-audio-2026-03-ivo-kokoro_onnx.mp4.jpg",
+          "captions": "library/captions/gen-audio/gen-audio-2026-03-ivo-kokoro_onnx.vtt",
+          "digest": "6f91ccc83907b127809addb36266874a1629a4e99cb449a190b6291c4c0e165d",
+          "bytes": 17429640,
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "duration": 135.2,
+          "codec": "h264",
+          "visualLabel": "Original",
+          "visualGroupId": "gen-audio/gen-audio-2026-03/gen-audio-2026-03-ivo-kokoro_onnx.mp4",
+          "originalSource": "projects/gen-audio/renders/gen-audio-2026-03/gen-audio-2026-03-ivo-kokoro_onnx.mp4",
+          "visualRegeneration": null,
+          "latest": true,
+          "qc": "projects/gen-audio/qc/analysis/gen-audio-2026-03/gen-audio-2026-03-ivo-kokoro_onnx/analysis.json",
+          "state": "Current revision"
+        },
+        {
+          "id": "gen-audio/gen-audio-2026-02-khortana-kokoro_onnx.mp4",
+          "projectId": "gen-audio",
+          "title": "Gen-Audio gen-audio-2026-02 (Khortana (Gen-Audio persona) / kokoro_onnx) / Original",
+          "revision": "gen-audio-2026-02-khortana-kokoro_onnx",
+          "revisionTitle": "gen-audio-2026-02",
+          "voice": "Khortana (Gen-Audio persona) / kokoro_onnx",
+          "source": "projects/gen-audio/renders/gen-audio-2026-02/gen-audio-2026-02-khortana-kokoro_onnx.mp4",
+          "movie": null,
+          "poster": "library/posters/gen-audio-gen-audio-2026-02-khortana-kokoro_onnx.mp4.jpg",
+          "captions": null,
+          "digest": "278492bdfe6c459d9f7ffb3ddc834d8fbe37a98248a56d8bbeedafccfe714aa8",
+          "bytes": 11868115,
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "duration": 81.133333,
+          "codec": "h264",
+          "visualLabel": "Original",
+          "visualGroupId": "gen-audio/gen-audio-2026-02/gen-audio-2026-02-khortana-kokoro_onnx.mp4",
+          "originalSource": "projects/gen-audio/renders/gen-audio-2026-02/gen-audio-2026-02-khortana-kokoro_onnx.mp4",
+          "visualRegeneration": null,
+          "latest": false,
+          "qc": "projects/gen-audio/qc/analysis/gen-audio-2026-02/gen-audio-2026-02-khortana-kokoro_onnx/analysis.json",
+          "state": "Historical revision"
+        },
+        {
+          "id": "gen-audio/gen-audio-2026-01-anton-kokoro_onnx.mp4",
+          "projectId": "gen-audio",
+          "title": "Gen-Audio gen-audio-2026-01 (Anton (Gen-Audio persona) / kokoro_onnx) / Original",
+          "revision": "gen-audio-2026-01-anton-kokoro_onnx",
+          "revisionTitle": "gen-audio-2026-01",
+          "voice": "Anton (Gen-Audio persona) / kokoro_onnx",
+          "source": "projects/gen-audio/renders/gen-audio-2026-01/gen-audio-2026-01-anton-kokoro_onnx.mp4",
+          "movie": null,
+          "poster": "library/posters/gen-audio-gen-audio-2026-01-anton-kokoro_onnx.mp4.jpg",
+          "captions": null,
+          "digest": "8c17c2fa0d133100b99e7690c64a8f54b1e34e82824f8c81517dca2d705d3924",
+          "bytes": 12973934,
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "duration": 90.9,
+          "codec": "h264",
+          "visualLabel": "Original",
+          "visualGroupId": "gen-audio/gen-audio-2026-01/gen-audio-2026-01-anton-kokoro_onnx.mp4",
+          "originalSource": "projects/gen-audio/renders/gen-audio-2026-01/gen-audio-2026-01-anton-kokoro_onnx.mp4",
+          "visualRegeneration": null,
+          "latest": false,
+          "qc": "projects/gen-audio/qc/analysis/gen-audio-2026-01/gen-audio-2026-01-anton-kokoro_onnx/analysis.json",
+          "state": "Historical revision"
+        }
+      ],
+      "state": "Generated"
+    },
+    {
       "id": "ignite-copilot",
       "title": "Ignite Copilot",
-      "description": "Repository project.",
-      "note": "No curated completion record.",
+      "description": "An internal evidence-first briefing built from a supplied recording, Yumlog receipts, OCR, local transcription, semantic retrieval and native output review.",
+      "note": "The source recording is local and cited by digest; generated outputs do not reuse meeting footage or speaker voice, and editorial transcription review remains pending.",
+      "evidence": [
+        "projects/ignite-copilot/README.md",
+        "projects/ignite-copilot/canonical/domain-pack.json",
+        "projects/ignite-copilot/canonical/content-ir.json",
+        "projects/ignite-copilot/agent/runbook.json",
+        "projects/ignite-copilot/qc/canonical-validation.json",
+        "projects/ignite-copilot/qc/implementation-report.json"
+      ],
       "blockers": [],
-      "evidence": [],
       "revisions": [
         {
           "id": "ignite-copilot/ignite-copilot-2026-01-am_michael-kokoro_onnx.mp4",
@@ -11259,6 +11541,21 @@
   ],
   "templates": [
     {
+      "id": "projects/a2swe/agent/SWE_AGENT.md",
+      "title": "A2SWE companion",
+      "category": "Agents",
+      "description": "Project companion instructions and production state. Check the recorded evidence before reuse.",
+      "preview": "agent",
+      "source": "projects/a2swe/agent/SWE_AGENT.md",
+      "symbol": null,
+      "tags": [
+        "a2swe"
+      ],
+      "recipe": null,
+      "image": null,
+      "digest": "5c61de854e618e83beffdc6093d86f2870950fb6642b1193ca89289aca2a6fef"
+    },
+    {
       "id": "library/agents/a2swe-account-weekly.agent.md",
       "title": "a2swe-account-weekly",
       "category": "Agents",
@@ -11327,7 +11624,7 @@
     },
     {
       "id": "projects/agentyankers/agent/SWE_AGENT.md",
-      "title": "Agentyankers companion",
+      "title": "AgentYankers companion",
       "category": "Agents",
       "description": "Project companion instructions and production state. Check the recorded evidence before reuse.",
       "preview": "agent",
@@ -11369,6 +11666,21 @@
       "recipe": null,
       "image": null,
       "digest": "c183bd94de5add7f84502fdccbe2b835f0a39146c2faae370ab412cf78749fef"
+    },
+    {
+      "id": "projects/copilot-plugins-2026/agent/SWE_AGENT.md",
+      "title": "Copilot Plugins companion",
+      "category": "Agents",
+      "description": "Project companion instructions and production state. Check the recorded evidence before reuse.",
+      "preview": "agent",
+      "source": "projects/copilot-plugins-2026/agent/SWE_AGENT.md",
+      "symbol": null,
+      "tags": [
+        "copilot-plugins-2026"
+      ],
+      "recipe": null,
+      "image": null,
+      "digest": "d0e52817cc1af921b5024bfb8adb23aa212beb31ac063adfcaed2b825c48a686"
     },
     {
       "id": "projects/copilot-studio-2026/agent/SWE_AGENT.md",
@@ -11414,6 +11726,36 @@
       "recipe": null,
       "image": null,
       "digest": "e981332f6962361007c98a04fe9544f889f830e3e2f70629a8337d9c9d4c1fa2"
+    },
+    {
+      "id": "projects/gen-audio/agent/SWE_AGENT.md",
+      "title": "Gen-Audio companion",
+      "category": "Agents",
+      "description": "Project companion instructions and production state. Check the recorded evidence before reuse.",
+      "preview": "agent",
+      "source": "projects/gen-audio/agent/SWE_AGENT.md",
+      "symbol": null,
+      "tags": [
+        "gen-audio"
+      ],
+      "recipe": null,
+      "image": null,
+      "digest": "6258ac9f6269c36d07d342848e960a9fd80d84a2373bf3443d643ba5f38a2be5"
+    },
+    {
+      "id": "projects/executive-level-presentation-with-realistic-story-applie-75f54723c6/agent/SWE_AGENT.md",
+      "title": "Governing AI-assisted claims processing companion",
+      "category": "Agents",
+      "description": "Project companion instructions and production state. Check the recorded evidence before reuse.",
+      "preview": "agent",
+      "source": "projects/executive-level-presentation-with-realistic-story-applie-75f54723c6/agent/SWE_AGENT.md",
+      "symbol": null,
+      "tags": [
+        "executive-level-presentation-with-realistic-story-applie-75f54723c6"
+      ],
+      "recipe": null,
+      "image": null,
+      "digest": "d91d599e5e335f8513930c84fbdaf9e156e336bbcd7f4da1b1fbbd0cb933738e"
     },
     {
       "id": "projects/ignite-copilot/agent/SWE_AGENT.md",
@@ -12501,6 +12843,19 @@
       "digest": "73df8067a112bf87dd5e742d133ec32ccced81ad2d89f519d3e3dfa6283940eb"
     },
     {
+      "id": "library/plugins/darbot-agentflow/appPackage/skills/a2swe-workflow/SKILL.md",
+      "title": "A2swe Workflow",
+      "category": "Plugins",
+      "description": "Plugin integration recipe. Review host and permission requirements before applying.",
+      "preview": "agent",
+      "source": "library/plugins/darbot-agentflow/appPackage/skills/a2swe-workflow/SKILL.md",
+      "symbol": null,
+      "tags": [],
+      "recipe": null,
+      "image": null,
+      "digest": "b939333842576d045b6d4d40cb790b2dadccfb4dfc8fa225ccfd28ce5a8f510b"
+    },
+    {
       "id": "library/plugins/a2swe/agents/a2swe-audio-qa.agent.md",
       "title": "Agents",
       "category": "Plugins",
@@ -12538,6 +12893,71 @@
       "recipe": null,
       "image": null,
       "digest": "3cf2653e25f9403100f5934c5625601e980773fa84b36bb51e7bf5ed7b36fc28"
+    },
+    {
+      "id": "library/plugins/darbot-agentflow/PRIVACY.md",
+      "title": "Darbot Agentflow",
+      "category": "Plugins",
+      "description": "Plugin integration recipe. Review host and permission requirements before applying.",
+      "preview": "agent",
+      "source": "library/plugins/darbot-agentflow/PRIVACY.md",
+      "symbol": null,
+      "tags": [],
+      "recipe": null,
+      "image": null,
+      "digest": "5f5e8c1dd2945e0e88944b0f55a50d9886e24420109d946a2130cc8cc84e5d68"
+    },
+    {
+      "id": "library/plugins/darbot-agentflow/README.md",
+      "title": "Darbot Agentflow",
+      "category": "Plugins",
+      "description": "Plugin integration recipe. Review host and permission requirements before applying.",
+      "preview": "agent",
+      "source": "library/plugins/darbot-agentflow/README.md",
+      "symbol": null,
+      "tags": [],
+      "recipe": null,
+      "image": null,
+      "digest": "91fc5780d9b6cc38439227bcaf531f23811950391f7c160a6bbf22eda0aab7d0"
+    },
+    {
+      "id": "library/plugins/darbot-agentflow/TERMS.md",
+      "title": "Darbot Agentflow",
+      "category": "Plugins",
+      "description": "Plugin integration recipe. Review host and permission requirements before applying.",
+      "preview": "agent",
+      "source": "library/plugins/darbot-agentflow/TERMS.md",
+      "symbol": null,
+      "tags": [],
+      "recipe": null,
+      "image": null,
+      "digest": "4f49b40ae58b4765998908e990a5077f9036f9fb65b383759196308872ac8f76"
+    },
+    {
+      "id": "library/plugins/darbot-agentflow/appPackage/skills/gen-audio-workflow/SKILL.md",
+      "title": "Gen Audio Workflow",
+      "category": "Plugins",
+      "description": "Plugin integration recipe. Review host and permission requirements before applying.",
+      "preview": "agent",
+      "source": "library/plugins/darbot-agentflow/appPackage/skills/gen-audio-workflow/SKILL.md",
+      "symbol": null,
+      "tags": [],
+      "recipe": null,
+      "image": null,
+      "digest": "f88a5048b77a80934de4e4f6933e600f8560f46871c65a78bb7e08e0d63c5a82"
+    },
+    {
+      "id": "library/plugins/darbot-agentflow/appPackage/skills/insurance-progressive-workflow/SKILL.md",
+      "title": "Insurance Progressive Workflow",
+      "category": "Plugins",
+      "description": "Plugin integration recipe. Review host and permission requirements before applying.",
+      "preview": "agent",
+      "source": "library/plugins/darbot-agentflow/appPackage/skills/insurance-progressive-workflow/SKILL.md",
+      "symbol": null,
+      "tags": [],
+      "recipe": null,
+      "image": null,
+      "digest": "02b9428056f3a5848e5946bef6e742d335a139e43a0c76b28721cf24a771d8a9"
     },
     {
       "id": "library/plugins/templates/learn-tech-advisor/README.md",
@@ -12605,6 +13025,19 @@
       "digest": "5c9b4dde5484b1ed8ed4a3f632c4b22ed37cae3ad33adb2af1b4ca5e55080854"
     },
     {
+      "id": "library/plugins/darbot-agentflow/appPackage/skills/yumlog-workflow/SKILL.md",
+      "title": "Yumlog Workflow",
+      "category": "Plugins",
+      "description": "Plugin integration recipe. Review host and permission requirements before applying.",
+      "preview": "agent",
+      "source": "library/plugins/darbot-agentflow/appPackage/skills/yumlog-workflow/SKILL.md",
+      "symbol": null,
+      "tags": [],
+      "recipe": null,
+      "image": null,
+      "digest": "2f7757d7c225e11f69bf4c3196e56ef87ac2a43aa6cba743310314ab5dbc6cb0"
+    },
+    {
       "id": "packages/core/src/cli.ts",
       "title": "Core-managed project scaffold",
       "category": "Projects",
@@ -12615,7 +13048,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "2ace9f60b1280692d16e4d2cdc2264ef9b75019b0174fbe770246df5898df393"
+      "digest": "c3dfe04044852c1aa9e2715d71195eff54f48fdc8a7dcc6a152b4305009bbc83"
     },
     {
       "id": "template/package.json",
@@ -12628,7 +13061,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "293288469466894ab8e41c30a583e61f10a74185b336a213590ebca9e4c5811d"
+      "digest": "4230ecbc1226ac1a9611df2bbe815497a5635d4dca2b85058d6f8369c9c11254"
     },
     {
       "id": "library/skills/a2swe/SKILL.md",
@@ -14848,6 +15281,21 @@
       "digest": "7b2750b40b52f18cccaf960275ca05ede14d00095c69fc68899df05e91185267"
     },
     {
+      "id": "projects/a2swe/canonical/content-ir.json",
+      "title": "A2SWE storyline",
+      "category": "Storylines",
+      "description": "Adapt the scene sequence and narrative structure. Re-research claims before reuse.",
+      "preview": "storyline",
+      "source": "projects/a2swe/canonical/content-ir.json",
+      "symbol": null,
+      "tags": [
+        "a2swe"
+      ],
+      "recipe": null,
+      "image": null,
+      "digest": "8df30cc160e6ee99dd963ce442a3b27c49872dda07ac382667c0c048dd3b4e15"
+    },
+    {
       "id": "projects/agent-365/canonical/content-ir.json",
       "title": "Agent 365 storyline",
       "category": "Storylines",
@@ -14879,7 +15327,7 @@
     },
     {
       "id": "projects/copilot-plugins-2026/canonical/content-ir.json",
-      "title": "Copilot Plugins 2026 storyline",
+      "title": "Copilot Plugins storyline",
       "category": "Storylines",
       "description": "Adapt the scene sequence and narrative structure. Re-research claims before reuse.",
       "preview": "storyline",
@@ -14966,6 +15414,36 @@
       "recipe": null,
       "image": null,
       "digest": "aa16737acfdef029bf18840f65c117fb8951ac6b1cb87060861d5261aef2ddd1"
+    },
+    {
+      "id": "projects/gen-audio/canonical/content-ir.json",
+      "title": "Gen-Audio storyline",
+      "category": "Storylines",
+      "description": "Adapt the scene sequence and narrative structure. Re-research claims before reuse.",
+      "preview": "storyline",
+      "source": "projects/gen-audio/canonical/content-ir.json",
+      "symbol": null,
+      "tags": [
+        "gen-audio"
+      ],
+      "recipe": null,
+      "image": null,
+      "digest": "1f5b6c579c19a8488bdc6602815e730d6d16f2ee7b89243f51691d2c3a47e907"
+    },
+    {
+      "id": "projects/executive-level-presentation-with-realistic-story-applie-75f54723c6/canonical/content-ir.json",
+      "title": "Governing AI-assisted claims processing storyline",
+      "category": "Storylines",
+      "description": "Adapt the scene sequence and narrative structure. Re-research claims before reuse.",
+      "preview": "storyline",
+      "source": "projects/executive-level-presentation-with-realistic-story-applie-75f54723c6/canonical/content-ir.json",
+      "symbol": null,
+      "tags": [
+        "executive-level-presentation-with-realistic-story-applie-75f54723c6"
+      ],
+      "recipe": null,
+      "image": null,
+      "digest": "9801ec47ff35e45291e2e9400d6b946bbe2a3bd06ae4d998cc554ec70ba8395c"
     },
     {
       "id": "projects/ignite-copilot/canonical/content-ir.json",

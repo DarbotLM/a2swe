@@ -3,6 +3,18 @@ title: Installation
 description: Install the root workspace, shared Python 3.15 environment, and optional documentation site for a2swe.
 ---
 
+## Install the Windows desktop app
+
+Download the [a2swe 0.9.5 Windows x64 MSIX](https://github.com/DarbotLM/a2swe/releases/download/v0.9.5/a2swe_0.9.5_x64.msix). This official MSIX is unsigned. Its Windows package version is **0.9.5.0**. After installation, open **Start → a2swe**. The package includes the Chromium runtime used by the desktop console.
+
+Check the download with PowerShell.
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\a2swe_0.9.5_x64.msix
+```
+
+The expected SHA-256 is `5efda07296b81598c666159d54faadf6ffc70c96b440c903bee89f8921ce8afa`. The release includes the [checksum manifest](https://github.com/DarbotLM/a2swe/releases/download/v0.9.5/SHA256SUMS.txt), a [Windows setup executable](https://github.com/DarbotLM/a2swe/releases/download/v0.9.5/a2swe_0.9.5_x64-setup.exe), and [other packages](https://github.com/DarbotLM/a2swe/releases/latest).
+
 ## Supported baseline
 
 The current verified baseline is:

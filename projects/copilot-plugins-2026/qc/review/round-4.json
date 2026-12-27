@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "copilot-plugins-2026",
+  "round": 4,
+  "lens": "audience-alignment-and-host-boundary-correctness",
+  "status": "complete",
+  "reviewedAt": "2026-11-20T00:10:00.000Z",
+  "subject": "qc/alignment/report.md, qc/alignment/alignment.json",
+  "method": "alignment-rank run against the release package with local sentence-transformers/all-MiniLM-L6-v2 embeddings, evaluated for the declared external distribution and for internal as a control, plus said-versus-shown scene comparison.",
+  "findings": [
+    "External (customer and partner executives): readiness 100%, 0 blockers, 18 of 18 claims/evidence shareable, 1 warning.",
+    "Internal control: readiness 100%, 0 blockers, same 1 warning -- confirms no internal-only material was required to reach readiness.",
+    "The single warning flags one weakly grounded editorial framing sentence (score 0.282) in the bottom-line scene: 'The decision in front of enterprise leaders is governance and inventory, not adoption of a single universal plugin format.' This is intentional decision-first synthesis layered over claims c2/c8, not a misattributed source quote; it is lower-scoring on direct semantic match to source text because it is interpretive framing, consistent with the brief's decision-first tone requirement.",
+    "All 7 video scenes scored 'aligned' on said-versus-shown similarity (0.60-0.83), with no scene flagged as mismatched between narration and visual.",
+    "Host-boundary claims (c2, c8) were independently re-checked against the DomainPack: the registry's current scope (Home, Code, Autopilot, select M365 apps, SharePoint) is kept separate from named future experiences (Copilot Studio, GitHub Copilot, Microsoft Foundry) and from out-of-scope formats (GitHub Copilot plugins, M365 declarative-agent MCP/API actions, Dataverse plug-ins); no sentence in the release package asserts cross-format interchangeability."
+  ],
+  "blockers": [],
+  "disposition": "accepted-complete"
+}

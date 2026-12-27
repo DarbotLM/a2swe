@@ -1,7 +1,7 @@
 #Requires -Version 7.2
 <#
 .SYNOPSIS
-a2swe Windows toolbox: dependencies, uprev, clean no-cache production Tauri build
+a2swe Windows toolbox: dependencies, uprev, and production Tauri build
 (native NSIS .exe, MSI, MSIX and NuGet), install, launch and verify, with full logging.
 
 .DESCRIPTION
@@ -22,10 +22,9 @@ Steps (run in this order when -Step All, the default):
            Windows renderer packages are built from verified fork source with the active gh login.
   Clean    Stops running a2swe instances, removes node_modules (root, docs,
            Copilot integration, desktop), apps/desktop/dist and the whole
-           apps/desktop/src-tauri/target tree. npm uses a fresh, throwaway cache
-           directory for this run (deleted at the end) with --prefer-online, so
-           no cached npm tarballs are reused. Cargo uses a fresh registry and
-           a clean release target for a full run.
+           apps/desktop/src-tauri/target tree. npm uses a persistent
+           cache under .a2swe/toolbox, retained between builds. Cargo reuses
+           the configured registry cache; Clean explicitly removes its release target.
   Uprev    Bumps the version (default: patch) in every version source and keeps
            them in sync: package.json / package-lock.json (root + packages/core),
            packages/core/package.json, apps/desktop package.json + lock,
@@ -123,11 +122,11 @@ param(
     [string]$RepoUrl = 'https://github.com/DarbotLM/a2swe.git',
     [string]$RepoRef = 'main',
     [string]$AgentsRepoUrl = 'https://github.com/DarbotLM/agents.git',
-    [string]$AgentsPath = (Join-Path $env:USERPROFILE '.copilot\agents'),
+    [string]$AgentsPath = (Join-Path $HOME '.copilot/agents'),
     [switch]$SkipAgentSync,
     [ValidateSet('latest', 'next')]
     [string]$MarpChannel = 'next',
-    [string]$LogRoot = (Join-Path $env:LOCALAPPDATA 'a2swe\toolbox\logs'),
+    [string]$LogRoot = (Join-Path ($env:LOCALAPPDATA ?? [Environment]::GetFolderPath('LocalApplicationData', 'DoNotVerify')) 'a2swe/toolbox/logs'),
     [switch]$Help
 )
 
@@ -199,7 +198,7 @@ function Initialize-RepositoryPaths {
     $script:WindowTitle   = 'a2swe native console'
     $script:DesktopDir    = Join-Path $RepoRoot 'apps\desktop'
     $script:TauriDir      = Join-Path $script:DesktopDir 'src-tauri'
-    $script:TargetDir     = Join-Path $script:TauriDir 'target'
+    $script:TargetDir     = Join-Path $RepoRoot 'target\cef'
     $script:ReleaseDir    = Join-Path $script:TargetDir 'release'
     $script:BundleDir     = Join-Path $script:ReleaseDir 'bundle'
     $script:MsixDir       = Join-Path $script:BundleDir 'msix'
@@ -209,6 +208,7 @@ function Initialize-RepositoryPaths {
 $script:RunStartedAt  = Get-Date
 $script:LogPath       = $null
 $script:CacheRoot     = $null
+$script:DisposableBuildStaging = $false
 $script:Artifacts     = [ordered]@{}
 $script:LaunchedPid   = $null
 $script:GateToolsReady = $false
@@ -769,7 +769,12 @@ function Initialize-Msvc {
     }
     foreach ($installation in $installations) {
         $toolchain = Get-ChildItem -LiteralPath (Join-Path $installation 'VC\Tools\MSVC') -Directory -ErrorAction SilentlyContinue |
-            Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'lib\x64\msvcrt.lib') } |
+            Where-Object {
+                (Test-Path -LiteralPath (Join-Path $_.FullName 'bin\Hostx64\x64\cl.exe') -PathType Leaf) -and
+                (Test-Path -LiteralPath (Join-Path $_.FullName 'include\vcruntime.h') -PathType Leaf) -and
+                (Test-Path -LiteralPath (Join-Path $_.FullName 'lib\x64\msvcrt.lib') -PathType Leaf) -and
+                (Test-Path -LiteralPath (Join-Path $_.FullName 'lib\x64\libcmt.lib') -PathType Leaf)
+            } |
             Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
         $devCmd = Join-Path $installation 'Common7\Tools\VsDevCmd.bat'
         if (-not $toolchain -or -not (Test-Path -LiteralPath $devCmd)) { continue }
@@ -875,55 +880,13 @@ function Install-LockedRenderer {
         if (-not $mamba) { Fail 'Micromamba did not unpack.' 2 }
         $env:MAMBA_ROOT_PREFIX = Join-Path $env:LOCALAPPDATA 'a2swe\toolbox\mamba'
         Invoke-Logged $mamba.FullName @('create', '--yes', '-p', $prefix, '-c', 'conda-forge', '--strict-channel-priority',
-            "python=$renderVersion", 'onnxruntime=*=*_cpu', 'numpy', 'scipy', 'pysoundfile', 'pip') -FailCode 2 | Out-Null
+            'python>=3.15.2,<3.16', 'pip') -FailCode 2 | Out-Null
     }
-    $actual = & $renderPython -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")'
-    if ($actual -ne $renderVersion) { Fail "Renderer requires Python $renderVersion, got $actual." 2 }
-    $git = Get-Tool @('git.exe')
-    if (-not $git) { Fail 'git is required to retrieve the speech fork sources.' 2 }
-    $wheelDir = Join-Path $prefix 'verified-wheels'
-    New-Item -ItemType Directory -Path $wheelDir -Force | Out-Null
-    $sources = (Read-Json (Join-Path $template 'speech-sources.json')).PSObject.Properties
-    $receipt = [ordered]@{}
-    $wheels = @()
-    foreach ($entry in $sources) {
-        $name = $entry.Name
-        if ($entry.Value -notmatch '^https://github\.com/(DarbotLM/(?:kokoro|kokoro-onnx|misaki))/commit/([a-f0-9]{40})$') {
-            Fail "Invalid speech source reference for $name." 2
-        }
-        $repository = $Matches[1]
-        $commit = $Matches[2]
-        $checkout = Join-Path $script:CacheRoot $name
-        Invoke-Logged $git @('clone', '--no-checkout', '--depth=1', "https://github.com/$repository.git", $checkout) -FailCode 2 | Out-Null
-        Invoke-Logged $git @('-C', $checkout, 'fetch', '--depth=1', 'origin', $commit) -FailCode 2 | Out-Null
-        Invoke-Logged $git @('-C', $checkout, 'checkout', '--detach', $commit) -FailCode 2 | Out-Null
-        if ((& $git -C $checkout rev-parse HEAD) -ne $commit) { Fail "Unexpected source commit for $name." 2 }
-        $spec = Join-Path $checkout 'pyproject.toml'
-        $pyTag = 'py' + ($renderVersion -replace '\.', '')
-        $content = [IO.File]::ReadAllText($spec).Replace('Python :: 3.14', "Python :: $renderVersion").Replace('py314.1', "$pyTag.1")
-        $content = [regex]::Replace($content, '(?m)^requires-python = "[^"]+"', 'requires-python = ">=3.14"')
-        [IO.File]::WriteAllText($spec, $content, [Text.UTF8Encoding]::new($false))
-        $wheelStage = Join-Path $script:CacheRoot "$name-wheel"
-        Invoke-Logged $uv @('build', '--wheel', '--python', $renderPython, '--out-dir', $wheelStage,
-            '--no-sources', $checkout) -FailCode 2 | Out-Null
-        $built = @(Get-ChildItem -LiteralPath $wheelStage -Filter '*.whl' -File)
-        if ($built.Count -ne 1) { Fail "Expected one built wheel for $name." 2 }
-        $wheel = Copy-Item -LiteralPath $built[0].FullName -Destination $wheelDir -Force -PassThru
-        $wheels += $wheel.FullName
-        $receipt[$name] = @{
-            source = $entry.Value
-            version = $wheel.Name.Split('-')[1]
-            sha256 = (Get-Sha256 $wheel.FullName).ToLowerInvariant()
-        }
-        Invoke-Logged $git @('-C', $checkout, 'checkout', '--', 'pyproject.toml') -FailCode 2 | Out-Null
+    $actual = & $renderPython -c 'import sys; print(sys.version.split()[0])'
+    if ([version]$actual -lt [version]"$renderVersion.2" -or ([version]$actual).ToString(2) -ne $renderVersion) {
+        Fail "Renderer requires Python $renderVersion.2 or later in the $renderVersion series, got $actual." 2
     }
-    $spacyModel = 'https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl'
-    Invoke-Logged $uv (@('pip', 'install', '--python', $renderPython,
-        '--reinstall-package', 'kokoro', '--reinstall-package', 'kokoro-onnx', '--reinstall-package', 'misaki') + $wheels +
-        @('torch>=2.15,<3', 'spacy>=3.8.18,<3.9', 'edge-tts', 'piper-tts', 'pycparser', 'pillow', 'pymupdf', $spacyModel)) -FailCode 2 | Out-Null
-    Invoke-Logged $uv @('pip', 'check', '--python', $renderPython) -FailCode 2 | Out-Null
-    $receipt | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $prefix 'a2swe-speech-wheels.json') -Encoding utf8NoBOM
-
+    Invoke-Logged $renderPython @((Join-Path $RepoRoot 'scripts/install-renderer.py'), $uv) -FailCode 2 | Out-Null
     Invoke-Logged $renderPython @('-c', 'import sys; from pathlib import Path; root = Path(sys.argv[1]); sys.path.insert(0, str(root / "scripts")); import speech_runtime as runtime; runtime.configure_native_libraries(); import onnxruntime, soundfile, kokoro, kokoro_onnx, misaki; assert "CPUExecutionProvider" in onnxruntime.get_available_providers(); runtime.fork_provenance(root, "kokoro_onnx"); print(sys.version.split()[0], onnxruntime.__version__, onnxruntime.get_available_providers())', $template) -FailCode 2 | Out-Null
 
     $models = (Read-Json (Join-Path $RepoRoot 'library\assets\speech\models.json')).models
@@ -950,6 +913,30 @@ function Install-LockedRenderer {
     }
     if (-not $onnxValid -and -not $onnxSource -and -not $nodeOnnxPath) {
         $exportRoot = Join-Path $script:CacheRoot 'kokoro-onnx'
+        $git = Get-Tool @('git.exe')
+        if (-not $git) { Fail 'Git is required for the locked Kokoro ONNX model export.' 2 }
+        $source = (Read-Json $speechSourceLock).'kokoro-onnx'.source
+        if ($source -notmatch '^https://github\.com/DarbotLM/kokoro-onnx/commit/([a-f0-9]{40})$') { Fail 'Invalid Kokoro ONNX export revision.' 2 }
+        $revision = $Matches[1]
+        Invoke-Logged $git @('clone', '--no-checkout', '--depth=1', 'https://github.com/DarbotLM/kokoro-onnx.git', $exportRoot) -FailCode 2 | Out-Null
+        Invoke-Logged $git @('-C', $exportRoot, 'fetch', '--depth=1', 'origin', $revision) -FailCode 2 | Out-Null
+        Invoke-Logged $git @('-C', $exportRoot, 'checkout', '--detach', $revision) -FailCode 2 | Out-Null
+        foreach ($forkName in 'kokoro', 'misaki') {
+            $forkSource = (Read-Json $speechSourceLock).$forkName.source
+            if ($forkSource -notmatch "^https://github\.com/DarbotLM/$forkName/commit/([a-f0-9]{40})$") {
+                Fail "Invalid $forkName source revision." 2
+            }
+            $forkRevision = $Matches[1]
+            $forkRoot = Join-Path $script:CacheRoot $forkName
+            Invoke-Logged $git @('clone', '--no-checkout', '--depth=1', "https://github.com/DarbotLM/$forkName.git", $forkRoot) -FailCode 2 | Out-Null
+            Invoke-Logged $git @('-C', $forkRoot, 'fetch', '--depth=1', 'origin', $forkRevision) -FailCode 2 | Out-Null
+            Invoke-Logged $git @('-C', $forkRoot, 'checkout', '--detach', $forkRevision) -FailCode 2 | Out-Null
+        }
+        # The pinned exporter declares this relative uv --find-links directory even when no local wheels are staged.
+        $exportWheelRoot = Join-Path (Split-Path -Parent $exportRoot) 'dist\wheels-cp315'
+        New-Item -ItemType Directory -Force -Path $exportWheelRoot | Out-Null
+        Get-ChildItem -LiteralPath (Join-Path $prefix 'verified-wheels') -Filter '*.whl' -File |
+            Copy-Item -Destination $exportWheelRoot -Force
         $checkpoints = Join-Path $exportRoot 'checkpoints'
         New-Item -ItemType Directory -Force -Path $checkpoints | Out-Null
         foreach ($asset in @(
@@ -972,9 +959,18 @@ function Install-LockedRenderer {
             }
             Copy-Item -LiteralPath $destination -Destination (Join-Path $checkpoints $asset.Name) -Force
         }
-        Invoke-Logged $uv @('python', 'install', '3.14') -FailCode 2 | Out-Null
+        Invoke-Logged $uv @('python', 'install', '3.15') -FailCode 2 | Out-Null
+        $exportProgram = Join-Path $exportRoot 'scripts\export.py'
+        $exportText = Get-Content -LiteralPath $exportProgram -Raw
+        $exportNeedle = '        do_constant_folding=True,'
+        if ([regex]::Matches($exportText, [regex]::Escape($exportNeedle)).Count -ne 1) {
+            Fail 'Unable to locate the unique PyTorch ONNX export compatibility site.' 2
+        }
+        $exportText = $exportText.Replace($exportNeedle, "$exportNeedle`n        dynamo=False,")
+        Set-Content -LiteralPath $exportProgram -Value $exportText -Encoding utf8NoBOM
+        Write-Log 'INFO' 'Pinned export compatibility: use the legacy PyTorch ONNX exporter with torch 2.15.'
         Write-Log 'INFO' 'Exporting the checksum-pinned normalized Kokoro ONNX model.'
-        Invoke-Logged $uv @('run', '--python', '3.14', 'scripts/export.py',
+        Invoke-Logged $uv @('run', '--python', '3.15', 'scripts/export.py',
             '-c', 'checkpoints\config.json',
             '-p', 'checkpoints\kokoro-v1_0.pth',
             '-o', 'kokoro-v1.0.onnx',
@@ -1187,17 +1183,16 @@ function Invoke-Clean {
     }
 }
 function Initialize-BuildCache([string[]]$Steps) {
-    $script:CacheRoot = [IO.Directory]::CreateTempSubdirectory('a2swe-toolbox-').FullName
-    $env:npm_config_cache = Join-Path $script:CacheRoot 'npm'
-    $env:npm_config_prefer_online = 'true'
-    if ($Steps -contains 'Build') {
-        $env:CARGO_HOME = Join-Path $script:CacheRoot 'cargo'
-        $env:CARGO_TARGET_DIR = $script:TargetDir
-        $env:CARGO_INCREMENTAL = '0'
-        $env:RUSTC_WRAPPER = ''
-        $env:RUSTC_WORKSPACE_WRAPPER = ''
-    }
-    Write-Log 'INFO' "Temporary npm and Cargo downloads: $script:CacheRoot"
+    $toolboxRoot = Join-Path $RepoRoot '.a2swe\toolbox'
+    $script:DisposableBuildStaging = [bool]($Steps | Where-Object { $_ -in 'Deps', 'HostUpgrade', 'FrameworkUpgrade', 'RenderDeps' })
+    $script:CacheRoot = if ($script:DisposableBuildStaging) {
+        Join-Path $toolboxRoot ('staging-' + [guid]::NewGuid().ToString('N'))
+    } else { Join-Path $toolboxRoot 'downloads' }
+    [IO.Directory]::CreateDirectory($script:CacheRoot) | Out-Null
+    $env:npm_config_cache = Join-Path $toolboxRoot 'npm-cache'
+    $env:npm_config_prefer_online = 'false'
+    if ($Steps -contains 'Build') { $env:CARGO_TARGET_DIR = $script:TargetDir }
+    Write-Log 'INFO' "Repository build files: $script:CacheRoot; npm cache: $env:npm_config_cache"
 }
 
 # ---------------------------------------------------------------- Uprev
@@ -1345,17 +1340,32 @@ function Initialize-PluginPayload {
         Copy-Item -LiteralPath $source -Destination (Join-Path $script:ReleaseDir $file.name) -Force
     }
 }
+function Get-DesktopPackagePayload([IO.FileInfo]$Exe) {
+    Get-CefRuntimePayload $Exe.DirectoryName
+    $manifest = Get-Content -LiteralPath $script:PluginPayloadManifest -Raw | ConvertFrom-Json
+    foreach ($file in $manifest.files) {
+        [pscustomobject]@{ path = $file.name; bytes = $file.bytes; sha256 = $file.sha256 }
+    }
+    [pscustomobject]@{
+        path = $Exe.Name
+        bytes = $Exe.Length
+        sha256 = (Get-Sha256 $Exe.FullName).ToLowerInvariant()
+    }
+}
 function Invoke-MsixPack([string]$Ver) {
+    . (Join-Path $RepoRoot 'scripts/packaging/cef-runtime.ps1')
     Initialize-PluginPayload
     $makeappx = Get-SdkTool 'makeappx.exe'
     if (-not $makeappx) { Fail 'makeappx.exe not found (Windows SDK).' 2 }
     $exe = Get-ReleaseExe
+    $payload = @(Get-DesktopPackagePayload $exe)
     $layout = Join-Path $script:MsixDir 'layout'
     Remove-IfExists $script:MsixDir
     New-Item -ItemType Directory -Force -Path $layout | Out-Null
-    Copy-Item -LiteralPath $exe.FullName -Destination (Join-Path $layout $exe.Name)
-    foreach ($file in (Get-Content -LiteralPath $script:PluginPayloadManifest -Raw | ConvertFrom-Json).files) {
-        Copy-Item -LiteralPath (Join-Path $script:PluginPayloadDirectory $file.name) -Destination (Join-Path $layout $file.name)
+    foreach ($file in $payload) {
+        $destination = Join-Path $layout $file.path
+        [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($destination)) | Out-Null
+        Copy-Item -LiteralPath (Get-DesktopPayloadSource $exe.DirectoryName $file.path) -Destination $destination
     }
     New-MsixLogos $exe.FullName (Join-Path $layout 'Assets')
     $publisher = $script:MsixPublisher
@@ -1403,6 +1413,7 @@ function Invoke-MsixPack([string]$Ver) {
     } else {
         Write-Log 'WARN' 'MSIX left unsigned (no -CertificateThumbprint). Install with Add-AppxPackage -AllowUnsigned (Developer Mode / unsigned-package OID publisher).'
     }
+    Assert-DesktopArchivePayload $out $payload
     Remove-IfExists $layout
     Add-Artifact 'msix' $out
 }
@@ -1428,9 +1439,10 @@ function Invoke-NuGetPackage {
     Add-Artifact 'nuget-manifest' (Join-Path $out "A2swe.Plugin.$version.release-manifest.json")
 }
 function Invoke-NugetPack([string]$Ver) {
-    # A tools-only NuGet package (nuget install / Chocolatey style) carrying the
-    # same release binary as the NSIS, MSI and MSIX packages.
+    . (Join-Path $RepoRoot 'scripts/packaging/cef-runtime.ps1')
+    Initialize-PluginPayload
     $exe = Get-ReleaseExe
+    $payload = @(Get-DesktopPackagePayload $exe)
     $id = 'A2swe.Desktop'
     $dir = Join-Path $script:BundleDir 'nuget'
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
@@ -1462,7 +1474,10 @@ function Invoke-NugetPack([string]$Ver) {
             try { $writer.Write($Text) } finally { $writer.Dispose() }
         }
         & $write "$id.nuspec" $nuspec
-        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $exe.FullName, "tools/$($exe.Name)", [IO.Compression.CompressionLevel]::Optimal) | Out-Null
+        foreach ($file in $payload) {
+            $source = Get-DesktopPayloadSource $exe.DirectoryName $file.path
+            [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $source, "tools/$($file.path)", [IO.Compression.CompressionLevel]::Optimal) | Out-Null
+        }
         $coreProps = 'package/services/metadata/core-properties/' + [guid]::NewGuid().ToString('N') + '.psmdcp'
         & $write '_rels/.rels' @"
 <?xml version="1.0" encoding="utf-8"?>
@@ -1482,12 +1497,14 @@ function Invoke-NugetPack([string]$Ver) {
   <lastModifiedBy>a2swe toolbox</lastModifiedBy>
 </coreProperties>
 "@
+        $extensions = $payload | ForEach-Object { [IO.Path]::GetExtension($_.path).TrimStart('.').ToLowerInvariant() } | Sort-Object -Unique
+        $payloadContentTypes = ($extensions | ForEach-Object { '  <Default Extension="' + [Security.SecurityElement]::Escape($_) + '" ContentType="application/octet-stream" />' }) -join [Environment]::NewLine
         & $write '[Content_Types].xml' @"
 <?xml version="1.0" encoding="utf-8"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml" />
   <Default Extension="nuspec" ContentType="application/octet" />
-  <Default Extension="exe" ContentType="application/octet" />
+$payloadContentTypes
   <Default Extension="psmdcp" ContentType="application/vnd.openxmlformats-package.core-properties+xml" />
 </Types>
 "@
@@ -1499,6 +1516,7 @@ function Invoke-NugetPack([string]$Ver) {
     } else {
         Write-Log 'WARN' 'NuGet package left unsigned (no -CertificateThumbprint).'
     }
+    Assert-DesktopArchivePayload $out $payload 'tools/'
     Add-Artifact 'nupkg' $out
 }
 function Invoke-Build {
@@ -1506,6 +1524,11 @@ function Invoke-Build {
     # npm ci replaces native modules the running app's Copilot bridge has loaded (EPERM on Windows).
     Stop-A2swe
     Initialize-GateTools
+    if (-not (Get-Tool @('cargo.exe'))) {
+        $cargoHome = if ($env:CARGO_HOME -and (Test-Path (Join-Path $env:CARGO_HOME 'bin/cargo.exe'))) { $env:CARGO_HOME } else { Join-Path $env:USERPROFILE '.cargo' }
+        Add-PathPrefix (Join-Path $cargoHome 'bin')
+        if (-not (Get-Tool @('cargo.exe'))) { Fail 'Cargo is required for the desktop build. Run the Deps step to install Rust.' 2 }
+    }
     if (-not $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER -and -not (Initialize-Msvc)) { Fail "No x64 MSVC desktop toolchain found. From an elevated prompt run: $script:MsvcBuildToolsInstallCommand, or run -Step Deps elevated." 2 }
     $npm = Get-Npm
     $ver = Get-RepoVersion
@@ -1733,8 +1756,8 @@ function Enter-RepositoryLease([string]$Repository,[int]$TimeoutSeconds=30) {
                 $alive=$false
                 try {Get-Process -Id ([int]$observed.pid) -ErrorAction Stop|Out-Null;$alive=$true} catch {}
                 $age=[DateTime]::UtcNow-[DateTime]::Parse($observed.acquiredAt).ToUniversalTime()
-                $stale=(-not $alive -and $age.TotalSeconds -gt 1) -or $age.TotalDays -gt 1
-            } else {$stale=((Get-Date)-((Get-Item -LiteralPath $lock).LastWriteTimeUtc)).TotalSeconds -gt 10}
+                $stale=-not $alive -and $age.TotalSeconds -gt 1
+            } else {$stale=([DateTime]::UtcNow-((Get-Item -LiteralPath $lock).LastWriteTimeUtc)).TotalSeconds -gt 10}
             if($stale){
                 $claimed="$lock.stale-$PID-$([guid]::NewGuid().ToString('N'))"
                 try {Rename-Item -LiteralPath $lock -NewName (Split-Path -Leaf $claimed) -ErrorAction Stop}catch{continue}
@@ -1834,15 +1857,9 @@ function Invoke-Toolbox {
         $exitCode = if ($_.Exception -is [ToolboxError]) { $_.Exception.Code } else { 1 }
         Write-Log 'ERROR' "$($_.Exception.Message) (exit $exitCode)"
     } finally {
-        if ($script:CacheRoot) {
-            try {
-                $tempRoot = ([IO.Path]::GetTempPath()).TrimEnd('\')
-                $cache = Get-Item -LiteralPath $script:CacheRoot -Force
-                if ($cache.Parent.FullName -eq $tempRoot -and $cache.Name -like 'a2swe-toolbox-*' -and
-                    -not ($cache.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-                    Remove-Item -LiteralPath $cache.FullName -Recurse -Force
-                }
-            } catch { Write-Log 'WARN' "Temporary cache cleanup failed: $($_.Exception.Message)" }
+        if ($script:DisposableBuildStaging -and $script:CacheRoot) {
+            try { Remove-IfExists $script:CacheRoot }
+            catch { Write-Log 'WARN' "Build staging cleanup failed: $($_.Exception.Message)" }
         }
         foreach ($name in $environmentNames) { [Environment]::SetEnvironmentVariable($name, $savedEnvironment[$name], 'Process') }
         if ($repositoryLease) { Exit-RepositoryLease $repositoryLease }

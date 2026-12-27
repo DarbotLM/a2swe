@@ -70,7 +70,7 @@ fetch(url, { redirect: 'follow' }).then(async response => {
     $assets = Join-Path $stage 'out/assets'
     New-Item -ItemType Directory -Path $assets | Out-Null
     $compiler = Join-Path $stage "node_modules\@esbuild\win32-$architecture\esbuild.exe"
-    & $compiler (Join-Path $web 'src/main.tsx') '--bundle' '--minify' '--format=esm' '--platform=browser' '--target=chrome120' '--jsx=automatic' '--define:process.env.NODE_ENV="production"' "--outdir=$assets" '--entry-names=app-[hash]' '--legal-comments=eof'
+    & $compiler (Join-Path $web 'src/main.tsx') '--bundle' '--minify' '--format=esm' '--platform=browser' '--target=chrome120' '--jsx=automatic' '--external:/brand/*' '--define:process.env.NODE_ENV="production"' "--outdir=$assets" '--entry-names=app-[hash]' '--legal-comments=eof'
     if ($LASTEXITCODE -ne 0) { throw 'Native WebView compilation failed.' }
     $js = @(Get-ChildItem -LiteralPath $assets -Filter '*.js')
     $css = @(Get-ChildItem -LiteralPath $assets -Filter '*.css')
@@ -81,6 +81,7 @@ fetch(url, { redirect: 'follow' }).then(async response => {
     $html = $entryHtml.Replace($old, ('<link rel="stylesheet" href="/assets/'+$css[0].Name+'"/><script type="module" src="/assets/'+$js[0].Name+'"></script>'))
     New-Item -ItemType Directory -Path (Join-Path $dist 'assets') -Force | Out-Null
     Copy-Item -LiteralPath $js[0].FullName,$css[0].FullName -Destination (Join-Path $dist 'assets') -Force
+    Copy-Item -LiteralPath (Join-Path $desktop 'public/brand') -Destination $dist -Recurse -Force
     [IO.File]::WriteAllText((Join-Path $dist 'index.html'),$html,[Text.UTF8Encoding]::new($false))
     Write-Output "Native WebView built from source using esbuild $(& $compiler --version). JS SHA-256 $((Get-FileHash -LiteralPath $js[0].FullName).Hash)."
 } finally {

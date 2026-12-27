@@ -84,9 +84,9 @@ export class AcpHttpClient {
 
   /** Opens the standalone event stream; resolves when the stream ends or the signal aborts. */
   async listen(signal: AbortSignal, lastEventId?: string) {
-    const response = await fetch(this.url, { method: 'GET', signal, headers: this.headers({ accept: 'text/event-stream', ...(lastEventId ? { 'last-event-id': lastEventId } : {}) }) });
-    if (!response.ok) throw new Error(`acp_http_${response.status}`);
     try {
+      const response = await fetch(this.url, { method: 'GET', signal, headers: this.headers({ accept: 'text/event-stream', ...(lastEventId ? { 'last-event-id': lastEventId } : {}) }) });
+      if (!response.ok) throw new Error(`acp_http_${response.status}`);
       for await (const { message } of sseMessages(response.body!)) await this.dispatch(message);
     } catch (error) {
       if (!signal.aborted) throw error;
@@ -127,28 +127,39 @@ async function main() {
     url: { type: 'string' }, token: { type: 'string' }, descriptor: { type: 'string' }, workspace: { type: 'string' }, smoke: { type: 'boolean' }
   } });
   const workspace = path.resolve(values.workspace ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..'));
-  const descriptorFile = values.descriptor ?? process.env.A2SWE_ACP_DESCRIPTOR ?? (values.url ? undefined : path.join(workspace, ACP_DESCRIPTOR_RELATIVE));
+  const explicitUrl = values.url ?? process.env.A2SWE_ACP_URL;
+  const descriptorFile = values.descriptor ?? process.env.A2SWE_ACP_DESCRIPTOR ?? (explicitUrl ? undefined : path.join(workspace, ACP_DESCRIPTOR_RELATIVE));
   const descriptor = descriptorFile ? await readAcpDescriptor(path.resolve(workspace, descriptorFile))
     .catch((error: unknown) => {
       if (values.descriptor || process.env.A2SWE_ACP_DESCRIPTOR) throw error;
       return undefined;
     }) : undefined;
-  const url = values.url ?? process.env.A2SWE_ACP_URL ?? descriptor?.endpoint ?? 'http://127.0.0.1:8766/acp';
-  const token = values.token ?? process.env.A2SWE_ACP_TOKEN ?? descriptor?.token;
+  const url = explicitUrl ?? descriptor?.endpoint ?? 'http://127.0.0.1:8766/acp';
+  const descriptorToken = descriptor && new URL(url).href === descriptor.endpoint ? descriptor.token : undefined;
+  const token = values.token ?? process.env.A2SWE_ACP_TOKEN ?? descriptorToken;
   if (!token) throw new Error('pass --token or use --descriptor/ A2SWE_ACP_TOKEN');
   const client = new AcpHttpClient(url, token);
   const events: string[] = [];
   client.onNotification = (message) => { events.push(String((message.params as { name?: string } | undefined)?.name ?? message.method)); };
   const init = await client.request('initialize', { protocolVersion: 1, clientCapabilities: { fs: { readTextFile: false, writeTextFile: false } } }) as { protocolVersion: number; agentInfo: unknown; _meta: { a2swe: { bridgeMethods: string[] } } };
   const listening = new AbortController();
-  const stream = client.listen(listening.signal);
-  const status = await client.request('_a2swe/bridge', { method: 'status' }) as Record<string, unknown>;
-  const tools = await client.request('_a2swe/tools/list') as { tools?: unknown[] };
-  const projects = await client.request('_a2swe/bridge', { method: 'projects' }) as { projects?: unknown[] };
-  const wikis = await client.request('_a2swe/bridge', { method: 'wiki.list' }) as { wikis?: Array<{ wikiId: string; pages: unknown[]; missingVideos: number }> };
-  listening.abort();
-  await stream;
-  await client.close();
+  const stream = client.listen(listening.signal).then(
+    () => ({ ok: true } as const),
+    (error: unknown) => ({ ok: false, error } as const)
+  );
+  const readSummary = async () => {
+    const status = await client.request('_a2swe/bridge', { method: 'status' }) as Record<string, unknown>;
+    const tools = await client.request('_a2swe/tools/list') as { tools?: unknown[] };
+    const projects = await client.request('_a2swe/bridge', { method: 'projects' }) as { projects?: unknown[] };
+    const wikis = await client.request('_a2swe/bridge', { method: 'wiki.list' }) as { wikis?: Array<{ wikiId: string; pages: unknown[]; missingVideos: number }> };
+    return { status, tools, projects, wikis };
+  };
+  const { status, tools, projects, wikis } = await readSummary().finally(async () => {
+    listening.abort();
+    try { await stream; } finally { await client.close(); }
+  });
+  const result = await stream;
+  if (!result.ok) throw result.error;
   process.stdout.write(`${JSON.stringify({
     url, session: 'closed', protocolVersion: init.protocolVersion, agentInfo: init.agentInfo,
     bridgeMethods: init._meta.a2swe.bridgeMethods.length, statusKeys: Object.keys(status ?? {}),

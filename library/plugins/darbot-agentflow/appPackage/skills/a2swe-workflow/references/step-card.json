@@ -1,0 +1,325 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "rtl": false,
+  "fallbackText": "A2SWE Release Flow: complete the evidence-gated workflow in the agent conversation.",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "A2SWE Release Flow",
+      "weight": "Bolder",
+      "size": "Large",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Create an evidence-bound project, validate canonical inputs, produce the managed release, and verify every registered output and media receipt.",
+      "wrap": true,
+      "isSubtle": true,
+      "spacing": "Small"
+    },
+    {
+      "type": "TextBlock",
+      "text": "Mark a step complete only after its named evidence exists. A submitted card is a request to update the conversation state, not proof that commands ran.",
+      "wrap": true,
+      "spacing": "Medium"
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": false,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "1. Initialize and scope project",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Create or identify the project, persist the generation request, and review the project Runbook and domain state without inventing unsupported entity matches.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "node packages/core/src/cli.ts project-init --id <project-id> --name <name> --kind <kind> --as-of <date> --out projects/<project-id>"
+            },
+            {
+              "title": "Evidence",
+              "value": "Project path, generation request, domain pack state, Runbook, and evidence source inventory."
+            },
+            {
+              "title": "Blocked",
+              "value": "The project ID collides, domain state is unavailable, or an entity identity remains ambiguous without a decision."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "initialize-project_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "initialize-project_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "2. Validate canonical inputs",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Validate DomainPack, ContentIR, RenderSpec, ApprovalManifest, and Runbook; require exact domain/content/approval digest relationships.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "npm run contracts:check; node packages/core/src/cli.ts runbook-verify --root projects/<project-id>"
+            },
+            {
+              "title": "Evidence",
+              "value": "Passing contract and Runbook verification with digests and file paths."
+            },
+            {
+              "title": "Blocked",
+              "value": "Any schema, digest, claim/evidence, state, approval, or runbook mismatch exists."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "validate-inputs_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "validate-inputs_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "3. Plan release outputs",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Build the release plan from matched content, render, and approval inputs. Keep human review gates visible and do not treat planning as production.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "node packages/core/src/cli.ts release-plan --content <content-ir.json> --render <render-spec.json> --approval <approval-manifest.json> --out <release-plan.json>"
+            },
+            {
+              "title": "Evidence",
+              "value": "Release plan, selected formats, dependency plan, and any explicit human checkpoint."
+            },
+            {
+              "title": "Blocked",
+              "value": "The plan requires an unavailable runtime, unapproved asset, or unresolved rights/review decision."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "plan-release_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "plan-release_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "4. Produce managed release",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Generate the selected package through the core release path; do not add a parallel renderer or downgrade quality thresholds.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "node packages/core/src/cli.ts release-produce --domain <domain-pack.json> --content <content-ir.json> --render <render-spec.json> --approval <approval-manifest.json> --assets <asset-bundles> --out <release>"
+            },
+            {
+              "title": "Evidence",
+              "value": "Release directory, output digests, parity manifest, asset inventory, and production receipts."
+            },
+            {
+              "title": "Blocked",
+              "value": "A renderer, asset, speech model, approval, or evidence prerequisite fails."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "produce-release_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "produce-release_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "5. Verify complete release",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Rehash all outputs, rerun media QC, inspect real video/subtitles/audio, and report any concrete repair before rerunning the same release path.",
+          "wrap": true,
+          "spacing": "Small"
+        },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            {
+              "title": "Command",
+              "value": "node packages/core/src/cli.ts release-verify --root <release>; npm run validate:all"
+            },
+            {
+              "title": "Evidence",
+              "value": "Release verification receipt, QC index, tests, build output, and all output paths with digests."
+            },
+            {
+              "title": "Blocked",
+              "value": "A digest, format parity, media QC, contract, build, or test check fails."
+            }
+          ]
+        },
+        {
+          "type": "Input.Toggle",
+          "id": "verify-release_complete",
+          "title": "Evidence reviewed; mark this step complete",
+          "value": "false",
+          "valueOn": "true",
+          "valueOff": "false"
+        },
+        {
+          "type": "Input.Text",
+          "id": "verify-release_evidence",
+          "placeholder": "Paste command output, receipt, path, hash, or review decision.",
+          "isMultiline": true,
+          "maxLength": 4000,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Input.Text",
+      "id": "workflow_notes",
+      "placeholder": "Blockers, decisions, or the next requested outcome.",
+      "isMultiline": true,
+      "maxLength": 4000,
+      "spacing": "Medium"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Submit workflow progress",
+      "data": {
+        "operation": "workflow.update",
+        "pluginId": "com.darbot.agentflow",
+        "agentId": "a2swe",
+        "workflowId": "a2swe",
+        "schemaVersion": "1.0.0"
+      }
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open repository",
+      "url": "https://github.com/DarbotLM/a2swe"
+    }
+  ]
+}

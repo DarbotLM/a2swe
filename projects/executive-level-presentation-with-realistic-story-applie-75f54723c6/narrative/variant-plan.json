@@ -1,0 +1,314 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentDigest": "40fa080bf7b11882d5fc52df296c5f135d7940eb0703aae32e43d1235a0295bc",
+  "plans": [
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "classic",
+      "inputDigests": {
+        "content": "40fa080bf7b11882d5fc52df296c5f135d7940eb0703aae32e43d1235a0295bc",
+        "renderSpec": "f5a948bec30b7209221dc79113e560b522d46b2a3b7e7889065a021750ae60ba",
+        "approval": "a930574c56c5b6a53f119d4325a7c6629d070b1fcb4953c5c5c887431771ae1f",
+        "generationSpec": "4a9b65166b6e1653955abcca76e1611354e38c7e35ea9ba89e72b81c66607db6",
+        "narrative": null
+      },
+      "sceneOrder": [
+        "classic-source-01-narration",
+        "classic-source-02-regulator-expects-program",
+        "classic-source-03-claims-law-applies",
+        "classic-source-04-accountable-executive",
+        "classic-source-05-bounded-pilot"
+      ],
+      "formatTargets": [
+        "html",
+        "adaptiveDeck",
+        "pptx",
+        "docx",
+        "pdf",
+        "png",
+        "jpeg",
+        "remotion"
+      ],
+      "adapterVersion": "a2swe-classic-pass-through-1",
+      "dependencyGraph": [
+        {
+          "id": "evidence-snapshot",
+          "dependsOn": [],
+          "digest": "1ce7edf56c3bbaddf0aa74abcf8672f8beb0c77b9266f7def2412d328944710c"
+        },
+        {
+          "id": "theme",
+          "dependsOn": [],
+          "digest": "d0b0a46f4a67ed95e52e34cf246c72fe14049e7bd9e1c4c9fdd19ff85df3bb52"
+        },
+        {
+          "id": "character-narrator",
+          "dependsOn": [],
+          "digest": "6e5bb34ec3edce63bcc1fa332aeb3397ec44b4dcac44a3a09b4972867328d8fe"
+        },
+        {
+          "id": "character-rae",
+          "dependsOn": [],
+          "digest": "e7f4edf3f954d56f55107bfc3bd2168341ad1a6268e0f4fb9b6ea2b6ef3c2fc4"
+        },
+        {
+          "id": "character-quinn",
+          "dependsOn": [],
+          "digest": "48ec6cc3ea3cccb26d5d019dab57c1d3985e1d2960e9aef08cbde9ca0fe2389e"
+        },
+        {
+          "id": "classic-source-01-narration",
+          "dependsOn": [
+            "character-narrator",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "3aba7582b85a325b95d2fd72664de24480149aee2931908ee1dc1f873bb1e59e"
+        },
+        {
+          "id": "classic-source-02-regulator-expects-program",
+          "dependsOn": [
+            "character-narrator",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "42a1fe0bbb68cead94f21abb184670ddf0299e7bec5303a15642b981e9df74f7"
+        },
+        {
+          "id": "classic-source-03-claims-law-applies",
+          "dependsOn": [
+            "character-narrator",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "2dd8c15347ba622abaea50f8d87e593fa76955deade9a8ff8807452ae2c2e65c"
+        },
+        {
+          "id": "classic-source-04-accountable-executive",
+          "dependsOn": [
+            "character-narrator",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "204d5eb70308d13a42c3822ebbd0a5c3814c670b51d9fce63debaa18f02f51c6"
+        },
+        {
+          "id": "classic-source-05-bounded-pilot",
+          "dependsOn": [
+            "character-narrator",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "7bbcdd02ea2e1d56557b561640b59989fc97cf83fc1ea09b7308e0689f3e1c04"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "character",
+      "inputDigests": {
+        "content": "40fa080bf7b11882d5fc52df296c5f135d7940eb0703aae32e43d1235a0295bc",
+        "renderSpec": "f5a948bec30b7209221dc79113e560b522d46b2a3b7e7889065a021750ae60ba",
+        "approval": "a930574c56c5b6a53f119d4325a7c6629d070b1fcb4953c5c5c887431771ae1f",
+        "generationSpec": "4a9b65166b6e1653955abcca76e1611354e38c7e35ea9ba89e72b81c66607db6",
+        "narrative": "37e0cdfe0c9ed4cd45c84806a96f2ce35472ae7f990712b375d8a72df50697f9"
+      },
+      "sceneOrder": [
+        "character-turn-c-program",
+        "character-turn-c-law",
+        "character-turn-c-law-answer",
+        "character-turn-c-owner",
+        "character-turn-c-pilot"
+      ],
+      "formatTargets": [
+        "html",
+        "adaptiveDeck",
+        "pptx",
+        "docx",
+        "pdf",
+        "png",
+        "jpeg",
+        "remotion"
+      ],
+      "adapterVersion": "a2swe-original-character-1",
+      "dependencyGraph": [
+        {
+          "id": "evidence-snapshot",
+          "dependsOn": [],
+          "digest": "1ce7edf56c3bbaddf0aa74abcf8672f8beb0c77b9266f7def2412d328944710c"
+        },
+        {
+          "id": "theme",
+          "dependsOn": [],
+          "digest": "d0b0a46f4a67ed95e52e34cf246c72fe14049e7bd9e1c4c9fdd19ff85df3bb52"
+        },
+        {
+          "id": "character-narrator",
+          "dependsOn": [],
+          "digest": "6e5bb34ec3edce63bcc1fa332aeb3397ec44b4dcac44a3a09b4972867328d8fe"
+        },
+        {
+          "id": "character-rae",
+          "dependsOn": [],
+          "digest": "e7f4edf3f954d56f55107bfc3bd2168341ad1a6268e0f4fb9b6ea2b6ef3c2fc4"
+        },
+        {
+          "id": "character-quinn",
+          "dependsOn": [],
+          "digest": "48ec6cc3ea3cccb26d5d019dab57c1d3985e1d2960e9aef08cbde9ca0fe2389e"
+        },
+        {
+          "id": "character-turn-c-program",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "4a810cc407acffa080db0694cc93678a3aa0c29e502f62f6774b7c066b554a7f"
+        },
+        {
+          "id": "character-turn-c-law",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "44afb1e18cb5f974dea70733585abca874e0100e259de320fff4e34bbbf6e2fb"
+        },
+        {
+          "id": "character-turn-c-law-answer",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "8b075a6451e69c45f4f2b935ac8aaea9772c1818d31a018dc0f9ea027030120f"
+        },
+        {
+          "id": "character-turn-c-owner",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "c0b48469a1b89360a09faf0118b67d8be812e08dc3fb14365ad72344115ca7c0"
+        },
+        {
+          "id": "character-turn-c-pilot",
+          "dependsOn": [
+            "character-narrator",
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "1c8041fc1f3a424fcb2e0c17633950df422a04218cc95d284cbfb699d68fd77b"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "variantId": "hybrid",
+      "inputDigests": {
+        "content": "40fa080bf7b11882d5fc52df296c5f135d7940eb0703aae32e43d1235a0295bc",
+        "renderSpec": "f5a948bec30b7209221dc79113e560b522d46b2a3b7e7889065a021750ae60ba",
+        "approval": "a930574c56c5b6a53f119d4325a7c6629d070b1fcb4953c5c5c887431771ae1f",
+        "generationSpec": "4a9b65166b6e1653955abcca76e1611354e38c7e35ea9ba89e72b81c66607db6",
+        "narrative": "37e0cdfe0c9ed4cd45c84806a96f2ce35472ae7f990712b375d8a72df50697f9"
+      },
+      "sceneOrder": [
+        "hybrid-turn-h-sponsor",
+        "hybrid-turn-h-law",
+        "hybrid-turn-h-audit",
+        "hybrid-turn-h-decision"
+      ],
+      "formatTargets": [
+        "html",
+        "adaptiveDeck",
+        "pptx",
+        "docx",
+        "pdf",
+        "png",
+        "jpeg",
+        "remotion"
+      ],
+      "adapterVersion": "a2swe-original-hybrid-1",
+      "dependencyGraph": [
+        {
+          "id": "evidence-snapshot",
+          "dependsOn": [],
+          "digest": "1ce7edf56c3bbaddf0aa74abcf8672f8beb0c77b9266f7def2412d328944710c"
+        },
+        {
+          "id": "theme",
+          "dependsOn": [],
+          "digest": "d0b0a46f4a67ed95e52e34cf246c72fe14049e7bd9e1c4c9fdd19ff85df3bb52"
+        },
+        {
+          "id": "character-narrator",
+          "dependsOn": [],
+          "digest": "6e5bb34ec3edce63bcc1fa332aeb3397ec44b4dcac44a3a09b4972867328d8fe"
+        },
+        {
+          "id": "character-rae",
+          "dependsOn": [],
+          "digest": "e7f4edf3f954d56f55107bfc3bd2168341ad1a6268e0f4fb9b6ea2b6ef3c2fc4"
+        },
+        {
+          "id": "character-quinn",
+          "dependsOn": [],
+          "digest": "48ec6cc3ea3cccb26d5d019dab57c1d3985e1d2960e9aef08cbde9ca0fe2389e"
+        },
+        {
+          "id": "hybrid-turn-h-sponsor",
+          "dependsOn": [
+            "character-narrator",
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "4b92a6cdf7bac1da270090375df8f2f21db63ffff224563314ab14aef2f6222c"
+        },
+        {
+          "id": "hybrid-turn-h-law",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "96ec87af9d5b2e5b6be93fc26897aa29025f273b29c5d1b120790b807e48cbf2"
+        },
+        {
+          "id": "hybrid-turn-h-audit",
+          "dependsOn": [
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "923a8491945a2c5c139ac5a4024f58ed8b1779fcc284cdc77c4f16321c236fb5"
+        },
+        {
+          "id": "hybrid-turn-h-decision",
+          "dependsOn": [
+            "character-narrator",
+            "character-quinn",
+            "character-rae",
+            "evidence-snapshot",
+            "theme"
+          ],
+          "digest": "2310b79c382a2b91e2d6686df544419857c540448cdba76b1baf20173e4c529a"
+        }
+      ],
+      "status": "review"
+    }
+  ]
+}

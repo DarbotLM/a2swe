@@ -233,6 +233,17 @@
           "minLength": 1,
           "maxLength": 8000
         },
+        "genAudioEngine": {
+          "enum": ["kokoro_onnx", "kokoro_dayour", "vibevoice_realtime", "vibevoice", "magpie", "pocket_tts"]
+        },
+        "genAudioVoiceId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+        },
+        "vibevoiceVoiceId": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}-[A-Za-z0-9_-]{1,80}$"
+        },
         "pace": {
           "type": "number",
           "minimum": 0.5,
@@ -288,7 +299,9 @@
           "enum": [
             "kokoro_onnx",
             "kokoro",
-            "azure-speech"
+            "azure-speech",
+            "vibevoice-realtime",
+            "gen-audio"
           ]
         },
         "roleVoices": {

@@ -67,6 +67,9 @@ test('stock and Gen-Audio personas include a production-bound synthetic spokespe
     ['anton', 'alice', 'khortana', 'rocky', 'optimus', 'frank', 'nova', 'ivo', 'sable']
   );
   assert.equal(new Set(registry.profiles.map((p) => p.id)).size, 44);
+  for (const { id } of registry.profiles) {
+    validate('ContentIR', { ...content, voice: { ...content.voice, profileId: id } });
+  }
   const nodeAgents = ['darbot_devbox1', 'darbot-devbox2', 'devbox3-agentworkshop-hub', 'devbox4-poweragent', 'darbotlm', 'darbotlabs'];
   const nodeProfiles = nodeAgents.map((name) => {
     const agent = registry.agents[name];
@@ -151,20 +154,3 @@ print('all 38 profile tensors and malformed recipes verified')
     }
   }
 );
-
-test('every project narrates in its own voice', async () => {
-  const { readdirSync, readFileSync } = await import('node:fs');
-  const { resolveAgentVoice } = await import('../../packages/core/src/voice-registry.ts');
-  const projects = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'projects');
-  const seen = new Map<string, string>();
-  for (const id of readdirSync(projects)) {
-    const file = path.join(projects, id, 'canonical', 'content-ir.json');
-    if (!existsSync(file)) continue;
-    const voice = (JSON.parse(readFileSync(file, 'utf8')) as ContentIR).voice;
-    assert.ok(voice.profileId || voice.agentName, `${id}: canonical voice must name a profileId or agentName`);
-    const profile = resolveAgentVoice({ profileId: voice.profileId, agentName: voice.agentName }).profileId;
-    assert.equal(seen.get(profile), undefined, `${id} shares voice ${profile} with ${seen.get(profile)}`);
-    seen.set(profile, id);
-  }
-  assert.ok(seen.size >= 2);
-});

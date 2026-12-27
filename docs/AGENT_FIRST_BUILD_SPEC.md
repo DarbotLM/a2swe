@@ -92,10 +92,11 @@ and reruns MP4 QC.
 
 ## Speech and timing
 
-The Windows renderer uses Python 3.15 in `.a2swe/speech315`. The toolbox
-provisions native ONNX Runtime and builds Kokoro, Kokoro ONNX, and Misaki
-from the verified source commits in `template/speech-sources.json`.
-The generated release records the speech dependencies and build provenance.
+The Windows x64 renderer uses CPython 3.15.2 through 3.15.x in `.a2swe/speech315`.
+The toolbox installs the SHA-256-pinned packages in `template/requirements.lock.txt`.
+The release records the speech-wheel digests and source revisions in
+`template/speech-sources.json`. A fresh install requires GitHub CLI read access
+to the private DarbotLM/Kokoro and DarbotLM/Misaki release wheels.
 
 The core-managed path defaults to Kokoro ONNX when ONNX model paths are available.
 PyTorch Kokoro remains optional through the `A2SWE_KOKORO_*` model paths.

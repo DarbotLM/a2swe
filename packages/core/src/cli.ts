@@ -46,6 +46,7 @@ async function main(): Promise<void> {
     endpoint: { type: 'string' }, checkpoint: { type: 'string' }, url: { type: 'string' }, domain: { type: 'string' },
     review: { type: 'string' }, approvals: { type: 'string' }, trust: { type: 'string' },
     content: { type: 'string' }, render: { type: 'string' }, approval: { type: 'string' }, assets: { type: 'string' },
+    model: { type: 'string' }, context: { type: 'string' },
     engine: { type: 'string' }, voice: { type: 'string' }, variants: { type: 'string' }, 'promote-variant': { type: 'string' }, force: { type: 'boolean' }, 'keep-release': { type: 'boolean' }, 'defer-visual-variations': { type: 'boolean' },
     'skip-media-probe': { type: 'boolean' }, install: { type: 'boolean' }, canonical: { type: 'boolean' }, audience: { type: 'string' }, scope: { type: 'string' },
     duration: {type:'string'}, 'frame-rate': {type:'string'}, resolution: {type:'string'}, audio: {type:'string'},
@@ -77,6 +78,7 @@ async function main(): Promise<void> {
       '  domain-init --id SLUG --name NAME --kind company|customer|topic|framework|repository|tool --as-of YYYY-MM-DD [--out FILE]',
       '  project-init --id SLUG --name NAME --kind company|customer|topic|framework|repository|tool --as-of YYYY-MM-DD --out NEW_DIRECTORY',
       '  voice-profiles',
+      '  audio-transcript --file WAV_OR_VIDEO --model ASR_HF_DIRECTORY --out JSON [--context TERMS]',
       '  audio-render --root PROJECT_DIRECTORY [--engine both|kokoro|kokoro_onnx] [--voice PROFILE_ID]',
       '  qc-index --root PROJECT_DIRECTORY',
       '  media-analyze --file MEDIA --out NEW_DIRECTORY',
@@ -177,6 +179,16 @@ async function main(): Promise<void> {
     if (result.failures.length) process.exitCode = 1;
     return;
   }
+  if (command === 'audio-transcript') {
+    const source = path.resolve(required('file'));
+    const model = path.resolve(required('model'));
+    const output = path.resolve(required('out'));
+    if (existsSync(output)) throw new Error('Transcript output already exists');
+    const { transcribeNarration } = await import('./narrative-speech.ts');
+    await writeJson(output, await transcribeNarration(source, model, values.context), true);
+    return;
+  }
+
   if (command === 'voice-profiles' || command === 'audio-render') {
     const { voiceProfiles, renderProjectAudio } = await import('./media-remotion.ts');
     const result = command === 'voice-profiles' ? voiceProfiles()

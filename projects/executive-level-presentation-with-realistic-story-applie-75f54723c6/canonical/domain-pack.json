@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "domainId": "executive-level-presentation-with-realistic-story-applie-75f54723c6",
+  "kind": "topic",
+  "canonicalName": "Executive level presentation with realistic story applied for claims processing",
+  "asOf": "2026-12-08",
+  "windowStart": "2026-03-08",
+  "timezone": "UTC",
+  "state": "ready",
+  "sources": [
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "src-naic-bulletin",
+      "domainId": "executive-level-presentation-with-realistic-story-applie-75f54723c6",
+      "canonicalUrl": "https://content.naic.org/sites/default/files/inline-files/2023-12-4%20Model%20Bulletin_Adopted_0.pdf",
+      "publisher": "National Association of Insurance Commissioners (NAIC)",
+      "title": "NAIC Model Bulletin: Use of Artificial Intelligence Systems by Insurers",
+      "publicationDate": "2023-12-04",
+      "modifiedDate": null,
+      "retrievedAt": "2026-12-08T21:40:00.000Z",
+      "dateEvidence": "The document states: Adopted by Executive (EX) Committee and Plenary, December 4, 2023.",
+      "contentHash": "244356acfd99d8ad6ffda1407a0ca009eae01109d7bef4385ca86b24b9877ec3"
+    }
+  ],
+  "evidence": [
+    {
+      "evidenceId": "ev-written-program",
+      "sourceId": "src-naic-bulletin",
+      "sourceDigest": "244356acfd99d8ad6ffda1407a0ca009eae01109d7bef4385ca86b24b9877ec3",
+      "locator": "Introduction",
+      "quote": "all Insurers authorized to do business in this state are expected to develop, implement, and maintain a written program",
+      "quoteDigest": "9334a3537b0c03f4c5f45854c7ea3cfb9088582ff9a87f566d415e45dda8e953"
+    },
+    {
+      "evidenceId": "ev-claims-law",
+      "sourceId": "src-naic-bulletin",
+      "sourceDigest": "244356acfd99d8ad6ffda1407a0ca009eae01109d7bef4385ca86b24b9877ec3",
+      "locator": "Section 2, Unfair Claims Settlement Practices Model Act (#900)",
+      "quote": "Actions taken by Insurers in the state must not violate the UTPA or the UCSPA, regardless of the methods the Insurer used to determine or support its actions.",
+      "quoteDigest": "eb1628d53f73162d55253cdd0c6dd195fe631d1ebdab1a6a7dc8cb87024f791a"
+    },
+    {
+      "evidenceId": "ev-standards",
+      "sourceId": "src-naic-bulletin",
+      "sourceDigest": "244356acfd99d8ad6ffda1407a0ca009eae01109d7bef4385ca86b24b9877ec3",
+      "locator": "Section 3, Regulatory Guidance and Expectations",
+      "quote": "These standards require, at a minimum, that decisions made by Insurers are not inaccurate, arbitrary, capricious, or unfairly discriminatory.",
+      "quoteDigest": "61a241862ceb0d37513f865102cf465fbea98ebe00e7b4d3f2fa116a9bc9ce1a"
+    },
+    {
+      "evidenceId": "ev-governance",
+      "sourceId": "src-naic-bulletin",
+      "sourceDigest": "244356acfd99d8ad6ffda1407a0ca009eae01109d7bef4385ca86b24b9877ec3",
+      "locator": "Section 3, Regulatory Guidance and Expectations",
+      "quote": "robust governance, risk management controls, and internal audit functions play a core role in mitigating the risk that decisions driven by AI Systems will violate unfair trade practice laws and other applicable existing legal standards.",
+      "quoteDigest": "7a10ccd48b33352f515bbb3e0ede620b48c03237431913de756f0889933d51fa"
+    },
+    {
+      "evidenceId": "ev-third-party",
+      "sourceId": "src-naic-bulletin",
+      "sourceDigest": "244356acfd99d8ad6ffda1407a0ca009eae01109d7bef4385ca86b24b9877ec3",
+      "locator": "Section 3, 4.0 Third-Party AI Systems and Data",
+      "quote": "AI Systems developed by a third party, which may include, as appropriate, the establishment of standards, policies, procedures, and protocols",
+      "quoteDigest": "30a7b4f5705b1f3929d75d636e932d9df90faabdc3fb184a76664fa2a76e715e"
+    },
+    {
+      "evidenceId": "ev-accountability",
+      "sourceId": "src-naic-bulletin",
+      "sourceDigest": "244356acfd99d8ad6ffda1407a0ca009eae01109d7bef4385ca86b24b9877ec3",
+      "locator": "Section 3, 1.3 governance",
+      "quote": "with senior management accountable to the board or an appropriate committee of the board.",
+      "quoteDigest": "c3d78b140109237a8c27e4d840f8a3742281b2204db23d6614f1d0bec7871af1"
+    },
+    {
+      "evidenceId": "ev-proportionate",
+      "sourceId": "src-naic-bulletin",
+      "sourceDigest": "244356acfd99d8ad6ffda1407a0ca009eae01109d7bef4385ca86b24b9877ec3",
+      "locator": "Section 3, 1.4 proportionality",
+      "quote": "Controls and procedures should be focused on the mitigation of Adverse Consumer Outcomes",
+      "quoteDigest": "afc81e0b4f05d608e8f180c2c84a865d49d67d153dc5b66a3f5e83c84e76f15d"
+    }
+  ],
+  "claims": [
+    {
+      "claimId": "c1",
+      "wording": "The NAIC model bulletin expects insurers to develop, implement and maintain a written program for the responsible use of AI systems that make or support regulated insurance decisions.",
+      "evidenceIds": ["ev-written-program"],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c2",
+      "wording": "The bulletin states that claims actions must not violate unfair trade or unfair claims settlement practice law regardless of the methods the insurer used to determine or support them, and that decisions must not be inaccurate, arbitrary, capricious or unfairly discriminatory.",
+      "evidenceIds": ["ev-claims-law", "ev-standards"],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c3",
+      "wording": "The bulletin identifies governance, risk management controls and internal audit as central to mitigating the risk that AI-driven decisions breach those legal standards, and expects senior management to be accountable to the board or a board committee.",
+      "evidenceIds": ["ev-governance", "ev-accountability"],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c4",
+      "wording": "The bulletin expects the program to address AI systems and data obtained from third parties, and to be proportionate to the use of AI, with controls focused on mitigating adverse consumer outcomes.",
+      "evidenceIds": ["ev-third-party", "ev-proportionate"],
+      "disposition": "supported"
+    }
+  ],
+  "knownGaps": [
+    "The package relies on one regulatory source, the NAIC model bulletin of 2023-12-04; it is a model, and each state adopts its own version.",
+    "No cycle-time, cost, accuracy or customer outcome figures are supported; the package states none.",
+    "The claims story is a fictional illustration of the proposed workflow, not a customer case or evidence of results.",
+    "The business owner, investment amount and pilot dates are proposals for the executive to set."
+  ]
+}

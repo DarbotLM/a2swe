@@ -1,0 +1,49 @@
+{
+  "round": 3,
+  "lens": "audience-narrative",
+  "formatsReviewed": ["remotion"],
+  "findings": [
+    {
+      "id": "r3-redundant-opening-repaired",
+      "severity": "medium",
+      "status": "resolved",
+      "message": "The narration opened with a near-duplicate thesis sentence ('Microsoft is consolidating Copilot extensibility under one governed plugin registry...' stated twice back-to-back before the decision line). Repaired at the source in canonical/content-ir.json voice.narration: merged into one bottom-line statement followed directly by a 'why now' clause (registry's September 2026 rollout and Ignite November 2026 reinforcement, both already cited elsewhere in this package) leading into the decision sentence. Re-ran canonical-bind (narrationWords 308, within 300-420), revision-produce (re-rendered copilot-plugins-2026-02, 166.549s, unchanged runtime), revisions-analyze, alignment-rank, runbook-project and release-verify; all passed with the new release.",
+      "formats": ["remotion"]
+    },
+    {
+      "id": "r3-sequencing-decision-first",
+      "severity": "low",
+      "status": "resolved",
+      "message": "Scene order (bottom-line/decision -> what users gain -> what IT governs -> how builders package -> labeled hypothetical workflow -> unresolved boundaries/next actions) leads with the decision and business impact before any capability detail, consistent with the decision-first brief. The users/IT/builders sequence maps directly to the three named audience segments rather than a generic feature list, so it does not read as a feature-by-feature walkthrough.",
+      "formats": ["remotion"]
+    },
+    {
+      "id": "r3-risks-and-next-actions-present",
+      "severity": "low",
+      "status": "resolved",
+      "message": "The closing scene states concrete next actions (inventory what runs under Agents and Tools, confirm rollout coverage per surface, route new plugins through the registry) and names unresolved host-boundary risk (GitHub Copilot plugins, M365 declarative-agent actions, Dataverse plug-ins remain distinct), matching the 'risks and next actions that change the decision' requirement.",
+      "formats": ["remotion"]
+    },
+    {
+      "id": "r3-source-internal-date-nuance",
+      "severity": "low",
+      "status": "open",
+      "message": "Carried over from round 2: src-ignite's own text states the Plugin Catalog 'will launch on Nov 17th at Ignite' despite a Nov 12/Nov 16 byline/update date. Quoted verbatim and labeled 'announced, not independently observed.' No repair possible within evidence-bound rules since the nuance originates in the source; left open for visibility only.",
+      "formats": ["remotion"]
+    }
+  ],
+  "toneFit": {
+    "score": 86,
+    "rubric": "Narration uses measured, analytical phrasing throughout ('consolidating', 'governs', 'Independent reporting observes', 'This format is also not...not...not...') with no hype adjectives (no 'seamless', 'unlock', 'game-changing', 'revolutionary') and no invented superlatives or metrics. It states a clear decision up front and closes with concrete next actions, reading as confident and clear rather than salesy. Score held below 90 only because the repaired opening still carries two consecutive sentences built around the same registry-consolidation idea (bottom-line statement plus timing/decision sentence), which is accurate and non-redundant after the fix but keeps the first beat slightly denser than the rest of the explainer."
+  },
+  "noRepairNeeded": false,
+  "repairsApplied": ["canonical/content-ir.json voice.narration opening de-duplicated"],
+  "rerunVerification": {
+    "canonicalBind": {"contentDigest": "c4ef409a3dc70025fa3322cfdd233c20814f125c2ac6072fca96ec9a1ac13d02", "narrationWords": 308},
+    "revisionProduce": {"title": "copilot-plugins-2026-02", "durationSeconds": 166.549, "releaseDigest": "672997fcb0068ffee52a6729596f0b437a73a082263d48f4a559085030543dca"},
+    "revisionsAnalyze": {"analyzed": 2},
+    "alignmentRank": {"external": {"ready": true, "blockers": 0, "warnings": 1}},
+    "runbookProject": {"digest": "b959cc420e7cc1ac3d44b5849afc3be6330a3586df71db1b905569a55b982568", "verifiedArtifacts": 14, "passedGateReferences": 6},
+    "releaseVerify": {"valid": true, "outputs": 39, "mediaProbe": "verified"}
+  }
+}

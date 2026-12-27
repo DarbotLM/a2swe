@@ -1,6 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { lintNarrationOpening, narrationStyle } from '../../packages/core/src/narration-style.ts';
+import { enforceSectionWordLimits, lintNarrationOpening, narrationStyle } from '../../packages/core/src/narration-style.ts';
+import { validateGenerationDefaults } from '../../packages/core/src/generation-profile.ts';
+
+test('project roster limits reject overlong narration without truncating source content', () => {
+  const sections = [{ sectionId: 'roster', body: 'One grouped portfolio overview.' }];
+  enforceSectionWordLimits(sections, { roster: 4 });
+  assert.throws(() => enforceSectionWordLimits(sections, { roster: 3 }), /narration_section_word_limit/);
+  assert.throws(() => enforceSectionWordLimits(sections, { missing: 4 }), /narration_section_missing/);
+  assert.equal(sections[0].body, 'One grouped portfolio overview.');
+  assert.throws(() => validateGenerationDefaults({ sectionWordLimits: { roster: 0 } }), /sectionWordLimits/);
+  assert.deepEqual(validateGenerationDefaults({ sectionWordLimits: { roster: 40 } }).sectionWordLimits, { roster: 40 });
+});
 
 test('stock openers come from config; the shipped config fails them everywhere; warn-existing only warns', () => {
   assert.ok(narrationStyle.bannedOpeners.includes('bottom line'));

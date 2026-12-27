@@ -114,3 +114,25 @@ from the project index rather than having digest-bound paths broken by a move.
 The older template path still contains `tts_build.py` and its broader engine support.
 The repository's managed 1080p release path is the generated Remotion project from
 the core CLI.
+
+## VibeVoice narrative provider
+
+In the desktop project form, open Pro mode and choose the narrative speech provider.
+Character Story and Avatar jobs can also set `speech.provider` to
+`vibevoice-realtime`. Add a role-voice entry with a `vibevoiceVoiceId` for
+each character. The value is a stock preset from the local DLM Speech worker,
+such as `en-Carter_man`. Set `A2SWE_GEN_AUDIO_PYTHON` to the absolute path
+of the Python interpreter with Gen-Audio installed. In that environment,
+configure `GEN_AUDIO_DLM_SPEECH_URL` with a loopback address and set
+`GEN_AUDIO_DLM_SPEECH_TOKEN` if the worker requires authentication.
+
+The narrative renderer sends utterance text on standard input, verifies the
+WAV digest from Gen-Audio, and measures timing from the generated samples.
+The classic Remotion path continues to use the Kokoro model registry and
+phoneme timing artifacts.
+
+For a mixed cast, set `speech.provider` to `gen-audio` and supply
+`genAudioEngine` and `genAudioVoiceId` for each character. Each engine
+uses its own voice preset and emits an utterance WAV with a verified digest.
+The narrative mixer aligns the measured utterance lengths and converts the
+takes to its common sample rate before encoding.

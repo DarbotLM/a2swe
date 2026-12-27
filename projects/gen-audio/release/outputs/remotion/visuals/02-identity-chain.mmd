@@ -1,0 +1,8 @@
+graph LR
+ source["PINNED SOURCE"] --> script["SCRIPT / CAST"]
+ model["MODEL BYTES"] --> render["RENDER"]
+ script --> render
+ render --> media["AUDIO SHA256"]
+ source --> media
+ media --> package["ASSET UID"]
+ package --> reviewer["REVIEWABLE LINEAGE"]

@@ -161,6 +161,22 @@ function slug(value: string): string {
   return normalized || 'project';
 }
 
+export function inferGenerationName(brief: string): string {
+  const firstLine = brief.trim().split(/\r?\n/)[0]
+    .replace(/^(?:create|generate|make|build|produce|explain)\s+(?:an?\s+|the\s+)?/i, '').trim();
+  const sentence = [...new Intl.Segmenter('en', { granularity: 'sentence' }).segment(firstLine)][0]?.segment.trim() ?? '';
+  const title = sentence.replace(/[.!?]+$/, '');
+  if (title.length <= 120) return title || 'Project briefing';
+  const words = title.split(/\s+/);
+  let name = '';
+  for (const word of words) {
+    const next = name ? `${name} ${word}` : word;
+    if (next.length > 120) break;
+    name = next;
+  }
+  return name.replace(/[,;:]$/, '') || 'Project briefing';
+}
+
 export class DesktopBridge {
   private readonly workspace: string;
   private readonly runtime: ReturnType<typeof resolveRuntime>;
@@ -1002,14 +1018,14 @@ export class DesktopBridge {
     const voice = resolveAgentVoice({ agentName: params.agentName === undefined ? undefined : stringParam(params, 'agentName')!.trim(),
       profileId: params.voiceProfile === undefined ? undefined : stringParam(params, 'voiceProfile')!, agentCard }, registry);
     const namedAgent = params.agentName !== undefined || agentCard !== undefined;
-    const inferredName = brief.split(/\r?\n/)[0].replace(/^(?:create|generate|make|build|produce|explain)\s+(?:an?\s+|the\s+)?/i, '').trim().slice(0, 120);
+    const inferredName = inferGenerationName(brief);
     const inferredAudience = resolveAudienceSettings({ brief });
     // Keep the historical default spelling in GenerationRequest identities; the overlay carries the richer label.
     const defaultAudience = inferredAudience.profile === 'executive' && inferredAudience.label === 'C-suite and executive decision-makers'
       ? 'Executive decision-makers' : inferredAudience.label;
     const options = {
       schemaVersion: '1.0.0',
-      name: params.name === undefined ? inferredName || brief.slice(0, 120) : stringParam(params, 'name')!.trim(),
+      name: params.name === undefined ? inferredName : stringParam(params, 'name')!.trim(),
       kind: params.kind === undefined ? 'topic' : params.kind,
       brief,
       audience: params.audience === undefined ? defaultAudience : stringParam(params, 'audience')!.trim(),
@@ -1332,6 +1348,9 @@ export class DesktopBridge {
       'Run autonomous a2swe project generation for the selected project.',
       'The coordinator has already created this project and session. Do not call project.generate or start a nested generation; execute the existing core authoring, production and verification operations for this request.',
       'Use only source-backed contracts and repository tools; do not invent facts or brand knowledge.',
+      'GitHub provenance: read repositoryProvenance in URL intake receipts. Persist its API snapshot digest, retrieval date, fork flag, parent repository and license as DomainPack sources/evidence. For every featured fork, disclose its upstream and license in the section body and narration; do not imply original authorship. An unavailable receipt is unknown provenance, not proof of an original repository. Inventory counts need a complete paginated public snapshot and explicit filters; persist the rows and evidence spans used to derive each count.',
+      'Roster pacing: summarize inventories in one grouped visual and about 35 spoken words; do not read repository lists aloud. Preserve the complete roster in source evidence or speaker notes. Use canonical/generation-defaults.json sectionWordLimits keyed by sectionId to enforce the agreed spoken word budget at canonical-bind; never silently truncate narration or drop evidence.',
+      'Production planning: module allocations are workload estimates, not guaranteed completion times. canonical/generation-defaults.json productionBudget.durationSeconds sets expected video length; optional productionBudget.seconds overrides production wall-time allocation for the next run. Variant count and quick/full FPS scale the estimate. Keep QC/review reserves, record actual times, reuse verified caches, and report an infeasible deadline rather than silently reducing quality.',
       'Video research: source intake may include contextManifestPath/contextCardPath under intake/video-context/<contextId>/. Read those project-relative manifests and any evidence-bound human observations under agent/research/video-context-notes/ before authoring brand/tone/role references. Metadata/thumbnail-only YouTube cards do not prove that the film was watched. Yumlog frame receipts, classic OS OCR, supplied captions and measured pixels have separate provenance. Tone/actors require cited review; never identify or clone a performer/voice from a reference. Analysis-only footage is research evidence, not licensed production footage. Keep canonical factual claims separately source-grounded.',
       'Brand: canonical/render-theme.json is the project brand theme (colors, header band, highlight, fonts) that every output format and the video render from. Never hand-pick colors or fonts. If brandReceipt shows no installed brand and the subject has an owning organization or product with an official site, run core.command brand-theme with --url set to that official site; if it reports brand_site_insufficient_evidence, keep the installed default theme.',
       `Audience alignment: ${request.distribution === 'external' ? 'align for EXTERNAL readers. Cite only public or customer-shared sources, never restate or name internal-only material, and set ContentIR.distribution to external.' : request.distribution === 'internal' ? 'align for INTERNAL readers. Internal-only sources may be used, ContentIR.distribution is internal and every output is marked Internal.' : 'canonical-bind derives the audience from the cited sources (internal when any internal-only evidence is cited).'} After rendering, run core.command alignment-rank for the project, read qc/alignment/report.md, and resolve every blocker for the effective audience; review weakly grounded sentences and scenes where what is shown does not match what is said.`,

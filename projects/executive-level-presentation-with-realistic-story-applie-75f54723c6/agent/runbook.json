@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0.0",
+  "runbookId": "executive-level-presentation-with-realistic-story-applie-75f54723c6",
+  "projectId": "executive-level-presentation-with-realistic-story-applie-75f54723c6",
+  "updatedAt": "2026-12-16T03:13:16.524Z",
+  "domainDigest": "f0746a43a1bba369dc245912eeb5e07c851e3e09d84905b7391286186da729c3",
+  "contentDigest": "40fa080bf7b11882d5fc52df296c5f135d7940eb0703aae32e43d1235a0295bc",
+  "stage": "content",
+  "gates": [
+    {
+      "name": "domain",
+      "status": "passed",
+      "evidencePath": "canonical/domain-pack.json",
+      "evidenceDigest": "9d6a383d614671493051f457b48bf2030d8b89b5fe8c399e73c20f5c2bb4b346"
+    },
+    {
+      "name": "content",
+      "status": "passed",
+      "evidencePath": "canonical/content-ir.json",
+      "evidenceDigest": "9801ec47ff35e45291e2e9400d6b946bbe2a3bd06ae4d998cc554ec70ba8395c"
+    },
+    {
+      "name": "audio",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    },
+    {
+      "name": "native-office",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    },
+    {
+      "name": "media-analysis",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    },
+    {
+      "name": "audience-alignment",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    },
+    {
+      "name": "release",
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
+    }
+  ],
+  "stages": [
+    {
+      "name": "scaffold",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [],
+      "evidencePaths": [
+        "agent/SWE_AGENT.md"
+      ]
+    },
+    {
+      "name": "research",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "scaffold"
+      ],
+      "evidencePaths": [
+        "canonical/domain-pack.json"
+      ]
+    },
+    {
+      "name": "content",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "research"
+      ],
+      "evidencePaths": [
+        "canonical/content-ir.json"
+      ]
+    },
+    {
+      "name": "render",
+      "status": "not_started",
+      "owner": "a2swe",
+      "dependencies": [
+        "content"
+      ],
+      "evidencePaths": []
+    },
+    {
+      "name": "qc",
+      "status": "not_started",
+      "owner": "a2swe",
+      "dependencies": [
+        "render"
+      ],
+      "evidencePaths": []
+    },
+    {
+      "name": "delivery",
+      "status": "not_started",
+      "owner": "a2swe",
+      "dependencies": [
+        "qc"
+      ],
+      "evidencePaths": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "agent/SWE_AGENT.md",
+      "digest": "d91d599e5e335f8513930c84fbdaf9e156e336bbcd7f4da1b1fbbd0cb933738e",
+      "mediaType": "text/markdown",
+      "stage": "scaffold"
+    },
+    {
+      "path": "canonical/domain-pack.json",
+      "digest": "9d6a383d614671493051f457b48bf2030d8b89b5fe8c399e73c20f5c2bb4b346",
+      "mediaType": "application/json",
+      "stage": "research"
+    },
+    {
+      "path": "canonical/content-ir.json",
+      "digest": "9801ec47ff35e45291e2e9400d6b946bbe2a3bd06ae4d998cc554ec70ba8395c",
+      "mediaType": "application/json",
+      "stage": "content"
+    }
+  ],
+  "blockers": [],
+  "nextAction": "Produce a fresh release from the canonical inputs, then regenerate and verify the delivery runbook. Historical review records are not current gate evidence."
+}

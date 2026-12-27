@@ -1,0 +1,75 @@
+{
+  "font": {
+    "family": "A2SWE Caption Noto Sans SC",
+    "path": "template/public/fonts/NotoSansSC.ttf",
+    "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+    "license": "SIL Open Font License 1.1",
+    "licensePath": "template/public/fonts/LICENSE.md"
+  },
+  "caption": {
+    "size": 32,
+    "weight": 600,
+    "safeWidth": 1690,
+    "maximumLines": 2
+  },
+  "label": {
+    "text": "The pattern, built",
+    "pages": [
+      [
+        "The pattern, built"
+      ]
+    ]
+  },
+  "disclosure": {
+    "text": "Fictional workplace scene; build details come from the DarbotLM raybot README and runbook.",
+    "pages": [
+      [
+        "Fictional workplace scene; build details come from the DarbotLM raybot README and runbook."
+      ]
+    ]
+  },
+  "evidence": {
+    "kind": "exact-claim-pages",
+    "width": 1030,
+    "fullWidth": false,
+    "cards": [
+      {
+        "claimId": "c5",
+        "text": "The Raybot build shows the pattern end to end: a Coral-runtime agent on Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in its tools and an audit of the new Workflows designer.",
+        "evidenceIds": [
+          "ev-13",
+          "ev-14",
+          "ev-15",
+          "ev-16"
+        ],
+        "sourceTitle": "Raybot README.md (Copilot Studio Coral build runbook)"
+      }
+    ],
+    "pages": [
+      {
+        "claimId": "c5",
+        "claimLines": [
+          "The Raybot build shows the pattern end to end: a Coral-runtime",
+          "agent on Claude Sonnet 4.6, built through Playwright MCP, with",
+          "agent workflows in its tools and an audit of the new Workflows",
+          "designer."
+        ],
+        "sourceLines": [
+          "c5 · Raybot README.md (Copilot Studio Coral build runbook)"
+        ],
+        "text": "The Raybot build shows the pattern end to end: a Coral-runtime agent on Claude Sonnet 4.6, built through Playwright MCP, with agent workflows in its tools and an audit of the new Workflows designer.",
+        "sourceTitle": "Raybot README.md (Copilot Studio Coral build runbook)",
+        "evidenceIds": [
+          "ev-13",
+          "ev-14",
+          "ev-15",
+          "ev-16"
+        ],
+        "startFrame": 0,
+        "endFrame": 510
+      }
+    ],
+    "readingRateLimitWordsPerMinute": 300,
+    "minimumReadingSeconds": 6.8
+  }
+}

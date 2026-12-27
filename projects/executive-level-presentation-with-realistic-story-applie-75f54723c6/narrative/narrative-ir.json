@@ -1,0 +1,377 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentDigest": "40fa080bf7b11882d5fc52df296c5f135d7940eb0703aae32e43d1235a0295bc",
+  "evidenceSnapshotDigest": "1ce7edf56c3bbaddf0aa74abcf8672f8beb0c77b9266f7def2412d328944710c",
+  "audience": "Executive decision-makers",
+  "storyArc": {
+    "setup": "Rae, before the AI drafts anything on a claim, the regulator expects a written program for responsible AI use. The NAIC model bulletin says so.",
+    "friction": "So if software drafts the settlement and it is wrong, that is still our decision?",
+    "intervention": "Governance, risk controls and internal audit are central, and senior management answers to the board. So I want the reasoning trail before you sign.",
+    "outcome": "The proposal: one claims line, one named owner, third-party checks, controls proportionate to consumer harm, and a stop-or-expand review. Cycle-time gains are not evidenced here, so the pilot must measure them."
+  },
+  "claimRefs": [
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+  ],
+  "characters": [
+    {
+      "characterId": "narrator",
+      "designAssetId": null,
+      "designOrigin": "original",
+      "name": "Narrator",
+      "role": "narrator",
+      "voiceProfileId": "af_heart",
+      "wardrobeLabel": "Narrator"
+    },
+    {
+      "characterId": "rae",
+      "designAssetId": null,
+      "designOrigin": "original",
+      "name": "Rae",
+      "role": "lead",
+      "voiceProfileId": "af_sarah",
+      "wardrobeLabel": "Team"
+    },
+    {
+      "characterId": "quinn",
+      "designAssetId": null,
+      "designOrigin": "original",
+      "name": "Quinn",
+      "role": "guide",
+      "voiceProfileId": "am_eric",
+      "wardrobeLabel": "Guide"
+    }
+  ],
+  "beats": [
+    {
+      "beatId": "turn-c-program",
+      "kind": "setup",
+      "text": "Rae, before the AI drafts anything on a claim, the regulator expects a written program for responsible AI use. The NAIC model bulletin says so.",
+      "speakerId": "quinn",
+      "claimRefs": [
+        "c1"
+      ],
+      "evidenceRefs": [
+        "ev-written-program"
+      ],
+      "characterIds": [
+        "rae",
+        "quinn"
+      ],
+      "sourceSectionId": "regulator-expects-program",
+      "disclosure": "Fictional characters Rae and Quinn illustrate a proposed workflow; the NAIC statement is sourced."
+    },
+    {
+      "beatId": "turn-c-law",
+      "kind": "friction",
+      "text": "So if software drafts the settlement and it is wrong, that is still our decision?",
+      "speakerId": "rae",
+      "claimRefs": [
+        "c2"
+      ],
+      "evidenceRefs": [
+        "ev-claims-law",
+        "ev-standards"
+      ],
+      "characterIds": [
+        "rae",
+        "quinn"
+      ],
+      "sourceSectionId": "claims-law-applies",
+      "disclosure": "Fictional dialogue; the legal point comes from the NAIC bulletin."
+    },
+    {
+      "beatId": "turn-c-law-answer",
+      "kind": "evidence",
+      "text": "Yes. Claims actions must not breach unfair claims practice law whatever the method, and decisions must not be inaccurate, arbitrary, capricious or unfairly discriminatory.",
+      "speakerId": "quinn",
+      "claimRefs": [
+        "c2"
+      ],
+      "evidenceRefs": [
+        "ev-claims-law",
+        "ev-standards"
+      ],
+      "characterIds": [
+        "rae",
+        "quinn"
+      ],
+      "sourceSectionId": "claims-law-applies",
+      "disclosure": "Fictional character voicing the sourced NAIC statement."
+    },
+    {
+      "beatId": "turn-c-owner",
+      "kind": "intervention",
+      "text": "Governance, risk controls and internal audit are central, and senior management answers to the board. So I want the reasoning trail before you sign.",
+      "speakerId": "quinn",
+      "claimRefs": [
+        "c3"
+      ],
+      "evidenceRefs": [
+        "ev-accountability",
+        "ev-governance"
+      ],
+      "characterIds": [
+        "rae",
+        "quinn"
+      ],
+      "sourceSectionId": "accountable-executive",
+      "disclosure": "Illustrative scenario, not a customer result; the governance expectation is from the NAIC bulletin."
+    },
+    {
+      "beatId": "turn-c-pilot",
+      "kind": "outcome",
+      "text": "The proposal: one claims line, one named owner, third-party checks, controls proportionate to consumer harm, and a stop-or-expand review. Cycle-time gains are not evidenced here, so the pilot must measure them.",
+      "speakerId": "narrator",
+      "claimRefs": [
+        "c4"
+      ],
+      "evidenceRefs": [
+        "ev-proportionate",
+        "ev-third-party"
+      ],
+      "characterIds": [
+        "rae",
+        "quinn"
+      ],
+      "sourceSectionId": "bounded-pilot",
+      "disclosure": "The pilot design is a proposal; the third-party and proportionality expectations are sourced from the NAIC bulletin."
+    }
+  ],
+  "variantBeats": {
+    "character": [
+      {
+        "beatId": "turn-c-program",
+        "kind": "setup",
+        "text": "Rae, before the AI drafts anything on a claim, the regulator expects a written program for responsible AI use. The NAIC model bulletin says so.",
+        "speakerId": "quinn",
+        "claimRefs": [
+          "c1"
+        ],
+        "evidenceRefs": [
+          "ev-written-program"
+        ],
+        "characterIds": [
+          "rae",
+          "quinn"
+        ],
+        "sourceSectionId": "regulator-expects-program",
+        "disclosure": "Fictional characters Rae and Quinn illustrate a proposed workflow; the NAIC statement is sourced."
+      },
+      {
+        "beatId": "turn-c-law",
+        "kind": "friction",
+        "text": "So if software drafts the settlement and it is wrong, that is still our decision?",
+        "speakerId": "rae",
+        "claimRefs": [
+          "c2"
+        ],
+        "evidenceRefs": [
+          "ev-claims-law",
+          "ev-standards"
+        ],
+        "characterIds": [
+          "rae",
+          "quinn"
+        ],
+        "sourceSectionId": "claims-law-applies",
+        "disclosure": "Fictional dialogue; the legal point comes from the NAIC bulletin."
+      },
+      {
+        "beatId": "turn-c-law-answer",
+        "kind": "evidence",
+        "text": "Yes. Claims actions must not breach unfair claims practice law whatever the method, and decisions must not be inaccurate, arbitrary, capricious or unfairly discriminatory.",
+        "speakerId": "quinn",
+        "claimRefs": [
+          "c2"
+        ],
+        "evidenceRefs": [
+          "ev-claims-law",
+          "ev-standards"
+        ],
+        "characterIds": [
+          "rae",
+          "quinn"
+        ],
+        "sourceSectionId": "claims-law-applies",
+        "disclosure": "Fictional character voicing the sourced NAIC statement."
+      },
+      {
+        "beatId": "turn-c-owner",
+        "kind": "intervention",
+        "text": "Governance, risk controls and internal audit are central, and senior management answers to the board. So I want the reasoning trail before you sign.",
+        "speakerId": "quinn",
+        "claimRefs": [
+          "c3"
+        ],
+        "evidenceRefs": [
+          "ev-accountability",
+          "ev-governance"
+        ],
+        "characterIds": [
+          "rae",
+          "quinn"
+        ],
+        "sourceSectionId": "accountable-executive",
+        "disclosure": "Illustrative scenario, not a customer result; the governance expectation is from the NAIC bulletin."
+      },
+      {
+        "beatId": "turn-c-pilot",
+        "kind": "outcome",
+        "text": "The proposal: one claims line, one named owner, third-party checks, controls proportionate to consumer harm, and a stop-or-expand review. Cycle-time gains are not evidenced here, so the pilot must measure them.",
+        "speakerId": "narrator",
+        "claimRefs": [
+          "c4"
+        ],
+        "evidenceRefs": [
+          "ev-proportionate",
+          "ev-third-party"
+        ],
+        "characterIds": [
+          "rae",
+          "quinn"
+        ],
+        "sourceSectionId": "bounded-pilot",
+        "disclosure": "The pilot design is a proposal; the third-party and proportionality expectations are sourced from the NAIC bulletin."
+      }
+    ],
+    "hybrid": [
+      {
+        "beatId": "turn-h-sponsor",
+        "kind": "setup",
+        "text": "Executive view: the NAIC model bulletin expects a written program for AI systems that make or support regulated insurance decisions. That is the first thing a sponsor should ask to see.",
+        "speakerId": "narrator",
+        "claimRefs": [
+          "c1"
+        ],
+        "evidenceRefs": [
+          "ev-written-program"
+        ],
+        "characterIds": [
+          "rae",
+          "quinn"
+        ],
+        "sourceSectionId": "regulator-expects-program",
+        "disclosure": "Narration of a sourced claim; no fictional claim is made."
+      },
+      {
+        "beatId": "turn-h-law",
+        "kind": "evidence",
+        "text": "From the claims desk: the test is the same however the decision is reached. Not inaccurate, arbitrary, capricious or unfairly discriminatory.",
+        "speakerId": "rae",
+        "claimRefs": [
+          "c2"
+        ],
+        "evidenceRefs": [
+          "ev-claims-law",
+          "ev-standards"
+        ],
+        "characterIds": [
+          "rae",
+          "quinn"
+        ],
+        "sourceSectionId": "claims-law-applies",
+        "disclosure": "Fictional claims director Rae restates a sourced NAIC standard."
+      },
+      {
+        "beatId": "turn-h-audit",
+        "kind": "friction",
+        "text": "From compliance: governance and internal audit are central, and senior management answers to the board. No reasoning trail, no sign-off.",
+        "speakerId": "quinn",
+        "claimRefs": [
+          "c3"
+        ],
+        "evidenceRefs": [
+          "ev-accountability",
+          "ev-governance"
+        ],
+        "characterIds": [
+          "rae",
+          "quinn"
+        ],
+        "sourceSectionId": "accountable-executive",
+        "disclosure": "Illustrative scenario, not a customer result; governance expectation is sourced."
+      },
+      {
+        "beatId": "turn-h-decision",
+        "kind": "outcome",
+        "text": "Decide one owner, one claims line and a budget you set, with third-party checks and a stop-or-expand review. Performance gains are not evidenced here, so the pilot must measure them.",
+        "speakerId": "narrator",
+        "claimRefs": [
+          "c4"
+        ],
+        "evidenceRefs": [
+          "ev-proportionate",
+          "ev-third-party"
+        ],
+        "characterIds": [
+          "rae",
+          "quinn"
+        ],
+        "sourceSectionId": "bounded-pilot",
+        "disclosure": "Proposal; owner, budget and dates are not sourced. Third-party and proportionality expectations come from the NAIC bulletin."
+      }
+    ]
+  },
+  "tone": "deadpan-corporate",
+  "sourceRefs": [
+    {
+      "evidenceId": "ev-written-program",
+      "sourceTitle": "NAIC Model Bulletin: Use of Artificial Intelligence Systems by Insurers",
+      "url": "https://content.naic.org/sites/default/files/inline-files/2023-12-4%20Model%20Bulletin_Adopted_0.pdf",
+      "retrievedAt": "2026-12-08T21:40:00.000Z"
+    },
+    {
+      "evidenceId": "ev-claims-law",
+      "sourceTitle": "NAIC Model Bulletin: Use of Artificial Intelligence Systems by Insurers",
+      "url": "https://content.naic.org/sites/default/files/inline-files/2023-12-4%20Model%20Bulletin_Adopted_0.pdf",
+      "retrievedAt": "2026-12-08T21:40:00.000Z"
+    },
+    {
+      "evidenceId": "ev-standards",
+      "sourceTitle": "NAIC Model Bulletin: Use of Artificial Intelligence Systems by Insurers",
+      "url": "https://content.naic.org/sites/default/files/inline-files/2023-12-4%20Model%20Bulletin_Adopted_0.pdf",
+      "retrievedAt": "2026-12-08T21:40:00.000Z"
+    },
+    {
+      "evidenceId": "ev-governance",
+      "sourceTitle": "NAIC Model Bulletin: Use of Artificial Intelligence Systems by Insurers",
+      "url": "https://content.naic.org/sites/default/files/inline-files/2023-12-4%20Model%20Bulletin_Adopted_0.pdf",
+      "retrievedAt": "2026-12-08T21:40:00.000Z"
+    },
+    {
+      "evidenceId": "ev-accountability",
+      "sourceTitle": "NAIC Model Bulletin: Use of Artificial Intelligence Systems by Insurers",
+      "url": "https://content.naic.org/sites/default/files/inline-files/2023-12-4%20Model%20Bulletin_Adopted_0.pdf",
+      "retrievedAt": "2026-12-08T21:40:00.000Z"
+    },
+    {
+      "evidenceId": "ev-third-party",
+      "sourceTitle": "NAIC Model Bulletin: Use of Artificial Intelligence Systems by Insurers",
+      "url": "https://content.naic.org/sites/default/files/inline-files/2023-12-4%20Model%20Bulletin_Adopted_0.pdf",
+      "retrievedAt": "2026-12-08T21:40:00.000Z"
+    },
+    {
+      "evidenceId": "ev-proportionate",
+      "sourceTitle": "NAIC Model Bulletin: Use of Artificial Intelligence Systems by Insurers",
+      "url": "https://content.naic.org/sites/default/files/inline-files/2023-12-4%20Model%20Bulletin_Adopted_0.pdf",
+      "retrievedAt": "2026-12-08T21:40:00.000Z"
+    }
+  ],
+  "demoTrack": [],
+  "disclosures": [
+    "Fictional character voicing the sourced NAIC statement.",
+    "Fictional characters Rae and Quinn illustrate a proposed workflow; the NAIC statement is sourced.",
+    "Fictional claims director Rae restates a sourced NAIC standard.",
+    "Fictional dialogue; the legal point comes from the NAIC bulletin.",
+    "Illustrative scenario, not a customer result; governance expectation is sourced.",
+    "Illustrative scenario, not a customer result; the governance expectation is from the NAIC bulletin.",
+    "Narration of a sourced claim; no fictional claim is made.",
+    "No authentic demo supplied. Illustrated scenario — not product UI.",
+    "Proposal; owner, budget and dates are not sourced. Third-party and proportionality expectations come from the NAIC bulletin.",
+    "The pilot design is a proposal; the third-party and proportionality expectations are sourced from the NAIC bulletin."
+  ],
+  "assetRefs": []
+}

@@ -33,7 +33,13 @@ export default function Mermaid({value}: {value: string}) {
     void loadEngine().then(async (mermaid) => {
       if (cancelled) return;
       mermaid.initialize({startOnLoad: false, securityLevel: 'strict',
-        theme: colorMode === 'dark' ? 'dark' : 'default', suppressErrorRendering: true});
+        theme: 'base',
+        themeVariables: colorMode === 'dark'
+          ? {darkMode: true, primaryColor: '#101923', primaryTextColor: '#e9eef9', primaryBorderColor: '#54acff',
+              lineColor: '#a9b8ca', secondaryColor: '#14291d', tertiaryColor: '#191e23', clusterBkg: '#15191d', clusterBorder: '#647184'}
+          : {primaryColor: '#e5f1fc', primaryTextColor: '#16212e', primaryBorderColor: '#0065c0',
+              lineColor: '#415166', secondaryColor: '#e9f7ec', tertiaryColor: '#eef2f5', clusterBkg: '#f5f7fa', clusterBorder: '#748396'},
+        suppressErrorRendering: true});
       const result = await mermaid.render(id, value);
       if (!cancelled && container) {
         container.innerHTML = result.svg;

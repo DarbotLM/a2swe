@@ -1,0 +1,55 @@
+{
+  "id": "a2swe",
+  "repository": "a2swe",
+  "name": "A2SWE Release Flow",
+  "summary": "Create an evidence-bound project, validate canonical inputs, produce the managed release, and verify every registered output and media receipt.",
+  "useWhen": "Use when the user asks to initialize, produce, review, repair, or release an a2swe project.",
+  "repositoryUrl": "https://github.com/DarbotLM/a2swe",
+  "skillName": "a2swe-workflow",
+  "skillPath": "appPackage/skills/a2swe-workflow/SKILL.md",
+  "workflowPath": "appPackage/skills/a2swe-workflow/references/workflow.json",
+  "agentCardPath": "appPackage/skills/a2swe-workflow/references/agent-card.json",
+  "adaptiveCardPath": "appPackage/skills/a2swe-workflow/references/step-card.json",
+  "steps": [
+    {
+      "id": "initialize-project",
+      "title": "Initialize and scope project",
+      "instruction": "Create or identify the project, persist the generation request, and review the project Runbook and domain state without inventing unsupported entity matches.",
+      "command": "node packages/core/src/cli.ts project-init --id <project-id> --name <name> --kind <kind> --as-of <date> --out projects/<project-id>",
+      "evidence": "Project path, generation request, domain pack state, Runbook, and evidence source inventory.",
+      "blockedWhen": "The project ID collides, domain state is unavailable, or an entity identity remains ambiguous without a decision."
+    },
+    {
+      "id": "validate-inputs",
+      "title": "Validate canonical inputs",
+      "instruction": "Validate DomainPack, ContentIR, RenderSpec, ApprovalManifest, and Runbook; require exact domain/content/approval digest relationships.",
+      "command": "npm run contracts:check; node packages/core/src/cli.ts runbook-verify --root projects/<project-id>",
+      "evidence": "Passing contract and Runbook verification with digests and file paths.",
+      "blockedWhen": "Any schema, digest, claim/evidence, state, approval, or runbook mismatch exists."
+    },
+    {
+      "id": "plan-release",
+      "title": "Plan release outputs",
+      "instruction": "Build the release plan from matched content, render, and approval inputs. Keep human review gates visible and do not treat planning as production.",
+      "command": "node packages/core/src/cli.ts release-plan --content <content-ir.json> --render <render-spec.json> --approval <approval-manifest.json> --out <release-plan.json>",
+      "evidence": "Release plan, selected formats, dependency plan, and any explicit human checkpoint.",
+      "blockedWhen": "The plan requires an unavailable runtime, unapproved asset, or unresolved rights/review decision."
+    },
+    {
+      "id": "produce-release",
+      "title": "Produce managed release",
+      "instruction": "Generate the selected package through the core release path; do not add a parallel renderer or downgrade quality thresholds.",
+      "command": "node packages/core/src/cli.ts release-produce --domain <domain-pack.json> --content <content-ir.json> --render <render-spec.json> --approval <approval-manifest.json> --assets <asset-bundles> --out <release>",
+      "evidence": "Release directory, output digests, parity manifest, asset inventory, and production receipts.",
+      "blockedWhen": "A renderer, asset, speech model, approval, or evidence prerequisite fails."
+    },
+    {
+      "id": "verify-release",
+      "title": "Verify complete release",
+      "instruction": "Rehash all outputs, rerun media QC, inspect real video/subtitles/audio, and report any concrete repair before rerunning the same release path.",
+      "command": "node packages/core/src/cli.ts release-verify --root <release>; npm run validate:all",
+      "evidence": "Release verification receipt, QC index, tests, build output, and all output paths with digests.",
+      "blockedWhen": "A digest, format parity, media QC, contract, build, or test check fails."
+    }
+  ]
+}

@@ -919,6 +919,7 @@ fn read_image(manager: State<'_, BridgeManager>, path: String) -> Result<String,
 
 pub fn run() {
     tauri::Builder::default()
+        .runtime(tauri_runtime_cef::Cef::default())
         .setup(|app| {
             let settings = load_settings(app.handle())?;
             let manager = BridgeManager::new(Some(app.handle().clone()), &settings);
@@ -937,7 +938,24 @@ pub fn run() {
             }
             app.manage(manager);
             for config in &app.config().app.windows {
-                tauri::WebviewWindowBuilder::from_config(app, config)?.build()?;
+                let _window = tauri::WebviewWindowBuilder::from_config(app, config)?.build()?;
+                #[cfg(windows)]
+                if config.label == "main" {
+                    use windows::Win32::Graphics::Dwm::{
+                        DwmSetWindowAttribute, DWMWA_BORDER_COLOR, DWMWA_CAPTION_COLOR, DWMWA_TEXT_COLOR,
+                    };
+                    let hwnd = windows::Win32::Foundation::HWND(_window.hwnd()?.0);
+                    for (attribute, color) in [
+                        (DWMWA_CAPTION_COLOR, 0u32),
+                        (DWMWA_BORDER_COLOR, 0u32),
+                        (DWMWA_TEXT_COLOR, 0xffffffu32),
+                    ] {
+                        // The attribute takes a COLORREF. Older Windows versions keep their system colors.
+                        unsafe {
+                            let _ = DwmSetWindowAttribute(hwnd, attribute, (&raw const color).cast(), size_of::<u32>() as u32);
+                        }
+                    }
+                }
             }
             let position_path = app.path().app_config_dir()?.join("widget-position.json");
             if position_path.is_file() {
@@ -1055,6 +1073,7 @@ fn run_protocol(args: &[String]) -> Result<(), String> {
     manager.shutdown();
     result
 }
+#[tauri_runtime_cef::cef_entry_point]
 fn main() {
     remove_legacy_plugin_worker();
     let args = std::env::args().skip(1).collect::<Vec<_>>();

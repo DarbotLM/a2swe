@@ -42,7 +42,7 @@
 .library-play-icon { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); border: 1px solid var(--cp-accent); background: var(--cp-bg); color: var(--cp-text); width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; }
 .library-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--cp-text-muted); font-size: .8rem; align-items: center; }
 .library-badge { padding: 4px 8px; border-radius: 4px; background: var(--cp-accent-soft); color: var(--cp-text); font-size: .75rem; font-weight: 700; }
-.library-badge--warning { background: var(--cp-warning); color: var(--cf-deep-navy); }
+.library-badge--warning { background: var(--cp-warning); color: #08090a; }
 .library-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; font-size: .9rem; }
 .library-card-footer { border-top: 1px solid var(--cp-border); padding-top: 16px; }
 .library-unrendered { aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--cp-surface-soft); padding: 20px; text-align: center; border-bottom: 1px dashed var(--cp-border); }
@@ -52,13 +52,13 @@
 .library-blockers li { margin-bottom: 8px; }
 .library-empty { padding: 32px; border: 1px dashed var(--cp-border); background: var(--cp-surface-soft); text-align: center; }
 .library-dialog { width: min(1150px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); border: 1px solid var(--cp-border-strong); border-radius: 8px; padding: 24px; background: var(--cp-bg); color: var(--cp-text); }
-.library-dialog::backdrop { background: var(--cf-deep-navy); opacity: .85; }
+.library-dialog::backdrop { background: #08090a; opacity: .85; }
 .library-dialog > header { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
 .library-dialog h2 { font-size: 1.6rem; }
 .library-dialog h3 { font-size: 1.15rem; }
 .library-dialog details { margin: 20px 0; }
 .library-dialog .library-field { margin-top: 20px; }
-.library-player video { width: 100%; aspect-ratio: 16 / 9; display: block; background: var(--cf-deep-navy); border-radius: 6px; margin-bottom: 12px; }
+.library-player video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #08090a; border-radius: 6px; margin-bottom: 12px; }
 .library-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .library-comparison > *, .library-review > * { min-width: 0; }
 .library-digest { overflow-wrap: anywhere; word-break: break-all; }

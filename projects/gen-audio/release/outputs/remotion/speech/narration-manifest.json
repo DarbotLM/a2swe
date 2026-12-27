@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentId": "gen-audio",
+  "contentDigest": "c63dd94d1e4194c76b1744edcf08c000c2700a9e3494db83fd07caf780bd9348",
+  "text": "Governance view: every apparent capability should answer three questions. What code implements it, what external dependency can execute it, and what immutable evidence proves the result? A fixture, mock response or configured adapter does not answer those questions by itself.\n\nAt the pinned commit, the Python package and its Tauri shell define contracts and orchestration. They do not bundle model weights, vendor secrets or a private production node. The engineering reviewer must therefore pair each code claim with the external artifact that makes that path executable.\n\nThe asset envelope turns canonical fields, media checksums and parent identifiers into a stable unit of identity. Relations remain available for inspection, but they do not silently rewrite that identity. A reviewer can follow which script, source, model record and generated media contributed to a published WAV without trusting a display title.\n\nConnector credentials do not authorize a call unless the explicit live switch is also set. Missing consent blocks Agent Yankers before transport probing, and the default transport refuses to open a real call. These are meaningful negative receipts: the platform remains safe precisely because unavailable, mock and refused states stay visible.\n\nThe platform owner records the Windows NSIS and MSI outputs, sidecar protocol handshake, per-node health and readiness, APIM backend policy, model hashes, connector probes and refusal tests. Open controls remain open. The pilot advances only when each row has a digest, a result and an accountable verifier; otherwise the board blocks.",
+  "segments": [
+    {
+      "text": "Governance view: every apparent capability should answer three questions. What code implements it, what external dependency can execute it, and what immutable evidence proves the result? A fixture, mock response or configured adapter does not answer those questions by itself.",
+      "sceneId": "title"
+    },
+    {
+      "text": "At the pinned commit, the Python package and its Tauri shell define contracts and orchestration. They do not bundle model weights, vendor secrets or a private production node. The engineering reviewer must therefore pair each code claim with the external artifact that makes that path executable.",
+      "sceneId": "source-contract"
+    },
+    {
+      "text": "The asset envelope turns canonical fields, media checksums and parent identifiers into a stable unit of identity. Relations remain available for inspection, but they do not silently rewrite that identity. A reviewer can follow which script, source, model record and generated media contributed to a published WAV without trusting a display title.",
+      "sceneId": "identity-chain"
+    },
+    {
+      "text": "Connector credentials do not authorize a call unless the explicit live switch is also set. Missing consent blocks Agent Yankers before transport probing, and the default transport refuses to open a real call. These are meaningful negative receipts: the platform remains safe precisely because unavailable, mock and refused states stay visible.",
+      "sceneId": "permission-chain"
+    },
+    {
+      "text": "The platform owner records the Windows NSIS and MSI outputs, sidecar protocol handshake, per-node health and readiness, APIM backend policy, model hashes, connector probes and refusal tests. Open controls remain open. The pilot advances only when each row has a digest, a result and an accountable verifier; otherwise the board blocks.",
+      "sceneId": "release-board"
+    }
+  ],
+  "narrationSha256": "c9eca03096fb325d0c2fe12d1a3eabeef4dc8ec9a7e53368ed382a7ef5aed71b",
+  "language": "en",
+  "externalTransfer": false,
+  "voiceProfile": {
+    "id": "ivo",
+    "name": "Ivo (Gen-Audio persona)",
+    "language": "a",
+    "speed": 0.72,
+    "kind": "persona",
+    "voiceId": "am_echo",
+    "description": "Dry engine-readiness narration.",
+    "source": "Gen-Audio persona; a2swe stock-pack interpretation",
+    "pronunciations": {
+      "Cowork": "co-work",
+      "APIM": "A P I M",
+      "MCP": "M C P",
+      "ACP": "A C P",
+      "24 kHz": "24 kilohertz"
+    }
+  },
+  "outputWav": "public/assets/gen-audio/audio.wav",
+  "metadataPath": "audio/narration-metadata.json",
+  "sampleRate": 48000,
+  "channels": 2,
+  "expectedDurationSeconds": 97,
+  "maxDurationDriftSeconds": 0.06666666666666667,
+  "allowedEngines": [
+    "kokoro",
+    "kokoro_onnx"
+  ],
+  "modelPathContract": {
+    "kokoro": [
+      "A2SWE_KOKORO_CONFIG",
+      "A2SWE_KOKORO_WEIGHTS",
+      "KOKORO_ONNX_VOICES"
+    ],
+    "kokoro_onnx": [
+      "KOKORO_ONNX_MODEL",
+      "KOKORO_ONNX_VOICES"
+    ]
+  }
+}

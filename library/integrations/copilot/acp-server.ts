@@ -146,7 +146,6 @@ async function acquireAcpLease(lock: string, waitMilliseconds = 30000): Promise<
         stale = Number.isFinite(acquired)
           && Date.now() - acquired > 1000
           && (typeof retained.pid !== 'number' || !descriptorProcessAlive(retained.pid));
-        if (!stale && Date.now() - acquired > 24 * 60 * 60 * 1000) stale = true;
       } catch {
         const age = Date.now() - (await stat(lock).catch(() => ({ mtimeMs: Date.now() }))).mtimeMs;
         stale = age > 10000;

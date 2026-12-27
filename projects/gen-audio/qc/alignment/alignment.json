@@ -1,0 +1,528 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "gen-audio",
+  "generatedAt": "2026-11-20T13:32:58.968Z",
+  "source": "release",
+  "contentDigest": "c63dd94d1e4194c76b1744edcf08c000c2700a9e3494db83fd07caf780bd9348",
+  "domainDigest": "6dce1f7d7e57a96d11d4bc34c94b1d76dba0e846a06aa11ca60a7038f0c4e9aa",
+  "declaredDistribution": "external",
+  "derivedDistribution": "external",
+  "effectiveDistribution": "external",
+  "model": {
+    "id": "a2swe-sentence-embedding",
+    "repository": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "dimensions": 384
+  },
+  "profiles": {
+    "path": "library/assets/alignment/audience-profiles.json",
+    "digest": "cb096e2fb4d0569fce00b636ad65ff5a443f1213c60793605f6fa171d354933b"
+  },
+  "thresholds": {
+    "weakGrounding": 0.45,
+    "leakSimilarity": 0.6,
+    "leakMargin": 0.08,
+    "visualAligned": 0.45,
+    "visualWeak": 0.3,
+    "lowRelevance": 0.18
+  },
+  "sources": [
+    {
+      "sourceId": "src-readme",
+      "title": "README",
+      "host": "raw.githubusercontent.com",
+      "distribution": "public",
+      "basis": "explicit"
+    },
+    {
+      "sourceId": "src-architecture",
+      "title": "Architecture",
+      "host": "raw.githubusercontent.com",
+      "distribution": "public",
+      "basis": "explicit"
+    },
+    {
+      "sourceId": "src-serve-apim",
+      "title": "Per-node Serve and APIM",
+      "host": "raw.githubusercontent.com",
+      "distribution": "public",
+      "basis": "explicit"
+    },
+    {
+      "sourceId": "src-connectors",
+      "title": "Connectors",
+      "host": "raw.githubusercontent.com",
+      "distribution": "public",
+      "basis": "explicit"
+    },
+    {
+      "sourceId": "src-assets",
+      "title": "Asset object model v1",
+      "host": "raw.githubusercontent.com",
+      "distribution": "public",
+      "basis": "explicit"
+    },
+    {
+      "sourceId": "src-agentyankers",
+      "title": "AgentYankers",
+      "host": "raw.githubusercontent.com",
+      "distribution": "public",
+      "basis": "explicit"
+    },
+    {
+      "sourceId": "src-agent-yankers",
+      "title": "Agent Yankers",
+      "host": "raw.githubusercontent.com",
+      "distribution": "public",
+      "basis": "explicit"
+    },
+    {
+      "sourceId": "src-production",
+      "title": "Production completion",
+      "host": "raw.githubusercontent.com",
+      "distribution": "public",
+      "basis": "explicit"
+    },
+    {
+      "sourceId": "src-voices",
+      "title": "Voices",
+      "host": "raw.githubusercontent.com",
+      "distribution": "public",
+      "basis": "explicit"
+    },
+    {
+      "sourceId": "src-pyproject",
+      "title": "pyproject.toml",
+      "host": "raw.githubusercontent.com",
+      "distribution": "public",
+      "basis": "explicit"
+    }
+  ],
+  "audiences": {
+    "internal": {
+      "audience": "internal",
+      "label": "Internal: account team and leadership",
+      "ready": true,
+      "readiness": 1,
+      "blockers": [],
+      "warnings": [
+        "source-contract: weakly grounded sentence (0.328): \"At the pinned commit, the Python package and its Tauri shell define contracts and orchestration.\"",
+        "source-contract: weakly grounded sentence (0.306): \"The engineering reviewer must therefore pair each code claim with the external artifact that makes that path executable.\"",
+        "identity-chain: weakly grounded sentence (0.282): \"A reviewer can follow which script, source, model record and generated media contributed to a published WAV without trusting a display title.\"",
+        "identity-chain: low relevance to internal priorities (0.177).",
+        "permission-chain: weakly grounded sentence (0.281): \"These are meaningful negative receipts: the platform remains safe precisely because unavailable, mock and refused states stay visible.\"",
+        "release-board: weakly grounded sentence (0.199): \"Open controls remain open.\"",
+        "release-board: weakly grounded sentence (0.161): \"The pilot advances only when each row has a digest, a result and an accountable verifier; otherwise the board blocks.\"",
+        "Scene source-contract: what is shown does not match what is said (0.225)."
+      ],
+      "eligibleEvidence": 14,
+      "totalEvidence": 14,
+      "leadClaim": "c1",
+      "recommendedOrder": [
+        "permission-chain",
+        "release-board",
+        "identity-chain",
+        "source-contract"
+      ],
+      "sections": [
+        {
+          "sectionId": "permission-chain",
+          "title": "3. Preserve honest negative evidence",
+          "relevance": 0.351,
+          "intent": "blockers",
+          "grounding": 0.507,
+          "decision": 0.347,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.61,
+          "rank": 1,
+          "weakSentences": [
+            {
+              "text": "These are meaningful negative receipts: the platform remains safe precisely because unavailable, mock and refused states stay visible.",
+              "grounding": 0.281
+            }
+          ]
+        },
+        {
+          "sectionId": "release-board",
+          "title": "4. Use a gate board with named evidence owners",
+          "relevance": 0.318,
+          "intent": "accountability",
+          "grounding": 0.29,
+          "decision": 0.458,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.487,
+          "rank": 2,
+          "weakSentences": [
+            {
+              "text": "Open controls remain open.",
+              "grounding": 0.199
+            },
+            {
+              "text": "The pilot advances only when each row has a digest, a result and an accountable verifier; otherwise the board blocks.",
+              "grounding": 0.161
+            }
+          ]
+        },
+        {
+          "sectionId": "identity-chain",
+          "title": "2. Make the asset graph the audit spine",
+          "relevance": 0.177,
+          "intent": "governance",
+          "grounding": 0.465,
+          "decision": 0.342,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.439,
+          "rank": 3,
+          "weakSentences": [
+            {
+              "text": "A reviewer can follow which script, source, model record and generated media contributed to a published WAV without trusting a display title.",
+              "grounding": 0.282
+            }
+          ]
+        },
+        {
+          "sectionId": "source-contract",
+          "title": "1. Separate source-backed code from external execution",
+          "relevance": 0.247,
+          "intent": "blockers",
+          "grounding": 0.367,
+          "decision": 0.215,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.362,
+          "rank": 4,
+          "weakSentences": [
+            {
+              "text": "At the pinned commit, the Python package and its Tauri shell define contracts and orchestration.",
+              "grounding": 0.328
+            },
+            {
+              "text": "The engineering reviewer must therefore pair each code claim with the external artifact that makes that path executable.",
+              "grounding": 0.306
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "c1",
+          "text": "gen-audio is a Python 3.14 toolkit whose publish chain produces mono 24 kHz audio; cube revision is a separate heuristic and does not replace that chain.",
+          "eligible": true,
+          "relevance": 0.048,
+          "intent": "customer-signals",
+          "support": 0.676,
+          "decision": 0.539,
+          "score": 0.476,
+          "rank": 1
+        },
+        {
+          "claimId": "c6",
+          "text": "Agent Yankers enforces recorded consent for both agents and people; the default transport and show-audio adapters are not production call or speech runtimes.",
+          "eligible": true,
+          "relevance": 0.214,
+          "intent": "blockers",
+          "support": 0.377,
+          "decision": 0.426,
+          "score": 0.411,
+          "rank": 2
+        },
+        {
+          "claimId": "c7",
+          "text": "Windows packaging is defined around a Tauri NSIS/MSI build and sidecar MCP handshake, while MP3, LUFS, endpoint auth, GPU cancellation and chunk-and-stitch remain open production work.",
+          "eligible": true,
+          "relevance": 0.26,
+          "intent": "platform-strategy",
+          "support": 0.376,
+          "decision": 0.267,
+          "score": 0.392,
+          "rank": 3
+        },
+        {
+          "claimId": "c2",
+          "text": "The engine registry is not a runtime loader, and model packs, checkpoints, ONNX files and PersonaPlex weights remain outside the repository.",
+          "eligible": true,
+          "relevance": 0.188,
+          "intent": "accountability",
+          "support": 0.515,
+          "decision": 0.189,
+          "score": 0.372,
+          "rank": 4
+        },
+        {
+          "claimId": "c5",
+          "text": "The asset model derives a stable identifier from an allowlisted, digest-bound identity projection, separating hashed identity from unhashed relations, display and extensions.",
+          "eligible": true,
+          "relevance": 0.171,
+          "intent": "accountability",
+          "support": 0.608,
+          "decision": 0.095,
+          "score": 0.371,
+          "rank": 5
+        },
+        {
+          "claimId": "c3",
+          "text": "The repository builds per-node service URLs, health and readiness JSON, and Power Table rows, but it does not include an APIM policy or start a production Serve deployment.",
+          "eligible": true,
+          "relevance": 0.194,
+          "intent": "governance",
+          "support": 0.504,
+          "decision": 0.168,
+          "score": 0.364,
+          "rank": 6
+        },
+        {
+          "claimId": "c4",
+          "text": "Vendor connectors return mock envelopes unless the explicit live flag and credentials enable an HTTP call; MCP initialize is stateless, while ACP maintains an in-memory session identifier until cancellation.",
+          "eligible": true,
+          "relevance": 0.177,
+          "intent": "customer-signals",
+          "support": 0.364,
+          "decision": 0.243,
+          "score": 0.293,
+          "rank": 7
+        }
+      ],
+      "leakage": []
+    },
+    "external": {
+      "audience": "external",
+      "label": "External: customer and partner executives",
+      "ready": true,
+      "readiness": 1,
+      "blockers": [],
+      "warnings": [
+        "source-contract: weakly grounded sentence (0.328): \"At the pinned commit, the Python package and its Tauri shell define contracts and orchestration.\"",
+        "source-contract: weakly grounded sentence (0.306): \"The engineering reviewer must therefore pair each code claim with the external artifact that makes that path executable.\"",
+        "source-contract: low relevance to external priorities (0.123).",
+        "identity-chain: weakly grounded sentence (0.282): \"A reviewer can follow which script, source, model record and generated media contributed to a published WAV without trusting a display title.\"",
+        "permission-chain: weakly grounded sentence (0.281): \"These are meaningful negative receipts: the platform remains safe precisely because unavailable, mock and refused states stay visible.\"",
+        "release-board: weakly grounded sentence (0.199): \"Open controls remain open.\"",
+        "release-board: weakly grounded sentence (0.161): \"The pilot advances only when each row has a digest, a result and an accountable verifier; otherwise the board blocks.\"",
+        "Scene source-contract: what is shown does not match what is said (0.225)."
+      ],
+      "eligibleEvidence": 14,
+      "totalEvidence": 14,
+      "leadClaim": "c1",
+      "recommendedOrder": [
+        "permission-chain",
+        "release-board",
+        "identity-chain",
+        "source-contract"
+      ],
+      "sections": [
+        {
+          "sectionId": "permission-chain",
+          "title": "3. Preserve honest negative evidence",
+          "relevance": 0.278,
+          "intent": "assurance",
+          "grounding": 0.507,
+          "decision": 0.347,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.551,
+          "rank": 1,
+          "weakSentences": [
+            {
+              "text": "These are meaningful negative receipts: the platform remains safe precisely because unavailable, mock and refused states stay visible.",
+              "grounding": 0.281
+            }
+          ]
+        },
+        {
+          "sectionId": "release-board",
+          "title": "4. Use a gate board with named evidence owners",
+          "relevance": 0.313,
+          "intent": "assurance",
+          "grounding": 0.29,
+          "decision": 0.458,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.483,
+          "rank": 2,
+          "weakSentences": [
+            {
+              "text": "Open controls remain open.",
+              "grounding": 0.199
+            },
+            {
+              "text": "The pilot advances only when each row has a digest, a result and an accountable verifier; otherwise the board blocks.",
+              "grounding": 0.161
+            }
+          ]
+        },
+        {
+          "sectionId": "identity-chain",
+          "title": "2. Make the asset graph the audit spine",
+          "relevance": 0.188,
+          "intent": "outcomes",
+          "grounding": 0.465,
+          "decision": 0.342,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.447,
+          "rank": 3,
+          "weakSentences": [
+            {
+              "text": "A reviewer can follow which script, source, model record and generated media contributed to a published WAV without trusting a display title.",
+              "grounding": 0.282
+            }
+          ]
+        },
+        {
+          "sectionId": "source-contract",
+          "title": "1. Separate source-backed code from external execution",
+          "relevance": 0.123,
+          "intent": "architecture-choices",
+          "grounding": 0.367,
+          "decision": 0.215,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.263,
+          "rank": 4,
+          "weakSentences": [
+            {
+              "text": "At the pinned commit, the Python package and its Tauri shell define contracts and orchestration.",
+              "grounding": 0.328
+            },
+            {
+              "text": "The engineering reviewer must therefore pair each code claim with the external artifact that makes that path executable.",
+              "grounding": 0.306
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "c1",
+          "text": "gen-audio is a Python 3.14 toolkit whose publish chain produces mono 24 kHz audio; cube revision is a separate heuristic and does not replace that chain.",
+          "eligible": true,
+          "relevance": 0.071,
+          "intent": "architecture-choices",
+          "support": 0.676,
+          "decision": 0.539,
+          "score": 0.476,
+          "rank": 1
+        },
+        {
+          "claimId": "c3",
+          "text": "The repository builds per-node service URLs, health and readiness JSON, and Power Table rows, but it does not include an APIM policy or start a production Serve deployment.",
+          "eligible": true,
+          "relevance": 0.219,
+          "intent": "assurance",
+          "support": 0.504,
+          "decision": 0.168,
+          "score": 0.389,
+          "rank": 2
+        },
+        {
+          "claimId": "c7",
+          "text": "Windows packaging is defined around a Tauri NSIS/MSI build and sidecar MCP handshake, while MP3, LUFS, endpoint auth, GPU cancellation and chunk-and-stitch remain open production work.",
+          "eligible": true,
+          "relevance": 0.251,
+          "intent": "capabilities",
+          "support": 0.376,
+          "decision": 0.267,
+          "score": 0.383,
+          "rank": 3
+        },
+        {
+          "claimId": "c6",
+          "text": "Agent Yankers enforces recorded consent for both agents and people; the default transport and show-audio adapters are not production call or speech runtimes.",
+          "eligible": true,
+          "relevance": 0.18,
+          "intent": "assurance",
+          "support": 0.377,
+          "decision": 0.426,
+          "score": 0.376,
+          "rank": 4
+        },
+        {
+          "claimId": "c5",
+          "text": "The asset model derives a stable identifier from an allowlisted, digest-bound identity projection, separating hashed identity from unhashed relations, display and extensions.",
+          "eligible": true,
+          "relevance": 0.154,
+          "intent": "capabilities",
+          "support": 0.608,
+          "decision": 0.095,
+          "score": 0.354,
+          "rank": 5
+        },
+        {
+          "claimId": "c2",
+          "text": "The engine registry is not a runtime loader, and model packs, checkpoints, ONNX files and PersonaPlex weights remain outside the repository.",
+          "eligible": true,
+          "relevance": 0.121,
+          "intent": "architecture-choices",
+          "support": 0.515,
+          "decision": 0.189,
+          "score": 0.305,
+          "rank": 6
+        },
+        {
+          "claimId": "c4",
+          "text": "Vendor connectors return mock envelopes unless the explicit live flag and credentials enable an HTTP call; MCP initialize is stateless, while ACP maintains an in-memory session identifier until cancellation.",
+          "eligible": true,
+          "relevance": 0.18,
+          "intent": "architecture-choices",
+          "support": 0.364,
+          "decision": 0.243,
+          "score": 0.295,
+          "rank": 7
+        }
+      ],
+      "leakage": []
+    }
+  },
+  "audiovisual": {
+    "status": "measured",
+    "meanSimilarity": 0.488,
+    "scenes": [
+      {
+        "sceneId": "title",
+        "kind": "title",
+        "visual": null,
+        "similarity": 0.372,
+        "status": "weak"
+      },
+      {
+        "sceneId": "source-contract",
+        "kind": "section",
+        "visual": "marp",
+        "similarity": 0.225,
+        "status": "misaligned"
+      },
+      {
+        "sceneId": "identity-chain",
+        "kind": "section",
+        "visual": "mermaid",
+        "similarity": 0.578,
+        "status": "aligned"
+      },
+      {
+        "sceneId": "permission-chain",
+        "kind": "section",
+        "visual": "mermaid",
+        "similarity": 0.522,
+        "status": "aligned"
+      },
+      {
+        "sceneId": "release-board",
+        "kind": "section",
+        "visual": "marp",
+        "similarity": 0.745,
+        "status": "aligned"
+      }
+    ]
+  }
+}
