@@ -1,46 +1,48 @@
 {
   "schemaVersion": "1.0.0",
   "contentId": "datadog-cowork-plugin",
-  "contentDigest": "4fbdb38239b65165fc92446e9401902c8487e055eb2f8048121258c431561cdc",
-  "text": "The Datadog plugin and connector let Claude query Datadog logs, metrics, traces, dashboards and monitors through the Datadog MCP Server.\n\nThe Datadog MCP Server links your observability data to any agent that speaks the Model Context Protocol, so you ask instead of clicking through screens.\n\nClaude, including Cowork, uses the official connector. Claude Code installs the plugin from the official Anthropic marketplace.\n\nChoose your Datadog site and sign in with OAuth. Keys are supported, and older manual servers or custom connectors should be removed first.\n\nYou need Datadog permissions for the resources you query, and no Datadog credentials are sent to the model provider.\n\nEnable or disable groups of MCP tools so the agent sees only the Datadog products your team needs.\n\nThe plugin is in Preview. The server is HIPAA-eligible, but you own compliance for connected tools, and the government sites are unsupported.",
+  "contentDigest": "67939a86f721d52ff3a10dd69600014091803e0d2cde8b46b5a81dd031bcab58",
+  "text": "Claude can ask Datadog for logs, metrics, traces, and monitors through MCP.\n\nAsk for the observability data instead of clicking through screens.\n\nCowork uses the official connector. Claude Code uses the marketplace plugin.\n\nSign in with OAuth and remove older manual servers first.\n\nDatadog permissions still apply. Credentials are not sent to the model.\n\nEnable only the toolsets the team needs.\n\nIt is in preview. You own compliance, and government sites are unsupported.",
   "segments": [
     {
-      "text": "The Datadog plugin and connector let Claude query Datadog logs, metrics, traces, dashboards and monitors through the Datadog MCP Server.",
+      "text": "Claude can ask Datadog for logs, metrics, traces, and monitors through MCP.",
       "sceneId": "title"
     },
     {
-      "text": "The Datadog MCP Server links your observability data to any agent that speaks the Model Context Protocol, so you ask instead of clicking through screens.",
+      "text": "Ask for the observability data instead of clicking through screens.",
       "sceneId": "what-it-is"
     },
     {
-      "text": "Claude, including Cowork, uses the official connector. Claude Code installs the plugin from the official Anthropic marketplace.",
+      "text": "Cowork uses the official connector. Claude Code uses the marketplace plugin.",
       "sceneId": "where-it-runs"
     },
     {
-      "text": "Choose your Datadog site and sign in with OAuth. Keys are supported, and older manual servers or custom connectors should be removed first.",
+      "text": "Sign in with OAuth and remove older manual servers first.",
       "sceneId": "setup"
     },
     {
-      "text": "You need Datadog permissions for the resources you query, and no Datadog credentials are sent to the model provider.",
+      "text": "Datadog permissions still apply. Credentials are not sent to the model.",
       "sceneId": "access"
     },
     {
-      "text": "Enable or disable groups of MCP tools so the agent sees only the Datadog products your team needs.",
+      "text": "Enable only the toolsets the team needs.",
       "sceneId": "control"
     },
     {
-      "text": "The plugin is in Preview. The server is HIPAA-eligible, but you own compliance for connected tools, and the government sites are unsupported.",
+      "text": "It is in preview. You own compliance, and government sites are unsupported.",
       "sceneId": "risk"
     }
   ],
-  "narrationSha256": "23e1dc92e364ce1e1ce004c4c4e8d2bcbea42943322f55d9d417dcde2e589dc7",
+  "narrationSha256": "ce8734d1e2c4a19210d0671fd369933ec46bb4f4370c05b974d3f469e66d77ec",
   "language": "en",
   "externalTransfer": false,
   "voiceProfile": {
     "id": "am_michael",
-    "name": "Michael",
+    "name": "Michael (stock, US)",
     "language": "a",
     "speed": 1,
+    "kind": "stock",
+    "description": "Stock Kokoro English style pack.",
     "pronunciations": {
       "Cowork": "co-work"
     }

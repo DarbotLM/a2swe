@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "microsoft-autopilot-agents",
+  "title": "microsoft-autopilot-agents-2026-09",
+  "year": 2026,
+  "number": 9,
+  "createdAt": "2026-12-09T16:58:01.482Z",
+  "pipeline": "core-release",
+  "status": "current",
+  "source": "qc/revisions/microsoft-autopilot-agents-2026-09",
+  "contentDigest": "a99b4646f69b8f1676fb7b89b94a49eda2ee6cc485902a0b0faafa960f7ce3f4",
+  "outputs": [
+    {
+      "path": "microsoft-autopilot-agents-2026-09-am_michael-kokoro_onnx.vtt",
+      "role": "captions",
+      "digest": "97894e5ac5fa25018de500dfcdd27ae76dde4a1a6fdf098eb572566997d0b904",
+      "byteSize": 613,
+      "mediaType": "text/vtt"
+    },
+    {
+      "path": "microsoft-autopilot-agents-2026-09-am_michael-kokoro_onnx.mp4",
+      "role": "video",
+      "digest": "9440dc9081e916405d4974fb38331be9a1eebe2f0cdad0260a1bfd8b02da2ffd",
+      "byteSize": 4937407,
+      "mediaType": "video/mp4",
+      "durationSeconds": 31.808,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro_onnx",
+        "profileId": "am_michael",
+        "voiceName": "Michael (stock, US)"
+      },
+      "releaseDigest": "780792479789ef7f59256a3d4926f73f8e69ecb1a63fb21aec21a91e4c620c45",
+      "package": "release",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 7.833
+        },
+        {
+          "id": "operating-model",
+          "startSeconds": 7.833,
+          "endSeconds": 14.833
+        },
+        {
+          "id": "identity-boundaries",
+          "startSeconds": 14.833,
+          "endSeconds": 23.533
+        },
+        {
+          "id": "pilot",
+          "startSeconds": 23.533,
+          "endSeconds": 31.8
+        }
+      ],
+      "captions": "microsoft-autopilot-agents-2026-09-am_michael-kokoro_onnx.vtt"
+    }
+  ],
+  "notes": [
+    "Rendered 1 complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.",
+    "Render profile: full (30 fps).",
+    "Promoted am_michael-kokoro_onnx to release/; the other variant packages remain local under qc/revisions/microsoft-autopilot-agents-2026-09."
+  ]
+}

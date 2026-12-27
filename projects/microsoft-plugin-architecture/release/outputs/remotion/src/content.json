@@ -6,7 +6,7 @@
   "audience": "Executive decision-makers",
   "decision": "Standardize skills and MCP; govern compatibility and ownership per host.",
   "language": "en",
-  "summary": "Bottom line: standardize skills and MCP, then govern compatibility and ownership for each host.",
+  "summary": "Keep skills and MCP shared, and govern compatibility and ownership separately for each host.",
   "claims": [
     {
       "claimId": "c1",
@@ -116,7 +116,7 @@
     {
       "sectionId": "three-routes",
       "title": "1. Choose the host route",
-      "body": "Cowork uses a Microsoft 365 app package. Declarative agents use MCP or REST API actions. GitHub Copilot uses plugin packages with portable and client-specific parts.",
+      "body": "Cowork uses a Microsoft 365 package. Declarative agents use MCP or REST. GitHub Copilot uses plugin packages.",
       "claimIds": [
         "c1",
         "c3",
@@ -133,7 +133,7 @@
     {
       "sectionId": "reuse-boundary",
       "title": "2. Reuse the core, not the wrapper",
-      "body": "Reuse skill logic and MCP configuration where tested. Keep authentication, manifests, discovery and client-only components inside each host package.",
+      "body": "Reuse tested skill logic. Keep authentication, manifests, and client-only parts inside each host package.",
       "claimIds": [
         "c2"
       ],
@@ -148,7 +148,7 @@
     {
       "sectionId": "supported-paths",
       "title": "3. Preserve supported paths",
-      "body": "REST API actions remain supported in declarative agents. Agent Plugins 1.0 adds portability, while legacy GitHub Copilot plugins continue to load.",
+      "body": "REST API actions remain supported. Agent Plugins 1.0 adds portability, and legacy plugins still load.",
       "claimIds": [
         "c4",
         "c5"
@@ -164,7 +164,7 @@
     {
       "sectionId": "portfolio",
       "title": "4. Govern a small portfolio",
-      "body": "Assign one owner per capability and service. Publish a host compatibility matrix, version each package, and add routes only when demand justifies lifecycle cost.",
+      "body": "Assign one owner per capability, publish a host matrix, and add routes only when the lifecycle cost is justified.",
       "claimIds": [
         "c1",
         "c2"
@@ -181,13 +181,13 @@
   "voice": {
     "style": "calm, decisive executive briefing",
     "profileId": "am_michael",
-    "speed": 1,
     "pronunciations": {
       "Microsoft 365": "Microsoft three sixty five",
       "MCP": "M C P",
       "API": "A P I"
     },
-    "narration": "Bottom line: standardize skills and MCP, then govern compatibility and ownership for each host.\n\nCowork uses a Microsoft 365 app package. Declarative agents use MCP or REST API actions. GitHub Copilot uses plugin packages with portable and client-specific parts.\n\nReuse skill logic and MCP configuration where tested. Keep authentication, manifests, discovery and client-only components inside each host package.\n\nREST API actions remain supported in declarative agents. Agent Plugins 1.0 adds portability, while legacy GitHub Copilot plugins continue to load.\n\nAssign one owner per capability and service. Publish a host compatibility matrix, version each package, and add routes only when demand justifies lifecycle cost.",
+    "narration": "Keep skills and MCP shared, and govern compatibility and ownership separately for each host.\n\nCowork uses a Microsoft 365 package. Declarative agents use MCP or REST. GitHub Copilot uses plugin packages.\n\nReuse tested skill logic. Keep authentication, manifests, and client-only parts inside each host package.\n\nREST API actions remain supported. Agent Plugins 1.0 adds portability, and legacy plugins still load.\n\nAssign one owner per capability, publish a host matrix, and add routes only when the lifecycle cost is justified.",
     "externalTransfer": false
-  }
+  },
+  "distribution": "external"
 }

@@ -5,16 +5,16 @@
       "speech_boundary_fade"
     ],
     "after": {
-      "dcOffset": 5.543663184753855e-12,
-      "highFrequencyRatio8k": 0.003174488924383431,
-      "rmsDbfs": -28.074477485740893,
-      "spectralFlatness": 3.1653521520575077e-07
+      "dcOffset": -3.377596466402899e-11,
+      "highFrequencyRatio8k": 0.00034773667563568907,
+      "rmsDbfs": -28.10391732027216,
+      "spectralFlatness": 4.064695588852958e-08
     },
     "before": {
-      "dcOffset": 1.541538949823007e-05,
-      "highFrequencyRatio8k": 0.0031742017386480444,
-      "rmsDbfs": -28.07387906559981,
-      "spectralFlatness": 3.0291446711792563e-07
+      "dcOffset": 1.604414137545973e-05,
+      "highFrequencyRatio8k": 0.0003477062471213609,
+      "rmsDbfs": -28.10337773430816,
+      "spectralFlatness": 3.592753328135733e-08
     },
     "mode": "auto",
     "policy": {
@@ -23,51 +23,51 @@
     }
   },
   "audioFile": "public/assets/datadog-cowork-plugin/audio.wav",
-  "audioSha256": "8a9e514710bf7a08f119aff24cf95fee7bca904b0da7191d27f7f72365ddb184",
+  "audioSha256": "fe37f851dbdba1232a4a67ff3aa04f89152ddbcc05f2778da4da026425fda036",
   "channels": 2,
   "cleanupPolicy": {
     "lowpassHz": "11500",
     "mode": "auto"
   },
-  "contentDigest": "4fbdb38239b65165fc92446e9401902c8487e055eb2f8048121258c431561cdc",
-  "durationSeconds": 72.575,
+  "contentDigest": "67939a86f721d52ff3a10dd69600014091803e0d2cde8b46b5a81dd031bcab58",
+  "durationSeconds": 40.0,
   "engine": "kokoro_onnx",
   "forks": {
     "kokoro": {
       "installed_source": {
         "archive_info": {},
-        "url": "https://github.com/dayour/kokoro/releases/download/py314-2026.09.17/kokoro-0.9.4-py3-none-any.whl"
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro-0.9.4-py3-none-any.whl"
       },
-      "locked_wheel_sha256": "f43902798ad657b619f6a955f4ea3d9cead771b1a58e4082023c29bfd486626f",
-      "url": "https://github.com/dayour/kokoro/releases/download/py314-2026.09.17/kokoro-0.9.4-py3-none-any.whl",
+      "locked_wheel_sha256": "b0ea575ec5f6a15370df4a966ea83435bf0154e04734e5d78ff6b0b059b6b4dc",
+      "url": "https://github.com/DarbotLM/kokoro/commit/af3f19bff5ecc3cdba4a7be3cbb242ef59f632da",
       "version": "0.9.4"
     },
     "kokoro-onnx": {
       "installed_source": {
         "archive_info": {},
-        "url": "https://github.com/dayour/kokoro-onnx/releases/download/py314-2026.09.17/kokoro_onnx-0.6.1-py3-none-any.whl"
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro_onnx-0.6.1-py3-none-any.whl"
       },
-      "locked_wheel_sha256": "398c623fa238acb508798a2887022d5a5216de58c7bbe0f2a0d7f28f9de08c1d",
-      "url": "https://github.com/dayour/kokoro-onnx/releases/download/py314-2026.09.17/kokoro_onnx-0.6.1-py3-none-any.whl",
+      "locked_wheel_sha256": "94e3584e4b514896b43cd1fd851b160ead3a30b76b7c0144ab50fb86d2c1b702",
+      "url": "https://github.com/DarbotLM/kokoro-onnx/commit/40906b172c7cecff3713f8ecae2e5c9a12687717",
       "version": "0.6.1"
     },
     "misaki": {
       "installed_source": {
         "archive_info": {},
-        "url": "https://github.com/dayour/misaki/releases/download/py314-2026.09.17/misaki-0.9.4%2Bpy314.1-py3-none-any.whl"
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/misaki-0.9.4+py315.1-py3-none-any.whl"
       },
-      "locked_wheel_sha256": "931dad3ff39b246a3920963b2812f03994f6cef49de71467670f39a10f964c2f",
-      "url": "https://github.com/dayour/misaki/releases/download/py314-2026.09.17/misaki-0.9.4%2Bpy314.1-py3-none-any.whl",
-      "version": "0.9.4+py314.1"
+      "locked_wheel_sha256": "4d1dc31ddc95237dee127777154a168fa9d88bad43a5d8a7a5a2baf0153c7581",
+      "url": "https://github.com/DarbotLM/misaki/commit/71ce0f636d5ea3ce58dd9b94e35a99f519f2197c",
+      "version": "0.9.4+py315.1"
     }
   },
   "inputSampleRate": 24000,
-  "interpreter": "C:\\Users\\dayour\\Downloads\\anything2explainer-main\\a2swe\\.venv\\Scripts\\python.exe",
+  "interpreter": "G:\\a2swe\\.a2swe\\speech315\\python.exe",
   "mastering": {
-    "gainDb": 8.68,
-    "inputLufs": -24.44,
-    "limitedSampleRatio": 0.02719,
-    "maxLimiterReductionDb": 5.14,
+    "gainDb": 8.16,
+    "inputLufs": -23.91,
+    "limitedSampleRatio": 0.02812,
+    "maxLimiterReductionDb": 3.65,
     "outputLufs": -16.03,
     "outputTruePeakDbtp": -1.5,
     "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
@@ -76,122 +76,132 @@
   },
   "models": {
     "voices": {
-      "path": "C:\\Users\\dayour\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
+      "path": "C:\\Users\\darbot\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
       "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
     },
     "weights": {
-      "path": "C:\\Users\\dayour\\Downloads\\kokoro-onnx\\kokoro-v1.0.onnx",
-      "sha256": "38d9b475042451924cfc9313cdf1e996da27228ab51ffa96a69e7ac7c6942bfa"
+      "path": "C:\\Users\\darbot\\AppData\\Local\\a2swe\\toolbox\\models\\kokoro-v1.0.onnx",
+      "sha256": "de99a5b87963ecf31efd0bf02f0f61b79fb03de061273cb1caaea8d90f7d27a4"
     }
   },
-  "narrationSha256": "23e1dc92e364ce1e1ce004c4c4e8d2bcbea42943322f55d9d417dcde2e589dc7",
+  "narrationSha256": "ce8734d1e2c4a19210d0671fd369933ec46bb4f4370c05b974d3f469e66d77ec",
   "producer": "scripts/synthesize-audio.py",
-  "producerSha256": "9b340609806cafabe92280b3cbd57966f31c3700266f327d6e68193a185b2b4c",
-  "python": "3.14.7",
+  "producerSha256": "707a6becc5bdd8f940a5ed8fbfcd67f1951fbcb4750788d001a0836597d73c3f",
+  "python": "3.15.2",
   "rawAudio": {
-    "dc": 1.5415390402474828e-05,
-    "peak": 0.5580620169639587,
-    "rms": 0.039475645457408136
+    "dc": 1.604414168851107e-05,
+    "peak": 0.500333845615387,
+    "rms": 0.03934138953022943
   },
   "requestedDurationSeconds": 60.0,
-  "requirementsLockSha256": "30248e0fcbac29821c201dd4469354f681c0cc0fb240a5485841a8f8ea790a01",
+  "requirementsLockSha256": "0dad9987e0adc0574ed09bfa475005edf2828c21ac06f168664384bb5fb58d8c",
   "sampleRate": 48000,
   "schemaVersion": "1.0.0",
   "segments": [
     {
-      "endSeconds": 11.375,
+      "endSeconds": 6.275,
       "index": 0,
       "sceneId": "title",
       "startSeconds": 0.25,
-      "text": "The Datadog plugin and connector let Claude query Datadog logs, metrics, traces, dashboards and monitors through the Datadog MCP Server."
+      "text": "Claude can ask Datadog for logs, metrics, traces, and monitors through MCP."
     },
     {
-      "endSeconds": 23.55,
+      "endSeconds": 11.725,
       "index": 1,
       "sceneId": "what-it-is",
-      "startSeconds": 11.925,
-      "text": "The Datadog MCP Server links your observability data to any agent that speaks the Model Context Protocol, so you ask instead of clicking through screens."
+      "startSeconds": 6.825,
+      "text": "Ask for the observability data instead of clicking through screens."
     },
     {
-      "endSeconds": 33.375,
+      "endSeconds": 18.275,
       "index": 2,
       "sceneId": "where-it-runs",
-      "startSeconds": 24.1,
-      "text": "Claude, including Cowork, uses the official connector. Claude Code installs the plugin from the official Anthropic marketplace."
+      "startSeconds": 12.275,
+      "text": "Cowork uses the official connector. Claude Code uses the marketplace plugin."
     },
     {
-      "endSeconds": 44.125,
+      "endSeconds": 23.775,
       "index": 3,
       "sceneId": "setup",
-      "startSeconds": 33.925,
-      "text": "Choose your Datadog site and sign in with OAuth. Keys are supported, and older manual servers or custom connectors should be removed first."
+      "startSeconds": 18.825,
+      "text": "Sign in with OAuth and remove older manual servers first."
     },
     {
-      "endSeconds": 52.8,
+      "endSeconds": 29.6,
       "index": 4,
       "sceneId": "access",
-      "startSeconds": 44.675,
-      "text": "You need Datadog permissions for the resources you query, and no Datadog credentials are sent to the model provider."
+      "startSeconds": 24.325,
+      "text": "Datadog permissions still apply. Credentials are not sent to the model."
     },
     {
-      "endSeconds": 61.625,
+      "endSeconds": 33.425,
       "index": 5,
       "sceneId": "control",
-      "startSeconds": 53.35,
-      "text": "Enable or disable groups of MCP tools so the agent sees only the Datadog products your team needs."
+      "startSeconds": 30.15,
+      "text": "Enable only the toolsets the team needs."
     },
     {
-      "endSeconds": 72.075,
+      "endSeconds": 39.5,
       "index": 6,
       "sceneId": "risk",
-      "startSeconds": 62.175,
-      "text": "The plugin is in Preview. The server is HIPAA-eligible, but you own compliance for connected tools, and the government sites are unsupported."
+      "startSeconds": 33.975,
+      "text": "It is in preview. You own compliance, and government sites are unsupported."
     }
   ],
+  "speechRuntimeSha256": "a9e6106191c935032636fc52d1b15feb26695b8c6ac0aefa59e96c1d783923a7",
+  "speechSourcesSha256": "99a2b9ae4160db8d625c38b32ad0ac488d4b3174170500ac88912f446ed3191a",
   "voice": {
     "lang": "a",
     "phonemeSegments": [
       [
-        "\u00f0\u0259 d\u02c8AT\u0259d\u02cc\u0251\u0261 pl\u02c8\u028c\u0261\u026an \u00e6nd k\u0259n\u02c8\u025bkt\u0259\u0279 l\u02c8\u025bt kl\u02c8\u0254d kw\u02c8\u026a\u0279i d\u02c8AT\u0259d\u02cc\u0251\u0261 l\u02c8\u0254\u0261z, m\u02c8\u025bt\u0279\u026aks, t\u0279\u02c8As\u1d7bz, d\u02c8\u00e6\u0283b\u02cc\u0254\u0279dz \u00e6nd m\u02c8\u0251n\u0259T\u0259\u0279z \u03b8\u0279u \u00f0\u0259 d\u02c8AT\u0259d\u02cc\u0251\u0261 \u02cc\u025bms\u02ccip\u02c8i s\u02c8\u025c\u0279v\u0259\u0279."
+        "kl\u02c8\u0254d k\u00e6n \u02c8\u00e6sk d\u02c8AT\u0259d\u02cc\u0251\u0261 f\u0254\u0279 l\u02c8\u0254\u0261z, m\u02c8\u025bt\u0279\u026aks, t\u0279\u02c8As\u1d7bz, \u00e6nd m\u02c8\u0251n\u0259T\u0259\u0279z \u03b8\u0279u \u02cc\u025bms\u02ccip\u02c8i."
       ],
       [
-        "\u00f0\u0259 d\u02c8AT\u0259d\u02cc\u0251\u0261 \u02cc\u025bms\u02ccip\u02c8i s\u02c8\u025c\u0279v\u0259\u0279 l\u02c8\u026a\u014bks j\u028a\u0279 \u0259bz\u02cc\u025c\u0279v\u0259b\u02c8\u026al\u1d7bTi d\u02c8AT\u0259 t\u028a \u02c8\u025bni \u02c8A\u02a4\u1d4ant \u00f0\u00e6t sp\u02c8iks \u00f0\u0259 m\u02c8\u0251d\u1d4al k\u02c8\u0251nt\u025bkst p\u0279\u02c8OT\u0259k\u02cc\u0254l, s\u02ccO ju \u02c8\u00e6sk \u026anst\u02c8\u025bd \u028cv kl\u02c8\u026ak\u026a\u014b \u03b8\u0279u sk\u0279\u02c8inz."
+        "\u02c8\u00e6sk f\u0254\u0279 \u00f0i \u0259bz\u02cc\u025c\u0279v\u0259b\u02c8\u026al\u1d7bTi d\u02c8AT\u0259 \u026anst\u02c8\u025bd \u028cv kl\u02c8\u026ak\u026a\u014b \u03b8\u0279u sk\u0279\u02c8inz."
       ],
       [
-        "kl\u02c8\u0254d, \u026ankl\u02c8ud\u026a\u014b k\u02ccOw\u02c8\u025c\u0279k, j\u02c8uz\u1d7bz \u00f0i \u0259f\u02c8\u026a\u0283\u1d4al k\u0259n\u02c8\u025bkt\u0259\u0279. kl\u02c8\u0254d k\u02c8Od \u026anst\u02c8\u0254lz \u00f0\u0259 pl\u02c8\u028c\u0261\u026an f\u0279\u028cm \u00f0i \u0259f\u02c8\u026a\u0283\u1d4al \u00e6n\u03b8\u0279\u02c8\u0251p\u026ak m\u02c8\u0251\u0279k\u0259tpl\u02ccAs."
+        "k\u02ccOw\u02c8\u025c\u0279k j\u02c8uz\u1d7bz \u00f0i \u0259f\u02c8\u026a\u0283\u1d4al k\u0259n\u02c8\u025bkt\u0259\u0279. kl\u02c8\u0254d k\u02c8Od j\u02c8uz\u1d7bz \u00f0\u0259 m\u02c8\u0251\u0279k\u0259tpl\u02ccAs pl\u02c8\u028c\u0261\u026an."
       ],
       [
-        "\u02a7\u02c8uz j\u028a\u0279 d\u02c8AT\u0259d\u02cc\u0251\u0261 s\u02c8It \u00e6nd s\u02c8In \u02c8\u026an w\u026a\u00f0 \u02c8O\u02cc\u0254\u03b8. k\u02c8iz \u0251\u0279 s\u0259p\u02c8\u0254\u0279T\u1d7bd, \u00e6nd \u02c8Old\u0259\u0279 m\u02c8\u00e6nj\u0259w\u0259l s\u02c8\u025c\u0279v\u0259\u0279z \u0254\u0279 k\u02c8\u028cst\u0259m k\u0259n\u02c8\u025bkt\u0259\u0279z \u0283\u02cc\u028ad bi \u0279\u0259m\u02c8uvd f\u02c8\u025c\u0279st."
+        "s\u02c8In \u02c8\u026an w\u026a\u00f0 \u02c8O\u02cc\u0254\u03b8 \u00e6nd \u0279\u0259m\u02c8uv \u02c8Old\u0259\u0279 m\u02c8\u00e6nj\u0259w\u0259l s\u02c8\u025c\u0279v\u0259\u0279z f\u02c8\u025c\u0279st."
       ],
       [
-        "j\u02ccu n\u02c8id d\u02c8AT\u0259d\u02cc\u0251\u0261 p\u0259\u0279m\u02c8\u026a\u0283\u0259nz f\u0254\u0279 \u00f0\u0259 \u0279\u02c8is\u02cc\u0254\u0279s\u1d7bz ju kw\u02c8\u026a\u0279i, \u00e6nd n\u02c8O d\u02c8AT\u0259d\u02cc\u0251\u0261 k\u0279\u0259d\u02c8\u025bn\u02a7\u1d4alz \u0251\u0279 s\u02c8\u025bnt t\u0259 \u00f0\u0259 m\u02c8\u0251d\u1d4al p\u0279\u0259v\u02c8Id\u0259\u0279."
+        "d\u02c8AT\u0259d\u02cc\u0251\u0261 p\u0259\u0279m\u02c8\u026a\u0283\u0259nz st\u02c8\u026al \u0259pl\u02c8I. k\u0279\u0259d\u02c8\u025bn\u02a7\u1d4alz \u0251\u0279 n\u02cc\u0251t s\u02c8\u025bnt t\u0259 \u00f0\u0259 m\u02c8\u0251d\u1d4al."
       ],
       [
-        "\u026an\u02c8Ab\u1d4al \u0254\u0279 d\u0259s\u02c8Ab\u1d4al \u0261\u0279\u02c8ups \u028cv \u02cc\u025bms\u02ccip\u02c8i t\u02c8ulz s\u02ccO \u00f0i \u02c8A\u02a4\u1d4ant s\u02c8iz \u02c8Onli \u00f0\u0259 d\u02c8AT\u0259d\u02cc\u0251\u0261 p\u0279\u02c8\u0251d\u02cc\u028ckts j\u028a\u0279 t\u02c8im n\u02c8idz."
+        "\u026an\u02c8Ab\u1d4al \u02c8Onli \u00f0\u0259 t\u02c8uls\u025bts \u00f0\u0259 t\u02c8im n\u02c8idz."
       ],
       [
-        "\u00f0\u0259 pl\u02c8\u028c\u0261\u026an \u026az \u026an p\u0279\u02c8ivj\u02ccu. \u00f0\u0259 s\u02c8\u025c\u0279v\u0259\u0279 \u026az h\u02cc\u026ap\u0259\u02c8\u025bl\u0259\u02a4\u0259b\u1d4al, b\u02cc\u028ct ju \u02c8On k\u0259mpl\u02c8I\u0259ns f\u0254\u0279 k\u0259n\u02c8\u025bkt\u1d7bd t\u02c8ulz, \u00e6nd \u00f0\u0259 \u0261\u02c8\u028cv\u0259\u0279nm\u0259nt s\u02c8Its \u0251\u0279 \u02cc\u028cns\u0259p\u02c8\u0254\u0279T\u1d7bd."
+        "\u02cc\u026at \u026az \u026an p\u0279\u02c8ivj\u02ccu. j\u02ccu \u02c8On k\u0259mpl\u02c8I\u0259ns, \u00e6nd \u0261\u02c8\u028cv\u0259\u0279nm\u0259nt s\u02c8Its \u0251\u0279 \u02cc\u028cns\u0259p\u02c8\u0254\u0279T\u1d7bd."
       ]
     ],
-    "phonemesSha256": "de735b677212027443cb4f9ba0b13a7cf2d03b60c719c746f193426b97b2cf33",
+    "phonemesSha256": "7797a2f67b78abee4b7c6ed309a451df59de460e38ee90663f1dc2f933f59b1c",
     "phonemizer": "misaki",
     "profileId": "am_michael",
+    "recipe": [
+      {
+        "voiceId": "am_michael",
+        "weight": 1.0
+      }
+    ],
     "speed": 1,
     "spokenSegments": [
-      "The Datadog plugin and connector let Claude query Datadog logs, metrics, traces, dashboards and monitors through the Datadog MCP Server.",
-      "The Datadog MCP Server links your observability data to any agent that speaks the Model Context Protocol, so you ask instead of clicking through screens.",
-      "Claude, including co-work, uses the official connector. Claude Code installs the plugin from the official Anthropic marketplace.",
-      "Choose your Datadog site and sign in with OAuth. Keys are supported, and older manual servers or custom connectors should be removed first.",
-      "You need Datadog permissions for the resources you query, and no Datadog credentials are sent to the model provider.",
-      "Enable or disable groups of MCP tools so the agent sees only the Datadog products your team needs.",
-      "The plugin is in Preview. The server is HIPAA-eligible, but you own compliance for connected tools, and the government sites are unsupported."
+      "Claude can ask Datadog for logs, metrics, traces, and monitors through MCP.",
+      "Ask for the observability data instead of clicking through screens.",
+      "co-work uses the official connector. Claude Code uses the marketplace plugin.",
+      "Sign in with OAuth and remove older manual servers first.",
+      "Datadog permissions still apply. Credentials are not sent to the model.",
+      "Enable only the toolsets the team needs.",
+      "It is in preview. You own compliance, and government sites are unsupported."
     ],
     "voiceTensorSha256": "1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1"
   },
   "voiceProfile": {
+    "description": "Stock Kokoro English style pack.",
     "id": "am_michael",
+    "kind": "stock",
     "language": "a",
-    "name": "Michael",
+    "name": "Michael (stock, US)",
     "pronunciations": {
       "Cowork": "co-work"
     },

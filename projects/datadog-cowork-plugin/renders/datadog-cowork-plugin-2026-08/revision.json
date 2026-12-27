@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "datadog-cowork-plugin",
+  "title": "datadog-cowork-plugin-2026-08",
+  "year": 2026,
+  "number": 8,
+  "createdAt": "2026-12-09T16:19:38.278Z",
+  "pipeline": "core-release",
+  "status": "current",
+  "source": "qc/revisions/datadog-cowork-plugin-2026-08",
+  "contentDigest": "67939a86f721d52ff3a10dd69600014091803e0d2cde8b46b5a81dd031bcab58",
+  "outputs": [
+    {
+      "path": "datadog-cowork-plugin-2026-08-am_michael-kokoro_onnx.vtt",
+      "role": "captions",
+      "digest": "35fd8fd3a8d68b601732f6c9667e7009ee6f7783a952321210ade049e5f4e283",
+      "byteSize": 785,
+      "mediaType": "text/vtt"
+    },
+    {
+      "path": "datadog-cowork-plugin-2026-08-am_michael-kokoro_onnx.mp4",
+      "role": "video",
+      "digest": "f45a29a340c77d1d7cfbac10081e4c647026479dfd79ff2cb8affd2f9f937b92",
+      "byteSize": 6288235,
+      "mediaType": "video/mp4",
+      "durationSeconds": 40,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro_onnx",
+        "profileId": "am_michael",
+        "voiceName": "Michael (stock, US)"
+      },
+      "releaseDigest": "3870e5fb086f4d6024d3f08fe7359361851c6791b759e4126faba70130e2e732",
+      "package": "release",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 6.567
+        },
+        {
+          "id": "what-it-is",
+          "startSeconds": 6.567,
+          "endSeconds": 12
+        },
+        {
+          "id": "where-it-runs",
+          "startSeconds": 12,
+          "endSeconds": 18.567
+        },
+        {
+          "id": "setup",
+          "startSeconds": 18.567,
+          "endSeconds": 24.067
+        },
+        {
+          "id": "access",
+          "startSeconds": 24.067,
+          "endSeconds": 29.9
+        },
+        {
+          "id": "control",
+          "startSeconds": 29.9,
+          "endSeconds": 33.7
+        },
+        {
+          "id": "risk",
+          "startSeconds": 33.7,
+          "endSeconds": 40
+        }
+      ],
+      "captions": "datadog-cowork-plugin-2026-08-am_michael-kokoro_onnx.vtt"
+    }
+  ],
+  "notes": [
+    "Rendered 1 complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.",
+    "Render profile: full (30 fps).",
+    "Promoted am_michael-kokoro_onnx to release/; the other variant packages remain local under qc/revisions/datadog-cowork-plugin-2026-08."
+  ]
+}

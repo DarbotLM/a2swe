@@ -9,7 +9,7 @@
   },
   "provenance": {
     "contentId": "copilot-studio-build-to-copilot",
-    "contentDigest": "e61bf0d1cb12da328a92c9cf4c14a146eb574c10191546866ead799703ba7ceb",
+    "contentDigest": "1850ef4c3cdf8e8b8567f326f8dc83407aca6c5b99fa6fbc2eb8786d23402337",
     "domainDigest": "9d0ec21651d565168374e63e9822e1320a2f0dbfc406cfb1d0d5dce8415a7d6c",
     "canonicalFacts": "canonical/content-ir.json",
     "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
@@ -28,14 +28,14 @@
       "projectId": "copilot-studio-build-to-copilot",
       "front": {
         "title": "Copilot Studio to Microsoft 365 Copilot: a step-by-step build guide — Present · Makers, solution architects and Power Platform administrators",
-        "detail": "Makers, solution architects and Power Platform administrators · facts e61bf0d1cb12"
+        "detail": "Makers, solution architects and Power Platform administrators · facts 1850ef4c3cdf"
       },
       "back": {
         "path": "projects/copilot-studio-build-to-copilot/release/outputs/audience/technical-operations/present.html",
         "format": "html",
         "mediaType": "text/html",
-        "byteSize": 20614,
-        "modifiedAt": "2026-11-20T13:31:02.927Z"
+        "byteSize": 18976,
+        "modifiedAt": "2026-12-09T16:19:21.625Z"
       },
       "layout": {
         "type": "adaptive-flipcard",
@@ -61,14 +61,14 @@
       "projectId": "copilot-studio-build-to-copilot",
       "front": {
         "title": "Copilot Studio to Microsoft 365 Copilot: a step-by-step build guide — Human wiki · Makers, solution architects and Power Platform administrators",
-        "detail": "Makers, solution architects and Power Platform administrators · facts e61bf0d1cb12"
+        "detail": "Makers, solution architects and Power Platform administrators · facts 1850ef4c3cdf"
       },
       "back": {
         "path": "projects/copilot-studio-build-to-copilot/release/outputs/audience/technical-operations/wiki.html",
         "format": "html",
         "mediaType": "text/html",
-        "byteSize": 19317,
-        "modifiedAt": "2026-11-20T13:31:02.927Z"
+        "byteSize": 17679,
+        "modifiedAt": "2026-12-09T16:19:21.625Z"
       },
       "layout": {
         "type": "adaptive-flipcard",
@@ -94,14 +94,14 @@
       "projectId": "copilot-studio-build-to-copilot",
       "front": {
         "title": "Copilot Studio to Microsoft 365 Copilot: a step-by-step build guide — Wiki source",
-        "detail": "Makers, solution architects and Power Platform administrators · facts e61bf0d1cb12"
+        "detail": "Makers, solution architects and Power Platform administrators · facts 1850ef4c3cdf"
       },
       "back": {
         "path": "projects/copilot-studio-build-to-copilot/release/outputs/audience/technical-operations/wiki.md",
         "format": "markdown",
         "mediaType": "text/markdown",
-        "byteSize": 15437,
-        "modifiedAt": "2026-11-20T13:31:02.927Z"
+        "byteSize": 13799,
+        "modifiedAt": "2026-12-09T16:19:21.625Z"
       },
       "layout": {
         "type": "adaptive-flipcard",
@@ -121,7 +121,7 @@
     }
   ],
   "title": "Copilot Studio to Microsoft 365 Copilot: a step-by-step build guide",
-  "summary": "Build in Copilot Studio, surface in Copilot. This guide walks through building a workflow, an app and an agent, then publishing the agent so people can find and use it inside Microsoft 365 Copilot.",
+  "summary": "A builder starts in Copilot Studio and finishes inside Microsoft 365 Copilot.",
   "canonicalDecision": "Adopt a repeatable build-publish-surface path for workflows, apps and agents.",
   "perspective": {
     "decisionFocus": "Agree architectural fit and tenant readiness, name engineering and administration owners, and define a shared validation gate.",
@@ -360,7 +360,7 @@
     {
       "sectionId": "pick-blocks",
       "title": "Pick the building blocks and harness",
-      "body": "Start by mapping the job. Use an agent for conversation and judgment, a workflow for repeatable steps, and an app for structured data entry. Reasoning-heavy work runs on the Microsoft Copilot harness; rule-based classic agents and agent flows run on the standard harness.",
+      "body": "Use an agent for judgment and a workflow for repeatable steps.",
       "claimIds": [
         "c1",
         "c2"
@@ -410,7 +410,7 @@
     {
       "sectionId": "build-workflow",
       "title": "Build the workflow",
-      "body": "In Copilot Studio select Workflows, then New workflow. Add a trigger and at least one action in the visual designer. To let an agent use it, start the workflow with the When an agent calls the workflow trigger. Classic agents use deterministic agent flows instead.",
+      "body": "Add a trigger and one action.",
       "claimIds": [
         "c2",
         "c3"
@@ -460,7 +460,7 @@
     {
       "sectionId": "build-app",
       "title": "Build the app",
-      "body": "Describe the app in plain language. Copilot Studio may ask clarifying questions, then generates an interactive preview you refine through conversation. Publish and share it with selected people. Sharing never grants data access a user did not already have. App creation is still in preview.",
+      "body": "Publish the app to selected people. Apps are still in preview.",
       "claimIds": [
         "c4"
       ],
@@ -498,7 +498,7 @@
     {
       "sectionId": "build-agent",
       "title": "Build the agent",
-      "body": "Create the agent by describing it in your own words; Copilot Studio drafts its name, description and instructions. Add knowledge, then add your workflow as a tool so the agent can act. Test in the test chat, change instructions, and test again until answers are right.",
+      "body": "Add knowledge and the workflow, then retest.",
       "claimIds": [
         "c1",
         "c5"
@@ -545,7 +545,7 @@
     {
       "sectionId": "publish",
       "title": "Publish the agent",
-      "body": "Select Publish and confirm. Publishing updates every channel connected to the agent, so republish after each change. Keep the default Authenticate with Microsoft option, which uses Microsoft Entra ID for Teams and Microsoft Copilot with no manual setup.",
+      "body": "Publish with Microsoft authentication for Teams and Copilot.",
       "claimIds": [
         "c6"
       ],
@@ -582,7 +582,7 @@
     {
       "sectionId": "connect-copilot",
       "title": "Connect to Microsoft 365 Copilot",
-      "body": "Open the Teams and Microsoft Copilot channel panel. Keep Make agent available in Microsoft Copilot selected, or the agent only reaches Teams. Select Add channel, then See agent in Teams and Add. In Copilot, type @, pick the agent, and ask.",
+      "body": "Keep it available in Copilot, or it reaches only Teams.",
       "claimIds": [
         "c7"
       ],
@@ -620,7 +620,7 @@
     {
       "sectionId": "surface-copilot",
       "title": "How it surfaces in Copilot",
-      "body": "Connected agents join the Microsoft plugin registry. Share them and they appear under Shared with you in the Microsoft 365 Agent Store. Submit for admin approval to appear in Built by your org. Content updates then need only a republish. Workflows surface through the agents that call them.",
+      "body": "Admin approval lists it for the organization.",
       "claimIds": [
         "c3",
         "c8"

@@ -5,16 +5,16 @@
       "speech_boundary_fade"
     ],
     "after": {
-      "dcOffset": -4.913880934098724e-12,
-      "highFrequencyRatio8k": 0.0009479911727126951,
-      "rmsDbfs": -27.865323732811575,
-      "spectralFlatness": 1.2896710878579145e-07
+      "dcOffset": -1.3572931840954983e-11,
+      "highFrequencyRatio8k": 0.00040736237173343086,
+      "rmsDbfs": -28.312876270258414,
+      "spectralFlatness": 3.4187530518768105e-08
     },
     "before": {
-      "dcOffset": 1.2228261766722426e-05,
-      "highFrequencyRatio8k": 0.0009478764649090212,
-      "rmsDbfs": -27.86458030681581,
-      "spectralFlatness": 1.196973719293871e-07
+      "dcOffset": 1.0715182725107297e-05,
+      "highFrequencyRatio8k": 0.00040728367375457615,
+      "rmsDbfs": -28.31225698591737,
+      "spectralFlatness": 2.925194437797389e-08
     },
     "mode": "auto",
     "policy": {
@@ -23,51 +23,51 @@
     }
   },
   "audioFile": "public/assets/microsoft/audio.wav",
-  "audioSha256": "4e12d96f1e7b3be7a075d96fd4cb6fac8b19b1b05f47732ce41285c0c3e10f92",
+  "audioSha256": "516558adc7c8bee269a96a2822b2cd64da4304980714ae4ad5519f98aa19c79a",
   "channels": 2,
   "cleanupPolicy": {
     "lowpassHz": "11500",
     "mode": "auto"
   },
-  "contentDigest": "9494c89fcb97bc67b3ce35173161b87599e9429756ef2746e43208c22a2247aa",
-  "durationSeconds": 67.725,
+  "contentDigest": "b6700899406b1f9e98cc6ed9990bb4ab6b3e067ee4474729e6809addab5df148",
+  "durationSeconds": 42.725,
   "engine": "kokoro_onnx",
   "forks": {
     "kokoro": {
       "installed_source": {
         "archive_info": {},
-        "url": "https://github.com/dayour/kokoro/releases/download/py314-2026.09.17/kokoro-0.9.4-py3-none-any.whl"
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro-0.9.4-py3-none-any.whl"
       },
-      "locked_wheel_sha256": "f43902798ad657b619f6a955f4ea3d9cead771b1a58e4082023c29bfd486626f",
-      "url": "https://github.com/dayour/kokoro/releases/download/py314-2026.09.17/kokoro-0.9.4-py3-none-any.whl",
+      "locked_wheel_sha256": "b0ea575ec5f6a15370df4a966ea83435bf0154e04734e5d78ff6b0b059b6b4dc",
+      "url": "https://github.com/DarbotLM/kokoro/commit/af3f19bff5ecc3cdba4a7be3cbb242ef59f632da",
       "version": "0.9.4"
     },
     "kokoro-onnx": {
       "installed_source": {
         "archive_info": {},
-        "url": "https://github.com/dayour/kokoro-onnx/releases/download/py314-2026.09.17/kokoro_onnx-0.6.1-py3-none-any.whl"
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro_onnx-0.6.1-py3-none-any.whl"
       },
-      "locked_wheel_sha256": "398c623fa238acb508798a2887022d5a5216de58c7bbe0f2a0d7f28f9de08c1d",
-      "url": "https://github.com/dayour/kokoro-onnx/releases/download/py314-2026.09.17/kokoro_onnx-0.6.1-py3-none-any.whl",
+      "locked_wheel_sha256": "94e3584e4b514896b43cd1fd851b160ead3a30b76b7c0144ab50fb86d2c1b702",
+      "url": "https://github.com/DarbotLM/kokoro-onnx/commit/40906b172c7cecff3713f8ecae2e5c9a12687717",
       "version": "0.6.1"
     },
     "misaki": {
       "installed_source": {
         "archive_info": {},
-        "url": "https://github.com/dayour/misaki/releases/download/py314-2026.09.17/misaki-0.9.4%2Bpy314.1-py3-none-any.whl"
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/misaki-0.9.4+py315.1-py3-none-any.whl"
       },
-      "locked_wheel_sha256": "931dad3ff39b246a3920963b2812f03994f6cef49de71467670f39a10f964c2f",
-      "url": "https://github.com/dayour/misaki/releases/download/py314-2026.09.17/misaki-0.9.4%2Bpy314.1-py3-none-any.whl",
-      "version": "0.9.4+py314.1"
+      "locked_wheel_sha256": "4d1dc31ddc95237dee127777154a168fa9d88bad43a5d8a7a5a2baf0153c7581",
+      "url": "https://github.com/DarbotLM/misaki/commit/71ce0f636d5ea3ce58dd9b94e35a99f519f2197c",
+      "version": "0.9.4+py315.1"
     }
   },
   "inputSampleRate": 24000,
-  "interpreter": "C:\\Users\\dayour\\Downloads\\anything2explainer-main\\a2swe\\.venv\\Scripts\\python.exe",
+  "interpreter": "G:\\a2swe\\.a2swe\\speech315\\python.exe",
   "mastering": {
-    "gainDb": 8.54,
-    "inputLufs": -24.29,
-    "limitedSampleRatio": 0.02489,
-    "maxLimiterReductionDb": 4.36,
+    "gainDb": 8.83,
+    "inputLufs": -24.58,
+    "limitedSampleRatio": 0.0291,
+    "maxLimiterReductionDb": 4.72,
     "outputLufs": -16.03,
     "outputTruePeakDbtp": -1.5,
     "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
@@ -76,102 +76,113 @@
   },
   "models": {
     "voices": {
-      "path": "C:\\Users\\dayour\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
+      "path": "C:\\Users\\darbot\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
       "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
     },
     "weights": {
-      "path": "C:\\Users\\dayour\\Downloads\\kokoro-onnx\\kokoro-v1.0.onnx",
-      "sha256": "38d9b475042451924cfc9313cdf1e996da27228ab51ffa96a69e7ac7c6942bfa"
+      "path": "C:\\Users\\darbot\\AppData\\Local\\a2swe\\toolbox\\models\\kokoro-v1.0.onnx",
+      "sha256": "de99a5b87963ecf31efd0bf02f0f61b79fb03de061273cb1caaea8d90f7d27a4"
     }
   },
-  "narrationSha256": "f21760e44a662ea6990c89c21359c0216f622db2c58275ee5b633535ec83c3de",
+  "narrationSha256": "9cd5454565c2cbfc65986760f4d8b4394afadb9abdf2138b52d9e48d52ae3bab",
   "producer": "scripts/synthesize-audio.py",
-  "producerSha256": "9b340609806cafabe92280b3cbd57966f31c3700266f327d6e68193a185b2b4c",
-  "python": "3.14.7",
+  "producerSha256": "707a6becc5bdd8f940a5ed8fbfcd67f1951fbcb4750788d001a0836597d73c3f",
+  "python": "3.15.2",
   "rawAudio": {
-    "dc": 1.222825545720341e-05,
-    "peak": 0.5189668536186218,
-    "rms": 0.04043859431277589
+    "dc": 1.0715179512649874e-05,
+    "peak": 0.5240530371665955,
+    "rms": 0.038407048311814504
   },
   "requestedDurationSeconds": 60.0,
-  "requirementsLockSha256": "30248e0fcbac29821c201dd4469354f681c0cc0fb240a5485841a8f8ea790a01",
+  "requirementsLockSha256": "0dad9987e0adc0574ed09bfa475005edf2828c21ac06f168664384bb5fb58d8c",
   "sampleRate": 48000,
   "schemaVersion": "1.0.0",
   "segments": [
     {
-      "endSeconds": 13.175,
+      "endSeconds": 8.775,
       "index": 0,
       "sceneId": "title",
       "startSeconds": 0.25,
-      "text": "Bottom line: Microsoft is a portfolio, not one system; first map the need to Windows, Microsoft 365, Azure or Copilot, then verify entitlements early."
+      "text": "Does this need Windows, Microsoft 365, Azure, or Copilot? Map the need, then verify entitlements."
     },
     {
-      "endSeconds": 26.475,
+      "endSeconds": 17.675,
       "index": 1,
       "sceneId": "windows-layer",
-      "startSeconds": 13.725,
-      "text": "Start with Windows when the decision is the PC experience: devices, desktop, apps and user productivity. It anchors the endpoint for users, not every cloud service."
+      "startSeconds": 9.325,
+      "text": "Windows is the PC layer: devices, desktop, apps, and user productivity, not every cloud service."
     },
     {
-      "endSeconds": 40.6,
+      "endSeconds": 26.275,
       "index": 2,
       "sceneId": "work-layer",
-      "startSeconds": 27.025,
-      "text": "Use Microsoft 365 when the need is everyday work: Office apps, email, files, meetings, sharing and collaboration. It packages work services, not custom infrastructure."
+      "startSeconds": 18.225,
+      "text": "Microsoft 365 is everyday work: Office apps, email, files, meetings, and collaboration."
     },
     {
-      "endSeconds": 53.45,
+      "endSeconds": 33.75,
       "index": 3,
       "sceneId": "azure-layer",
-      "startSeconds": 41.15,
-      "text": "Use Azure when applications need cloud services: compute, storage, data and AI categories. It is the builder layer for apps and managed resources for teams."
+      "startSeconds": 26.825,
+      "text": "Azure supplies compute, storage, data, and AI when applications need cloud services."
     },
     {
-      "endSeconds": 67.225,
+      "endSeconds": 42.225,
       "index": 4,
       "sceneId": "copilot-layer",
-      "startSeconds": 54.0,
-      "text": "Treat Copilot as AI assistance that sits inside selected workflows and licenses. Confirm access, grounding, service availability and subscription before commitments."
+      "startSeconds": 34.3,
+      "text": "Copilot assists selected workflows and licenses. Confirm access and grounding before any commitment."
     }
   ],
+  "speechRuntimeSha256": "a9e6106191c935032636fc52d1b15feb26695b8c6ac0aefa59e96c1d783923a7",
+  "speechSourcesSha256": "99a2b9ae4160db8d625c38b32ad0ac488d4b3174170500ac88912f446ed3191a",
   "voice": {
     "lang": "a",
     "phonemeSegments": [
       [
-        "b\u02c8\u0251T\u0259m l\u02c8In: m\u02c8Ik\u0279\u0259s\u02cc\u0251ft \u026az \u0250 p\u0254\u0279tf\u02c8OliO, n\u02cc\u0251t w\u02c8\u028cn s\u02c8\u026ast\u0259m; f\u02c8\u025c\u0279st m\u02c8\u00e6p \u00f0\u0259 n\u02c8id t\u0259 w\u02c8\u026andOz, m\u02c8Ik\u0279\u0259s\u02cc\u0251ft \u03b8\u0279\u02c8i s\u02c8\u026aksti f\u02c8Iv, \u02c8\u00e6\u0292\u0259\u0279 \u0254\u0279 k\u02c8Op\u02ccIl\u0259t, \u00f0\u02c8\u025bn v\u02c8\u025b\u0279\u0259f\u02ccI \u026ant\u02c8IT\u1d4alm\u0259nts \u02c8\u025c\u0279li."
+        "d\u02c8\u028cz \u00f0\u026as n\u02c8id w\u02c8\u026andOz, m\u02c8Ik\u0279\u0259s\u02cc\u0251ft \u03b8\u0279\u02c8i s\u02c8\u026aksti f\u02c8Iv, \u02c8\u00e6\u0292\u0259\u0279, \u0254\u0279 k\u02c8O p\u02c8Il\u0259t? m\u02c8\u00e6p \u00f0\u0259 n\u02c8id, \u00f0\u02c8\u025bn v\u02c8\u025b\u0279\u0259f\u02ccI \u026ant\u02c8IT\u1d4alm\u0259nts."
       ],
       [
-        "st\u02c8\u0251\u0279t w\u026a\u00f0 w\u02c8\u026andOz w\u02cc\u025bn \u00f0\u0259 d\u0259s\u02c8\u026a\u0292\u1d4an \u026az \u00f0\u0259 p\u02ccis\u02c8i \u026aksp\u02c8\u026a\u0279i\u0259ns: d\u0259v\u02c8Is\u1d7bz, d\u02c8\u025bskt\u02cc\u0251p, \u02c8\u00e6ps \u00e6nd j\u02c8uz\u0259\u0279 p\u0279\u02cc\u0251d\u0259kt\u02c8\u026av\u0259Ti. \u02cc\u026at \u02c8\u00e6\u014bk\u0259\u0279z \u00f0i \u02c8\u025bndpYnt f\u0254\u0279 j\u02c8uz\u0259\u0279z, n\u02cc\u0251t \u02c8\u025bv\u0259\u0279i kl\u02c8Wd s\u02c8\u025c\u0279v\u0259s."
+        "w\u02c8\u026andOz \u026az \u00f0\u0259 p\u02ccis\u02c8i l\u02c8A\u0259\u0279: d\u0259v\u02c8Is\u1d7bz, d\u02c8\u025bskt\u02cc\u0251p, \u02c8\u00e6ps, \u00e6nd j\u02c8uz\u0259\u0279 p\u0279\u02cc\u0251d\u0259kt\u02c8\u026av\u0259Ti, n\u02cc\u0251t \u02c8\u025bv\u0259\u0279i kl\u02c8Wd s\u02c8\u025c\u0279v\u0259s."
       ],
       [
-        "j\u02c8uz m\u02c8Ik\u0279\u0259s\u02cc\u0251ft \u03b8\u0279\u02c8i s\u02c8\u026aksti f\u02c8Iv w\u02cc\u025bn \u00f0\u0259 n\u02c8id \u026az \u02c8\u025bv\u0279id\u02ccA w\u02c8\u025c\u0279k: \u02c8\u0254f\u0259s \u02c8\u00e6ps, \u02c8im\u02ccAl, f\u02c8Ilz, m\u02c8iT\u026a\u014bz, \u0283\u02c8\u025b\u0279\u026a\u014b \u00e6nd k\u0259l\u02cc\u00e6b\u0259\u0279\u02c8A\u0283\u0259n. \u02cc\u026at p\u02c8\u00e6k\u026a\u02a4\u1d7bz w\u02c8\u025c\u0279k s\u02c8\u025c\u0279v\u0259s\u1d7bz, n\u02cc\u0251t k\u02c8\u028cst\u0259m \u02c8\u026anf\u0279\u0259st\u0279\u02cc\u028ck\u02a7\u0259\u0279."
+        "m\u02c8Ik\u0279\u0259s\u02cc\u0251ft \u03b8\u0279\u02c8i s\u02c8\u026aksti f\u02c8Iv \u026az \u02c8\u025bv\u0279id\u02ccA w\u02c8\u025c\u0279k: \u02c8\u0254f\u0259s \u02c8\u00e6ps, \u02c8im\u02ccAl, f\u02c8Ilz, m\u02c8iT\u026a\u014bz, \u00e6nd k\u0259l\u02cc\u00e6b\u0259\u0279\u02c8A\u0283\u0259n."
       ],
       [
-        "j\u02c8uz \u02c8\u00e6\u0292\u0259\u0279 w\u02cc\u025bn \u02cc\u00e6pl\u0259k\u02c8A\u0283\u0259nz n\u02c8id kl\u02c8Wd s\u02c8\u025c\u0279v\u0259s\u1d7bz: k\u0259mpj\u02c8ut, st\u02c8\u0254\u0279\u026a\u02a4, d\u02c8AT\u0259 \u00e6nd \u0250 \u02c8I k\u02c8\u00e6T\u0259\u0261\u02cc\u0254\u0279iz. \u02cc\u026at \u026az \u00f0\u0259 b\u02c8\u026ald\u0259\u0279 l\u02c8A\u0259\u0279 f\u0254\u0279 \u02c8\u00e6ps \u00e6nd m\u02c8\u00e6n\u026a\u02a4d \u0279\u02c8is\u02cc\u0254\u0279s\u1d7bz f\u0254\u0279 t\u02c8imz."
+        "\u02c8\u00e6\u0292\u0259\u0279 s\u0259pl\u02c8Iz k\u0259mpj\u02c8ut, st\u02c8\u0254\u0279\u026a\u02a4, d\u02c8AT\u0259, \u00e6nd \u0250 \u02ccI w\u02cc\u025bn \u02cc\u00e6pl\u0259k\u02c8A\u0283\u0259nz n\u02c8id kl\u02c8Wd s\u02c8\u025c\u0279v\u0259s\u1d7bz."
       ],
       [
-        "t\u0279\u02c8it k\u02c8Op\u02ccIl\u0259t \u00e6z \u02c8A \u02c8I \u0259s\u02c8\u026ast\u1d4ans \u00f0\u00e6t s\u02c8\u026ats \u026ans\u02c8Id s\u0259l\u02c8\u025bkt\u1d7bd w\u02c8\u025c\u0279kfl\u02ccOz \u00e6nd l\u02c8Is\u1d4ans\u1d7bz. k\u0259nf\u02c8\u025c\u0279m \u02c8\u00e6ks\u02cc\u025bs, \u0261\u0279\u02c8Wnd\u026a\u014b, s\u02c8\u025c\u0279v\u0259s \u0259v\u02ccAl\u0259b\u02c8\u026al\u0259Ti \u00e6nd s\u0259bsk\u0279\u02c8\u026ap\u0283\u0259n b\u0259f\u02c8\u0254\u0279 k\u0259m\u02c8\u026atm\u1d4ants."
+        "k\u02c8O p\u02c8Il\u0259t \u0259s\u02c8\u026asts s\u0259l\u02c8\u025bkt\u1d7bd w\u02c8\u025c\u0279kfl\u02ccOz \u00e6nd l\u02c8Is\u1d4ans\u1d7bz. k\u0259nf\u02c8\u025c\u0279m \u02c8\u00e6ks\u02cc\u025bs \u00e6nd \u0261\u0279\u02c8Wnd\u026a\u014b b\u0259f\u02c8\u0254\u0279 \u02c8\u025bni k\u0259m\u02c8\u026atm\u1d4ant."
       ]
     ],
-    "phonemesSha256": "ace9f6f56325a2434b49c57eebd2bad27e40f20cbb63eb25ad87e6028de80dad",
+    "phonemesSha256": "c48d4c1e58e4ddec9fad29e86c1e264f5c77dcc60718f04548bc31875c2a0d8e",
     "phonemizer": "misaki",
     "profileId": "am_michael",
+    "recipe": [
+      {
+        "voiceId": "am_michael",
+        "weight": 1.0
+      }
+    ],
     "speed": 1,
     "spokenSegments": [
-      "Bottom line: Microsoft is a portfolio, not one system; first map the need to Windows, Microsoft three sixty five, Azure or Copilot, then verify entitlements early.",
-      "Start with Windows when the decision is the PC experience: devices, desktop, apps and user productivity. It anchors the endpoint for users, not every cloud service.",
-      "Use Microsoft three sixty five when the need is everyday work: Office apps, email, files, meetings, sharing and collaboration. It packages work services, not custom infrastructure.",
-      "Use Azure when applications need cloud services: compute, storage, data and A I categories. It is the builder layer for apps and managed resources for teams.",
-      "Treat Copilot as A I assistance that sits inside selected workflows and licenses. Confirm access, grounding, service availability and subscription before commitments."
+      "Does this need Windows, Microsoft three sixty five, Azure, or co pilot? Map the need, then verify entitlements.",
+      "Windows is the PC layer: devices, desktop, apps, and user productivity, not every cloud service.",
+      "Microsoft three sixty five is everyday work: Office apps, email, files, meetings, and collaboration.",
+      "Azure supplies compute, storage, data, and A I when applications need cloud services.",
+      "co pilot assists selected workflows and licenses. Confirm access and grounding before any commitment."
     ],
     "voiceTensorSha256": "1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1"
   },
   "voiceProfile": {
+    "description": "Stock Kokoro English style pack.",
     "id": "am_michael",
+    "kind": "stock",
     "language": "a",
-    "name": "Michael",
+    "name": "Michael (stock, US)",
     "pronunciations": {
       "AI": "A I",
+      "Copilot": "co pilot",
       "Cowork": "co-work",
       "Microsoft 365": "Microsoft three sixty five"
     },

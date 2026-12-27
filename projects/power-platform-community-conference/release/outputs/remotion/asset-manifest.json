@@ -1,26 +1,28 @@
 {
   "schemaVersion": "1.0.0",
-  "contentDigest": "3e1c2db6ae414d9533dea5ea0757472d4b0ba594ca5a5b45d74bf13dc0ed34ee",
+  "contentDigest": "432282619e3a61328d3df6976090e99dde79dca44f8a8508a7fbc67388c5b491",
   "audio": {
     "required": true,
     "path": "public/assets/power-platform-community-conference/audio.wav",
     "metadataPath": "audio/narration-metadata.json",
     "narrationManifestPath": "speech/narration-manifest.json",
-    "narrationSha256": "8beab5bfc3e205ace699ac7f074e32c35f7e3190e38c8e07156af7eb90fcc6ad",
-    "expectedDurationSeconds": 63,
+    "narrationSha256": "a5243d21be32c15c5fe122d5b0f75abb58357609647e8e2d0885a048f98aa0a5",
+    "expectedDurationSeconds": 44.2,
     "maxDurationDriftSeconds": 0.06666666666666667,
     "sampleRate": 48000,
     "voiceProfile": {
       "id": "am_michael",
-      "name": "Michael",
+      "name": "Michael (stock, US)",
       "language": "a",
       "speed": 1,
+      "kind": "stock",
+      "description": "Stock Kokoro English style pack.",
       "pronunciations": {
         "Cowork": "co-work",
         "PPCC": "P P C C"
       }
     },
-    "source": "Generated locally from digest-bound narration via Python 3.14 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
+    "source": "Generated locally from digest-bound narration via Python 3.15 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
     "digestBoundInContentIR": true,
     "command": "npm run audio"
   },

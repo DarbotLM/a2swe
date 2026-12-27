@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "microsoft-plugin-architecture",
+  "title": "microsoft-plugin-architecture-2026-08",
+  "year": 2026,
+  "number": 8,
+  "createdAt": "2026-12-09T17:07:06.526Z",
+  "pipeline": "core-release",
+  "status": "current",
+  "source": "qc/revisions/microsoft-plugin-architecture-2026-08",
+  "contentDigest": "6d1a7cec7719de2b7fa5dea4d3d8da22147483374263efc94a54550d55e7785d",
+  "outputs": [
+    {
+      "path": "microsoft-plugin-architecture-2026-08-am_michael-kokoro_onnx.vtt",
+      "role": "captions",
+      "digest": "e3a54c032fe74559159fbacaae6e31a7a0a28322ada8ae2e9eb0bd1ecfc3c67c",
+      "byteSize": 811,
+      "mediaType": "text/vtt"
+    },
+    {
+      "path": "microsoft-plugin-architecture-2026-08-am_michael-kokoro_onnx.mp4",
+      "role": "video",
+      "digest": "8abbc164c3068461d52d2ab6399a4cd428a9d0b6a63964516d67dacaae0b1735",
+      "byteSize": 7132541,
+      "mediaType": "video/mp4",
+      "durationSeconds": 46.72,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro_onnx",
+        "profileId": "am_michael",
+        "voiceName": "Michael (stock, US)"
+      },
+      "releaseDigest": "a90fa32524c6937d59123b2e556bfb1561de5c07407d7cf21cd8bd9e2bae4e88",
+      "package": "release",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 7.8
+        },
+        {
+          "id": "three-routes",
+          "startSeconds": 7.8,
+          "endSeconds": 19.2
+        },
+        {
+          "id": "reuse-boundary",
+          "startSeconds": 19.2,
+          "endSeconds": 28
+        },
+        {
+          "id": "supported-paths",
+          "startSeconds": 28,
+          "endSeconds": 37.033
+        },
+        {
+          "id": "portfolio",
+          "startSeconds": 37.033,
+          "endSeconds": 46.7
+        }
+      ],
+      "captions": "microsoft-plugin-architecture-2026-08-am_michael-kokoro_onnx.vtt"
+    }
+  ],
+  "notes": [
+    "Rendered 1 complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.",
+    "Render profile: full (30 fps).",
+    "Promoted am_michael-kokoro_onnx to release/; the other variant packages remain local under qc/revisions/microsoft-plugin-architecture-2026-08."
+  ]
+}

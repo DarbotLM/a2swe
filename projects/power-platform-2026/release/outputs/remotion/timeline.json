@@ -4,14 +4,14 @@
   "width": 1920,
   "height": 1080,
   "sampleRate": 48000,
-  "durationInFrames": 2002,
+  "durationInFrames": 1288,
   "scenes": [
     {
       "id": "title",
       "kind": "title",
       "title": "Power Platform ALM: govern one release path",
-      "body": "Bottom line: use one ALM path; ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.",
-      "narration": "Bottom line: use one ALM path; ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.",
+      "body": "Move every solution to go-live on one ALM path: a managed artifact, target config, separate data, and a DLP check.",
+      "narration": "Move every solution to go-live on one ALM path: a managed artifact, target config, separate data, and a DLP check.",
       "claims": [
         "Power Platform ALM spans apps, automation, sites, agents and Dataverse; executives should manage it as one governed delivery path.",
         "Use source control as truth, build changes in unmanaged solutions, and export managed solutions as downstream build artifacts.",
@@ -118,17 +118,17 @@
       "visualId": null,
       "decision": "Fund one governed ALM path; ship managed artifacts and move data separately.",
       "startFrame": 0,
-      "durationInFrames": 423,
-      "endFrame": 423,
+      "durationInFrames": 329,
+      "endFrame": 329,
       "speechStartFrame": 8,
-      "speechEndFrame": 415
+      "speechEndFrame": 320
     },
     {
       "id": "one-platform",
       "kind": "section",
       "title": "1. One platform",
-      "body": "Treat the suite as one platform for apps, flows, sites, agents and Dataverse data. Put lifecycle, security, test and release choices in one clear decision frame.",
-      "narration": "Treat the suite as one platform for apps, flows, sites, agents and Dataverse data. Put lifecycle, security, test and release choices in one clear decision frame.",
+      "body": "Treat apps, flows, sites, agents, and Dataverse as one platform with one release frame.",
+      "narration": "Treat apps, flows, sites, agents, and Dataverse as one platform with one release frame.",
       "claims": [
         "Power Platform ALM spans apps, automation, sites, agents and Dataverse; executives should manage it as one governed delivery path."
       ],
@@ -155,18 +155,18 @@
       },
       "visualId": "01-one-platform",
       "decision": "Fund one governed ALM path; ship managed artifacts and move data separately.",
-      "startFrame": 423,
-      "durationInFrames": 383,
-      "endFrame": 806,
-      "speechStartFrame": 431,
-      "speechEndFrame": 797
+      "startFrame": 329,
+      "durationInFrames": 220,
+      "endFrame": 549,
+      "speechStartFrame": 337,
+      "speechEndFrame": 541
     },
     {
       "id": "managed-artifact",
       "kind": "section",
       "title": "2. Managed artifact",
-      "body": "Build change in an unmanaged solution, with source control as the source of truth. Export a managed solution as the build artifact that test and production receive.",
-      "narration": "Build change in an unmanaged solution, with source control as the source of truth. Export a managed solution as the build artifact that test and production receive.",
+      "body": "Build unmanaged, keep source control as truth, and export a managed solution for test and production.",
+      "narration": "Build unmanaged, keep source control as truth, and export a managed solution for test and production.",
       "claims": [
         "Use source control as truth, build changes in unmanaged solutions, and export managed solutions as downstream build artifacts."
       ],
@@ -203,18 +203,18 @@
       },
       "visualId": "02-managed-artifact",
       "decision": "Fund one governed ALM path; ship managed artifacts and move data separately.",
-      "startFrame": 806,
-      "durationInFrames": 378,
-      "endFrame": 1184,
-      "speechStartFrame": 814,
-      "speechEndFrame": 1175
+      "startFrame": 549,
+      "durationInFrames": 244,
+      "endFrame": 793,
+      "speechStartFrame": 557,
+      "speechEndFrame": 785
     },
     {
       "id": "config-and-data",
       "kind": "section",
       "title": "3. Config and data",
-      "body": "Keep configuration and business records on separate tracks. Set connections, references and variables per target, then migrate table rows, because solutions carry no data.",
-      "narration": "Keep configuration and business records on separate tracks. Set connections, references and variables per target, then migrate table rows, because solutions carry no data.",
+      "body": "Set connections per target, then migrate rows. Solutions carry no business data.",
+      "narration": "Set connections per target, then migrate rows. Solutions carry no business data.",
       "claims": [
         "Promote the same artifact through ordered stages; configure each target, and move Dataverse table records separately."
       ],
@@ -251,18 +251,18 @@
       },
       "visualId": "03-config-and-data",
       "decision": "Fund one governed ALM path; ship managed artifacts and move data separately.",
-      "startFrame": 1184,
-      "durationInFrames": 406,
-      "endFrame": 1590,
-      "speechStartFrame": 1192,
-      "speechEndFrame": 1581
+      "startFrame": 793,
+      "durationInFrames": 211,
+      "endFrame": 1004,
+      "speechStartFrame": 801,
+      "speechEndFrame": 995
     },
     {
       "id": "release-gate",
       "kind": "section",
       "title": "4. Release gate",
-      "body": "Automate with pipelines, or use Azure DevOps or GitHub when the route needs it. Before final production, check DLP policy, tests, analytics, approvals and licenses.",
-      "narration": "Automate with pipelines, or use Azure DevOps or GitHub when the route needs it. Before final production, check DLP policy, tests, analytics, approvals and licenses.",
+      "body": "Use pipelines, Azure DevOps, or GitHub. Before production, check DLP, tests, approvals, and licenses.",
+      "narration": "Use pipelines, Azure DevOps, or GitHub. Before production, check DLP, tests, approvals, and licenses.",
       "claims": [
         "Automate delivery with pipelines and CI/CD; Microsoft documentation points to Azure DevOps or GitHub for some scenarios.",
         "Before production, check DLP connector controls, tests, analytics, approvals and managed-environment licensing."
@@ -321,74 +321,60 @@
       },
       "visualId": "04-release-gate",
       "decision": "Fund one governed ALM path; ship managed artifacts and move data separately.",
-      "startFrame": 1590,
-      "durationInFrames": 412,
-      "endFrame": 2002,
-      "speechStartFrame": 1598,
-      "speechEndFrame": 1987
+      "startFrame": 1004,
+      "durationInFrames": 284,
+      "endFrame": 1288,
+      "speechStartFrame": 1012,
+      "speechEndFrame": 1273
     }
   ],
   "subtitleCues": [
     {
-      "text": "Bottom line: use one ALM path; ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.",
+      "text": "Move every solution to go-live on one ALM path: a managed artifact, target config, separate data, and a DLP check.",
       "startFrame": 8,
-      "endFrame": 415,
+      "endFrame": 320,
       "sourceSegmentIndex": 0,
       "sceneId": "title"
     },
     {
-      "text": "Treat the suite as one platform for apps, flows, sites, agents and Dataverse data.",
-      "startFrame": 431,
-      "endFrame": 619,
+      "text": "Treat apps, flows, sites, agents, and Dataverse as one platform with one release frame.",
+      "startFrame": 337,
+      "endFrame": 541,
       "sourceSegmentIndex": 1,
       "sceneId": "one-platform"
     },
     {
-      "text": "Put lifecycle, security, test and release choices in one clear decision frame.",
-      "startFrame": 619,
-      "endFrame": 797,
-      "sourceSegmentIndex": 1,
-      "sceneId": "one-platform"
-    },
-    {
-      "text": "Build change in an unmanaged solution, with source control as the source of truth.",
-      "startFrame": 814,
-      "endFrame": 996,
+      "text": "Build unmanaged, keep source control as truth, and export a managed solution for test and production.",
+      "startFrame": 557,
+      "endFrame": 785,
       "sourceSegmentIndex": 2,
       "sceneId": "managed-artifact"
     },
     {
-      "text": "Export a managed solution as the build artifact that test and production receive.",
-      "startFrame": 996,
-      "endFrame": 1175,
-      "sourceSegmentIndex": 2,
-      "sceneId": "managed-artifact"
-    },
-    {
-      "text": "Keep configuration and business records on separate tracks.",
-      "startFrame": 1192,
-      "endFrame": 1327,
+      "text": "Set connections per target, then migrate rows.",
+      "startFrame": 801,
+      "endFrame": 914,
       "sourceSegmentIndex": 3,
       "sceneId": "config-and-data"
     },
     {
-      "text": "Set connections, references and variables per target, then migrate table rows, because solutions carry no data.",
-      "startFrame": 1327,
-      "endFrame": 1581,
+      "text": "Solutions carry no business data.",
+      "startFrame": 914,
+      "endFrame": 995,
       "sourceSegmentIndex": 3,
       "sceneId": "config-and-data"
     },
     {
-      "text": "Automate with pipelines, or use Azure DevOps or GitHub when the route needs it.",
-      "startFrame": 1598,
-      "endFrame": 1787,
+      "text": "Use pipelines, Azure DevOps, or GitHub.",
+      "startFrame": 1012,
+      "endFrame": 1114,
       "sourceSegmentIndex": 4,
       "sceneId": "release-gate"
     },
     {
-      "text": "Before final production, check DLP policy, tests, analytics, approvals and licenses.",
-      "startFrame": 1787,
-      "endFrame": 1987,
+      "text": "Before production, check DLP, tests, approvals, and licenses.",
+      "startFrame": 1114,
+      "endFrame": 1273,
       "sourceSegmentIndex": 4,
       "sceneId": "release-gate"
     }
@@ -400,6 +386,6 @@
     "sceneTimingMode": "metadata-scene-id-ranges",
     "sceneIdsPresent": true,
     "segmentCount": 5,
-    "cueCount": 9
+    "cueCount": 7
   }
 }

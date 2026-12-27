@@ -1,0 +1,542 @@
+{
+  "schemaVersion": "1.0.0",
+  "type": "AudiencePerspectiveAgentCard",
+  "audience": {
+    "schemaVersion": "1.0.0",
+    "profile": "general",
+    "label": "Platform and SRE engineers",
+    "context": "general"
+  },
+  "provenance": {
+    "contentId": "datadog-cowork-plugin",
+    "contentDigest": "67939a86f721d52ff3a10dd69600014091803e0d2cde8b46b5a81dd031bcab58",
+    "domainDigest": "15cb57f4386a6294f75f076dcc5b4917e89bcd3b26a822d8f1507998a7c71a9d",
+    "canonicalFacts": "canonical/content-ir.json",
+    "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
+  },
+  "discovery": {
+    "tool": "a2swe.project_cards",
+    "projectId": "datadog-cowork-plugin",
+    "outputCardSchema": "a2swe:///schemas/project-output-card.v1.json"
+  },
+  "cards": [
+    {
+      "$schema": "a2swe:///schemas/project-output-card.v1.json",
+      "type": "ProjectOutputCard",
+      "version": "1.0",
+      "id": "a2swe:///projects/datadog-cowork-plugin/release/outputs/audience/general/present.html",
+      "projectId": "datadog-cowork-plugin",
+      "front": {
+        "title": "Datadog for Claude Cowork. Observability by conversation. — Present · Platform and SRE engineers",
+        "detail": "Platform and SRE engineers · facts 67939a86f721"
+      },
+      "back": {
+        "path": "projects/datadog-cowork-plugin/release/outputs/audience/general/present.html",
+        "format": "html",
+        "mediaType": "text/html",
+        "byteSize": 12175,
+        "modifiedAt": "2026-12-09T16:29:34.882Z"
+      },
+      "layout": {
+        "type": "adaptive-flipcard",
+        "faces": [
+          "front",
+          "back"
+        ]
+      },
+      "refresh": {
+        "method": "library.project",
+        "intervalMs": 15000
+      },
+      "actions": [
+        "open",
+        "download"
+      ]
+    },
+    {
+      "$schema": "a2swe:///schemas/project-output-card.v1.json",
+      "type": "ProjectOutputCard",
+      "version": "1.0",
+      "id": "a2swe:///projects/datadog-cowork-plugin/release/outputs/audience/general/wiki.html",
+      "projectId": "datadog-cowork-plugin",
+      "front": {
+        "title": "Datadog for Claude Cowork. Observability by conversation. — Human wiki · Platform and SRE engineers",
+        "detail": "Platform and SRE engineers · facts 67939a86f721"
+      },
+      "back": {
+        "path": "projects/datadog-cowork-plugin/release/outputs/audience/general/wiki.html",
+        "format": "html",
+        "mediaType": "text/html",
+        "byteSize": 11004,
+        "modifiedAt": "2026-12-09T16:29:34.882Z"
+      },
+      "layout": {
+        "type": "adaptive-flipcard",
+        "faces": [
+          "front",
+          "back"
+        ]
+      },
+      "refresh": {
+        "method": "library.project",
+        "intervalMs": 15000
+      },
+      "actions": [
+        "open",
+        "download"
+      ]
+    },
+    {
+      "$schema": "a2swe:///schemas/project-output-card.v1.json",
+      "type": "ProjectOutputCard",
+      "version": "1.0",
+      "id": "a2swe:///projects/datadog-cowork-plugin/release/outputs/audience/general/wiki.md",
+      "projectId": "datadog-cowork-plugin",
+      "front": {
+        "title": "Datadog for Claude Cowork. Observability by conversation. — Wiki source",
+        "detail": "Platform and SRE engineers · facts 67939a86f721"
+      },
+      "back": {
+        "path": "projects/datadog-cowork-plugin/release/outputs/audience/general/wiki.md",
+        "format": "markdown",
+        "mediaType": "text/markdown",
+        "byteSize": 7581,
+        "modifiedAt": "2026-12-09T16:29:34.882Z"
+      },
+      "layout": {
+        "type": "adaptive-flipcard",
+        "faces": [
+          "front",
+          "back"
+        ]
+      },
+      "refresh": {
+        "method": "library.project",
+        "intervalMs": 15000
+      },
+      "actions": [
+        "open",
+        "download"
+      ]
+    }
+  ],
+  "title": "Datadog for Claude Cowork. Observability by conversation.",
+  "summary": "Claude can ask Datadog for logs, metrics, traces, and monitors through MCP.",
+  "canonicalDecision": "Pilot the Datadog connector with one team, keep Datadog permissions scoped, and treat the Preview status as a rollout risk.",
+  "perspective": {
+    "decisionFocus": "Establish the relevant outcome, understand the evidence and agree the next informed action.",
+    "questions": [
+      "What does the evidence establish?",
+      "Which limitations or unknowns affect the next action?",
+      "Who should answer the remaining questions?"
+    ],
+    "implications": [
+      "Explain the relevance of each cited fact in accessible language.",
+      "Keep open questions distinct from established facts."
+    ]
+  },
+  "claims": [
+    {
+      "claimId": "c1",
+      "text": "The Datadog MCP Server bridges Datadog observability data to AI agents, so logs, metrics, traces, dashboards and monitors can be queried in natural language.",
+      "evidenceIds": [
+        "ev-01",
+        "ev-02"
+      ]
+    },
+    {
+      "claimId": "c8",
+      "text": "For Claude, including Claude Cowork, the official Datadog connector is the recommended path and includes MCP Apps for in-product visualizations.",
+      "evidenceIds": [
+        "ev-05"
+      ]
+    },
+    {
+      "claimId": "c9",
+      "text": "Claude Code installs the Datadog plugin from the official Anthropic Plugin Marketplace; the plugin bundles the MCP Server with skills and auto-updates.",
+      "evidenceIds": [
+        "ev-06"
+      ]
+    },
+    {
+      "claimId": "c3",
+      "text": "Setup asks you to choose a Datadog site and sign in with OAuth in the browser; API and application keys are a supported alternative.",
+      "evidenceIds": [
+        "ev-07",
+        "ev-08"
+      ]
+    },
+    {
+      "claimId": "c7",
+      "text": "Remove any separately registered Datadog MCP server or custom connector first to avoid conflicts.",
+      "evidenceIds": [
+        "ev-14",
+        "ev-15"
+      ]
+    },
+    {
+      "claimId": "c4",
+      "text": "You need Datadog permissions for the resources you query, and the plugin states that no Datadog credentials are sent to the AI model provider.",
+      "evidenceIds": [
+        "ev-10",
+        "ev-09"
+      ]
+    },
+    {
+      "claimId": "c5",
+      "text": "Groups of MCP tools can be enabled or disabled with the toolsets command.",
+      "evidenceIds": [
+        "ev-11"
+      ]
+    },
+    {
+      "claimId": "c2",
+      "text": "The Datadog plugin and its marketplace listing are in Preview.",
+      "evidenceIds": [
+        "ev-03",
+        "ev-04"
+      ]
+    },
+    {
+      "claimId": "c6",
+      "text": "The Datadog MCP Server is HIPAA-eligible, customers remain responsible for the compliance of the AI tools they connect, and the server is not supported on the Datadog government sites.",
+      "evidenceIds": [
+        "ev-12",
+        "ev-13"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "evidenceId": "ev-01",
+      "sourceTitle": "Datadog MCP Server",
+      "canonicalUrl": "https://docs.datadoghq.com/mcp_server/",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-02",
+      "sourceTitle": "Datadog Claude Code Plugin",
+      "canonicalUrl": "https://github.com/datadog-labs/claude-code-plugin",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-03",
+      "sourceTitle": "Datadog Claude Code Plugin",
+      "canonicalUrl": "https://github.com/datadog-labs/claude-code-plugin",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-04",
+      "sourceTitle": "Datadog | Claude by Anthropic",
+      "canonicalUrl": "https://claude.com/marketplace/plugins/datadog",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-05",
+      "sourceTitle": "Set Up the Datadog MCP Server",
+      "canonicalUrl": "https://docs.datadoghq.com/mcp_server/setup/",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-06",
+      "sourceTitle": "Set Up the Datadog MCP Server",
+      "canonicalUrl": "https://docs.datadoghq.com/mcp_server/setup/",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-07",
+      "sourceTitle": "Set Up the Datadog MCP Server",
+      "canonicalUrl": "https://docs.datadoghq.com/mcp_server/setup/",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-08",
+      "sourceTitle": "Datadog Claude Code Plugin",
+      "canonicalUrl": "https://github.com/datadog-labs/claude-code-plugin",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-09",
+      "sourceTitle": "Datadog Claude Code Plugin",
+      "canonicalUrl": "https://github.com/datadog-labs/claude-code-plugin",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-10",
+      "sourceTitle": "Set Up the Datadog MCP Server",
+      "canonicalUrl": "https://docs.datadoghq.com/mcp_server/setup/",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-11",
+      "sourceTitle": "Datadog Claude Code Plugin",
+      "canonicalUrl": "https://github.com/datadog-labs/claude-code-plugin",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-12",
+      "sourceTitle": "Datadog MCP Server",
+      "canonicalUrl": "https://docs.datadoghq.com/mcp_server/",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-13",
+      "sourceTitle": "Set Up the Datadog MCP Server",
+      "canonicalUrl": "https://docs.datadoghq.com/mcp_server/setup/",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-14",
+      "sourceTitle": "Datadog Claude Code Plugin",
+      "canonicalUrl": "https://github.com/datadog-labs/claude-code-plugin",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-15",
+      "sourceTitle": "Set Up the Datadog MCP Server",
+      "canonicalUrl": "https://docs.datadoghq.com/mcp_server/setup/",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": "what-it-is",
+      "title": "A bridge. Not a dashboard.",
+      "body": "Ask for the observability data instead of clicking through screens.",
+      "claimIds": [
+        "c1"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Explain that the plugin is a bridge to Datadog data for MCP agents.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  data[\"Datadog data<br/>logs, metrics, traces,<br/>dashboards, monitors\"] --> server[\"Datadog MCP Server\"]\n  server --> agent[\"MCP-capable AI agent\"]\n  agent -->|\"natural-language questions\"| server",
+        "caption": "Datadog data reaches an MCP-capable agent through the Datadog MCP Server."
+      },
+      "claims": [
+        {
+          "claimId": "c1",
+          "text": "The Datadog MCP Server bridges Datadog observability data to AI agents, so logs, metrics, traces, dashboards and monitors can be queried in natural language.",
+          "evidenceIds": [
+            "ev-01",
+            "ev-02"
+          ]
+        }
+      ],
+      "perspective": {
+        "decisionFocus": "Establish the relevant outcome, understand the evidence and agree the next informed action.",
+        "questions": [
+          "A bridge. Not a dashboard.: What does the evidence establish?",
+          "A bridge. Not a dashboard.: Which limitations or unknowns affect the next action?",
+          "A bridge. Not a dashboard.: Who should answer the remaining questions?"
+        ],
+        "implications": [
+          "Explain the relevance of each cited fact in accessible language.",
+          "Keep open questions distinct from established facts."
+        ]
+      }
+    },
+    {
+      "sectionId": "where-it-runs",
+      "title": "Where it runs. Cowork and Claude Code.",
+      "body": "Cowork uses the official connector. Claude Code uses the marketplace plugin.",
+      "claimIds": [
+        "c8",
+        "c9"
+      ],
+      "assetIds": [
+        "mcp-flow"
+      ],
+      "speakerNotes": "Show the path from Datadog data to the team through the connector or plugin.",
+      "claims": [
+        {
+          "claimId": "c8",
+          "text": "For Claude, including Claude Cowork, the official Datadog connector is the recommended path and includes MCP Apps for in-product visualizations.",
+          "evidenceIds": [
+            "ev-05"
+          ]
+        },
+        {
+          "claimId": "c9",
+          "text": "Claude Code installs the Datadog plugin from the official Anthropic Plugin Marketplace; the plugin bundles the MCP Server with skills and auto-updates.",
+          "evidenceIds": [
+            "ev-06"
+          ]
+        }
+      ],
+      "perspective": {
+        "decisionFocus": "Establish the relevant outcome, understand the evidence and agree the next informed action.",
+        "questions": [
+          "Where it runs. Cowork and Claude Code.: What does the evidence establish?",
+          "Where it runs. Cowork and Claude Code.: Which limitations or unknowns affect the next action?",
+          "Where it runs. Cowork and Claude Code.: Who should answer the remaining questions?"
+        ],
+        "implications": [
+          "Explain the relevance of each cited fact in accessible language.",
+          "Keep open questions distinct from established facts."
+        ]
+      }
+    },
+    {
+      "sectionId": "setup",
+      "title": "Set up. Pick a site, sign in.",
+      "body": "Sign in with OAuth and remove older manual servers first.",
+      "claimIds": [
+        "c3",
+        "c7"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Walk through the guided setup and the conflict warning.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  old[\"Remove older manual server<br/>or custom connector\"] --> install[\"Install connector<br/>or plugin\"]\n  install --> site[\"Select your<br/>Datadog site\"]\n  site --> oauth[\"Sign in<br/>with OAuth\"]",
+        "caption": "Setup order: clear conflicts, install, choose a site, sign in."
+      },
+      "claims": [
+        {
+          "claimId": "c3",
+          "text": "Setup asks you to choose a Datadog site and sign in with OAuth in the browser; API and application keys are a supported alternative.",
+          "evidenceIds": [
+            "ev-07",
+            "ev-08"
+          ]
+        },
+        {
+          "claimId": "c7",
+          "text": "Remove any separately registered Datadog MCP server or custom connector first to avoid conflicts.",
+          "evidenceIds": [
+            "ev-14",
+            "ev-15"
+          ]
+        }
+      ],
+      "perspective": {
+        "decisionFocus": "Establish the relevant outcome, understand the evidence and agree the next informed action.",
+        "questions": [
+          "Set up. Pick a site, sign in.: What does the evidence establish?",
+          "Set up. Pick a site, sign in.: Which limitations or unknowns affect the next action?",
+          "Set up. Pick a site, sign in.: Who should answer the remaining questions?"
+        ],
+        "implications": [
+          "Explain the relevance of each cited fact in accessible language.",
+          "Keep open questions distinct from established facts."
+        ]
+      }
+    },
+    {
+      "sectionId": "access",
+      "title": "Access. Your permissions still apply.",
+      "body": "Datadog permissions still apply. Credentials are not sent to the model.",
+      "claimIds": [
+        "c4"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Stress that the plugin does not widen access.",
+      "visual": {
+        "kind": "excalidraw",
+        "caption": "Your Datadog permissions apply; no Datadog credentials go to the model provider.",
+        "source": "[{\"type\":\"rectangle\",\"id\":\"perm\",\"x\":0,\"y\":40,\"width\":300,\"height\":130,\"strokeColor\":\"#c9b3ff\",\"backgroundColor\":\"#2a1f4d\",\"fillStyle\":\"solid\",\"roughness\":2,\"strokeWidth\":3,\"label\":{\"text\":\"Your Datadog\\npermissions\",\"fontSize\":28,\"strokeColor\":\"#f4f5ff\"}},{\"type\":\"rectangle\",\"id\":\"srv\",\"x\":420,\"y\":40,\"width\":300,\"height\":130,\"strokeColor\":\"#c9b3ff\",\"backgroundColor\":\"#2a1f4d\",\"fillStyle\":\"solid\",\"roughness\":2,\"strokeWidth\":3,\"label\":{\"text\":\"Datadog\\nMCP Server\",\"fontSize\":28,\"strokeColor\":\"#f4f5ff\"}},{\"type\":\"rectangle\",\"id\":\"agent\",\"x\":840,\"y\":40,\"width\":300,\"height\":130,\"strokeColor\":\"#c9b3ff\",\"backgroundColor\":\"#2a1f4d\",\"fillStyle\":\"solid\",\"roughness\":2,\"strokeWidth\":3,\"label\":{\"text\":\"AI agent\",\"fontSize\":28,\"strokeColor\":\"#f4f5ff\"}},{\"type\":\"arrow\",\"x\":300,\"y\":105,\"width\":120,\"height\":0,\"start\":{\"id\":\"perm\"},\"end\":{\"id\":\"srv\"},\"strokeColor\":\"#9d6cff\",\"strokeWidth\":4,\"roughness\":2},{\"type\":\"arrow\",\"x\":720,\"y\":105,\"width\":120,\"height\":0,\"start\":{\"id\":\"srv\"},\"end\":{\"id\":\"agent\"},\"strokeColor\":\"#9d6cff\",\"strokeWidth\":4,\"roughness\":2},{\"type\":\"text\",\"x\":300,\"y\":250,\"text\":\"No Datadog credentials are sent\\nto the AI model provider\",\"fontSize\":30,\"strokeColor\":\"#c9b3ff\",\"textAlign\":\"center\"}]"
+      },
+      "claims": [
+        {
+          "claimId": "c4",
+          "text": "You need Datadog permissions for the resources you query, and the plugin states that no Datadog credentials are sent to the AI model provider.",
+          "evidenceIds": [
+            "ev-10",
+            "ev-09"
+          ]
+        }
+      ],
+      "perspective": {
+        "decisionFocus": "Establish the relevant outcome, understand the evidence and agree the next informed action.",
+        "questions": [
+          "Access. Your permissions still apply.: What does the evidence establish?",
+          "Access. Your permissions still apply.: Which limitations or unknowns affect the next action?",
+          "Access. Your permissions still apply.: Who should answer the remaining questions?"
+        ],
+        "implications": [
+          "Explain the relevance of each cited fact in accessible language.",
+          "Keep open questions distinct from established facts."
+        ]
+      }
+    },
+    {
+      "sectionId": "control",
+      "title": "Control. Choose the toolsets.",
+      "body": "Enable only the toolsets the team needs.",
+      "claimIds": [
+        "c5"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Recommend starting with one narrow toolset.",
+      "claims": [
+        {
+          "claimId": "c5",
+          "text": "Groups of MCP tools can be enabled or disabled with the toolsets command.",
+          "evidenceIds": [
+            "ev-11"
+          ]
+        }
+      ],
+      "perspective": {
+        "decisionFocus": "Establish the relevant outcome, understand the evidence and agree the next informed action.",
+        "questions": [
+          "Control. Choose the toolsets.: What does the evidence establish?",
+          "Control. Choose the toolsets.: Which limitations or unknowns affect the next action?",
+          "Control. Choose the toolsets.: Who should answer the remaining questions?"
+        ],
+        "implications": [
+          "Explain the relevance of each cited fact in accessible language.",
+          "Keep open questions distinct from established facts."
+        ]
+      }
+    },
+    {
+      "sectionId": "risk",
+      "title": "Risk. Preview, compliance, site limits.",
+      "body": "It is in preview. You own compliance, and government sites are unsupported.",
+      "claimIds": [
+        "c2",
+        "c6"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Close with the pilot recommendation and the preview caveat.",
+      "visual": {
+        "kind": "marp",
+        "caption": "Rollout checklist: Preview status, compliance ownership and supported sites.",
+        "source": "# Rollout checklist\n\n| Check | State |\n|---|---|\n| Plugin and marketplace listing | **Preview** |\n| Datadog MCP Server | HIPAA-eligible; you own tool compliance |\n| Datadog government sites | **Not supported** |"
+      },
+      "claims": [
+        {
+          "claimId": "c2",
+          "text": "The Datadog plugin and its marketplace listing are in Preview.",
+          "evidenceIds": [
+            "ev-03",
+            "ev-04"
+          ]
+        },
+        {
+          "claimId": "c6",
+          "text": "The Datadog MCP Server is HIPAA-eligible, customers remain responsible for the compliance of the AI tools they connect, and the server is not supported on the Datadog government sites.",
+          "evidenceIds": [
+            "ev-12",
+            "ev-13"
+          ]
+        }
+      ],
+      "perspective": {
+        "decisionFocus": "Establish the relevant outcome, understand the evidence and agree the next informed action.",
+        "questions": [
+          "Risk. Preview, compliance, site limits.: What does the evidence establish?",
+          "Risk. Preview, compliance, site limits.: Which limitations or unknowns affect the next action?",
+          "Risk. Preview, compliance, site limits.: Who should answer the remaining questions?"
+        ],
+        "implications": [
+          "Explain the relevance of each cited fact in accessible language.",
+          "Keep open questions distinct from established facts."
+        ]
+      }
+    }
+  ],
+  "handoff": "generation-handoff.json"
+}

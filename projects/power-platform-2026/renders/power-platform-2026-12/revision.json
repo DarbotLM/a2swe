@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "power-platform-2026",
+  "title": "power-platform-2026-12",
+  "year": 2026,
+  "number": 12,
+  "createdAt": "2026-12-09T17:17:55.919Z",
+  "pipeline": "core-release",
+  "status": "current",
+  "source": "qc/revisions/power-platform-2026-12",
+  "contentDigest": "7c781f96284d225ab723ed69bcb9181cca5204914caabfe419b693b6edac9811",
+  "outputs": [
+    {
+      "path": "power-platform-2026-12-am_michael-kokoro_onnx.vtt",
+      "role": "captions",
+      "digest": "fba14158bfaf47385985d82879226e96042b1bf39b6133752b39f0dfe9ae061e",
+      "byteSize": 712,
+      "mediaType": "text/vtt"
+    },
+    {
+      "path": "power-platform-2026-12-am_michael-kokoro_onnx.mp4",
+      "role": "video",
+      "digest": "3c3eae45fe535af1709100f21a54d6bbef81de155ec0fb18466266c4ee115f69",
+      "byteSize": 6342700,
+      "mediaType": "video/mp4",
+      "durationSeconds": 42.944,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro_onnx",
+        "profileId": "am_michael",
+        "voiceName": "Michael (stock, US)"
+      },
+      "releaseDigest": "088fb04dd66900ad44d189ad3ca41c191fea4d5145e033eba71b7c85306197b4",
+      "package": "release",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 10.967
+        },
+        {
+          "id": "one-platform",
+          "startSeconds": 10.967,
+          "endSeconds": 18.3
+        },
+        {
+          "id": "managed-artifact",
+          "startSeconds": 18.3,
+          "endSeconds": 26.433
+        },
+        {
+          "id": "config-and-data",
+          "startSeconds": 26.433,
+          "endSeconds": 33.467
+        },
+        {
+          "id": "release-gate",
+          "startSeconds": 33.467,
+          "endSeconds": 42.933
+        }
+      ],
+      "captions": "power-platform-2026-12-am_michael-kokoro_onnx.vtt"
+    }
+  ],
+  "notes": [
+    "Rendered 1 complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.",
+    "Render profile: full (30 fps).",
+    "Promoted am_michael-kokoro_onnx to release/; the other variant packages remain local under qc/revisions/power-platform-2026-12."
+  ]
+}

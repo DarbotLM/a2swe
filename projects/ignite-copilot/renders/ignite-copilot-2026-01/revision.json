@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ignite-copilot",
+  "title": "ignite-copilot-2026-01",
+  "year": 2026,
+  "number": 1,
+  "createdAt": "2026-12-09T16:29:53.208Z",
+  "pipeline": "core-release",
+  "status": "current",
+  "source": "qc/revisions/ignite-copilot-2026-01",
+  "contentDigest": "f6c73c16a71d6fbd7264f386c127f5311de1301de2b3f8e98ea45777c8bc30aa",
+  "outputs": [
+    {
+      "path": "ignite-copilot-2026-01-am_michael-kokoro_onnx.vtt",
+      "role": "captions",
+      "digest": "d3ca06743401c32787b0ec6b192ba956a9c9737c2dd531139668c06c9bfc73b9",
+      "byteSize": 895,
+      "mediaType": "text/vtt"
+    },
+    {
+      "path": "ignite-copilot-2026-01-am_michael-kokoro_onnx.mp4",
+      "role": "video",
+      "digest": "d19883a3d041727743a56eac84f560015ca15d72181ab70ca88b461a28e6c431",
+      "byteSize": 8081960,
+      "mediaType": "video/mp4",
+      "durationSeconds": 51.605,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro_onnx",
+        "profileId": "am_michael",
+        "voiceName": "Michael (stock, US)"
+      },
+      "releaseDigest": "57b3f93c4c552022a18bf3969970050f451d68461d4d982195bea4a8e09664df",
+      "package": "release",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 8.9
+        },
+        {
+          "id": "connected-system",
+          "startSeconds": 8.9,
+          "endSeconds": 16.633
+        },
+        {
+          "id": "managed-apps",
+          "startSeconds": 16.633,
+          "endSeconds": 26.1
+        },
+        {
+          "id": "goal-first",
+          "startSeconds": 26.1,
+          "endSeconds": 33.533
+        },
+        {
+          "id": "reusable-skills",
+          "startSeconds": 33.533,
+          "endSeconds": 42.4
+        },
+        {
+          "id": "evaluate-first",
+          "startSeconds": 42.4,
+          "endSeconds": 51.6
+        }
+      ],
+      "captions": "ignite-copilot-2026-01-am_michael-kokoro_onnx.vtt"
+    }
+  ],
+  "notes": [
+    "Rendered 1 complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.",
+    "Render profile: full (30 fps).",
+    "Promoted am_michael-kokoro_onnx to release/; the other variant packages remain local under qc/revisions/ignite-copilot-2026-01."
+  ]
+}

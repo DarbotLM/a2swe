@@ -125,21 +125,27 @@ function SceneView({ scene, index }: { scene: TimelineScene; index: number }) {
   const isTitle = scene.kind === 'title';
   const isLast = index === scenes.length - 1;
   const hasVisual = Boolean(scene.visual) || sceneAssets.length > 0;
+  const diagram = !scene.visual && sceneAssets.length === 1 && sceneAssets[0].role === 'diagram' ? sceneAssets[0] : undefined;
   const cards = cardPlan(scene.claims, scene.claims.length === 1 ? 34 : 26);
   return <AbsoluteFill style={{ fontFamily: primaryFont, color: brand.text, opacity: fade }}>
     {isTitle ? <div style={{ position: 'absolute', left: 96, right: 96, top: 150 }}>
       <div style={{ fontSize: 24, letterSpacing: 5, textTransform: 'uppercase', color: brand.accent, fontWeight: 700, opacity: enter(0), marginBottom: 20 }}>{content.audience}</div>
       <Headline title={scene.title} size={92} maxWidth={1650} />
       <p style={{ fontSize: 38, lineHeight: 1.35, color: muted, maxWidth: 1400, margin: '28px 0 0', opacity: enter(14), ...clip(3) }}>{scene.body}</p>
-      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 22, marginTop: 36, padding: '18px 30px', borderRadius: radius, border: '1px solid ' + (dark ? accentAlpha(0.6) : brand.calloutLine), borderLeft: dark ? '1px solid ' + accentAlpha(0.6) : '8px solid ' + brand.calloutLine, background: dark ? accentAlpha(0.12) : brand.callout, opacity: enter(24), maxWidth: 1500 }}>
+      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 22, marginTop: 36, padding: '18px 30px', borderRadius: radius, border: '1px solid ' + (dark ? accentAlpha(0.6) : brand.calloutLine), background: dark ? accentAlpha(0.12) : brand.callout, opacity: enter(24), maxWidth: 1500 }}>
         <span style={{ fontSize: 20, letterSpacing: 4, textTransform: 'uppercase', color: brand.accent, fontWeight: 800 }}>Decision</span>
         <span style={{ fontSize: 30, fontWeight: 600, ...clip(2) }}>{scene.decision}</span>
       </div>
-    </div> : <>
+    </div> : diagram ? <>
+      <div style={{position:'absolute',top:115,left:96,right:96}}><Headline title={scene.title} size={57} maxWidth={1728}/></div>
+      <div style={{position:'absolute',top:225,left:96,right:96,height:610,display:'flex',justifyContent:'center',opacity:enter(4)}}>
+        <Img src={assetSrc(diagram)} alt={diagram.alt} style={{width:'100%',height:'100%',objectFit:'contain'}}/>
+      </div>
+    </> : <>
       <div style={{ position: 'absolute', left: 96, right: 96, top: 120 }}><Headline title={scene.title} size={84} maxWidth={1650} /></div>
       <div style={{ position: 'absolute', left: 96, right: 96, top: 384, height: 466, display: 'grid', gridTemplateColumns: hasVisual ? '600px 1fr' : '0.9fr 1.1fr', gap: hasVisual ? 48 : 64 }}>
         <div style={{ alignSelf: 'start', minWidth: 0 }}>
-          <div style={{ borderLeft: '6px solid ' + brand.accent, paddingLeft: 30, opacity: enter(6) }}>
+          <div style={{ opacity: enter(6) }}>
             <p style={{ fontSize: hasVisual ? 30 : 38, lineHeight: hasVisual ? 1.32 : 1.4, margin: 0, ...clip(isLast && !hasVisual ? 5 : hasVisual ? 6 : 7) }}>{scene.body}</p>
             {isLast && !hasVisual ? <p style={{ fontSize: 28, lineHeight: 1.3, margin: '28px 0 0', color: brand.accent, fontWeight: 700, ...clip(3) }}>Decision: {scene.decision}</p> : null}
           </div>

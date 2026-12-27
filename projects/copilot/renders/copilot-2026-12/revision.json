@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "copilot",
+  "title": "copilot-2026-12",
+  "year": 2026,
+  "number": 12,
+  "createdAt": "2026-12-09T15:06:34.317Z",
+  "pipeline": "core-release",
+  "status": "current",
+  "source": "qc/revisions/copilot-2026-12",
+  "contentDigest": "6c9141c0fd3df2fc8b36dbdfecd44e9feaf6c16b61e981ab8c2b15548204f0c7",
+  "outputs": [
+    {
+      "path": "copilot-2026-12-am_michael-kokoro_onnx.vtt",
+      "role": "captions",
+      "digest": "215a755104617a4c92e7aaf9ed60e4b4b58fb861b5e621e60dab23972c302d8d",
+      "byteSize": 778,
+      "mediaType": "text/vtt"
+    },
+    {
+      "path": "copilot-2026-12-am_michael-kokoro_onnx.mp4",
+      "role": "video",
+      "digest": "fea510f010d722bd2add9c560ce4aa2870da51917eec7f4e6f536e28e6401f81",
+      "byteSize": 6659894,
+      "mediaType": "video/mp4",
+      "durationSeconds": 44.672,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro_onnx",
+        "profileId": "am_michael",
+        "voiceName": "Michael (stock, US)"
+      },
+      "releaseDigest": "4b0599c81fa98eaabd3950d9622b6cf09292b995310607cafcaa987507149f29",
+      "package": "release",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 10.1
+        },
+        {
+          "id": "choose-by-job",
+          "startSeconds": 10.1,
+          "endSeconds": 18.567
+        },
+        {
+          "id": "govern-access",
+          "startSeconds": 18.567,
+          "endSeconds": 28.567
+        },
+        {
+          "id": "builder-routes",
+          "startSeconds": 28.567,
+          "endSeconds": 37.5
+        },
+        {
+          "id": "decision-checks",
+          "startSeconds": 37.5,
+          "endSeconds": 44.667
+        }
+      ],
+      "captions": "copilot-2026-12-am_michael-kokoro_onnx.vtt"
+    }
+  ],
+  "notes": [
+    "Rendered 1 complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.",
+    "Render profile: full (30 fps).",
+    "Promoted am_michael-kokoro_onnx to release/; the other variant packages remain local under qc/revisions/copilot-2026-12."
+  ]
+}

@@ -2,10 +2,10 @@
   "schemaVersion": "1.0.0",
   "runbookId": "copilot",
   "projectId": "copilot",
-  "updatedAt": "2026-10-17T03:33:24.930Z",
+  "updatedAt": "2026-12-09T15:20:47.506Z",
   "domainDigest": "f4aa766cd23f3047709bc41a57456295d158bd73d868bdac321e685011de205d",
-  "contentDigest": "66c2001490af5749ad190454aa9e39a42a5148f7b4fb7403475c7a3438e85e39",
-  "stage": "delivery",
+  "contentDigest": "6c9141c0fd3df2fc8b36dbdfecd44e9feaf6c16b61e981ab8c2b15548204f0c7",
+  "stage": "qc",
   "gates": [
     {
       "name": "domain",
@@ -17,37 +17,37 @@
       "name": "content",
       "status": "passed",
       "evidencePath": "release/content-ir.json",
-      "evidenceDigest": "cdfd05840dcc715c95cb55dd16cb3582f21d8b6e7ff0722fb0851836940c26ec"
+      "evidenceDigest": "7a891808d22924a4f497816c12537239a04491bb025f669485921c59385e6b3d"
     },
     {
       "name": "audio",
       "status": "passed",
       "evidencePath": "release/outputs/remotion/qc/audio-qa.json",
-      "evidenceDigest": "09ddf6e80fb6c6351751b808337fdcfb60c4ed911814cf9af810fcaf5d056360"
+      "evidenceDigest": "520694fd6c21c04227477e59c5d57dd5174bc8e51bf1c06a0a224011bcb17cb2"
     },
     {
       "name": "native-office",
-      "status": "passed",
-      "evidencePath": "qc/native-office/native-render.json",
-      "evidenceDigest": "987e22b080931d8df51dea5961b4b51a2909c3a989d50e99d94ca677e53de77b"
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
     },
     {
       "name": "media-analysis",
-      "status": "passed",
-      "evidencePath": "qc/analysis/copilot-2026-11/copilot-2026-11-am_michael-kokoro_onnx/analysis.json",
-      "evidenceDigest": "e5e0f4697e150aa0248acbe92466424480637e8e44f8cb2a9c1bfc1d10070cec"
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
     },
     {
       "name": "audience-alignment",
-      "status": "passed",
-      "evidencePath": "qc/alignment/alignment.json",
-      "evidenceDigest": "2fcfc6aaf7c1bbb8f95e510fcf85105ee9f7b2e39c8c3633917a256e66b99a90"
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
     },
     {
       "name": "release",
       "status": "passed",
       "evidencePath": "release/parity-manifest.json",
-      "evidenceDigest": "1b749de4622d807608cf1f4dfa075f0f7a26a79d843d0a00a5c1ea57d16f051a"
+      "evidenceDigest": "dd50b4c01c04967723e48a598fa5a768b62703f46a62f9ef970302194bad9f88"
     }
   ],
   "stages": [
@@ -113,10 +113,7 @@
       "evidencePaths": [
         "release/outputs/remotion/qc/audio-qa.json",
         "release/outputs/remotion/qc/audio-spectrogram.svg",
-        "release/parity-manifest.json",
-        "qc/native-office/native-render.json",
-        "qc/analysis/copilot-2026-11/copilot-2026-11-am_michael-kokoro_onnx/analysis.json",
-        "qc/alignment/alignment.json"
+        "release/parity-manifest.json"
       ]
     },
     {
@@ -153,119 +150,105 @@
     },
     {
       "path": "canonical/content-ir.json",
-      "digest": "cdfd05840dcc715c95cb55dd16cb3582f21d8b6e7ff0722fb0851836940c26ec",
+      "digest": "26f42cc8d6cec76c38a1771a48477cc4cf0bf8891fd42e60717fae9021702436",
       "mediaType": "application/json",
       "stage": "content"
     },
     {
       "path": "release/content-ir.json",
-      "digest": "cdfd05840dcc715c95cb55dd16cb3582f21d8b6e7ff0722fb0851836940c26ec",
+      "digest": "7a891808d22924a4f497816c12537239a04491bb025f669485921c59385e6b3d",
       "mediaType": "application/json",
       "stage": "content"
     },
     {
       "path": "release/render-spec.json",
-      "digest": "5a63e8968b7ac30428cd9addec37ecf21a68380aca0a174d3c7672cc82cd1784",
+      "digest": "7068dfeb69d57175461042aa08a7a1da92d91b6e1e372ec458d6f7e9c904fca1",
       "mediaType": "application/json",
       "stage": "content"
     },
     {
       "path": "release/outputs/index.html",
-      "digest": "269423f1968f8c4021bbd8adba4c78c213afbd7a6e95cd8e4bdfd116aeaa7c6e",
+      "digest": "802079a13328b93ee25065dcdf15e2b6ac40262cbc361386c7844a35313a61b5",
       "mediaType": "text/html",
       "stage": "render"
     },
     {
       "path": "release/outputs/deck.deck.json",
-      "digest": "ce4bb129a77aa16af720415c54787a9cea8fb7f7e0577f9a4f296c93287e9940",
+      "digest": "06385f04bc1580f8c0cccf0c6165c2d003b3d9fc541f62b8f281fd661ec0b258",
       "mediaType": "application/json",
       "stage": "render"
     },
     {
       "path": "release/outputs/deck.pptx",
-      "digest": "c3d592f6949d9324cb214bcf88705bf6bfad0cd820758b62339e0719bad61f04",
+      "digest": "f314e63dd6461b1e5b8f3cc3e13766cf5f7c7bf0674c67205c153cbf064db033",
       "mediaType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
       "stage": "render"
     },
     {
       "path": "release/outputs/document.docx",
-      "digest": "7c64ce86fa9109c058a0df735c38c02744003ec9af8213839f11d838354e9adb",
+      "digest": "9e3b30ba089c53b6c04a3d32c13ac2c866926ea3f6a5c7fe7f1a1bd6f5ef39c3",
       "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
       "stage": "render"
     },
     {
       "path": "release/outputs/document.pdf",
-      "digest": "559ca7d8e530fde3fdc3b82ebe5b83bb5c2463aa08529043e3116dc8765d4aa9",
+      "digest": "8fc54e80f57585c8c4ef5428d3a51fbee4ac72429a90c19886708cf8ba9fae66",
       "mediaType": "application/pdf",
       "stage": "render"
     },
     {
       "path": "release/outputs/raster.png",
-      "digest": "bb1f4b829c179f2897dfd7670a8c4436b07d5b3f7739f71c531b9d979c424527",
+      "digest": "e41ea9da4cede586a781ea6d76f6da2265611a6a827676f36d39ae604a43c282",
       "mediaType": "image/png",
       "stage": "render"
     },
     {
       "path": "release/outputs/raster.jpg",
-      "digest": "e63bee08d3c9a2958d4611c8cf5043ea76866bc545215a553a000aec7d8009f5",
+      "digest": "3956d25d7ddd34b938d67ba95f28d7775955cbba011b61b1fd232b4b66d23845",
       "mediaType": "image/jpeg",
       "stage": "render"
     },
     {
       "path": "release/outputs/remotion/dist/render.mp4",
-      "digest": "8a9646bc2a7951c1a9c6f3a26fa77210449e99a796a67c008481cf9938652ef5",
+      "digest": "fea510f010d722bd2add9c560ce4aa2870da51917eec7f4e6f536e28e6401f81",
       "mediaType": "video/mp4",
       "stage": "render"
     },
     {
       "path": "release/outputs/remotion/qc/audio-qa.json",
-      "digest": "09ddf6e80fb6c6351751b808337fdcfb60c4ed911814cf9af810fcaf5d056360",
+      "digest": "520694fd6c21c04227477e59c5d57dd5174bc8e51bf1c06a0a224011bcb17cb2",
       "mediaType": "application/json",
       "stage": "qc"
     },
     {
       "path": "release/outputs/remotion/qc/audio-spectrogram.svg",
-      "digest": "ef50d60da35970859c7a5324ee0a6137891f7bbfdca8d9e093b6ed87374dd6db",
+      "digest": "183393523764d2d61ab01865d18ced853c5a3478dce2c82d10d6b7b23c75d80e",
       "mediaType": "image/svg+xml",
       "stage": "qc"
     },
     {
       "path": "release/parity-manifest.json",
-      "digest": "1b749de4622d807608cf1f4dfa075f0f7a26a79d843d0a00a5c1ea57d16f051a",
-      "mediaType": "application/json",
-      "stage": "qc"
-    },
-    {
-      "path": "qc/native-office/native-render.json",
-      "digest": "987e22b080931d8df51dea5961b4b51a2909c3a989d50e99d94ca677e53de77b",
-      "mediaType": "application/json",
-      "stage": "qc"
-    },
-    {
-      "path": "qc/analysis/copilot-2026-11/copilot-2026-11-am_michael-kokoro_onnx/analysis.json",
-      "digest": "e5e0f4697e150aa0248acbe92466424480637e8e44f8cb2a9c1bfc1d10070cec",
-      "mediaType": "application/json",
-      "stage": "qc"
-    },
-    {
-      "path": "qc/alignment/alignment.json",
-      "digest": "2fcfc6aaf7c1bbb8f95e510fcf85105ee9f7b2e39c8c3633917a256e66b99a90",
+      "digest": "dd50b4c01c04967723e48a598fa5a768b62703f46a62f9ef970302194bad9f88",
       "mediaType": "application/json",
       "stage": "qc"
     },
     {
       "path": "release/asset-inventory.json",
-      "digest": "f240e545e69905b25f5e625f2d5b4d491b1b36b21468c07bcbb76e6a570a4e0f",
+      "digest": "47ea0eacc012fde03e1a40852a6371fe27135ab4a80357409fad57e9c875469a",
       "mediaType": "application/json",
       "stage": "delivery"
     },
     {
       "path": "release/release-plan.json",
-      "digest": "1dd9e9ad7390b2f9d09a7a9703940dc3034684838471718dc1b16bfd3d9df53f",
+      "digest": "9eab9d3508fe90a30499460ab7da771300b1c0d9aa5e9d4aa25b4beb78fa5501",
       "mediaType": "application/json",
       "stage": "delivery"
     }
   ],
-  "blockers": [],
-  "nextAction": "Use the verified release and revision renders for the executive decision; publication and distribution remain outside a2swe."
+  "blockers": [
+    "native-office evidence is not bound to the current release.",
+    "media-analysis evidence is not bound to the current release.",
+    "audience-alignment evidence is not bound to the current release."
+  ],
+  "nextAction": "Produce current evidence for: native-office, media-analysis, audience-alignment."
 }

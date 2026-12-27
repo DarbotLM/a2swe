@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "power-platform-community-conference",
+  "title": "power-platform-community-conference-2026-14",
+  "year": 2026,
+  "number": 14,
+  "createdAt": "2026-12-09T17:28:26.261Z",
+  "pipeline": "core-release",
+  "status": "current",
+  "source": "qc/revisions/power-platform-community-conference-2026-14",
+  "contentDigest": "432282619e3a61328d3df6976090e99dde79dca44f8a8508a7fbc67388c5b491",
+  "outputs": [
+    {
+      "path": "power-platform-community-conference-2026-14-am_michael-kokoro_onnx.vtt",
+      "role": "captions",
+      "digest": "ae3eb32d2f82deb79ebfe96e035b5d37d37f21a29b5a5e26b989e60c4bbe95f7",
+      "byteSize": 704,
+      "mediaType": "text/vtt"
+    },
+    {
+      "path": "power-platform-community-conference-2026-14-am_michael-kokoro_onnx.mp4",
+      "role": "video",
+      "digest": "72dfe7752e8d0890273381e2682192e4c8a66cebe4d9f4699f789a0af04b86db",
+      "byteSize": 6048327,
+      "mediaType": "video/mp4",
+      "durationSeconds": 44.203,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro_onnx",
+        "profileId": "am_michael",
+        "voiceName": "Michael (stock, US)"
+      },
+      "releaseDigest": "7ac831c703adaf1046a6e3827f5645dd943baf72ab2f54d8aca47b2e41bf7354",
+      "package": "release",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 12.4
+        },
+        {
+          "id": "decision",
+          "startSeconds": 12.4,
+          "endSeconds": 19.567
+        },
+        {
+          "id": "conference-week",
+          "startSeconds": 19.567,
+          "endSeconds": 27.5
+        },
+        {
+          "id": "execution-value",
+          "startSeconds": 27.5,
+          "endSeconds": 35.367
+        },
+        {
+          "id": "next-action",
+          "startSeconds": 35.367,
+          "endSeconds": 44.2
+        }
+      ],
+      "captions": "power-platform-community-conference-2026-14-am_michael-kokoro_onnx.vtt"
+    }
+  ],
+  "notes": [
+    "Rendered 1 complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.",
+    "Render profile: full (30 fps).",
+    "Promoted am_michael-kokoro_onnx to release/; the other variant packages remain local under qc/revisions/power-platform-community-conference-2026-14."
+  ]
+}

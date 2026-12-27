@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "microsoft",
+  "title": "microsoft-2026-08",
+  "year": 2026,
+  "number": 8,
+  "createdAt": "2026-12-09T16:47:36.270Z",
+  "pipeline": "core-release",
+  "status": "current",
+  "source": "qc/revisions/microsoft-2026-08",
+  "contentDigest": "b6700899406b1f9e98cc6ed9990bb4ab6b3e067ee4474729e6809addab5df148",
+  "outputs": [
+    {
+      "path": "microsoft-2026-08-am_michael-kokoro_onnx.vtt",
+      "role": "captions",
+      "digest": "68d0ef2ce444e29bd25e1f1931aced3393f213d048b3d616bf98218711b36ebf",
+      "byteSize": 693,
+      "mediaType": "text/vtt"
+    },
+    {
+      "path": "microsoft-2026-08-am_michael-kokoro_onnx.mp4",
+      "role": "video",
+      "digest": "cf41c81365e3bf27af50ea46ba2c3127d13b5dfd30b56c6d6eaca4a453d5eec7",
+      "byteSize": 6554148,
+      "mediaType": "video/mp4",
+      "durationSeconds": 42.752,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro_onnx",
+        "profileId": "am_michael",
+        "voiceName": "Michael (stock, US)"
+      },
+      "releaseDigest": "7109134db67f41b8eb554c2b55b53107dae7cfa078163e9bc80af5fb3e6d4feb",
+      "package": "release",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 9.067
+        },
+        {
+          "id": "windows-layer",
+          "startSeconds": 9.067,
+          "endSeconds": 17.967
+        },
+        {
+          "id": "work-layer",
+          "startSeconds": 17.967,
+          "endSeconds": 26.567
+        },
+        {
+          "id": "azure-layer",
+          "startSeconds": 26.567,
+          "endSeconds": 34.033
+        },
+        {
+          "id": "copilot-layer",
+          "startSeconds": 34.033,
+          "endSeconds": 42.733
+        }
+      ],
+      "captions": "microsoft-2026-08-am_michael-kokoro_onnx.vtt"
+    }
+  ],
+  "notes": [
+    "Rendered 1 complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.",
+    "Render profile: full (30 fps).",
+    "Promoted am_michael-kokoro_onnx to release/; the other variant packages remain local under qc/revisions/microsoft-2026-08."
+  ]
+}

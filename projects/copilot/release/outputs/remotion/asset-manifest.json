@@ -1,20 +1,22 @@
 {
   "schemaVersion": "1.0.0",
-  "contentDigest": "66c2001490af5749ad190454aa9e39a42a5148f7b4fb7403475c7a3438e85e39",
+  "contentDigest": "6c9141c0fd3df2fc8b36dbdfecd44e9feaf6c16b61e981ab8c2b15548204f0c7",
   "audio": {
     "required": true,
     "path": "public/assets/copilot/audio.wav",
     "metadataPath": "audio/narration-metadata.json",
     "narrationManifestPath": "speech/narration-manifest.json",
-    "narrationSha256": "e22e3b47447061447b43fa93573fb82eb75de0ec44617c59774b885c416a158a",
-    "expectedDurationSeconds": 65.075,
+    "narrationSha256": "806a21829cd00fdc1457a45b5e2d138ed979d5381e94dd24fb25df9e21c1b5b1",
+    "expectedDurationSeconds": 44.65,
     "maxDurationDriftSeconds": 0.06666666666666667,
     "sampleRate": 48000,
     "voiceProfile": {
       "id": "am_michael",
-      "name": "Michael",
+      "name": "Michael (stock, US)",
       "language": "a",
       "speed": 1,
+      "kind": "stock",
+      "description": "Stock Kokoro English style pack.",
       "pronunciations": {
         "Cowork": "co-work",
         "Microsoft 365": "Microsoft three sixty five",
@@ -22,7 +24,7 @@
         "AI": "A I"
       }
     },
-    "source": "Generated locally from digest-bound narration via Python 3.14 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
+    "source": "Generated locally from digest-bound narration via Python 3.15 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
     "digestBoundInContentIR": true,
     "command": "npm run audio"
   },

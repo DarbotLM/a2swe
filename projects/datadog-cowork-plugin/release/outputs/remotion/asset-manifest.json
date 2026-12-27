@@ -1,25 +1,27 @@
 {
   "schemaVersion": "1.0.0",
-  "contentDigest": "4fbdb38239b65165fc92446e9401902c8487e055eb2f8048121258c431561cdc",
+  "contentDigest": "67939a86f721d52ff3a10dd69600014091803e0d2cde8b46b5a81dd031bcab58",
   "audio": {
     "required": true,
     "path": "public/assets/datadog-cowork-plugin/audio.wav",
     "metadataPath": "audio/narration-metadata.json",
     "narrationManifestPath": "speech/narration-manifest.json",
-    "narrationSha256": "23e1dc92e364ce1e1ce004c4c4e8d2bcbea42943322f55d9d417dcde2e589dc7",
-    "expectedDurationSeconds": 72.575,
+    "narrationSha256": "ce8734d1e2c4a19210d0671fd369933ec46bb4f4370c05b974d3f469e66d77ec",
+    "expectedDurationSeconds": 40,
     "maxDurationDriftSeconds": 0.06666666666666667,
     "sampleRate": 48000,
     "voiceProfile": {
       "id": "am_michael",
-      "name": "Michael",
+      "name": "Michael (stock, US)",
       "language": "a",
       "speed": 1,
+      "kind": "stock",
+      "description": "Stock Kokoro English style pack.",
       "pronunciations": {
         "Cowork": "co-work"
       }
     },
-    "source": "Generated locally from digest-bound narration via Python 3.14 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
+    "source": "Generated locally from digest-bound narration via Python 3.15 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
     "digestBoundInContentIR": true,
     "command": "npm run audio"
   },

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentId": "ignite-copilot",
+  "contentDigest": "f6c73c16a71d6fbd7264f386c127f5311de1301de2b3f8e98ea45777c8bc30aa",
+  "text": "Turn the Ignite recap into one evidence-first workflow, and keep observations separate from implementation advice.\n\nStart with one business workflow and record its users, evidence, tools, permissions, and outcomes.\n\nKeep configuration, source control, data dependencies, and rollback explicit before calling a prototype deployable.\n\nTurn the request into acceptance criteria, and keep the brief, plan, and test evidence together.\n\nDefine each skill by inputs, outputs, and allowed tools. A preview slide is not independent verification.\n\nRun integrity, transcript, coverage, and negative checks. Automated coverage is not factual certification.",
+  "segments": [
+    {
+      "text": "Turn the Ignite recap into one evidence-first workflow, and keep observations separate from implementation advice.",
+      "sceneId": "title"
+    },
+    {
+      "text": "Start with one business workflow and record its users, evidence, tools, permissions, and outcomes.",
+      "sceneId": "connected-system"
+    },
+    {
+      "text": "Keep configuration, source control, data dependencies, and rollback explicit before calling a prototype deployable.",
+      "sceneId": "managed-apps"
+    },
+    {
+      "text": "Turn the request into acceptance criteria, and keep the brief, plan, and test evidence together.",
+      "sceneId": "goal-first"
+    },
+    {
+      "text": "Define each skill by inputs, outputs, and allowed tools. A preview slide is not independent verification.",
+      "sceneId": "reusable-skills"
+    },
+    {
+      "text": "Run integrity, transcript, coverage, and negative checks. Automated coverage is not factual certification.",
+      "sceneId": "evaluate-first"
+    }
+  ],
+  "narrationSha256": "9e0db73a4a68a9cc057ca3452a626593c21b36bfd5b1434f88912021f3b390f5",
+  "language": "en",
+  "externalTransfer": false,
+  "voiceProfile": {
+    "id": "am_michael",
+    "name": "Michael (stock, US)",
+    "language": "a",
+    "speed": 1,
+    "kind": "stock",
+    "description": "Stock Kokoro English style pack.",
+    "pronunciations": {
+      "Cowork": "co-work",
+      "Copilot": "co pilot",
+      "ALM": "A L M"
+    }
+  },
+  "outputWav": "public/assets/ignite-copilot/audio.wav",
+  "metadataPath": "audio/narration-metadata.json",
+  "sampleRate": 48000,
+  "channels": 2,
+  "expectedDurationSeconds": 120,
+  "maxDurationDriftSeconds": 0.06666666666666667,
+  "allowedEngines": [
+    "kokoro",
+    "kokoro_onnx"
+  ],
+  "modelPathContract": {
+    "kokoro": [
+      "A2SWE_KOKORO_CONFIG",
+      "A2SWE_KOKORO_WEIGHTS",
+      "KOKORO_ONNX_VOICES"
+    ],
+    "kokoro_onnx": [
+      "KOKORO_ONNX_MODEL",
+      "KOKORO_ONNX_VOICES"
+    ]
+  }
+}

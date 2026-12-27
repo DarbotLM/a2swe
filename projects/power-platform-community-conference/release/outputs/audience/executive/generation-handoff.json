@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "1.0.0",
+  "audience": {
+    "schemaVersion": "1.0.0",
+    "profile": "executive",
+    "label": "Executive decision-makers",
+    "context": "general"
+  },
+  "provenance": {
+    "contentId": "power-platform-community-conference",
+    "contentDigest": "432282619e3a61328d3df6976090e99dde79dca44f8a8508a7fbc67388c5b491",
+    "domainDigest": "27bb4bbe031c34969b3f3ee789c088a52cca34b5cf2a9e328e1b788d75d00694",
+    "canonicalFacts": "canonical/content-ir.json",
+    "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
+  },
+  "authoringInstructions": "Target audience: Executive decision-makers. Context: General project. Lead with the decision and business outcome. Explain strategic implications, material risks and the next executive action before implementation detail. Decision focus: Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing. Keep research and canonical claim wording/evidence unchanged across audiences. Store perspective in agent/audience-perspective.json; use the overlay for narrative, questions and implications, never as a source of facts. EBC uses Present slides, humans use the wiki and agents use agent cards. Read release/outputs/audience/executive/generation-handoff.json when adapting future video scripts, narration or presentations.",
+  "decision": {
+    "canonical": "Recommendation: send a focused team to PPCC 2026 to return with one governed AI, app, and automation pilot charter.",
+    "perspective": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing."
+  },
+  "title": "PPCC 2026: turn conference learning into one governed pilot",
+  "summary": "PPCC 2026 meets October 27 to 29 at the MGM Grand in Las Vegas. Leave with one governed pilot charter.",
+  "videoScript": {
+    "narrativeGuidance": "Lead with the decision and business outcome. Explain strategic implications, material risks and the next executive action before implementation detail.",
+    "canonicalNarration": "PPCC 2026 meets October 27 to 29 at the MGM Grand in Las Vegas. Leave with one governed pilot charter.\n\nSend a business, platform, data, and risk team with one mandate: return with that charter.\n\nWorkshops run October 25 to 26 and October 30, around the main conference days.\n\nThe agenda connects agents, apps, automation, and trusted data with implementation and governance.\n\nRequire the workflow, owner, data, guardrails, and a testable measure. Expansion depends on that evidence.",
+    "scenes": [
+      {
+        "sectionId": "decision",
+        "title": "Send a focused team with one pilot objective",
+        "sourceNarration": "Send a business, platform, data, and risk team with one mandate: return with that charter.",
+        "speakerNotes": "State clearly that this is a recommendation, not a measured outcome.",
+        "claimIds": [
+          "c2"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "Send a focused team with one pilot objective: Which measurable business outcome justifies a decision now?",
+            "Send a focused team with one pilot objective: Who owns the outcome, risk acceptance and next investment gate?",
+            "Send a focused team with one pilot objective: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "conference-week",
+        "title": "Use the full conference week deliberately",
+        "sourceNarration": "Workshops run October 25 to 26 and October 30, around the main conference days.",
+        "speakerNotes": "Show the sequence without discussing registration prices.",
+        "claimIds": [
+          "c1",
+          "c5"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "Use the full conference week deliberately: Which measurable business outcome justifies a decision now?",
+            "Use the full conference week deliberately: Who owns the outcome, risk acceptance and next investment gate?",
+            "Use the full conference week deliberately: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "execution-value",
+        "title": "Connect innovation ambition to execution controls",
+        "sourceNarration": "The agenda connects agents, apps, automation, and trusted data with implementation and governance.",
+        "speakerNotes": "Keep the focus on executive execution rather than a product feature list.",
+        "claimIds": [
+          "c3",
+          "c4"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "Connect innovation ambition to execution controls: Which measurable business outcome justifies a decision now?",
+            "Connect innovation ambition to execution controls: Who owns the outcome, risk acceptance and next investment gate?",
+            "Connect innovation ambition to execution controls: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      },
+      {
+        "sectionId": "next-action",
+        "title": "Require one pilot charter after the event",
+        "sourceNarration": "Require the workflow, owner, data, guardrails, and a testable measure. Expansion depends on that evidence.",
+        "speakerNotes": "Close with the proposed deliverable and avoid inventing an owner or deadline.",
+        "claimIds": [
+          "c4"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide the business outcome, accountable sponsor, investment boundary and evidence needed before committing.",
+          "questions": [
+            "Require one pilot charter after the event: Which measurable business outcome justifies a decision now?",
+            "Require one pilot charter after the event: Who owns the outcome, risk acceptance and next investment gate?",
+            "Require one pilot charter after the event: What evidence would change the recommendation?"
+          ],
+          "implications": [
+            "Evaluate value, exposure and time to outcome against the cited facts.",
+            "Separate a reversible pilot decision from a wider investment commitment."
+          ]
+        }
+      }
+    ]
+  },
+  "presentation": {
+    "view": "present.html",
+    "slideOrder": [
+      "decision",
+      "conference-week",
+      "execution-value",
+      "next-action"
+    ]
+  },
+  "citations": [
+    {
+      "evidenceId": "ev-01",
+      "sourceTitle": "Register now for PPCC 2026: Come for the learning, stay for the community",
+      "canonicalUrl": "https://www.microsoft.com/en-us/power-platform/blog/2026/08/13/register-now-for-ppcc-2026-come-for-the-learning-stay-for-the-community/",
+      "retrievedAt": "2026-10-05T23:21:29.581Z"
+    },
+    {
+      "evidenceId": "ev-02",
+      "sourceTitle": "Register now for PPCC 2026: Come for the learning, stay for the community",
+      "canonicalUrl": "https://www.microsoft.com/en-us/power-platform/blog/2026/08/13/register-now-for-ppcc-2026-come-for-the-learning-stay-for-the-community/",
+      "retrievedAt": "2026-10-05T23:21:29.581Z"
+    },
+    {
+      "evidenceId": "ev-03",
+      "sourceTitle": "FAQ | PPCC26",
+      "canonicalUrl": "https://powerplatformconf.com/faq",
+      "retrievedAt": "2026-10-05T23:21:29.710Z"
+    },
+    {
+      "evidenceId": "ev-04",
+      "sourceTitle": "FAQ | PPCC26",
+      "canonicalUrl": "https://powerplatformconf.com/faq",
+      "retrievedAt": "2026-10-05T23:21:29.710Z"
+    },
+    {
+      "evidenceId": "ev-05",
+      "sourceTitle": "FAQ | PPCC26",
+      "canonicalUrl": "https://powerplatformconf.com/faq",
+      "retrievedAt": "2026-10-05T23:21:29.710Z"
+    }
+  ]
+}

@@ -4,14 +4,14 @@
   "width": 1920,
   "height": 1080,
   "sampleRate": 48000,
-  "durationInFrames": 4713,
+  "durationInFrames": 1212,
   "scenes": [
     {
       "id": "title",
       "kind": "title",
       "title": "Copilot Studio to Microsoft 365 Copilot: a step-by-step build guide",
-      "body": "Build in Copilot Studio, surface in Copilot. This guide walks through building a workflow, an app and an agent, then publishing the agent so people can find and use it inside Microsoft 365 Copilot.",
-      "narration": "Build in Copilot Studio, surface in Copilot. This guide walks through building a workflow, an app and an agent, then publishing the agent so people can find and use it inside Microsoft 365 Copilot.",
+      "body": "A builder starts in Copilot Studio and finishes inside Microsoft 365 Copilot.",
+      "narration": "A builder starts in Copilot Studio and finishes inside Microsoft 365 Copilot.",
       "claims": [
         "Copilot Studio builds agents, workflows and agent flows, and those building blocks can be combined so a workflow calls an agent or an agent calls a workflow.",
         "Choose the harness first: the Microsoft Copilot harness runs reasoning-heavy agents and workflows; the standard harness runs rule-based classic agents and deterministic agent flows.",
@@ -159,17 +159,17 @@
       "visualId": null,
       "decision": "Adopt a repeatable build-publish-surface path for workflows, apps and agents.",
       "startFrame": 0,
-      "durationInFrames": 491,
-      "endFrame": 491,
+      "durationInFrames": 234,
+      "endFrame": 234,
       "speechStartFrame": 8,
-      "speechEndFrame": 483
+      "speechEndFrame": 225
     },
     {
       "id": "pick-blocks",
       "kind": "section",
       "title": "Pick the building blocks and harness",
-      "body": "Start by mapping the job. Use an agent for conversation and judgment, a workflow for repeatable steps, and an app for structured data entry. Reasoning-heavy work runs on the Microsoft Copilot harness; rule-based classic agents and agent flows run on the standard harness.",
-      "narration": "Start by mapping the job. Use an agent for conversation and judgment, a workflow for repeatable steps, and an app for structured data entry. Reasoning-heavy work runs on the Microsoft Copilot harness; rule-based classic agents and agent flows run on the standard harness.",
+      "body": "Use an agent for judgment and a workflow for repeatable steps.",
+      "narration": "Use an agent for judgment and a workflow for repeatable steps.",
       "claims": [
         "Copilot Studio builds agents, workflows and agent flows, and those building blocks can be combined so a workflow calls an agent or an agent calls a workflow.",
         "Choose the harness first: the Microsoft Copilot harness runs reasoning-heavy agents and workflows; the standard harness runs rule-based classic agents and deterministic agent flows."
@@ -228,18 +228,18 @@
       },
       "visualId": "01-pick-blocks",
       "decision": "Adopt a repeatable build-publish-surface path for workflows, apps and agents.",
-      "startFrame": 491,
-      "durationInFrames": 600,
-      "endFrame": 1091,
-      "speechStartFrame": 499,
-      "speechEndFrame": 1082
+      "startFrame": 234,
+      "durationInFrames": 167,
+      "endFrame": 401,
+      "speechStartFrame": 242,
+      "speechEndFrame": 392
     },
     {
       "id": "build-workflow",
       "kind": "section",
       "title": "Build the workflow",
-      "body": "In Copilot Studio select Workflows, then New workflow. Add a trigger and at least one action in the visual designer. To let an agent use it, start the workflow with the When an agent calls the workflow trigger. Classic agents use deterministic agent flows instead.",
-      "narration": "In Copilot Studio select Workflows, then New workflow. Add a trigger and at least one action in the visual designer. To let an agent use it, start the workflow with the When an agent calls the workflow trigger. Classic agents use deterministic agent flows instead.",
+      "body": "Add a trigger and one action.",
+      "narration": "Add a trigger and one action.",
       "claims": [
         "Choose the harness first: the Microsoft Copilot harness runs reasoning-heavy agents and workflows; the standard harness runs rule-based classic agents and deterministic agent flows.",
         "A workflow is a trigger plus at least one action, and a workflow with the When an agent calls the workflow trigger becomes a tool an agent can use."
@@ -293,18 +293,18 @@
       },
       "visualId": "02-build-workflow",
       "decision": "Adopt a repeatable build-publish-surface path for workflows, apps and agents.",
-      "startFrame": 1091,
-      "durationInFrames": 586,
-      "endFrame": 1677,
-      "speechStartFrame": 1099,
-      "speechEndFrame": 1669
+      "startFrame": 401,
+      "durationInFrames": 94,
+      "endFrame": 495,
+      "speechStartFrame": 409,
+      "speechEndFrame": 487
     },
     {
       "id": "build-app",
       "kind": "section",
       "title": "Build the app",
-      "body": "Describe the app in plain language. Copilot Studio may ask clarifying questions, then generates an interactive preview you refine through conversation. Publish and share it with selected people. Sharing never grants data access a user did not already have. App creation is still in preview.",
-      "narration": "Describe the app in plain language. Copilot Studio may ask clarifying questions, then generates an interactive preview you refine through conversation. Publish and share it with selected people. Sharing never grants data access a user did not already have. App creation is still in preview.",
+      "body": "Publish the app to selected people. Apps are still in preview.",
+      "narration": "Publish the app to selected people. Apps are still in preview.",
       "claims": [
         "Apps are created from a natural-language description, refined in an interactive preview, then published and shared, while data access stays bound to each signed-in user. App creation is in preview."
       ],
@@ -336,18 +336,18 @@
       },
       "visualId": "03-build-app",
       "decision": "Adopt a repeatable build-publish-surface path for workflows, apps and agents.",
-      "startFrame": 1677,
-      "durationInFrames": 649,
-      "endFrame": 2326,
-      "speechStartFrame": 1685,
-      "speechEndFrame": 2318
+      "startFrame": 495,
+      "durationInFrames": 156,
+      "endFrame": 651,
+      "speechStartFrame": 503,
+      "speechEndFrame": 643
     },
     {
       "id": "build-agent",
       "kind": "section",
       "title": "Build the agent",
-      "body": "Create the agent by describing it in your own words; Copilot Studio drafts its name, description and instructions. Add knowledge, then add your workflow as a tool so the agent can act. Test in the test chat, change instructions, and test again until answers are right.",
-      "narration": "Create the agent by describing it in your own words; Copilot Studio drafts its name, description and instructions. Add knowledge, then add your workflow as a tool so the agent can act. Test in the test chat, change instructions, and test again until answers are right.",
+      "body": "Add knowledge and the workflow, then retest.",
+      "narration": "Add knowledge and the workflow, then retest.",
       "claims": [
         "Copilot Studio builds agents, workflows and agent flows, and those building blocks can be combined so a workflow calls an agent or an agent calls a workflow.",
         "An agent starts from a plain-language description that generates its name, description and instructions, then improves through a repeated test loop."
@@ -391,18 +391,18 @@
       },
       "visualId": "04-build-agent",
       "decision": "Adopt a repeatable build-publish-surface path for workflows, apps and agents.",
-      "startFrame": 2326,
-      "durationInFrames": 583,
-      "endFrame": 2909,
-      "speechStartFrame": 2334,
-      "speechEndFrame": 2900
+      "startFrame": 651,
+      "durationInFrames": 120,
+      "endFrame": 771,
+      "speechStartFrame": 659,
+      "speechEndFrame": 762
     },
     {
       "id": "publish",
       "kind": "section",
       "title": "Publish the agent",
-      "body": "Select Publish and confirm. Publishing updates every channel connected to the agent, so republish after each change. Keep the default Authenticate with Microsoft option, which uses Microsoft Entra ID for Teams and Microsoft Copilot with no manual setup.",
-      "narration": "Select Publish and confirm. Publishing updates every channel connected to the agent, so republish after each change. Keep the default Authenticate with Microsoft option, which uses Microsoft Entra ID for Teams and Microsoft Copilot with no manual setup.",
+      "body": "Publish with Microsoft authentication for Teams and Copilot.",
+      "narration": "Publish with Microsoft authentication for Teams and Copilot.",
       "claims": [
         "Publishing updates every connected channel, and agents use Microsoft Entra ID authentication for Teams and Microsoft Copilot by default."
       ],
@@ -429,18 +429,18 @@
       },
       "visualId": "05-publish",
       "decision": "Adopt a repeatable build-publish-surface path for workflows, apps and agents.",
-      "startFrame": 2909,
-      "durationInFrames": 582,
-      "endFrame": 3491,
-      "speechStartFrame": 2917,
-      "speechEndFrame": 3482
+      "startFrame": 771,
+      "durationInFrames": 161,
+      "endFrame": 932,
+      "speechStartFrame": 779,
+      "speechEndFrame": 923
     },
     {
       "id": "connect-copilot",
       "kind": "section",
       "title": "Connect to Microsoft 365 Copilot",
-      "body": "Open the Teams and Microsoft Copilot channel panel. Keep Make agent available in Microsoft Copilot selected, or the agent only reaches Teams. Select Add channel, then See agent in Teams and Add. In Copilot, type @, pick the agent, and ask.",
-      "narration": "Open the Teams and Microsoft Copilot channel panel. Keep Make agent available in Microsoft Copilot selected, or the agent only reaches Teams. Select Add channel, then See agent in Teams and Add. In Copilot, type @, pick the agent, and ask.",
+      "body": "Keep it available in Copilot, or it reaches only Teams.",
+      "narration": "Keep it available in Copilot, or it reaches only Teams.",
       "claims": [
         "An agent reaches Microsoft 365 Copilot only after it is published and the Teams and Microsoft Copilot channel is added with Make agent available in Microsoft Copilot selected; users then invoke it with @."
       ],
@@ -472,18 +472,18 @@
       },
       "visualId": "06-connect-copilot",
       "decision": "Adopt a repeatable build-publish-surface path for workflows, apps and agents.",
-      "startFrame": 3491,
-      "durationInFrames": 572,
-      "endFrame": 4063,
-      "speechStartFrame": 3499,
-      "speechEndFrame": 4055
+      "startFrame": 932,
+      "durationInFrames": 149,
+      "endFrame": 1081,
+      "speechStartFrame": 940,
+      "speechEndFrame": 1073
     },
     {
       "id": "surface-copilot",
       "kind": "section",
       "title": "How it surfaces in Copilot",
-      "body": "Connected agents join the Microsoft plugin registry. Share them and they appear under Shared with you in the Microsoft 365 Agent Store. Submit for admin approval to appear in Built by your org. Content updates then need only a republish. Workflows surface through the agents that call them.",
-      "narration": "Connected agents join the Microsoft plugin registry. Share them and they appear under Shared with you in the Microsoft 365 Agent Store. Submit for admin approval to appear in Built by your org. Content updates then need only a republish. Workflows surface through the agents that call them.",
+      "body": "Admin approval lists it for the organization.",
+      "narration": "Admin approval lists it for the organization.",
       "claims": [
         "A workflow is a trigger plus at least one action, and a workflow with the When an agent calls the workflow trigger becomes a tool an agent can use.",
         "Distribution in Copilot runs through the Microsoft plugin registry: shared users see it under Shared with you in the Microsoft 365 Agent Store, and admin approval places it in Built by your org without re-approval for content updates."
@@ -537,214 +537,74 @@
       },
       "visualId": "07-surface-copilot",
       "decision": "Adopt a repeatable build-publish-surface path for workflows, apps and agents.",
-      "startFrame": 4063,
-      "durationInFrames": 650,
-      "endFrame": 4713,
-      "speechStartFrame": 4071,
-      "speechEndFrame": 4697
+      "startFrame": 1081,
+      "durationInFrames": 131,
+      "endFrame": 1212,
+      "speechStartFrame": 1089,
+      "speechEndFrame": 1197
     }
   ],
   "subtitleCues": [
     {
-      "text": "Build in Copilot Studio, surface in Copilot.",
+      "text": "A builder starts in Copilot Studio and finishes inside Microsoft 365 Copilot.",
       "startFrame": 8,
-      "endFrame": 115,
+      "endFrame": 225,
       "sourceSegmentIndex": 0,
       "sceneId": "title"
     },
     {
-      "text": "This guide walks through building a workflow, an app and an agent, then publishing the agent so people can find and use it inside Microsoft 365 Copilot.",
-      "startFrame": 115,
-      "endFrame": 483,
-      "sourceSegmentIndex": 0,
-      "sceneId": "title"
-    },
-    {
-      "text": "Start by mapping the job.",
-      "startFrame": 499,
-      "endFrame": 553,
+      "text": "Use an agent for judgment and a workflow for repeatable steps.",
+      "startFrame": 242,
+      "endFrame": 392,
       "sourceSegmentIndex": 1,
       "sceneId": "pick-blocks"
     },
     {
-      "text": "Use an agent for conversation and judgment, a workflow for repeatable steps, and an app for structured data entry.",
-      "startFrame": 553,
-      "endFrame": 800,
-      "sourceSegmentIndex": 1,
-      "sceneId": "pick-blocks"
-    },
-    {
-      "text": "Reasoning-heavy work runs on the Microsoft Copilot harness; rule-based classic agents and agent flows run on the standard harness.",
-      "startFrame": 800,
-      "endFrame": 1082,
-      "sourceSegmentIndex": 1,
-      "sceneId": "pick-blocks"
-    },
-    {
-      "text": "In Copilot Studio select Workflows, then New workflow.",
-      "startFrame": 1099,
-      "endFrame": 1217,
+      "text": "Add a trigger and one action.",
+      "startFrame": 409,
+      "endFrame": 487,
       "sourceSegmentIndex": 2,
       "sceneId": "build-workflow"
     },
     {
-      "text": "Add a trigger and at least one action in the visual designer.",
-      "startFrame": 1217,
-      "endFrame": 1350,
-      "sourceSegmentIndex": 2,
-      "sceneId": "build-workflow"
-    },
-    {
-      "text": "To let an agent use it, start the workflow with the When an agent calls the workflow trigger.",
-      "startFrame": 1350,
-      "endFrame": 1553,
-      "sourceSegmentIndex": 2,
-      "sceneId": "build-workflow"
-    },
-    {
-      "text": "Classic agents use deterministic agent flows instead.",
-      "startFrame": 1553,
-      "endFrame": 1669,
-      "sourceSegmentIndex": 2,
-      "sceneId": "build-workflow"
-    },
-    {
-      "text": "Describe the app in plain language.",
-      "startFrame": 1685,
-      "endFrame": 1762,
+      "text": "Publish the app to selected people.",
+      "startFrame": 503,
+      "endFrame": 583,
       "sourceSegmentIndex": 3,
       "sceneId": "build-app"
     },
     {
-      "text": "Copilot Studio may ask clarifying questions, then generates an interactive preview you refine through conversation.",
-      "startFrame": 1762,
-      "endFrame": 2017,
+      "text": "Apps are still in preview.",
+      "startFrame": 583,
+      "endFrame": 643,
       "sourceSegmentIndex": 3,
       "sceneId": "build-app"
     },
     {
-      "text": "Publish and share it with selected people.",
-      "startFrame": 2017,
-      "endFrame": 2110,
-      "sourceSegmentIndex": 3,
-      "sceneId": "build-app"
-    },
-    {
-      "text": "Sharing never grants data access a user did not already have.",
-      "startFrame": 2110,
-      "endFrame": 2245,
-      "sourceSegmentIndex": 3,
-      "sceneId": "build-app"
-    },
-    {
-      "text": "App creation is still in preview.",
-      "startFrame": 2245,
-      "endFrame": 2318,
-      "sourceSegmentIndex": 3,
-      "sceneId": "build-app"
-    },
-    {
-      "text": "Create the agent by describing it in your own words; Copilot Studio drafts its name, description and instructions.",
-      "startFrame": 2334,
-      "endFrame": 2577,
+      "text": "Add knowledge and the workflow, then retest.",
+      "startFrame": 659,
+      "endFrame": 762,
       "sourceSegmentIndex": 4,
       "sceneId": "build-agent"
     },
     {
-      "text": "Add knowledge, then add your workflow as a tool so the agent can act.",
-      "startFrame": 2577,
-      "endFrame": 2724,
-      "sourceSegmentIndex": 4,
-      "sceneId": "build-agent"
-    },
-    {
-      "text": "Test in the test chat, change instructions, and test again until answers are right.",
-      "startFrame": 2724,
-      "endFrame": 2900,
-      "sourceSegmentIndex": 4,
-      "sceneId": "build-agent"
-    },
-    {
-      "text": "Select Publish and confirm.",
-      "startFrame": 2917,
-      "endFrame": 2978,
+      "text": "Publish with Microsoft authentication for Teams and Copilot.",
+      "startFrame": 779,
+      "endFrame": 923,
       "sourceSegmentIndex": 5,
       "sceneId": "publish"
     },
     {
-      "text": "Publishing updates every channel connected to the agent, so republish after each change.",
-      "startFrame": 2978,
-      "endFrame": 3176,
-      "sourceSegmentIndex": 5,
-      "sceneId": "publish"
-    },
-    {
-      "text": "Keep the default Authenticate with Microsoft option, which uses Microsoft Entra ID for Teams and Microsoft Copilot with no manual setup.",
-      "startFrame": 3176,
-      "endFrame": 3482,
-      "sourceSegmentIndex": 5,
-      "sceneId": "publish"
-    },
-    {
-      "text": "Open the Teams and Microsoft Copilot channel panel.",
-      "startFrame": 3499,
-      "endFrame": 3619,
+      "text": "Keep it available in Copilot, or it reaches only Teams.",
+      "startFrame": 940,
+      "endFrame": 1073,
       "sourceSegmentIndex": 6,
       "sceneId": "connect-copilot"
     },
     {
-      "text": "Keep Make agent available in Microsoft Copilot selected, or the agent only reaches Teams.",
-      "startFrame": 3619,
-      "endFrame": 3829,
-      "sourceSegmentIndex": 6,
-      "sceneId": "connect-copilot"
-    },
-    {
-      "text": "Select Add channel, then See agent in Teams and Add.",
-      "startFrame": 3829,
-      "endFrame": 3952,
-      "sourceSegmentIndex": 6,
-      "sceneId": "connect-copilot"
-    },
-    {
-      "text": "In Copilot, type @, pick the agent, and ask.",
-      "startFrame": 3952,
-      "endFrame": 4055,
-      "sourceSegmentIndex": 6,
-      "sceneId": "connect-copilot"
-    },
-    {
-      "text": "Connected agents join the Microsoft plugin registry.",
-      "startFrame": 4071,
-      "endFrame": 4185,
-      "sourceSegmentIndex": 7,
-      "sceneId": "surface-copilot"
-    },
-    {
-      "text": "Share them and they appear under Shared with you in the Microsoft 365 Agent Store.",
-      "startFrame": 4185,
-      "endFrame": 4364,
-      "sourceSegmentIndex": 7,
-      "sceneId": "surface-copilot"
-    },
-    {
-      "text": "Submit for admin approval to appear in Built by your org.",
-      "startFrame": 4364,
-      "endFrame": 4489,
-      "sourceSegmentIndex": 7,
-      "sceneId": "surface-copilot"
-    },
-    {
-      "text": "Content updates then need only a republish.",
-      "startFrame": 4489,
-      "endFrame": 4583,
-      "sourceSegmentIndex": 7,
-      "sceneId": "surface-copilot"
-    },
-    {
-      "text": "Workflows surface through the agents that call them.",
-      "startFrame": 4583,
-      "endFrame": 4697,
+      "text": "Admin approval lists it for the organization.",
+      "startFrame": 1089,
+      "endFrame": 1197,
       "sourceSegmentIndex": 7,
       "sceneId": "surface-copilot"
     }
@@ -756,6 +616,6 @@
     "sceneTimingMode": "metadata-scene-id-ranges",
     "sceneIdsPresent": true,
     "segmentCount": 8,
-    "cueCount": 29
+    "cueCount": 9
   }
 }

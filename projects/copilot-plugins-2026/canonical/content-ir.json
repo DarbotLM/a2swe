@@ -7,7 +7,7 @@
   "decision": "Treat the Microsoft Copilot plugin registry as a governance and inventory decision, not a universal package format.",
   "language": "en",
   "distribution": "external",
-  "summary": "Microsoft's September and November 2026 announcements describe one governed registry for users, IT and builders, not one universal plugin format.",
+  "summary": "Microsoft's 2026 announcements describe one governed plugin registry, not one universal format.",
   "claims": [
     {
       "claimId": "c1",
@@ -187,7 +187,7 @@
     {
       "sectionId": "bottom-line",
       "title": "1. The decision: govern, don't assume one format",
-      "body": "The decision is governance and inventory: identify supported hosts, assign ownership, and confirm tenant availability before adopting a package. Do not interpret shared discovery as cross-host package compatibility.",
+      "body": "Name the host, the owner, and tenant availability before adopting a package.",
       "claimIds": [
         "c2",
         "c8"
@@ -203,7 +203,7 @@
     {
       "sectionId": "what-users-gain",
       "title": "2. What users gain",
-      "body": "A plugin can contain any combination of reusable skills, tools including connectors, and agents that orchestrate toward a goal. Microsoft announced Plugins navigation in Copilot Home and a public Plugin Catalog for November 17. These announcements do not establish availability in your tenant.",
+      "body": "Skills, connectors, and agents can share a package. That is not cross-host compatibility.",
       "claimIds": [
         "c1",
         "c5"
@@ -219,7 +219,7 @@
     {
       "sectionId": "what-it-governs",
       "title": "3. What IT governs",
-      "body": "The announcement places admin review under Agents and Tools in the Microsoft 365 admin center. Admins can enable, disable, block or assign plugins. Richard Hogan reports separate registry and interface rollout stages through late November 2026. Prepare user guidance as labels change; this is reporting, not a tenant test.",
+      "body": "Admins can enable, disable, block, or assign plugins under Agents and Tools.",
       "claimIds": [
         "c3",
         "c6"
@@ -235,7 +235,7 @@
     {
       "sectionId": "how-builders-package",
       "title": "4. How builders package capabilities",
-      "body": "Builders package related capabilities and connector or MCP configuration for one admin review, across supported surfaces. Microsoft reported more than 100 plugins at registry introduction; that is an announced count. Earlier Cowork reporting also highlights usage-based charges. Check current rates, permissions and lifecycle ownership before budgeting.",
+      "body": "Check rates, permissions, and ownership before budgeting a package.",
       "claimIds": [
         "c4",
         "c5",
@@ -252,7 +252,7 @@
     {
       "sectionId": "hypothetical-workflow",
       "title": "5. Hypothetical: invoice exceptions",
-      "body": "Hypothetical example: a finance team's plugin bundles a skill for expense policy, a connector tool for invoice data, and an agent that reconciles items and flags exceptions for human approval, one package, one admin approval, one place to manage updates. This illustrates components working together; it is not a shipped integration, a customer deployment or a measured productivity result.",
+      "body": "A policy and approval bundle is an illustration, not a shipped deployment.",
       "claimIds": [
         "c1",
         "c4"
@@ -268,7 +268,7 @@
     {
       "sectionId": "boundaries-next-actions",
       "title": "6. Boundaries and next actions",
-      "body": "The September announcement names Home, Code, Autopilot, selected Microsoft 365 apps and SharePoint, with Studio, GitHub Copilot and Foundry described as future experiences. Verify current coverage rather than treating that dated list as today's guarantee. GitHub plugins, declarative-agent actions and Dataverse plug-ins remain distinct. Next: inventory your extensions, confirm rollout and permissions, prepare user guidance, and govern supported plugins centrally.",
+      "body": "Studio and GitHub stay distinct. Govern only plugins the tenant supports.",
       "claimIds": [
         "c2",
         "c8"
@@ -291,7 +291,7 @@
       "IT": "I T",
       "Cowork": "Co work"
     },
-    "narration": "Microsoft's September and November 2026 announcements describe one governed registry for users, IT and builders, not one universal plugin format.\n\nThe decision is governance and inventory: identify supported hosts, assign ownership, and confirm tenant availability before adopting a package. Do not interpret shared discovery as cross-host package compatibility.\n\nA plugin can contain any combination of reusable skills, tools including connectors, and agents that orchestrate toward a goal. Microsoft announced Plugins navigation in Copilot Home and a public Plugin Catalog for November 17. These announcements do not establish availability in your tenant.\n\nThe announcement places admin review under Agents and Tools in the Microsoft 365 admin center. Admins can enable, disable, block or assign plugins. Richard Hogan reports separate registry and interface rollout stages through late November 2026. Prepare user guidance as labels change; this is reporting, not a tenant test.\n\nBuilders package related capabilities and connector or MCP configuration for one admin review, across supported surfaces. Microsoft reported more than 100 plugins at registry introduction; that is an announced count. Earlier Cowork reporting also highlights usage-based charges. Check current rates, permissions and lifecycle ownership before budgeting.\n\nHypothetical example: a finance team's plugin bundles a skill for expense policy, a connector tool for invoice data, and an agent that reconciles items and flags exceptions for human approval, one package, one admin approval, one place to manage updates. This illustrates components working together; it is not a shipped integration, a customer deployment or a measured productivity result.\n\nThe September announcement names Home, Code, Autopilot, selected Microsoft 365 apps and SharePoint, with Studio, GitHub Copilot and Foundry described as future experiences. Verify current coverage rather than treating that dated list as today's guarantee. GitHub plugins, declarative-agent actions and Dataverse plug-ins remain distinct. Next: inventory your extensions, confirm rollout and permissions, prepare user guidance, and govern supported plugins centrally.",
+    "narration": "Microsoft's 2026 announcements describe one governed plugin registry, not one universal format.\n\nName the host, the owner, and tenant availability before adopting a package.\n\nSkills, connectors, and agents can share a package. That is not cross-host compatibility.\n\nAdmins can enable, disable, block, or assign plugins under Agents and Tools.\n\nCheck rates, permissions, and ownership before budgeting a package.\n\nA policy and approval bundle is an illustration, not a shipped deployment.\n\nStudio and GitHub stay distinct. Govern only plugins the tenant supports.",
     "externalTransfer": false
   }
 }

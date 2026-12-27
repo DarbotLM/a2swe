@@ -1,0 +1,213 @@
+{
+  "audioCleanup": {
+    "actions": [
+      "speech_dc_highpass",
+      "speech_boundary_fade"
+    ],
+    "after": {
+      "dcOffset": -2.3568029472453844e-11,
+      "highFrequencyRatio8k": 0.003337448484139131,
+      "rmsDbfs": -28.033991147704217,
+      "spectralFlatness": 3.458042996545349e-07
+    },
+    "before": {
+      "dcOffset": 1.6975589460344054e-05,
+      "highFrequencyRatio8k": 0.003337343617593408,
+      "rmsDbfs": -28.033385719351823,
+      "spectralFlatness": 3.332525117743474e-07
+    },
+    "mode": "auto",
+    "policy": {
+      "lowpassHz": "11500",
+      "mode": "auto"
+    }
+  },
+  "audioFile": "public/assets/copilot-plugins-2026/audio.wav",
+  "audioSha256": "4418d5a2e1c189c8a246c3f4050d49fd48147ab783289de4cf08710d170632f8",
+  "channels": 2,
+  "cleanupPolicy": {
+    "lowpassHz": "11500",
+    "mode": "auto"
+  },
+  "contentDigest": "fdfd0821d405a9fcea67c6982fb97143d3ea09643e4cfab553196ff03f03e470",
+  "durationSeconds": 47.525,
+  "engine": "kokoro_onnx",
+  "forks": {
+    "kokoro": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro-0.9.4-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "b0ea575ec5f6a15370df4a966ea83435bf0154e04734e5d78ff6b0b059b6b4dc",
+      "url": "https://github.com/DarbotLM/kokoro/commit/af3f19bff5ecc3cdba4a7be3cbb242ef59f632da",
+      "version": "0.9.4"
+    },
+    "kokoro-onnx": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/kokoro_onnx-0.6.1-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "94e3584e4b514896b43cd1fd851b160ead3a30b76b7c0144ab50fb86d2c1b702",
+      "url": "https://github.com/DarbotLM/kokoro-onnx/commit/40906b172c7cecff3713f8ecae2e5c9a12687717",
+      "version": "0.6.1"
+    },
+    "misaki": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/a2swe/.a2swe/speech315/verified-wheels/misaki-0.9.4+py315.1-py3-none-any.whl"
+      },
+      "locked_wheel_sha256": "4d1dc31ddc95237dee127777154a168fa9d88bad43a5d8a7a5a2baf0153c7581",
+      "url": "https://github.com/DarbotLM/misaki/commit/71ce0f636d5ea3ce58dd9b94e35a99f519f2197c",
+      "version": "0.9.4+py315.1"
+    }
+  },
+  "inputSampleRate": 24000,
+  "interpreter": "G:\\a2swe\\.a2swe\\speech315\\python.exe",
+  "mastering": {
+    "gainDb": 8.38,
+    "inputLufs": -24.01,
+    "limitedSampleRatio": 0.02835,
+    "maxLimiterReductionDb": 7.71,
+    "outputLufs": -16.05,
+    "outputTruePeakDbtp": -1.5,
+    "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
+    "targetLufs": -16.0,
+    "truePeakCeilingDbtp": -1.5
+  },
+  "models": {
+    "voices": {
+      "path": "C:\\Users\\darbot\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
+      "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+    },
+    "weights": {
+      "path": "C:\\Users\\darbot\\AppData\\Local\\a2swe\\toolbox\\models\\kokoro-v1.0.onnx",
+      "sha256": "de99a5b87963ecf31efd0bf02f0f61b79fb03de061273cb1caaea8d90f7d27a4"
+    }
+  },
+  "narrationSha256": "164172bb1ec7928da94476e2d5aad0d0079c7c3892e23eb9eb2a99284634c5b5",
+  "producer": "scripts/synthesize-audio.py",
+  "producerSha256": "707a6becc5bdd8f940a5ed8fbfcd67f1951fbcb4750788d001a0836597d73c3f",
+  "python": "3.15.2",
+  "rawAudio": {
+    "dc": 1.6975592331331993e-05,
+    "peak": 0.776917040348053,
+    "rms": 0.03965989563248398
+  },
+  "requestedDurationSeconds": 150.0,
+  "requirementsLockSha256": "0dad9987e0adc0574ed09bfa475005edf2828c21ac06f168664384bb5fb58d8c",
+  "sampleRate": 48000,
+  "schemaVersion": "1.0.0",
+  "segments": [
+    {
+      "endSeconds": 8.75,
+      "index": 0,
+      "sceneId": "title",
+      "startSeconds": 0.25,
+      "text": "Microsoft's 2026 announcements describe one governed plugin registry, not one universal format."
+    },
+    {
+      "endSeconds": 15.1,
+      "index": 1,
+      "sceneId": "bottom-line",
+      "startSeconds": 9.3,
+      "text": "Name the host, the owner, and tenant availability before adopting a package."
+    },
+    {
+      "endSeconds": 22.3,
+      "index": 2,
+      "sceneId": "what-users-gain",
+      "startSeconds": 15.65,
+      "text": "Skills, connectors, and agents can share a package. That is not cross-host compatibility."
+    },
+    {
+      "endSeconds": 29.025,
+      "index": 3,
+      "sceneId": "what-it-governs",
+      "startSeconds": 22.85,
+      "text": "Admins can enable, disable, block, or assign plugins under Agents and Tools."
+    },
+    {
+      "endSeconds": 34.45,
+      "index": 4,
+      "sceneId": "how-builders-package",
+      "startSeconds": 29.575,
+      "text": "Check rates, permissions, and ownership before budgeting a package."
+    },
+    {
+      "endSeconds": 40.625,
+      "index": 5,
+      "sceneId": "hypothetical-workflow",
+      "startSeconds": 35.0,
+      "text": "A policy and approval bundle is an illustration, not a shipped deployment."
+    },
+    {
+      "endSeconds": 47.025,
+      "index": 6,
+      "sceneId": "boundaries-next-actions",
+      "startSeconds": 41.175,
+      "text": "Studio and GitHub stay distinct. Govern only plugins the tenant supports."
+    }
+  ],
+  "speechRuntimeSha256": "a9e6106191c935032636fc52d1b15feb26695b8c6ac0aefa59e96c1d783923a7",
+  "speechSourcesSha256": "99a2b9ae4160db8d625c38b32ad0ac488d4b3174170500ac88912f446ed3191a",
+  "voice": {
+    "lang": "a",
+    "phonemeSegments": [
+      [
+        "m\u02c8Ik\u0279\u0259s\u02cc\u0251fts tw\u02c8\u025bnti tw\u02c8\u025bnti s\u02c8\u026aks \u0259n\u02c8Wnsm\u0259nts d\u0259sk\u0279\u02c8Ib w\u02c8\u028cn \u0261\u02c8\u028cv\u0259\u0279nd pl\u02c8\u028c\u0261\u026an \u0279\u02c8\u025b\u02a4\u0259st\u0279i, n\u02cc\u0251t w\u02c8\u028cn j\u02ccun\u0259v\u02c8\u025c\u0279s\u1d4al f\u02c8\u0254\u0279m\u02cc\u00e6t."
+      ],
+      [
+        "n\u02c8Am \u00f0\u0259 h\u02c8Ost, \u00f0i \u02c8On\u0259\u0279, \u00e6nd t\u02c8\u025bn\u0259nt \u0259v\u02ccAl\u0259b\u02c8\u026al\u0259Ti b\u0259f\u02c8\u0254\u0279 \u0259d\u02c8\u0251pt\u026a\u014b \u0250 p\u02c8\u00e6k\u026a\u02a4."
+      ],
+      [
+        "sk\u02c8\u026alz, k\u0259n\u02c8\u025bkt\u0259\u0279z, \u00e6nd \u02c8A\u02a4\u1d4ants k\u00e6n \u0283\u02c8\u025b\u0279 \u0250 p\u02c8\u00e6k\u026a\u02a4. \u00f0\u02c8\u00e6t \u026az n\u02cc\u0251t k\u0279\u02cc\u0254sh\u02c8Ost k\u0259mp\u02cc\u00e6T\u0259b\u02c8\u026al\u0259Ti."
+      ],
+      [
+        "\u02c8\u00e6dm\u02cc\u026anz k\u00e6n \u026an\u02c8Ab\u1d4al, d\u0259s\u02c8Ab\u1d4al, bl\u02c8\u0251k, \u0254\u0279 \u0259s\u02c8In pl\u02c8\u028c\u0261\u026anz \u02c8\u028cnd\u0259\u0279 \u02c8A\u02a4\u1d4ants \u00e6nd t\u02c8ulz."
+      ],
+      [
+        "\u02a7\u02c8\u025bk \u0279\u02c8Ats, p\u0259\u0279m\u02c8\u026a\u0283\u0259nz, \u00e6nd \u02c8On\u0259\u0279\u0283\u02cc\u026ap b\u0259f\u02c8\u0254\u0279 b\u02c8\u028c\u02a4\u0259T\u026a\u014b \u0250 p\u02c8\u00e6k\u026a\u02a4."
+      ],
+      [
+        "\u0250 p\u02c8\u0251l\u0259si \u00e6nd \u0259p\u0279\u02c8uv\u1d4al b\u02c8\u028cnd\u1d4al \u026az \u0250n \u02cc\u026al\u0259st\u0279\u02c8A\u0283\u0259n, n\u02cc\u0251t \u0250 \u0283\u02c8\u026apt d\u0259pl\u02c8Ym\u0259nt."
+      ],
+      [
+        "st\u02c8udiO \u00e6nd \u0261\u02cc\u026ath\u02c8\u028cb st\u02c8A d\u0259st\u02c8\u026a\u014bkt. \u0261\u02c8\u028cv\u0259\u0279n \u02c8Onli pl\u02c8\u028c\u0261\u026anz \u00f0\u0259 t\u02c8\u025bn\u0259nt s\u0259p\u02c8\u0254\u0279ts."
+      ]
+    ],
+    "phonemesSha256": "e46b146f27aecf36fe645d500e0b9892f02213556f8e4ee36ae535af2070ac68",
+    "phonemizer": "misaki",
+    "profileId": "am_michael",
+    "recipe": [
+      {
+        "voiceId": "am_michael",
+        "weight": 1.0
+      }
+    ],
+    "speed": 1,
+    "spokenSegments": [
+      "Microsoft's 2026 announcements describe one governed plugin registry, not one universal format.",
+      "Name the host, the owner, and tenant availability before adopting a package.",
+      "Skills, connectors, and agents can share a package. That is not cross-host compatibility.",
+      "Admins can enable, disable, block, or assign plugins under Agents and Tools.",
+      "Check rates, permissions, and ownership before budgeting a package.",
+      "A policy and approval bundle is an illustration, not a shipped deployment.",
+      "Studio and GitHub stay distinct. Govern only plugins the tenant supports."
+    ],
+    "voiceTensorSha256": "1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1"
+  },
+  "voiceProfile": {
+    "description": "Stock Kokoro English style pack.",
+    "id": "am_michael",
+    "kind": "stock",
+    "language": "a",
+    "name": "Michael (stock, US)",
+    "pronunciations": {
+      "Cowork": "Co work",
+      "IT": "I T",
+      "MCP": "M C P",
+      "Microsoft 365": "Microsoft three sixty five"
+    },
+    "speed": 1
+  }
+}

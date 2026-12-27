@@ -1,38 +1,40 @@
 {
   "schemaVersion": "1.0.0",
   "contentId": "agent-365",
-  "contentDigest": "80152cbcf5eb7e5d9452caa4ae8381f355d53c51787ade6990c4c5f20ec8d74b",
-  "text": "Bottom line: use Agent 365 as the control plane for one accountable pilot; verify ownership, access, action traces, licenses, and preview limits before scaling.\n\nAgent 365 is the control plane for AI agents. Ask who owns each one, where it runs, what it can reach, who it affects, and what risk needs action.\n\nObserve with a registry, activity, and health first. Add telemetry so each request, model step, tool call, and error has a trace for operators, not guesswork.\n\nGovern and secure access as one path. Pair lifecycle review, Entra controls, Purview data checks, and Defender signals for every agent before wider rollout.\n\nKeep the current agent and add only needed SDK pieces. Pilot one owned use case, verify licenses and preview limits, then scale only from evidence and review.",
+  "contentDigest": "703461edc95e4f75eb159ad77cfdbd93fe16c4991f47ea8c9c8a72e9122b3507",
+  "text": "Pilot Agent 365 as the control plane for one owned use case, and check access, traces, and licenses before rollout.\n\nName who owns each agent, where it runs, what it can reach, and which risk needs action.\n\nStart with registry, activity, and health. Trace each request, model step, tool call, and error.\n\nPair lifecycle review with Entra controls, Purview data checks, and Defender signals.\n\nAdd only needed SDK pieces. Scale only after the pilot evidence is reviewed.",
   "segments": [
     {
-      "text": "Bottom line: use Agent 365 as the control plane for one accountable pilot; verify ownership, access, action traces, licenses, and preview limits before scaling.",
+      "text": "Pilot Agent 365 as the control plane for one owned use case, and check access, traces, and licenses before rollout.",
       "sceneId": "title"
     },
     {
-      "text": "Agent 365 is the control plane for AI agents. Ask who owns each one, where it runs, what it can reach, who it affects, and what risk needs action.",
+      "text": "Name who owns each agent, where it runs, what it can reach, and which risk needs action.",
       "sceneId": "control-plane"
     },
     {
-      "text": "Observe with a registry, activity, and health first. Add telemetry so each request, model step, tool call, and error has a trace for operators, not guesswork.",
+      "text": "Start with registry, activity, and health. Trace each request, model step, tool call, and error.",
       "sceneId": "observe-traces"
     },
     {
-      "text": "Govern and secure access as one path. Pair lifecycle review, Entra controls, Purview data checks, and Defender signals for every agent before wider rollout.",
+      "text": "Pair lifecycle review with Entra controls, Purview data checks, and Defender signals.",
       "sceneId": "govern-secure"
     },
     {
-      "text": "Keep the current agent and add only needed SDK pieces. Pilot one owned use case, verify licenses and preview limits, then scale only from evidence and review.",
+      "text": "Add only needed SDK pieces. Scale only after the pilot evidence is reviewed.",
       "sceneId": "accountable-pilot"
     }
   ],
-  "narrationSha256": "66d2e3b6b9f5aa08188c85a2616c1bf6dfb5daa5c0bf1f54d7b5e19b49d8d30d",
+  "narrationSha256": "2cf44fe656b5628e6c283597423730876e9dc85f6b9a417d961f487e8802b4c5",
   "language": "en",
   "externalTransfer": false,
   "voiceProfile": {
     "id": "am_michael",
-    "name": "Michael",
+    "name": "Michael (stock, US)",
     "language": "a",
     "speed": 1,
+    "kind": "stock",
+    "description": "Stock Kokoro English style pack.",
     "pronunciations": {
       "Cowork": "co-work",
       "AI": "A I",

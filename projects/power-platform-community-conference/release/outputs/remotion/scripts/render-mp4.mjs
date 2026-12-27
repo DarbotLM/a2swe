@@ -81,12 +81,7 @@ function fileProvenance(envName, suffixes) {
 function resolveSpeechEngineForCache() {
   const requested = process.env.A2SWE_TTS_ENGINE || process.env.TTS_ENGINE || 'auto';
   if (!['auto', 'kokoro', 'kokoro_onnx'].includes(requested)) return null;
-  if (requested !== 'auto') return requested;
-  const onnx = process.env.KOKORO_ONNX_MODEL && process.env.KOKORO_ONNX_VOICES;
-  const kokoro = process.env.A2SWE_KOKORO_CONFIG && process.env.A2SWE_KOKORO_WEIGHTS && process.env.KOKORO_ONNX_VOICES;
-  if (onnx) return 'kokoro_onnx';
-  if (kokoro) return 'kokoro';
-  return null;
+  return requested === 'auto' ? 'kokoro_onnx' : requested;
 }
 
 function currentModelFiles(engine) {
@@ -123,6 +118,8 @@ function audioMetadataValid(audioPath) {
   if (!Number.isFinite(metadata.durationSeconds) || Number(metadata.durationSeconds) <= 0) return false;
   if (metadata.producerSha256 !== sha256File(path.join(root, 'scripts', 'synthesize-audio.py'))) return false;
   if (metadata.requirementsLockSha256 !== sha256File(path.join(root, 'requirements.lock.txt'))) return false;
+  if (metadata.speechSourcesSha256 !== sha256File(path.join(root, 'speech-sources.json'))) return false;
+  if (metadata.speechRuntimeSha256 !== sha256File(path.join(root, 'scripts', 'speech_runtime.py'))) return false;
   if (stableJson(metadata.voiceProfile) !== stableJson(manifest.audio.voiceProfile)) return false;
   if (stableJson(metadata.cleanupPolicy) !== stableJson(currentCleanupPolicy())) return false;
   const engine = resolveSpeechEngineForCache();
@@ -190,7 +187,11 @@ function sceneSpeechRangesFromMetadata(segments, fps) {
 }
 
 if (timeline.width !== 1920 || timeline.height !== 1080) fail(`core MP4 adapter requires 1920x1080; got ${timeline.width}x${timeline.height}`);
-if (timeline.fps !== 30) fail(`core MP4 adapter requires 30fps; got ${timeline.fps}`);
+// Full renders stay at exactly 30 fps; only an explicit quick profile may render at 15 fps.
+const quickProfile = timeline.profile === 'quick';
+const expectedFps = quickProfile ? 15 : 30;
+if (timeline.profile !== undefined && !quickProfile) fail(`unknown render profile: ${timeline.profile}`);
+if (timeline.fps !== expectedFps) fail(`core MP4 adapter requires ${expectedFps}fps for the ${quickProfile ? 'quick' : 'full'} profile; got ${timeline.fps}`);
 if (timeline.sampleRate !== 48000) fail(`core MP4 adapter requires 48kHz audio; got ${timeline.sampleRate}`);
 requireFile('render-plan.json', 'render plan');
 requireFile('src/content.json', 'ContentIR projection');
@@ -261,23 +262,26 @@ if (existsSync(output) && process.env.A2SWE_OVERWRITE_MP4 !== '1') fail(`refusin
 const qcPath = path.join(root, 'qc', 'mp4-qc.json');
 if (existsSync(qcPath)) unlinkSync(qcPath);
 run(process.execPath, [remotion, 'render', 'src/index.tsx', content.contentId, plan.encodedMp4Path, '--codec=h264', '--crf=16', '--pixel-format=yuv420p', '--log=error', '--timeout=120000',
+  // Quick renders use fewer parallel browser tabs and a faster x264 preset; audio flags are identical for both profiles.
+  ...(quickProfile ? ['--concurrency=25%', '--x264-preset=veryfast'] : []),
   ...(process.env.A2SWE_BROWSER_EXECUTABLE ? ['--browser-executable=' + process.env.A2SWE_BROWSER_EXECUTABLE] : []),
   ...(/^[0-9]+$/.test(process.env.A2SWE_REMOTION_PORT ?? '') ? ['--port=' + process.env.A2SWE_REMOTION_PORT] : [])], 'Remotion render');
 const outputHash = sha256File(output);
 mkdirSync(path.join(root, 'qc'), { recursive: true });
 writeFileSync(path.join(root, 'qc', 'render-receipt.json'), JSON.stringify({
   schemaVersion: '1.0.0',
-  adapter: 'a2swe-remotion-mp4-adapter-13',
+  adapter: 'a2swe-remotion-mp4-adapter-15',
   contentDigest: plan.contentDigest,
   output: plan.encodedMp4Path,
   outputSha256: outputHash,
   width: timeline.width,
   height: timeline.height,
   fps: timeline.fps,
+  ...(quickProfile ? { profile: { name: 'quick', fps: timeline.fps, fullFps: 30, concurrency: '25%', x264Preset: 'veryfast', audio: 'unchanged' } } : {}),
   sampleRate: timeline.sampleRate,
   assets: manifest.assets.map((asset) => asset.assetId)
 }, null, 2) + '\n');
 run(process.execPath, ['scripts/audio-qa.mjs', plan.encodedMp4Path, 'qc/audio-qa.json', 'qc/audio-spectrogram.svg'], 'encoded audio spectrogram QA');
 run(process.execPath, ['scripts/verify-mp4.mjs'], 'encoded MP4 QC');
-console.log(JSON.stringify({ output: plan.encodedMp4Path, sha256: outputHash, adapter: 'a2swe-remotion-mp4-adapter-13',
+console.log(JSON.stringify({ output: plan.encodedMp4Path, sha256: outputHash, adapter: 'a2swe-remotion-mp4-adapter-15',
   qc: 'qc/mp4-qc.json', audioQa: 'qc/audio-qa.json', audioSpectrogram: 'qc/audio-spectrogram.svg', narrationDurationSeconds: audioProbe.duration }));

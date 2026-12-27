@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentId": "copilot-studio-agent-workflows",
+  "contentDigest": "c90f5ecbbcd3a3f15dc955cb64b6c188437e525b363ce00b3b372e0ef4be16ef",
+  "text": "Should this step be an agent flow, or a judgment call for orchestration?\n\nA flow starts from a trigger, runs an action, and can pause for a person.\n\nOrchestration picks tools and agents. Admins can hold an environment in classic mode.\n\nAdd a child or connected agent only when one agent is not enough.\n\nConnect only MCP servers you trust. Their tools stay current in Studio.\n\nRaybot, built in Coral through Playwright MCP, includes workflows in its tools.",
+  "segments": [
+    {
+      "text": "Should this step be an agent flow, or a judgment call for orchestration?",
+      "sceneId": "title"
+    },
+    {
+      "text": "A flow starts from a trigger, runs an action, and can pause for a person.",
+      "sceneId": "one-studio"
+    },
+    {
+      "text": "Orchestration picks tools and agents. Admins can hold an environment in classic mode.",
+      "sceneId": "orchestrate"
+    },
+    {
+      "text": "Add a child or connected agent only when one agent is not enough.",
+      "sceneId": "connected-agents"
+    },
+    {
+      "text": "Connect only MCP servers you trust. Their tools stay current in Studio.",
+      "sceneId": "mcp-tools"
+    },
+    {
+      "text": "Raybot, built in Coral through Playwright MCP, includes workflows in its tools.",
+      "sceneId": "raybot"
+    }
+  ],
+  "narrationSha256": "27f374435770cc867a93041003250daa70726adf51cfe03590f6af8efe303b47",
+  "language": "en",
+  "externalTransfer": false,
+  "voiceProfile": {
+    "id": "am_michael",
+    "name": "Michael (stock, US)",
+    "language": "a",
+    "speed": 1,
+    "kind": "stock",
+    "description": "Stock Kokoro English style pack.",
+    "pronunciations": {
+      "Cowork": "co-work",
+      "MCP": "M C P",
+      "Raybot": "Ray bot",
+      "Claude Sonnet 4.6": "Claude Sonnet four point six"
+    }
+  },
+  "outputWav": "public/assets/copilot-studio-agent-workflows/audio.wav",
+  "metadataPath": "audio/narration-metadata.json",
+  "sampleRate": 48000,
+  "channels": 2,
+  "expectedDurationSeconds": 75,
+  "maxDurationDriftSeconds": 0.06666666666666667,
+  "allowedEngines": [
+    "kokoro",
+    "kokoro_onnx"
+  ],
+  "modelPathContract": {
+    "kokoro": [
+      "A2SWE_KOKORO_CONFIG",
+      "A2SWE_KOKORO_WEIGHTS",
+      "KOKORO_ONNX_VOICES"
+    ],
+    "kokoro_onnx": [
+      "KOKORO_ONNX_MODEL",
+      "KOKORO_ONNX_VOICES"
+    ]
+  }
+}

@@ -9,7 +9,7 @@
   },
   "provenance": {
     "contentId": "mai-code-2",
-    "contentDigest": "0391b5580b5a016bf44e33a8d5248fab3df2821a1c5124081816693c71e751c4",
+    "contentDigest": "d863108b24f28aec8aa9121ee951890782f7b84da4f79713f4407b461b948dea",
     "domainDigest": "a6ca9ec52e5a6c2cef251c2c4b9775ae6bb5fcc00956e1e79bf1c170ef0cf9c0",
     "canonicalFacts": "canonical/content-ir.json",
     "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
@@ -28,14 +28,14 @@
       "projectId": "mai-code-2",
       "front": {
         "title": "MAI Code 2: route the work, verify the output — Present · Engineering executives, platform leaders, and application security teams",
-        "detail": "Engineering executives, platform leaders, and application security teams · facts 0391b5580b5a"
+        "detail": "Engineering executives, platform leaders, and application security teams · facts d863108b24f2"
       },
       "back": {
         "path": "projects/mai-code-2/release/outputs/audience/technical-leader/present.html",
         "format": "html",
         "mediaType": "text/html",
-        "byteSize": 16777,
-        "modifiedAt": "2026-11-20T03:15:39.481Z"
+        "byteSize": 15742,
+        "modifiedAt": "2026-12-09T16:47:20.666Z"
       },
       "layout": {
         "type": "adaptive-flipcard",
@@ -61,14 +61,14 @@
       "projectId": "mai-code-2",
       "front": {
         "title": "MAI Code 2: route the work, verify the output — Human wiki · Engineering executives, platform leaders, and application security teams",
-        "detail": "Engineering executives, platform leaders, and application security teams · facts 0391b5580b5a"
+        "detail": "Engineering executives, platform leaders, and application security teams · facts d863108b24f2"
       },
       "back": {
         "path": "projects/mai-code-2/release/outputs/audience/technical-leader/wiki.html",
         "format": "html",
         "mediaType": "text/html",
-        "byteSize": 15796,
-        "modifiedAt": "2026-11-20T03:15:39.481Z"
+        "byteSize": 14761,
+        "modifiedAt": "2026-12-09T16:47:20.666Z"
       },
       "layout": {
         "type": "adaptive-flipcard",
@@ -94,14 +94,14 @@
       "projectId": "mai-code-2",
       "front": {
         "title": "MAI Code 2: route the work, verify the output — Wiki source",
-        "detail": "Engineering executives, platform leaders, and application security teams · facts 0391b5580b5a"
+        "detail": "Engineering executives, platform leaders, and application security teams · facts d863108b24f2"
       },
       "back": {
         "path": "projects/mai-code-2/release/outputs/audience/technical-leader/wiki.md",
         "format": "markdown",
         "mediaType": "text/markdown",
-        "byteSize": 12277,
-        "modifiedAt": "2026-11-20T03:15:39.481Z"
+        "byteSize": 11242,
+        "modifiedAt": "2026-12-09T16:47:20.666Z"
       },
       "layout": {
         "type": "adaptive-flipcard",
@@ -121,7 +121,7 @@
     }
   ],
   "title": "MAI Code 2: route the work, verify the output",
-  "summary": "Bottom line: route demanding agentic and multi-file work to MAI Code 2, use Code 2 Flash for routine volume, and keep human review, least privilege and tests in the loop.",
+  "summary": "Send hard multi-file work to MAI Code 2 and routine volume to Code 2 Flash.",
   "canonicalDecision": "Approve MAI Code 2 as a routed production coding tier: reserve Code 2 for demanding multi-file work, use Code 2 Flash for routine volume, and enforce human review, least privilege, test evidence and workload-specific evaluation.",
   "perspective": {
     "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
@@ -325,7 +325,7 @@
     {
       "sectionId": "routing-decision",
       "title": "1. Route work by complexity",
-      "body": "Route complex refactors, deep debugging and repo-wide UI work to MAI Code 2. Use Code 2 Flash for explanations, targeted edits and routine fixes. Measure quality, latency and cost locally.",
+      "body": "Use Code 2 for refactors. Use Flash for explanations and routine fixes.",
       "claimIds": [
         "c1"
       ],
@@ -363,7 +363,7 @@
     {
       "sectionId": "technical-profile",
       "title": "2. Know the technical operating profile",
-      "body": "The family accepts text and images, uses sparse Mixture-of-Experts architecture and offers about one million tokens of context. MAI Code 2 is the 77-billion-active model. Azure hosts the variants, so deployment is an access, capacity and governance decision, not a local-weights task.",
+      "body": "It takes text and images, uses mixture-of-experts, and runs on Azure.",
       "claimIds": [
         "c2"
       ],
@@ -401,7 +401,7 @@
     {
       "sectionId": "evidence-economics",
       "title": "3. Use evidence, not leaderboard intuition",
-      "body": "Microsoft reports near-frontier coding results at lower listed cost, plus strong visual-coding preference. Its caveat matters: performance and price depend on workload, reasoning effort, configuration and promotions. Reproduce representative tasks in the target harness before setting policy.",
+      "body": "Reproduce tasks before policy. Reported cost depends on the workload.",
       "claimIds": [
         "c3",
         "c4"
@@ -448,7 +448,7 @@
     {
       "sectionId": "access-data",
       "title": "4. Plan access, customization and provenance",
-      "body": "MAI Code 2 is available in GitHub Copilot; Code 2 Flash is in limited-access Foundry preview. Training spans a large code and vision corpus plus 1.4 million post-training prompts. Partner tuning stories suggest potential, but each needs a local holdout evaluation.",
+      "body": "Code 2 is in GitHub Copilot. Flash is limited Foundry preview.",
       "claimIds": [
         "c5",
         "c6"
@@ -495,7 +495,7 @@
     {
       "sectionId": "guardrails",
       "title": "5. Treat agency as a controlled privilege",
-      "body": "Review, scan and test output, and require a human for side effects. Microsoft reports strong prompt-injection resistance but also alignment risks and jailbreak susceptibility. Use a sandbox, least privilege, scoped tools, logging and API freshness checks.",
+      "body": "Review output in a sandbox with least privilege. Jailbreak risk remains.",
       "claimIds": [
         "c7",
         "c8"

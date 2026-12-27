@@ -6,7 +6,7 @@
   "audience": "Platform and SRE engineers",
   "decision": "Pilot the Datadog connector with one team, keep Datadog permissions scoped, and treat the Preview status as a rollout risk.",
   "language": "en",
-  "summary": "The Datadog plugin and connector let Claude query Datadog logs, metrics, traces, dashboards and monitors through the Datadog MCP Server.",
+  "summary": "Claude can ask Datadog for logs, metrics, traces, and monitors through MCP.",
   "claims": [
     {
       "claimId": "c1",
@@ -183,7 +183,7 @@
     {
       "sectionId": "what-it-is",
       "title": "A bridge. Not a dashboard.",
-      "body": "The Datadog MCP Server links your observability data to any agent that speaks the Model Context Protocol, so you ask instead of clicking through screens.",
+      "body": "Ask for the observability data instead of clicking through screens.",
       "claimIds": [
         "c1"
       ],
@@ -198,7 +198,7 @@
     {
       "sectionId": "where-it-runs",
       "title": "Where it runs. Cowork and Claude Code.",
-      "body": "Claude, including Cowork, uses the official connector. Claude Code installs the plugin from the official Anthropic marketplace.",
+      "body": "Cowork uses the official connector. Claude Code uses the marketplace plugin.",
       "claimIds": [
         "c8",
         "c9"
@@ -211,7 +211,7 @@
     {
       "sectionId": "setup",
       "title": "Set up. Pick a site, sign in.",
-      "body": "Choose your Datadog site and sign in with OAuth. Keys are supported, and older manual servers or custom connectors should be removed first.",
+      "body": "Sign in with OAuth and remove older manual servers first.",
       "claimIds": [
         "c3",
         "c7"
@@ -227,7 +227,7 @@
     {
       "sectionId": "access",
       "title": "Access. Your permissions still apply.",
-      "body": "You need Datadog permissions for the resources you query, and no Datadog credentials are sent to the model provider.",
+      "body": "Datadog permissions still apply. Credentials are not sent to the model.",
       "claimIds": [
         "c4"
       ],
@@ -242,7 +242,7 @@
     {
       "sectionId": "control",
       "title": "Control. Choose the toolsets.",
-      "body": "Enable or disable groups of MCP tools so the agent sees only the Datadog products your team needs.",
+      "body": "Enable only the toolsets the team needs.",
       "claimIds": [
         "c5"
       ],
@@ -252,7 +252,7 @@
     {
       "sectionId": "risk",
       "title": "Risk. Preview, compliance, site limits.",
-      "body": "The plugin is in Preview. The server is HIPAA-eligible, but you own compliance for connected tools, and the government sites are unsupported.",
+      "body": "It is in preview. You own compliance, and government sites are unsupported.",
       "claimIds": [
         "c2",
         "c6"
@@ -268,8 +268,9 @@
   ],
   "voice": {
     "style": "clear, calm engineering briefing",
-    "narration": "The Datadog plugin and connector let Claude query Datadog logs, metrics, traces, dashboards and monitors through the Datadog MCP Server.\n\nThe Datadog MCP Server links your observability data to any agent that speaks the Model Context Protocol, so you ask instead of clicking through screens.\n\nClaude, including Cowork, uses the official connector. Claude Code installs the plugin from the official Anthropic marketplace.\n\nChoose your Datadog site and sign in with OAuth. Keys are supported, and older manual servers or custom connectors should be removed first.\n\nYou need Datadog permissions for the resources you query, and no Datadog credentials are sent to the model provider.\n\nEnable or disable groups of MCP tools so the agent sees only the Datadog products your team needs.\n\nThe plugin is in Preview. The server is HIPAA-eligible, but you own compliance for connected tools, and the government sites are unsupported.",
-    "externalTransfer": false,
-    "profileId": "am_michael"
-  }
+    "profileId": "am_michael",
+    "narration": "Claude can ask Datadog for logs, metrics, traces, and monitors through MCP.\n\nAsk for the observability data instead of clicking through screens.\n\nCowork uses the official connector. Claude Code uses the marketplace plugin.\n\nSign in with OAuth and remove older manual servers first.\n\nDatadog permissions still apply. Credentials are not sent to the model.\n\nEnable only the toolsets the team needs.\n\nIt is in preview. You own compliance, and government sites are unsupported.",
+    "externalTransfer": false
+  },
+  "distribution": "external"
 }

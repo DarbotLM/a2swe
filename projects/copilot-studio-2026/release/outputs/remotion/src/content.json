@@ -6,7 +6,7 @@
   "audience": "Executive decision-makers",
   "decision": "Fund governed agent scale where workflows merit managed automation.",
   "language": "en",
-  "summary": "Bottom line: use Copilot Studio as a governed agent platform, moving from business intent to useful action while funding workflows that merit scale, with rigor.",
+  "summary": "Fund Copilot Studio only where a governed workflow can turn business intent into useful action.",
   "claims": [
     {
       "claimId": "c1",
@@ -153,7 +153,7 @@
     {
       "sectionId": "managed-build",
       "title": "1. Managed build surface",
-      "body": "Copilot Studio is a low-code studio for building and managing agents. Teams create agents, workflows and agent flows tied to business data, systems and work channels.",
+      "body": "Teams build agents, workflows, and agent flows against business data, systems, and channels.",
       "claimIds": [
         "c1",
         "c5"
@@ -169,7 +169,7 @@
     {
       "sectionId": "orchestrate-choices",
       "title": "2. Orchestrate choices",
-      "body": "Generative orchestration is the decision layer. It lets an agent choose topics, tools, knowledge or other agents, ask for missing input, and then compose the response.",
+      "body": "Generative orchestration chooses topics, tools, knowledge, or other agents, then asks for missing input.",
       "claimIds": [
         "c2"
       ],
@@ -184,7 +184,7 @@
     {
       "sectionId": "tools-execute",
       "title": "3. Tools execute work",
-      "body": "Tools are where intent turns into action. Govern connectors, agent flows, prompts, REST APIs, MCP and computer use for both modern apps and legacy screens under policy.",
+      "body": "Govern connectors, prompts, REST APIs, MCP, and computer use before they execute work.",
       "claimIds": [
         "c3"
       ],
@@ -199,7 +199,7 @@
     {
       "sectionId": "govern-platform",
       "title": "4. Govern the platform",
-      "body": "Scale only with enterprise controls attached. Data policies, audit logs, Agent 365, Entra identities, spend controls and evaluations keep the platform managed at scale.",
+      "body": "Scale only with data policies, audit logs, Agent 365, Entra identities, spend controls, and evaluations.",
       "claimIds": [
         "c4",
         "c5"
@@ -215,15 +215,16 @@
   ],
   "voice": {
     "style": "calm, decisive executive briefing",
-    "profileId": "am_michael",
-    "speed": 1,
+    "agentName": "devbox3-agentworkshop-hub",
     "pronunciations": {
       "Agent 365": "Agent three sixty five",
       "MCP": "M C P",
       "API": "A P I",
       "APIs": "A P I s"
     },
-    "narration": "Bottom line: use Copilot Studio as a governed agent platform, moving from business intent to useful action while funding workflows that merit scale, with rigor.\n\nCopilot Studio is a low-code studio for building and managing agents. Teams create agents, workflows and agent flows tied to business data, systems and work channels.\n\nGenerative orchestration is the decision layer. It lets an agent choose topics, tools, knowledge or other agents, ask for missing input, and then compose the response.\n\nTools are where intent turns into action. Govern connectors, agent flows, prompts, REST APIs, MCP and computer use for both modern apps and legacy screens under policy.\n\nScale only with enterprise controls attached. Data policies, audit logs, Agent 365, Entra identities, spend controls and evaluations keep the platform managed at scale.",
-    "externalTransfer": false
-  }
+    "narration": "Fund Copilot Studio only where a governed workflow can turn business intent into useful action.\n\nTeams build agents, workflows, and agent flows against business data, systems, and channels.\n\nGenerative orchestration chooses topics, tools, knowledge, or other agents, then asks for missing input.\n\nGovern connectors, prompts, REST APIs, MCP, and computer use before they execute work.\n\nScale only with data policies, audit logs, Agent 365, Entra identities, spend controls, and evaluations.",
+    "externalTransfer": false,
+    "profileId": "am_michael"
+  },
+  "distribution": "external"
 }

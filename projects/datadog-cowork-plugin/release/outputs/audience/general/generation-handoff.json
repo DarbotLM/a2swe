@@ -1,0 +1,261 @@
+{
+  "schemaVersion": "1.0.0",
+  "audience": {
+    "schemaVersion": "1.0.0",
+    "profile": "general",
+    "label": "Platform and SRE engineers",
+    "context": "general"
+  },
+  "provenance": {
+    "contentId": "datadog-cowork-plugin",
+    "contentDigest": "67939a86f721d52ff3a10dd69600014091803e0d2cde8b46b5a81dd031bcab58",
+    "domainDigest": "15cb57f4386a6294f75f076dcc5b4917e89bcd3b26a822d8f1507998a7c71a9d",
+    "canonicalFacts": "canonical/content-ir.json",
+    "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
+  },
+  "authoringInstructions": "Target audience: Platform and SRE engineers. Context: General project. Explain the topic in accessible language, connect evidence to the requested outcome, and clearly separate facts, interpretations and open questions. Decision focus: Establish the relevant outcome, understand the evidence and agree the next informed action. Keep research and canonical claim wording/evidence unchanged across audiences. Store perspective in agent/audience-perspective.json; use the overlay for narrative, questions and implications, never as a source of facts. EBC uses Present slides, humans use the wiki and agents use agent cards. Read release/outputs/audience/general/generation-handoff.json when adapting future video scripts, narration or presentations.",
+  "decision": {
+    "canonical": "Pilot the Datadog connector with one team, keep Datadog permissions scoped, and treat the Preview status as a rollout risk.",
+    "perspective": "Establish the relevant outcome, understand the evidence and agree the next informed action."
+  },
+  "title": "Datadog for Claude Cowork. Observability by conversation.",
+  "summary": "Claude can ask Datadog for logs, metrics, traces, and monitors through MCP.",
+  "videoScript": {
+    "narrativeGuidance": "Explain the topic in accessible language, connect evidence to the requested outcome, and clearly separate facts, interpretations and open questions.",
+    "canonicalNarration": "Claude can ask Datadog for logs, metrics, traces, and monitors through MCP.\n\nAsk for the observability data instead of clicking through screens.\n\nCowork uses the official connector. Claude Code uses the marketplace plugin.\n\nSign in with OAuth and remove older manual servers first.\n\nDatadog permissions still apply. Credentials are not sent to the model.\n\nEnable only the toolsets the team needs.\n\nIt is in preview. You own compliance, and government sites are unsupported.",
+    "scenes": [
+      {
+        "sectionId": "what-it-is",
+        "title": "A bridge. Not a dashboard.",
+        "sourceNarration": "Ask for the observability data instead of clicking through screens.",
+        "speakerNotes": "Explain that the plugin is a bridge to Datadog data for MCP agents.",
+        "claimIds": [
+          "c1"
+        ],
+        "perspective": {
+          "decisionFocus": "Establish the relevant outcome, understand the evidence and agree the next informed action.",
+          "questions": [
+            "A bridge. Not a dashboard.: What does the evidence establish?",
+            "A bridge. Not a dashboard.: Which limitations or unknowns affect the next action?",
+            "A bridge. Not a dashboard.: Who should answer the remaining questions?"
+          ],
+          "implications": [
+            "Explain the relevance of each cited fact in accessible language.",
+            "Keep open questions distinct from established facts."
+          ]
+        }
+      },
+      {
+        "sectionId": "where-it-runs",
+        "title": "Where it runs. Cowork and Claude Code.",
+        "sourceNarration": "Cowork uses the official connector. Claude Code uses the marketplace plugin.",
+        "speakerNotes": "Show the path from Datadog data to the team through the connector or plugin.",
+        "claimIds": [
+          "c8",
+          "c9"
+        ],
+        "perspective": {
+          "decisionFocus": "Establish the relevant outcome, understand the evidence and agree the next informed action.",
+          "questions": [
+            "Where it runs. Cowork and Claude Code.: What does the evidence establish?",
+            "Where it runs. Cowork and Claude Code.: Which limitations or unknowns affect the next action?",
+            "Where it runs. Cowork and Claude Code.: Who should answer the remaining questions?"
+          ],
+          "implications": [
+            "Explain the relevance of each cited fact in accessible language.",
+            "Keep open questions distinct from established facts."
+          ]
+        }
+      },
+      {
+        "sectionId": "setup",
+        "title": "Set up. Pick a site, sign in.",
+        "sourceNarration": "Sign in with OAuth and remove older manual servers first.",
+        "speakerNotes": "Walk through the guided setup and the conflict warning.",
+        "claimIds": [
+          "c3",
+          "c7"
+        ],
+        "perspective": {
+          "decisionFocus": "Establish the relevant outcome, understand the evidence and agree the next informed action.",
+          "questions": [
+            "Set up. Pick a site, sign in.: What does the evidence establish?",
+            "Set up. Pick a site, sign in.: Which limitations or unknowns affect the next action?",
+            "Set up. Pick a site, sign in.: Who should answer the remaining questions?"
+          ],
+          "implications": [
+            "Explain the relevance of each cited fact in accessible language.",
+            "Keep open questions distinct from established facts."
+          ]
+        }
+      },
+      {
+        "sectionId": "access",
+        "title": "Access. Your permissions still apply.",
+        "sourceNarration": "Datadog permissions still apply. Credentials are not sent to the model.",
+        "speakerNotes": "Stress that the plugin does not widen access.",
+        "claimIds": [
+          "c4"
+        ],
+        "perspective": {
+          "decisionFocus": "Establish the relevant outcome, understand the evidence and agree the next informed action.",
+          "questions": [
+            "Access. Your permissions still apply.: What does the evidence establish?",
+            "Access. Your permissions still apply.: Which limitations or unknowns affect the next action?",
+            "Access. Your permissions still apply.: Who should answer the remaining questions?"
+          ],
+          "implications": [
+            "Explain the relevance of each cited fact in accessible language.",
+            "Keep open questions distinct from established facts."
+          ]
+        }
+      },
+      {
+        "sectionId": "control",
+        "title": "Control. Choose the toolsets.",
+        "sourceNarration": "Enable only the toolsets the team needs.",
+        "speakerNotes": "Recommend starting with one narrow toolset.",
+        "claimIds": [
+          "c5"
+        ],
+        "perspective": {
+          "decisionFocus": "Establish the relevant outcome, understand the evidence and agree the next informed action.",
+          "questions": [
+            "Control. Choose the toolsets.: What does the evidence establish?",
+            "Control. Choose the toolsets.: Which limitations or unknowns affect the next action?",
+            "Control. Choose the toolsets.: Who should answer the remaining questions?"
+          ],
+          "implications": [
+            "Explain the relevance of each cited fact in accessible language.",
+            "Keep open questions distinct from established facts."
+          ]
+        }
+      },
+      {
+        "sectionId": "risk",
+        "title": "Risk. Preview, compliance, site limits.",
+        "sourceNarration": "It is in preview. You own compliance, and government sites are unsupported.",
+        "speakerNotes": "Close with the pilot recommendation and the preview caveat.",
+        "claimIds": [
+          "c2",
+          "c6"
+        ],
+        "perspective": {
+          "decisionFocus": "Establish the relevant outcome, understand the evidence and agree the next informed action.",
+          "questions": [
+            "Risk. Preview, compliance, site limits.: What does the evidence establish?",
+            "Risk. Preview, compliance, site limits.: Which limitations or unknowns affect the next action?",
+            "Risk. Preview, compliance, site limits.: Who should answer the remaining questions?"
+          ],
+          "implications": [
+            "Explain the relevance of each cited fact in accessible language.",
+            "Keep open questions distinct from established facts."
+          ]
+        }
+      }
+    ]
+  },
+  "presentation": {
+    "view": "present.html",
+    "slideOrder": [
+      "what-it-is",
+      "where-it-runs",
+      "setup",
+      "access",
+      "control",
+      "risk"
+    ]
+  },
+  "citations": [
+    {
+      "evidenceId": "ev-01",
+      "sourceTitle": "Datadog MCP Server",
+      "canonicalUrl": "https://docs.datadoghq.com/mcp_server/",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-02",
+      "sourceTitle": "Datadog Claude Code Plugin",
+      "canonicalUrl": "https://github.com/datadog-labs/claude-code-plugin",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-03",
+      "sourceTitle": "Datadog Claude Code Plugin",
+      "canonicalUrl": "https://github.com/datadog-labs/claude-code-plugin",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-04",
+      "sourceTitle": "Datadog | Claude by Anthropic",
+      "canonicalUrl": "https://claude.com/marketplace/plugins/datadog",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-05",
+      "sourceTitle": "Set Up the Datadog MCP Server",
+      "canonicalUrl": "https://docs.datadoghq.com/mcp_server/setup/",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-06",
+      "sourceTitle": "Set Up the Datadog MCP Server",
+      "canonicalUrl": "https://docs.datadoghq.com/mcp_server/setup/",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-07",
+      "sourceTitle": "Set Up the Datadog MCP Server",
+      "canonicalUrl": "https://docs.datadoghq.com/mcp_server/setup/",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-08",
+      "sourceTitle": "Datadog Claude Code Plugin",
+      "canonicalUrl": "https://github.com/datadog-labs/claude-code-plugin",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-09",
+      "sourceTitle": "Datadog Claude Code Plugin",
+      "canonicalUrl": "https://github.com/datadog-labs/claude-code-plugin",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-10",
+      "sourceTitle": "Set Up the Datadog MCP Server",
+      "canonicalUrl": "https://docs.datadoghq.com/mcp_server/setup/",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-11",
+      "sourceTitle": "Datadog Claude Code Plugin",
+      "canonicalUrl": "https://github.com/datadog-labs/claude-code-plugin",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-12",
+      "sourceTitle": "Datadog MCP Server",
+      "canonicalUrl": "https://docs.datadoghq.com/mcp_server/",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-13",
+      "sourceTitle": "Set Up the Datadog MCP Server",
+      "canonicalUrl": "https://docs.datadoghq.com/mcp_server/setup/",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-14",
+      "sourceTitle": "Datadog Claude Code Plugin",
+      "canonicalUrl": "https://github.com/datadog-labs/claude-code-plugin",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    },
+    {
+      "evidenceId": "ev-15",
+      "sourceTitle": "Set Up the Datadog MCP Server",
+      "canonicalUrl": "https://docs.datadoghq.com/mcp_server/setup/",
+      "retrievedAt": "2026-09-29T17:00:00Z"
+    }
+  ]
+}

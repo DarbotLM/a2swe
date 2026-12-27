@@ -1,0 +1,365 @@
+{
+  "schemaVersion": "1.0.0",
+  "type": "AudiencePerspectiveAgentCard",
+  "audience": {
+    "schemaVersion": "1.0.0",
+    "profile": "technical-leader",
+    "label": "Internal engineering leaders, Copilot champions and agent builders",
+    "context": "general"
+  },
+  "provenance": {
+    "contentId": "ignite-copilot",
+    "contentDigest": "f6c73c16a71d6fbd7264f386c127f5311de1301de2b3f8e98ea45777c8bc30aa",
+    "domainDigest": "75def47d6868162023af14156d813b0ce4f728816612c571ba90066e0aa8ac81",
+    "canonicalFacts": "canonical/content-ir.json",
+    "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
+  },
+  "discovery": {
+    "tool": "a2swe.project_cards",
+    "projectId": "ignite-copilot",
+    "outputCardSchema": "a2swe:///schemas/project-output-card.v1.json"
+  },
+  "cards": [
+    {
+      "$schema": "a2swe:///schemas/project-output-card.v1.json",
+      "type": "ProjectOutputCard",
+      "version": "1.0",
+      "id": "a2swe:///projects/ignite-copilot/release/outputs/audience/technical-leader/present.html",
+      "projectId": "ignite-copilot",
+      "front": {
+        "title": "Ignite Copilot: build, ground, evaluate — Present · Internal engineering leaders, Copilot champions and agent builders",
+        "detail": "Internal engineering leaders, Copilot champions and agent builders · facts f6c73c16a71d"
+      },
+      "back": {
+        "path": "projects/ignite-copilot/release/outputs/audience/technical-leader/present.html",
+        "format": "html",
+        "mediaType": "text/html",
+        "byteSize": 10564,
+        "modifiedAt": "2026-12-09T16:35:40.830Z"
+      },
+      "layout": {
+        "type": "adaptive-flipcard",
+        "faces": [
+          "front",
+          "back"
+        ]
+      },
+      "refresh": {
+        "method": "library.project",
+        "intervalMs": 15000
+      },
+      "actions": [
+        "open",
+        "download"
+      ]
+    },
+    {
+      "$schema": "a2swe:///schemas/project-output-card.v1.json",
+      "type": "ProjectOutputCard",
+      "version": "1.0",
+      "id": "a2swe:///projects/ignite-copilot/release/outputs/audience/technical-leader/wiki.html",
+      "projectId": "ignite-copilot",
+      "front": {
+        "title": "Ignite Copilot: build, ground, evaluate — Human wiki · Internal engineering leaders, Copilot champions and agent builders",
+        "detail": "Internal engineering leaders, Copilot champions and agent builders · facts f6c73c16a71d"
+      },
+      "back": {
+        "path": "projects/ignite-copilot/release/outputs/audience/technical-leader/wiki.html",
+        "format": "html",
+        "mediaType": "text/html",
+        "byteSize": 9578,
+        "modifiedAt": "2026-12-09T16:35:40.830Z"
+      },
+      "layout": {
+        "type": "adaptive-flipcard",
+        "faces": [
+          "front",
+          "back"
+        ]
+      },
+      "refresh": {
+        "method": "library.project",
+        "intervalMs": 15000
+      },
+      "actions": [
+        "open",
+        "download"
+      ]
+    },
+    {
+      "$schema": "a2swe:///schemas/project-output-card.v1.json",
+      "type": "ProjectOutputCard",
+      "version": "1.0",
+      "id": "a2swe:///projects/ignite-copilot/release/outputs/audience/technical-leader/wiki.md",
+      "projectId": "ignite-copilot",
+      "front": {
+        "title": "Ignite Copilot: build, ground, evaluate — Wiki source",
+        "detail": "Internal engineering leaders, Copilot champions and agent builders · facts f6c73c16a71d"
+      },
+      "back": {
+        "path": "projects/ignite-copilot/release/outputs/audience/technical-leader/wiki.md",
+        "format": "markdown",
+        "mediaType": "text/markdown",
+        "byteSize": 7213,
+        "modifiedAt": "2026-12-09T16:35:40.830Z"
+      },
+      "layout": {
+        "type": "adaptive-flipcard",
+        "faces": [
+          "front",
+          "back"
+        ]
+      },
+      "refresh": {
+        "method": "library.project",
+        "intervalMs": 15000
+      },
+      "actions": [
+        "open",
+        "download"
+      ]
+    }
+  ],
+  "title": "Ignite Copilot: build, ground, evaluate",
+  "summary": "Turn the Ignite recap into one evidence-first workflow, and keep observations separate from implementation advice.",
+  "canonicalDecision": "Build one representative workflow with source-linked review and measurable release gates before expanding its scope.",
+  "perspective": {
+    "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+    "questions": [
+      "What architecture and integration assumptions need validation?",
+      "Which dependencies, failure modes and security boundaries affect adoption?",
+      "What evidence and acceptance criteria will demonstrate technical fit?"
+    ],
+    "implications": [
+      "Assess interoperability, reliability and operational dependencies using the cited facts.",
+      "Identify technical unknowns before selecting an implementation path."
+    ]
+  },
+  "claims": [
+    {
+      "claimId": "claim-connected-system",
+      "text": "The recording presents Copilot, Copilot Studio and Power Platform as a connected system for engaging, reasoning, executing and optimizing work.",
+      "evidenceIds": [
+        "ev-connected-system"
+      ]
+    },
+    {
+      "claimId": "claim-managed-apps",
+      "text": "A slide in the recording describes building apps with Cowork in Copilot and deploying them to a fully managed platform.",
+      "evidenceIds": [
+        "ev-managed-apps"
+      ]
+    },
+    {
+      "claimId": "claim-goal-first",
+      "text": "The recording describes a maker experience that starts with a business goal and iteratively assembles a solution.",
+      "evidenceIds": [
+        "ev-goal-first"
+      ]
+    },
+    {
+      "claimId": "claim-reusable-skills",
+      "text": "The recording shows a preview slide about creating, reusing, sharing and centrally governing skills.",
+      "evidenceIds": [
+        "ev-reusable-skills"
+      ]
+    },
+    {
+      "claimId": "claim-evaluate-first",
+      "text": "The recording explicitly emphasizes evaluation, graders, safety tests and review blockers before publication.",
+      "evidenceIds": [
+        "ev-evaluate-first"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "evidenceId": "ev-connected-system",
+      "sourceTitle": "Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+      "canonicalUrl": "urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "retrievedAt": "2026-11-20T19:27:00.441Z"
+    },
+    {
+      "evidenceId": "ev-managed-apps",
+      "sourceTitle": "Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+      "canonicalUrl": "urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "retrievedAt": "2026-11-20T19:27:00.441Z"
+    },
+    {
+      "evidenceId": "ev-goal-first",
+      "sourceTitle": "Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+      "canonicalUrl": "urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "retrievedAt": "2026-11-20T19:27:00.441Z"
+    },
+    {
+      "evidenceId": "ev-reusable-skills",
+      "sourceTitle": "Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+      "canonicalUrl": "urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "retrievedAt": "2026-11-20T19:27:00.441Z"
+    },
+    {
+      "evidenceId": "ev-evaluate-first",
+      "sourceTitle": "Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+      "canonicalUrl": "urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "retrievedAt": "2026-11-20T19:27:00.441Z"
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": "connected-system",
+      "title": "One connected system",
+      "body": "Start with one business workflow and record its users, evidence, tools, permissions, and outcomes.",
+      "claimIds": [
+        "claim-connected-system"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Source observation: The recording presents Copilot, Copilot Studio and Power Platform as a connected system for engaging, reasoning, executing and optimizing work. Implementation actions are recommendations authored for this project, not additional product announcements.",
+      "claims": [
+        {
+          "claimId": "claim-connected-system",
+          "text": "The recording presents Copilot, Copilot Studio and Power Platform as a connected system for engaging, reasoning, executing and optimizing work.",
+          "evidenceIds": [
+            "ev-connected-system"
+          ]
+        }
+      ],
+      "perspective": {
+        "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+        "questions": [
+          "One connected system: What architecture and integration assumptions need validation?",
+          "One connected system: Which dependencies, failure modes and security boundaries affect adoption?",
+          "One connected system: What evidence and acceptance criteria will demonstrate technical fit?"
+        ],
+        "implications": [
+          "Assess interoperability, reliability and operational dependencies using the cited facts.",
+          "Identify technical unknowns before selecting an implementation path."
+        ]
+      }
+    },
+    {
+      "sectionId": "managed-apps",
+      "title": "Build in the flow of work",
+      "body": "Keep configuration, source control, data dependencies, and rollback explicit before calling a prototype deployable.",
+      "claimIds": [
+        "claim-managed-apps"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Source observation: A slide in the recording describes building apps with Cowork in Copilot and deploying them to a fully managed platform. Implementation actions are recommendations authored for this project, not additional product announcements.",
+      "claims": [
+        {
+          "claimId": "claim-managed-apps",
+          "text": "A slide in the recording describes building apps with Cowork in Copilot and deploying them to a fully managed platform.",
+          "evidenceIds": [
+            "ev-managed-apps"
+          ]
+        }
+      ],
+      "perspective": {
+        "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+        "questions": [
+          "Build in the flow of work: What architecture and integration assumptions need validation?",
+          "Build in the flow of work: Which dependencies, failure modes and security boundaries affect adoption?",
+          "Build in the flow of work: What evidence and acceptance criteria will demonstrate technical fit?"
+        ],
+        "implications": [
+          "Assess interoperability, reliability and operational dependencies using the cited facts.",
+          "Identify technical unknowns before selecting an implementation path."
+        ]
+      }
+    },
+    {
+      "sectionId": "goal-first",
+      "title": "Describe the business goal",
+      "body": "Turn the request into acceptance criteria, and keep the brief, plan, and test evidence together.",
+      "claimIds": [
+        "claim-goal-first"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Source observation: The recording describes a maker experience that starts with a business goal and iteratively assembles a solution. Implementation actions are recommendations authored for this project, not additional product announcements.",
+      "claims": [
+        {
+          "claimId": "claim-goal-first",
+          "text": "The recording describes a maker experience that starts with a business goal and iteratively assembles a solution.",
+          "evidenceIds": [
+            "ev-goal-first"
+          ]
+        }
+      ],
+      "perspective": {
+        "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+        "questions": [
+          "Describe the business goal: What architecture and integration assumptions need validation?",
+          "Describe the business goal: Which dependencies, failure modes and security boundaries affect adoption?",
+          "Describe the business goal: What evidence and acceptance criteria will demonstrate technical fit?"
+        ],
+        "implications": [
+          "Assess interoperability, reliability and operational dependencies using the cited facts.",
+          "Identify technical unknowns before selecting an implementation path."
+        ]
+      }
+    },
+    {
+      "sectionId": "reusable-skills",
+      "title": "Reusable skills, visible ownership",
+      "body": "Define each skill by inputs, outputs, and allowed tools. A preview slide is not independent verification.",
+      "claimIds": [
+        "claim-reusable-skills"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Source observation: The recording shows a preview slide about creating, reusing, sharing and centrally governing skills. Implementation actions are recommendations authored for this project, not additional product announcements.",
+      "claims": [
+        {
+          "claimId": "claim-reusable-skills",
+          "text": "The recording shows a preview slide about creating, reusing, sharing and centrally governing skills.",
+          "evidenceIds": [
+            "ev-reusable-skills"
+          ]
+        }
+      ],
+      "perspective": {
+        "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+        "questions": [
+          "Reusable skills, visible ownership: What architecture and integration assumptions need validation?",
+          "Reusable skills, visible ownership: Which dependencies, failure modes and security boundaries affect adoption?",
+          "Reusable skills, visible ownership: What evidence and acceptance criteria will demonstrate technical fit?"
+        ],
+        "implications": [
+          "Assess interoperability, reliability and operational dependencies using the cited facts.",
+          "Identify technical unknowns before selecting an implementation path."
+        ]
+      }
+    },
+    {
+      "sectionId": "evaluate-first",
+      "title": "Evaluate before publishing",
+      "body": "Run integrity, transcript, coverage, and negative checks. Automated coverage is not factual certification.",
+      "claimIds": [
+        "claim-evaluate-first"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Source observation: The recording explicitly emphasizes evaluation, graders, safety tests and review blockers before publication. Implementation actions are recommendations authored for this project, not additional product announcements.",
+      "claims": [
+        {
+          "claimId": "claim-evaluate-first",
+          "text": "The recording explicitly emphasizes evaluation, graders, safety tests and review blockers before publication.",
+          "evidenceIds": [
+            "ev-evaluate-first"
+          ]
+        }
+      ],
+      "perspective": {
+        "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+        "questions": [
+          "Evaluate before publishing: What architecture and integration assumptions need validation?",
+          "Evaluate before publishing: Which dependencies, failure modes and security boundaries affect adoption?",
+          "Evaluate before publishing: What evidence and acceptance criteria will demonstrate technical fit?"
+        ],
+        "implications": [
+          "Assess interoperability, reliability and operational dependencies using the cited facts.",
+          "Identify technical unknowns before selecting an implementation path."
+        ]
+      }
+    }
+  ],
+  "handoff": "generation-handoff.json"
+}

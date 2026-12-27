@@ -2,7 +2,7 @@
 
 Audience: Engineering executives, platform leaders, and application security teams (general)
 
-Bottom line: route demanding agentic and multi-file work to MAI Code 2, use Code 2 Flash for routine volume, and keep human review, least privilege and tests in the loop.
+Send hard multi-file work to MAI Code 2 and routine volume to Code 2 Flash.
 
 ## Source decision
 
@@ -14,7 +14,7 @@ Decide architectural fit, integration boundaries, technical validation and the e
 
 ## 1. Route work by complexity
 
-Route complex refactors, deep debugging and repo-wide UI work to MAI Code 2. Use Code 2 Flash for explanations, targeted edits and routine fixes. Measure quality, latency and cost locally.
+Use Code 2 for refactors. Use Flash for explanations and routine fixes.
 
 ### Canonical claims
 
@@ -37,7 +37,7 @@ Microsoft’s announcement and Foundry post distinguish demanding agentic work f
 
 ## 2. Know the technical operating profile
 
-The family accepts text and images, uses sparse Mixture-of-Experts architecture and offers about one million tokens of context. MAI Code 2 is the 77-billion-active model. Azure hosts the variants, so deployment is an access, capacity and governance decision, not a local-weights task.
+It takes text and images, uses mixture-of-experts, and runs on Azure.
 
 ### Canonical claims
 
@@ -60,7 +60,7 @@ The model card supplies architecture, scale, one-million-token context and hoste
 
 ## 3. Use evidence, not leaderboard intuition
 
-Microsoft reports near-frontier coding results at lower listed cost, plus strong visual-coding preference. Its caveat matters: performance and price depend on workload, reasoning effort, configuration and promotions. Reproduce representative tasks in the target harness before setting policy.
+Reproduce tasks before policy. Reported cost depends on the workload.
 
 ### Canonical claims
 
@@ -84,7 +84,7 @@ The package preserves the public performance and cost claims as Microsoft-report
 
 ## 4. Plan access, customization and provenance
 
-MAI Code 2 is available in GitHub Copilot; Code 2 Flash is in limited-access Foundry preview. Training spans a large code and vision corpus plus 1.4 million post-training prompts. Partner tuning stories suggest potential, but each needs a local holdout evaluation.
+Code 2 is in GitHub Copilot. Flash is limited Foundry preview.
 
 ### Canonical claims
 
@@ -108,7 +108,7 @@ Access availability can change. Partner quotes are attributable evidence, not in
 
 ## 5. Treat agency as a controlled privilege
 
-Review, scan and test output, and require a human for side effects. Microsoft reports strong prompt-injection resistance but also alignment risks and jailbreak susceptibility. Use a sandbox, least privilege, scoped tools, logging and API freshness checks.
+Review output in a sandbox with least privilege. Jailbreak risk remains.
 
 ### Canonical claims
 
@@ -170,6 +170,6 @@ The package does not claim that classifiers eliminate misuse. Evaluation finding
 
 - ev-alignment: MAI Code 2 and MAI Code 2 Flash Model Card — https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf (retrieved 2026-11-20T01:22:39.170Z)
 
-Content digest: 0391b5580b5a016bf44e33a8d5248fab3df2821a1c5124081816693c71e751c4
+Content digest: d863108b24f28aec8aa9121ee951890782f7b84da4f79713f4407b461b948dea
 
 Domain digest: a6ca9ec52e5a6c2cef251c2c4b9775ae6bb5fcc00956e1e79bf1c170ef0cf9c0

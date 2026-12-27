@@ -2,7 +2,7 @@
 
 Audience: Makers, solution architects and Power Platform administrators (general)
 
-Build in Copilot Studio, surface in Copilot. This guide walks through building a workflow, an app and an agent, then publishing the agent so people can find and use it inside Microsoft 365 Copilot.
+A builder starts in Copilot Studio and finishes inside Microsoft 365 Copilot.
 
 ## Source decision
 
@@ -14,7 +14,7 @@ Agree architectural fit and tenant readiness, name engineering and administratio
 
 ## Pick the building blocks and harness
 
-Start by mapping the job. Use an agent for conversation and judgment, a workflow for repeatable steps, and an app for structured data entry. Reasoning-heavy work runs on the Microsoft Copilot harness; rule-based classic agents and agent flows run on the standard harness.
+Use an agent for judgment and a workflow for repeatable steps.
 
 ### Canonical claims
 
@@ -38,7 +38,7 @@ Evidence: overview and harness articles. Interpretation: harness choice drives b
 
 ## Build the workflow
 
-In Copilot Studio select Workflows, then New workflow. Add a trigger and at least one action in the visual designer. To let an agent use it, start the workflow with the When an agent calls the workflow trigger. Classic agents use deterministic agent flows instead.
+Add a trigger and one action.
 
 ### Canonical claims
 
@@ -62,7 +62,7 @@ Evidence: workflows overview create steps and the agent-tool trigger; agent flow
 
 ## Build the app
 
-Describe the app in plain language. Copilot Studio may ask clarifying questions, then generates an interactive preview you refine through conversation. Publish and share it with selected people. Sharing never grants data access a user did not already have. App creation is still in preview.
+Publish the app to selected people. Apps are still in preview.
 
 ### Canonical claims
 
@@ -85,7 +85,7 @@ Evidence: apps overview and overview preview note. Interpretation: treat apps as
 
 ## Build the agent
 
-Create the agent by describing it in your own words; Copilot Studio drafts its name, description and instructions. Add knowledge, then add your workflow as a tool so the agent can act. Test in the test chat, change instructions, and test again until answers are right.
+Add knowledge and the workflow, then retest.
 
 ### Canonical claims
 
@@ -109,7 +109,7 @@ Evidence: quickstart and agents overview. Interpretation: wiring the workflow in
 
 ## Publish the agent
 
-Select Publish and confirm. Publishing updates every channel connected to the agent, so republish after each change. Keep the default Authenticate with Microsoft option, which uses Microsoft Entra ID for Teams and Microsoft Copilot with no manual setup.
+Publish with Microsoft authentication for Teams and Copilot.
 
 ### Canonical claims
 
@@ -132,7 +132,7 @@ Evidence: publish fundamentals. Interpretation: one publish action fans out to a
 
 ## Connect to Microsoft 365 Copilot
 
-Open the Teams and Microsoft Copilot channel panel. Keep Make agent available in Microsoft Copilot selected, or the agent only reaches Teams. Select Add channel, then See agent in Teams and Add. In Copilot, type @, pick the agent, and ask.
+Keep it available in Copilot, or it reaches only Teams.
 
 ### Canonical claims
 
@@ -155,7 +155,7 @@ Evidence: Teams and Microsoft Copilot channel article. Interpretation: the Micro
 
 ## How it surfaces in Copilot
 
-Connected agents join the Microsoft plugin registry. Share them and they appear under Shared with you in the Microsoft 365 Agent Store. Submit for admin approval to appear in Built by your org. Content updates then need only a republish. Workflows surface through the agents that call them.
+Admin approval lists it for the organization.
 
 ### Canonical claims
 
@@ -227,6 +227,6 @@ Evidence: channel article on the plugin registry, Agent Store sections and re-ap
 
 - ev-24: Connect and configure an agent for Teams and Microsoft Copilot - Microsoft Copilot Studio — https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams (retrieved 2026-11-20T12:50:00.000Z)
 
-Content digest: e61bf0d1cb12da328a92c9cf4c14a146eb574c10191546866ead799703ba7ceb
+Content digest: 1850ef4c3cdf8e8b8567f326f8dc83407aca6c5b99fa6fbc2eb8786d23402337
 
 Domain digest: 9d0ec21651d565168374e63e9822e1320a2f0dbfc406cfb1d0d5dce8415a7d6c

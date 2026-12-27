@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0.0",
+  "adapter": "a2swe-remotion-mp4-adapter-15",
+  "contentDigest": "f6c73c16a71d6fbd7264f386c127f5311de1301de2b3f8e98ea45777c8bc30aa",
+  "input": "dist/render.mp4",
+  "inputSha256": "d19883a3d041727743a56eac84f560015ca15d72181ab70ca88b461a28e6c431",
+  "sourceAudioSha256": "f04d31046c3ca2853b7d6530f293091cf003be71bb539e7c28849c50d7ac487f",
+  "sampleRate": 48000,
+  "durationSeconds": 51.605,
+  "producer": "scripts/synthesize-audio.py",
+  "engine": "kokoro_onnx",
+  "voice": {
+    "lang": "a",
+    "phonemeSegments": [
+      [
+        "tˈɜɹn ði ɪɡnˈIt ɹˈikˌæp ˈɪntu wˈʌn ˈɛvədᵊnsfˌɜɹst wˈɜɹkflˌO, ænd kˈip ˌɑbzəɹvˈAʃənz sˈɛpəɹət fɹʌm ˌɪmpləməntˈAʃən ədvˈIs."
+      ],
+      [
+        "stˈɑɹt wɪð wˈʌn bˈɪznəs wˈɜɹkflˌO ænd ɹəkˈɔɹd ɪts jˈuzəɹz, ˈɛvədᵊns, tˈulz, pəɹmˈɪʃənz, ænd ˈWtkˌʌmz."
+      ],
+      [
+        "kˈip kənfˌɪɡjəɹˈAʃən, sˈɔɹs kəntɹˈOl, dˈATə dəpˈɛndᵊnsiz, ænd ɹˈOlbˌæk ɪksplˈɪsət bəfˈɔɹ kˈɔlɪŋ ɐ pɹˈOTətˌIp dᵻplˈYəbᵊl."
+      ],
+      [
+        "tˈɜɹn ðə ɹəkwˈɛst ˈɪntu əksˈɛptᵊns kɹItˈɪɹiə, ænd kˈip ðə bɹˈif, plˈæn, ænd tˈɛst ˈɛvədᵊns təɡˈɛðəɹ."
+      ],
+      [
+        "dəfˈIn ˈiʧ skˈɪl bI ˈɪnpˌʊts, ˈWtpˌʊts, ænd əlˈWd tˈulz. ɐ pɹˈivjˌu slˈId ɪz nˌɑt ˌɪndəpˈɛndənt vˌɛɹəfəkˈAʃən."
+      ],
+      [
+        "ɹˈʌn ɪntˈɛɡɹəTi, tɹˈænzkɹˌɪpt, kˈʌvəɹɪʤ, ænd nˈɛɡəTɪv ʧˈɛks. ˈɔTəmˌATᵻd kˈʌvəɹɪʤ ɪz nˌɑt fˈækʧəwəl sˌɜɹTəfəkˈAʃən."
+      ]
+    ],
+    "phonemesSha256": "dbc482cd7e5e848f76bd2c54d0f2eb081d93ec7a2bd559f69e02e1f6ed8092db",
+    "phonemizer": "misaki",
+    "profileId": "am_michael",
+    "recipe": [
+      {
+        "voiceId": "am_michael",
+        "weight": 1
+      }
+    ],
+    "speed": 1,
+    "spokenSegments": [
+      "Turn the Ignite recap into one evidence-first workflow, and keep observations separate from implementation advice.",
+      "Start with one business workflow and record its users, evidence, tools, permissions, and outcomes.",
+      "Keep configuration, source control, data dependencies, and rollback explicit before calling a prototype deployable.",
+      "Turn the request into acceptance criteria, and keep the brief, plan, and test evidence together.",
+      "Define each skill by inputs, outputs, and allowed tools. A preview slide is not independent verification.",
+      "Run integrity, transcript, coverage, and negative checks. Automated coverage is not factual certification."
+    ],
+    "voiceTensorSha256": "1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1"
+  },
+  "metrics": {
+    "overall": {
+      "label": "overall",
+      "durationSeconds": 51.605,
+      "rmsDbfs": -19.803447,
+      "peakDbfs": -1.489019,
+      "highFrequencyRatio8k": 0.003701,
+      "spectralFlatness": 0.000001
+    },
+    "speech": {
+      "label": "speech",
+      "durationSeconds": 48.075,
+      "rmsDbfs": -19.495722,
+      "peakDbfs": -1.489019,
+      "highFrequencyRatio8k": 0.00286,
+      "spectralFlatness": 0.000001
+    },
+    "silence": {
+      "label": "nonSpeechGaps",
+      "durationSeconds": 3.53,
+      "rmsDbfs": -240,
+      "peakDbfs": -240,
+      "highFrequencyRatio8k": 0,
+      "spectralFlatness": 0
+    },
+    "interiorSilence": {
+      "label": "nonSpeechGapInteriors",
+      "durationSeconds": 2.13,
+      "rmsDbfs": -240,
+      "peakDbfs": -240,
+      "highFrequencyRatio8k": 0,
+      "spectralFlatness": 0
+    },
+    "sourceBoundaries": {
+      "label": "sourceSpeechBoundaries",
+      "segmentsChecked": 6,
+      "edgeWindowSeconds": 0.01,
+      "maxOnsetRmsDbfs": -240,
+      "maxTailRmsDbfs": -240,
+      "maxJumpDbfs": -240
+    },
+    "snrSpeechVsSilenceDb": 220.504278,
+    "loudness": {
+      "integratedLufs": -16.1,
+      "loudnessRangeLu": 3.8,
+      "truePeakDbtp": -1.5
+    }
+  },
+  "mastering": {
+    "gainDb": 8.6,
+    "inputLufs": -24.21,
+    "limitedSampleRatio": 0.03166,
+    "maxLimiterReductionDb": 5.15,
+    "outputLufs": -16.05,
+    "outputTruePeakDbtp": -1.5,
+    "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
+    "targetLufs": -16,
+    "truePeakCeilingDbtp": -1.5
+  },
+  "thresholds": {
+    "gapBoundaryGuardSeconds": 0.1,
+    "maxSourceBoundaryJumpDbfs": -55,
+    "maxSourceEdgeRmsDbfs": -60,
+    "maxSilenceRmsDbfs": -55,
+    "maxSpeechHighFrequencyRatio8k": 0.03,
+    "minSpeechVsSilenceSnrDb": 45,
+    "targetLufs": -16,
+    "maxLoudnessDeviationLu": 1,
+    "maxTruePeakDbtp": -1
+  },
+  "findings": [],
+  "valid": true,
+  "spectrogram": "qc/audio-spectrogram.svg"
+}

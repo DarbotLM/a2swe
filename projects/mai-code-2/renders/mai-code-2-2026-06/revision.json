@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "mai-code-2",
+  "title": "mai-code-2-2026-06",
+  "year": 2026,
+  "number": 6,
+  "createdAt": "2026-12-09T16:35:57.397Z",
+  "pipeline": "core-release",
+  "status": "current",
+  "source": "qc/revisions/mai-code-2-2026-06",
+  "contentDigest": "d863108b24f28aec8aa9121ee951890782f7b84da4f79713f4407b461b948dea",
+  "outputs": [
+    {
+      "path": "mai-code-2-2026-06-am_michael-kokoro_onnx.vtt",
+      "role": "captions",
+      "digest": "4176b20372c367a648aaff9507975a67a90760f5af875d4af1bf5563805915ad",
+      "byteSize": 741,
+      "mediaType": "text/vtt"
+    },
+    {
+      "path": "mai-code-2-2026-06-am_michael-kokoro_onnx.mp4",
+      "role": "video",
+      "digest": "8ac651e80cc549a7f4d4aefd68655d20695f172f478f3814a55feb48443aecb4",
+      "byteSize": 7046841,
+      "mediaType": "video/mp4",
+      "durationSeconds": 38.976,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro_onnx",
+        "profileId": "am_michael",
+        "voiceName": "Michael (stock, US)"
+      },
+      "releaseDigest": "2ad4d4f44cdac09b9e1bf51a2f46b5356e2a9e7d1ae0f64eb825c8754220259f",
+      "package": "release",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 7.5
+        },
+        {
+          "id": "routing-decision",
+          "startSeconds": 7.5,
+          "endSeconds": 14.233
+        },
+        {
+          "id": "technical-profile",
+          "startSeconds": 14.233,
+          "endSeconds": 20.3
+        },
+        {
+          "id": "evidence-economics",
+          "startSeconds": 20.3,
+          "endSeconds": 26.5
+        },
+        {
+          "id": "access-data",
+          "startSeconds": 26.5,
+          "endSeconds": 32.533
+        },
+        {
+          "id": "guardrails",
+          "startSeconds": 32.533,
+          "endSeconds": 38.967
+        }
+      ],
+      "captions": "mai-code-2-2026-06-am_michael-kokoro_onnx.vtt"
+    }
+  ],
+  "notes": [
+    "Rendered 1 complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.",
+    "Render profile: full (30 fps).",
+    "Promoted am_michael-kokoro_onnx to release/; the other variant packages remain local under qc/revisions/mai-code-2-2026-06."
+  ]
+}

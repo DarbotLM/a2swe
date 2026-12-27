@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0.0",
+  "adapter": "a2swe-remotion-mp4-adapter-15",
+  "contentDigest": "fdfd0821d405a9fcea67c6982fb97143d3ea09643e4cfab553196ff03f03e470",
+  "input": "dist/render.mp4",
+  "inputSha256": "b500f47556626643a474f1dd4d8d034f45af3c0edf88bf779c34bfdf7d3b2e00",
+  "sourceAudioSha256": "4418d5a2e1c189c8a246c3f4050d49fd48147ab783289de4cf08710d170632f8",
+  "sampleRate": 48000,
+  "durationSeconds": 47.552,
+  "producer": "scripts/synthesize-audio.py",
+  "engine": "kokoro_onnx",
+  "voice": {
+    "lang": "a",
+    "phonemeSegments": [
+      [
+        "mˈIkɹəsˌɑfts twˈɛnti twˈɛnti sˈɪks ənˈWnsmənts dəskɹˈIb wˈʌn ɡˈʌvəɹnd plˈʌɡɪn ɹˈɛʤəstɹi, nˌɑt wˈʌn jˌunəvˈɜɹsᵊl fˈɔɹmˌæt."
+      ],
+      [
+        "nˈAm ðə hˈOst, ði ˈOnəɹ, ænd tˈɛnənt əvˌAləbˈɪləTi bəfˈɔɹ ədˈɑptɪŋ ɐ pˈækɪʤ."
+      ],
+      [
+        "skˈɪlz, kənˈɛktəɹz, ænd ˈAʤᵊnts kæn ʃˈɛɹ ɐ pˈækɪʤ. ðˈæt ɪz nˌɑt kɹˌɔshˈOst kəmpˌæTəbˈɪləTi."
+      ],
+      [
+        "ˈædmˌɪnz kæn ɪnˈAbᵊl, dəsˈAbᵊl, blˈɑk, ɔɹ əsˈIn plˈʌɡɪnz ˈʌndəɹ ˈAʤᵊnts ænd tˈulz."
+      ],
+      [
+        "ʧˈɛk ɹˈAts, pəɹmˈɪʃənz, ænd ˈOnəɹʃˌɪp bəfˈɔɹ bˈʌʤəTɪŋ ɐ pˈækɪʤ."
+      ],
+      [
+        "ɐ pˈɑləsi ænd əpɹˈuvᵊl bˈʌndᵊl ɪz ɐn ˌɪləstɹˈAʃən, nˌɑt ɐ ʃˈɪpt dəplˈYmənt."
+      ],
+      [
+        "stˈudiO ænd ɡˌɪthˈʌb stˈA dəstˈɪŋkt. ɡˈʌvəɹn ˈOnli plˈʌɡɪnz ðə tˈɛnənt səpˈɔɹts."
+      ]
+    ],
+    "phonemesSha256": "e46b146f27aecf36fe645d500e0b9892f02213556f8e4ee36ae535af2070ac68",
+    "phonemizer": "misaki",
+    "profileId": "am_michael",
+    "recipe": [
+      {
+        "voiceId": "am_michael",
+        "weight": 1
+      }
+    ],
+    "speed": 1,
+    "spokenSegments": [
+      "Microsoft's 2026 announcements describe one governed plugin registry, not one universal format.",
+      "Name the host, the owner, and tenant availability before adopting a package.",
+      "Skills, connectors, and agents can share a package. That is not cross-host compatibility.",
+      "Admins can enable, disable, block, or assign plugins under Agents and Tools.",
+      "Check rates, permissions, and ownership before budgeting a package.",
+      "A policy and approval bundle is an illustration, not a shipped deployment.",
+      "Studio and GitHub stay distinct. Govern only plugins the tenant supports."
+    ],
+    "voiceTensorSha256": "1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1"
+  },
+  "metrics": {
+    "overall": {
+      "label": "overall",
+      "durationSeconds": 47.552,
+      "rmsDbfs": -20.074228,
+      "peakDbfs": -1.503247,
+      "highFrequencyRatio8k": 0.003478,
+      "spectralFlatness": 0.000001
+    },
+    "speech": {
+      "label": "speech",
+      "durationSeconds": 43.475,
+      "rmsDbfs": -19.684936,
+      "peakDbfs": -1.503247,
+      "highFrequencyRatio8k": 0.003042,
+      "spectralFlatness": 0.000001
+    },
+    "silence": {
+      "label": "nonSpeechGaps",
+      "durationSeconds": 4.077,
+      "rmsDbfs": -240,
+      "peakDbfs": -240,
+      "highFrequencyRatio8k": 0,
+      "spectralFlatness": 0
+    },
+    "interiorSilence": {
+      "label": "nonSpeechGapInteriors",
+      "durationSeconds": 2.477,
+      "rmsDbfs": -240,
+      "peakDbfs": -240,
+      "highFrequencyRatio8k": 0,
+      "spectralFlatness": 0
+    },
+    "sourceBoundaries": {
+      "label": "sourceSpeechBoundaries",
+      "segmentsChecked": 7,
+      "edgeWindowSeconds": 0.01,
+      "maxOnsetRmsDbfs": -240,
+      "maxTailRmsDbfs": -240,
+      "maxJumpDbfs": -240
+    },
+    "snrSpeechVsSilenceDb": 220.315064,
+    "loudness": {
+      "integratedLufs": -16.1,
+      "loudnessRangeLu": 3.5,
+      "truePeakDbtp": -1.5
+    }
+  },
+  "mastering": {
+    "gainDb": 8.38,
+    "inputLufs": -24.01,
+    "limitedSampleRatio": 0.02835,
+    "maxLimiterReductionDb": 7.71,
+    "outputLufs": -16.05,
+    "outputTruePeakDbtp": -1.5,
+    "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
+    "targetLufs": -16,
+    "truePeakCeilingDbtp": -1.5
+  },
+  "thresholds": {
+    "gapBoundaryGuardSeconds": 0.1,
+    "maxSourceBoundaryJumpDbfs": -55,
+    "maxSourceEdgeRmsDbfs": -60,
+    "maxSilenceRmsDbfs": -55,
+    "maxSpeechHighFrequencyRatio8k": 0.03,
+    "minSpeechVsSilenceSnrDb": 45,
+    "targetLufs": -16,
+    "maxLoudnessDeviationLu": 1,
+    "maxTruePeakDbtp": -1
+  },
+  "findings": [],
+  "valid": true,
+  "spectrogram": "qc/audio-spectrogram.svg"
+}

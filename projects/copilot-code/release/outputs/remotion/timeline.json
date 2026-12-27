@@ -4,14 +4,14 @@
   "width": 1920,
   "height": 1080,
   "sampleRate": 48000,
-  "durationInFrames": 2381,
+  "durationInFrames": 1119,
   "scenes": [
     {
       "id": "title",
       "kind": "title",
       "title": "Copilot Code: approve a narrow, governed preview pilot",
-      "body": "Bottom line: pilot Copilot Code for one small purpose-built solution, with IT policy set first, a named owner, scoped data, a spend limit and an explicit stop-or-expand review.",
-      "narration": "Bottom line: pilot Copilot Code for one small purpose-built solution, with IT policy set first, a named owner, scoped data, a spend limit and an explicit stop-or-expand review.",
+      "body": "Copilot Code stays on one small solution until IT policy, an owner, scoped data, and a spend limit are set.",
+      "narration": "Copilot Code stays on one small solution until IT policy, an owner, scoped data, and a spend limit are set.",
       "claims": [
         "Copilot Code is a preview build experience in the Microsoft Copilot app that requires Frontier access; the selected sources do not establish general availability.",
         "Microsoft frames Code as a shift from files alone toward small purpose-built solutions: users describe software in natural language, see a live result, iterate, and can revert to an earlier version.",
@@ -125,17 +125,17 @@
       "visualId": null,
       "decision": "Approve one bounded Frontier pilot only after IT sets the execution, permission, data, GitHub and spend policies and names an accountable business owner.",
       "startFrame": 0,
-      "durationInFrames": 426,
-      "endFrame": 426,
+      "durationInFrames": 284,
+      "endFrame": 284,
       "speechStartFrame": 8,
-      "speechEndFrame": 418
+      "speechEndFrame": 275
     },
     {
       "id": "what-code-is",
       "kind": "section",
       "title": "1. Shift from answers to small solutions",
-      "body": "Code is for outcome-led builders, not a replacement for developer tools. Describe a dashboard, team tool, site, transform, automation or script; Code builds a live preview, keeps revertible versions and can publish cloud apps to Copilot Managed Runtime for your organization.",
-      "narration": "Code is for outcome-led builders, not a replacement for developer tools. Describe a dashboard, team tool, site, transform, automation or script; Code builds a live preview, keeps revertible versions and can publish cloud apps to Copilot Managed Runtime for your organization.",
+      "body": "Describe a dashboard, tool, site, or script and Code builds a live preview. It does not replace developer tools.",
+      "narration": "Describe a dashboard, tool, site, or script and Code builds a live preview. It does not replace developer tools.",
       "claims": [
         "Copilot Code is a preview build experience in the Microsoft Copilot app that requires Frontier access; the selected sources do not establish general availability.",
         "Microsoft frames Code as a shift from files alone toward small purpose-built solutions: users describe software in natural language, see a live result, iterate, and can revert to an earlier version.",
@@ -196,18 +196,18 @@
       },
       "visualId": "01-what-code-is",
       "decision": "Approve one bounded Frontier pilot only after IT sets the execution, permission, data, GitHub and spend policies and names an accountable business owner.",
-      "startFrame": 426,
-      "durationInFrames": 620,
-      "endFrame": 1046,
-      "speechStartFrame": 434,
-      "speechEndFrame": 1037
+      "startFrame": 284,
+      "durationInFrames": 273,
+      "endFrame": 557,
+      "speechStartFrame": 292,
+      "speechEndFrame": 548
     },
     {
       "id": "safe-operation",
       "kind": "section",
       "title": "2. Choose the execution boundary deliberately",
-      "body": "Local mode works inside a chosen folder and asks approval by default for network, extensions or MCP, shell commands and outside-folder access. Cloud mode is isolated. Microsoft says existing Microsoft 365 governance applies, with audit visibility into code, commands and file activity.",
-      "narration": "Local mode works inside a chosen folder and asks approval by default for network, extensions or MCP, shell commands and outside-folder access. Cloud mode is isolated. Microsoft says existing Microsoft 365 governance applies, with audit visibility into code, commands and file activity.",
+      "body": "Local mode asks approval for network, shell, MCP, and outside-folder access. Cloud mode stays isolated.",
+      "narration": "Local mode asks approval for network, shell, MCP, and outside-folder access. Cloud mode stays isolated.",
       "claims": [
         "Local mode asks for approval by default before network calls, extensions or MCP use, shell commands, or file access outside active projects; cloud mode runs in a secure isolated environment.",
         "Copilot Code follows Microsoft 365 governance, security and compliance controls, and administrators can audit generated code, commands run, and files read or written."
@@ -246,18 +246,18 @@
       },
       "visualId": "02-safe-operation",
       "decision": "Approve one bounded Frontier pilot only after IT sets the execution, permission, data, GitHub and spend policies and names an accountable business owner.",
-      "startFrame": 1046,
-      "durationInFrames": 708,
-      "endFrame": 1754,
-      "speechStartFrame": 1054,
-      "speechEndFrame": 1745
+      "startFrame": 557,
+      "durationInFrames": 287,
+      "endFrame": 844,
+      "speechStartFrame": 565,
+      "speechEndFrame": 836
     },
     {
       "id": "pilot-gate",
       "kind": "section",
       "title": "3. Configure first, then pilot narrowly",
-      "body": "IT must confirm license and enablement, then set auto-approve, execution location, GitHub, organizational data and spend policies. Recommendation: one low-risk business use case, one owner, least data needed, a budget cap, and a stop-or-expand review before broader access.",
-      "narration": "IT must confirm license and enablement, then set auto-approve, execution location, GitHub, organizational data and spend policies. Recommendation: one low-risk business use case, one owner, least data needed, a budget cap, and a stop-or-expand review before broader access.",
+      "body": "IT confirms the license, then sets execution, GitHub, data, and spend policy before one low-risk pilot.",
+      "narration": "IT confirms the license, then sets execution, GitHub, data, and spend policy before one low-risk pilot.",
       "claims": [
         "For work accounts, IT must provide a Copilot license and organization-level enablement, and can configure auto-approve, execution location, GitHub connections, organizational data access and spend limits; documented defaults can change during preview."
       ],
@@ -309,67 +309,53 @@
       },
       "visualId": "03-pilot-gate",
       "decision": "Approve one bounded Frontier pilot only after IT sets the execution, permission, data, GitHub and spend policies and names an accountable business owner.",
-      "startFrame": 1754,
-      "durationInFrames": 627,
-      "endFrame": 2381,
-      "speechStartFrame": 1762,
-      "speechEndFrame": 2366
+      "startFrame": 844,
+      "durationInFrames": 275,
+      "endFrame": 1119,
+      "speechStartFrame": 852,
+      "speechEndFrame": 1104
     }
   ],
   "subtitleCues": [
     {
-      "text": "Bottom line: pilot Copilot Code for one small purpose-built solution, with IT policy set first, a named owner, scoped data, a spend limit and an explicit stop-or-expand review.",
+      "text": "Copilot Code stays on one small solution until IT policy, an owner, scoped data, and a spend limit are set.",
       "startFrame": 8,
-      "endFrame": 418,
+      "endFrame": 275,
       "sourceSegmentIndex": 0,
       "sceneId": "title"
     },
     {
-      "text": "Code is for outcome-led builders, not a replacement for developer tools.",
-      "startFrame": 434,
-      "endFrame": 592,
+      "text": "Describe a dashboard, tool, site, or script and Code builds a live preview.",
+      "startFrame": 292,
+      "endFrame": 465,
       "sourceSegmentIndex": 1,
       "sceneId": "what-code-is"
     },
     {
-      "text": "Describe a dashboard, team tool, site, transform, automation or script; Code builds a live preview, keeps revertible versions and can publish cloud apps to Copilot Managed Runtime for your organization.",
-      "startFrame": 592,
-      "endFrame": 1037,
+      "text": "It does not replace developer tools.",
+      "startFrame": 465,
+      "endFrame": 548,
       "sourceSegmentIndex": 1,
       "sceneId": "what-code-is"
     },
     {
-      "text": "Local mode works inside a chosen folder and asks approval by default for network, extensions or MCP, shell commands and outside-folder access.",
-      "startFrame": 1054,
-      "endFrame": 1401,
+      "text": "Local mode asks approval for network, shell, MCP, and outside-folder access.",
+      "startFrame": 565,
+      "endFrame": 767,
       "sourceSegmentIndex": 2,
       "sceneId": "safe-operation"
     },
     {
-      "text": "Cloud mode is isolated.",
-      "startFrame": 1401,
-      "endFrame": 1457,
+      "text": "Cloud mode stays isolated.",
+      "startFrame": 767,
+      "endFrame": 836,
       "sourceSegmentIndex": 2,
       "sceneId": "safe-operation"
     },
     {
-      "text": "Microsoft says existing Microsoft 365 governance applies, with audit visibility into code, commands and file activity.",
-      "startFrame": 1457,
-      "endFrame": 1745,
-      "sourceSegmentIndex": 2,
-      "sceneId": "safe-operation"
-    },
-    {
-      "text": "IT must confirm license and enablement, then set auto-approve, execution location, GitHub, organizational data and spend policies.",
-      "startFrame": 1762,
-      "endFrame": 2051,
-      "sourceSegmentIndex": 3,
-      "sceneId": "pilot-gate"
-    },
-    {
-      "text": "Recommendation: one low-risk business use case, one owner, least data needed, a budget cap, and a stop-or-expand review before broader access.",
-      "startFrame": 2051,
-      "endFrame": 2366,
+      "text": "IT confirms the license, then sets execution, GitHub, data, and spend policy before one low-risk pilot.",
+      "startFrame": 852,
+      "endFrame": 1104,
       "sourceSegmentIndex": 3,
       "sceneId": "pilot-gate"
     }
@@ -381,6 +367,6 @@
     "sceneTimingMode": "metadata-scene-id-ranges",
     "sceneIdsPresent": true,
     "segmentCount": 4,
-    "cueCount": 8
+    "cueCount": 6
   }
 }

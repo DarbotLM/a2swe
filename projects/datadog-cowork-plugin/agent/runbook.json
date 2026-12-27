@@ -2,10 +2,10 @@
   "schemaVersion": "1.0.0",
   "runbookId": "datadog-cowork-plugin",
   "projectId": "datadog-cowork-plugin",
-  "updatedAt": "2026-10-17T03:04:44.666Z",
+  "updatedAt": "2026-12-09T16:29:47.059Z",
   "domainDigest": "15cb57f4386a6294f75f076dcc5b4917e89bcd3b26a822d8f1507998a7c71a9d",
-  "contentDigest": "4fbdb38239b65165fc92446e9401902c8487e055eb2f8048121258c431561cdc",
-  "stage": "delivery",
+  "contentDigest": "67939a86f721d52ff3a10dd69600014091803e0d2cde8b46b5a81dd031bcab58",
+  "stage": "qc",
   "gates": [
     {
       "name": "domain",
@@ -17,37 +17,37 @@
       "name": "content",
       "status": "passed",
       "evidencePath": "release/content-ir.json",
-      "evidenceDigest": "276a498f28503eff5c38727922d0fea133f4fb4d3dd6891224f9ae38847fcf5e"
+      "evidenceDigest": "c8a3b06be04928e90ec1ceca6682c7ec2c71941df29bf6c308eef1df54469fd6"
     },
     {
       "name": "audio",
       "status": "passed",
       "evidencePath": "release/outputs/remotion/qc/audio-qa.json",
-      "evidenceDigest": "2850a7599612e03f4aa1b6bee43af346633b3f47bee4c9022202998019926ccf"
+      "evidenceDigest": "3f99a6d65d82af1fc7ccbf847f7d8a23ef5c0d9176f9345e52246d0e193db8e3"
     },
     {
       "name": "native-office",
-      "status": "passed",
-      "evidencePath": "qc/native-office/native-render.json",
-      "evidenceDigest": "287d700a8f628c16f5c0b6ab96b3a83183565b8bba0298ba608f9757475e3473"
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
     },
     {
       "name": "media-analysis",
-      "status": "passed",
-      "evidencePath": "qc/analysis/datadog-cowork-plugin-2026-07/datadog-cowork-plugin-2026-07-am_michael-kokoro_onnx/analysis.json",
-      "evidenceDigest": "ddb86480664d58a5e9788ae5b52308b10b2b84418e841ea60ae1d14e24199126"
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
     },
     {
       "name": "audience-alignment",
-      "status": "passed",
-      "evidencePath": "qc/alignment/alignment.json",
-      "evidenceDigest": "80246b812b69cca167a29e1f3caa5dfff5b798fe0cb64bb2221b1e9c22578e43"
+      "status": "pending",
+      "evidencePath": null,
+      "evidenceDigest": null
     },
     {
       "name": "release",
       "status": "passed",
       "evidencePath": "release/parity-manifest.json",
-      "evidenceDigest": "df5d48231989d2b8a7f644f870698cd29444abf2fd1900c392a7ae8029c92f8c"
+      "evidenceDigest": "f6e352c4beb5dc294ead3f1a0a0c611ba08c6c34cd7ac3531f19556da67a334c"
     }
   ],
   "stages": [
@@ -113,10 +113,7 @@
       "evidencePaths": [
         "release/outputs/remotion/qc/audio-qa.json",
         "release/outputs/remotion/qc/audio-spectrogram.svg",
-        "release/parity-manifest.json",
-        "qc/native-office/native-render.json",
-        "qc/analysis/datadog-cowork-plugin-2026-07/datadog-cowork-plugin-2026-07-am_michael-kokoro_onnx/analysis.json",
-        "qc/alignment/alignment.json"
+        "release/parity-manifest.json"
       ]
     },
     {
@@ -153,119 +150,105 @@
     },
     {
       "path": "canonical/content-ir.json",
-      "digest": "bf1666842784d9edb1b8a37932fba14d2ca98951d2ee96c69d6dd0aacdc9d16b",
+      "digest": "aa16737acfdef029bf18840f65c117fb8951ac6b1cb87060861d5261aef2ddd1",
       "mediaType": "application/json",
       "stage": "content"
     },
     {
       "path": "release/content-ir.json",
-      "digest": "276a498f28503eff5c38727922d0fea133f4fb4d3dd6891224f9ae38847fcf5e",
+      "digest": "c8a3b06be04928e90ec1ceca6682c7ec2c71941df29bf6c308eef1df54469fd6",
       "mediaType": "application/json",
       "stage": "content"
     },
     {
       "path": "release/render-spec.json",
-      "digest": "569a9f3315d966fea0e8a8bd77a851b334050ed1a806768d309f688802b4f741",
+      "digest": "fb31655bb10b4550ca6d302bd17346e9a90b7ef77111d6a90f78c04e5d2260b6",
       "mediaType": "application/json",
       "stage": "content"
     },
     {
       "path": "release/outputs/index.html",
-      "digest": "5e2ba6d9a72e4c9762f132a9ab490102329bcd341582f7f0703f0e247be592df",
+      "digest": "3fd8cdbae4998b6a0b3ab58b5b811e77996f1f755685ee3440935d29e803dcb9",
       "mediaType": "text/html",
       "stage": "render"
     },
     {
       "path": "release/outputs/deck.deck.json",
-      "digest": "a6a69c7c85d9aebf1967645b4c645b06cef9e6c0179caa389b2fc2c3454012df",
+      "digest": "bd1e6acdcb8b41dd9699335021ce8387b05c21ffb468b6ecdd500f6393dac75f",
       "mediaType": "application/json",
       "stage": "render"
     },
     {
       "path": "release/outputs/deck.pptx",
-      "digest": "bb9d3a657e2e48f69625d71d3a66b353ef199942845d1853d54c02cdbed1ea68",
+      "digest": "c2a22a8979912a59169223f1a6ae74e343917fdb0b2c9a7bbd31712864df0c63",
       "mediaType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
       "stage": "render"
     },
     {
       "path": "release/outputs/document.docx",
-      "digest": "bca2841f554d1abae04e1cc47fc3a75662c771a48163016e4ffa2192721c2a03",
+      "digest": "33833514909825d7a44ac1abba784673c147949813febaaacc418a996b20273b",
       "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
       "stage": "render"
     },
     {
       "path": "release/outputs/document.pdf",
-      "digest": "648a5d34cf373b46c73f3559529dd5102b12b81148a1e25d11f9442e3dda8ca4",
+      "digest": "ad928e78fac3fd2a7b577a854154a0cae07c39a3b099390218781f1078491e5b",
       "mediaType": "application/pdf",
       "stage": "render"
     },
     {
       "path": "release/outputs/raster.png",
-      "digest": "f1ee0639a50042771769ccadc9eae8157ba0cc33d38cb5f62e32342d8b04221d",
+      "digest": "4f8af8a97b1b07158ec56e50c1b24706e12896b1e70692c74a073d30d4784d5d",
       "mediaType": "image/png",
       "stage": "render"
     },
     {
       "path": "release/outputs/raster.jpg",
-      "digest": "6301f7f7eb71b33346f45631ac927eb79229338c929bc182a2ab0b9f0be1639f",
+      "digest": "aa987bdbab512057fea39ddc65a0ef102fc8035243e4f00d6eaed4c574cd2f10",
       "mediaType": "image/jpeg",
       "stage": "render"
     },
     {
       "path": "release/outputs/remotion/dist/render.mp4",
-      "digest": "5ddd9795b4efe520113a76603dbbcdcf8039e08b6d8d447dc014a6cb26861f47",
+      "digest": "f45a29a340c77d1d7cfbac10081e4c647026479dfd79ff2cb8affd2f9f937b92",
       "mediaType": "video/mp4",
       "stage": "render"
     },
     {
       "path": "release/outputs/remotion/qc/audio-qa.json",
-      "digest": "2850a7599612e03f4aa1b6bee43af346633b3f47bee4c9022202998019926ccf",
+      "digest": "3f99a6d65d82af1fc7ccbf847f7d8a23ef5c0d9176f9345e52246d0e193db8e3",
       "mediaType": "application/json",
       "stage": "qc"
     },
     {
       "path": "release/outputs/remotion/qc/audio-spectrogram.svg",
-      "digest": "1a7c44e765881fa61c4de3b9e9a93ffcd00952e2967627a3e942ed280e3853da",
+      "digest": "3d295949e971193cd264afc09cad658e520dea70b804e51048b2ad1046cf8ac9",
       "mediaType": "image/svg+xml",
       "stage": "qc"
     },
     {
       "path": "release/parity-manifest.json",
-      "digest": "df5d48231989d2b8a7f644f870698cd29444abf2fd1900c392a7ae8029c92f8c",
-      "mediaType": "application/json",
-      "stage": "qc"
-    },
-    {
-      "path": "qc/native-office/native-render.json",
-      "digest": "287d700a8f628c16f5c0b6ab96b3a83183565b8bba0298ba608f9757475e3473",
-      "mediaType": "application/json",
-      "stage": "qc"
-    },
-    {
-      "path": "qc/analysis/datadog-cowork-plugin-2026-07/datadog-cowork-plugin-2026-07-am_michael-kokoro_onnx/analysis.json",
-      "digest": "ddb86480664d58a5e9788ae5b52308b10b2b84418e841ea60ae1d14e24199126",
-      "mediaType": "application/json",
-      "stage": "qc"
-    },
-    {
-      "path": "qc/alignment/alignment.json",
-      "digest": "80246b812b69cca167a29e1f3caa5dfff5b798fe0cb64bb2221b1e9c22578e43",
+      "digest": "f6e352c4beb5dc294ead3f1a0a0c611ba08c6c34cd7ac3531f19556da67a334c",
       "mediaType": "application/json",
       "stage": "qc"
     },
     {
       "path": "release/asset-inventory.json",
-      "digest": "d01ce39b1ea9314d44c7bbd550fad1bbaa538f7d4c74b86f51451987853c663d",
+      "digest": "0b1c263869250e90793b9336e33ba6291e5878193a0432d9322dc067742ae56c",
       "mediaType": "application/json",
       "stage": "delivery"
     },
     {
       "path": "release/release-plan.json",
-      "digest": "b32aeb8425f1069479e2c76649b4202388d0ad2f5ae9e59ccf2186bcf6e535ec",
+      "digest": "72ab9dbeec16f2b7fb0c045f7a7cf5af73efff1c090e4110ed053e38d94b15e7",
       "mediaType": "application/json",
       "stage": "delivery"
     }
   ],
-  "blockers": [],
-  "nextAction": "Use the verified release and revision renders for the executive decision; publication and distribution remain outside a2swe."
+  "blockers": [
+    "native-office evidence is not bound to the current release.",
+    "media-analysis evidence is not bound to the current release.",
+    "audience-alignment evidence is not bound to the current release."
+  ],
+  "nextAction": "Produce current evidence for: native-office, media-analysis, audience-alignment."
 }

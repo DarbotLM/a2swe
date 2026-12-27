@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "copilot-code",
+  "title": "copilot-code-2026-03",
+  "year": 2026,
+  "number": 3,
+  "createdAt": "2026-12-09T15:20:57.699Z",
+  "pipeline": "core-release",
+  "status": "current",
+  "source": "qc/revisions/copilot-code-2026-03",
+  "contentDigest": "57f8b5f9b6bc95fce87d757f473ec26f44de230f3e6b81a2a3ba9d0c9ca39e16",
+  "outputs": [
+    {
+      "path": "copilot-code-2026-03-am_michael-kokoro_onnx.vtt",
+      "role": "captions",
+      "digest": "7d58c81820df4dc5f2f78c3342b91fb824e4150a184cea20f94d8c95c23518e8",
+      "byteSize": 622,
+      "mediaType": "text/vtt"
+    },
+    {
+      "path": "copilot-code-2026-03-am_michael-kokoro_onnx.mp4",
+      "role": "video",
+      "digest": "2e58e066ac34b0f7ac80868f1cedc83ffe08b927082db1daae7698eb7f00b747",
+      "byteSize": 5984551,
+      "mediaType": "video/mp4",
+      "durationSeconds": 37.312,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro_onnx",
+        "profileId": "am_michael",
+        "voiceName": "Michael (stock, US)"
+      },
+      "releaseDigest": "b8ae000f05fa7ee56c69413aab185ecd13753545e423b4bdca4d1075a23ac90d",
+      "package": "release",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 9.467
+        },
+        {
+          "id": "what-code-is",
+          "startSeconds": 9.467,
+          "endSeconds": 18.567
+        },
+        {
+          "id": "safe-operation",
+          "startSeconds": 18.567,
+          "endSeconds": 28.133
+        },
+        {
+          "id": "pilot-gate",
+          "startSeconds": 28.133,
+          "endSeconds": 37.3
+        }
+      ],
+      "captions": "copilot-code-2026-03-am_michael-kokoro_onnx.vtt"
+    }
+  ],
+  "notes": [
+    "Rendered 1 complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.",
+    "Render profile: full (30 fps).",
+    "Promoted am_michael-kokoro_onnx to release/; the other variant packages remain local under qc/revisions/copilot-code-2026-03."
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentId": "copilot-plugins-2026",
+  "contentDigest": "fdfd0821d405a9fcea67c6982fb97143d3ea09643e4cfab553196ff03f03e470",
+  "text": "Microsoft's 2026 announcements describe one governed plugin registry, not one universal format.\n\nName the host, the owner, and tenant availability before adopting a package.\n\nSkills, connectors, and agents can share a package. That is not cross-host compatibility.\n\nAdmins can enable, disable, block, or assign plugins under Agents and Tools.\n\nCheck rates, permissions, and ownership before budgeting a package.\n\nA policy and approval bundle is an illustration, not a shipped deployment.\n\nStudio and GitHub stay distinct. Govern only plugins the tenant supports.",
+  "segments": [
+    {
+      "text": "Microsoft's 2026 announcements describe one governed plugin registry, not one universal format.",
+      "sceneId": "title"
+    },
+    {
+      "text": "Name the host, the owner, and tenant availability before adopting a package.",
+      "sceneId": "bottom-line"
+    },
+    {
+      "text": "Skills, connectors, and agents can share a package. That is not cross-host compatibility.",
+      "sceneId": "what-users-gain"
+    },
+    {
+      "text": "Admins can enable, disable, block, or assign plugins under Agents and Tools.",
+      "sceneId": "what-it-governs"
+    },
+    {
+      "text": "Check rates, permissions, and ownership before budgeting a package.",
+      "sceneId": "how-builders-package"
+    },
+    {
+      "text": "A policy and approval bundle is an illustration, not a shipped deployment.",
+      "sceneId": "hypothetical-workflow"
+    },
+    {
+      "text": "Studio and GitHub stay distinct. Govern only plugins the tenant supports.",
+      "sceneId": "boundaries-next-actions"
+    }
+  ],
+  "narrationSha256": "164172bb1ec7928da94476e2d5aad0d0079c7c3892e23eb9eb2a99284634c5b5",
+  "language": "en",
+  "externalTransfer": false,
+  "voiceProfile": {
+    "id": "am_michael",
+    "name": "Michael (stock, US)",
+    "language": "a",
+    "speed": 1,
+    "kind": "stock",
+    "description": "Stock Kokoro English style pack.",
+    "pronunciations": {
+      "Cowork": "Co work",
+      "Microsoft 365": "Microsoft three sixty five",
+      "MCP": "M C P",
+      "IT": "I T"
+    }
+  },
+  "outputWav": "public/assets/copilot-plugins-2026/audio.wav",
+  "metadataPath": "audio/narration-metadata.json",
+  "sampleRate": 48000,
+  "channels": 2,
+  "expectedDurationSeconds": 150,
+  "maxDurationDriftSeconds": 0.06666666666666667,
+  "allowedEngines": [
+    "kokoro",
+    "kokoro_onnx"
+  ],
+  "modelPathContract": {
+    "kokoro": [
+      "A2SWE_KOKORO_CONFIG",
+      "A2SWE_KOKORO_WEIGHTS",
+      "KOKORO_ONNX_VOICES"
+    ],
+    "kokoro_onnx": [
+      "KOKORO_ONNX_MODEL",
+      "KOKORO_ONNX_VOICES"
+    ]
+  }
+}

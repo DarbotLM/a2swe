@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.0.0",
+  "audience": {
+    "schemaVersion": "1.0.0",
+    "profile": "technical-leader",
+    "label": "Internal engineering leaders, Copilot champions and agent builders",
+    "context": "general"
+  },
+  "provenance": {
+    "contentId": "ignite-copilot",
+    "contentDigest": "f6c73c16a71d6fbd7264f386c127f5311de1301de2b3f8e98ea45777c8bc30aa",
+    "domainDigest": "75def47d6868162023af14156d813b0ce4f728816612c571ba90066e0aa8ac81",
+    "canonicalFacts": "canonical/content-ir.json",
+    "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
+  },
+  "authoringInstructions": "Target audience: Internal engineering leaders, Copilot champions and agent builders. Context: General project. Lead with architectural fit and the engineering decision. Explain integration boundaries, dependencies, validation criteria and failure modes with source-backed detail. Decision focus: Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate. Keep research and canonical claim wording/evidence unchanged across audiences. Store perspective in agent/audience-perspective.json; use the overlay for narrative, questions and implications, never as a source of facts. EBC uses Present slides, humans use the wiki and agents use agent cards. Read release/outputs/audience/technical-leader/generation-handoff.json when adapting future video scripts, narration or presentations.",
+  "decision": {
+    "canonical": "Build one representative workflow with source-linked review and measurable release gates before expanding its scope.",
+    "perspective": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate."
+  },
+  "title": "Ignite Copilot: build, ground, evaluate",
+  "summary": "Turn the Ignite recap into one evidence-first workflow, and keep observations separate from implementation advice.",
+  "videoScript": {
+    "narrativeGuidance": "Lead with architectural fit and the engineering decision. Explain integration boundaries, dependencies, validation criteria and failure modes with source-backed detail.",
+    "canonicalNarration": "Turn the Ignite recap into one evidence-first workflow, and keep observations separate from implementation advice.\n\nStart with one business workflow and record its users, evidence, tools, permissions, and outcomes.\n\nKeep configuration, source control, data dependencies, and rollback explicit before calling a prototype deployable.\n\nTurn the request into acceptance criteria, and keep the brief, plan, and test evidence together.\n\nDefine each skill by inputs, outputs, and allowed tools. A preview slide is not independent verification.\n\nRun integrity, transcript, coverage, and negative checks. Automated coverage is not factual certification.",
+    "scenes": [
+      {
+        "sectionId": "connected-system",
+        "title": "One connected system",
+        "sourceNarration": "Start with one business workflow and record its users, evidence, tools, permissions, and outcomes.",
+        "speakerNotes": "Source observation: The recording presents Copilot, Copilot Studio and Power Platform as a connected system for engaging, reasoning, executing and optimizing work. Implementation actions are recommendations authored for this project, not additional product announcements.",
+        "claimIds": [
+          "claim-connected-system"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "One connected system: What architecture and integration assumptions need validation?",
+            "One connected system: Which dependencies, failure modes and security boundaries affect adoption?",
+            "One connected system: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      },
+      {
+        "sectionId": "managed-apps",
+        "title": "Build in the flow of work",
+        "sourceNarration": "Keep configuration, source control, data dependencies, and rollback explicit before calling a prototype deployable.",
+        "speakerNotes": "Source observation: A slide in the recording describes building apps with Cowork in Copilot and deploying them to a fully managed platform. Implementation actions are recommendations authored for this project, not additional product announcements.",
+        "claimIds": [
+          "claim-managed-apps"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "Build in the flow of work: What architecture and integration assumptions need validation?",
+            "Build in the flow of work: Which dependencies, failure modes and security boundaries affect adoption?",
+            "Build in the flow of work: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      },
+      {
+        "sectionId": "goal-first",
+        "title": "Describe the business goal",
+        "sourceNarration": "Turn the request into acceptance criteria, and keep the brief, plan, and test evidence together.",
+        "speakerNotes": "Source observation: The recording describes a maker experience that starts with a business goal and iteratively assembles a solution. Implementation actions are recommendations authored for this project, not additional product announcements.",
+        "claimIds": [
+          "claim-goal-first"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "Describe the business goal: What architecture and integration assumptions need validation?",
+            "Describe the business goal: Which dependencies, failure modes and security boundaries affect adoption?",
+            "Describe the business goal: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      },
+      {
+        "sectionId": "reusable-skills",
+        "title": "Reusable skills, visible ownership",
+        "sourceNarration": "Define each skill by inputs, outputs, and allowed tools. A preview slide is not independent verification.",
+        "speakerNotes": "Source observation: The recording shows a preview slide about creating, reusing, sharing and centrally governing skills. Implementation actions are recommendations authored for this project, not additional product announcements.",
+        "claimIds": [
+          "claim-reusable-skills"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "Reusable skills, visible ownership: What architecture and integration assumptions need validation?",
+            "Reusable skills, visible ownership: Which dependencies, failure modes and security boundaries affect adoption?",
+            "Reusable skills, visible ownership: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      },
+      {
+        "sectionId": "evaluate-first",
+        "title": "Evaluate before publishing",
+        "sourceNarration": "Run integrity, transcript, coverage, and negative checks. Automated coverage is not factual certification.",
+        "speakerNotes": "Source observation: The recording explicitly emphasizes evaluation, graders, safety tests and review blockers before publication. Implementation actions are recommendations authored for this project, not additional product announcements.",
+        "claimIds": [
+          "claim-evaluate-first"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "Evaluate before publishing: What architecture and integration assumptions need validation?",
+            "Evaluate before publishing: Which dependencies, failure modes and security boundaries affect adoption?",
+            "Evaluate before publishing: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      }
+    ]
+  },
+  "presentation": {
+    "view": "present.html",
+    "slideOrder": [
+      "connected-system",
+      "managed-apps",
+      "goal-first",
+      "reusable-skills",
+      "evaluate-first"
+    ]
+  },
+  "citations": [
+    {
+      "evidenceId": "ev-connected-system",
+      "sourceTitle": "Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+      "canonicalUrl": "urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "retrievedAt": "2026-11-20T19:27:00.441Z"
+    },
+    {
+      "evidenceId": "ev-managed-apps",
+      "sourceTitle": "Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+      "canonicalUrl": "urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "retrievedAt": "2026-11-20T19:27:00.441Z"
+    },
+    {
+      "evidenceId": "ev-goal-first",
+      "sourceTitle": "Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+      "canonicalUrl": "urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "retrievedAt": "2026-11-20T19:27:00.441Z"
+    },
+    {
+      "evidenceId": "ev-reusable-skills",
+      "sourceTitle": "Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+      "canonicalUrl": "urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "retrievedAt": "2026-11-20T19:27:00.441Z"
+    },
+    {
+      "evidenceId": "ev-evaluate-first",
+      "sourceTitle": "Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+      "canonicalUrl": "urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3",
+      "retrievedAt": "2026-11-20T19:27:00.441Z"
+    }
+  ]
+}

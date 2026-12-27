@@ -6,7 +6,7 @@
   "audience": "Executive decision-makers",
   "decision": "Fund one governed ALM path; ship managed artifacts and move data separately.",
   "language": "en",
-  "summary": "Take every solution to go-live on one ALM path: ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.",
+  "summary": "Move every solution to go-live on one ALM path: a managed artifact, target config, separate data, and a DLP check.",
   "claims": [
     {
       "claimId": "c1",
@@ -166,7 +166,7 @@
     {
       "sectionId": "one-platform",
       "title": "1. One platform",
-      "body": "Treat the suite as one platform for apps, flows, sites, agents and Dataverse data. Put lifecycle, security, test and release choices in one clear decision frame.",
+      "body": "Treat apps, flows, sites, agents, and Dataverse as one platform with one release frame.",
       "claimIds": [
         "c1"
       ],
@@ -181,7 +181,7 @@
     {
       "sectionId": "managed-artifact",
       "title": "2. Managed artifact",
-      "body": "Build change in an unmanaged solution, with source control as the source of truth. Export a managed solution as the build artifact that test and production receive.",
+      "body": "Build unmanaged, keep source control as truth, and export a managed solution for test and production.",
       "claimIds": [
         "c2"
       ],
@@ -196,7 +196,7 @@
     {
       "sectionId": "config-and-data",
       "title": "3. Config and data",
-      "body": "Keep configuration and business records on separate tracks. Set connections, references and variables per target, then migrate table rows, because solutions carry no data.",
+      "body": "Set connections per target, then migrate rows. Solutions carry no business data.",
       "claimIds": [
         "c3"
       ],
@@ -211,7 +211,7 @@
     {
       "sectionId": "release-gate",
       "title": "4. Release gate",
-      "body": "Automate with pipelines, or use Azure DevOps or GitHub when the route needs it. Before final production, check DLP policy, tests, analytics, approvals and licenses.",
+      "body": "Use pipelines, Azure DevOps, or GitHub. Before production, check DLP, tests, approvals, and licenses.",
       "claimIds": [
         "c4",
         "c5"
@@ -232,7 +232,7 @@
       "ALM": "A L M",
       "DLP": "D L P"
     },
-    "narration": "Take every solution to go-live on one ALM path: ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.\n\nTreat the suite as one platform for apps, flows, sites, agents and Dataverse data. Put lifecycle, security, test and release choices in one clear decision frame.\n\nBuild change in an unmanaged solution, with source control as the source of truth. Export a managed solution as the build artifact that test and production receive.\n\nKeep configuration and business records on separate tracks. Set connections, references and variables per target, then migrate table rows, because solutions carry no data.\n\nAutomate with pipelines, or use Azure DevOps or GitHub when the route needs it. Before final production, check DLP policy, tests, analytics, approvals and licenses.",
+    "narration": "Move every solution to go-live on one ALM path: a managed artifact, target config, separate data, and a DLP check.\n\nTreat apps, flows, sites, agents, and Dataverse as one platform with one release frame.\n\nBuild unmanaged, keep source control as truth, and export a managed solution for test and production.\n\nSet connections per target, then migrate rows. Solutions carry no business data.\n\nUse pipelines, Azure DevOps, or GitHub. Before production, check DLP, tests, approvals, and licenses.",
     "externalTransfer": false
   },
   "distribution": "external"

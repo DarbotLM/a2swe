@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "agent-365",
+  "title": "agent-365-2026-06",
+  "year": 2026,
+  "number": 6,
+  "createdAt": "2026-12-09T14:50:02.760Z",
+  "pipeline": "core-release",
+  "status": "current",
+  "source": "qc/revisions/agent-365-2026-06",
+  "contentDigest": "703461edc95e4f75eb159ad77cfdbd93fe16c4991f47ea8c9c8a72e9122b3507",
+  "outputs": [
+    {
+      "path": "agent-365-2026-06-am_michael-kokoro_onnx.vtt",
+      "role": "captions",
+      "digest": "00b8f1a504d484eb4db263e29bc13728c09d86bc7328118ee50b141508c89c3c",
+      "byteSize": 689,
+      "mediaType": "text/vtt"
+    },
+    {
+      "path": "agent-365-2026-06-am_michael-kokoro_onnx.mp4",
+      "role": "video",
+      "digest": "7ab197a8957e2a420ed890ad6031d164c186493a40e4ef0d5242ec1cb6bf0a1e",
+      "byteSize": 5845652,
+      "mediaType": "video/mp4",
+      "durationSeconds": 40.149,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro_onnx",
+        "profileId": "am_michael",
+        "voiceName": "Michael (stock, US)"
+      },
+      "releaseDigest": "f60cfbcc15c3456388296c718ef44a20cb6caa9a7e3dde4ec76a01069c4c4d71",
+      "package": "release",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 10.533
+        },
+        {
+          "id": "control-plane",
+          "startSeconds": 10.533,
+          "endSeconds": 17.633
+        },
+        {
+          "id": "observe-traces",
+          "startSeconds": 17.633,
+          "endSeconds": 25.467
+        },
+        {
+          "id": "govern-secure",
+          "startSeconds": 25.467,
+          "endSeconds": 32.7
+        },
+        {
+          "id": "accountable-pilot",
+          "startSeconds": 32.7,
+          "endSeconds": 40.133
+        }
+      ],
+      "captions": "agent-365-2026-06-am_michael-kokoro_onnx.vtt"
+    }
+  ],
+  "notes": [
+    "Rendered 1 complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.",
+    "Render profile: full (30 fps).",
+    "Promoted am_michael-kokoro_onnx to release/; the other variant packages remain local under qc/revisions/agent-365-2026-06."
+  ]
+}

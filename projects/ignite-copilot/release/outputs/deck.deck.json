@@ -1,0 +1,606 @@
+{
+  "$schema": "https://darbotlm.github.io/adaptive-slide/schemas/deck.schema.json",
+  "type": "AdaptiveDeck",
+  "version": "1.0",
+  "metadata": {
+    "title": "Ignite Copilot: build, ground, evaluate",
+    "author": "a2swe",
+    "description": "Turn the Ignite recap into one evidence-first workflow, and keep observations separate from implementation advice.",
+    "tags": [
+      "a2swe",
+      "canonical",
+      "internal"
+    ],
+    "contentDigest": "f6c73c16a71d6fbd7264f386c127f5311de1301de2b3f8e98ea45777c8bc30aa"
+  },
+  "theme": {
+    "name": "ignite-agentcard",
+    "primaryColor": "#5EEAD4",
+    "accentColor": "#5EEAD4",
+    "backgroundColor": "#071B25",
+    "fontFamily": "'Segoe UI', Arial, sans-serif",
+    "darkMode": true,
+    "foregroundColor": "#F3F8FB",
+    "headingFontFamily": "'Segoe UI', Arial, sans-serif",
+    "headerColor": "#182A34",
+    "highlightColor": "#5EEAD4",
+    "surfaceColor": "#182A34",
+    "lineColor": "#2D3E47",
+    "mutedColor": "#B1BABF",
+    "cornerRadius": 16
+  },
+  "defaults": {
+    "layout": "stack",
+    "transition": "fade",
+    "padding": "large"
+  },
+  "slides": [
+    {
+      "type": "AdaptiveSlide",
+      "id": "title",
+      "title": "Ignite Copilot: build, ground, evaluate",
+      "notes": "Turn the Ignite recap into one evidence-first workflow, and keep observations separate from implementation advice.\n\nStart with one business workflow and record its users, evidence, tools, permissions, and outcomes.\n\nKeep configuration, source control, data dependencies, and rollback explicit before calling a prototype deployable.\n\nTurn the request into acceptance criteria, and keep the brief, plan, and test evidence together.\n\nDefine each skill by inputs, outputs, and allowed tools. A preview slide is not independent verification.\n\nRun integrity, transcript, coverage, and negative checks. Automated coverage is not factual certification.",
+      "background": {
+        "gradient": {
+          "type": "linear",
+          "angle": 135,
+          "colors": [
+            "#182A34",
+            "#051218"
+          ]
+        }
+      },
+      "layout": {
+        "mode": "stack",
+        "horizontalAlignment": "center",
+        "verticalAlignment": "center",
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Text",
+          "text": "Internal: not for external distribution",
+          "style": "caption",
+          "weight": "bolder",
+          "color": "light",
+          "horizontalAlignment": "center"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "Ignite Copilot: build, ground, evaluate",
+          "style": "heading",
+          "size": "extraLarge",
+          "weight": "bolder",
+          "color": "light",
+          "horizontalAlignment": "center"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "Turn the Ignite recap into one evidence-first workflow, and keep observations separate from implementation advice.",
+          "style": "subheading",
+          "color": "light",
+          "horizontalAlignment": "center"
+        },
+        {
+          "type": "Tile.Container",
+          "style": "accent",
+          "items": [
+            {
+              "type": "Tile.Text",
+              "text": "Decision: Build one representative workflow with source-linked review and measurable release gates before expanding its scope.",
+              "style": "body",
+              "weight": "bolder",
+              "color": "light"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "AdaptiveSlide",
+      "id": "connected-system",
+      "title": "One connected system",
+      "notes": "Source observation: The recording presents Copilot, Copilot Studio and Power Platform as a connected system for engaging, reasoning, executing and optimizing work. Implementation actions are recommendations authored for this project, not additional product announcements.",
+      "background": {
+        "color": "#071B25"
+      },
+      "layout": {
+        "mode": "grid",
+        "columns": 2,
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Container",
+          "style": "accent",
+          "gridPosition": {
+            "column": 1,
+            "row": 1,
+            "columnSpan": 2
+          },
+          "items": [
+            {
+              "type": "Tile.Text",
+              "text": "One connected system",
+              "style": "heading",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "Start with one business workflow and record its users, evidence, tools, permissions, and outcomes.",
+              "style": "body",
+              "color": "light"
+            }
+          ]
+        },
+        {
+          "type": "Tile.Container",
+          "style": "emphasis",
+          "gridPosition": {
+            "column": 1,
+            "row": 2
+          },
+          "items": [
+            {
+              "type": "Tile.Text",
+              "text": "Claims",
+              "style": "subheading",
+              "weight": "bolder",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "The recording presents Copilot, Copilot Studio and Power Platform as a connected system for engaging, reasoning, executing and optimizing work.",
+              "style": "body",
+              "color": "light"
+            }
+          ]
+        },
+        {
+          "type": "Tile.Container",
+          "style": "emphasis",
+          "gridPosition": {
+            "column": 2,
+            "row": 2
+          },
+          "items": [
+            {
+              "type": "Tile.Text",
+              "text": "Citations and notes",
+              "style": "subheading",
+              "weight": "bolder",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "[ev-connected-system] Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+              "style": "caption",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "Source observation: The recording presents Copilot, Copilot Studio and Power Platform as a connected system for engaging, reasoning, executing and optimizing work. Implementation actions are recommendations authored for this project, not additional product announcements.",
+              "style": "caption",
+              "color": "light"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "AdaptiveSlide",
+      "id": "managed-apps",
+      "title": "Build in the flow of work",
+      "notes": "Source observation: A slide in the recording describes building apps with Cowork in Copilot and deploying them to a fully managed platform. Implementation actions are recommendations authored for this project, not additional product announcements.",
+      "background": {
+        "color": "#071B25"
+      },
+      "layout": {
+        "mode": "grid",
+        "columns": 2,
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Container",
+          "style": "accent",
+          "gridPosition": {
+            "column": 1,
+            "row": 1,
+            "columnSpan": 2
+          },
+          "items": [
+            {
+              "type": "Tile.Text",
+              "text": "Build in the flow of work",
+              "style": "heading",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "Keep configuration, source control, data dependencies, and rollback explicit before calling a prototype deployable.",
+              "style": "body",
+              "color": "light"
+            }
+          ]
+        },
+        {
+          "type": "Tile.Container",
+          "style": "emphasis",
+          "gridPosition": {
+            "column": 1,
+            "row": 2
+          },
+          "items": [
+            {
+              "type": "Tile.Text",
+              "text": "Claims",
+              "style": "subheading",
+              "weight": "bolder",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "A slide in the recording describes building apps with Cowork in Copilot and deploying them to a fully managed platform.",
+              "style": "body",
+              "color": "light"
+            }
+          ]
+        },
+        {
+          "type": "Tile.Container",
+          "style": "emphasis",
+          "gridPosition": {
+            "column": 2,
+            "row": 2
+          },
+          "items": [
+            {
+              "type": "Tile.Text",
+              "text": "Citations and notes",
+              "style": "subheading",
+              "weight": "bolder",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "[ev-managed-apps] Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+              "style": "caption",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "Source observation: A slide in the recording describes building apps with Cowork in Copilot and deploying them to a fully managed platform. Implementation actions are recommendations authored for this project, not additional product announcements.",
+              "style": "caption",
+              "color": "light"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "AdaptiveSlide",
+      "id": "goal-first",
+      "title": "Describe the business goal",
+      "notes": "Source observation: The recording describes a maker experience that starts with a business goal and iteratively assembles a solution. Implementation actions are recommendations authored for this project, not additional product announcements.",
+      "background": {
+        "color": "#071B25"
+      },
+      "layout": {
+        "mode": "grid",
+        "columns": 2,
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Container",
+          "style": "accent",
+          "gridPosition": {
+            "column": 1,
+            "row": 1,
+            "columnSpan": 2
+          },
+          "items": [
+            {
+              "type": "Tile.Text",
+              "text": "Describe the business goal",
+              "style": "heading",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "Turn the request into acceptance criteria, and keep the brief, plan, and test evidence together.",
+              "style": "body",
+              "color": "light"
+            }
+          ]
+        },
+        {
+          "type": "Tile.Container",
+          "style": "emphasis",
+          "gridPosition": {
+            "column": 1,
+            "row": 2
+          },
+          "items": [
+            {
+              "type": "Tile.Text",
+              "text": "Claims",
+              "style": "subheading",
+              "weight": "bolder",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "The recording describes a maker experience that starts with a business goal and iteratively assembles a solution.",
+              "style": "body",
+              "color": "light"
+            }
+          ]
+        },
+        {
+          "type": "Tile.Container",
+          "style": "emphasis",
+          "gridPosition": {
+            "column": 2,
+            "row": 2
+          },
+          "items": [
+            {
+              "type": "Tile.Text",
+              "text": "Citations and notes",
+              "style": "subheading",
+              "weight": "bolder",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "[ev-goal-first] Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+              "style": "caption",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "Source observation: The recording describes a maker experience that starts with a business goal and iteratively assembles a solution. Implementation actions are recommendations authored for this project, not additional product announcements.",
+              "style": "caption",
+              "color": "light"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "AdaptiveSlide",
+      "id": "reusable-skills",
+      "title": "Reusable skills, visible ownership",
+      "notes": "Source observation: The recording shows a preview slide about creating, reusing, sharing and centrally governing skills. Implementation actions are recommendations authored for this project, not additional product announcements.",
+      "background": {
+        "color": "#071B25"
+      },
+      "layout": {
+        "mode": "grid",
+        "columns": 2,
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Container",
+          "style": "accent",
+          "gridPosition": {
+            "column": 1,
+            "row": 1,
+            "columnSpan": 2
+          },
+          "items": [
+            {
+              "type": "Tile.Text",
+              "text": "Reusable skills, visible ownership",
+              "style": "heading",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "Define each skill by inputs, outputs, and allowed tools. A preview slide is not independent verification.",
+              "style": "body",
+              "color": "light"
+            }
+          ]
+        },
+        {
+          "type": "Tile.Container",
+          "style": "emphasis",
+          "gridPosition": {
+            "column": 1,
+            "row": 2
+          },
+          "items": [
+            {
+              "type": "Tile.Text",
+              "text": "Claims",
+              "style": "subheading",
+              "weight": "bolder",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "The recording shows a preview slide about creating, reusing, sharing and centrally governing skills.",
+              "style": "body",
+              "color": "light"
+            }
+          ]
+        },
+        {
+          "type": "Tile.Container",
+          "style": "emphasis",
+          "gridPosition": {
+            "column": 2,
+            "row": 2
+          },
+          "items": [
+            {
+              "type": "Tile.Text",
+              "text": "Citations and notes",
+              "style": "subheading",
+              "weight": "bolder",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "[ev-reusable-skills] Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+              "style": "caption",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "Source observation: The recording shows a preview slide about creating, reusing, sharing and centrally governing skills. Implementation actions are recommendations authored for this project, not additional product announcements.",
+              "style": "caption",
+              "color": "light"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "AdaptiveSlide",
+      "id": "evaluate-first",
+      "title": "Evaluate before publishing",
+      "notes": "Source observation: The recording explicitly emphasizes evaluation, graders, safety tests and review blockers before publication. Implementation actions are recommendations authored for this project, not additional product announcements.",
+      "background": {
+        "color": "#071B25"
+      },
+      "layout": {
+        "mode": "grid",
+        "columns": 2,
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Container",
+          "style": "accent",
+          "gridPosition": {
+            "column": 1,
+            "row": 1,
+            "columnSpan": 2
+          },
+          "items": [
+            {
+              "type": "Tile.Text",
+              "text": "Evaluate before publishing",
+              "style": "heading",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "Run integrity, transcript, coverage, and negative checks. Automated coverage is not factual certification.",
+              "style": "body",
+              "color": "light"
+            }
+          ]
+        },
+        {
+          "type": "Tile.Container",
+          "style": "emphasis",
+          "gridPosition": {
+            "column": 1,
+            "row": 2
+          },
+          "items": [
+            {
+              "type": "Tile.Text",
+              "text": "Claims",
+              "style": "subheading",
+              "weight": "bolder",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "The recording explicitly emphasizes evaluation, graders, safety tests and review blockers before publication.",
+              "style": "body",
+              "color": "light"
+            }
+          ]
+        },
+        {
+          "type": "Tile.Container",
+          "style": "emphasis",
+          "gridPosition": {
+            "column": 2,
+            "row": 2
+          },
+          "items": [
+            {
+              "type": "Tile.Text",
+              "text": "Citations and notes",
+              "style": "subheading",
+              "weight": "bolder",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "[ev-evaluate-first] Fresh from Microsoft Ignite 2026 — supplied meeting recording",
+              "style": "caption",
+              "color": "light"
+            },
+            {
+              "type": "Tile.Text",
+              "text": "Source observation: The recording explicitly emphasizes evaluation, graders, safety tests and review blockers before publication. Implementation actions are recommendations authored for this project, not additional product announcements.",
+              "style": "caption",
+              "color": "light"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "AdaptiveSlide",
+      "id": "citations",
+      "title": "Citations",
+      "notes": "Review source links and retrieval timestamps before external distribution.",
+      "background": {
+        "color": "#071B25"
+      },
+      "layout": {
+        "mode": "stack",
+        "gap": "large"
+      },
+      "body": [
+        {
+          "type": "Tile.Text",
+          "text": "Citations",
+          "style": "heading",
+          "color": "light"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "[ev-connected-system] Fresh from Microsoft Ignite 2026 — supplied meeting recording - urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3 retrieved 2026-11-20T19:27:00.441Z",
+          "style": "body",
+          "color": "light"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "[ev-managed-apps] Fresh from Microsoft Ignite 2026 — supplied meeting recording - urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3 retrieved 2026-11-20T19:27:00.441Z",
+          "style": "body",
+          "color": "light"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "[ev-goal-first] Fresh from Microsoft Ignite 2026 — supplied meeting recording - urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3 retrieved 2026-11-20T19:27:00.441Z",
+          "style": "body",
+          "color": "light"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "[ev-reusable-skills] Fresh from Microsoft Ignite 2026 — supplied meeting recording - urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3 retrieved 2026-11-20T19:27:00.441Z",
+          "style": "body",
+          "color": "light"
+        },
+        {
+          "type": "Tile.Text",
+          "text": "[ev-evaluate-first] Fresh from Microsoft Ignite 2026 — supplied meeting recording - urn:sha256:805749cbb887e8cb3368bc004c5df74c63ca651795c59400580c49f437981ff3 retrieved 2026-11-20T19:27:00.441Z",
+          "style": "body",
+          "color": "light"
+        }
+      ]
+    }
+  ]
+}

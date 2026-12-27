@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "copilot-studio-agent-workflows",
+  "title": "copilot-studio-agent-workflows-2026-01",
+  "year": 2026,
+  "number": 1,
+  "createdAt": "2026-12-09T15:55:10.868Z",
+  "pipeline": "core-release",
+  "status": "current",
+  "source": "qc/revisions/copilot-studio-agent-workflows-2026-01",
+  "contentDigest": "c90f5ecbbcd3a3f15dc955cb64b6c188437e525b363ce00b3b372e0ef4be16ef",
+  "outputs": [
+    {
+      "path": "copilot-studio-agent-workflows-2026-01-am_michael-kokoro_onnx.vtt",
+      "role": "captions",
+      "digest": "c2b8668a6d92c0212585eb450fa52a902dab297b3859fba2b250de1a0a39e851",
+      "byteSize": 706,
+      "mediaType": "text/vtt"
+    },
+    {
+      "path": "copilot-studio-agent-workflows-2026-01-am_michael-kokoro_onnx.mp4",
+      "role": "video",
+      "digest": "315b8ec6d3cb62b525369a1256f5bd7bcd667d2e15b0b54cf9a057850d898b99",
+      "byteSize": 7056226,
+      "mediaType": "video/mp4",
+      "durationSeconds": 38.72,
+      "width": 1920,
+      "height": 1080,
+      "voice": {
+        "engine": "kokoro_onnx",
+        "profileId": "am_michael",
+        "voiceName": "Michael (stock, US)"
+      },
+      "releaseDigest": "78dcd8ff8be8bb401b5c828a54612ffdf3caeaf1e9b601b9c3e3ae98ec90d684",
+      "package": "release",
+      "scenes": [
+        {
+          "id": "title",
+          "startSeconds": 0,
+          "endSeconds": 5.7
+        },
+        {
+          "id": "one-studio",
+          "startSeconds": 5.7,
+          "endSeconds": 11.633
+        },
+        {
+          "id": "orchestrate",
+          "startSeconds": 11.633,
+          "endSeconds": 18.867
+        },
+        {
+          "id": "connected-agents",
+          "startSeconds": 18.867,
+          "endSeconds": 24.833
+        },
+        {
+          "id": "mcp-tools",
+          "startSeconds": 24.833,
+          "endSeconds": 31.433
+        },
+        {
+          "id": "raybot",
+          "startSeconds": 31.433,
+          "endSeconds": 38.7
+        }
+      ],
+      "captions": "copilot-studio-agent-workflows-2026-01-am_michael-kokoro_onnx.vtt"
+    }
+  ],
+  "notes": [
+    "Rendered 1 complete core releases from canonical inputs; each variant changes only the narration voice profile and speech engine.",
+    "Render profile: full (30 fps).",
+    "Promoted am_michael-kokoro_onnx to release/; the other variant packages remain local under qc/revisions/copilot-studio-agent-workflows-2026-01."
+  ]
+}

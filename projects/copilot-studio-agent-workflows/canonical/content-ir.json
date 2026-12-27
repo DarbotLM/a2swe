@@ -6,7 +6,7 @@
   "audience": "Makers and solution architects",
   "decision": "Build with agent flows for the deterministic spine and add agents only where judgment is needed.",
   "language": "en",
-  "summary": "Agent flows should carry the predictable steps while generative orchestration routes the judgment calls; add child agents, connected agents and MCP tools only where they earn their place.",
+  "summary": "Should this step be an agent flow, or a judgment call for orchestration?",
   "claims": [
     {
       "claimId": "c1",
@@ -162,7 +162,7 @@
       "claimIds": [
         "c1"
       ],
-      "body": "Copilot Studio now builds agents and workflows side by side. An agent flow starts from a trigger, runs at least one action, and can run prompts, call agents and pause for human review.",
+      "body": "A flow starts from a trigger, runs an action, and can pause for a person.",
       "speakerNotes": "Evidence: Microsoft Learn overview and agent flows overview, November 2026. Interpretation: treat flows as the deterministic spine an agent can call.",
       "visual": {
         "kind": "mermaid",
@@ -177,7 +177,7 @@
       "claimIds": [
         "c2"
       ],
-      "body": "With generative orchestration the agent picks the best tools, knowledge, topics and other agents for each request or event. Admins can hold an environment to classic, trigger-phrase orchestration.",
+      "body": "Orchestration picks tools and agents. Admins can hold an environment in classic mode.",
       "speakerNotes": "Evidence: orchestration article updated November 2026. Interpretation: descriptions of tools and agents become routing metadata, so write them carefully.",
       "visual": {
         "kind": "mermaid",
@@ -192,7 +192,7 @@
       "claimIds": [
         "c3"
       ],
-      "body": "Agents can hand work to each other. Child agents are lightweight agents inside the main agent; connected agents live outside it. Multi-agent orchestration is powerful, but only worth it when one agent is not enough.",
+      "body": "Add a child or connected agent only when one agent is not enough.",
       "speakerNotes": "Evidence: Add other agents overview, updated November 18 2026. Interpretation: default to child agents for single intents; connect separate agents when ownership or lifecycle differs.",
       "visual": {
         "kind": "mermaid",
@@ -207,7 +207,7 @@
       "claimIds": [
         "c4"
       ],
-      "body": "Connect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. External servers are on you: connect only the ones you trust.",
+      "body": "Connect only MCP servers you trust. Their tools stay current in Studio.",
       "speakerNotes": "Evidence: MCP article updated November 20 2026. Interpretation: an MCP server is a supply chain; review it like one.",
       "visual": {
         "kind": "mermaid",
@@ -222,7 +222,7 @@
       "claimIds": [
         "c5"
       ],
-      "body": "Raybot is a Ray expert agent built in the new Coral runtime on Claude Sonnet 4.6, entirely through Playwright MCP. Its tools include agent workflows, and its audit maps the new Workflows designer.",
+      "body": "Raybot, built in Coral through Playwright MCP, includes workflows in its tools.",
       "speakerNotes": "Evidence: DarbotLM raybot README and runbook at d18c852. Interpretation: a working reference build for the workflow-plus-agents pattern, from a dev environment.",
       "visual": {
         "kind": "mermaid",
@@ -239,7 +239,7 @@
       "Raybot": "Ray bot",
       "Claude Sonnet 4.6": "Claude Sonnet four point six"
     },
-    "narration": "Agent flows should carry the predictable steps while generative orchestration routes the judgment calls; add child agents, connected agents and MCP tools only where they earn their place.\n\nCopilot Studio now builds agents and workflows side by side. An agent flow starts from a trigger, runs at least one action, and can run prompts, call agents and pause for human review.\n\nWith generative orchestration the agent picks the best tools, knowledge, topics and other agents for each request or event. Admins can hold an environment to classic, trigger-phrase orchestration.\n\nAgents can hand work to each other. Child agents are lightweight agents inside the main agent; connected agents live outside it. Multi-agent orchestration is powerful, but only worth it when one agent is not enough.\n\nConnect an MCP server and every tool and resource it publishes shows up in Copilot Studio, and stays current as the server changes. External servers are on you: connect only the ones you trust.\n\nRaybot is a Ray expert agent built in the new Coral runtime on Claude Sonnet 4.6, entirely through Playwright MCP. Its tools include agent workflows, and its audit maps the new Workflows designer.",
+    "narration": "Should this step be an agent flow, or a judgment call for orchestration?\n\nA flow starts from a trigger, runs an action, and can pause for a person.\n\nOrchestration picks tools and agents. Admins can hold an environment in classic mode.\n\nAdd a child or connected agent only when one agent is not enough.\n\nConnect only MCP servers you trust. Their tools stay current in Studio.\n\nRaybot, built in Coral through Playwright MCP, includes workflows in its tools.",
     "externalTransfer": false
   },
   "distribution": "external"

@@ -6,7 +6,7 @@
   "audience": "Engineering executives, platform leaders, and application security teams",
   "decision": "Approve MAI Code 2 as a routed production coding tier: reserve Code 2 for demanding multi-file work, use Code 2 Flash for routine volume, and enforce human review, least privilege, test evidence and workload-specific evaluation.",
   "language": "en",
-  "summary": "Send demanding agentic and multi-file work to MAI Code 2, give routine volume to Code 2 Flash, and keep human review, least privilege and tests in the loop.",
+  "summary": "Send hard multi-file work to MAI Code 2 and routine volume to Code 2 Flash.",
   "claims": [
     {
       "claimId": "c1",
@@ -198,7 +198,7 @@
     {
       "sectionId": "routing-decision",
       "title": "1. Route work by complexity",
-      "body": "Route complex refactors, deep debugging and repo-wide UI work to MAI Code 2. Use Code 2 Flash for explanations, targeted edits and routine fixes. Measure quality, latency and cost locally.",
+      "body": "Use Code 2 for refactors. Use Flash for explanations and routine fixes.",
       "claimIds": [
         "c1"
       ],
@@ -213,7 +213,7 @@
     {
       "sectionId": "technical-profile",
       "title": "2. Know the technical operating profile",
-      "body": "The family accepts text and images, uses sparse Mixture-of-Experts architecture and offers about one million tokens of context. MAI Code 2 is the 77-billion-active model. Azure hosts the variants, so deployment is an access, capacity and governance decision, not a local-weights task.",
+      "body": "It takes text and images, uses mixture-of-experts, and runs on Azure.",
       "claimIds": [
         "c2"
       ],
@@ -228,7 +228,7 @@
     {
       "sectionId": "evidence-economics",
       "title": "3. Use evidence, not leaderboard intuition",
-      "body": "Microsoft reports near-frontier coding results at lower listed cost, plus strong visual-coding preference. Its caveat matters: performance and price depend on workload, reasoning effort, configuration and promotions. Reproduce representative tasks in the target harness before setting policy.",
+      "body": "Reproduce tasks before policy. Reported cost depends on the workload.",
       "claimIds": [
         "c3",
         "c4"
@@ -244,7 +244,7 @@
     {
       "sectionId": "access-data",
       "title": "4. Plan access, customization and provenance",
-      "body": "MAI Code 2 is available in GitHub Copilot; Code 2 Flash is in limited-access Foundry preview. Training spans a large code and vision corpus plus 1.4 million post-training prompts. Partner tuning stories suggest potential, but each needs a local holdout evaluation.",
+      "body": "Code 2 is in GitHub Copilot. Flash is limited Foundry preview.",
       "claimIds": [
         "c5",
         "c6"
@@ -260,7 +260,7 @@
     {
       "sectionId": "guardrails",
       "title": "5. Treat agency as a controlled privilege",
-      "body": "Review, scan and test output, and require a human for side effects. Microsoft reports strong prompt-injection resistance but also alignment risks and jailbreak susceptibility. Use a sandbox, least privilege, scoped tools, logging and API freshness checks.",
+      "body": "Review output in a sandbox with least privilege. Jailbreak risk remains.",
       "claimIds": [
         "c7",
         "c8"
@@ -283,7 +283,7 @@
       "SWE Atlas": "S W E atlas",
       "DeepSWE": "deep S W E"
     },
-    "narration": "Send demanding agentic and multi-file work to MAI Code 2, give routine volume to Code 2 Flash, and keep human review, least privilege and tests in the loop.\n\nRoute complex refactors, deep debugging and repo-wide UI work to MAI Code 2. Use Code 2 Flash for explanations, targeted edits and routine fixes. Measure quality, latency and cost locally.\n\nThe family accepts text and images, uses sparse Mixture-of-Experts architecture and offers about one million tokens of context. MAI Code 2 is the 77-billion-active model. Azure hosts the variants, so deployment is an access, capacity and governance decision, not a local-weights task.\n\nMicrosoft reports near-frontier coding results at lower listed cost, plus strong visual-coding preference. Its caveat matters: performance and price depend on workload, reasoning effort, configuration and promotions. Reproduce representative tasks in the target harness before setting policy.\n\nMAI Code 2 is available in GitHub Copilot; Code 2 Flash is in limited-access Foundry preview. Training spans a large code and vision corpus plus 1.4 million post-training prompts. Partner tuning stories suggest potential, but each needs a local holdout evaluation.\n\nReview, scan and test output, and require a human for side effects. Microsoft reports strong prompt-injection resistance but also alignment risks and jailbreak susceptibility. Use a sandbox, least privilege, scoped tools, logging and API freshness checks.",
+    "narration": "Send hard multi-file work to MAI Code 2 and routine volume to Code 2 Flash.\n\nUse Code 2 for refactors. Use Flash for explanations and routine fixes.\n\nIt takes text and images, uses mixture-of-experts, and runs on Azure.\n\nReproduce tasks before policy. Reported cost depends on the workload.\n\nCode 2 is in GitHub Copilot. Flash is limited Foundry preview.\n\nReview output in a sandbox with least privilege. Jailbreak risk remains.",
     "externalTransfer": false
   },
   "distribution": "external"

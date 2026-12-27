@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentDigest": "fdfd0821d405a9fcea67c6982fb97143d3ea09643e4cfab553196ff03f03e470",
+  "audio": {
+    "required": true,
+    "path": "public/assets/copilot-plugins-2026/audio.wav",
+    "metadataPath": "audio/narration-metadata.json",
+    "narrationManifestPath": "speech/narration-manifest.json",
+    "narrationSha256": "164172bb1ec7928da94476e2d5aad0d0079c7c3892e23eb9eb2a99284634c5b5",
+    "expectedDurationSeconds": 47.525,
+    "maxDurationDriftSeconds": 0.06666666666666667,
+    "sampleRate": 48000,
+    "voiceProfile": {
+      "id": "am_michael",
+      "name": "Michael (stock, US)",
+      "language": "a",
+      "speed": 1,
+      "kind": "stock",
+      "description": "Stock Kokoro English style pack.",
+      "pronunciations": {
+        "Cowork": "Co work",
+        "Microsoft 365": "Microsoft three sixty five",
+        "MCP": "M C P",
+        "IT": "I T"
+      }
+    },
+    "source": "Generated locally from digest-bound narration via Python 3.15 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
+    "digestBoundInContentIR": true,
+    "command": "npm run audio"
+  },
+  "assets": []
+}

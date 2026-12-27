@@ -1,38 +1,40 @@
 {
   "schemaVersion": "1.0.0",
   "contentId": "power-platform-2026",
-  "contentDigest": "2e5c391d9580c06b5f86391c4badd0ed17649944b7f3198a92fa0185cca73b75",
-  "text": "Bottom line: use one ALM path; ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.\n\nTreat the suite as one platform for apps, flows, sites, agents and Dataverse data. Put lifecycle, security, test and release choices in one clear decision frame.\n\nBuild change in an unmanaged solution, with source control as the source of truth. Export a managed solution as the build artifact that test and production receive.\n\nKeep configuration and business records on separate tracks. Set connections, references and variables per target, then migrate table rows, because solutions carry no data.\n\nAutomate with pipelines, or use Azure DevOps or GitHub when the route needs it. Before final production, check DLP policy, tests, analytics, approvals and licenses.",
+  "contentDigest": "7c781f96284d225ab723ed69bcb9181cca5204914caabfe419b693b6edac9811",
+  "text": "Move every solution to go-live on one ALM path: a managed artifact, target config, separate data, and a DLP check.\n\nTreat apps, flows, sites, agents, and Dataverse as one platform with one release frame.\n\nBuild unmanaged, keep source control as truth, and export a managed solution for test and production.\n\nSet connections per target, then migrate rows. Solutions carry no business data.\n\nUse pipelines, Azure DevOps, or GitHub. Before production, check DLP, tests, approvals, and licenses.",
   "segments": [
     {
-      "text": "Bottom line: use one ALM path; ship a managed artifact, set target config, move data apart, and do DLP, test, license and approval checks before final go-live.",
+      "text": "Move every solution to go-live on one ALM path: a managed artifact, target config, separate data, and a DLP check.",
       "sceneId": "title"
     },
     {
-      "text": "Treat the suite as one platform for apps, flows, sites, agents and Dataverse data. Put lifecycle, security, test and release choices in one clear decision frame.",
+      "text": "Treat apps, flows, sites, agents, and Dataverse as one platform with one release frame.",
       "sceneId": "one-platform"
     },
     {
-      "text": "Build change in an unmanaged solution, with source control as the source of truth. Export a managed solution as the build artifact that test and production receive.",
+      "text": "Build unmanaged, keep source control as truth, and export a managed solution for test and production.",
       "sceneId": "managed-artifact"
     },
     {
-      "text": "Keep configuration and business records on separate tracks. Set connections, references and variables per target, then migrate table rows, because solutions carry no data.",
+      "text": "Set connections per target, then migrate rows. Solutions carry no business data.",
       "sceneId": "config-and-data"
     },
     {
-      "text": "Automate with pipelines, or use Azure DevOps or GitHub when the route needs it. Before final production, check DLP policy, tests, analytics, approvals and licenses.",
+      "text": "Use pipelines, Azure DevOps, or GitHub. Before production, check DLP, tests, approvals, and licenses.",
       "sceneId": "release-gate"
     }
   ],
-  "narrationSha256": "c824ee9da0e80a62b617b1e367c82ee0fea6b93a6c495f171e1202d17b3774d9",
+  "narrationSha256": "8e7fecd2a56ba9b0a4e52e86a62a27a3f6f7e0f8073fc97b178d9c52528844e3",
   "language": "en",
   "externalTransfer": false,
   "voiceProfile": {
     "id": "am_michael",
-    "name": "Michael",
+    "name": "Michael (stock, US)",
     "language": "a",
     "speed": 1,
+    "kind": "stock",
+    "description": "Stock Kokoro English style pack.",
     "pronunciations": {
       "Cowork": "co-work",
       "ALM": "A L M",

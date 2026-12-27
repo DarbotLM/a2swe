@@ -4,14 +4,14 @@
   "width": 1920,
   "height": 1080,
   "sampleRate": 48000,
-  "durationInFrames": 2178,
+  "durationInFrames": 1200,
   "scenes": [
     {
       "id": "title",
       "kind": "title",
       "title": "Datadog for Claude Cowork. Observability by conversation.",
-      "body": "The Datadog plugin and connector let Claude query Datadog logs, metrics, traces, dashboards and monitors through the Datadog MCP Server.",
-      "narration": "The Datadog plugin and connector let Claude query Datadog logs, metrics, traces, dashboards and monitors through the Datadog MCP Server.",
+      "body": "Claude can ask Datadog for logs, metrics, traces, and monitors through MCP.",
+      "narration": "Claude can ask Datadog for logs, metrics, traces, and monitors through MCP.",
       "claims": [
         "The Datadog MCP Server bridges Datadog observability data to AI agents, so logs, metrics, traces, dashboards and monitors can be queried in natural language.",
         "For Claude, including Claude Cowork, the official Datadog connector is the recommended path and includes MCP Apps for in-product visualizations.",
@@ -118,17 +118,17 @@
       "visualId": null,
       "decision": "Pilot the Datadog connector with one team, keep Datadog permissions scoped, and treat the Preview status as a rollout risk.",
       "startFrame": 0,
-      "durationInFrames": 350,
-      "endFrame": 350,
+      "durationInFrames": 197,
+      "endFrame": 197,
       "speechStartFrame": 8,
-      "speechEndFrame": 341
+      "speechEndFrame": 188
     },
     {
       "id": "what-it-is",
       "kind": "section",
       "title": "A bridge. Not a dashboard.",
-      "body": "The Datadog MCP Server links your observability data to any agent that speaks the Model Context Protocol, so you ask instead of clicking through screens.",
-      "narration": "The Datadog MCP Server links your observability data to any agent that speaks the Model Context Protocol, so you ask instead of clicking through screens.",
+      "body": "Ask for the observability data instead of clicking through screens.",
+      "narration": "Ask for the observability data instead of clicking through screens.",
       "claims": [
         "The Datadog MCP Server bridges Datadog observability data to AI agents, so logs, metrics, traces, dashboards and monitors can be queried in natural language."
       ],
@@ -155,18 +155,18 @@
       },
       "visualId": "01-what-it-is",
       "decision": "Pilot the Datadog connector with one team, keep Datadog permissions scoped, and treat the Preview status as a rollout risk.",
-      "startFrame": 350,
-      "durationInFrames": 365,
-      "endFrame": 715,
-      "speechStartFrame": 358,
-      "speechEndFrame": 707
+      "startFrame": 197,
+      "durationInFrames": 163,
+      "endFrame": 360,
+      "speechStartFrame": 205,
+      "speechEndFrame": 352
     },
     {
       "id": "where-it-runs",
       "kind": "section",
       "title": "Where it runs. Cowork and Claude Code.",
-      "body": "Claude, including Cowork, uses the official connector. Claude Code installs the plugin from the official Anthropic marketplace.",
-      "narration": "Claude, including Cowork, uses the official connector. Claude Code installs the plugin from the official Anthropic marketplace.",
+      "body": "Cowork uses the official connector. Claude Code uses the marketplace plugin.",
+      "narration": "Cowork uses the official connector. Claude Code uses the marketplace plugin.",
       "claims": [
         "For Claude, including Claude Cowork, the official Datadog connector is the recommended path and includes MCP Apps for in-product visualizations.",
         "Claude Code installs the Datadog plugin from the official Anthropic Plugin Marketplace; the plugin bundles the MCP Server with skills and auto-updates."
@@ -193,18 +193,18 @@
       "visual": null,
       "visualId": null,
       "decision": "Pilot the Datadog connector with one team, keep Datadog permissions scoped, and treat the Preview status as a rollout risk.",
-      "startFrame": 715,
-      "durationInFrames": 295,
-      "endFrame": 1010,
-      "speechStartFrame": 723,
-      "speechEndFrame": 1001
+      "startFrame": 360,
+      "durationInFrames": 197,
+      "endFrame": 557,
+      "speechStartFrame": 368,
+      "speechEndFrame": 548
     },
     {
       "id": "setup",
       "kind": "section",
       "title": "Set up. Pick a site, sign in.",
-      "body": "Choose your Datadog site and sign in with OAuth. Keys are supported, and older manual servers or custom connectors should be removed first.",
-      "narration": "Choose your Datadog site and sign in with OAuth. Keys are supported, and older manual servers or custom connectors should be removed first.",
+      "body": "Sign in with OAuth and remove older manual servers first.",
+      "narration": "Sign in with OAuth and remove older manual servers first.",
       "claims": [
         "Setup asks you to choose a Datadog site and sign in with OAuth in the browser; API and application keys are a supported alternative.",
         "Remove any separately registered Datadog MCP server or custom connector first to avoid conflicts."
@@ -243,18 +243,18 @@
       },
       "visualId": "03-setup",
       "decision": "Pilot the Datadog connector with one team, keep Datadog permissions scoped, and treat the Preview status as a rollout risk.",
-      "startFrame": 1010,
-      "durationInFrames": 322,
-      "endFrame": 1332,
-      "speechStartFrame": 1018,
-      "speechEndFrame": 1324
+      "startFrame": 557,
+      "durationInFrames": 165,
+      "endFrame": 722,
+      "speechStartFrame": 565,
+      "speechEndFrame": 713
     },
     {
       "id": "access",
       "kind": "section",
       "title": "Access. Your permissions still apply.",
-      "body": "You need Datadog permissions for the resources you query, and no Datadog credentials are sent to the model provider.",
-      "narration": "You need Datadog permissions for the resources you query, and no Datadog credentials are sent to the model provider.",
+      "body": "Datadog permissions still apply. Credentials are not sent to the model.",
+      "narration": "Datadog permissions still apply. Credentials are not sent to the model.",
       "claims": [
         "You need Datadog permissions for the resources you query, and the plugin states that no Datadog credentials are sent to the AI model provider."
       ],
@@ -281,18 +281,18 @@
       },
       "visualId": "04-access",
       "decision": "Pilot the Datadog connector with one team, keep Datadog permissions scoped, and treat the Preview status as a rollout risk.",
-      "startFrame": 1332,
-      "durationInFrames": 261,
-      "endFrame": 1593,
-      "speechStartFrame": 1340,
-      "speechEndFrame": 1584
+      "startFrame": 722,
+      "durationInFrames": 175,
+      "endFrame": 897,
+      "speechStartFrame": 730,
+      "speechEndFrame": 888
     },
     {
       "id": "control",
       "kind": "section",
       "title": "Control. Choose the toolsets.",
-      "body": "Enable or disable groups of MCP tools so the agent sees only the Datadog products your team needs.",
-      "narration": "Enable or disable groups of MCP tools so the agent sees only the Datadog products your team needs.",
+      "body": "Enable only the toolsets the team needs.",
+      "narration": "Enable only the toolsets the team needs.",
       "claims": [
         "Groups of MCP tools can be enabled or disabled with the toolsets command."
       ],
@@ -310,18 +310,18 @@
       "visual": null,
       "visualId": null,
       "decision": "Pilot the Datadog connector with one team, keep Datadog permissions scoped, and treat the Preview status as a rollout risk.",
-      "startFrame": 1593,
-      "durationInFrames": 264,
-      "endFrame": 1857,
-      "speechStartFrame": 1601,
-      "speechEndFrame": 1849
+      "startFrame": 897,
+      "durationInFrames": 114,
+      "endFrame": 1011,
+      "speechStartFrame": 905,
+      "speechEndFrame": 1003
     },
     {
       "id": "risk",
       "kind": "section",
       "title": "Risk. Preview, compliance, site limits.",
-      "body": "The plugin is in Preview. The server is HIPAA-eligible, but you own compliance for connected tools, and the government sites are unsupported.",
-      "narration": "The plugin is in Preview. The server is HIPAA-eligible, but you own compliance for connected tools, and the government sites are unsupported.",
+      "body": "It is in preview. You own compliance, and government sites are unsupported.",
+      "narration": "It is in preview. You own compliance, and government sites are unsupported.",
       "claims": [
         "The Datadog plugin and its marketplace listing are in Preview.",
         "The Datadog MCP Server is HIPAA-eligible, customers remain responsible for the compliance of the AI tools they connect, and the server is not supported on the Datadog government sites."
@@ -360,81 +360,81 @@
       },
       "visualId": "06-risk",
       "decision": "Pilot the Datadog connector with one team, keep Datadog permissions scoped, and treat the Preview status as a rollout risk.",
-      "startFrame": 1857,
-      "durationInFrames": 321,
-      "endFrame": 2178,
-      "speechStartFrame": 1865,
-      "speechEndFrame": 2162
+      "startFrame": 1011,
+      "durationInFrames": 189,
+      "endFrame": 1200,
+      "speechStartFrame": 1019,
+      "speechEndFrame": 1185
     }
   ],
   "subtitleCues": [
     {
-      "text": "The Datadog plugin and connector let Claude query Datadog logs, metrics, traces, dashboards and monitors through the Datadog MCP Server.",
+      "text": "Claude can ask Datadog for logs, metrics, traces, and monitors through MCP.",
       "startFrame": 8,
-      "endFrame": 341,
+      "endFrame": 188,
       "sourceSegmentIndex": 0,
       "sceneId": "title"
     },
     {
-      "text": "The Datadog MCP Server links your observability data to any agent that speaks the Model Context Protocol, so you ask instead of clicking through screens.",
-      "startFrame": 358,
-      "endFrame": 707,
+      "text": "Ask for the observability data instead of clicking through screens.",
+      "startFrame": 205,
+      "endFrame": 352,
       "sourceSegmentIndex": 1,
       "sceneId": "what-it-is"
     },
     {
-      "text": "Claude, including Cowork, uses the official connector.",
-      "startFrame": 723,
-      "endFrame": 842,
+      "text": "Cowork uses the official connector.",
+      "startFrame": 368,
+      "endFrame": 452,
       "sourceSegmentIndex": 2,
       "sceneId": "where-it-runs"
     },
     {
-      "text": "Claude Code installs the plugin from the official Anthropic marketplace.",
-      "startFrame": 842,
-      "endFrame": 1001,
+      "text": "Claude Code uses the marketplace plugin.",
+      "startFrame": 452,
+      "endFrame": 548,
       "sourceSegmentIndex": 2,
       "sceneId": "where-it-runs"
     },
     {
-      "text": "Choose your Datadog site and sign in with OAuth.",
-      "startFrame": 1018,
-      "endFrame": 1124,
+      "text": "Sign in with OAuth and remove older manual servers first.",
+      "startFrame": 565,
+      "endFrame": 713,
       "sourceSegmentIndex": 3,
       "sceneId": "setup"
     },
     {
-      "text": "Keys are supported, and older manual servers or custom connectors should be removed first.",
-      "startFrame": 1124,
-      "endFrame": 1324,
-      "sourceSegmentIndex": 3,
-      "sceneId": "setup"
-    },
-    {
-      "text": "You need Datadog permissions for the resources you query, and no Datadog credentials are sent to the model provider.",
-      "startFrame": 1340,
-      "endFrame": 1584,
+      "text": "Datadog permissions still apply.",
+      "startFrame": 730,
+      "endFrame": 802,
       "sourceSegmentIndex": 4,
       "sceneId": "access"
     },
     {
-      "text": "Enable or disable groups of MCP tools so the agent sees only the Datadog products your team needs.",
-      "startFrame": 1601,
-      "endFrame": 1849,
+      "text": "Credentials are not sent to the model.",
+      "startFrame": 802,
+      "endFrame": 888,
+      "sourceSegmentIndex": 4,
+      "sceneId": "access"
+    },
+    {
+      "text": "Enable only the toolsets the team needs.",
+      "startFrame": 905,
+      "endFrame": 1003,
       "sourceSegmentIndex": 5,
       "sceneId": "control"
     },
     {
-      "text": "The plugin is in Preview.",
-      "startFrame": 1865,
-      "endFrame": 1918,
+      "text": "It is in preview.",
+      "startFrame": 1019,
+      "endFrame": 1057,
       "sourceSegmentIndex": 6,
       "sceneId": "risk"
     },
     {
-      "text": "The server is HIPAA-eligible, but you own compliance for connected tools, and the government sites are unsupported.",
-      "startFrame": 1918,
-      "endFrame": 2162,
+      "text": "You own compliance, and government sites are unsupported.",
+      "startFrame": 1057,
+      "endFrame": 1185,
       "sourceSegmentIndex": 6,
       "sceneId": "risk"
     }
