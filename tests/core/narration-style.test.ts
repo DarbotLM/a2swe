@@ -1,6 +1,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { enforceSectionWordLimits, lintNarrationOpening, narrationStyle } from '../../packages/core/src/narration-style.ts';
+import { enforceSectionWordLimits, lintNarrationOpening, narrationStyle, rejectNamedQuotes } from '../../packages/core/src/narration-style.ts';
+
+test('named speech stays in evidence rather than audience-facing video', () => {
+  for (const text of ['Dana Park said, “Use this.”', '“Go now,” said Ana Ruiz.', '"One step." — Lee Jones',
+    'According to Jane Doe, funding is approved.', 'Avery: “Start the pilot.”', 'Kai Ng wrote that it was complete.']) {
+    assert.throws(() => rejectNamedQuotes(text, 'scene'), /named_video_quote/);
+  }
+  for (const text of ['Microsoft says governance applies.', 'Select “Save” to continue.', 'Select "Save Changes" to continue.', 'Dana Park joined the meeting.', 'The team said the pilot was ready.']) {
+    assert.doesNotThrow(() => rejectNamedQuotes(text, 'scene'));
+  }
+});
 import { validateGenerationDefaults } from '../../packages/core/src/generation-profile.ts';
 
 test('project roster limits reject overlong narration without truncating source content', () => {

@@ -163,6 +163,15 @@ function approval(contentDigest = digest(content())) {
       reviewerId: 'approval-reviewer', evidenceDigest: sha256('approval-evidence'), status: 'approved' }]
   };
 }
+test('named speaker attribution blocks video while preserving document releases', () => {
+  const item = content();
+  const attributed = {...item, voice:{...item.voice, narration:'Dana Park said, “Start today.”'}};
+  const hash = digest(attributed);
+  const spec = renderSpec(hash);
+  assert.throws(() => createReleasePlan(attributed, spec, approval(hash)), /named_video_quote/);
+  assert.doesNotThrow(() => createReleasePlan(attributed, {...spec, formats:['pdf']}, approval(hash)));
+});
+
 async function releaseFixture(root: string) {
   const request = validate('AssetRequest', {
     schemaVersion: '1.0.0', assetId: 'diagram-1', domainDigest, purpose: 'evaluation',

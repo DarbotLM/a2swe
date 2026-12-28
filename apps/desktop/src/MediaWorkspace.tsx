@@ -1,5 +1,6 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {Camera, Film, Pause, Play, RefreshCw, Waves} from 'lucide-react';
+import {FrameGenStudio} from './FrameGenStudio';
 import {bridgeRequest, isNative, subscribeToBridgeEvents} from './bridge';
 import type {BridgeEvent} from './types';
 import type {ReviewListItem, ReviewState} from '../../../library/integrations/copilot/media-review.types';
@@ -46,17 +47,22 @@ export function StudioWorkspace({active, projectId, onActivate, reportError}: {
   const [videoPath, setVideoPath] = useState('');
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
-  const {items} = useProjectMedia(active, projectId, reportError);
+  const {items,refresh} = useProjectMedia(active, projectId, reportError);
   const videos = items?.filter(item => item.kind === 'video') ?? [];
   const chosenVideo = videos.find(item => item.path === videoPath)?.path ?? videos[0]?.path;
   useEffect(() => {
-    if (!active || !chosenVideo || scope !== 'project') return;
+    if (!active || !chosenVideo || scope !== 'project' || preview?.media?.path === chosenVideo) return;
     let current = true;
     void bridgeRequest<{state: ReviewState}>('review.open', {projectId, path: chosenVideo, kind: 'video', announce: false})
-      .then(result => {if (current) setPreview(result.state);})
+      .then(result => {
+        if (!current) return;
+        // Pin the first selection so a new render cannot replace the active edit on refresh.
+        setVideoPath(chosenVideo);
+        setPreview(result.state);
+      })
       .catch(error => {if (current) reportError(error);});
     return () => {current = false;};
-  }, [active, chosenVideo, projectId, reportError, scope]);
+  }, [active, chosenVideo, projectId, reportError, scope, preview]);
   useEffect(() => {
     let cancelled = false;
     let dispose: (() => void) | undefined;
@@ -82,28 +88,27 @@ export function StudioWorkspace({active, projectId, onActivate, reportError}: {
     } catch (error) { reportError(error); } finally { setBusy(false); }
   }
   return <section className="studio-workspace tab-content" hidden={!active}>
-    <div className="review-toolbar"><Film size={18}/><strong>Remotion Studio</strong>
+    <div className="review-toolbar studio-toolbar"><Film size={18}/><strong>FrameGen Studio</strong>
+      {!studio && scope === 'project' && chosenVideo && <select className="studio-source" aria-label="Project video" title={videos.find(item => item.path === chosenVideo)?.title} value={chosenVideo} onChange={event => setVideoPath(event.target.value)}>
+        {videos.map(item => <option key={item.id} value={item.path}>{item.title}</option>)}
+      </select>}
       <select aria-label="Studio source" value={scope} disabled={busy}
         onChange={event => {setScope(event.target.value);setStudio(undefined);setNotice('');}}>
         <option value="project">Project Studio</option><option value="template">Template Studio</option>
       </select>
       <button className="primary-button" disabled={!isNative || busy || (scope === 'project' && !projectId)} onClick={() => void open()}>
-        <RefreshCw size={15}/>{busy ? 'Opening…' : 'Open Studio'}
+        <RefreshCw size={15}/>{busy ? 'Opening…' : 'Open Remotion'}
       </button>
       {studio && <button className="secondary-button" onClick={() => setStudio(undefined)}>Back to videos</button>}
     </div>
     {notice && <p className="review-note" role="status">{notice}</p>}
-    {active && studio?.studio?.url
-      ? <iframe key={studio.reviewId} title="Remotion Studio" className="studio-frame" src={studio.studio.url}
-          sandbox="allow-scripts allow-same-origin allow-downloads" allow="autoplay; fullscreen" allowFullScreen />
-      : scope === 'project' && chosenVideo
-        ? <><div className="review-toolbar"><label htmlFor="studio-video">Project video</label>
-            <select id="studio-video" value={chosenVideo} onChange={event => setVideoPath(event.target.value)}>
-              {videos.map(item => <option key={item.id} value={item.path}>{item.title}</option>)}
-            </select></div>
-          <div className="media-stage">{active && preview?.media?.path === chosenVideo &&
-            <video aria-label="Project video preview" controls playsInline preload="metadata" src={preview.media.url}/>}</div>
-        </>
+    {active && studio?.studio?.url && <iframe key={studio.reviewId} title="Remotion Studio" className="studio-frame" src={studio.studio.url}
+          sandbox="allow-scripts allow-same-origin allow-downloads" allow="autoplay; fullscreen" allowFullScreen />}
+    {scope === 'project' && chosenVideo
+        ? preview?.media?.path === chosenVideo
+          ? <FrameGenStudio key={preview.reviewId} state={preview} active={active && !studio} refresh={refresh}/>
+          : <p role="status" className="review-note">Opening video…</p>
+        : studio ? null
         : <div className="empty-state">{scope === 'project'
           ? items ? 'Project videos will appear here as renders finish.' : 'Loading project videos…'
           : 'Open the compiled template Studio.'}</div>}
@@ -133,7 +138,7 @@ export function MediaWorkspace({active, projectId, onActivate, reportError}: {
   }, [active]);
   const applyState = useCallback((state: ReviewState) => {
     if (current.current?.reviewId !== state.reviewId) {
-      setFrame('');setSpectrogram('');setEvidenceKind('');setTime(state.playback.timeSeconds);setDuration(state.media?.durationSeconds ?? 0);
+      setFrame('');setSpectrogram('');setEvidenceKind('');setTime(state.playback.timeSeconds);setDuration(0);
     }
     current.current = state;setReview(state);
   }, []);
@@ -243,13 +248,13 @@ export function MediaWorkspace({active, projectId, onActivate, reportError}: {
                 onTimeUpdate={() => reportPlayback()} onPlay={() => reportPlayback(true)} onPause={() => reportPlayback(true)} onSeeked={() => reportPlayback(true)}
                 onLoadedMetadata={() => {setDuration(media.current?.duration ?? 0);reportPlayback(true);}} onError={() => reportError('Audio could not be decoded.')} />
               : <img src={review.media.url} alt={review.media.path}/>}
-          {selectedCue && (captionOverlay || review.media.kind === 'audio') && <p className="review-caption">{selectedCue.text}</p>}
         </div>
-        <div className="review-toolbar">{['video', 'audio'].includes(review.media.kind) && <><button className="secondary-button" onClick={() => void bridgeRequest('review.play', {reviewId: review.reviewId}).catch(reportError)}><Play size={14}/> Play</button>
+        {(captionOverlay || review.media.kind === 'audio') && <p className="review-caption">{selectedCue?.text || 'No active cue'}</p>}
+        <div className="review-toolbar">{['video', 'audio'].includes(review.media.kind) && <><button className="secondary-button" disabled={!duration} onClick={() => void bridgeRequest('review.play', {reviewId: review.reviewId}).catch(reportError)}><Play size={14}/> {duration ? 'Play' : 'Loading…'}</button>
           <button className="secondary-button" onClick={() => void bridgeRequest('review.pause', {reviewId: review.reviewId}).catch(reportError)}><Pause size={14}/> Pause</button>
           <input aria-label="Review timestamp" type="number" min={0} max={duration || undefined} step={0.1} value={Number(time.toFixed(1))} onChange={event => seek(Number(event.target.value))}/>
           <span>{timeLabel(time)} / {timeLabel(duration)}</span></>}
-          {review.media.kind === 'video' && <label><input type="checkbox" checked={captionOverlay} onChange={event => setCaptionOverlay(event.target.checked)}/> Transcript overlay</label>}
+          {review.media.kind === 'video' && <label><input type="checkbox" checked={captionOverlay} onChange={event => setCaptionOverlay(event.target.checked)}/> Transcript</label>}
           {review.media.kind === 'video' && <button className="secondary-button" disabled={busy} onClick={() => void image('frame')}><Camera size={14}/> Capture frame</button>}
           {['video', 'audio'].includes(review.media.kind) && <button className="secondary-button" disabled={busy} onClick={() => void image('spectrogram')}><Waves size={14}/> Spectrogram</button>}
           {evidence.length > 0 && <select aria-label="Measured evidence" value={evidenceKind} onChange={event => setEvidenceKind(event.target.value)}>

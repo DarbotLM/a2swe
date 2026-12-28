@@ -1,4 +1,5 @@
 import type { ContentIR } from './contracts.ts';
+import { rejectNamedQuotes } from './narration-style.ts';
 import type { CharacterDefinition, NarrativeBeat, PerformanceIR } from './bob-narrative.ts';
 
 export interface AuthoredTurn {
@@ -28,6 +29,8 @@ export function bindAuthoredTurns(turns: AuthoredTurn[], content: ContentIR, cas
   const claims = new Map(content.claims.map(claim => [claim.claimId, claim]));
   const characters = cast.filter(character => character.role !== 'narrator').map(character => character.characterId);
   const beats = turns.map((turn): NarrativeBeat => {
+    rejectNamedQuotes(turn.title, turn.id);
+    rejectNamedQuotes(turn.text, turn.id);
     if (seen.has(turn.id)) throw new Error(`duplicate_authored_turn: ${variant}/${turn.id}`);
     seen.add(turn.id);
     const section = sections.get(turn.sectionId);

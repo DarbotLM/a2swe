@@ -34,6 +34,8 @@ internal static class PluginVerification
             }
         }
 
+        Verify("video-rejects-named-quote", () => NativeAuthoring.CheckVideoCopy("“Start today,” said Dana Park."), true);
+        Verify("video-allows-product-label", () => NativeAuthoring.CheckVideoCopy("Select “Save” to continue."));
         var capture = typeof(NativeAuthoring).GetNestedType("Capture", BindingFlags.NonPublic)!;
         var sources = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(capture))!;
         const string quote = "Human reviewers can approve the specific request.";

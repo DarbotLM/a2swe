@@ -10,7 +10,7 @@ import { readRasterFile, verifyAssetBundle } from './assets.ts';
 import { renderEncodedMp4, renderVisualStills, verifyEncodedMp4, visualStem } from './media-remotion.ts';
 import { applyRenderProfile, projectGenerationProfile } from './generation-profile.ts';
 import { materializeAudienceViews } from './audience-perspective.ts';
-import { enforceSectionWordLimits, lintNarrationOpening } from './narration-style.ts';
+import { enforceSectionWordLimits, lintNarrationOpening, rejectNamedQuotes } from './narration-style.ts';
 import type { NarrationStyleRequest } from './narration-style.ts';
 
 function styleDigest(spec: RenderSpec): string {
@@ -114,6 +114,17 @@ export function createReleasePlan(contentInput: unknown, renderInput: unknown, a
   const approvalDigest = digest(approval);
   if (renderSpec.contentDigest !== contentDigest || approval.contentDigest !== contentDigest || approval.domainDigest !== content.domainDigest) {
     throw new Error('release_input_digest_mismatch');
+  }
+  if (renderSpec.formats.includes('remotion')) {
+    rejectNamedQuotes(content.title, 'title');
+    rejectNamedQuotes(content.decision, 'decision');
+    rejectNamedQuotes(content.summary, 'summary');
+    rejectNamedQuotes(content.voice.narration, 'voice.narration');
+    for (const section of content.sections) {
+      rejectNamedQuotes(section.title, section.sectionId);
+      rejectNamedQuotes(section.body, section.sectionId);
+      if (section.visual) rejectNamedQuotes(section.visual.caption, section.sectionId);
+    }
   }
   const draft = { schemaVersion: '1.0.0' as const, contentDigest, renderSpecDigest, approvalDigest,
     domainDigest: content.domainDigest, styleDigest: styleDigest(renderSpec), voiceDigest: voiceDigest(content), formats: renderSpec.formats };

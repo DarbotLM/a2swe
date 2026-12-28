@@ -1,4 +1,5 @@
 import { readFileSync, existsSync } from 'node:fs';
+import { rejectNamedQuotes } from './narration-style.ts';
 import { readFile, writeFile, mkdir, rename, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -865,6 +866,10 @@ export async function compileBobNarrative(input: BobCompileInput): Promise<Narra
     demoTrack: DemoTrackEntry[] = [];
   const fps = spec.video.fps;
   const compileBranch = (variantId: NarrativeVariantId, branchBeats: NarrativeBeat[]) => {
+    for (const beat of branchBeats) {
+      rejectNamedQuotes(beat.text, variantId + '/' + beat.beatId);
+      if (beat.disclosure) rejectNamedQuotes(beat.disclosure, variantId + '/' + beat.beatId + ' disclosure');
+    }
     const selectedDemos = new Map<string, DemoClip>();
     if (variantId !== 'classic') for (const beat of branchBeats) {
       const clip = demos.get(variantId + '-' + beat.beatId) ?? demos.get(beat.beatId);

@@ -10,6 +10,11 @@ export interface ReviewMedia {
   mediaType: string;
   byteSize: number;
   durationSeconds?: number;
+  fps?: number;
+  frames?: number;
+  width?: number;
+  height?: number;
+  hasAudio?: boolean;
   digest?: string;
 }
 

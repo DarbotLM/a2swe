@@ -50,6 +50,57 @@ and emits backend events as `a2swe-bridge-event`. No arbitrary shell command is
 exposed to the webview. Image previews use the scoped Rust `read_image`
 command, limited to the selected workspace and 10 MB.
 
+## FrameGen Studio
+
+Open **Voice** to preview speech or analyze the audio between In and Out.
+The Gen-Audio checkout defaults to the sibling `gen-audio` directory. Set
+`GEN_AUDIO_HOME` to override it. See the
+[Gen-Audio Windows guide](https://github.com/DarbotLM/gen-audio/blob/main/docs/WINGEN_AUDIO.md#framegen-voice-tools-on-windows) for
+local model files, virtual environments and loopback services. The installer
+does not bundle model weights. **Recheck local files** checks prerequisites.
+Run the selected tool to confirm inference.
+
+Keep scripts within 60 words and 320 characters. Use short sentences and
+listen before exporting. Analysis accepts a selection of up to 30 seconds.
+Word times and speaker intervals start at the selection's In point.
+ECAPA compares the two halves of a clip and reports cosine similarity.
+Use voiced material in both halves. This score cannot establish identity.
+
+**LiveKit Voice** synthesizes through DLM Speech and sends the clip through
+a temporary room on the local development server. The preview is the decoded
+monitor track. With Nemotron installed, check the monitor transcript against
+your script. No microphone or external meeting is used.
+
+Generated and cleaned WAVs go to `renders/voice` in your project. **Use as
+export audio** starts the chosen WAV at the beginning of the assembled cut,
+trims it or fills remaining time with silence, and replaces the original audio
+on export. The timeline video still plays its source audio.
+
+In **Studio**, select a project video. Click the timeline and press Space to
+play or pause. The arrow keys move one frame, or about one second with Shift.
+Press I and O to set the first and last frames, A and E to jump to them,
+X to clear the range, M to toggle a marker and Shift+L to loop.
+
+In **Edit**, add ranges from the same source, reorder them and preview the
+sequence. **Render MP4** uses the sequence when present and the selected
+range otherwise. Edits and markers last until you switch sources or close
+the project. Exports go to the project's `renders/framegen` folder. Choose
+a new name for each export. The limit is 32 clips and ten minutes.
+Use **Open Remotion** for the project or template composition.
+
+The bridge needs FFmpeg and FFprobe on PATH or configured through
+`FFMPEG_PATH` and `FFPROBE_PATH`. The embedded MP4 preview uses a seekable
+WebM proxy limited to 64 MiB and two minutes of conversion time. Downloads
+and exports use the original video. Timing uses the average frame rate.
+For variable-rate footage, check audio sync and cut boundaries after export.
+
+Paraphrase quotes without naming the speaker. Keep attribution in the source
+records. Studio checks available captions in selected ranges for common English
+attributions. Review spoken and burned-in text separately before publishing.
+**Tools → Check signed catalog** contacts the companion catalog configured
+in [DarbotLM/framegen](https://github.com/DarbotLM/framegen/tree/745bd19cbca2f4aebe329cec51928c5acbef807c)
+and verifies its signature before displaying links.
+
 ## Production build
 
 ```powershell

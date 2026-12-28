@@ -1,8 +1,12 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { createReadStream } from 'node:fs';
+import { link } from 'node:fs/promises';
+import { cutArgs, probeVideo, voiceWorker } from './framegen.ts';
+import { rejectNamedQuotes } from '../../../packages/core/src/narration-style.ts';
 import { access, cp, mkdir, mkdtemp, opendir, readFile, realpath, rename, rm, stat, symlink } from 'node:fs/promises';
 import http from 'node:http';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { validate } from '../../../packages/core/src/contracts.ts';
 import { sha256File } from '../../../packages/core/src/canonical.ts';
@@ -47,10 +51,13 @@ export class MediaReviewService {
   private assets = new Map<string, { absolutePath: string; mediaType: string; fileName?: string }>();
   private studioBuilds = new Map<string, Promise<string | undefined>>();
   private childProcesses = new Set<ReturnType<typeof spawn>>();
+  private previews = new Map<string, Buffer | Promise<Buffer>>();
   private controlWaiters = new Map<string, { resolve: (state: ReviewState) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>();
   private readonly workspace: string;
   private readonly library: ProjectLibraryService;
   private readonly scopedCaptions=new Map<string,string>();
+  private readonly voiceTracks = new Map<string,{reviewId:string;file:string;digest:string}>();
+  private voiceBusy = false;
   private readonly wikiAssets = new Map<string, string>();
   private readonly emit: EmitEvent;
 
@@ -90,6 +97,7 @@ export class MediaReviewService {
   }
 
   async close(): Promise<void> {
+    this.previews.clear();
     for (const child of this.childProcesses) child.kill();
     this.childProcesses.clear();
     await new Promise<void>((resolve) => this.server?.close(() => resolve()) ?? resolve());
@@ -319,6 +327,7 @@ export class MediaReviewService {
       state.media = { kind, path: toRepoRelative(this.workspace, item.absolutePath), mediaType: mediaType(item.absolutePath),
         byteSize: info.size, digest, url: `${this.baseUrl}/view/${this.readGrant}/media/${assetId}` };
       if (kind === 'video' || kind === 'audio') {
+        if (kind === 'video') Object.assign(state.media, await probeVideo(item.absolutePath).catch(() => ({})));
         const analysis = await this.analysisEvidence(item.absolutePath);
         if (analysis) state.analysis = analysis;
         if (episodeReview && episodeDirectory) {
@@ -402,6 +411,102 @@ export class MediaReviewService {
     state.playback.updatedAt = new Date().toISOString();
     this.emit('review.state', { reviewId: input.reviewId, state: this.publicState(state) });
     return this.publicState(state);
+  }
+
+  async voice(reviewId:string, engine:string, params:Record<string,unknown>) {
+    const {absolutePath, projectId, media} = this.requireReview(reviewId);
+    if (!absolutePath || !projectId || media?.kind !== 'video') throw new Error('Select a project video first');
+    const catalog = await voiceWorker({engine:'catalog'});
+    if (engine === 'catalog') return catalog;
+    const tool = catalog.tools?.find(t=>t.id===engine);
+    if (!tool || tool.missing.length) throw new Error('Voice tool unavailable');
+    if (this.voiceBusy) throw new Error('Another voice operation is running');
+    const text = typeof params.text === 'string' ? params.text.trim() : '';
+    const voice = typeof params.voice === 'string' ? params.voice.trim() : '';
+    if (voice.length>200) throw new Error('Use a shorter voice description');
+    if (tool.action==='speak') {
+      if (!text || text.length>320) throw new Error('Enter up to 320 characters');
+      rejectNamedQuotes(text,'voice narration');
+    }
+    this.voiceBusy = true;
+    let temp:string|undefined;
+    try {
+      const root = await projectRoot(this.workspace,projectId);
+      const input = await safePath(root,absolutePath,{mustExist:true});
+      if (media.digest !== await sha256File(input)) throw new Error('Source changed. Reopen the video.');
+      temp = await mkdtemp(path.join(tmpdir(),'framegen-'));
+      const source = path.join(temp,'input.wav');
+      const output = path.join(temp,randomUUID()+'.wav');
+      if (tool.action!=='speak') {
+        const {start,end} = params;
+        cutArgs(media,[{start,end}],false);
+        if (!media.hasAudio) throw new Error('The selected video has no audio track');
+        const duration = (Number(end)-Number(start))/media.fps!;
+        if (duration>30) throw new Error('Set In and Out to select up to 30 seconds');
+        await this.ffmpeg(['-nostdin','-v','error','-n','-protocol_whitelist','file','-ss',String(Number(start)/media.fps!),
+          '-i',input,'-t',String(duration),'-map','0:a:0','-ar','24000','-ac','1','-c:a','pcm_s16le',source],AbortSignal.timeout(60000));
+      }
+      const result = await voiceWorker({engine,source,output,text,voice});
+      if (result.engine !== engine) throw new Error('Unexpected voice engine');
+      if (!['speak','clean'].includes(tool.action)) return result;
+      if (!result.sha256 || result.sha256 !== await sha256File(output)) throw new Error('Voice output digest mismatch');
+      let dir = root;
+      for (const part of ['renders','voice']) {
+        dir = path.join(dir,part);
+        await mkdir(dir).catch(error=>{if(error.code!=='EEXIST') throw error;});
+        if (path.relative(dir,await realpath(dir))) throw new Error('Unsafe voice folder');
+      }
+      const file = path.join(dir,engine+'-'+path.basename(output));
+      await cp(output,file,{force:false,errorOnExist:true});
+      const id = this.registerAsset(file,'audio/wav');
+      this.voiceTracks.set(id,{reviewId,file,digest:result.sha256});
+      return {...result,id,path:toRepoRelative(this.workspace,file),url:this.baseUrl+'/view/'+this.readGrant+'/media/'+id};
+    } finally {
+      this.voiceBusy = false;
+      if (temp) await rm(temp,{recursive:true,force:true,maxRetries:3});
+    }
+  }
+
+  async renderCut(reviewId: string, clips: unknown, name: string, muted: boolean, voiceId?:string) {
+    const {absolutePath, projectId, media, tracks} = this.requireReview(reviewId);
+    if (!absolutePath || !projectId || media?.kind !== 'video') throw new Error('Select a project video first');
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(name) || /^(con|prn|aux|nul|com\d|lpt\d)$/i.test(name))
+      throw new Error('Use a short file name with letters, numbers, dashes or underscores');
+    const root = await projectRoot(this.workspace, projectId);
+    const track = voiceId ? this.voiceTracks.get(voiceId) : undefined;
+    if (voiceId && (!track || track.reviewId!==reviewId || muted ||
+        track.digest !== await sha256File(await safePath(root,track.file,{mustExist:true}))))
+      throw new Error('Voice track has changed or is unavailable');
+    const args = cutArgs(media, clips, muted,track?.file);
+    const input = await safePath(root, absolutePath, {mustExist:true});
+    if (media.digest !== await sha256File(input)) throw new Error('Source changed. Reopen the video.');
+    const cues = tracks.subtitleCues ?? [];
+    for (const clip of clips as {start:number;end:number}[]) {
+      const text = cues.filter(c => c.endSeconds > clip.start/media.fps! && c.startSeconds < clip.end/media.fps!).map(c => c.text).join(' ');
+      rejectNamedQuotes(text, 'selected captions');
+    }
+    let dir = root;
+    for (const part of ['renders','framegen']) {
+      dir = path.join(dir,part);
+      await mkdir(dir).catch(error => {if (error.code !== 'EEXIST') throw error;});
+      if (path.relative(dir, await realpath(dir))) throw new Error('Unsafe render folder');
+    }
+    const output = path.join(dir, name + '.mp4');
+    const temp = path.join(dir, '.' + randomUUID() + '.mp4');
+    try {
+      await this.ffmpeg(['-nostdin','-v','error','-n','-protocol_whitelist','file','-i',input,...args,temp], AbortSignal.timeout(600_000));
+      const info = await probeVideo(temp);
+      if (info.frames !== (clips as {start:number;end:number}[]).reduce((sum,c) => sum + c.end - c.start,0))
+        throw new Error('Rendered frame count mismatch');
+      // Publish atomically, never overwriting another edit or source.
+      await link(temp, output).catch(error => {
+        if (error.code === 'EEXIST') throw new Error('A cut with that name already exists. Choose a new name.');
+        throw error;
+      });
+      return {path:toRepoRelative(this.workspace,output), ...info};
+    } finally {
+      await rm(temp,{force:true,maxRetries:3});
+    }
   }
 
   async frame(reviewId: string, timeSeconds = 0, signal?: AbortSignal): Promise<{ data: string; mimeType: 'image/png'; path?: string }> {
@@ -546,7 +651,7 @@ export class MediaReviewService {
         const assets = `${this.baseUrl}/view/${this.readGrant}/library/${match![1]}/`;
         response.setHeader('content-security-policy', `sandbox; default-src 'none'; img-src data: ${assets}; style-src 'unsafe-inline' ${assets}; font-src data: ${assets}; base-uri 'none'; form-action 'none'`);
       }
-      return serveFile(file.absolute, file.mediaType, request, response);
+      return this.serveMedia(file.absolute, file.mediaType, request, response);
     }
     if (pathName.startsWith('/studio/')) return this.serveStudio(pathName.slice('/studio/'.length), request, response);
     if (pathName.startsWith('/subtitles/')) return this.serveSubtitles(pathName.split('/')[2], response);
@@ -610,7 +715,63 @@ export class MediaReviewService {
   private async serveAsset(assetId: string, request: http.IncomingMessage, response: http.ServerResponse) {
     const asset = this.assets.get(assetId);
     if (!asset) throw new Error('asset_not_found');
-    return serveFile(asset.absolutePath, asset.mediaType, request, response);
+    return this.serveMedia(asset.absolutePath, asset.mediaType, request, response);
+  }
+
+  // The Windows CEF runtime cannot decode the H.264/AAC production renders.
+  // Only negotiate an alternate representation for inline video elements.
+  private async serveMedia(file: string, type: string, request: http.IncomingMessage, response: http.ServerResponse) {
+    if (type === 'video/mp4') response.setHeader('vary', 'Sec-Fetch-Dest');
+    if (type !== 'video/mp4' || request.headers['sec-fetch-dest'] !== 'video' ||
+        response.getHeader('content-disposition')?.toString().startsWith('attachment')) {
+      return serveFile(file, type, request, response);
+    }
+    const info = await stat(file);
+    const key = JSON.stringify([file, info.size, info.mtimeMs]);
+    let preview = this.previews.get(key);
+    if (!preview) {
+      // Never evict a running encode, even when several players request ranges.
+      if (this.previews.size >= 4) {
+        const completed = [...this.previews].find(([, value]) => Buffer.isBuffer(value));
+        if (!completed) {
+          response.writeHead(503, {'retry-after': '2'}).end();
+          return;
+        }
+        this.previews.delete(completed[0]);
+      }
+      const job = this.makePreview(file);
+      this.previews.set(key, job);
+      try {
+        preview = await job;
+        if (this.previews.get(key) === job) this.previews.set(key, preview);
+      } catch (error) {
+        if (this.previews.get(key) === job) this.previews.delete(key);
+        throw error;
+      }
+    }
+    response.setHeader('cache-control', 'private, no-store');
+    response.removeHeader('content-disposition');
+    return serveFile(file, 'video/webm', request, response, await preview);
+  }
+
+  private async makePreview(file: string): Promise<Buffer> {
+    // A seekable muxer writes duration and keyframe cues. Remove the scratch file
+    // before serving any bytes, including on failure or cancellation.
+    const dir = await mkdtemp(path.join(tmpdir(), 'a2swe-preview-'));
+    const out = path.join(dir, 'preview.webm');
+    const limit = 64 * 1024 * 1024;
+    try {
+      await this.ffmpeg(['-nostdin', '-loglevel', 'error', '-protocol_whitelist', 'file', '-f', 'mov', '-i', file,
+        '-map', '0:v:0', '-map', '0:a:0?', '-vf',
+        "scale=w='min(iw,1280)':h='min(ih,720)':force_original_aspect_ratio=decrease:force_divisible_by=2",
+        '-c:v', 'libvpx', '-deadline', 'realtime', '-cpu-used', '8', '-threads', '4', '-b:v', '2M',
+        '-pix_fmt', 'yuv420p', '-g', '60', '-c:a', 'libopus', '-b:a', '96k', '-fs', String(limit + 1024 * 1024), out],
+        AbortSignal.timeout(120_000));
+      if ((await stat(out)).size >= limit) throw new Error('video_preview_too_large');
+      return await readFile(out);
+    } finally {
+      await rm(dir, {recursive: true, force: true, maxRetries: 3});
+    }
   }
 
   private async serveStudio(remainder: string, request: http.IncomingMessage, response: http.ServerResponse) {
@@ -955,8 +1116,8 @@ async function readJsonBody(request: http.IncomingMessage): Promise<unknown> {
   return chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {};
 }
 
-async function serveFile(file: string, type: string, request: http.IncomingMessage, response: http.ServerResponse) {
-  const info = await stat(file);
+async function serveFile(file: string, type: string, request: http.IncomingMessage, response: http.ServerResponse, preview?: Buffer) {
+  const info = preview ? {size: preview.length} : await stat(file);
   const range = request.headers.range;
   if (range) {
     const match = /^bytes=(\d*)-(\d*)$/.exec(range);
@@ -965,8 +1126,8 @@ async function serveFile(file: string, type: string, request: http.IncomingMessa
       response.end();
       return;
     }
-    const start = match[1] ? Number(match[1]) : 0;
-    const end = match[2] ? Math.min(Number(match[2]), info.size - 1) : info.size - 1;
+    const start = match[1] ? Number(match[1]) : Math.max(0, info.size - Number(match[2]));
+    const end = match[1] && match[2] ? Math.min(Number(match[2]), info.size - 1) : info.size - 1;
     if (start > end || start >= info.size) {
       response.writeHead(416, { 'content-range': `bytes */${info.size}` });
       response.end();
@@ -974,11 +1135,13 @@ async function serveFile(file: string, type: string, request: http.IncomingMessa
     }
     response.writeHead(206, { 'content-type': type, 'accept-ranges': 'bytes', 'content-length': end - start + 1, 'content-range': `bytes ${start}-${end}/${info.size}` });
     if (request.method === 'HEAD') response.end();
+    else if (preview) response.end(preview.subarray(start, end + 1));
     else createReadStream(file, { start, end }).pipe(response);
     return;
   }
   response.writeHead(200, { 'content-type': type, 'accept-ranges': 'bytes', 'content-length': info.size });
   if (request.method === 'HEAD') response.end();
+  else if (preview) response.end(preview);
   else createReadStream(file).pipe(response);
 }
 

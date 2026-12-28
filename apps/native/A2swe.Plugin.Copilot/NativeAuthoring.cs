@@ -20,6 +20,22 @@ public sealed record NativeAuthoringOptions(string CopilotExecutable, string Plu
 /// <summary>Native source intake and real Copilot ACP authoring. Failed sources/models never become sample projects.</summary>
 public static class NativeAuthoring
 {
+    // Mirror the audience-facing check in packages/core/src/narration-style.ts.
+    // Exact captured evidence and speaker notes must retain their original wording.
+    public static void CheckVideoCopy(string text)
+    {
+        const string token = @"\p{Lu}[\p{L}\p{M}’'.-]*";
+        const string name = token + @"(?:\s+(?:(?:de|van|von|da)\s+)?" + token + "){1,3}";
+        const string speech = "(?:said|says|wrote|writes|noted|notes|explained|stated|argued|told us|recalled|remarked|added|reported|asked|tweeted|observed|put it)";
+        const string pattern = @"\b" + name + @"(?:,\s*[^,.\n]{1,65},)?\s+" + speech + @"\b"
+            + @"|\b[Aa]ccording to\s+" + name + @"(?=[,.:])"
+            + "|" + token + @"(?:\s+" + speech + @"\s*[,:\-]?|\s*:)\s*[""“‘']"
+            + @"|[""”’']\s*[,.\-–—]?\s*" + speech + @"\s+" + token
+            + @"|[""“][^""”\n]+[""”]\s*[,–—-]?\s*" + name + @"(?=\s*(?:$|[.,]))"
+            + @"|[""“][^""”\n]+[""”]\s*[—–-]\s*" + token;
+        if (Regex.IsMatch(text.Normalize(NormalizationForm.FormKC), pattern, RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1)))
+            throw new InvalidDataException("named_video_quote: Paraphrase the point without naming a speaker. Keep attribution in evidence.");
+    }
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
     private sealed record Capture(string Id, string Url, string Title, string Text, string ContentHash, string RetrievedAt);
     private sealed record QuoteCandidate(string QuoteId, string SourceId, string Quote, int Offset, bool CompleteSentence, int Relevance);
@@ -104,7 +120,8 @@ public static class NativeAuthoring
             var schemaFile = Scoped(workspace, "packages/core/schemas/contracts.schema.json");
             var schema = JsonNode.Parse(await File.ReadAllTextAsync(schemaFile, cancellationToken))!;
             var candidates = QuoteCandidates(request, captures); await Save(Path.Combine(run, "quote-candidates.json"), N(candidates), cancellationToken);
-            var prompt = Prompt(request, captures, candidates); await File.WriteAllTextAsync(Path.Combine(run, "model-prompt.txt"), prompt, cancellationToken);
+            var prompt = "Paraphrase video narration and on-screen copy without quoting people by name. Keep exact source attributions in the evidence records only.\n" + Prompt(request, captures, candidates);
+            await File.WriteAllTextAsync(Path.Combine(run, "model-prompt.txt"), prompt, cancellationToken);
             await Progress("model", "Real native Copilot ACP authoring from the supplied brief and captured sources");
             var response = await NativeCopilot(options.CopilotExecutable, run, prompt, options.ModelTimeoutSeconds, cancellationToken);
             await File.WriteAllTextAsync(Path.Combine(run, "model-response.txt"), response, cancellationToken);
@@ -252,6 +269,11 @@ public static class NativeAuthoring
     }
     private static Dictionary<string, JsonNode> BuildCanonical(string id, NativeAuthoringRequest request, List<Capture> sources, JsonObject authored)
     {
+        foreach (var field in new[] { "title", "summary", "decision" }) CheckVideoCopy(S(authored[field]));
+        foreach (var section in A(authored["sections"])) {
+            CheckVideoCopy(S(section?["title"]));
+            CheckVideoCopy(S(section?["body"]));
+        }
         var claims = A(authored["claims"]); var sections = A(authored["sections"]); if (claims.Count < 3 || claims.Count > 24 || sections.Count is < 3 or > 12) throw new InvalidDataException("Substantive sourced claims and3–12sections required");
         var lookup = sources.ToDictionary(s => s.Id); var usedWords = new Dictionary<string, int>(); var ids = new HashSet<string>();
         foreach (var claim in claims) { var c = claim!; var claimId = S(c["id"]); var sourceId = S(c["sourceId"]); var quote = Normalize(S(c["quote"])); var words = quote.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;

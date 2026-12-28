@@ -348,6 +348,12 @@ export class DesktopBridge {
         });
       case 'review.studio':
         return this.ensureMediaReview().then((service) => service.studio(stringParam(params, 'projectId', false)));
+      case 'framegen.catalog':
+        return (await import('./framegen.ts')).framegenCatalog();
+      case 'framegen.voice':
+        return (await this.ensureMediaReview()).voice(stringParam(params,'reviewId')!,stringParam(params,'engine')!,params);
+      case 'framegen.render':
+        return (await this.ensureMediaReview()).renderCut(stringParam(params, 'reviewId')!, params.clips, stringParam(params, 'name')!, params.muted === true, typeof params.voiceId==='string'?params.voiceId:undefined);
       default:
         throw new Error(`unknown_method: ${envelope.method}`);
     }
@@ -1372,6 +1378,7 @@ export class DesktopBridge {
       'Read the current agent/audience-perspective.json before authoring or adapting any script, narration, slides, wiki or agent cards; the persisted overlay takes precedence over a historical GenerationRequest audience. Canonical claims and their evidence stay invariant. The target audience changes narrative framing, decision focus, questions, implications and level of explanation. Preserve customer/company identity, company kind, brand URL and source URLs from this project only. release-produce also materializes the full Present, human wiki and machine agent-card views from the same shared content.',
       ...(request.narrativeVariants?.enabled ? ['Before variant-produce, author narrative/authored-story.json in the project. See the AuthoredStory definition in packages/core/schemas/a2swe_bob.schema.json. Write each Character conversation turn in the voice of the original cast and each Hybrid turn for a different viewpoint, using this project’s research and audience. Use exact section and claim IDs from ContentIR, keep fictional characters and proposed workflow clearly identified, and cover every approved claim in each treatment. Preserve an existing authored story during refinement. If you cannot author it, stop and report the failure: without it variant-produce fails by design and no Character or Hybrid output ships. Template dialogue is used only when the request sets narrative.allowTemplateFallback.'] : []),
       'Apply library/agents/a2swe-executive-engagement.agent.md. Use its identity, source-access, record-attribution and coverage rules when gathering customer, product, market or industry evidence.',
+      'For video narration, dialogue, captions and visible copy, paraphrase supported points without quoting people by name. Retain the original attribution and verbatim evidence only in research records and notes.',
       'Prefer existing authorized read-only connectors when enterprise context is requested. Inspect actual tool schemas and connection status first. Never invent connector access, record identifiers, dates, metrics or customer matches.',
       JSON.stringify({
         generationRequestPath: requestPath,
@@ -1475,6 +1482,7 @@ export class DesktopBridge {
       `Core commands available through MCP a2swe.core_command only, not arbitrary shell: ${CORE_COMMANDS.join(', ')}`,
       'Discover executable MCP tools from the configured server. The helper tools catalog separates callable workspace tools from native bridgeMethods; do not invoke native-only methods through a2swe.tools_call.',
       'For actual media review use review.list, review.open, review.frame, review.subtitles and review.spectrogram, and review.evidence for the stored measurements of a revision render (audio, speech, video and spatial spectrograms, layer activity, contact sheet and findings). Playback controls operate the native player and require its acknowledgement.',
+      'Never attribute a quotation to a named person in video speech, dialogue or on-screen text. Use an evidence-backed paraphrase and retain attribution in the underlying research.',
       `Library inventory counts: agents=${library.agents.length}, skills=${library.skills.length}, plugins=${library.plugins.length}, documents=${library.documents.length}, assets=${library.assets.length}, resources=${(library.resources ?? []).length}.`,
       'Use MCP tools a2swe.context, a2swe.library, a2swe.knowledge_search, and MCP resources for targeted retrieval instead of relying on preloaded knowledge.',
       'Repository library skills and agent markdown are exposed as context/resources. Do not claim that markdown files execute autonomously; they are references unless an explicit tool or SDK workflow invokes behavior.',

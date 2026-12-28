@@ -222,7 +222,7 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
       reportError(cause);
     } finally { setStarting(false); }
   }
-  return <div className="settings-backdrop"><form className={`new-project-dialog ${proMode ? '' : 'quick-project-dialog'}`} aria-label="New a2swe project" onSubmit={event => {event.preventDefault();void generate();}}>
+  return <div className="settings-backdrop"><form className={`new-project-dialog ${proMode ? '' : 'quick-project-dialog'}`} role="dialog" aria-label="New a2swe project" onKeyDown={event => {if (event.key === 'Escape' && !starting) onClose();}} onSubmit={event => {event.preventDefault();void generate();}}>
     <header><div><span className="eyebrow">Prompt to production</span><h2><FolderPlus size={21}/> New project</h2></div><button type="button" className="icon-button" aria-label="Close new project" disabled={starting} onClick={onClose}><X size={18}/></button></header>
     <label className="quick-project-prompt">What would you like to create?<textarea autoFocus aria-label="Project brief" rows={5} maxLength={12000} value={brief} onChange={event => setBrief(event.target.value)} placeholder="Explain our product for engineering leaders... or paste a company, product or documentation URL." required/></label>
     <label>Target audience<select aria-label="Target audience for scripts and presentations" value={audience} onChange={event => {setAudience(event.target.value);setAudienceEdited(true);}}>
@@ -336,6 +336,7 @@ export function NewProject({library, profiles, selected, onClose, onLaunched, re
     {error && <p className="error-banner" role="alert">{error}</p>}
     {busyAgent && <p role="status">Stop or finish the current agent turn before starting another project.</p>}
     <footer><span role="status">{starting ? 'Creating the project and starting the agent…' : !brief.trim() ? 'Enter a project brief to start.' : mode === 'auto' ? 'The agent will research, render, and verify the selected outputs.' : 'The agent will ask for tool approvals.'}</span>
+      <button type="button" className="secondary-button" disabled={starting} onClick={onClose}>Cancel</button>
       <button type="submit" className="primary-button" disabled={starting || busyAgent || !isNative || !brief.trim()}><Sparkles size={16}/>{starting ? 'Starting…' : mode === 'auto' ? 'Generate automatically' : 'Generate with approvals'}</button></footer>
   </form></div>;
 }

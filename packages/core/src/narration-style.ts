@@ -1,5 +1,25 @@
 import { readFileSync } from 'node:fs';
 
+// Only apply to audience-facing copy. Evidence, source records and cast IDs stay intact.
+const namePart = String.raw`\p{Lu}[\p{L}\p{M}’'.-]*`;
+const person = String.raw`${namePart}(?:\s+(?:(?:de|van|von|da)\s+)?${namePart}){1,3}`;
+const speech = '(?:said|says|wrote|writes|noted|notes|explained|stated|argued|told us|recalled|remarked|added|reported|asked|tweeted|observed|put it)';
+const namedQuote = new RegExp([
+  String.raw`\b${person}(?:,\s*[^,.\n]{1,65},)?\s+${speech}\b`,
+  String.raw`\b[Aa]ccording to\s+${person}(?=[,.:])`,
+  String.raw`${namePart}\s+${speech}\s*[,:\-]?\s*["“‘']`,
+  String.raw`${namePart}\s*:\s*["“‘']`,
+  String.raw`["”’']\s*[,.\-–—]?\s*${speech}\s+${namePart}`,
+  String.raw`["“][^"”\n]+["”]\s*[,–—-]?\s*${person}(?=\s*(?:$|[.,]))`,
+  String.raw`["“][^"”\n]+["”]\s*[—–-]\s*${namePart}`
+].join('|'), 'u');
+
+export function rejectNamedQuotes(text: string, field: string): void {
+  if (namedQuote.test(text.normalize('NFKC').replace(/\s+/gu, ' '))) {
+    throw new Error('named_video_quote: ' + field + '. Paraphrase the supported point without naming a speaker. Keep attribution in the evidence record.');
+  }
+}
+
 export interface NarrationStyle {
   schemaVersion: string;
   defaultOpeningStyle: 'decision-first' | 'question' | 'context-first' | 'story';

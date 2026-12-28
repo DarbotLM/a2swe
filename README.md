@@ -38,6 +38,12 @@ referenced records and ambiguous entity matches.
 See the [desktop guide](docs/content/platform/desktop.md) for runtime requirements,
 permissions, and the distinction between draft intake and verified domain context.
 
+In **Studio**, choose a rendered project video to open
+[FrameGen Studio](apps/desktop/README.md#framegen-studio). Mark a frame range,
+assemble clips, inspect captions, or use **Voice** to preview local narration
+and analyze selected audio. **Open Remotion** opens a compiled project or
+template composition. Both workflows keep the source video intact.
+
 Original product PDFs stay in `library/assets/product_knowledgebase/`.
 Source-linked text chunks and selected visual assets are indexed in
 `library/assets/knowledge/catalog.json` for the native library, agent retrieval,
@@ -246,6 +252,20 @@ PPTX theme colors and fonts carry the brand, so edits stay on brand. See
 [Render and quality control](docs/content/pipeline/render-and-quality.md#brand-themes).
 
 ## Speech and video
+
+For interactive voice work, FrameGen Studio uses the sibling
+[`DarbotLM/gen-audio`](https://github.com/DarbotLM/gen-audio) checkout.
+Set `GEN_AUDIO_HOME` if it lives elsewhere. Its
+[Windows setup guide](https://github.com/DarbotLM/gen-audio/blob/main/docs/WINGEN_AUDIO.md#framegen-voice-tools-on-windows)
+covers the separate model environments and local LiveKit monitor. The
+[Studio guide](docs/content/platform/desktop.md#studio-and-media-review)
+explains preview, export and review limits.
+
+Paraphrase named quotations in video narration and captions. Keep the speaker
+and original quote in the evidence record. If a check reports
+`named_video_quote`, revise the audience-facing wording and retry the render.
+
+### Core release renderer
 
 The Windows renderer uses Python 3.15 in `.a2swe/speech315`. The toolbox
 provisions native ONNX Runtime and builds Kokoro, Kokoro ONNX, and Misaki

@@ -239,10 +239,53 @@ Agent edits still need normal contract validation and output verification.
 
 ## Studio and media review
 
-The Studio tab opens the complete compiled Remotion interface from
-`template/build_production/`, including its preview and timeline. It is a
-sandboxed local frame without native filesystem or shell privileges. The
-selected project's compiled Studio can also be opened when its bundle exists.
+Open **Studio** and select a rendered project video to edit it in FrameGen
+Studio. Use **Open Remotion** to work with a compiled project or the template
+in `template/build_production/`. Remotion runs in a sandboxed local frame
+without native filesystem or shell privileges. **Back to videos** returns to
+the project list.
+
+### Cut and export a video
+
+1. Focus the timeline. Use the arrow keys to move by one frame and **I** and
+   **O** to set the first and last frames. **M** toggles a marker.
+2. In **Edit**, add and reorder clips, or keep a single selection. Preview the
+   sequence before switching sources. Clips and markers belong to the current
+   editing session.
+3. Choose a new file name and select **Render MP4**. The editor writes to
+   `renders/framegen` in the project. A cut can contain up to 32 clips and
+   ten minutes of material. Existing exports are preserved.
+
+The bridge uses FFmpeg and FFprobe from PATH or the `FFMPEG_PATH` and
+`FFPROBE_PATH` settings. The embedded player can use a WebM preview while the
+export reads the original video. Check cut boundaries and synchronization
+on variable-frame-rate footage. If the source changes, reopen it before
+exporting.
+
+### Audition or analyze speech
+
+Install the [Gen-Audio voice tools](https://github.com/DarbotLM/gen-audio/blob/main/docs/WINGEN_AUDIO.md#framegen-voice-tools-on-windows)
+in a sibling `gen-audio` checkout, or point `GEN_AUDIO_HOME` at the checkout
+before launching the desktop app. **Voice → Recheck local files** checks
+prerequisites. Run the selected tool to confirm that its model loads.
+
+- Enter up to 60 words and 320 characters to generate a narration preview.
+  LiveKit Voice sends generated speech through a temporary room on a local
+  development server and plays the received track. It uses no microphone.
+- Select up to 30 seconds of source audio to transcribe, locate speakers,
+  inspect speech intervals or clean the recording. Times start at the
+  selection's In point.
+- Listen to the WAV in `renders/voice`. **Use as export audio** replaces the
+  entire cut's soundtrack from frame one. Export trims the new track or
+  pads it with silence to match the video. The video preview continues to
+  play its original audio.
+
+Video copy checks cover common English patterns in narration and available
+captions. If you see `named_video_quote`, paraphrase the claim and preserve
+attribution in the evidence record. Review spoken audio and burned-in text
+manually when no matching caption track exists.
+
+### Review existing outputs
 
 Media review lists real video, audio and image outputs from the selected
 project, with revision renders first and spectrograms from `qc/analysis`. Its

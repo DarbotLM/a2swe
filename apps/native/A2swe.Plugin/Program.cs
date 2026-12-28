@@ -135,6 +135,11 @@ internal static class Program
         var title = Text(content["title"]); var pages = new List<Page> { new(title, Text(content["summary"]), Text(content["decision"]), [], []) };
         foreach (var section in Array(content["sections"])) { var s = section!; var refs = Array(s["claimIds"]).Select(Text).ToArray(); var selected = Array(s["assetIds"]).Select(Text).FirstOrDefault(); pages.Add(new(Text(s["title"]), Text(s["body"]), Text(s["speakerNotes"]), refs, refs.SelectMany(c => Array(content["claims"]).Where(cl => Text(cl!["claimId"]) == c).SelectMany(cl => Array(cl!["evidenceIds"]))).Select(e => Text(evidence[Text(e)]["sourceId"])).Distinct().ToArray(), selected != null && assets.TryGetValue(selected, out var asset) ? asset.Path : null)); }
         if (pages.Count < 2) throw new Exception("Substantive canonical sections required");
+        A2swe.Plugin.Copilot.NativeAuthoring.CheckVideoCopy(Text(content["voice"]?["narration"]));
+        foreach (var page in pages) {
+            A2swe.Plugin.Copilot.NativeAuthoring.CheckVideoCopy(page.Title);
+            A2swe.Plugin.Copilot.NativeAuthoring.CheckVideoCopy(page.Body);
+        }
         var originalPages = pages.ToArray();
         foreach (var claim in Array(content["claims"])) pages.Add(new("Evidence · " + Text(claim!["claimId"]), Text(claim["text"]), string.Join("\n\n", Array(claim["evidenceIds"]).Select(e => { var v = evidence[Text(e)]; return Text(v["quote"]) + "\n" + Text(v["locator"]); })), [Text(claim["claimId"])], Array(claim["evidenceIds"]).Select(e => Text(evidence[Text(e)]["sourceId"])).Distinct().ToArray()));
         foreach (var source in sources.Values) pages.Add(new("Source · " + Text(source["sourceId"]), Text(source["title"]) + "\n\n" + Text(source["canonicalUrl"]), "Source content SHA256: " + Text(source["contentHash"]), [], [Text(source["sourceId"])]));

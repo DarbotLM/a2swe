@@ -82,6 +82,7 @@ function Console() {
   const agent = useAgent();
   const [settings, setSettings] = useState<AppSettings>();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [connection, setConnection] = useState(0);
   const [status, setStatus] = useState<RuntimeStatus>();
   const [projects, setProjects] = useState<Project[]>([]);
   const [selectedProject, setSelectedProject] = useState('');
@@ -105,6 +106,9 @@ function Console() {
   const [toolName, setToolName] = useState('');
   const [toolArguments, setToolArguments] = useState('{}');
   const [toolOutput, setToolOutput] = useState<unknown>();
+  useEffect(() => {
+    if (activeTab === 'tools' && toolOutput !== undefined) document.getElementById('tool-result')?.focus();
+  }, [toolOutput, activeTab]);
   const activateStudio = useCallback(() => setActiveTab('studio'), []);
   const activateReview = useCallback(() => setActiveTab('review'), []);
   async function refresh() {
@@ -186,6 +190,7 @@ function Console() {
           {projects.map(project => <option key={project.id} value={project.id}>{project.name}</option>)}
         </select>
         <button className="secondary-button" disabled={!isNative} onClick={() => setNewProjectOpen(true)}><FolderPlus size={15}/> New project</button>
+        <button className="secondary-button" disabled={!isNative || busy} onClick={() => void action(refresh)}>Refresh context</button>
       </div>
       <section className="context-strip"><div><span className="eyebrow">Selected project</span><h1>{selected?.name ?? 'a2swe workspace'}</h1><p>{selectedProject === agent.activeProjectId && agent.sessionId ? `Session ${agent.sessionId}` : 'No session attached to this project'}</p>
         {selectedProject !== agent.activeProjectId && <p role="status">Start / resume to apply this project before sending. The agent is currently scoped to {agent.activeProjectId ?? 'the workspace'}.</p>}</div>
@@ -204,9 +209,9 @@ function Console() {
         </details>}
         {earlierFailure && !recovering && <button className="secondary-button" onClick={() => setActiveTab('chat')}>Continue with agent</button>}
       </section>}
-      <div className={`console-grid ${['studio', 'review', 'library','narrative','wiki'].includes(activeTab) ? 'review-expanded' : ''}`}><section className="chat-panel panel">
         <nav className="panel-tabs">{[['chat', 'Agent chat', MessageSquare], ['studio', 'Studio', Film], ['review', 'Media review', Waves], ['narrative','Narrative review',Film], ['library', 'Library', Library], ['wiki', 'Wiki', BookOpen], ['intake', 'Brand intake', FolderOpen], ['tools', 'Tools', Wrench]].map(([id, label, Icon]) =>
-          <button key={String(id)} className={activeTab === id ? 'active' : ''} onClick={() => setActiveTab(String(id))}>{typeof Icon !== 'string' && <Icon size={15}/>} {String(label)}</button>)}</nav>
+          <button key={String(id)} aria-current={activeTab === id ? 'page' : undefined} className={activeTab === id ? 'active' : ''} onClick={() => setActiveTab(String(id))}>{typeof Icon !== 'string' && <Icon size={15}/>} {String(label)}</button>)}</nav>
+      <div key={connection} className={`console-grid ${['studio', 'review', 'library','narrative','wiki'].includes(activeTab) ? 'review-expanded' : ''}`}><section className="chat-panel panel">
         <StudioWorkspace key={`studio-${selectedProject}`} active={activeTab === 'studio'} projectId={selectedProject} onActivate={activateStudio} reportError={agent.reportError}/>
         <MediaWorkspace key={`media-${selectedProject}`} active={activeTab === 'review'} projectId={selectedProject} onActivate={activateReview} reportError={agent.reportError}/>
         {activeTab === 'chat' && <Conversation key={selectedProject} agent={scopedAgent} disabled={selectedProject !== agent.activeProjectId}/>}
@@ -217,7 +222,7 @@ function Console() {
             const result = await bridgeRequest<{items?: LibraryItem[]; results?: LibraryItem[]}>('knowledge.search', {query: search, limit: 30});
             setSearchResults(result.items ?? result.results ?? []);
           }); }}><input aria-label="Search library" placeholder="Search assets, skills, and product knowledge" value={search} onChange={event => {setSearch(event.target.value);setSearchResults(null);}}/><button className="secondary-button" disabled={!search.trim() || busy || !isNative}><Search size={14}/> Search knowledge</button></form>
-          <p>{items.length} items</p><div className="library-grid">{items.slice(0, 80).map(item => <article className="library-card" key={item.id}>
+          <p>{items.length} items</p><div className="library-grid">{items.map(item => <article className="library-card" key={item.id}>
             {previews[item.id] && <img src={previews[item.id]} alt={item.description ?? item.title ?? item.name} />}
             <h3>{item.title ?? item.name ?? item.id}</h3><p>{item.description}</p><small>{item.source?.path ?? item.path}{item.source?.page ? ` · page ${item.source.page}` : item.citation?.pageStart ? ` · pages ${item.citation.pageStart}-${item.citation.pageEnd ?? item.citation.pageStart}` : ''}</small>
             {item.extractionStatus?.startsWith('protected') && <p role="note">Protected document: open with your authorized PDF reader. Its content is not indexed.</p>}
@@ -229,7 +234,6 @@ function Console() {
               setProjectContext(current => current.includes(item.path!) ? current : [...current, item.path!]);setNewProjectOpen(true);
             }}>New project with this</button>}
           </article>)}</div>
-          {items.length > 80 && <p>Showing the first 80 matches. Narrow the search to see more.</p>}
         </ProjectLibrary>}
         {activeTab === 'intake' && <div className="tab-content">
           <ProjectBrand key={selectedProject} projectId={selectedProject} projectName={selected?.name ?? 'Project'}
@@ -252,11 +256,11 @@ function Console() {
           if (!args || typeof args !== 'object' || Array.isArray(args)) throw new Error('Tool arguments must be a JSON object');
           setToolOutput(await bridgeRequest('tools.call', {name: toolName, arguments: args}));
         });}}>
-          <label>a2swe tool<select aria-label="a2swe tool" value={toolName} onChange={event => setToolName(event.target.value)}><option value="">Select a tool</option>{tools.map(tool => <option key={tool.name} value={tool.name}>{tool.name}</option>)}</select></label>
+          <label>a2swe tool<select aria-label="a2swe tool" value={toolName} disabled={busy} onChange={event => {setToolName(event.target.value);setToolOutput(undefined);}}><option value="">Select a tool</option>{tools.map(tool => <option key={tool.name} value={tool.name}>{tool.name}</option>)}</select></label>
           <p>{tools.find(tool => tool.name === toolName)?.description}</p><details><summary>Argument schema</summary><pre>{JSON.stringify(tools.find(tool => tool.name === toolName)?.inputSchema, null, 2)}</pre></details>
           <label>Arguments (JSON)<textarea aria-label="Tool arguments" rows={6} value={toolArguments} onChange={event => setToolArguments(event.target.value)}/></label>
           <p>Run tool executes the selected local operation as your OS user. Review write and render arguments before running.</p>
-          <button className="primary-button" disabled={!toolName || busy || !isNative}>Run tool</button>{toolOutput !== undefined && <pre>{JSON.stringify(toolOutput, null, 2)}</pre>}
+          <button className="primary-button" disabled={!toolName || busy || !isNative}>{busy ? 'Running…' : 'Run tool'}</button>{toolOutput !== undefined && <pre tabIndex={-1} id="tool-result" aria-label="Tool result">{JSON.stringify(toolOutput, null, 2)}</pre>}
         </form>}
       </section><aside className="activity-panel panel" hidden={['studio', 'review', 'library','narrative','wiki'].includes(activeTab)}><div className="activity-header"><Wrench size={15}/><h2>Tool activity</h2></div><Requests agent={scopedAgent}/>{scopedAgent.activities.map(activity =>
         <div key={activity.id} className="activity-item"><strong>{activity.name}</strong><span>{activity.status}</span>{activity.details && <details><summary>Details</summary><pre>{activity.details}</pre></details>}</div>)}</aside></div>
@@ -267,12 +271,27 @@ function Console() {
         setSelectedProject(launch.projectId);setPermissionMode(mode === 'auto' ? 'auto' : 'ask');setActiveTab('chat');setProjectContext([]);
         await refresh();await agent.refresh();
       }}/>}
-    {settingsOpen && <div className="settings-backdrop"><form className="settings-dialog" onSubmit={event => {event.preventDefault();if (!settings) return;void action(async () => {
-      const saved = await saveSettings(settings);await invoke('restart_bridge', {settings: saved});await refresh();await agent.refresh();setSettingsOpen(false);
-    });}}><h2>Local workspace</h2><label>Checkout path<input aria-label="Workspace path" value={settings?.workspace ?? ''} onChange={event => setSettings({...settings, workspace: event.target.value})}/></label>
-      <label>Node 26 executable (optional)<input aria-label="Node executable" value={settings?.nodePath ?? ''} onChange={event => setSettings({workspace: settings?.workspace ?? '', nodePath: event.target.value})}/></label>
+    {settingsOpen && <div className="settings-backdrop"><form className="settings-dialog" role="dialog" aria-label="Local workspace" onKeyDown={event => {if (event.key === 'Escape' && !busy) setSettingsOpen(false);}} onSubmit={event => {
+      event.preventDefault();
+      const fields = new FormData(event.currentTarget);
+      const workspace = String(fields.get('workspace')).trim();
+      const nodePath = String(fields.get('nodePath')).trim();
+      if (!workspace || busy) return;
+      void action(async () => {
+        const saved = await saveSettings({...settings, workspace, nodePath: nodePath || undefined});
+        setSettings(saved);
+        await invoke('restart_bridge', {settings: saved});
+        setConnection(value => value + 1);
+        if (settings?.workspace !== saved.workspace) {
+          setSelectedProject('');setSearchResults(null);setToolOutput(undefined);setPreviews({});setProjectContext([]);
+        }
+        await refresh();await agent.refresh();setSettingsOpen(false);
+      });
+    }}><h2>Local workspace</h2><label>Checkout path<input autoFocus required name="workspace" aria-label="Workspace path" defaultValue={settings?.workspace ?? ''}/></label>
+      <label>Node 26 executable (optional)<input name="nodePath" aria-label="Node executable" defaultValue={settings?.nodePath ?? ''}/></label>
       <p>Copilot uses your installed authentication. Media uses the selected checkout's shared Python environment and models.</p>
-      <button className="primary-button" disabled={!isNative || busy}>Save and reconnect</button><button type="button" className="secondary-button" onClick={() => setSettingsOpen(false)}>Cancel</button>
+      {agent.error && <p role="alert">{agent.error}</p>}
+      <button className="primary-button" disabled={!isNative || busy}>Save and reconnect</button><button type="button" disabled={busy} className="secondary-button" onClick={() => setSettingsOpen(false)}>Cancel</button>
       <button type="button" className="secondary-button" disabled={!isNative} onClick={() => void invoke('quit_app').catch(agent.reportError)}>Quit app</button>
     </form></div>}
   </div>;

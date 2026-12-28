@@ -119,6 +119,9 @@ const ALLOWED_METHODS: &[&str] = &[
     "review.open",
     "review.state",
     "review.studio",
+    "framegen.catalog",
+    "framegen.render",
+    "framegen.voice",
     "review.seek",
     "review.play",
     "review.pause",
@@ -516,6 +519,10 @@ impl BridgeManager {
             Duration::from_secs(2100)
         } else if method == "project.generate" {
             Duration::from_secs(600)
+        } else if method == "framegen.voice" {
+            Duration::from_secs(1200)
+        } else if method == "framegen.render" {
+            Duration::from_secs(640)
         } else if method == "review.studio" {
             Duration::from_secs(150)
         } else if method == "review.frame" || method == "review.spectrogram" {
@@ -939,6 +946,17 @@ pub fn run() {
             app.manage(manager);
             for config in &app.config().app.windows {
                 let _window = tauri::WebviewWindowBuilder::from_config(app, config)?.build()?;
+                if config.label == "main" {
+                    if let Some(monitor) = _window.current_monitor()? {
+                        let area = monitor.work_area();
+                        let size = _window.outer_size()?;
+                        if size.width > area.size.width || size.height > area.size.height {
+                            _window.maximize()?;
+                        } else {
+                            _window.center()?;
+                        }
+                    }
+                }
                 #[cfg(windows)]
                 if config.label == "main" {
                     use windows::Win32::Graphics::Dwm::{
