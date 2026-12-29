@@ -27,12 +27,16 @@ const SLUG = /^[a-z0-9][a-z0-9-]{0,127}$/;
 
 /**
  * Wiki indexes live in library/wiki/<wikiId>/wiki-index.json. Rendered media stays outside the checkout in
- * <mediaRoot>/<wikiId>-wiki/<slug>/release/, where mediaRoot is A2SWE_WIKI_MEDIA_ROOT or the checkout's sibling a2swe-deliverables.
+ * <mediaRoot>/<wikiId>-wiki/<slug>/release/. An explicit wiki root takes precedence over shared video storage.
  */
 export function wikiMediaRoot(workspace: string, env: NodeJS.ProcessEnv = process.env): string {
   const configured = env.A2SWE_WIKI_MEDIA_ROOT?.trim();
   if (configured && !path.isAbsolute(configured)) throw new Error('A2SWE_WIKI_MEDIA_ROOT must be an absolute path');
-  return path.resolve(configured || path.join(path.dirname(path.resolve(workspace)), 'a2swe-deliverables'));
+  if (configured) return path.resolve(configured);
+  const media = env.GENAI_MEDIA_ROOT?.trim();
+  if (media && !path.isAbsolute(media)) throw new Error('GENAI_MEDIA_ROOT must be an absolute path');
+  return media ? path.join(media, 'video', 'a2swe', 'wiki')
+    : path.join(path.dirname(path.resolve(workspace)), 'a2swe-deliverables');
 }
 
 export async function discoverWikis(workspace: string, env: NodeJS.ProcessEnv = process.env): Promise<Wiki[]> {

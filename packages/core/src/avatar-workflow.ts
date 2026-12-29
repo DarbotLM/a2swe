@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { digest, sha256File } from './canonical.ts';
+import { publishMedia } from './media-remotion.ts';
 import { validate } from './contracts.ts';
 import type { RenderTheme } from './contracts.ts';
 import { validateBobContract, validateSpeechPermissions } from './bob-narrative.ts';
@@ -280,6 +281,8 @@ export async function produceAvatarProject(
   });
   await writeFile(path.join(outputDirectory, 'video-acceptance.json'), JSON.stringify(videoQc, null, 2) + '\n');
   if (!videoQc.passed) throw new Error(`avatar_video_acceptance_failed: ${videoQc.errors.join('; ')}`);
+  await publishMedia(videoPath, project);
+  if (audio) await publishMedia(audio, project);
   const manifest = {
     ...plan,
     runId,

@@ -10,8 +10,8 @@ generating evidence-bound status updates, briefings, and explainer packages for 
 named agent and its project, company, market, licenses, consumption, trends,
 codebase, brand, health, perception, or leadership.
 
-Distribution is outside a2swe. The repository does not publish outputs, authorize
-sharing, perform redistribution checks, or confer usage rights.
+Configuring output storage does not authorize distribution. Operators remain
+responsible for sharing decisions, redistribution checks, and usage rights.
 
 The current code centers on a local Node/TypeScript core in `packages/core/src`.
 It validates contracts, assembles release packages, generates a core-managed 1080p
@@ -214,6 +214,19 @@ Each selected asset contains:
 
 Only a rejected asset blocks generation. `AssetRecord` and `LibraryEntry` no longer
 carry embedded approval or rights fields.
+
+## Changelog
+
+### Unreleased
+
+Set `GENAI_MEDIA_ROOT` to an accessible absolute directory to keep verified
+copies of finished narration and video under `audio/a2swe/<project>` and
+`video/a2swe/<project>`. FrameGen Studio and the native plugin keep project
+files available for playback. A digest in each shared filename distinguishes
+different renders. Unset the variable to keep project outputs local.
+
+Wiki media uses `video/a2swe/wiki` under the shared root unless
+`A2SWE_WIKI_MEDIA_ROOT` is set.
 
 ## Release outputs
 

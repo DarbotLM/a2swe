@@ -11,6 +11,7 @@ import { digest, sha256File } from './canonical.ts';
 import { validateContentAgainstDomain } from './contracts.ts';
 import type { ContentIR, RenderSpec, ApprovalManifest, DomainPack } from './contracts.ts';
 import { probeMedia } from './media-analysis.ts';
+import { publishMedia } from './media-remotion.ts';
 import { branchPrefix, containedFile, jsonFile, optionalJson, primaryFormats, receipt } from './narrative-review.ts';
 import type { VariantResult } from './narrative-review.ts';
 import { runMedia, scoreNarration } from './narrative-speech.ts';
@@ -357,6 +358,7 @@ export async function produceBranch(project: string, run: string, id: NarrativeV
       )
     );
     await writeFile(path.join(stage, 'manifest.json'), JSON.stringify(row, null, 2) + '\n');
+    await publishMedia(path.join(stage, localFormats.mp4), project);
     await rename(stage, target);
     return row;
   } finally {

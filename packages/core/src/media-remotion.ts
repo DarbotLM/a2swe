@@ -1,12 +1,12 @@
 import { cpSync, createReadStream, existsSync, mkdtempSync, readFileSync, readdirSync, rmdirSync, symlinkSync, unlinkSync } from 'node:fs';
-import { readFile, mkdir, mkdtemp, writeFile, copyFile, rm, rename } from 'node:fs/promises';
+import { constants, readFile, mkdir, mkdtemp, writeFile, copyFile, rm, rename, realpath } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { createHash, randomInt } from 'node:crypto';
 import { createServer } from 'node:net';
 import { homedir, tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { digest, sha256 } from './canonical.ts';
+import { digest, sha256, sha256File, safeRelativePath } from './canonical.ts';
 import { brandTokens } from './brand.ts';
 import type { ContentIR, RenderSpec } from './contracts.ts';
 import { validate } from './contracts.ts';
@@ -28,6 +28,33 @@ interface ResolvedAsset {
 const REMOTION_MP4_ADAPTER = 'a2swe-remotion-mp4-adapter-15';
 export const MP4_ADAPTER = REMOTION_MP4_ADAPTER;
 const REPOSITORY_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
+
+// Review and playback use project-relative paths. Publish only finished media.
+export async function publishMedia(file: string, project: string): Promise<string | undefined> {
+  const root = process.env.GENAI_MEDIA_ROOT?.trim();
+  if (!root) return;
+  if (!path.isAbsolute(root)) throw new Error('GENAI_MEDIA_ROOT must be an absolute directory');
+  const id = path.basename(project);
+  if (!safeRelativePath(id)) throw new Error('Invalid media project name');
+  const { name, ext } = path.parse(file);
+  const kind = /^(\.mp4|\.webm|\.mov|\.mkv)$/i.test(ext) ? 'video' : 'audio';
+  let folder = await realpath(root);
+  for (const part of [kind, 'a2swe', id]) {
+    folder = path.join(folder, part);
+    await mkdir(folder, {recursive:true});
+    if (path.relative(folder, await realpath(folder))) throw new Error('Unexpected media directory link');
+  }
+  const hash = await sha256File(file);
+  const target = path.join(folder, name + '-' + hash.slice(0, 16) + ext);
+  try {
+    await copyFile(file, target, constants.COPYFILE_EXCL);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
+  }
+  if (path.relative(target, await realpath(target)) || await sha256File(target) !== hash)
+    throw new Error('Published media failed verification at ' + target);
+  return target;
+}
 interface VoiceProfile {
   id: string; name: string; language: 'a' | 'b'; speed: number;
   voiceId?: string;
@@ -2090,6 +2117,7 @@ export async function renderProjectAudio(projectDirectory: string, engine: strin
       metadata.producer = path.relative(target, producer).split(path.sep).join('/');
       metadata.producerSha256 = sha256(Buffer.from(readTextInput(import.meta.url)));
       await writeFile(path.join(target, output.metadata), stableJson(metadata));
+      await publishMedia(path.join(target, output.audio), projectDirectory);
     }
     const comparison = { schemaVersion: '1.0.0', profile, narrationSha256: sha256(narration),
       voiceTensorSha256: expectedVoiceDigest, phonemesSha256: expectedPhonemes, cleanup: 'off',
@@ -2144,6 +2172,8 @@ export async function renderEncodedMp4(releaseRoot: string, content: ContentIR):
     if (!bytes.length) throw new Error(`mp4_render_empty_output: ${relative}`);
     files.push({ format: 'remotion', path: `outputs/remotion/${relative}`, mediaType, bytes, adapter: REMOTION_MP4_ADAPTER });
   }
+  await publishMedia(path.join(root, 'public', 'assets', contentId, 'audio.wav'), contentId);
+  await publishMedia(path.join(root, 'dist', 'render.mp4'), contentId);
   return files;
 }
 

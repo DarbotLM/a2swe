@@ -60,7 +60,27 @@ internal static class Program
             return 1;
         }
     }
-    static Task<JsonObject> ProduceExisting(string id) { Project = Scoped(Workspace, "projects/" + id); return Produce(id); }
+    static async Task<JsonObject> ProduceExisting(string id)
+    {
+        Project = Scoped(Workspace, "projects/" + id);
+        var result = await Produce(id);
+        var media = Environment.GetEnvironmentVariable("GENAI_MEDIA_ROOT")?.Trim();
+        if (string.IsNullOrEmpty(media)) return result;
+        if (!Path.IsPathFullyQualified(media) || !Directory.Exists(media))
+            throw new IOException("GENAI_MEDIA_ROOT must be an accessible absolute directory.");
+
+        foreach (var (kind, relative) in new[] { ("audio", "audio/narration.wav"), ("video", "movie.mp4") })
+        {
+            var source = Scoped(Output, relative);
+            var hash = Hash(source);
+            var name = Path.GetFileNameWithoutExtension(source) + "-" + hash[..16] + Path.GetExtension(source);
+            var destination = Scoped(media, $"{kind}/a2swe/{id}/{name}", false);
+            Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+            if (!File.Exists(destination)) File.Copy(source, destination);
+            if (Hash(destination) != hash) throw new IOException($"Published {kind} failed verification.");
+        }
+        return result;
+    }
     static JsonObject CreateManifest()
     {
         var manifest = new PluginManifest(

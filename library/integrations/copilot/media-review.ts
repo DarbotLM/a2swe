@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { validate } from '../../../packages/core/src/contracts.ts';
 import { sha256File } from '../../../packages/core/src/canonical.ts';
+import { publishMedia } from '../../../packages/core/src/media-remotion.ts';
 import { findEpisodeDirectory, RECORDING_DISCLOSURE, reviewAgentYankersEpisode } from '../../../packages/core/src/agentyankers-review.ts';
 import type { EpisodeReview } from '../../../packages/core/src/agentyankers-review.ts';
 import { readJsonFile, safePath, toRepoRelative } from './helpers.ts';
@@ -446,7 +447,7 @@ export class MediaReviewService {
         await this.ffmpeg(['-nostdin','-v','error','-n','-protocol_whitelist','file','-ss',String(Number(start)/media.fps!),
           '-i',input,'-t',String(duration),'-map','0:a:0','-ar','24000','-ac','1','-c:a','pcm_s16le',source],AbortSignal.timeout(60000));
       }
-      const result = await voiceWorker({engine,source,output,text,voice});
+      const result = await voiceWorker({engine,source,output,text,voice,projectManaged:true});
       if (result.engine !== engine) throw new Error('Unexpected voice engine');
       if (!['speak','clean'].includes(tool.action)) return result;
       if (!result.sha256 || result.sha256 !== await sha256File(output)) throw new Error('Voice output digest mismatch');
@@ -458,9 +459,10 @@ export class MediaReviewService {
       }
       const file = path.join(dir,engine+'-'+path.basename(output));
       await cp(output,file,{force:false,errorOnExist:true});
+      const publishedPath = await publishMedia(file, projectId);
       const id = this.registerAsset(file,'audio/wav');
       this.voiceTracks.set(id,{reviewId,file,digest:result.sha256});
-      return {...result,id,path:toRepoRelative(this.workspace,file),url:this.baseUrl+'/view/'+this.readGrant+'/media/'+id};
+      return {...result,id,path:toRepoRelative(this.workspace,file),publishedPath,url:this.baseUrl+'/view/'+this.readGrant+'/media/'+id};
     } finally {
       this.voiceBusy = false;
       if (temp) await rm(temp,{recursive:true,force:true,maxRetries:3});
@@ -503,7 +505,8 @@ export class MediaReviewService {
         if (error.code === 'EEXIST') throw new Error('A cut with that name already exists. Choose a new name.');
         throw error;
       });
-      return {path:toRepoRelative(this.workspace,output), ...info};
+      const publishedPath = await publishMedia(output, projectId);
+      return {path:toRepoRelative(this.workspace,output), publishedPath, ...info};
     } finally {
       await rm(temp,{force:true,maxRetries:3});
     }
