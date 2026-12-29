@@ -1,0 +1,443 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "progressive-agent-analysis",
+  "generatedAt": "2026-12-09T02:32:45.780Z",
+  "source": "release",
+  "contentDigest": "cf96c811d079f98b21d4a16f4e2836284f55c3c7ea5063c6bea52c879aa31e0d",
+  "domainDigest": "3fb9f40efeed6b78fca0abbdfdd63766db493e8c5a979e44e63f44c3ba7bb319",
+  "declaredDistribution": "internal",
+  "derivedDistribution": "internal",
+  "effectiveDistribution": "internal",
+  "model": {
+    "id": "a2swe-sentence-embedding",
+    "repository": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "dimensions": 384
+  },
+  "profiles": {
+    "path": "library/assets/alignment/audience-profiles.json",
+    "digest": "cb096e2fb4d0569fce00b636ad65ff5a443f1213c60793605f6fa171d354933b"
+  },
+  "thresholds": {
+    "weakGrounding": 0.45,
+    "leakSimilarity": 0.6,
+    "leakMargin": 0.08,
+    "visualAligned": 0.45,
+    "visualWeak": 0.3,
+    "lowRelevance": 0.18
+  },
+  "sources": [
+    {
+      "sourceId": "src-runtime-receipt",
+      "title": "Contoso IT Helpdesk runtime analysis receipt",
+      "host": "",
+      "distribution": "internal",
+      "basis": "explicit"
+    },
+    {
+      "sourceId": "src-claims-receipt",
+      "title": "Claims Assistant conversation analysis receipt",
+      "host": "",
+      "distribution": "internal",
+      "basis": "explicit"
+    }
+  ],
+  "audiences": {
+    "internal": {
+      "audience": "internal",
+      "label": "Internal: account team and leadership",
+      "ready": true,
+      "readiness": 1,
+      "blockers": [],
+      "warnings": [
+        "runtime-outcomes: weakly grounded sentence (0.29): \"Several findings can occur in one session, so this is not a simple pass-fail score.\"",
+        "runtime-configuration: weakly grounded sentence (0.25): \"This is integration evidence, not proof of a model failure.\"",
+        "runtime-remediation: weakly grounded sentence (0.449): \"Stabilize dependencies, make tool identifiers unique, repair missing records, restore Dataverse, and retest escalation and abandonment.\"",
+        "runtime-remediation: weakly grounded sentence (0.324): \"Recheck affected conversations and latency in the next review.\"",
+        "Scene title: what is shown does not match what is said (0.26)."
+      ],
+      "eligibleEvidence": 16,
+      "totalEvidence": 16,
+      "leadClaim": "c-runtime-outcomes",
+      "recommendedOrder": [
+        "runtime-dependencies",
+        "runtime-configuration",
+        "runtime-remediation",
+        "runtime-outcomes"
+      ],
+      "sections": [
+        {
+          "sectionId": "runtime-dependencies",
+          "title": "2. The latency tail is operational",
+          "relevance": 0.248,
+          "intent": "customer-signals",
+          "grounding": 0.562,
+          "decision": 0.261,
+          "eligibleClaims": 1,
+          "claims": 1,
+          "leakage": 0,
+          "score": 0.522,
+          "rank": 1,
+          "weakSentences": []
+        },
+        {
+          "sectionId": "runtime-configuration",
+          "title": "3. Grounding and configuration",
+          "relevance": 0.273,
+          "intent": "decision",
+          "grounding": 0.49,
+          "decision": 0.211,
+          "eligibleClaims": 1,
+          "claims": 1,
+          "leakage": 0,
+          "score": 0.467,
+          "rank": 2,
+          "weakSentences": [
+            {
+              "text": "This is integration evidence, not proof of a model failure.",
+              "grounding": 0.25
+            }
+          ]
+        },
+        {
+          "sectionId": "runtime-remediation",
+          "title": "4. Remediate, then remeasure",
+          "relevance": 0.223,
+          "intent": "blockers",
+          "grounding": 0.387,
+          "decision": 0.36,
+          "eligibleClaims": 1,
+          "claims": 1,
+          "leakage": 0,
+          "score": 0.429,
+          "rank": 3,
+          "weakSentences": [
+            {
+              "text": "Stabilize dependencies, make tool identifiers unique, repair missing records, restore Dataverse, and retest escalation and abandonment.",
+              "grounding": 0.449
+            },
+            {
+              "text": "Recheck affected conversations and latency in the next review.",
+              "grounding": 0.324
+            }
+          ]
+        },
+        {
+          "sectionId": "runtime-outcomes",
+          "title": "1. Outcomes and concentration",
+          "relevance": 0.212,
+          "intent": "engagement-progress",
+          "grounding": 0.547,
+          "decision": 0.102,
+          "eligibleClaims": 2,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0.404,
+          "rank": 4,
+          "weakSentences": [
+            {
+              "text": "Several findings can occur in one session, so this is not a simple pass-fail score.",
+              "grounding": 0.29
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "c-runtime-outcomes",
+          "text": "Seven conversations resolved, three were abandoned, two escalated, and one ended with no recorded outcome.",
+          "eligible": true,
+          "relevance": 0.277,
+          "intent": "engagement-progress",
+          "support": 0.389,
+          "decision": 0.085,
+          "score": 0.351,
+          "rank": 1
+        },
+        {
+          "claimId": "c-runtime-dependencies",
+          "text": "Nine tool calls included a 30,500 millisecond WorkdayServer request-time-off step plus connector timeout, rate-limit, and missing-record failures.",
+          "eligible": true,
+          "relevance": 0.249,
+          "intent": "accountability",
+          "support": 0.295,
+          "decision": 0.222,
+          "score": 0.315,
+          "rank": 2
+        },
+        {
+          "claimId": "c-runtime-remediation",
+          "text": "The runtime recommendations call for connector verification, unique tool identifiers, and added topic, knowledge, or evaluation coverage for escalation paths.",
+          "eligible": true,
+          "relevance": 0.201,
+          "intent": "governance",
+          "support": 0.322,
+          "decision": 0.23,
+          "score": 0.286,
+          "rank": 3
+        },
+        {
+          "claimId": "c-runtime-findings",
+          "text": "Seven of thirteen analyzed conversations carried findings, totaling ten observations across nine finding types.",
+          "eligible": true,
+          "relevance": 0.179,
+          "intent": "decision",
+          "support": 0.384,
+          "decision": 0.052,
+          "score": 0.249,
+          "rank": 4
+        },
+        {
+          "claimId": "c-runtime-configuration",
+          "text": "The runtime evidence identifies duplicate tool identifiers and failed Dataverse knowledge retrieval alongside connector and step failures.",
+          "eligible": true,
+          "relevance": 0.136,
+          "intent": "accountability",
+          "support": 0.406,
+          "decision": 0.105,
+          "score": 0.222,
+          "rank": 5
+        },
+        {
+          "claimId": "c-runtime-coverage",
+          "text": "The Contoso IT Helpdesk runtime snapshot covers thirteen analyzed conversations from sixteen reported transcripts.",
+          "eligible": true,
+          "relevance": 0.161,
+          "intent": "customer-signals",
+          "support": 0.341,
+          "decision": 0.019,
+          "score": 0.206,
+          "rank": 6
+        }
+      ],
+      "leakage": []
+    },
+    "external": {
+      "audience": "external",
+      "label": "External: customer and partner executives",
+      "ready": false,
+      "readiness": 0,
+      "blockers": [
+        "Claim c-runtime-coverage cites 1 internal-only evidence span(s): Contoso IT Helpdesk runtime analysis receipt.",
+        "Claim c-runtime-outcomes cites 1 internal-only evidence span(s): Contoso IT Helpdesk runtime analysis receipt.",
+        "Claim c-runtime-findings cites 1 internal-only evidence span(s): Contoso IT Helpdesk runtime analysis receipt.",
+        "Claim c-runtime-dependencies cites 5 internal-only evidence span(s): Contoso IT Helpdesk runtime analysis receipt.",
+        "Claim c-runtime-configuration cites 2 internal-only evidence span(s): Contoso IT Helpdesk runtime analysis receipt.",
+        "Claim c-runtime-remediation cites 3 internal-only evidence span(s): Contoso IT Helpdesk runtime analysis receipt.",
+        "runtime-configuration narration restates internal-only evidence (Contoso IT Helpdesk runtime analysis receipt, similarity 0.657): \"Four knowledge searches ran, but Dataverse failed.\""
+      ],
+      "warnings": [
+        "runtime-outcomes: weakly grounded sentence (0.29): \"Several findings can occur in one session, so this is not a simple pass-fail score.\"",
+        "runtime-configuration: weakly grounded sentence (0.25): \"This is integration evidence, not proof of a model failure.\"",
+        "runtime-remediation: weakly grounded sentence (0.449): \"Stabilize dependencies, make tool identifiers unique, repair missing records, restore Dataverse, and retest escalation and abandonment.\"",
+        "runtime-remediation: weakly grounded sentence (0.324): \"Recheck affected conversations and latency in the next review.\"",
+        "Scene title: what is shown does not match what is said (0.26)."
+      ],
+      "eligibleEvidence": 0,
+      "totalEvidence": 16,
+      "leadClaim": null,
+      "recommendedOrder": [
+        "runtime-configuration",
+        "runtime-dependencies",
+        "runtime-outcomes",
+        "runtime-remediation"
+      ],
+      "sections": [
+        {
+          "sectionId": "runtime-configuration",
+          "title": "3. Grounding and configuration",
+          "relevance": 0.248,
+          "intent": "joint-actions",
+          "grounding": 0.49,
+          "decision": 0.211,
+          "eligibleClaims": 0,
+          "claims": 1,
+          "leakage": 1,
+          "score": 0,
+          "rank": 1,
+          "weakSentences": [
+            {
+              "text": "This is integration evidence, not proof of a model failure.",
+              "grounding": 0.25
+            }
+          ]
+        },
+        {
+          "sectionId": "runtime-dependencies",
+          "title": "2. The latency tail is operational",
+          "relevance": 0.34,
+          "intent": "risk-mitigation",
+          "grounding": 0.562,
+          "decision": 0.261,
+          "eligibleClaims": 0,
+          "claims": 1,
+          "leakage": 0,
+          "score": 0,
+          "rank": 2,
+          "weakSentences": []
+        },
+        {
+          "sectionId": "runtime-outcomes",
+          "title": "1. Outcomes and concentration",
+          "relevance": 0.239,
+          "intent": "outcomes",
+          "grounding": 0.547,
+          "decision": 0.102,
+          "eligibleClaims": 0,
+          "claims": 2,
+          "leakage": 0,
+          "score": 0,
+          "rank": 3,
+          "weakSentences": [
+            {
+              "text": "Several findings can occur in one session, so this is not a simple pass-fail score.",
+              "grounding": 0.29
+            }
+          ]
+        },
+        {
+          "sectionId": "runtime-remediation",
+          "title": "4. Remediate, then remeasure",
+          "relevance": 0.275,
+          "intent": "joint-actions",
+          "grounding": 0.387,
+          "decision": 0.36,
+          "eligibleClaims": 0,
+          "claims": 1,
+          "leakage": 0,
+          "score": 0,
+          "rank": 4,
+          "weakSentences": [
+            {
+              "text": "Stabilize dependencies, make tool identifiers unique, repair missing records, restore Dataverse, and retest escalation and abandonment.",
+              "grounding": 0.449
+            },
+            {
+              "text": "Recheck affected conversations and latency in the next review.",
+              "grounding": 0.324
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "c-runtime-configuration",
+          "text": "The runtime evidence identifies duplicate tool identifiers and failed Dataverse knowledge retrieval alongside connector and step failures.",
+          "eligible": false,
+          "relevance": 0.191,
+          "intent": "capabilities",
+          "support": 0.406,
+          "decision": 0.105,
+          "score": 0,
+          "rank": 1
+        },
+        {
+          "claimId": "c-runtime-coverage",
+          "text": "The Contoso IT Helpdesk runtime snapshot covers thirteen analyzed conversations from sixteen reported transcripts.",
+          "eligible": false,
+          "relevance": 0.132,
+          "intent": "risk-mitigation",
+          "support": 0.341,
+          "decision": 0.019,
+          "score": 0,
+          "rank": 2
+        },
+        {
+          "claimId": "c-runtime-dependencies",
+          "text": "Nine tool calls included a 30,500 millisecond WorkdayServer request-time-off step plus connector timeout, rate-limit, and missing-record failures.",
+          "eligible": false,
+          "relevance": 0.194,
+          "intent": "risk-mitigation",
+          "support": 0.295,
+          "decision": 0.222,
+          "score": 0,
+          "rank": 3
+        },
+        {
+          "claimId": "c-runtime-findings",
+          "text": "Seven of thirteen analyzed conversations carried findings, totaling ten observations across nine finding types.",
+          "eligible": false,
+          "relevance": 0.145,
+          "intent": "joint-actions",
+          "support": 0.384,
+          "decision": 0.052,
+          "score": 0,
+          "rank": 4
+        },
+        {
+          "claimId": "c-runtime-outcomes",
+          "text": "Seven conversations resolved, three were abandoned, two escalated, and one ended with no recorded outcome.",
+          "eligible": false,
+          "relevance": 0.236,
+          "intent": "joint-actions",
+          "support": 0.389,
+          "decision": 0.085,
+          "score": 0,
+          "rank": 5
+        },
+        {
+          "claimId": "c-runtime-remediation",
+          "text": "The runtime recommendations call for connector verification, unique tool identifiers, and added topic, knowledge, or evaluation coverage for escalation paths.",
+          "eligible": false,
+          "relevance": 0.328,
+          "intent": "joint-actions",
+          "support": 0.322,
+          "decision": 0.23,
+          "score": 0,
+          "rank": 6
+        }
+      ],
+      "leakage": [
+        {
+          "kind": "narration",
+          "location": "runtime-configuration",
+          "text": "Four knowledge searches ran, but Dataverse failed.",
+          "reason": "restates internal-only evidence",
+          "similarity": 0.657,
+          "source": "Contoso IT Helpdesk runtime analysis receipt"
+        }
+      ]
+    }
+  },
+  "audiovisual": {
+    "status": "measured",
+    "meanSimilarity": 0.507,
+    "scenes": [
+      {
+        "sceneId": "title",
+        "kind": "title",
+        "visual": null,
+        "similarity": 0.26,
+        "status": "misaligned"
+      },
+      {
+        "sceneId": "runtime-outcomes",
+        "kind": "section",
+        "visual": "mermaid",
+        "similarity": 0.593,
+        "status": "aligned"
+      },
+      {
+        "sceneId": "runtime-dependencies",
+        "kind": "section",
+        "visual": "mermaid",
+        "similarity": 0.564,
+        "status": "aligned"
+      },
+      {
+        "sceneId": "runtime-configuration",
+        "kind": "section",
+        "visual": "marp",
+        "similarity": 0.553,
+        "status": "aligned"
+      },
+      {
+        "sceneId": "runtime-remediation",
+        "kind": "section",
+        "visual": "mermaid",
+        "similarity": 0.565,
+        "status": "aligned"
+      }
+    ]
+  }
+}

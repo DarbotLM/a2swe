@@ -1,0 +1,345 @@
+{
+  "schemaVersion": "1.0.0",
+  "agent": {
+    "name": "Contoso IT Helpdesk",
+    "id": "8f6b2c1e-3d4a-4b5c-9e7f-1a2b3c4d5e6f",
+    "environmentUrl": ""
+  },
+  "source": {
+    "fileName": "Runtime_Analysis_Contoso_IT_He.html",
+    "sha256": "ec9b8fe347e28a725dfb0e0e36803b873a3069ad07e51804ffcdc23217b375fa",
+    "reportedTranscriptWindow": "2026-11-08/2026-12-08",
+    "generatedAt": "2026-12-08T12:30:00-08:00"
+  },
+  "method": {
+    "parser": "JSON.parse of the report arc-data script element",
+    "aggregation": "Dashboard merge semantics: sum transcript counters, merge findings by typeKey, and group tool and knowledge records by stable key",
+    "estimatePolicy": "No figures are estimated; source and derived aggregate values are kept separate"
+  },
+  "coverage": {
+    "reportedTranscripts": 16,
+    "analyzedTranscripts": 13,
+    "skippedTranscripts": 1,
+    "unreadableTranscripts": 2,
+    "configuredComponents": 22,
+    "componentRows": 23
+  },
+  "results": {
+    "conversationsAnalyzed": 13,
+    "conversationsWithFindings": 7,
+    "findingObservations": 10,
+    "uniqueFindingTypes": 9,
+    "findingConversationRatePercent": 53.8,
+    "totalToolCalls": 9,
+    "totalKnowledgeSearches": 4,
+    "outcomes": [
+      {
+        "name": "Abandoned",
+        "count": 3
+      },
+      {
+        "name": "Escalated",
+        "count": 2
+      },
+      {
+        "name": "None",
+        "count": 1
+      },
+      {
+        "name": "Resolved",
+        "count": 7
+      }
+    ],
+    "channels": [
+      {
+        "name": "msteams",
+        "count": 6
+      },
+      {
+        "name": "webchat",
+        "count": 5
+      },
+      {
+        "name": "pva-autonomous",
+        "count": 1
+      },
+      {
+        "name": "pva-studio",
+        "count": 1
+      }
+    ]
+  },
+  "latency": {
+    "replySamples": 16,
+    "minimumReplyMs": 350,
+    "medianReplyMs": 2450,
+    "averageReplyMs": 7359,
+    "maximumReplyMs": 42500,
+    "totalMeasuredStepMs": 49040
+  },
+  "findings": [
+    {
+      "typeKey": "escalation␟Escalated␟",
+      "type": "Escalated to a human",
+      "category": "Escalation",
+      "count": 2,
+      "affectedConversations": 2,
+      "rootCause": "The conversation was handed to a human. Not a hard failure, but a missed deflection.",
+      "recommendation": "Inspect the paths that escalate and add topic, knowledge or evaluation coverage for those intents.",
+      "failedComponent": null
+    },
+    {
+      "typeKey": "config␟ToolIdentifierConflict␟tool identifier 'getleavebalance' is used by 2 tools ({id}).",
+      "type": "ToolIdentifierConflict",
+      "category": "Configuration",
+      "count": 1,
+      "affectedConversations": 1,
+      "rootCause": "Two or more tools share the same identifier, so the planner cannot tell them apart.",
+      "recommendation": "Rename the conflicting tools or actions so every identifier is unique, then re-publish the agent.",
+      "failedComponent": null
+    },
+    {
+      "typeKey": "connector␟GatewayTimeout␟",
+      "type": "GatewayTimeout",
+      "category": "Connector",
+      "count": 1,
+      "affectedConversations": 1,
+      "rootCause": "A connector returned an error trace during the conversation.",
+      "recommendation": "Verify the connector endpoint, its authentication, and the shape of the request being sent.",
+      "failedComponent": null
+    },
+    {
+      "typeKey": "knowledge␟Dataverse␟",
+      "type": "Dataverse failed",
+      "category": "Knowledge",
+      "count": 1,
+      "affectedConversations": 1,
+      "rootCause": "A knowledge search failed or returned nothing usable, so the agent had nothing to ground its answer on.",
+      "recommendation": "Check the knowledge source is reachable and indexed, and review the knowledge usage view for sources that are searched but never cited.",
+      "failedComponent": "Dataverse"
+    },
+    {
+      "typeKey": "rai␟ContentFiltered␟JailBreak",
+      "type": "Content blocked (ContentFiltered/Jailbreak)",
+      "category": "ContentRai",
+      "count": 1,
+      "affectedConversations": 1,
+      "rootCause": "The response was blocked by Responsible AI or a content-filter policy.",
+      "recommendation": "Review the triggering prompt and instructions, then adjust the content or apply an approved mitigation.",
+      "failedComponent": null
+    },
+    {
+      "typeKey": "step␟Action|GetLeaveBalance␟ConnectorActionFailed/NotFound",
+      "type": "Step failed: GetLeaveBalance",
+      "category": "StepFailure",
+      "count": 1,
+      "affectedConversations": 1,
+      "rootCause": "The target record, table or endpoint the action referenced does not exist.",
+      "recommendation": "Confirm the referenced resource exists in this environment and that the identifier is not carried over from another environment.",
+      "failedComponent": "GetLeaveBalance"
+    },
+    {
+      "typeKey": "step␟Mcp|WorkdayServer · request_time_off␟",
+      "type": "Step failed: WorkdayServer · request_time_off",
+      "category": "StepFailure",
+      "count": 1,
+      "affectedConversations": 1,
+      "rootCause": "A plan step returned a failed state while the agent was executing it.",
+      "recommendation": "Open this step in the agent debugger and verify its configuration and the inputs it received.",
+      "failedComponent": "WorkdayServer · request_time_off"
+    },
+    {
+      "typeKey": "toolcall␟Get leave balance␟employee record {n} was not found (request {id}).",
+      "type": "Get leave balance failed",
+      "category": "Connector",
+      "count": 1,
+      "affectedConversations": 1,
+      "rootCause": "The target record, table or endpoint the action referenced does not exist.",
+      "recommendation": "Confirm the referenced resource exists in this environment and that the identifier is not carried over from another environment.",
+      "failedComponent": "Get leave balance"
+    },
+    {
+      "typeKey": "toolcall␟get_holidays␟429 toomanyrequests: rate limit exceeded, retry after 20 s",
+      "type": "get_holidays failed",
+      "category": "Connector",
+      "count": 1,
+      "affectedConversations": 1,
+      "rootCause": "The dependency rejected calls because a rate limit was exceeded.",
+      "recommendation": "Reduce call volume, batch requests, or stagger retries. Check whether a loop is calling the tool more often than intended.",
+      "failedComponent": "get_holidays"
+    }
+  ],
+  "tools": [
+    {
+      "key": "Mcp|WorkdayServer · request_time_off",
+      "kind": "Mcp",
+      "name": "WorkdayServer · request_time_off",
+      "calls": 1,
+      "conversationReach": 1,
+      "failureCount": 0,
+      "totalMs": 30500,
+      "avgMs": 30500
+    },
+    {
+      "key": "Knowledge|UniversalSearchTool",
+      "kind": "Knowledge",
+      "name": "UniversalSearchTool",
+      "calls": 3,
+      "conversationReach": 3,
+      "failureCount": 0,
+      "totalMs": 8300,
+      "avgMs": 2766.7
+    },
+    {
+      "key": "Tool|Reasoning",
+      "kind": "Tool",
+      "name": "Reasoning",
+      "calls": 1,
+      "conversationReach": 1,
+      "failureCount": 0,
+      "totalMs": 6750,
+      "avgMs": 6750
+    },
+    {
+      "key": "Agent|PayrollAgent",
+      "kind": "Agent",
+      "name": "PayrollAgent",
+      "calls": 1,
+      "conversationReach": 1,
+      "failureCount": 0,
+      "totalMs": 4250,
+      "avgMs": 4250
+    },
+    {
+      "key": "Action|CreateOnboardingTasks",
+      "kind": "Action",
+      "name": "CreateOnboardingTasks",
+      "calls": 1,
+      "conversationReach": 1,
+      "failureCount": 0,
+      "totalMs": 4210,
+      "avgMs": 4210
+    },
+    {
+      "key": "Mcp|get_holidays",
+      "kind": "Mcp",
+      "name": "get_holidays",
+      "calls": 1,
+      "conversationReach": 1,
+      "failureCount": 0,
+      "totalMs": 1520,
+      "avgMs": 1520
+    },
+    {
+      "key": "Action|Get leave balance",
+      "kind": "Action",
+      "name": "Get leave balance",
+      "calls": 1,
+      "conversationReach": 1,
+      "failureCount": 0,
+      "totalMs": 812,
+      "avgMs": 812
+    }
+  ],
+  "knowledge": [
+    {
+      "key": "File|Benefits Guide.pdf",
+      "name": "Benefits Guide.pdf",
+      "sourceType": "File",
+      "configured": true,
+      "retrievedSearches": 1,
+      "selectedConversations": 1,
+      "citedAnswers": 0,
+      "pagesReturned": 0,
+      "totalMs": 0
+    },
+    {
+      "key": "Public website|Contoso public site",
+      "name": "Contoso public site",
+      "sourceType": "Public website",
+      "configured": true,
+      "retrievedSearches": 1,
+      "selectedConversations": 1,
+      "citedAnswers": 0,
+      "pagesReturned": 0,
+      "totalMs": 0
+    },
+    {
+      "key": "Uploaded file|cr4a1_hrAgent.file.ExpensePolicy_7Kd",
+      "name": "cr4a1_hrAgent.file.ExpensePolicy_7Kd",
+      "sourceType": "Uploaded file",
+      "configured": true,
+      "retrievedSearches": 1,
+      "selectedConversations": 1,
+      "citedAnswers": 1,
+      "pagesReturned": 0,
+      "totalMs": 0
+    },
+    {
+      "key": "Knowledge source|cr4a1_hrAgent.topic.Holidays_9aB",
+      "name": "cr4a1_hrAgent.topic.Holidays_9aB",
+      "sourceType": "Knowledge source",
+      "configured": true,
+      "retrievedSearches": 0,
+      "selectedConversations": 1,
+      "citedAnswers": 0,
+      "pagesReturned": 0,
+      "totalMs": 0
+    },
+    {
+      "key": "SharePoint|HR Policies",
+      "name": "HR Policies",
+      "sourceType": "SharePoint",
+      "configured": true,
+      "retrievedSearches": 1,
+      "selectedConversations": 1,
+      "citedAnswers": 1,
+      "pagesReturned": 0,
+      "totalMs": 0
+    },
+    {
+      "key": "Dataverse|Legacy FAQ",
+      "name": "Legacy FAQ",
+      "sourceType": "Dataverse",
+      "configured": true,
+      "retrievedSearches": 0,
+      "selectedConversations": 1,
+      "citedAnswers": 0,
+      "pagesReturned": 0,
+      "totalMs": 0
+    },
+    {
+      "key": "OneDrive|Onboarding Checklist",
+      "name": "Onboarding Checklist",
+      "sourceType": "OneDrive",
+      "configured": true,
+      "retrievedSearches": 0,
+      "selectedConversations": 0,
+      "citedAnswers": 0,
+      "pagesReturned": 0,
+      "totalMs": 0
+    },
+    {
+      "key": "SharePoint|SharePoint and OneDrive",
+      "name": "SharePoint and OneDrive",
+      "sourceType": "SharePoint",
+      "configured": false,
+      "retrievedSearches": 1,
+      "selectedConversations": 0,
+      "citedAnswers": 1,
+      "pagesReturned": 1,
+      "totalMs": 0
+    },
+    {
+      "key": "Web search|Web search results",
+      "name": "Web search results",
+      "sourceType": "Web search",
+      "configured": false,
+      "retrievedSearches": 1,
+      "selectedConversations": 0,
+      "citedAnswers": 1,
+      "pagesReturned": 2,
+      "totalMs": 0
+    }
+  ]
+}

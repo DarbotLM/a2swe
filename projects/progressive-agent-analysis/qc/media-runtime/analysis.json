@@ -1,0 +1,710 @@
+{
+  "schemaVersion": "1.0.0",
+  "label": "render.mp4",
+  "analyzedAt": "2026-12-09T02:28:53.246Z",
+  "input": {
+    "file": "render.mp4",
+    "sha256": "c628906fed30bfd3ebcbcc1b43ad6bb634f1205e5e8141c9d9408ff7b342b7ef",
+    "byteSize": 9345457
+  },
+  "probe": {
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "durationSeconds": 60.011,
+    "bitRate": 1245832,
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "pixelFormat": "yuv420p",
+      "bitRate": 919449,
+      "frames": 1800
+    },
+    "audio": {
+      "codec": "aac",
+      "sampleRate": 48000,
+      "channels": 2,
+      "bitRate": 317373
+    }
+  },
+  "audio": {
+    "samples": 2880512,
+    "overall": {
+      "rmsDbfs": -20.08,
+      "peakDbfs": -1.52,
+      "dcOffset": 7e-7,
+      "clippedSamples": 0
+    },
+    "loudness": {
+      "integratedLufs": -16,
+      "loudnessRangeLu": 3.2,
+      "truePeakDbtp": -1.5
+    },
+    "activity": {
+      "thresholdDbfs": -41.77,
+      "speechRmsDbfs": -18.94,
+      "speechRatio": 0.7695,
+      "pauses": {
+        "count": 15,
+        "longestSeconds": 1.575,
+        "meanSeconds": 0.778
+      },
+      "noiseFloorDbfs": -80.28,
+      "digitalSilenceRatio": 0.6022,
+      "snrDb": 61.34
+    },
+    "spectrum": {
+      "speech": {
+        "frames": 1081,
+        "centroidHz": 1026.9,
+        "rolloff95Hz": 4242.2,
+        "flatness": 0.000166,
+        "highFrequencyRatio8k": 0.020354,
+        "bandShare": {
+          "sub": 0.000026,
+          "low": 0.294136,
+          "speech": 0.63718,
+          "presence": 0.048305,
+          "air": 0.020354,
+          "ultra": 0
+        }
+      },
+      "pauses": {
+        "frames": 134,
+        "centroidHz": 4470.4,
+        "rolloff95Hz": 10406.3,
+        "flatness": 0.002728,
+        "highFrequencyRatio8k": 0.207466,
+        "bandShare": {
+          "sub": 0.000105,
+          "low": 0.276711,
+          "speech": 0.148473,
+          "presence": 0.367244,
+          "air": 0.207466,
+          "ultra": 0
+        }
+      }
+    },
+    "hum": {
+      "basis": "whole-track",
+      "windows": 40,
+      "strongest": {
+        "frequencyHz": 150,
+        "prominenceDb": 11.08
+      },
+      "peaks": [
+        {
+          "frequencyHz": 50,
+          "prominenceDb": 4.12
+        },
+        {
+          "frequencyHz": 60,
+          "prominenceDb": 1.33
+        },
+        {
+          "frequencyHz": 100,
+          "prominenceDb": 0.29
+        },
+        {
+          "frequencyHz": 120,
+          "prominenceDb": 0.54
+        },
+        {
+          "frequencyHz": 150,
+          "prominenceDb": 11.08
+        },
+        {
+          "frequencyHz": 180,
+          "prominenceDb": 3.65
+        }
+      ]
+    },
+    "stereo": {
+      "balanceDb": 0,
+      "correlation": 1
+    },
+    "chunks": [
+      {
+        "id": "chunk-01",
+        "startSeconds": 0,
+        "endSeconds": 4.2,
+        "rmsDbfs": -20.41,
+        "peakDbfs": -1.79,
+        "speechRatio": 0.8036,
+        "pauses": {
+          "count": 0,
+          "longestSeconds": 0,
+          "meanSeconds": 0
+        },
+        "noiseFloorDbfs": -93.96,
+        "digitalSilenceRatio": 0.6364,
+        "speechCentroidHz": 1276.4,
+        "speechHighFrequencyRatio8k": 0.030825,
+        "speechFlatness": 0.000226
+      },
+      {
+        "id": "chunk-02",
+        "startSeconds": 4.2,
+        "endSeconds": 10.2,
+        "rmsDbfs": -19.83,
+        "peakDbfs": -1.54,
+        "speechRatio": 0.7625,
+        "pauses": {
+          "count": 1,
+          "longestSeconds": 0.325,
+          "meanSeconds": 0.325
+        },
+        "noiseFloorDbfs": -66.45,
+        "digitalSilenceRatio": 0.614,
+        "speechCentroidHz": 857.4,
+        "speechHighFrequencyRatio8k": 0.015639,
+        "speechFlatness": 0.000125
+      },
+      {
+        "id": "chunk-03",
+        "startSeconds": 10.2,
+        "endSeconds": 17.6,
+        "rmsDbfs": -20.54,
+        "peakDbfs": -1.52,
+        "speechRatio": 0.7643,
+        "pauses": {
+          "count": 1,
+          "longestSeconds": 0.35,
+          "meanSeconds": 0.35
+        },
+        "noiseFloorDbfs": -67.11,
+        "digitalSilenceRatio": 0.6143,
+        "speechCentroidHz": 1048.4,
+        "speechHighFrequencyRatio8k": 0.018871,
+        "speechFlatness": 0.000124
+      },
+      {
+        "id": "chunk-04",
+        "startSeconds": 17.6,
+        "endSeconds": 23,
+        "rmsDbfs": -19.38,
+        "peakDbfs": -1.67,
+        "speechRatio": 0.7778,
+        "pauses": {
+          "count": 1,
+          "longestSeconds": 0.3,
+          "meanSeconds": 0.3
+        },
+        "noiseFloorDbfs": -82.25,
+        "digitalSilenceRatio": 0.5833,
+        "speechCentroidHz": 1013.3,
+        "speechHighFrequencyRatio8k": 0.022164,
+        "speechFlatness": 0.000107
+      },
+      {
+        "id": "chunk-05",
+        "startSeconds": 23,
+        "endSeconds": 26.6,
+        "rmsDbfs": -20,
+        "peakDbfs": -3.05,
+        "speechRatio": 0.6667,
+        "pauses": {
+          "count": 0,
+          "longestSeconds": 0,
+          "meanSeconds": 0
+        },
+        "noiseFloorDbfs": -81.23,
+        "digitalSilenceRatio": 0.75,
+        "speechCentroidHz": 1013.6,
+        "speechHighFrequencyRatio8k": 0.020798,
+        "speechFlatness": 0.000118
+      },
+      {
+        "id": "chunk-06",
+        "startSeconds": 26.6,
+        "endSeconds": 35.4,
+        "rmsDbfs": -19.83,
+        "peakDbfs": -1.52,
+        "speechRatio": 0.8068,
+        "pauses": {
+          "count": 1,
+          "longestSeconds": 0.425,
+          "meanSeconds": 0.425
+        },
+        "noiseFloorDbfs": -74.07,
+        "digitalSilenceRatio": 0.4853,
+        "speechCentroidHz": 998.8,
+        "speechHighFrequencyRatio8k": 0.019371,
+        "speechFlatness": 0.000175
+      },
+      {
+        "id": "chunk-07",
+        "startSeconds": 35.4,
+        "endSeconds": 46.8,
+        "rmsDbfs": -20.28,
+        "peakDbfs": -1.6,
+        "speechRatio": 0.7309,
+        "pauses": {
+          "count": 2,
+          "longestSeconds": 0.525,
+          "meanSeconds": 0.5
+        },
+        "noiseFloorDbfs": -86.14,
+        "digitalSilenceRatio": 0.5935,
+        "speechCentroidHz": 1042.8,
+        "speechHighFrequencyRatio8k": 0.020597,
+        "speechFlatness": 0.000169
+      },
+      {
+        "id": "chunk-08",
+        "startSeconds": 46.8,
+        "endSeconds": 55.4,
+        "rmsDbfs": -19.52,
+        "peakDbfs": -2.51,
+        "speechRatio": 0.8493,
+        "pauses": {
+          "count": 1,
+          "longestSeconds": 0.325,
+          "meanSeconds": 0.325
+        },
+        "noiseFloorDbfs": -68.2,
+        "digitalSilenceRatio": 0.4038,
+        "speechCentroidHz": 980.6,
+        "speechHighFrequencyRatio8k": 0.018503,
+        "speechFlatness": 0.00016
+      },
+      {
+        "id": "chunk-09",
+        "startSeconds": 55.4,
+        "endSeconds": 60.011,
+        "rmsDbfs": -21.73,
+        "peakDbfs": -1.55,
+        "speechRatio": 0.6885,
+        "pauses": {
+          "count": 0,
+          "longestSeconds": 0,
+          "meanSeconds": 0
+        },
+        "noiseFloorDbfs": -92.7,
+        "digitalSilenceRatio": 0.807,
+        "speechCentroidHz": 1231.2,
+        "speechHighFrequencyRatio8k": 0.023817,
+        "speechFlatness": 0.000197
+      }
+    ]
+  },
+  "video": {
+    "cuts": [],
+    "black": [],
+    "freezes": [
+      {
+        "startSeconds": 1.267,
+        "durationSeconds": 2.633
+      },
+      {
+        "startSeconds": 4.2,
+        "durationSeconds": 5.833
+      },
+      {
+        "startSeconds": 12.633,
+        "durationSeconds": 4.133
+      },
+      {
+        "startSeconds": 17.667,
+        "durationSeconds": 5
+      },
+      {
+        "startSeconds": 26.5,
+        "durationSeconds": 8.067
+      },
+      {
+        "startSeconds": 38.967,
+        "durationSeconds": 3.533
+      },
+      {
+        "startSeconds": 42.5,
+        "durationSeconds": 3.667
+      },
+      {
+        "startSeconds": 48.767,
+        "durationSeconds": 6.7
+      },
+      {
+        "startSeconds": 55.467,
+        "durationSeconds": 3.8
+      }
+    ],
+    "transitions": [
+      {
+        "timeSeconds": 0.6,
+        "magnitude": 3.76
+      },
+      {
+        "timeSeconds": 4.2,
+        "magnitude": 3.39
+      },
+      {
+        "timeSeconds": 10.2,
+        "magnitude": 6.43
+      },
+      {
+        "timeSeconds": 17.6,
+        "magnitude": 3.72
+      },
+      {
+        "timeSeconds": 23,
+        "magnitude": 8.24
+      },
+      {
+        "timeSeconds": 26.6,
+        "magnitude": 3.26
+      },
+      {
+        "timeSeconds": 35.4,
+        "magnitude": 10.35
+      },
+      {
+        "timeSeconds": 46.8,
+        "magnitude": 8.87
+      },
+      {
+        "timeSeconds": 55.4,
+        "magnitude": 3.25
+      },
+      {
+        "timeSeconds": 59.8,
+        "magnitude": 8.64
+      }
+    ],
+    "layers": {
+      "sampleFps": 5,
+      "frames": 300,
+      "zones": [
+        {
+          "id": "header",
+          "meanActivity": 0.005,
+          "activeRatio": 0,
+          "transitionEvents": 0,
+          "meanDetail": 6.142,
+          "maxDetail": 7.593,
+          "lumaMean": 42.54
+        },
+        {
+          "id": "headline",
+          "meanActivity": 0.703,
+          "activeRatio": 0.1,
+          "transitionEvents": 2,
+          "meanDetail": 6.873,
+          "maxDetail": 10.237,
+          "lumaMean": 51.85
+        },
+        {
+          "id": "narrative",
+          "meanActivity": 0.686,
+          "activeRatio": 0.1067,
+          "transitionEvents": 4,
+          "meanDetail": 10.129,
+          "maxDetail": 12.167,
+          "lumaMean": 40.79
+        },
+        {
+          "id": "visual",
+          "meanActivity": 0.617,
+          "activeRatio": 0.1,
+          "transitionEvents": 4,
+          "meanDetail": 3.923,
+          "maxDetail": 7.275,
+          "lumaMean": 41.99
+        },
+        {
+          "id": "caption",
+          "meanActivity": 0.856,
+          "activeRatio": 0.0533,
+          "transitionEvents": 12,
+          "meanDetail": 11.693,
+          "maxDetail": 17.802,
+          "lumaMean": 40.6
+        },
+        {
+          "id": "footer",
+          "meanActivity": 0.046,
+          "activeRatio": 0,
+          "transitionEvents": 0,
+          "meanDetail": 1.25,
+          "maxDetail": 1.29,
+          "lumaMean": 30.44
+        }
+      ]
+    },
+    "temporal": {
+      "sampleFps": 30,
+      "windowSeconds": 2.133,
+      "hopSeconds": 0.533,
+      "binHz": 0.4688,
+      "windows": 109,
+      "zones": [
+        {
+          "id": "header",
+          "meanDb": -15.31,
+          "lowShare": 0.8744,
+          "highShare": 0.046,
+          "flickerSeconds": 0,
+          "flickerPeakHz": null
+        },
+        {
+          "id": "headline",
+          "meanDb": 30.07,
+          "lowShare": 0.9913,
+          "highShare": 0.0008,
+          "flickerSeconds": 0,
+          "flickerPeakHz": null
+        },
+        {
+          "id": "narrative",
+          "meanDb": 28.27,
+          "lowShare": 0.99,
+          "highShare": 0.0008,
+          "flickerSeconds": 0,
+          "flickerPeakHz": null
+        },
+        {
+          "id": "visual",
+          "meanDb": 25.67,
+          "lowShare": 0.9887,
+          "highShare": 0.0021,
+          "flickerSeconds": 0,
+          "flickerPeakHz": null
+        },
+        {
+          "id": "caption",
+          "meanDb": 32.82,
+          "lowShare": 0.8734,
+          "highShare": 0.0402,
+          "flickerSeconds": 0,
+          "flickerPeakHz": null
+        },
+        {
+          "id": "footer",
+          "meanDb": 9.33,
+          "lowShare": 0.9836,
+          "highShare": 0.002,
+          "flickerSeconds": 0,
+          "flickerPeakHz": null
+        }
+      ]
+    },
+    "spatial": {
+      "sampleFps": 2,
+      "frames": 120,
+      "fineCyclesPerPixel": 0.18,
+      "bands": [
+        {
+          "id": "headline",
+          "medianFineShare": 0.03328,
+          "p10FineShare": 0.03196,
+          "p90FineShare": 0.0376
+        },
+        {
+          "id": "body",
+          "medianFineShare": 0.19992,
+          "p10FineShare": 0.13354,
+          "p90FineShare": 0.24955
+        },
+        {
+          "id": "caption",
+          "medianFineShare": 0.08713,
+          "p10FineShare": 0.07613,
+          "p90FineShare": 0.09543
+        }
+      ]
+    },
+    "frames": [
+      {
+        "kind": "mid chunk-01",
+        "timeSeconds": 2.1
+      },
+      {
+        "kind": "mid chunk-02",
+        "timeSeconds": 7.167
+      },
+      {
+        "kind": "mid chunk-03",
+        "timeSeconds": 13.9
+      },
+      {
+        "kind": "mid chunk-04",
+        "timeSeconds": 20.3
+      },
+      {
+        "kind": "mid chunk-05",
+        "timeSeconds": 24.8
+      },
+      {
+        "kind": "mid chunk-06",
+        "timeSeconds": 31
+      },
+      {
+        "kind": "mid chunk-07",
+        "timeSeconds": 41.067
+      },
+      {
+        "kind": "mid chunk-08",
+        "timeSeconds": 51.067
+      },
+      {
+        "kind": "mid chunk-09",
+        "timeSeconds": 57.7
+      },
+      {
+        "kind": "before transition",
+        "timeSeconds": 0
+      },
+      {
+        "kind": "during transition",
+        "timeSeconds": 0.6
+      },
+      {
+        "kind": "after transition",
+        "timeSeconds": 1.4
+      },
+      {
+        "kind": "before transition",
+        "timeSeconds": 3.6
+      },
+      {
+        "kind": "during transition",
+        "timeSeconds": 4.2
+      },
+      {
+        "kind": "after transition",
+        "timeSeconds": 5
+      },
+      {
+        "kind": "before transition",
+        "timeSeconds": 9.6
+      },
+      {
+        "kind": "during transition",
+        "timeSeconds": 10.2
+      },
+      {
+        "kind": "after transition",
+        "timeSeconds": 11
+      },
+      {
+        "kind": "before transition",
+        "timeSeconds": 17
+      },
+      {
+        "kind": "during transition",
+        "timeSeconds": 17.6
+      },
+      {
+        "kind": "after transition",
+        "timeSeconds": 18.4
+      },
+      {
+        "kind": "before transition",
+        "timeSeconds": 22.4
+      },
+      {
+        "kind": "during transition",
+        "timeSeconds": 23
+      },
+      {
+        "kind": "after transition",
+        "timeSeconds": 23.8
+      },
+      {
+        "kind": "before transition",
+        "timeSeconds": 26
+      },
+      {
+        "kind": "during transition",
+        "timeSeconds": 26.6
+      },
+      {
+        "kind": "after transition",
+        "timeSeconds": 27.4
+      },
+      {
+        "kind": "p10",
+        "timeSeconds": 6
+      },
+      {
+        "kind": "p30",
+        "timeSeconds": 18
+      },
+      {
+        "kind": "p50",
+        "timeSeconds": 30
+      },
+      {
+        "kind": "p70",
+        "timeSeconds": 42
+      },
+      {
+        "kind": "p90",
+        "timeSeconds": 54
+      }
+    ]
+  },
+  "images": {
+    "layers": "layers.png",
+    "videoSpectrogram": "video-spectrogram.jpg",
+    "spatialSpectrogram": "spatial-spectrogram.jpg",
+    "spectrogram": "spectrogram.jpg",
+    "spectrogramSpeech": "spectrogram-speech.jpg",
+    "waveform": "waveform.png",
+    "chunks": [
+      "chunks/01-chunk-01.jpg",
+      "chunks/02-chunk-02.jpg",
+      "chunks/03-chunk-03.jpg",
+      "chunks/04-chunk-04.jpg",
+      "chunks/05-chunk-05.jpg",
+      "chunks/06-chunk-06.jpg",
+      "chunks/07-chunk-07.jpg",
+      "chunks/08-chunk-08.jpg",
+      "chunks/09-chunk-09.jpg"
+    ],
+    "contactSheet": "contact-sheet.jpg",
+    "frameStrip": "frame-strip.jpg"
+  },
+  "thresholds": {
+    "loudnessTargetLufs": -16,
+    "loudnessToleranceLu": 4,
+    "maxTruePeakDbtp": -1,
+    "maxPauseNoiseFloorDbfs": -55,
+    "minPauseSnrDb": 40,
+    "maxPauseHissShare": 0.3,
+    "maxHumProminenceDb": 12,
+    "maxDcOffset": 0.002,
+    "maxSpeechHighFrequencyRatio8k": 0.03,
+    "maxSpeechFlatness": 0.02,
+    "maxPauseSeconds": 2.5,
+    "minSpeechRatio": 0.6,
+    "maxBlackSeconds": 0.5,
+    "maxStaticHoldSeconds": 8,
+    "maxFlickerSeconds": 1.5
+  },
+  "findings": [
+    {
+      "severity": "info",
+      "code": "dual-mono",
+      "message": "Left and right channels carry identical mono narration."
+    },
+    {
+      "severity": "info",
+      "code": "static-hold",
+      "message": "No visible motion for 8.067 s from 26.5 s.",
+      "value": 8.067,
+      "threshold": 8
+    }
+  ],
+  "method": {
+    "spectrogram": "FFmpeg showspectrumpic, Hann window, logarithmic magnitude with 120 dB range, legend axes in Hz/seconds/dBFS; speech view uses 60 Hz-12 kHz log frequency.",
+    "spectrum": "Welch average, 4096-point Hann FFT, 2048-sample hop at 48000 Hz, split by narration activity.",
+    "activity": "50 ms RMS windows every 25 ms; active above max(-55 dBFS, p95 - 28 dB); dips under 150 ms bridged.",
+    "loudness": "FFmpeg ebur128 integrated loudness, loudness range and true peak (ITU-R BS.1770).",
+    "layers": "384x216 luma at 5 fps; per-zone mean absolute frame difference (motion) and gradient magnitude (detail).",
+    "videoSpectrogram": "96x54 luma at the native frame rate; per-pixel 64-frame Hann STFT, 16-frame hop, power averaged per layout zone; flicker = a peak at 3 Hz or above standing 12 dB over its band and carrying 15% of the window's motion, sustained.",
+    "spatialSpectrogram": "1024x576 luma at 2 fps; 1024-point Hann FFT of every second row per content band; fine-detail share above 0.18 cycles/px.",
+    "video": "FFmpeg scdet scene changes, blackdetect and freezedetect on a 640 px proxy."
+  }
+}

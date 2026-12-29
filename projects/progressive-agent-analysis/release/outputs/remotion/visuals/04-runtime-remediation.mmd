@@ -1,0 +1,7 @@
+flowchart LR
+  deps[DEPENDENCIES] --> retry[RETRY + BUDGET]
+  config[CONFIGURATION] --> ids[UNIQUE TOOL IDS]
+  handoff[HANDOFFS] --> cover[RETARGETED EVALS]
+  retry --> verify[RETEST]
+  ids --> verify
+  cover --> verify

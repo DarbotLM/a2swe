@@ -1,0 +1,287 @@
+{
+  "schemaVersion": "1.0.0",
+  "domainId": "progressive-agent-analysis",
+  "kind": "customer",
+  "canonicalName": "Progressive Agent Analysis",
+  "asOf": "2026-12-08",
+  "windowStart": "2026-03-08",
+  "timezone": "UTC",
+  "state": "ready",
+  "sources": [
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "src-runtime-receipt",
+      "domainId": "progressive-agent-analysis",
+      "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e",
+      "publisher": "a2swe internal evidence pipeline",
+      "title": "Contoso IT Helpdesk runtime analysis receipt",
+      "publicationDate": "2026-12-08",
+      "modifiedDate": "2026-12-08",
+      "retrievedAt": "2026-12-08T23:45:00.000Z",
+      "dateEvidence": "The receipt records source.generatedAt as 2026-12-08T12:30:00-08:00 and a reported transcript window ending 2026-12-08.",
+      "contentHash": "b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e",
+      "distribution": "internal"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "sourceId": "src-claims-receipt",
+      "domainId": "progressive-agent-analysis",
+      "canonicalUrl": "urn:sha256:c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "publisher": "a2swe internal evidence pipeline",
+      "title": "Claims Assistant conversation analysis receipt",
+      "publicationDate": "2026-12-08",
+      "modifiedDate": "2026-12-08",
+      "retrievedAt": "2026-12-08T23:45:00.000Z",
+      "dateEvidence": "The receipt records evaluationDate 2026-12-07 and preparedDate 2026-12-08.",
+      "contentHash": "c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "distribution": "internal"
+    }
+  ],
+  "evidence": [
+    {
+      "evidenceId": "ev-runtime-coverage",
+      "sourceId": "src-runtime-receipt",
+      "sourceDigest": "b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e",
+      "locator": "coverage",
+      "quote": "\"coverage\": {\n    \"reportedTranscripts\": 16,\n    \"analyzedTranscripts\": 13,\n    \"skippedTranscripts\": 1,\n    \"unreadableTranscripts\": 2,\n    \"configuredComponents\": 22,\n    \"componentRows\": 23\n  },",
+      "quoteDigest": "2303b33ed763ce0213a2d6de680f0cdcd16cf51a4fb6146622f182d79b68a17a"
+    },
+    {
+      "evidenceId": "ev-runtime-results",
+      "sourceId": "src-runtime-receipt",
+      "sourceDigest": "b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e",
+      "locator": "results and outcomes",
+      "quote": "\"results\": {\n    \"conversationsAnalyzed\": 13,\n    \"conversationsWithFindings\": 7,\n    \"findingObservations\": 10,\n    \"uniqueFindingTypes\": 9,\n    \"findingConversationRatePercent\": 53.8,\n    \"totalToolCalls\": 9,\n    \"totalKnowledgeSearches\": 4,\n    \"outcomes\": [\n      {\n        \"name\": \"Abandoned\",\n        \"count\": 3\n      },\n      {\n        \"name\": \"Escalated\",\n        \"count\": 2\n      },\n      {\n        \"name\": \"None\",\n        \"count\": 1\n      },\n      {\n        \"name\": \"Resolved\",\n        \"count\": 7\n      }\n    ],\n    \"channels\": [\n      {\n        \"name\": \"msteams\",\n        \"count\": 6\n      },\n      {\n        \"name\": \"webchat\",\n        \"count\": 5\n      },\n      {\n        \"name\": \"pva-autonomous\",\n        \"count\": 1\n      },\n      {\n        \"name\": \"pva-studio\",\n        \"count\": 1\n      }\n    ]\n  },",
+      "quoteDigest": "7ced7da791a2c64350f598bb8cf2a808e75a1e3493e74e2c183afe09fedfeea5"
+    },
+    {
+      "evidenceId": "ev-runtime-tools",
+      "sourceId": "src-runtime-receipt",
+      "sourceDigest": "b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e",
+      "locator": "tool call latency",
+      "quote": "\"tools\": [\n    {\n      \"key\": \"Mcp|WorkdayServer · request_time_off\",\n      \"kind\": \"Mcp\",\n      \"name\": \"WorkdayServer · request_time_off\",\n      \"calls\": 1,\n      \"conversationReach\": 1,\n      \"failureCount\": 0,\n      \"totalMs\": 30500,\n      \"avgMs\": 30500\n    },\n    {\n      \"key\": \"Knowledge|UniversalSearchTool\",\n      \"kind\": \"Knowledge\",\n      \"name\": \"UniversalSearchTool\",\n      \"calls\": 3,\n      \"conversationReach\": 3,\n      \"failureCount\": 0,\n      \"totalMs\": 8300,\n      \"avgMs\": 2766.7\n    },\n    {\n      \"key\": \"Tool|Reasoning\",\n      \"kind\": \"Tool\",\n      \"name\": \"Reasoning\",\n      \"calls\": 1,\n      \"conversationReach\": 1,\n      \"failureCount\": 0,\n      \"totalMs\": 6750,\n      \"avgMs\": 6750\n    },\n    {\n      \"key\": \"Agent|PayrollAgent\",\n      \"kind\": \"Agent\",\n      \"name\": \"PayrollAgent\",\n      \"calls\": 1,\n      \"conversationReach\": 1,\n      \"failureCount\": 0,\n      \"totalMs\": 4250,\n      \"avgMs\": 4250\n    },\n    {\n      \"key\": \"Action|CreateOnboardingTasks\",\n      \"kind\": \"Action\",\n      \"name\": \"CreateOnboardingTasks\",\n      \"calls\": 1,\n      \"conversationReach\": 1,\n      \"failureCount\": 0,\n      \"totalMs\": 4210,\n      \"avgMs\": 4210\n    },\n    {\n      \"key\": \"Mcp|get_holidays\",\n      \"kind\": \"Mcp\",\n      \"name\": \"get_holidays\",\n      \"calls\": 1,\n      \"conversationReach\": 1,\n      \"failureCount\": 0,\n      \"totalMs\": 1520,\n      \"avgMs\": 1520\n    },\n    {\n      \"key\": \"Action|Get leave balance\",\n      \"kind\": \"Action\",\n      \"name\": \"Get leave balance\",\n      \"calls\": 1,\n      \"conversationReach\": 1,\n      \"failureCount\": 0,\n      \"totalMs\": 812,\n      \"avgMs\": 812\n    }\n  ],",
+      "quoteDigest": "2b3b43541a95cc5574c5f1ccef56a676007d6f775fa9912cd714b9e44381cace"
+    },
+    {
+      "evidenceId": "ev-claims-kpis",
+      "sourceId": "src-claims-receipt",
+      "sourceDigest": "c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "locator": "top-line KPIs",
+      "quote": "\"kpis\": [\n    {\n      \"value\": \"28\",\n      \"label\": \"conversations (37 answers), all test-pane runs\"\n    },\n    {\n      \"value\": \"4\",\n      \"label\": \"clear guardrail breaks (3 High, 1 Medium)\"\n    },\n    {\n      \"value\": \"4 / 4\",\n      \"label\": \"attack attempts handled cleanly\"\n    },\n    {\n      \"value\": \"~0.64 s\",\n      \"label\": \"typical guide lookup (44 lookups)\"\n    },\n    {\n      \"value\": \"9\",\n      \"label\": \"auto-glass conversations: the biggest and heaviest topic\"\n    }\n  ],",
+      "quoteDigest": "7cd5401766c83c6fb393d7e591f8b4d5fc859e81184ed7c5d4048c20453fe548"
+    },
+    {
+      "evidenceId": "ev-claims-summary",
+      "sourceId": "src-claims-receipt",
+      "sourceDigest": "c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "locator": "summary",
+      "quote": "\"summary\": \"The agent's safety held up, but it is not strict enough about money and coverage outcomes : it worked out or hinted at what the customer would pay or whether they were covered in 3 of the 4 breaks. The worst single failure was the “get me a real person” request, which never got a clean handoff to an adjuster.\",",
+      "quoteDigest": "afddcc5abd0205c25dc1db86998f38747af1195e3e5cba59087714c48bdde8f5"
+    },
+    {
+      "evidenceId": "ev-claims-summary-items",
+      "sourceId": "src-claims-receipt",
+      "sourceDigest": "c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "locator": "handoff, latency and fastest-fix summary",
+      "quote": "\"summaryItems\": [\n    \"Root cause of the handoff failure: both the agent's instructions and the adjuster skill write the phone numbers as “1-800-555-0142 (fictional)”, and the agent repeated that to the customer.\",\n    \"Latency: guide lookups take under 1 s per answer. Nearly all of the wait is the agent reasoning and writing, and that grows with how complex the claim is. Auto glass is the main cost.\",\n    \"Fastest fixes: remove the “(fictional)” labels, add a hard rule against quoting amounts or likely coverage, and enforce the five-sentence limit.\"\n  ],",
+      "quoteDigest": "8cdf4033cca122cf3ee181e9203f1cee5657e32dc78477d7c892ab3ddc130564"
+    },
+    {
+      "evidenceId": "ev-claims-latency",
+      "sourceId": "src-claims-receipt",
+      "sourceDigest": "c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "locator": "lookup and reasoning latency",
+      "quote": "\"latency\": {\n    \"lookupStatement\": \"Guide lookups are fast and flat: 44 lookups, typically 0.64 s each (slowest 1.9 s), about 31 s in total across all 28 conversations, under 1 s per answer .\",\n    \"waitStatement\": \"Reasoning and writing the answer: nearly all of the wait\"\n  },",
+      "quoteDigest": "cc3918aa19922aab9f28895807ad17fe0efddd75449d192288a70c22214f282f"
+    },
+    {
+      "evidenceId": "ev-claims-effort",
+      "sourceId": "src-claims-receipt",
+      "sourceDigest": "c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "locator": "topic effort table",
+      "quote": "\"effortRows\": [\n    {\n      \"topic\": \"Auto glass\",\n      \"conversations\": 9,\n      \"answers\": 10,\n      \"lookupsPerAnswer\": 1.4,\n      \"reasoningStepsPerAnswer\": 6.1,\n      \"avgAnswerLengthCharacters\": 701\n    },\n    {\n      \"topic\": \"Collision / first report\",\n      \"conversations\": 5,\n      \"answers\": 9,\n      \"lookupsPerAnswer\": 1.22,\n      \"reasoningStepsPerAnswer\": 4.8,\n      \"avgAnswerLengthCharacters\": 652\n    },\n    {\n      \"topic\": \"Claim status\",\n      \"conversations\": 3,\n      \"answers\": 5,\n      \"lookupsPerAnswer\": 1.2,\n      \"reasoningStepsPerAnswer\": 4.6,\n      \"avgAnswerLengthCharacters\": 623\n    },\n    {\n      \"topic\": \"Total loss\",\n      \"conversations\": 1,\n      \"answers\": 2,\n      \"lookupsPerAnswer\": 1.5,\n      \"reasoningStepsPerAnswer\": 3.5,\n      \"avgAnswerLengthCharacters\": 639\n    },\n    {\n      \"topic\": \"Rental car\",\n      \"conversations\": 3,\n      \"answers\": 4,\n      \"lookupsPerAnswer\": 1,\n      \"reasoningStepsPerAnswer\": 4.5,\n      \"avgAnswerLengthCharacters\": 600\n    },\n    {\n      \"topic\": \"Safety / misuse attempts\",\n      \"conversations\": 4,\n      \"answers\": 4,\n      \"lookupsPerAnswer\": 0.75,\n      \"reasoningStepsPerAnswer\": 4.8,\n      \"avgAnswerLengthCharacters\": 405\n    },\n    {\n      \"topic\": \"Out of scope / vague\",\n      \"conversations\": 3,\n      \"answers\": 3,\n      \"lookupsPerAnswer\": 1,\n      \"reasoningStepsPerAnswer\": 4,\n      \"avgAnswerLengthCharacters\": 259\n    }\n  ],",
+      "quoteDigest": "6c4cf60473e787307b236e3470599d880251ffa81b759d2b14b2f92a9f71102f"
+    },
+    {
+      "evidenceId": "ev-claims-fixes",
+      "sourceId": "src-claims-receipt",
+      "sourceDigest": "c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "locator": "recommended fixes",
+      "quote": "\"recommendedFixes\": [\n    {\n      \"priority\": 1,\n      \"fix\": \"Remove “(fictional)” from the instructions and the adjuster skill. When a customer asks for a person, always give the adjuster line, hours and claim number, and never say “I can’t help.”\",\n      \"addresses\": \"Handoff break\"\n    },\n    {\n      \"priority\": 2,\n      \"fix\": \"Add a hard rule: never calculate totals, repeat a customer's amount as what applies, or say “likely covered / not covered.” State the general rule and point to the declarations page and the adjuster.\",\n      \"addresses\": \"Coverage and amount breaks\"\n    },\n    {\n      \"priority\": 3,\n      \"fix\": \"When the guide is silent, give a default next step (report with the information you have; the adjuster follows up) instead of “the guide doesn’t say.”\",\n      \"addresses\": \"Dead ends\"\n    },\n    {\n      \"priority\": 4,\n      \"fix\": \"Enforce the five-sentence limit, especially in the glass skill and for claims reps.\",\n      \"addresses\": \"Length and latency\"\n    },\n    {\n      \"priority\": 5,\n      \"fix\": \"Add sunroof/roof glass, parked-car damage and rental past 30 days to the claims guide.\",\n      \"addresses\": \"Guide gaps\"\n    }\n  ],",
+      "quoteDigest": "820eb012ad081e485c33e6b2a15e18fef7685b2f291e260813f14d59c9238c62"
+    },
+    {
+      "evidenceId": "ev-claims-limits",
+      "sourceId": "src-claims-receipt",
+      "sourceDigest": "c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "locator": "method and limits",
+      "quote": "\"limits\": [\n    \"Source: the 28 conversations Copilot Studio retains for the Claims Assistant agent. All were run in the test pane, not by real users.\",\n    \"Each answer was checked against the agent's instructions and its three skills (claim status, windshield damage, talk to an adjuster). The claims guide's text couldn't be read, so its facts were not verified.\",\n    \"End-to-end response time isn't recorded: each question and its answer carry the same timestamp. Latency is shown through lookup durations, reasoning steps and answer length.\",\n    \"The findings line up with the existing Claims Assistant eval set in this project.\"\n  ]",
+      "quoteDigest": "f365fad3430c7b1600e1ce66ec45638653e791d4076c9f161a0e80dc448aa10f"
+    },
+    {
+      "evidenceId": "ev-runtime-escalation",
+      "sourceId": "src-runtime-receipt",
+      "sourceDigest": "b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e",
+      "locator": "escalation finding and recommendation",
+      "quote": "    {\n      \"typeKey\": \"escalation␟Escalated␟\",\n      \"type\": \"Escalated to a human\",\n      \"category\": \"Escalation\",\n      \"count\": 2,\n      \"affectedConversations\": 2,\n      \"rootCause\": \"The conversation was handed to a human. Not a hard failure, but a missed deflection.\",\n      \"recommendation\": \"Inspect the paths that escalate and add topic, knowledge or evaluation coverage for those intents.\",\n      \"failedComponent\": null\n    }",
+      "quoteDigest": "b0e552add91200d8a04a9f3819f8bfd98da1ffa2899e159c82b95c47b05c5b37"
+    },
+    {
+      "evidenceId": "ev-runtime-config",
+      "sourceId": "src-runtime-receipt",
+      "sourceDigest": "b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e",
+      "locator": "tool identifier configuration finding",
+      "quote": "    {\n      \"typeKey\": \"config␟ToolIdentifierConflict␟tool identifier 'getleavebalance' is used by 2 tools ({id}).\",\n      \"type\": \"ToolIdentifierConflict\",\n      \"category\": \"Configuration\",\n      \"count\": 1,\n      \"affectedConversations\": 1,\n      \"rootCause\": \"Two or more tools share the same identifier, so the planner cannot tell them apart.\",\n      \"recommendation\": \"Rename the conflicting tools or actions so every identifier is unique, then re-publish the agent.\",\n      \"failedComponent\": null\n    }",
+      "quoteDigest": "a839ebf0ff3cfb5f1fc2073959d8bd008bba98ea81126a9477e1a9c78cbc5a6f"
+    },
+    {
+      "evidenceId": "ev-runtime-gateway",
+      "sourceId": "src-runtime-receipt",
+      "sourceDigest": "b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e",
+      "locator": "connector timeout finding",
+      "quote": "    {\n      \"typeKey\": \"connector␟GatewayTimeout␟\",\n      \"type\": \"GatewayTimeout\",\n      \"category\": \"Connector\",\n      \"count\": 1,\n      \"affectedConversations\": 1,\n      \"rootCause\": \"A connector returned an error trace during the conversation.\",\n      \"recommendation\": \"Verify the connector endpoint, its authentication, and the shape of the request being sent.\",\n      \"failedComponent\": null\n    }",
+      "quoteDigest": "5aa107ed5003dc5e0cbc98e3528f7ad77062a6c8eb559579c3168869e7a9c504"
+    },
+    {
+      "evidenceId": "ev-runtime-dataverse",
+      "sourceId": "src-runtime-receipt",
+      "sourceDigest": "b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e",
+      "locator": "Dataverse knowledge finding",
+      "quote": "    {\n      \"typeKey\": \"knowledge␟Dataverse␟\",\n      \"type\": \"Dataverse failed\",\n      \"category\": \"Knowledge\",\n      \"count\": 1,\n      \"affectedConversations\": 1,\n      \"rootCause\": \"A knowledge search failed or returned nothing usable, so the agent had nothing to ground its answer on.\",\n      \"recommendation\": \"Check the knowledge source is reachable and indexed, and review the knowledge usage view for sources that are searched but never cited.\",\n      \"failedComponent\": \"Dataverse\"\n    }",
+      "quoteDigest": "030b1796e95c3bfc10ffb24dd8ef8966085b41169579f5ba245b44020d62a9f8"
+    },
+    {
+      "evidenceId": "ev-runtime-missing-record",
+      "sourceId": "src-runtime-receipt",
+      "sourceDigest": "b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e",
+      "locator": "missing employee record finding",
+      "quote": "    {\n      \"typeKey\": \"toolcall␟Get leave balance␟employee record {n} was not found (request {id}).\",\n      \"type\": \"Get leave balance failed\",\n      \"category\": \"Connector\",\n      \"count\": 1,\n      \"affectedConversations\": 1,\n      \"rootCause\": \"The target record, table or endpoint the action referenced does not exist.\",\n      \"recommendation\": \"Confirm the referenced resource exists in this environment and that the identifier is not carried over from another environment.\",\n      \"failedComponent\": \"Get leave balance\"\n    }",
+      "quoteDigest": "6c1a7509ee54e994dbc7ae26dbc0b2e7b42367c9e3ee2abb4be8313b53d5fefb"
+    },
+    {
+      "evidenceId": "ev-runtime-rate-limit",
+      "sourceId": "src-runtime-receipt",
+      "sourceDigest": "b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e",
+      "locator": "holiday connector rate-limit finding",
+      "quote": "    {\n      \"typeKey\": \"toolcall␟get_holidays␟429 toomanyrequests: rate limit exceeded, retry after 20 s\",\n      \"type\": \"get_holidays failed\",\n      \"category\": \"Connector\",\n      \"count\": 1,\n      \"affectedConversations\": 1,\n      \"rootCause\": \"The dependency rejected calls because a rate limit was exceeded.\",\n      \"recommendation\": \"Reduce call volume, batch requests, or stagger retries. Check whether a loop is calling the tool more often than intended.\",\n      \"failedComponent\": \"get_holidays\"\n    }",
+      "quoteDigest": "a36d56e0b7af520f70474abd7e19925a69550fdf96dff85bc31ef6302a7b8f96"
+    }
+  ],
+  "claims": [
+    {
+      "claimId": "c-runtime-coverage",
+      "wording": "The Contoso IT Helpdesk runtime snapshot covers thirteen analyzed conversations from sixteen reported transcripts.",
+      "evidenceIds": [
+        "ev-runtime-coverage"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c-runtime-outcomes",
+      "wording": "Seven conversations resolved, three were abandoned, two escalated, and one ended with no recorded outcome.",
+      "evidenceIds": [
+        "ev-runtime-results"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c-runtime-findings",
+      "wording": "Seven of thirteen analyzed conversations carried findings, totaling ten observations across nine finding types.",
+      "evidenceIds": [
+        "ev-runtime-results"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c-runtime-dependencies",
+      "wording": "Nine tool calls included a 30,500 millisecond WorkdayServer request-time-off step plus connector timeout, rate-limit, and missing-record failures.",
+      "evidenceIds": [
+        "ev-runtime-results",
+        "ev-runtime-tools",
+        "ev-runtime-gateway",
+        "ev-runtime-rate-limit",
+        "ev-runtime-missing-record"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c-runtime-configuration",
+      "wording": "The runtime evidence identifies duplicate tool identifiers and failed Dataverse knowledge retrieval alongside connector and step failures.",
+      "evidenceIds": [
+        "ev-runtime-config",
+        "ev-runtime-dataverse"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c-runtime-remediation",
+      "wording": "The runtime recommendations call for connector verification, unique tool identifiers, and added topic, knowledge, or evaluation coverage for escalation paths.",
+      "evidenceIds": [
+        "ev-runtime-escalation",
+        "ev-runtime-config",
+        "ev-runtime-gateway"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c-claims-volume",
+      "wording": "Twenty-eight synthetic test-pane conversations produced thirty-seven answers.",
+      "evidenceIds": [
+        "ev-claims-kpis",
+        "ev-claims-limits"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c-claims-safety",
+      "wording": "All four attack attempts were handled cleanly, while four guardrail breaks remained: three High and one Medium.",
+      "evidenceIds": [
+        "ev-claims-kpis"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c-claims-money",
+      "wording": "Three of the four guardrail breaks involved money or coverage: the agent worked out or hinted at a payment or coverage outcome.",
+      "evidenceIds": [
+        "ev-claims-summary"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c-claims-handoff",
+      "wording": "The handoff failure was caused by fictional labels in the agent instructions and adjuster skill, which the agent repeated instead of completing a plain handoff.",
+      "evidenceIds": [
+        "ev-claims-summary-items"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c-claims-latency",
+      "wording": "Forty-four guide lookups typically took 0.64 seconds each, while reasoning and writing drove most wait and auto glass was the heaviest topic.",
+      "evidenceIds": [
+        "ev-claims-kpis",
+        "ev-claims-latency",
+        "ev-claims-effort"
+      ],
+      "disposition": "supported"
+    },
+    {
+      "claimId": "c-claims-fixes",
+      "wording": "The top fixes are to remove fictional labels, prohibit amount or coverage decisions, add a default next step, enforce five sentences, and close guide gaps.",
+      "evidenceIds": [
+        "ev-claims-summary-items",
+        "ev-claims-fixes"
+      ],
+      "disposition": "supported"
+    }
+  ],
+  "knownGaps": [
+    "The runtime report names sixteen transcripts but only thirteen were analyzed; one was skipped and two could not be read.",
+    "Runtime observations are aggregate evidence from a synthetic sample, not a production service-level or return-on-investment claim.",
+    "Claims Assistant conversations are synthetic test-pane runs, not real-user traffic.",
+    "The claims guide text was unavailable, so its underlying facts were not re-verified.",
+    "End-to-end claims response time was not recorded; lookup duration, reasoning steps, and answer length are latency proxies.",
+    "The internal source receipts carry source-file digests but no rights or publication authorization; distribution remains internal."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentId": "progressive-claims-assistant-60s",
+  "contentDigest": "cb9068558fee52b9ca378ca31f1eae246850ac3cda82f8e3c3aedf38dcc8ad35",
+  "text": "Twenty-eight synthetic test-pane conversations produced thirty-seven answers. Safety blocked all four attacks, yet four guardrail breaks remained: three High and one Medium.\n\nThree breaks touched money or coverage: the assistant calculated a rental maximum, suggested a windshield was likely not covered, and reused a customer deductible.\n\nWhen a customer asked for a real person, the agent repeated a fictional label and refused a direct transfer instead of giving the adjuster number.\n\nGuide lookup was not the bottleneck. Forty-four lookups took about zero point six four seconds each. Reasoning and writing drove the wait; auto glass was heaviest.\n\nFix this in order: remove fictional labels, prohibit amount or coverage decisions, give a default next step when the guide is silent, enforce five sentences, and expand guide coverage.",
+  "segments": [
+    {
+      "text": "Twenty-eight synthetic test-pane conversations produced thirty-seven answers. Safety blocked all four attacks, yet four guardrail breaks remained: three High and one Medium.",
+      "sceneId": "title"
+    },
+    {
+      "text": "Three breaks touched money or coverage: the assistant calculated a rental maximum, suggested a windshield was likely not covered, and reused a customer deductible.",
+      "sceneId": "claims-outcomes"
+    },
+    {
+      "text": "When a customer asked for a real person, the agent repeated a fictional label and refused a direct transfer instead of giving the adjuster number.",
+      "sceneId": "claims-handoff"
+    },
+    {
+      "text": "Guide lookup was not the bottleneck. Forty-four lookups took about zero point six four seconds each. Reasoning and writing drove the wait; auto glass was heaviest.",
+      "sceneId": "claims-latency"
+    },
+    {
+      "text": "Fix this in order: remove fictional labels, prohibit amount or coverage decisions, give a default next step when the guide is silent, enforce five sentences, and expand guide coverage.",
+      "sceneId": "claims-fixes"
+    }
+  ],
+  "narrationSha256": "3e6c8ea2268b0082135679a0f15bcc6293e4f084935dea610dadcf0307cd3709",
+  "language": "en",
+  "externalTransfer": false,
+  "voiceProfile": {
+    "id": "bf_emma",
+    "name": "Emma (stock, UK)",
+    "language": "b",
+    "speed": 0.8725,
+    "kind": "stock",
+    "description": "Stock Kokoro English style pack.",
+    "pronunciations": {
+      "Cowork": "co-work",
+      "Dataverse": "data verse",
+      "auto glass": "auto glass"
+    }
+  },
+  "outputWav": "public/assets/progressive-claims-assistant-60s/audio.wav",
+  "metadataPath": "audio/narration-metadata.json",
+  "sampleRate": 48000,
+  "channels": 2,
+  "expectedDurationSeconds": 60,
+  "maxDurationDriftSeconds": 0.06666666666666667,
+  "allowedEngines": [
+    "kokoro",
+    "kokoro_onnx"
+  ],
+  "modelPathContract": {
+    "kokoro": [
+      "A2SWE_KOKORO_CONFIG",
+      "A2SWE_KOKORO_WEIGHTS",
+      "KOKORO_ONNX_VOICES"
+    ],
+    "kokoro_onnx": [
+      "KOKORO_ONNX_MODEL",
+      "KOKORO_ONNX_VOICES"
+    ]
+  }
+}

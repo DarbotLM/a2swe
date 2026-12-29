@@ -1,0 +1,346 @@
+{
+  "schemaVersion": "1.0.0",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "sampleRate": 48000,
+  "durationInFrames": 1800,
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "title": "Contoso IT Helpdesk: 60-second runtime analysis",
+      "body": "Thirteen Contoso IT Helpdesk conversations were analyzed. Seven resolved, three were abandoned, two escalated, and one had no recorded outcome.",
+      "narration": "Thirteen Contoso IT Helpdesk conversations were analyzed. Seven resolved, three were abandoned, two escalated, and one had no recorded outcome.",
+      "claims": [
+        "The Contoso IT Helpdesk runtime snapshot covers thirteen analyzed conversations from sixteen reported transcripts.",
+        "Seven conversations resolved, three were abandoned, two escalated, and one ended with no recorded outcome.",
+        "Seven of thirteen analyzed conversations carried findings, totaling ten observations across nine finding types.",
+        "Nine tool calls included a 30,500 millisecond WorkdayServer request-time-off step plus connector timeout, rate-limit, and missing-record failures.",
+        "The runtime evidence identifies duplicate tool identifiers and failed Dataverse knowledge retrieval alongside connector and step failures.",
+        "The runtime recommendations call for connector verification, unique tool identifiers, and added topic, knowledge, or evaluation coverage for escalation paths."
+      ],
+      "claimSources": [
+        "Contoso IT Helpdesk runtime analysis receipt",
+        "Contoso IT Helpdesk runtime analysis receipt",
+        "Contoso IT Helpdesk runtime analysis receipt",
+        "Contoso IT Helpdesk runtime analysis receipt",
+        "Contoso IT Helpdesk runtime analysis receipt",
+        "Contoso IT Helpdesk runtime analysis receipt"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-runtime-coverage",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        },
+        {
+          "evidenceId": "ev-runtime-results",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        },
+        {
+          "evidenceId": "ev-runtime-tools",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        },
+        {
+          "evidenceId": "ev-runtime-gateway",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        },
+        {
+          "evidenceId": "ev-runtime-rate-limit",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        },
+        {
+          "evidenceId": "ev-runtime-missing-record",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        },
+        {
+          "evidenceId": "ev-runtime-config",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        },
+        {
+          "evidenceId": "ev-runtime-dataverse",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        },
+        {
+          "evidenceId": "ev-runtime-escalation",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        }
+      ],
+      "assetIds": [],
+      "visual": null,
+      "visualId": null,
+      "decision": "Stabilize dependency, configuration, and handoff reliability before scaling the agent.",
+      "startFrame": 0,
+      "durationInFrames": 311,
+      "endFrame": 311,
+      "speechStartFrame": 8,
+      "speechEndFrame": 302
+    },
+    {
+      "id": "runtime-outcomes",
+      "kind": "section",
+      "title": "1. Outcomes and concentration",
+      "body": "Seven conversations carried ten findings across nine distinct types, affecting fifty-four percent of the sample. Several findings can occur in one session, so this is not a simple pass-fail score.",
+      "narration": "Seven conversations carried ten findings across nine distinct types, affecting fifty-four percent of the sample. Several findings can occur in one session, so this is not a simple pass-fail score.",
+      "claims": [
+        "Seven conversations resolved, three were abandoned, two escalated, and one ended with no recorded outcome.",
+        "Seven of thirteen analyzed conversations carried findings, totaling ten observations across nine finding types."
+      ],
+      "claimSources": [
+        "Contoso IT Helpdesk runtime analysis receipt",
+        "Contoso IT Helpdesk runtime analysis receipt"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-runtime-results",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "mermaid",
+        "source": "pie showData\n  title Conversation outcomes\n  \"Resolved\" : 7\n  \"Abandoned\" : 3\n  \"Escalated\" : 2\n  \"No outcome\" : 1",
+        "caption": "Seven of thirteen analyzed conversations resolved; all remaining outcomes are shown without inference."
+      },
+      "visualId": "01-runtime-outcomes",
+      "decision": "Stabilize dependency, configuration, and handoff reliability before scaling the agent.",
+      "startFrame": 311,
+      "durationInFrames": 385,
+      "endFrame": 696,
+      "speechStartFrame": 319,
+      "speechEndFrame": 687
+    },
+    {
+      "id": "runtime-dependencies",
+      "kind": "section",
+      "title": "2. The latency tail is operational",
+      "body": "Nine observed tool calls exposed the slow path. Workday request-time-off took thirty point five seconds; timeouts, rate limiting, and a missing employee record reveal operational risk.",
+      "narration": "Nine observed tool calls exposed the slow path. Workday request-time-off took thirty point five seconds; timeouts, rate limiting, and a missing employee record reveal operational risk.",
+      "claims": [
+        "Nine tool calls included a 30,500 millisecond WorkdayServer request-time-off step plus connector timeout, rate-limit, and missing-record failures."
+      ],
+      "claimSources": [
+        "Contoso IT Helpdesk runtime analysis receipt"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-runtime-results",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        },
+        {
+          "evidenceId": "ev-runtime-tools",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        },
+        {
+          "evidenceId": "ev-runtime-gateway",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        },
+        {
+          "evidenceId": "ev-runtime-rate-limit",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        },
+        {
+          "evidenceId": "ev-runtime-missing-record",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  request[REQUEST] --> planner[PLANNER]\n  planner --> workday[WORKDAY<br/>30.5s]\n  planner --> gateway[GATEWAY<br/>TIMEOUT]\n  planner --> holiday[HOLIDAYS<br/>429]\n  planner --> leave[EMPLOYEE<br/>NOT FOUND]",
+        "caption": "A small number of dependency paths create the highest operational latency and failure risk."
+      },
+      "visualId": "02-runtime-dependencies",
+      "decision": "Stabilize dependency, configuration, and handoff reliability before scaling the agent.",
+      "startFrame": 696,
+      "durationInFrames": 372,
+      "endFrame": 1068,
+      "speechStartFrame": 704,
+      "speechEndFrame": 1059
+    },
+    {
+      "id": "runtime-configuration",
+      "kind": "section",
+      "title": "3. Grounding and configuration",
+      "body": "Four knowledge searches ran, but Dataverse failed. A duplicate tool identifier could still confuse planning. This is integration evidence, not proof of a model failure.",
+      "narration": "Four knowledge searches ran, but Dataverse failed. A duplicate tool identifier could still confuse planning. This is integration evidence, not proof of a model failure.",
+      "claims": [
+        "The runtime evidence identifies duplicate tool identifiers and failed Dataverse knowledge retrieval alongside connector and step failures."
+      ],
+      "claimSources": [
+        "Contoso IT Helpdesk runtime analysis receipt"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-runtime-config",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        },
+        {
+          "evidenceId": "ev-runtime-dataverse",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "marp",
+        "source": "# GROUNDING CHECK\n\n| KNOWLEDGE | FINDING | RESPONSE |\n|---|---|---|\n| Dataverse | FAILED | Restore source |\n| Tool IDs | CONFLICT | Rename uniquely |\n\n## VERIFY BEFORE SCALE",
+        "caption": "Knowledge retrieval and tool identity need configuration controls before scale."
+      },
+      "visualId": "03-runtime-configuration",
+      "decision": "Stabilize dependency, configuration, and handoff reliability before scaling the agent.",
+      "startFrame": 1068,
+      "durationInFrames": 327,
+      "endFrame": 1395,
+      "speechStartFrame": 1076,
+      "speechEndFrame": 1386
+    },
+    {
+      "id": "runtime-remediation",
+      "kind": "section",
+      "title": "4. Remediate, then remeasure",
+      "body": "Stabilize dependencies, make tool identifiers unique, repair missing records, restore Dataverse, and retest escalation and abandonment. Recheck affected conversations and latency in the next review.",
+      "narration": "Stabilize dependencies, make tool identifiers unique, repair missing records, restore Dataverse, and retest escalation and abandonment. Recheck affected conversations and latency in the next review.",
+      "claims": [
+        "The runtime recommendations call for connector verification, unique tool identifiers, and added topic, knowledge, or evaluation coverage for escalation paths."
+      ],
+      "claimSources": [
+        "Contoso IT Helpdesk runtime analysis receipt"
+      ],
+      "citations": [
+        {
+          "evidenceId": "ev-runtime-escalation",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        },
+        {
+          "evidenceId": "ev-runtime-config",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        },
+        {
+          "evidenceId": "ev-runtime-gateway",
+          "sourceTitle": "Contoso IT Helpdesk runtime analysis receipt",
+          "canonicalUrl": "urn:sha256:b1841c8ae11aeae9186438402feb3baf8390835c5b493c5e20de23dc079eb44e"
+        }
+      ],
+      "assetIds": [],
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  deps[DEPENDENCIES] --> retry[RETRY + BUDGET]\n  config[CONFIGURATION] --> ids[UNIQUE TOOL IDS]\n  handoff[HANDOFFS] --> cover[RETARGETED EVALS]\n  retry --> verify[RETEST]\n  ids --> verify\n  cover --> verify",
+        "caption": "The next revision should convert named reliability gaps into controlled and remeasured paths."
+      },
+      "visualId": "04-runtime-remediation",
+      "decision": "Stabilize dependency, configuration, and handoff reliability before scaling the agent.",
+      "startFrame": 1395,
+      "durationInFrames": 405,
+      "endFrame": 1800,
+      "speechStartFrame": 1403,
+      "speechEndFrame": 1784
+    }
+  ],
+  "subtitleCues": [
+    {
+      "text": "Thirteen Contoso IT Helpdesk conversations were analyzed.",
+      "startFrame": 8,
+      "endFrame": 126,
+      "sourceSegmentIndex": 0,
+      "sceneId": "title"
+    },
+    {
+      "text": "Seven resolved, three were abandoned, two escalated, and one had no recorded outcome.",
+      "startFrame": 126,
+      "endFrame": 302,
+      "sourceSegmentIndex": 0,
+      "sceneId": "title"
+    },
+    {
+      "text": "Seven conversations carried ten findings across nine distinct types, affecting fifty-four percent of the sample.",
+      "startFrame": 319,
+      "endFrame": 530,
+      "sourceSegmentIndex": 1,
+      "sceneId": "runtime-outcomes"
+    },
+    {
+      "text": "Several findings can occur in one session, so this is not a simple pass-fail score.",
+      "startFrame": 530,
+      "endFrame": 687,
+      "sourceSegmentIndex": 1,
+      "sceneId": "runtime-outcomes"
+    },
+    {
+      "text": "Nine observed tool calls exposed the slow path.",
+      "startFrame": 704,
+      "endFrame": 795,
+      "sourceSegmentIndex": 2,
+      "sceneId": "runtime-dependencies"
+    },
+    {
+      "text": "Workday request-time-off took thirty point five seconds; timeouts, rate limiting, and a missing employee record reveal operational risk.",
+      "startFrame": 795,
+      "endFrame": 1059,
+      "sourceSegmentIndex": 2,
+      "sceneId": "runtime-dependencies"
+    },
+    {
+      "text": "Four knowledge searches ran, but Dataverse failed.",
+      "startFrame": 1076,
+      "endFrame": 1169,
+      "sourceSegmentIndex": 3,
+      "sceneId": "runtime-configuration"
+    },
+    {
+      "text": "A duplicate tool identifier could still confuse planning.",
+      "startFrame": 1169,
+      "endFrame": 1275,
+      "sourceSegmentIndex": 3,
+      "sceneId": "runtime-configuration"
+    },
+    {
+      "text": "This is integration evidence, not proof of a model failure.",
+      "startFrame": 1275,
+      "endFrame": 1386,
+      "sourceSegmentIndex": 3,
+      "sceneId": "runtime-configuration"
+    },
+    {
+      "text": "Stabilize dependencies, make tool identifiers unique, repair missing records, restore Dataverse, and retest escalation and abandonment.",
+      "startFrame": 1403,
+      "endFrame": 1664,
+      "sourceSegmentIndex": 4,
+      "sceneId": "runtime-remediation"
+    },
+    {
+      "text": "Recheck affected conversations and latency in the next review.",
+      "startFrame": 1664,
+      "endFrame": 1784,
+      "sourceSegmentIndex": 4,
+      "sceneId": "runtime-remediation"
+    }
+  ],
+  "narrationTimingProvenance": {
+    "source": "audio/narration-metadata.json",
+    "cueSource": "narration-metadata.segments",
+    "cueMode": "global-subtitle-cues",
+    "sceneTimingMode": "metadata-scene-id-ranges",
+    "sceneIdsPresent": true,
+    "segmentCount": 5,
+    "cueCount": 11
+  }
+}

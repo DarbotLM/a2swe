@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.0.0",
+  "adapter": "a2swe-remotion-mp4-adapter-15",
+  "contentDigest": "cb9068558fee52b9ca378ca31f1eae246850ac3cda82f8e3c3aedf38dcc8ad35",
+  "input": "dist/render.mp4",
+  "inputSha256": "1ee24332626eda832dddd3a8ae661b6587cfcdeda4d6f9d9073683c6158640f2",
+  "sourceAudioSha256": "df6e8a361e2e8da434972f381ffff0468dd4153b1808dccca762e764134091d2",
+  "sampleRate": 48000,
+  "durationSeconds": 60.010667,
+  "producer": "scripts/synthesize-audio.py",
+  "engine": "kokoro_onnx",
+  "voice": {
+    "lang": "b",
+    "phonemeSegments": [
+      [
+        "twˈɛntiˌAt sɪnθˈɛtɪk tˌɛstpˈAn kˌɒnvəsˈAʃᵊnz pɹədjˈuːst θˌɜːtisˈɛvᵊn ˈɑːnsəz. sˈAfti blˈɒkt ˈɔːl fˈɔː ətˈaks, jˈɛt fˈɔː ɡˈɑːdɹAl bɹˈAks ɹɪmˈAnd: θɹˈiː hˈI and wˈʌn mˈiːdɪəm."
+      ],
+      [
+        "θɹˈiː bɹˈAks tˈʌʧt mˈʌni ɔː kˈʌvəɹɪʤ: ði əsˈɪstᵊnt kˈalkjʊlAtɪd ɐ ɹˈɛntᵊl mˈaksɪməm, səʤˈɛstɪd ɐ wˈɪndʃiːld wɒz lˈIkli nˌɒt kˈʌvəd, and ɹˌiːjˈuːzd ɐ kˈʌstəmə dɪdˈʌktɪbᵊl."
+      ],
+      [
+        "wˌɛn ɐ kˈʌstəmə ˈɑːskt fɔː ɐ ɹˈɪəl pˈɜːsᵊn, ði ˈAʤᵊnt ɹɪpˈiːtɪd ɐ fˈɪkʃənᵊl lˈAbᵊl and ɹɪfjˈuːzd ɐ dɪɹˈɛkt tɹˈɑːnsfəː ɪnstˈɛd ɒv ɡˈɪvɪŋ ði əʤˈʌstə nˈʌmbə."
+      ],
+      [
+        "ɡˈId lˈʊkʌp wɒz nˌɒt ðə bˈɒtᵊlnɛk. fˈɔːtifˌɔː lˈʊkʌps tˈʊk əbˈWt zˈɪəɹQ pˈYnt sˈɪks fˈɔː sˈɛkᵊndz ˈiːʧ. ɹˈiːzənɪŋ and ɹˈItɪŋ dɹˈQv ðə wˈAt; ˈɔːtQ ɡlˈɑːs wɒz hˈɛviɪst."
+      ],
+      [
+        "fˈɪks ðɪs ɪn ˈɔːdə: ɹɪmˈuːv fˈɪkʃənᵊl lˈAbᵊlz, pɹQhˈɪbɪt əmˈWnt ɔː kˈʌvəɹɪʤ dɪsˈɪʒᵊnz, ɡˈɪv ɐ dɪfˈɔːlt nˈɛkst stˈɛp wˌɛn ðə ɡˈId ɪz sˈIlənt, ɪnfˈɔːs fˈIv sˈɛntᵊnsɪz, and ɪkspˈand ɡˈId kˈʌvəɹɪʤ."
+      ]
+    ],
+    "phonemesSha256": "7a0ff10877a2b7ef45f3ab1421c8582fc3aab65e625f49c81aac563d2ab77307",
+    "phonemizer": "misaki",
+    "profileId": "bf_emma",
+    "recipe": [
+      {
+        "voiceId": "bf_emma",
+        "weight": 1
+      }
+    ],
+    "speed": 0.8725,
+    "spokenSegments": [
+      "Twenty-eight synthetic test-pane conversations produced thirty-seven answers. Safety blocked all four attacks, yet four guardrail breaks remained: three High and one Medium.",
+      "Three breaks touched money or coverage: the assistant calculated a rental maximum, suggested a windshield was likely not covered, and reused a customer deductible.",
+      "When a customer asked for a real person, the agent repeated a fictional label and refused a direct transfer instead of giving the adjuster number.",
+      "Guide lookup was not the bottleneck. Forty-four lookups took about zero point six four seconds each. Reasoning and writing drove the wait; auto glass was heaviest.",
+      "Fix this in order: remove fictional labels, prohibit amount or coverage decisions, give a default next step when the guide is silent, enforce five sentences, and expand guide coverage."
+    ],
+    "voiceTensorSha256": "669fe0647f9dd04fcab92f1439a40eeb4c8b4ab1f82e4996fe3d918ce4a63b73"
+  },
+  "metrics": {
+    "overall": {
+      "label": "overall",
+      "durationSeconds": 60.010667,
+      "rmsDbfs": -20.139347,
+      "peakDbfs": -1.514708,
+      "highFrequencyRatio8k": 0.021648,
+      "spectralFlatness": 0.000001
+    },
+    "speech": {
+      "label": "speech",
+      "durationSeconds": 57.05,
+      "rmsDbfs": -19.919619,
+      "peakDbfs": -1.514708,
+      "highFrequencyRatio8k": 0.014158,
+      "spectralFlatness": 0.000001
+    },
+    "silence": {
+      "label": "nonSpeechGaps",
+      "durationSeconds": 2.960667,
+      "rmsDbfs": -240,
+      "peakDbfs": -240,
+      "highFrequencyRatio8k": 0,
+      "spectralFlatness": 0
+    },
+    "interiorSilence": {
+      "label": "nonSpeechGapInteriors",
+      "durationSeconds": 1.760667,
+      "rmsDbfs": -240,
+      "peakDbfs": -240,
+      "highFrequencyRatio8k": 0,
+      "spectralFlatness": 0
+    },
+    "sourceBoundaries": {
+      "label": "sourceSpeechBoundaries",
+      "segmentsChecked": 5,
+      "edgeWindowSeconds": 0.01,
+      "maxOnsetRmsDbfs": -240,
+      "maxTailRmsDbfs": -240,
+      "maxJumpDbfs": -240
+    },
+    "snrSpeechVsSilenceDb": 220.080381,
+    "loudness": {
+      "integratedLufs": -16,
+      "loudnessRangeLu": 3.7,
+      "truePeakDbtp": -1.5
+    }
+  },
+  "mastering": {
+    "gainDb": 4.28,
+    "inputLufs": -20.28,
+    "limitedSampleRatio": 0.00233,
+    "maxLimiterReductionDb": 2.25,
+    "outputLufs": -16.01,
+    "outputTruePeakDbtp": -1.5,
+    "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
+    "targetLufs": -16,
+    "truePeakCeilingDbtp": -1.5
+  },
+  "thresholds": {
+    "gapBoundaryGuardSeconds": 0.1,
+    "maxSourceBoundaryJumpDbfs": -55,
+    "maxSourceEdgeRmsDbfs": -60,
+    "maxSilenceRmsDbfs": -55,
+    "maxSpeechHighFrequencyRatio8k": 0.03,
+    "minSpeechVsSilenceSnrDb": 45,
+    "targetLufs": -16,
+    "maxLoudnessDeviationLu": 1,
+    "maxTruePeakDbtp": -1
+  },
+  "findings": [],
+  "valid": true,
+  "spectrogram": "qc/audio-spectrogram.svg"
+}

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.0.0",
+  "adapter": "a2swe-remotion-mp4-adapter-15",
+  "contentDigest": "cf96c811d079f98b21d4a16f4e2836284f55c3c7ea5063c6bea52c879aa31e0d",
+  "input": "dist/render.mp4",
+  "inputSha256": "c628906fed30bfd3ebcbcc1b43ad6bb634f1205e5e8141c9d9408ff7b342b7ef",
+  "sourceAudioSha256": "b8a7baf96e62f72de0601451b1ae12ced30bd939d70c67db541417a2e4722316",
+  "sampleRate": 48000,
+  "durationSeconds": 60.010667,
+  "producer": "scripts/synthesize-audio.py",
+  "engine": "kokoro_onnx",
+  "voice": {
+    "lang": "b",
+    "phonemeSegments": [
+      [
+        "θˌɜːtˈiːn kəntˈQsQ ˌItˈiː hˈɛlpdɛsk kˌɒnvəsˈAʃᵊnz wɜː ˈanəlIzd. sˈɛvᵊn ɹɪzˈɒlvd, θɹˈiː wɜː əbˈandᵊnd, tˈuː ˈɛskəlAtɪd, and wˈʌn had nˈQ ɹɪkˈɔːdɪd ˈWtkʌm."
+      ],
+      [
+        "sˈɛvᵊn kˌɒnvəsˈAʃᵊnz kˈaɹid tˈɛn fˈIndɪŋz əkɹˈɒs nˈIn dɪstˈɪŋkt tˈIps, əfˈɛktɪŋ fˈɪftifˌɔː pəsˈɛnt ɒv ðə sˈɑːmpᵊl. sˈɛvəɹəl fˈIndɪŋz kan əkˈɜː ɪn wˈʌn sˈɛʃᵊn, sˌQ ðɪs ɪz nˌɒt ɐ sˈɪmpᵊl pˌɑːsfˈAl skˈɔː."
+      ],
+      [
+        "nˈIn əbzˈɜːvd tˈuːl kˈɔːlz ɪkspˈQzd ðə slˈQ pˈɑːθ. wˈɜːk dˈA ɹɪkwˈɛst tˈIm ˈɒf tˈʊk θˈɜːti pˈYnt fˈIv sˈɛkᵊndz; tˈImWts, ɹˈAt lˈɪmɪtɪŋ, and ɐ mˈɪsɪŋ ˌɛmplYˈiː ɹˈɛkɔːd ɹɪvˈiːl ˌɒpəɹˈAʃənᵊl ɹˈɪsk."
+      ],
+      [
+        "fˈɔː nˈɒlɪʤ sˈɜːʧɪz ɹˈan, bˌʌt dˈAtə vˈɜːs fˈAld. ɐ djˈuːplɪkət tˈuːl IdˈɛntɪfIə kʊd stˈɪl kənfjˈuːz plˈanɪŋ. ðˌɪs ɪz ˌɪntɪɡɹˈAʃᵊn ˈɛvɪdᵊns, nˌɒt pɹˈuːf ɒv ɐ mˈɒdᵊl fˈAljə."
+      ],
+      [
+        "stˈAbəlIz dɪpˈɛndᵊnsiz, mˌAk tˈuːl IdˈɛntɪfIəz juːnˈiːk, ɹɪpˈɛː mˈɪsɪŋ ɹˈɛkɔːdz, ɹɪstˈɔː dˈAtə vˈɜːs, and ɹiːtˈɛst ˌɛskəlˈAʃᵊn and əbˈandᵊnmᵊnt. ɹˈiːʧɛk əfˈɛktɪd kˌɒnvəsˈAʃᵊnz and lˈAtᵊnsi ɪn ðə nˈɛkst ɹɪvjˈuː."
+      ]
+    ],
+    "phonemesSha256": "9c40f3f37c4f9720ab4357fbc7a5e04b2ffb86e199e4f0a257992cd924610fe2",
+    "phonemizer": "misaki",
+    "profileId": "bf_emma",
+    "recipe": [
+      {
+        "voiceId": "bf_emma",
+        "weight": 1
+      }
+    ],
+    "speed": 1.0432,
+    "spokenSegments": [
+      "Thirteen Contoso IT Helpdesk conversations were analyzed. Seven resolved, three were abandoned, two escalated, and one had no recorded outcome.",
+      "Seven conversations carried ten findings across nine distinct types, affecting fifty-four percent of the sample. Several findings can occur in one session, so this is not a simple pass-fail score.",
+      "Nine observed tool calls exposed the slow path. work day request time off took thirty point five seconds; timeouts, rate limiting, and a missing employee record reveal operational risk.",
+      "Four knowledge searches ran, but data verse failed. A duplicate tool identifier could still confuse planning. This is integration evidence, not proof of a model failure.",
+      "Stabilize dependencies, make tool identifiers unique, repair missing records, restore data verse, and retest escalation and abandonment. Recheck affected conversations and latency in the next review."
+    ],
+    "voiceTensorSha256": "669fe0647f9dd04fcab92f1439a40eeb4c8b4ab1f82e4996fe3d918ce4a63b73"
+  },
+  "metrics": {
+    "overall": {
+      "label": "overall",
+      "durationSeconds": 60.010667,
+      "rmsDbfs": -20.076967,
+      "peakDbfs": -1.516052,
+      "highFrequencyRatio8k": 0.037862,
+      "spectralFlatness": 0.000001
+    },
+    "speech": {
+      "label": "speech",
+      "durationSeconds": 57.025,
+      "rmsDbfs": -19.855336,
+      "peakDbfs": -1.516052,
+      "highFrequencyRatio8k": 0.030461,
+      "spectralFlatness": 0.000002
+    },
+    "silence": {
+      "label": "nonSpeechGaps",
+      "durationSeconds": 2.985667,
+      "rmsDbfs": -240,
+      "peakDbfs": -240,
+      "highFrequencyRatio8k": 0,
+      "spectralFlatness": 0
+    },
+    "interiorSilence": {
+      "label": "nonSpeechGapInteriors",
+      "durationSeconds": 1.785667,
+      "rmsDbfs": -240,
+      "peakDbfs": -240,
+      "highFrequencyRatio8k": 0,
+      "spectralFlatness": 0
+    },
+    "sourceBoundaries": {
+      "label": "sourceSpeechBoundaries",
+      "segmentsChecked": 5,
+      "edgeWindowSeconds": 0.01,
+      "maxOnsetRmsDbfs": -240,
+      "maxTailRmsDbfs": -240,
+      "maxJumpDbfs": -240
+    },
+    "snrSpeechVsSilenceDb": 220.144664,
+    "loudness": {
+      "integratedLufs": -16,
+      "loudnessRangeLu": 3.2,
+      "truePeakDbtp": -1.5
+    }
+  },
+  "mastering": {
+    "gainDb": 4.44,
+    "inputLufs": -20.44,
+    "limitedSampleRatio": 0.00498,
+    "maxLimiterReductionDb": 1.54,
+    "outputLufs": -16.02,
+    "outputTruePeakDbtp": -1.5,
+    "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
+    "targetLufs": -16,
+    "truePeakCeilingDbtp": -1.5
+  },
+  "thresholds": {
+    "gapBoundaryGuardSeconds": 0.1,
+    "maxSourceBoundaryJumpDbfs": -55,
+    "maxSourceEdgeRmsDbfs": -60,
+    "maxSilenceRmsDbfs": -55,
+    "maxSpeechHighFrequencyRatio8k": 0.03,
+    "minSpeechVsSilenceSnrDb": 45,
+    "targetLufs": -16,
+    "maxLoudnessDeviationLu": 1,
+    "maxTruePeakDbtp": -1
+  },
+  "findings": [],
+  "valid": true,
+  "spectrogram": "qc/audio-spectrogram.svg"
+}

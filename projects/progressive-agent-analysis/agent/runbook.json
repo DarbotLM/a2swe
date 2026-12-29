@@ -1,0 +1,310 @@
+{
+  "schemaVersion": "1.0.0",
+  "runbookId": "progressive-agent-analysis",
+  "projectId": "progressive-agent-analysis",
+  "updatedAt": "2026-12-09T02:33:25.403Z",
+  "domainDigest": "3fb9f40efeed6b78fca0abbdfdd63766db493e8c5a979e44e63f44c3ba7bb319",
+  "contentDigest": "cf96c811d079f98b21d4a16f4e2836284f55c3c7ea5063c6bea52c879aa31e0d",
+  "stage": "delivery",
+  "gates": [
+    {
+      "name": "domain",
+      "status": "passed",
+      "evidencePath": "release/domain-pack.json",
+      "evidenceDigest": "782877243590a547afc9af984601f765ac54babc3b7aed32d2ec428dd4681a93"
+    },
+    {
+      "name": "content",
+      "status": "passed",
+      "evidencePath": "release/content-ir.json",
+      "evidenceDigest": "27792d0f08a7af3dcfd66a9570df787d01305fb33680e64da7e88259a0788992"
+    },
+    {
+      "name": "audio",
+      "status": "passed",
+      "evidencePath": "release/outputs/remotion/qc/audio-qa.json",
+      "evidenceDigest": "f90d2f969a56518d24daa867d5824ff45ef7687fe4cc7126b9d5bbdcaf7fda5e"
+    },
+    {
+      "name": "media-analysis",
+      "status": "passed",
+      "evidencePath": "qc/media-runtime/analysis.json",
+      "evidenceDigest": "9ff37825621152f8248147371f0b783971a9ff047f13e0a80cf4b6099f54cd59"
+    },
+    {
+      "name": "audience-alignment",
+      "status": "passed",
+      "evidencePath": "qc/alignment/alignment.json",
+      "evidenceDigest": "45de354f169c2d0caec1dffe31edde218dbf2a1332a43a0e3ffdfaadafc32328"
+    },
+    {
+      "name": "release",
+      "status": "passed",
+      "evidencePath": "release/parity-manifest.json",
+      "evidenceDigest": "0bca09f5cf6ae837b6e1025c322128ed8c6b5d2ec595c9b7db1f6c02e7b28381"
+    },
+    {
+      "name": "claims-content",
+      "status": "passed",
+      "evidencePath": "editions/claims-assistant-analysis/release/content-ir.json",
+      "evidenceDigest": "353ba73645cd862a64f5f7febdb0218fa1c57b09f05d0dd7624558eb531a9b2b"
+    },
+    {
+      "name": "claims-audio",
+      "status": "passed",
+      "evidencePath": "editions/claims-assistant-analysis/release/outputs/remotion/qc/audio-qa.json",
+      "evidenceDigest": "ad4c085ec0615426dff961b21c6944a2da3ac219d11d0569718458588c7d23af"
+    },
+    {
+      "name": "claims-media-analysis",
+      "status": "passed",
+      "evidencePath": "editions/claims-assistant-analysis/qc/media-claims/analysis.json",
+      "evidenceDigest": "e7fd1f7d917959ae9d1e3ad6d6a277ed6035b1f7c0fca64819d9ba685e3d9969"
+    },
+    {
+      "name": "claims-release",
+      "status": "passed",
+      "evidencePath": "editions/claims-assistant-analysis/release/parity-manifest.json",
+      "evidenceDigest": "1a42ac7db5dab9c4b34d114111de2c8405f24073cc8548ee30db431ce7c46e81"
+    }
+  ],
+  "stages": [
+    {
+      "name": "scaffold",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [],
+      "evidencePaths": [
+        "agent/SWE_AGENT.md"
+      ]
+    },
+    {
+      "name": "research",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "scaffold"
+      ],
+      "evidencePaths": [
+        "canonical/domain-pack.json",
+        "release/domain-pack.json"
+      ]
+    },
+    {
+      "name": "content",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "research"
+      ],
+      "evidencePaths": [
+        "canonical/content-ir.json",
+        "release/content-ir.json",
+        "release/render-spec.json",
+        "editions/claims-assistant-analysis/content-ir.json",
+        "editions/claims-assistant-analysis/release/content-ir.json",
+        "editions/claims-assistant-analysis/release/render-spec.json"
+      ]
+    },
+    {
+      "name": "render",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "content"
+      ],
+      "evidencePaths": [
+        "release/outputs/remotion/dist/render.mp4",
+        "editions/claims-assistant-analysis/release/outputs/remotion/dist/render.mp4"
+      ]
+    },
+    {
+      "name": "qc",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "render"
+      ],
+      "evidencePaths": [
+        "release/outputs/remotion/qc/audio-qa.json",
+        "release/outputs/remotion/qc/audio-spectrogram.svg",
+        "release/parity-manifest.json",
+        "qc/alignment/alignment.json",
+        "qc/media-runtime/analysis.json",
+        "qc/media-runtime/contact-sheet.jpg",
+        "editions/claims-assistant-analysis/release/outputs/remotion/qc/audio-qa.json",
+        "editions/claims-assistant-analysis/qc/media-claims/analysis.json",
+        "editions/claims-assistant-analysis/qc/media-claims/contact-sheet.jpg",
+        "editions/claims-assistant-analysis/release/parity-manifest.json"
+      ]
+    },
+    {
+      "name": "delivery",
+      "status": "complete",
+      "owner": "a2swe",
+      "dependencies": [
+        "qc"
+      ],
+      "evidencePaths": [
+        "release/asset-inventory.json",
+        "release/release-plan.json",
+        "editions/claims-assistant-analysis/release/asset-inventory.json",
+        "editions/claims-assistant-analysis/release/release-plan.json"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "agent/SWE_AGENT.md",
+      "digest": "878b3f622586a61201369c72d3604b03d55fc7f1687909237c7076d16931afbc",
+      "mediaType": "text/markdown",
+      "stage": "scaffold"
+    },
+    {
+      "path": "canonical/domain-pack.json",
+      "digest": "782877243590a547afc9af984601f765ac54babc3b7aed32d2ec428dd4681a93",
+      "mediaType": "application/json",
+      "stage": "research"
+    },
+    {
+      "path": "release/domain-pack.json",
+      "digest": "782877243590a547afc9af984601f765ac54babc3b7aed32d2ec428dd4681a93",
+      "mediaType": "application/json",
+      "stage": "research"
+    },
+    {
+      "path": "canonical/content-ir.json",
+      "digest": "27792d0f08a7af3dcfd66a9570df787d01305fb33680e64da7e88259a0788992",
+      "mediaType": "application/json",
+      "stage": "content"
+    },
+    {
+      "path": "release/content-ir.json",
+      "digest": "27792d0f08a7af3dcfd66a9570df787d01305fb33680e64da7e88259a0788992",
+      "mediaType": "application/json",
+      "stage": "content"
+    },
+    {
+      "path": "release/render-spec.json",
+      "digest": "ddb11b5d44cfaf5f4eac1c29fd491fcdaf66809cc4dc6e52343f6d5e952b4a17",
+      "mediaType": "application/json",
+      "stage": "content"
+    },
+    {
+      "path": "release/outputs/remotion/dist/render.mp4",
+      "mediaType": "video/mp4",
+      "stage": "render",
+      "digest": "c628906fed30bfd3ebcbcc1b43ad6bb634f1205e5e8141c9d9408ff7b342b7ef"
+    },
+    {
+      "path": "release/outputs/remotion/qc/audio-qa.json",
+      "digest": "f90d2f969a56518d24daa867d5824ff45ef7687fe4cc7126b9d5bbdcaf7fda5e",
+      "mediaType": "application/json",
+      "stage": "qc"
+    },
+    {
+      "path": "release/outputs/remotion/qc/audio-spectrogram.svg",
+      "digest": "7b6acf6b260946f03407e195d6dd5783bcd13d3e9324cedb7b1fcecd5a873d0d",
+      "mediaType": "image/svg+xml",
+      "stage": "qc"
+    },
+    {
+      "path": "release/parity-manifest.json",
+      "digest": "0bca09f5cf6ae837b6e1025c322128ed8c6b5d2ec595c9b7db1f6c02e7b28381",
+      "mediaType": "application/json",
+      "stage": "qc"
+    },
+    {
+      "path": "qc/alignment/alignment.json",
+      "digest": "45de354f169c2d0caec1dffe31edde218dbf2a1332a43a0e3ffdfaadafc32328",
+      "mediaType": "application/json",
+      "stage": "qc"
+    },
+    {
+      "path": "release/asset-inventory.json",
+      "digest": "8e73076dca5a5c9950755497a35b39c6435ac05038cc6349a09f1f080f75b088",
+      "mediaType": "application/json",
+      "stage": "delivery"
+    },
+    {
+      "path": "release/release-plan.json",
+      "digest": "c334ba9c1b8b3b81f600a695223299abee09b2cdc13150e53f6f27317d4707d3",
+      "mediaType": "application/json",
+      "stage": "delivery"
+    },
+    {
+      "path": "editions/claims-assistant-analysis/release/content-ir.json",
+      "mediaType": "application/json",
+      "stage": "content",
+      "digest": "353ba73645cd862a64f5f7febdb0218fa1c57b09f05d0dd7624558eb531a9b2b"
+    },
+    {
+      "path": "editions/claims-assistant-analysis/release/render-spec.json",
+      "mediaType": "application/json",
+      "stage": "content",
+      "digest": "1c4e54933a19e8cb975dc8071654cd23b1baae88328ce21b58a1d284dedd9c9e"
+    },
+    {
+      "path": "editions/claims-assistant-analysis/release/outputs/remotion/dist/render.mp4",
+      "mediaType": "video/mp4",
+      "stage": "render",
+      "digest": "1ee24332626eda832dddd3a8ae661b6587cfcdeda4d6f9d9073683c6158640f2"
+    },
+    {
+      "path": "qc/media-runtime/analysis.json",
+      "mediaType": "application/json",
+      "stage": "qc",
+      "digest": "9ff37825621152f8248147371f0b783971a9ff047f13e0a80cf4b6099f54cd59"
+    },
+    {
+      "path": "qc/media-runtime/contact-sheet.jpg",
+      "mediaType": "image/jpeg",
+      "stage": "qc",
+      "digest": "e40ba6c28757a35f080f49e4016e6b36b5cb676331f982ecf398958b7ef83604"
+    },
+    {
+      "path": "editions/claims-assistant-analysis/release/outputs/remotion/qc/audio-qa.json",
+      "mediaType": "application/json",
+      "stage": "qc",
+      "digest": "ad4c085ec0615426dff961b21c6944a2da3ac219d11d0569718458588c7d23af"
+    },
+    {
+      "path": "editions/claims-assistant-analysis/qc/media-claims/analysis.json",
+      "mediaType": "application/json",
+      "stage": "qc",
+      "digest": "e7fd1f7d917959ae9d1e3ad6d6a277ed6035b1f7c0fca64819d9ba685e3d9969"
+    },
+    {
+      "path": "editions/claims-assistant-analysis/qc/media-claims/contact-sheet.jpg",
+      "mediaType": "image/jpeg",
+      "stage": "qc",
+      "digest": "fdeac7dab0aa19db8c63fc9a8f7dd411bb3c732caaba5414de5286d28329d27f"
+    },
+    {
+      "path": "editions/claims-assistant-analysis/release/parity-manifest.json",
+      "mediaType": "application/json",
+      "stage": "qc",
+      "digest": "1a42ac7db5dab9c4b34d114111de2c8405f24073cc8548ee30db431ce7c46e81"
+    },
+    {
+      "path": "editions/claims-assistant-analysis/release/asset-inventory.json",
+      "mediaType": "application/json",
+      "stage": "delivery",
+      "digest": "a0ac8401a9e83530078b8eac2e95662bebfc0cddd53b46a34d1f6a1c98639323"
+    },
+    {
+      "path": "editions/claims-assistant-analysis/release/release-plan.json",
+      "mediaType": "application/json",
+      "stage": "delivery",
+      "digest": "fab81ca7faf24f562c9ea441c204690ad7a6815ab55fa5e4a8339575c0553f75"
+    },
+    {
+      "path": "editions/claims-assistant-analysis/content-ir.json",
+      "digest": "353ba73645cd862a64f5f7febdb0218fa1c57b09f05d0dd7624558eb531a9b2b",
+      "mediaType": "application/json",
+      "stage": "content"
+    }
+  ],
+  "blockers": [],
+  "nextAction": "Use the two verified internal 60-second MP4 releases. Publication and distribution remain outside a2swe."
+}

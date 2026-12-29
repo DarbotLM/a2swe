@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentId": "progressive-agent-runtime-60s",
+  "contentDigest": "cf96c811d079f98b21d4a16f4e2836284f55c3c7ea5063c6bea52c879aa31e0d",
+  "text": "Thirteen Contoso IT Helpdesk conversations were analyzed. Seven resolved, three were abandoned, two escalated, and one had no recorded outcome.\n\nSeven conversations carried ten findings across nine distinct types, affecting fifty-four percent of the sample. Several findings can occur in one session, so this is not a simple pass-fail score.\n\nNine observed tool calls exposed the slow path. Workday request-time-off took thirty point five seconds; timeouts, rate limiting, and a missing employee record reveal operational risk.\n\nFour knowledge searches ran, but Dataverse failed. A duplicate tool identifier could still confuse planning. This is integration evidence, not proof of a model failure.\n\nStabilize dependencies, make tool identifiers unique, repair missing records, restore Dataverse, and retest escalation and abandonment. Recheck affected conversations and latency in the next review.",
+  "segments": [
+    {
+      "text": "Thirteen Contoso IT Helpdesk conversations were analyzed. Seven resolved, three were abandoned, two escalated, and one had no recorded outcome.",
+      "sceneId": "title"
+    },
+    {
+      "text": "Seven conversations carried ten findings across nine distinct types, affecting fifty-four percent of the sample. Several findings can occur in one session, so this is not a simple pass-fail score.",
+      "sceneId": "runtime-outcomes"
+    },
+    {
+      "text": "Nine observed tool calls exposed the slow path. Workday request-time-off took thirty point five seconds; timeouts, rate limiting, and a missing employee record reveal operational risk.",
+      "sceneId": "runtime-dependencies"
+    },
+    {
+      "text": "Four knowledge searches ran, but Dataverse failed. A duplicate tool identifier could still confuse planning. This is integration evidence, not proof of a model failure.",
+      "sceneId": "runtime-configuration"
+    },
+    {
+      "text": "Stabilize dependencies, make tool identifiers unique, repair missing records, restore Dataverse, and retest escalation and abandonment. Recheck affected conversations and latency in the next review.",
+      "sceneId": "runtime-remediation"
+    }
+  ],
+  "narrationSha256": "ab84e69676d7863a07f85f4679565d9dd1f995db0795a236b511d92fd604102f",
+  "language": "en",
+  "externalTransfer": false,
+  "voiceProfile": {
+    "id": "bf_emma",
+    "name": "Emma (stock, UK)",
+    "language": "b",
+    "speed": 1.0432,
+    "kind": "stock",
+    "description": "Stock Kokoro English style pack.",
+    "pronunciations": {
+      "Cowork": "co-work",
+      "Dataverse": "data verse",
+      "Workday": "work day",
+      "request-time-off": "request time off"
+    }
+  },
+  "outputWav": "public/assets/progressive-agent-runtime-60s/audio.wav",
+  "metadataPath": "audio/narration-metadata.json",
+  "sampleRate": 48000,
+  "channels": 2,
+  "expectedDurationSeconds": 60,
+  "maxDurationDriftSeconds": 0.06666666666666667,
+  "allowedEngines": [
+    "kokoro",
+    "kokoro_onnx"
+  ],
+  "modelPathContract": {
+    "kokoro": [
+      "A2SWE_KOKORO_CONFIG",
+      "A2SWE_KOKORO_WEIGHTS",
+      "KOKORO_ONNX_VOICES"
+    ],
+    "kokoro_onnx": [
+      "KOKORO_ONNX_MODEL",
+      "KOKORO_ONNX_VOICES"
+    ]
+  }
+}

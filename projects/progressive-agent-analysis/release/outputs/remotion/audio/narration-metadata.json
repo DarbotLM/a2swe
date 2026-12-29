@@ -1,0 +1,191 @@
+{
+  "audioCleanup": {
+    "actions": [
+      "speech_dc_highpass",
+      "speech_boundary_fade"
+    ],
+    "after": {
+      "dcOffset": -6.286459634102792e-12,
+      "highFrequencyRatio8k": 0.043315815929923056,
+      "rmsDbfs": -24.494515721888046,
+      "spectralFlatness": 9.482309226057045e-07
+    },
+    "before": {
+      "dcOffset": 2.4705708710826002e-05,
+      "highFrequencyRatio8k": 0.043315781738929214,
+      "rmsDbfs": -24.49436751815044,
+      "spectralFlatness": 9.314533419131029e-07
+    },
+    "mode": "auto",
+    "policy": {
+      "lowpassHz": "11500",
+      "mode": "auto"
+    }
+  },
+  "audioFile": "public/assets/progressive-agent-runtime-60s/audio.wav",
+  "audioSha256": "b8a7baf96e62f72de0601451b1ae12ced30bd939d70c67db541417a2e4722316",
+  "channels": 2,
+  "cleanupPolicy": {
+    "lowpassHz": "11500",
+    "mode": "auto"
+  },
+  "contentDigest": "cf96c811d079f98b21d4a16f4e2836284f55c3c7ea5063c6bea52c879aa31e0d",
+  "durationSeconds": 59.975,
+  "engine": "kokoro_onnx",
+  "forks": {
+    "kokoro": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/Github/a2swe/.a2swe/speech315/verified-wheels/kokoro-0.9.4-py3-none-any.whl#sha256=0178a1b52848c5110860b2e41a7e4ee0c89e1c33ee6c8a5caa17960d04967af6"
+      },
+      "locked_wheel_sha256": "0178a1b52848c5110860b2e41a7e4ee0c89e1c33ee6c8a5caa17960d04967af6",
+      "url": "https://github.com/DarbotLM/kokoro/commit/3ccce9ba6c97877bf41fa229cbdafff77ba56834",
+      "version": "0.9.4"
+    },
+    "kokoro-onnx": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/Github/a2swe/.a2swe/speech315/verified-wheels/kokoro_onnx-0.9.4-py3-none-any.whl#sha256=350b721b1b41d005c2e859c51b05e456c52515f3754873fc91574385bb5395c1"
+      },
+      "locked_wheel_sha256": "350b721b1b41d005c2e859c51b05e456c52515f3754873fc91574385bb5395c1",
+      "url": "https://github.com/DarbotLM/kokoro-onnx/commit/1b9d0a91df570f1cbeea639f6b851d8349c299e6",
+      "version": "0.9.4"
+    },
+    "misaki": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/Github/a2swe/.a2swe/speech315/verified-wheels/misaki-0.9.4+py315.2-py3-none-any.whl#sha256=b9687b99632c64adbf8c8b9938bd365b8883cdd5ef41135edbbbc93bc8db06af"
+      },
+      "locked_wheel_sha256": "b9687b99632c64adbf8c8b9938bd365b8883cdd5ef41135edbbbc93bc8db06af",
+      "url": "https://github.com/DarbotLM/misaki/commit/e156931ad82ebc7ef697413a081c1ad8d9b10dda",
+      "version": "0.9.4+py315.2"
+    }
+  },
+  "inputSampleRate": 24000,
+  "interpreter": "G:\\Github\\a2swe\\.a2swe\\speech315\\python.exe",
+  "mastering": {
+    "gainDb": 4.44,
+    "inputLufs": -20.44,
+    "limitedSampleRatio": 0.00498,
+    "maxLimiterReductionDb": 1.54,
+    "outputLufs": -16.02,
+    "outputTruePeakDbtp": -1.5,
+    "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
+    "targetLufs": -16.0,
+    "truePeakCeilingDbtp": -1.5
+  },
+  "models": {
+    "voices": {
+      "path": "C:\\Users\\dayour\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
+      "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+    },
+    "weights": {
+      "path": "C:\\Users\\dayour\\AppData\\Local\\a2swe\\toolbox\\models\\kokoro-v1.0.onnx",
+      "sha256": "de99a5b87963ecf31efd0bf02f0f61b79fb03de061273cb1caaea8d90f7d27a4"
+    }
+  },
+  "narrationSha256": "ab84e69676d7863a07f85f4679565d9dd1f995db0795a236b511d92fd604102f",
+  "producer": "scripts/synthesize-audio.py",
+  "producerSha256": "047e49e7d51cdc2cf04f58950b27d329f9c1ca61849bd7c3a5afa81338cfdea9",
+  "python": "3.15.2",
+  "rawAudio": {
+    "dc": 2.4705712137485085e-05,
+    "peak": 0.5917902588844299,
+    "rms": 0.05962657928650413
+  },
+  "requestedDurationSeconds": 60.0,
+  "requirementsLockSha256": "645edd503b8edc2e568125728fd8b2a3a722fe5fbd808a98723b5a71d73d6228",
+  "sampleRate": 48000,
+  "schemaVersion": "1.0.0",
+  "segments": [
+    {
+      "endSeconds": 10.075,
+      "index": 0,
+      "sceneId": "title",
+      "startSeconds": 0.25,
+      "text": "Thirteen Contoso IT Helpdesk conversations were analyzed. Seven resolved, three were abandoned, two escalated, and one had no recorded outcome."
+    },
+    {
+      "endSeconds": 22.9,
+      "index": 1,
+      "sceneId": "runtime-outcomes",
+      "startSeconds": 10.625,
+      "text": "Seven conversations carried ten findings across nine distinct types, affecting fifty-four percent of the sample. Several findings can occur in one session, so this is not a simple pass-fail score."
+    },
+    {
+      "endSeconds": 35.3,
+      "index": 2,
+      "sceneId": "runtime-dependencies",
+      "startSeconds": 23.45,
+      "text": "Nine observed tool calls exposed the slow path. Workday request-time-off took thirty point five seconds; timeouts, rate limiting, and a missing employee record reveal operational risk."
+    },
+    {
+      "endSeconds": 46.2,
+      "index": 3,
+      "sceneId": "runtime-configuration",
+      "startSeconds": 35.85,
+      "text": "Four knowledge searches ran, but Dataverse failed. A duplicate tool identifier could still confuse planning. This is integration evidence, not proof of a model failure."
+    },
+    {
+      "endSeconds": 59.475,
+      "index": 4,
+      "sceneId": "runtime-remediation",
+      "startSeconds": 46.75,
+      "text": "Stabilize dependencies, make tool identifiers unique, repair missing records, restore Dataverse, and retest escalation and abandonment. Recheck affected conversations and latency in the next review."
+    }
+  ],
+  "speechRuntimeSha256": "adc308814c3dbedddecfc518284c2b4cb0be8834cd38b782b777207acb5c73a1",
+  "speechSourcesSha256": "e23a76e82c9bd9566c1785c72068d5e9d0353fc021d146a395b8b78177900c11",
+  "voice": {
+    "lang": "b",
+    "phonemeSegments": [
+      [
+        "\u03b8\u02cc\u025c\u02d0t\u02c8i\u02d0n k\u0259nt\u02c8QsQ \u02ccIt\u02c8i\u02d0 h\u02c8\u025blpd\u025bsk k\u02cc\u0252nv\u0259s\u02c8A\u0283\u1d4anz w\u025c\u02d0 \u02c8an\u0259lIzd. s\u02c8\u025bv\u1d4an \u0279\u026az\u02c8\u0252lvd, \u03b8\u0279\u02c8i\u02d0 w\u025c\u02d0 \u0259b\u02c8and\u1d4and, t\u02c8u\u02d0 \u02c8\u025bsk\u0259lAt\u026ad, and w\u02c8\u028cn had n\u02c8Q \u0279\u026ak\u02c8\u0254\u02d0d\u026ad \u02c8Wtk\u028cm."
+      ],
+      [
+        "s\u02c8\u025bv\u1d4an k\u02cc\u0252nv\u0259s\u02c8A\u0283\u1d4anz k\u02c8a\u0279id t\u02c8\u025bn f\u02c8Ind\u026a\u014bz \u0259k\u0279\u02c8\u0252s n\u02c8In d\u026ast\u02c8\u026a\u014bkt t\u02c8Ips, \u0259f\u02c8\u025bkt\u026a\u014b f\u02c8\u026aftif\u02cc\u0254\u02d0 p\u0259s\u02c8\u025bnt \u0252v \u00f0\u0259 s\u02c8\u0251\u02d0mp\u1d4al. s\u02c8\u025bv\u0259\u0279\u0259l f\u02c8Ind\u026a\u014bz kan \u0259k\u02c8\u025c\u02d0 \u026an w\u02c8\u028cn s\u02c8\u025b\u0283\u1d4an, s\u02ccQ \u00f0\u026as \u026az n\u02cc\u0252t \u0250 s\u02c8\u026amp\u1d4al p\u02cc\u0251\u02d0sf\u02c8Al sk\u02c8\u0254\u02d0."
+      ],
+      [
+        "n\u02c8In \u0259bz\u02c8\u025c\u02d0vd t\u02c8u\u02d0l k\u02c8\u0254\u02d0lz \u026aksp\u02c8Qzd \u00f0\u0259 sl\u02c8Q p\u02c8\u0251\u02d0\u03b8. w\u02c8\u025c\u02d0k d\u02c8A \u0279\u026akw\u02c8\u025bst t\u02c8Im \u02c8\u0252f t\u02c8\u028ak \u03b8\u02c8\u025c\u02d0ti p\u02c8Ynt f\u02c8Iv s\u02c8\u025bk\u1d4andz; t\u02c8ImWts, \u0279\u02c8At l\u02c8\u026am\u026at\u026a\u014b, and \u0250 m\u02c8\u026as\u026a\u014b \u02cc\u025bmplY\u02c8i\u02d0 \u0279\u02c8\u025bk\u0254\u02d0d \u0279\u026av\u02c8i\u02d0l \u02cc\u0252p\u0259\u0279\u02c8A\u0283\u0259n\u1d4al \u0279\u02c8\u026ask."
+      ],
+      [
+        "f\u02c8\u0254\u02d0 n\u02c8\u0252l\u026a\u02a4 s\u02c8\u025c\u02d0\u02a7\u026az \u0279\u02c8an, b\u02cc\u028ct d\u02c8At\u0259 v\u02c8\u025c\u02d0s f\u02c8Ald. \u0250 dj\u02c8u\u02d0pl\u026ak\u0259t t\u02c8u\u02d0l Id\u02c8\u025bnt\u026afI\u0259 k\u028ad st\u02c8\u026al k\u0259nfj\u02c8u\u02d0z pl\u02c8an\u026a\u014b. \u00f0\u02cc\u026as \u026az \u02cc\u026ant\u026a\u0261\u0279\u02c8A\u0283\u1d4an \u02c8\u025bv\u026ad\u1d4ans, n\u02cc\u0252t p\u0279\u02c8u\u02d0f \u0252v \u0250 m\u02c8\u0252d\u1d4al f\u02c8Alj\u0259."
+      ],
+      [
+        "st\u02c8Ab\u0259lIz d\u026ap\u02c8\u025bnd\u1d4ansiz, m\u02ccAk t\u02c8u\u02d0l Id\u02c8\u025bnt\u026afI\u0259z ju\u02d0n\u02c8i\u02d0k, \u0279\u026ap\u02c8\u025b\u02d0 m\u02c8\u026as\u026a\u014b \u0279\u02c8\u025bk\u0254\u02d0dz, \u0279\u026ast\u02c8\u0254\u02d0 d\u02c8At\u0259 v\u02c8\u025c\u02d0s, and \u0279i\u02d0t\u02c8\u025bst \u02cc\u025bsk\u0259l\u02c8A\u0283\u1d4an and \u0259b\u02c8and\u1d4anm\u1d4ant. \u0279\u02c8i\u02d0\u02a7\u025bk \u0259f\u02c8\u025bkt\u026ad k\u02cc\u0252nv\u0259s\u02c8A\u0283\u1d4anz and l\u02c8At\u1d4ansi \u026an \u00f0\u0259 n\u02c8\u025bkst \u0279\u026avj\u02c8u\u02d0."
+      ]
+    ],
+    "phonemesSha256": "9c40f3f37c4f9720ab4357fbc7a5e04b2ffb86e199e4f0a257992cd924610fe2",
+    "phonemizer": "misaki",
+    "profileId": "bf_emma",
+    "recipe": [
+      {
+        "voiceId": "bf_emma",
+        "weight": 1.0
+      }
+    ],
+    "speed": 1.0432,
+    "spokenSegments": [
+      "Thirteen Contoso IT Helpdesk conversations were analyzed. Seven resolved, three were abandoned, two escalated, and one had no recorded outcome.",
+      "Seven conversations carried ten findings across nine distinct types, affecting fifty-four percent of the sample. Several findings can occur in one session, so this is not a simple pass-fail score.",
+      "Nine observed tool calls exposed the slow path. work day request time off took thirty point five seconds; timeouts, rate limiting, and a missing employee record reveal operational risk.",
+      "Four knowledge searches ran, but data verse failed. A duplicate tool identifier could still confuse planning. This is integration evidence, not proof of a model failure.",
+      "Stabilize dependencies, make tool identifiers unique, repair missing records, restore data verse, and retest escalation and abandonment. Recheck affected conversations and latency in the next review."
+    ],
+    "voiceTensorSha256": "669fe0647f9dd04fcab92f1439a40eeb4c8b4ab1f82e4996fe3d918ce4a63b73"
+  },
+  "voiceProfile": {
+    "description": "Stock Kokoro English style pack.",
+    "id": "bf_emma",
+    "kind": "stock",
+    "language": "b",
+    "name": "Emma (stock, UK)",
+    "pronunciations": {
+      "Cowork": "co-work",
+      "Dataverse": "data verse",
+      "Workday": "work day",
+      "request-time-off": "request time off"
+    },
+    "speed": 1.0432
+  }
+}

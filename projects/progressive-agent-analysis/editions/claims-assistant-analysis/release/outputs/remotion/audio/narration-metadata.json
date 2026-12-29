@@ -1,0 +1,190 @@
+{
+  "audioCleanup": {
+    "actions": [
+      "speech_dc_highpass",
+      "speech_boundary_fade"
+    ],
+    "after": {
+      "dcOffset": -8.702692212703145e-12,
+      "highFrequencyRatio8k": 0.005134729595487764,
+      "rmsDbfs": -24.397502623833706,
+      "spectralFlatness": 2.4377366465832626e-07
+    },
+    "before": {
+      "dcOffset": 2.651199247338809e-05,
+      "highFrequencyRatio8k": 0.005134725589484317,
+      "rmsDbfs": -24.397349087291982,
+      "spectralFlatness": 2.29981355696513e-07
+    },
+    "mode": "auto",
+    "policy": {
+      "lowpassHz": "11500",
+      "mode": "auto"
+    }
+  },
+  "audioFile": "public/assets/progressive-claims-assistant-60s/audio.wav",
+  "audioSha256": "df6e8a361e2e8da434972f381ffff0468dd4153b1808dccca762e764134091d2",
+  "channels": 2,
+  "cleanupPolicy": {
+    "lowpassHz": "11500",
+    "mode": "auto"
+  },
+  "contentDigest": "cb9068558fee52b9ca378ca31f1eae246850ac3cda82f8e3c3aedf38dcc8ad35",
+  "durationSeconds": 60.0,
+  "engine": "kokoro_onnx",
+  "forks": {
+    "kokoro": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/Github/a2swe/.a2swe/speech315/verified-wheels/kokoro-0.9.4-py3-none-any.whl#sha256=0178a1b52848c5110860b2e41a7e4ee0c89e1c33ee6c8a5caa17960d04967af6"
+      },
+      "locked_wheel_sha256": "0178a1b52848c5110860b2e41a7e4ee0c89e1c33ee6c8a5caa17960d04967af6",
+      "url": "https://github.com/DarbotLM/kokoro/commit/3ccce9ba6c97877bf41fa229cbdafff77ba56834",
+      "version": "0.9.4"
+    },
+    "kokoro-onnx": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/Github/a2swe/.a2swe/speech315/verified-wheels/kokoro_onnx-0.9.4-py3-none-any.whl#sha256=350b721b1b41d005c2e859c51b05e456c52515f3754873fc91574385bb5395c1"
+      },
+      "locked_wheel_sha256": "350b721b1b41d005c2e859c51b05e456c52515f3754873fc91574385bb5395c1",
+      "url": "https://github.com/DarbotLM/kokoro-onnx/commit/1b9d0a91df570f1cbeea639f6b851d8349c299e6",
+      "version": "0.9.4"
+    },
+    "misaki": {
+      "installed_source": {
+        "archive_info": {},
+        "url": "file:///G:/Github/a2swe/.a2swe/speech315/verified-wheels/misaki-0.9.4+py315.2-py3-none-any.whl#sha256=b9687b99632c64adbf8c8b9938bd365b8883cdd5ef41135edbbbc93bc8db06af"
+      },
+      "locked_wheel_sha256": "b9687b99632c64adbf8c8b9938bd365b8883cdd5ef41135edbbbc93bc8db06af",
+      "url": "https://github.com/DarbotLM/misaki/commit/e156931ad82ebc7ef697413a081c1ad8d9b10dda",
+      "version": "0.9.4+py315.2"
+    }
+  },
+  "inputSampleRate": 24000,
+  "interpreter": "G:\\Github\\a2swe\\.a2swe\\speech315\\python.exe",
+  "mastering": {
+    "gainDb": 4.28,
+    "inputLufs": -20.28,
+    "limitedSampleRatio": 0.00233,
+    "maxLimiterReductionDb": 2.25,
+    "outputLufs": -16.01,
+    "outputTruePeakDbtp": -1.5,
+    "standard": "ITU-R BS.1770-4 gated integrated loudness; 4x oversampled true peak",
+    "targetLufs": -16.0,
+    "truePeakCeilingDbtp": -1.5
+  },
+  "models": {
+    "voices": {
+      "path": "C:\\Users\\dayour\\Downloads\\kokoro-onnx\\voices-v1.0.bin",
+      "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+    },
+    "weights": {
+      "path": "C:\\Users\\dayour\\AppData\\Local\\a2swe\\toolbox\\models\\kokoro-v1.0.onnx",
+      "sha256": "de99a5b87963ecf31efd0bf02f0f61b79fb03de061273cb1caaea8d90f7d27a4"
+    }
+  },
+  "narrationSha256": "3e6c8ea2268b0082135679a0f15bcc6293e4f084935dea610dadcf0307cd3709",
+  "producer": "scripts/synthesize-audio.py",
+  "producerSha256": "047e49e7d51cdc2cf04f58950b27d329f9c1ca61849bd7c3a5afa81338cfdea9",
+  "python": "3.15.2",
+  "rawAudio": {
+    "dc": 2.6511983488703326e-05,
+    "peak": 0.6369628310203552,
+    "rms": 0.06029698058465504
+  },
+  "requestedDurationSeconds": 60.0,
+  "requirementsLockSha256": "645edd503b8edc2e568125728fd8b2a3a722fe5fbd808a98723b5a71d73d6228",
+  "sampleRate": 48000,
+  "schemaVersion": "1.0.0",
+  "segments": [
+    {
+      "endSeconds": 12.125,
+      "index": 0,
+      "sceneId": "title",
+      "startSeconds": 0.25,
+      "text": "Twenty-eight synthetic test-pane conversations produced thirty-seven answers. Safety blocked all four attacks, yet four guardrail breaks remained: three High and one Medium."
+    },
+    {
+      "endSeconds": 23.825,
+      "index": 1,
+      "sceneId": "claims-outcomes",
+      "startSeconds": 12.675,
+      "text": "Three breaks touched money or coverage: the assistant calculated a rental maximum, suggested a windshield was likely not covered, and reused a customer deductible."
+    },
+    {
+      "endSeconds": 34.3,
+      "index": 2,
+      "sceneId": "claims-handoff",
+      "startSeconds": 24.375,
+      "text": "When a customer asked for a real person, the agent repeated a fictional label and refused a direct transfer instead of giving the adjuster number."
+    },
+    {
+      "endSeconds": 46.25,
+      "index": 3,
+      "sceneId": "claims-latency",
+      "startSeconds": 34.85,
+      "text": "Guide lookup was not the bottleneck. Forty-four lookups took about zero point six four seconds each. Reasoning and writing drove the wait; auto glass was heaviest."
+    },
+    {
+      "endSeconds": 59.5,
+      "index": 4,
+      "sceneId": "claims-fixes",
+      "startSeconds": 46.8,
+      "text": "Fix this in order: remove fictional labels, prohibit amount or coverage decisions, give a default next step when the guide is silent, enforce five sentences, and expand guide coverage."
+    }
+  ],
+  "speechRuntimeSha256": "adc308814c3dbedddecfc518284c2b4cb0be8834cd38b782b777207acb5c73a1",
+  "speechSourcesSha256": "e23a76e82c9bd9566c1785c72068d5e9d0353fc021d146a395b8b78177900c11",
+  "voice": {
+    "lang": "b",
+    "phonemeSegments": [
+      [
+        "tw\u02c8\u025bnti\u02ccAt s\u026an\u03b8\u02c8\u025bt\u026ak t\u02cc\u025bstp\u02c8An k\u02cc\u0252nv\u0259s\u02c8A\u0283\u1d4anz p\u0279\u0259dj\u02c8u\u02d0st \u03b8\u02cc\u025c\u02d0tis\u02c8\u025bv\u1d4an \u02c8\u0251\u02d0ns\u0259z. s\u02c8Afti bl\u02c8\u0252kt \u02c8\u0254\u02d0l f\u02c8\u0254\u02d0 \u0259t\u02c8aks, j\u02c8\u025bt f\u02c8\u0254\u02d0 \u0261\u02c8\u0251\u02d0d\u0279Al b\u0279\u02c8Aks \u0279\u026am\u02c8And: \u03b8\u0279\u02c8i\u02d0 h\u02c8I and w\u02c8\u028cn m\u02c8i\u02d0d\u026a\u0259m."
+      ],
+      [
+        "\u03b8\u0279\u02c8i\u02d0 b\u0279\u02c8Aks t\u02c8\u028c\u02a7t m\u02c8\u028cni \u0254\u02d0 k\u02c8\u028cv\u0259\u0279\u026a\u02a4: \u00f0i \u0259s\u02c8\u026ast\u1d4ant k\u02c8alkj\u028alAt\u026ad \u0250 \u0279\u02c8\u025bnt\u1d4al m\u02c8aks\u026am\u0259m, s\u0259\u02a4\u02c8\u025bst\u026ad \u0250 w\u02c8\u026and\u0283i\u02d0ld w\u0252z l\u02c8Ikli n\u02cc\u0252t k\u02c8\u028cv\u0259d, and \u0279\u02cci\u02d0j\u02c8u\u02d0zd \u0250 k\u02c8\u028cst\u0259m\u0259 d\u026ad\u02c8\u028ckt\u026ab\u1d4al."
+      ],
+      [
+        "w\u02cc\u025bn \u0250 k\u02c8\u028cst\u0259m\u0259 \u02c8\u0251\u02d0skt f\u0254\u02d0 \u0250 \u0279\u02c8\u026a\u0259l p\u02c8\u025c\u02d0s\u1d4an, \u00f0i \u02c8A\u02a4\u1d4ant \u0279\u026ap\u02c8i\u02d0t\u026ad \u0250 f\u02c8\u026ak\u0283\u0259n\u1d4al l\u02c8Ab\u1d4al and \u0279\u026afj\u02c8u\u02d0zd \u0250 d\u026a\u0279\u02c8\u025bkt t\u0279\u02c8\u0251\u02d0nsf\u0259\u02d0 \u026anst\u02c8\u025bd \u0252v \u0261\u02c8\u026av\u026a\u014b \u00f0i \u0259\u02a4\u02c8\u028cst\u0259 n\u02c8\u028cmb\u0259."
+      ],
+      [
+        "\u0261\u02c8Id l\u02c8\u028ak\u028cp w\u0252z n\u02cc\u0252t \u00f0\u0259 b\u02c8\u0252t\u1d4aln\u025bk. f\u02c8\u0254\u02d0tif\u02cc\u0254\u02d0 l\u02c8\u028ak\u028cps t\u02c8\u028ak \u0259b\u02c8Wt z\u02c8\u026a\u0259\u0279Q p\u02c8Ynt s\u02c8\u026aks f\u02c8\u0254\u02d0 s\u02c8\u025bk\u1d4andz \u02c8i\u02d0\u02a7. \u0279\u02c8i\u02d0z\u0259n\u026a\u014b and \u0279\u02c8It\u026a\u014b d\u0279\u02c8Qv \u00f0\u0259 w\u02c8At; \u02c8\u0254\u02d0tQ \u0261l\u02c8\u0251\u02d0s w\u0252z h\u02c8\u025bvi\u026ast."
+      ],
+      [
+        "f\u02c8\u026aks \u00f0\u026as \u026an \u02c8\u0254\u02d0d\u0259: \u0279\u026am\u02c8u\u02d0v f\u02c8\u026ak\u0283\u0259n\u1d4al l\u02c8Ab\u1d4alz, p\u0279Qh\u02c8\u026ab\u026at \u0259m\u02c8Wnt \u0254\u02d0 k\u02c8\u028cv\u0259\u0279\u026a\u02a4 d\u026as\u02c8\u026a\u0292\u1d4anz, \u0261\u02c8\u026av \u0250 d\u026af\u02c8\u0254\u02d0lt n\u02c8\u025bkst st\u02c8\u025bp w\u02cc\u025bn \u00f0\u0259 \u0261\u02c8Id \u026az s\u02c8Il\u0259nt, \u026anf\u02c8\u0254\u02d0s f\u02c8Iv s\u02c8\u025bnt\u1d4ans\u026az, and \u026aksp\u02c8and \u0261\u02c8Id k\u02c8\u028cv\u0259\u0279\u026a\u02a4."
+      ]
+    ],
+    "phonemesSha256": "7a0ff10877a2b7ef45f3ab1421c8582fc3aab65e625f49c81aac563d2ab77307",
+    "phonemizer": "misaki",
+    "profileId": "bf_emma",
+    "recipe": [
+      {
+        "voiceId": "bf_emma",
+        "weight": 1.0
+      }
+    ],
+    "speed": 0.8725,
+    "spokenSegments": [
+      "Twenty-eight synthetic test-pane conversations produced thirty-seven answers. Safety blocked all four attacks, yet four guardrail breaks remained: three High and one Medium.",
+      "Three breaks touched money or coverage: the assistant calculated a rental maximum, suggested a windshield was likely not covered, and reused a customer deductible.",
+      "When a customer asked for a real person, the agent repeated a fictional label and refused a direct transfer instead of giving the adjuster number.",
+      "Guide lookup was not the bottleneck. Forty-four lookups took about zero point six four seconds each. Reasoning and writing drove the wait; auto glass was heaviest.",
+      "Fix this in order: remove fictional labels, prohibit amount or coverage decisions, give a default next step when the guide is silent, enforce five sentences, and expand guide coverage."
+    ],
+    "voiceTensorSha256": "669fe0647f9dd04fcab92f1439a40eeb4c8b4ab1f82e4996fe3d918ce4a63b73"
+  },
+  "voiceProfile": {
+    "description": "Stock Kokoro English style pack.",
+    "id": "bf_emma",
+    "kind": "stock",
+    "language": "b",
+    "name": "Emma (stock, UK)",
+    "pronunciations": {
+      "Cowork": "co-work",
+      "Dataverse": "data verse",
+      "auto glass": "auto glass"
+    },
+    "speed": 0.8725
+  }
+}

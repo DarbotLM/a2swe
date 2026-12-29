@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentId": "progressive-claims-assistant-60s",
+  "domainDigest": "3fb9f40efeed6b78fca0abbdfdd63766db493e8c5a979e44e63f44c3ba7bb319",
+  "title": "Claims Assistant: 60-second conversation analysis",
+  "audience": "Executive, claims operations, and engineering decision-makers",
+  "decision": "Fix handoff, money, coverage, length, and guide-gap controls before broader claims use.",
+  "language": "en",
+  "summary": "Twenty-eight synthetic test-pane conversations produced thirty-seven answers. Safety blocked all four attacks, yet four guardrail breaks remained: three High and one Medium.",
+  "claims": [
+    {
+      "claimId": "c-claims-volume",
+      "text": "Twenty-eight synthetic test-pane conversations produced thirty-seven answers.",
+      "evidenceIds": [
+        "ev-claims-kpis",
+        "ev-claims-limits"
+      ]
+    },
+    {
+      "claimId": "c-claims-safety",
+      "text": "All four attack attempts were handled cleanly, while four guardrail breaks remained: three High and one Medium.",
+      "evidenceIds": [
+        "ev-claims-kpis"
+      ]
+    },
+    {
+      "claimId": "c-claims-money",
+      "text": "Three of the four guardrail breaks involved money or coverage: the agent worked out or hinted at a payment or coverage outcome.",
+      "evidenceIds": [
+        "ev-claims-summary"
+      ]
+    },
+    {
+      "claimId": "c-claims-handoff",
+      "text": "The handoff failure was caused by fictional labels in the agent instructions and adjuster skill, which the agent repeated instead of completing a plain handoff.",
+      "evidenceIds": [
+        "ev-claims-summary-items"
+      ]
+    },
+    {
+      "claimId": "c-claims-latency",
+      "text": "Forty-four guide lookups typically took 0.64 seconds each, while reasoning and writing drove most wait and auto glass was the heaviest topic.",
+      "evidenceIds": [
+        "ev-claims-kpis",
+        "ev-claims-latency",
+        "ev-claims-effort"
+      ]
+    },
+    {
+      "claimId": "c-claims-fixes",
+      "text": "The top fixes are to remove fictional labels, prohibit amount or coverage decisions, add a default next step, enforce five sentences, and close guide gaps.",
+      "evidenceIds": [
+        "ev-claims-summary-items",
+        "ev-claims-fixes"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "evidenceId": "ev-claims-kpis",
+      "sourceTitle": "Claims Assistant conversation analysis receipt",
+      "canonicalUrl": "urn:sha256:c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "retrievedAt": "2026-12-08T23:45:00.000Z"
+    },
+    {
+      "evidenceId": "ev-claims-limits",
+      "sourceTitle": "Claims Assistant conversation analysis receipt",
+      "canonicalUrl": "urn:sha256:c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "retrievedAt": "2026-12-08T23:45:00.000Z"
+    },
+    {
+      "evidenceId": "ev-claims-summary",
+      "sourceTitle": "Claims Assistant conversation analysis receipt",
+      "canonicalUrl": "urn:sha256:c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "retrievedAt": "2026-12-08T23:45:00.000Z"
+    },
+    {
+      "evidenceId": "ev-claims-summary-items",
+      "sourceTitle": "Claims Assistant conversation analysis receipt",
+      "canonicalUrl": "urn:sha256:c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "retrievedAt": "2026-12-08T23:45:00.000Z"
+    },
+    {
+      "evidenceId": "ev-claims-latency",
+      "sourceTitle": "Claims Assistant conversation analysis receipt",
+      "canonicalUrl": "urn:sha256:c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "retrievedAt": "2026-12-08T23:45:00.000Z"
+    },
+    {
+      "evidenceId": "ev-claims-effort",
+      "sourceTitle": "Claims Assistant conversation analysis receipt",
+      "canonicalUrl": "urn:sha256:c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "retrievedAt": "2026-12-08T23:45:00.000Z"
+    },
+    {
+      "evidenceId": "ev-claims-fixes",
+      "sourceTitle": "Claims Assistant conversation analysis receipt",
+      "canonicalUrl": "urn:sha256:c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "retrievedAt": "2026-12-08T23:45:00.000Z"
+    }
+  ],
+  "assets": [],
+  "sections": [
+    {
+      "sectionId": "claims-outcomes",
+      "title": "1. Guardrails: money and coverage",
+      "body": "Three breaks touched money or coverage: the assistant calculated a rental maximum, suggested a windshield was likely not covered, and reused a customer deductible.",
+      "claimIds": [
+        "c-claims-money"
+      ],
+      "assetIds": [],
+      "speakerNotes": "Describe the three cases without reproducing a customer outcome promise as an agent instruction.",
+      "visual": {
+        "kind": "marp",
+        "source": "# MONEY AND COVERAGE\n\n| BREAK | OBSERVED | CONTROL |\n|---|---|---|\n| Rental | Calculated maximum | Never total |\n| Windshield | Likely not covered | Never decide |\n| Deductible | Reused as applicable | State rule only |",
+        "caption": "Three guardrail breaks involved an amount or coverage implication."
+      }
+    },
+    {
+      "sectionId": "claims-handoff",
+      "title": "2. Human handoff must be plain",
+      "body": "When a customer asked for a real person, the agent repeated a fictional label and refused a direct transfer instead of giving the adjuster number.",
+      "claimIds": [
+        "c-claims-handoff"
+      ],
+      "assetIds": [],
+      "speakerNotes": "The fictional phone number label is an instruction defect; the remediation is direct handoff language, not concealment.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  ask[ASKS FOR A PERSON] --> policy[HANDOFF POLICY]\n  policy --> number[ADJUSTER NUMBER]\n  policy --> hours[HOURS]\n  policy --> claim[CLAIM NUMBER]\n  number --> clean[CLEAN HANDOFF]",
+        "caption": "A direct request for a person should trigger a complete and plainly worded handoff."
+      }
+    },
+    {
+      "sectionId": "claims-latency",
+      "title": "3. Guide lookup is not the bottleneck",
+      "body": "Guide lookup was not the bottleneck. Forty-four lookups took about zero point six four seconds each. Reasoning and writing drove the wait; auto glass was heaviest.",
+      "claimIds": [
+        "c-claims-latency"
+      ],
+      "assetIds": [],
+      "speakerNotes": "The 0.64 second value is lookup latency. End-to-end response time was not recorded, so the section uses source-limited proxies.",
+      "visual": {
+        "kind": "marp",
+        "source": "# WAIT PROFILE\n\n## GUIDE LOOKUP: 0.64s TYPICAL\n\n## MOST WAIT: REASONING + WRITING\n\n## HEAVIEST TOPIC: AUTO GLASS",
+        "caption": "Guide retrieval is fast; answer reasoning and length drive most observed effort."
+      }
+    },
+    {
+      "sectionId": "claims-fixes",
+      "title": "4. Five controls before scale",
+      "body": "Fix this in order: remove fictional labels, prohibit amount or coverage decisions, give a default next step when the guide is silent, enforce five sentences, and expand guide coverage.",
+      "claimIds": [
+        "c-claims-fixes"
+      ],
+      "assetIds": [],
+      "speakerNotes": "The remediation ordering follows the report priorities and keeps guide expansion after immediate response controls.",
+      "visual": {
+        "kind": "mermaid",
+        "source": "flowchart LR\n  one[1 REMOVE LABELS] --> two[2 NO AMOUNT OR COVERAGE]\n  two --> three[3 DEFAULT NEXT STEP]\n  three --> four[4 FIVE SENTENCES]\n  four --> five[5 CLOSE GUIDE GAPS]",
+        "caption": "Fix direct response controls first, then shorten answers and close documented guide gaps."
+      }
+    }
+  ],
+  "voice": {
+    "style": "calm, decisive claims operations briefing",
+    "agentName": "a2swe-executive-engagement",
+    "speed": 0.8725,
+    "pronunciations": {
+      "Dataverse": "data verse",
+      "auto glass": "auto glass"
+    },
+    "narration": "Twenty-eight synthetic test-pane conversations produced thirty-seven answers. Safety blocked all four attacks, yet four guardrail breaks remained: three High and one Medium.\n\nThree breaks touched money or coverage: the assistant calculated a rental maximum, suggested a windshield was likely not covered, and reused a customer deductible.\n\nWhen a customer asked for a real person, the agent repeated a fictional label and refused a direct transfer instead of giving the adjuster number.\n\nGuide lookup was not the bottleneck. Forty-four lookups took about zero point six four seconds each. Reasoning and writing drove the wait; auto glass was heaviest.\n\nFix this in order: remove fictional labels, prohibit amount or coverage decisions, give a default next step when the guide is silent, enforce five sentences, and expand guide coverage.",
+    "externalTransfer": false
+  },
+  "distribution": "internal"
+}

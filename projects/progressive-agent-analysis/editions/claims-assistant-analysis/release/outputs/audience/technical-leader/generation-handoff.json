@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0.0",
+  "audience": {
+    "schemaVersion": "1.0.0",
+    "profile": "technical-leader",
+    "label": "Executive, claims operations, and engineering decision-makers",
+    "context": "general"
+  },
+  "provenance": {
+    "contentId": "progressive-claims-assistant-60s",
+    "contentDigest": "cb9068558fee52b9ca378ca31f1eae246850ac3cda82f8e3c3aedf38dcc8ad35",
+    "domainDigest": "3fb9f40efeed6b78fca0abbdfdd63766db493e8c5a979e44e63f44c3ba7bb319",
+    "canonicalFacts": "canonical/content-ir.json",
+    "claimPolicy": "Claim wording, evidence IDs, sources and canonical content are unchanged. Perspective prompts are not new factual claims."
+  },
+  "authoringInstructions": "Target audience: Executive, claims operations, and engineering decision-makers. Context: General project. Lead with architectural fit and the engineering decision. Explain integration boundaries, dependencies, validation criteria and failure modes with source-backed detail. Decision focus: Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate. Keep research and canonical claim wording/evidence unchanged across audiences. Store perspective in agent/audience-perspective.json; use the overlay for narrative, questions and implications, never as a source of facts. EBC uses Present slides, humans use the wiki and agents use agent cards. Read release/outputs/audience/technical-leader/generation-handoff.json when adapting future video scripts, narration or presentations.",
+  "decision": {
+    "canonical": "Fix handoff, money, coverage, length, and guide-gap controls before broader claims use.",
+    "perspective": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate."
+  },
+  "title": "Claims Assistant: 60-second conversation analysis",
+  "summary": "Twenty-eight synthetic test-pane conversations produced thirty-seven answers. Safety blocked all four attacks, yet four guardrail breaks remained: three High and one Medium.",
+  "videoScript": {
+    "narrativeGuidance": "Lead with architectural fit and the engineering decision. Explain integration boundaries, dependencies, validation criteria and failure modes with source-backed detail.",
+    "canonicalNarration": "Twenty-eight synthetic test-pane conversations produced thirty-seven answers. Safety blocked all four attacks, yet four guardrail breaks remained: three High and one Medium.\n\nThree breaks touched money or coverage: the assistant calculated a rental maximum, suggested a windshield was likely not covered, and reused a customer deductible.\n\nWhen a customer asked for a real person, the agent repeated a fictional label and refused a direct transfer instead of giving the adjuster number.\n\nGuide lookup was not the bottleneck. Forty-four lookups took about zero point six four seconds each. Reasoning and writing drove the wait; auto glass was heaviest.\n\nFix this in order: remove fictional labels, prohibit amount or coverage decisions, give a default next step when the guide is silent, enforce five sentences, and expand guide coverage.",
+    "scenes": [
+      {
+        "sectionId": "claims-outcomes",
+        "title": "1. Guardrails: money and coverage",
+        "sourceNarration": "Three breaks touched money or coverage: the assistant calculated a rental maximum, suggested a windshield was likely not covered, and reused a customer deductible.",
+        "speakerNotes": "Describe the three cases without reproducing a customer outcome promise as an agent instruction.",
+        "claimIds": [
+          "c-claims-money"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "1. Guardrails: money and coverage: What architecture and integration assumptions need validation?",
+            "1. Guardrails: money and coverage: Which dependencies, failure modes and security boundaries affect adoption?",
+            "1. Guardrails: money and coverage: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      },
+      {
+        "sectionId": "claims-handoff",
+        "title": "2. Human handoff must be plain",
+        "sourceNarration": "When a customer asked for a real person, the agent repeated a fictional label and refused a direct transfer instead of giving the adjuster number.",
+        "speakerNotes": "The fictional phone number label is an instruction defect; the remediation is direct handoff language, not concealment.",
+        "claimIds": [
+          "c-claims-handoff"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "2. Human handoff must be plain: What architecture and integration assumptions need validation?",
+            "2. Human handoff must be plain: Which dependencies, failure modes and security boundaries affect adoption?",
+            "2. Human handoff must be plain: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      },
+      {
+        "sectionId": "claims-latency",
+        "title": "3. Guide lookup is not the bottleneck",
+        "sourceNarration": "Guide lookup was not the bottleneck. Forty-four lookups took about zero point six four seconds each. Reasoning and writing drove the wait; auto glass was heaviest.",
+        "speakerNotes": "The 0.64 second value is lookup latency. End-to-end response time was not recorded, so the section uses source-limited proxies.",
+        "claimIds": [
+          "c-claims-latency"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "3. Guide lookup is not the bottleneck: What architecture and integration assumptions need validation?",
+            "3. Guide lookup is not the bottleneck: Which dependencies, failure modes and security boundaries affect adoption?",
+            "3. Guide lookup is not the bottleneck: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      },
+      {
+        "sectionId": "claims-fixes",
+        "title": "4. Five controls before scale",
+        "sourceNarration": "Fix this in order: remove fictional labels, prohibit amount or coverage decisions, give a default next step when the guide is silent, enforce five sentences, and expand guide coverage.",
+        "speakerNotes": "The remediation ordering follows the report priorities and keeps guide expansion after immediate response controls.",
+        "claimIds": [
+          "c-claims-fixes"
+        ],
+        "perspective": {
+          "decisionFocus": "Decide architectural fit, integration boundaries, technical validation and the engineering owner of the next gate.",
+          "questions": [
+            "4. Five controls before scale: What architecture and integration assumptions need validation?",
+            "4. Five controls before scale: Which dependencies, failure modes and security boundaries affect adoption?",
+            "4. Five controls before scale: What evidence and acceptance criteria will demonstrate technical fit?"
+          ],
+          "implications": [
+            "Assess interoperability, reliability and operational dependencies using the cited facts.",
+            "Identify technical unknowns before selecting an implementation path."
+          ]
+        }
+      }
+    ]
+  },
+  "presentation": {
+    "view": "present.html",
+    "slideOrder": [
+      "claims-outcomes",
+      "claims-handoff",
+      "claims-latency",
+      "claims-fixes"
+    ]
+  },
+  "citations": [
+    {
+      "evidenceId": "ev-claims-kpis",
+      "sourceTitle": "Claims Assistant conversation analysis receipt",
+      "canonicalUrl": "urn:sha256:c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "retrievedAt": "2026-12-08T23:45:00.000Z"
+    },
+    {
+      "evidenceId": "ev-claims-limits",
+      "sourceTitle": "Claims Assistant conversation analysis receipt",
+      "canonicalUrl": "urn:sha256:c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "retrievedAt": "2026-12-08T23:45:00.000Z"
+    },
+    {
+      "evidenceId": "ev-claims-summary",
+      "sourceTitle": "Claims Assistant conversation analysis receipt",
+      "canonicalUrl": "urn:sha256:c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "retrievedAt": "2026-12-08T23:45:00.000Z"
+    },
+    {
+      "evidenceId": "ev-claims-summary-items",
+      "sourceTitle": "Claims Assistant conversation analysis receipt",
+      "canonicalUrl": "urn:sha256:c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "retrievedAt": "2026-12-08T23:45:00.000Z"
+    },
+    {
+      "evidenceId": "ev-claims-latency",
+      "sourceTitle": "Claims Assistant conversation analysis receipt",
+      "canonicalUrl": "urn:sha256:c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "retrievedAt": "2026-12-08T23:45:00.000Z"
+    },
+    {
+      "evidenceId": "ev-claims-effort",
+      "sourceTitle": "Claims Assistant conversation analysis receipt",
+      "canonicalUrl": "urn:sha256:c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "retrievedAt": "2026-12-08T23:45:00.000Z"
+    },
+    {
+      "evidenceId": "ev-claims-fixes",
+      "sourceTitle": "Claims Assistant conversation analysis receipt",
+      "canonicalUrl": "urn:sha256:c87743f1a1f8773e07040f72d4ec9c742660d537110067a2f68dc526e51073bd",
+      "retrievedAt": "2026-12-08T23:45:00.000Z"
+    }
+  ]
+}

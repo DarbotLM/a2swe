@@ -1,0 +1,6 @@
+flowchart LR
+  request[REQUEST] --> planner[PLANNER]
+  planner --> workday[WORKDAY<br/>30.5s]
+  planner --> gateway[GATEWAY<br/>TIMEOUT]
+  planner --> holiday[HOLIDAYS<br/>429]
+  planner --> leave[EMPLOYEE<br/>NOT FOUND]

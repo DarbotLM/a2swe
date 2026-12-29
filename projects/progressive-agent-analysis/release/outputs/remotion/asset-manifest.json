@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentDigest": "cf96c811d079f98b21d4a16f4e2836284f55c3c7ea5063c6bea52c879aa31e0d",
+  "audio": {
+    "required": true,
+    "path": "public/assets/progressive-agent-runtime-60s/audio.wav",
+    "metadataPath": "audio/narration-metadata.json",
+    "narrationManifestPath": "speech/narration-manifest.json",
+    "narrationSha256": "ab84e69676d7863a07f85f4679565d9dd1f995db0795a236b511d92fd604102f",
+    "expectedDurationSeconds": 59.975,
+    "maxDurationDriftSeconds": 0.06666666666666667,
+    "sampleRate": 48000,
+    "voiceProfile": {
+      "id": "bf_emma",
+      "name": "Emma (stock, UK)",
+      "language": "b",
+      "speed": 1.0432,
+      "kind": "stock",
+      "description": "Stock Kokoro English style pack.",
+      "pronunciations": {
+        "Cowork": "co-work",
+        "Dataverse": "data verse",
+        "Workday": "work day",
+        "request-time-off": "request time off"
+      }
+    },
+    "source": "Generated locally from digest-bound narration via Python 3.15 Kokoro ONNX or optional Kokoro/Misaki using configured local model paths.",
+    "digestBoundInContentIR": true,
+    "command": "npm run audio"
+  },
+  "assets": []
+}
