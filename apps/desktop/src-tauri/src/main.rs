@@ -679,10 +679,11 @@ fn settings_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
 }
 
 fn load_settings(app: &tauri::AppHandle) -> Result<AppSettings, String> {
-    // Explicit process configuration wins over saved settings and toolbox discovery.
-    if let Some(value) = std::env::var_os("A2SWE_WORKSPACE").filter(|value| !value.is_empty()) {
-        let selected = PathBuf::from(value);
-        let selected = selected.canonicalize().unwrap_or(selected);
+    // An inherited path can outlive its checkout. Use the same checks as discovery.
+    if let Some(selected) = std::env::var_os("A2SWE_WORKSPACE")
+        .filter(|value| !value.is_empty())
+        .and_then(|value| workspace::verified_workspace(std::path::Path::new(&value)))
+    {
         return Ok(AppSettings {
             workspace: portable_path(selected).display().to_string(),
             node_path: std::env::var_os("A2SWE_NODE")
