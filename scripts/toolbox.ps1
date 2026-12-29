@@ -1144,8 +1144,12 @@ function Get-A2sweProcesses {
 }
 function Stop-A2swe {
     foreach ($p in @(Get-A2sweProcesses)) {
+        # Closing the CEF host also ends its renderers.
+        if ($p.HasExited) { continue }
         Write-Log 'INFO' "Stopping PID $($p.Id) $($p.ProcessName) $($p.Path)"
-        Stop-Process -Id $p.Id -Force -ErrorAction Stop
+        try { Stop-Process -InputObject $p -Force -ErrorAction Stop }
+        catch { if (-not $p.HasExited) { throw } }
+        if (-not $p.WaitForExit(10000)) { Fail "Desktop PID $($p.Id) is still running." 4 }
     }
     $scriptPath = (Join-Path $RepoRoot 'library\integrations\copilot\desktop.ts').Replace('\', '/')
     $owner = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
