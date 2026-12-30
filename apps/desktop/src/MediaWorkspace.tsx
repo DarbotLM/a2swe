@@ -24,7 +24,8 @@ function mediaError(element: HTMLMediaElement) {
     case MediaError.MEDIA_ERR_NETWORK: return 'The media service stopped sending data.';
     case MediaError.MEDIA_ERR_DECODE: return 'The player could not decode this preview.';
     case MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED: return 'Preview unavailable or unsupported. Check FFmpeg and reopen the media.';
-    default: return 'Media metadata did not load. Reopen the media to retry.';
+    default: return document.hidden ? 'Restore the review window to load the preview.'
+      : `Waiting for preview metadata (network ${element.networkState}, ready ${element.readyState}). Retry when conversion finishes.`;
   }
 }
 
@@ -212,7 +213,7 @@ export function MediaWorkspace({active, projectId, onActivate, reportError}: {
       const element = media.current;
       if (!element || element.dataset.reviewId !== data.reviewId) throw new Error('The requested media player is not ready for playback control');
       if (element.error) throw new Error(mediaError(element));
-      if (element.readyState === HTMLMediaElement.HAVE_NOTHING) await new Promise<void>((resolve, reject) => {
+      if (data.action === 'seek' && element.readyState === HTMLMediaElement.HAVE_NOTHING) await new Promise<void>((resolve, reject) => {
         const timer = window.setTimeout(() => finish(new Error(mediaError(element))), 7000);
         const finish = (error?: Error) => {clearTimeout(timer);element.removeEventListener('loadedmetadata', loaded);element.removeEventListener('error', failed);error ? reject(error) : resolve();};
         const loaded = () => finish();

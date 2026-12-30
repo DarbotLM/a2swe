@@ -877,6 +877,9 @@ fn show_window(app: &tauri::AppHandle, label: &str) -> Result<(), String> {
     let window = app
         .get_webview_window(label)
         .ok_or_else(|| format!("Window not found: {label}"))?;
+    if window.is_minimized().map_err(|error| error.to_string())? {
+        window.unminimize().map_err(|error| error.to_string())?;
+    }
     window.show().map_err(|error| error.to_string())?;
     window.set_focus().map_err(|error| error.to_string())
 }
@@ -944,8 +947,16 @@ fn read_image(manager: State<'_, BridgeManager>, path: String) -> Result<String,
 }
 
 pub fn run() {
+    // Native play requests arrive over ACP, not as DOM user gestures. The UI
+    // starts playback only on request and pauses the player on tab changes.
+    let runtime = tauri_runtime_cef::Cef::default()
+        .autoplay(tauri_runtime_cef::AutoplayPolicy::NoUserGestureRequired);
+    // Chromium defers the first media load in an occluded Windows session,
+    // including when Remote Desktop disconnects with the player still open.
+    #[cfg(windows)]
+    let runtime = runtime.disable_features(["CalculateNativeWinOcclusion"]);
     tauri::Builder::default()
-        .runtime(tauri_runtime_cef::Cef::default())
+        .runtime(runtime)
         .setup(|app| {
             let settings = load_settings(app.handle())?;
             let manager = BridgeManager::new(Some(app.handle().clone()), &settings);

@@ -103,7 +103,11 @@ The bridge needs FFmpeg and FFprobe on PATH or configured through
 `FFMPEG_PATH` and `FFPROBE_PATH`. Studio and Media review use `media.previewUrl`
 for MP4 playback, a seekable WebM proxy limited to 64 MiB and two minutes of
 conversion time. The first open may take longer while FFmpeg prepares it. Downloads
-and exports use the original video. Timing uses the average frame rate.
+and exports use the original video. Opening a review does not start playback.
+Native navigation restores a minimized console; an explicit `review.play` can
+start audio without a second click in CEF. Studio reports metadata, play,
+pause and seek events to its own `review.state` without taking over Media review.
+Timing uses the average frame rate.
 For variable-rate footage, check audio sync and cut boundaries after export.
 
 Paraphrase quotes without naming the speaker. Keep attribution in the source

@@ -95,6 +95,10 @@ export function FrameGenStudio({state,active,refresh}: {state:ReviewState;active
       if (error.name !== 'AbortError') {stop();setMessage(String(error));}
     });
   }
+  function reportPlayback(video: HTMLVideoElement) {
+    void bridgeRequest('review.update', {reviewId:state.reviewId,timeSeconds:video.currentTime,
+      playing:!video.paused,rate:video.playbackRate}).catch(error => setMessage(String(error)));
+  }
   function toggle() {
     if (!player.current?.paused) return stop();
     if (head.current < range.start || head.current >= range.end-1) seek(range.start);
@@ -178,13 +182,13 @@ export function FrameGenStudio({state,active,refresh}: {state:ReviewState;active
     <div className="fg-work">
       <div className="fg-stage" onClick={event=>event.currentTarget.parentElement?.parentElement?.focus()}>
         <video aria-label="Project video preview" controls playsInline preload="auto" muted={silent} ref={player} src={source.previewUrl ?? source.url}
-          onLoadedMetadata={()=>{setReady(true);setFailure(false);}}
+          onLoadedMetadata={event=>{setReady(true);setFailure(false);reportPlayback(event.currentTarget);}}
           onError={()=>{setFailure(true);setReady(false);}}
           onPlay={event=>{
             if (usable && sequence.current===null && (event.currentTarget.currentTime*fps < range.start || event.currentTarget.currentTime*fps >= range.end)) seek(range.start);
-            setPlaying(true);
-          }} onPause={()=>setPlaying(false)}
-          onSeeked={event=>{if (fps) {head.current=Math.min(frames-1,Math.floor(event.currentTarget.currentTime*fps));setFrame(head.current);}}}
+            setPlaying(true);reportPlayback(event.currentTarget);
+          }} onPause={event=>{setPlaying(false);reportPlayback(event.currentTarget);}}
+          onSeeked={event=>{if (fps) {head.current=Math.min(frames-1,Math.floor(event.currentTarget.currentTime*fps));setFrame(head.current);}reportPlayback(event.currentTarget);}}
           onEnded={()=>{if(usable && (loop || sequence.current!==null))advance();}}/>
         {!ready && <div className="fg-load" role="status">{failure ? <>Preview unavailable. Check FFmpeg or the source file.
           <button onClick={()=>{setFailure(false);player.current?.load();}}>Retry</button></> : 'Preparing playback…'}</div>}
