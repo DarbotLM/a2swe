@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { sha256File } from './canonical.ts';
 
 // Local sentence embeddings for semantic alignment. The model is pinned by repository revision and file SHA-256 in
-// library/assets/semantic/models.json; `semantic-model --install` downloads it once into the Hugging Face cache, and every
+// library/assets/semantic/models.json; `semantic-model --install` downloads it once into a revision-specific cache, and every
 // embedding run verifies the files and executes the ONNX graph on the CPU with no network access.
 
 const REPOSITORY_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
@@ -14,7 +14,7 @@ const REGISTRY = path.join(REPOSITORY_ROOT, 'library', 'assets', 'semantic', 'mo
 const EMBED_SCRIPT = fileURLToPath(new URL('./semantic_embed.py', import.meta.url));
 
 interface ModelFile { path: string; sha256: string; source: string }
-interface ModelEntry { repository: string; revision: string; license: string; dimensions: number; maxTokens: number; files: { model: ModelFile; tokenizer: ModelFile } }
+interface ModelEntry { repository: string; revision: string; windowsDirectory: string; license: string; dimensions: number; maxTokens: number; files: { model: ModelFile; tokenizer: ModelFile } }
 
 export const SEMANTIC_MODEL_ID = 'a2swe-sentence-embedding';
 
@@ -41,7 +41,14 @@ function python(): string {
 /** Resolves and hash-verifies the registered embedding model; throws with the install command when it is missing or altered. */
 export async function semanticModel() {
   const entry = registry();
-  const files = { model: resolveHome(entry.files.model.path), tokenizer: resolveHome(entry.files.tokenizer.path) };
+  const resolveAsset = (asset: ModelFile) => {
+    if (process.platform === 'win32') {
+      const local = path.join(resolveHome(entry.windowsDirectory), entry.revision, asset.source);
+      if (existsSync(local)) return local;
+    }
+    return resolveHome(asset.path);
+  };
+  const files = { model: resolveAsset(entry.files.model), tokenizer: resolveAsset(entry.files.tokenizer) };
   for (const [role, file] of Object.entries(files) as ['model' | 'tokenizer', string][]) {
     if (!existsSync(file)) throw new Error(`semantic_model_unavailable: ${role} missing; run node packages/core/bin/a2swe.mjs semantic-model --install`);
     if (await sha256File(file) !== entry.files[role].sha256) throw new Error(`semantic_model_digest_mismatch: ${role} ${file}`);
@@ -50,10 +57,10 @@ export async function semanticModel() {
     dimensions: entry.dimensions, maxTokens: entry.maxTokens, files };
 }
 
-/** Downloads the pinned model revision into the Hugging Face cache and verifies every file against the registry digests. */
+/** Installs the pinned revision and verifies every file against the registry digests. */
 export async function installSemanticModel() {
   const entry = registry();
-  const result = spawnSync(python(), [EMBED_SCRIPT, 'install'], { input: JSON.stringify({ repository: entry.repository, revision: entry.revision, files: entry.files }),
+  const result = spawnSync(python(), [EMBED_SCRIPT, 'install'], { input: JSON.stringify(entry),
     encoding: 'utf8', timeout: 20 * 60 * 1000, windowsHide: true, maxBuffer: 1024 * 1024 });
   if (result.error || result.status !== 0) throw new Error(`semantic_model_install_failed: ${(result.error?.message ?? result.stderr).trim().slice(-1500)}`);
   return semanticModel();

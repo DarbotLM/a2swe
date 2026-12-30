@@ -1,10 +1,12 @@
 """Local sentence embeddings for a2swe semantic alignment.
 
 packages/core/src/semantic.ts runs this script with a JSON request on stdin:
-  install  download the pinned model revision into the Hugging Face cache and print the file paths as JSON
+  install  verify or download the pinned revision and print the file paths as JSON
   embed    write mean-pooled, L2-normalized little-endian float32 embeddings for the request texts to stdout
 """
+import hashlib
 import json
+from pathlib import Path
 import sys
 
 
@@ -16,7 +18,26 @@ def read_request() -> dict:
 def install(request: dict) -> None:
     from huggingface_hub import hf_hub_download
 
-    paths = {role: hf_hub_download(request["repository"], spec["source"], revision=request["revision"]) for role, spec in request["files"].items()}
+    revision = request["revision"]
+    paths = {}
+    for role, spec in request["files"].items():
+        path = Path(spec["path"]).expanduser()
+        if sys.platform == "win32":
+            # Hub snapshot links can point to a mount Windows will not traverse.
+            # Keep usable snapshots, but install regular files for these machines.
+            directory = Path(request["windowsDirectory"]).expanduser() / revision
+            local = directory / spec["source"]
+            if local.is_file():
+                path = local
+            elif not path.is_file() or path.is_symlink():
+                path = Path(hf_hub_download(request["repository"], spec["source"], revision=revision,
+                                            local_dir=directory, force_download=True))
+        elif not path.is_file():
+            path = Path(hf_hub_download(request["repository"], spec["source"], revision=revision))
+        with path.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != spec["sha256"]:
+                raise ValueError(f"Semantic model checksum mismatch: {path}")
+        paths[role] = str(path)
     print(json.dumps(paths))
 
 

@@ -1043,18 +1043,8 @@ function Install-LockedRenderer {
     }
 
     $semanticRegistry = Join-Path $RepoRoot 'library\assets\semantic\models.json'
-    $semantic = (Read-Json $semanticRegistry).models.'a2swe-sentence-embedding'
-    $semanticMissing = @($semantic.files.PSObject.Properties.Value | Where-Object {
-        -not (Test-Path -LiteralPath (Join-Path $env:USERPROFILE $_.path.Substring(2)))
-    })
-    if ($semanticMissing.Count) {
-        $engine = Join-Path $RepoRoot 'packages\core\src\semantic_embed.py'
-        Invoke-Logged $renderPython @('-c', 'import json, runpy, sys; from pathlib import Path; entry = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))["models"]["a2swe-sentence-embedding"]; runpy.run_path(sys.argv[1])["install"](entry)', $engine, $semanticRegistry) -FailCode 2 | Out-Null
-    }
-    foreach ($asset in $semantic.files.PSObject.Properties.Value) {
-        $file = Join-Path $env:USERPROFILE $asset.path.Substring(2)
-        if ((Get-Sha256 $file) -ne $asset.sha256) { Fail "Semantic model checksum mismatch: $file" 2 }
-    }
+    $engine = Join-Path $RepoRoot 'packages\core\src\semantic_embed.py'
+    Invoke-Logged $renderPython @('-c', 'import json, runpy, sys; from pathlib import Path; entry = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))["models"]["a2swe-sentence-embedding"]; runpy.run_path(sys.argv[1])["install"](entry)', $engine, $semanticRegistry) -FailCode 2 | Out-Null
     Write-Log 'OK' 'Verified local sentence-embedding model and tokenizer.'
 
     if ($IncludeGenaidAudio) {
