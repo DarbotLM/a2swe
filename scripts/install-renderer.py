@@ -89,7 +89,8 @@ def main():
     constraints = []
     for package in distributions():
         name = package.metadata["Name"]
-        operator = "==" if name.lower().replace("_", "-") in locked else ">="
+        # PEP 440 permits local build labels (+darbot, +py315) only with equality.
+        operator = "==" if "+" in package.version or name.lower().replace("_", "-") in locked else ">="
         constraints.append(f"{name}{operator}{package.version}")
     subprocess.run([uv, "pip", "install", "--python", sys.executable, "-r", "requirements.txt",
                     "--constraints", "-"], cwd=framegen,
