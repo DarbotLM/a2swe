@@ -7,6 +7,7 @@ export interface ReviewMedia {
   kind: ReviewKind;
   path: string;
   url?: string;
+  previewUrl?: string;
   mediaType: string;
   byteSize: number;
   durationSeconds?: number;

@@ -100,8 +100,9 @@ a new name for each export. The limit is 32 clips and ten minutes.
 Use **Open Remotion** for the project or template composition.
 
 The bridge needs FFmpeg and FFprobe on PATH or configured through
-`FFMPEG_PATH` and `FFPROBE_PATH`. The embedded MP4 preview uses a seekable
-WebM proxy limited to 64 MiB and two minutes of conversion time. Downloads
+`FFMPEG_PATH` and `FFPROBE_PATH`. Studio and Media review use `media.previewUrl`
+for MP4 playback, a seekable WebM proxy limited to 64 MiB and two minutes of
+conversion time. The first open may take longer while FFmpeg prepares it. Downloads
 and exports use the original video. Timing uses the average frame rate.
 For variable-rate footage, check audio sync and cut boundaries after export.
 

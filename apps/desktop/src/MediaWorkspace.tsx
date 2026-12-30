@@ -18,6 +18,16 @@ function timeLabel(seconds: number) {
   return `${Math.floor(seconds / 60)}:${(seconds % 60).toFixed(1).padStart(4, '0')}`;
 }
 
+function mediaError(element: HTMLMediaElement) {
+  switch (element.error?.code) {
+    case MediaError.MEDIA_ERR_ABORTED: return 'Media loading was interrupted.';
+    case MediaError.MEDIA_ERR_NETWORK: return 'The media service stopped sending data.';
+    case MediaError.MEDIA_ERR_DECODE: return 'The player could not decode this preview.';
+    case MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED: return 'Preview unavailable or unsupported. Check FFmpeg and reopen the media.';
+    default: return 'Media metadata did not load. Reopen the media to retry.';
+  }
+}
+
 function useProjectMedia(active: boolean, projectId: string, reportError: (error: unknown) => void) {
   const [items, setItems] = useState<ReviewListItem[]>();
   const pending = useRef(false);
@@ -201,13 +211,16 @@ export function MediaWorkspace({active, projectId, onActivate, reportError}: {
     try {
       const element = media.current;
       if (!element || element.dataset.reviewId !== data.reviewId) throw new Error('The requested media player is not ready for playback control');
-      if (element.readyState === 0) await new Promise<void>((resolve, reject) => {
-        const timer = window.setTimeout(() => finish(new Error('Media metadata did not load')), 7000);
+      if (element.error) throw new Error(mediaError(element));
+      if (element.readyState === HTMLMediaElement.HAVE_NOTHING) await new Promise<void>((resolve, reject) => {
+        const timer = window.setTimeout(() => finish(new Error(mediaError(element))), 7000);
         const finish = (error?: Error) => {clearTimeout(timer);element.removeEventListener('loadedmetadata', loaded);element.removeEventListener('error', failed);error ? reject(error) : resolve();};
         const loaded = () => finish();
-        const failed = () => finish(new Error('Media could not be decoded'));
+        const failed = () => finish(new Error(mediaError(element)));
         element.addEventListener('loadedmetadata', loaded, {once: true});element.addEventListener('error', failed, {once: true});
+        if (element.networkState !== HTMLMediaElement.NETWORK_LOADING) element.load();
       });
+      if (media.current !== element) throw new Error('The selected review changed during playback preparation.');
       if (data.action === 'seek') {
         if (typeof data.timeSeconds !== 'number' || !Number.isFinite(data.timeSeconds) || data.timeSeconds < 0 || data.timeSeconds > element.duration) throw new Error('Seek is outside this media duration');
         if (Math.abs(element.currentTime - data.timeSeconds) > 0.01) await new Promise<void>((resolve, reject) => {
@@ -292,10 +305,10 @@ export function MediaWorkspace({active, projectId, onActivate, reportError}: {
     </aside><div className="media-inspector">
       {review?.media?.url ? <>
         <div className="media-stage">
-          {review.media.kind === 'video' ? <video key={review.reviewId} data-review-id={review.reviewId} ref={element => {media.current = element;}} src={review.media.url}
-            controls playsInline preload="metadata" onTimeUpdate={() => reportPlayback()} onPlay={() => reportPlayback(true)} onPause={() => reportPlayback(true)}
+          {review.media.kind === 'video' ? <video key={review.reviewId} data-review-id={review.reviewId} ref={element => {media.current = element;}} src={review.media.previewUrl ?? review.media.url}
+            controls playsInline preload="auto" onTimeUpdate={() => reportPlayback()} onPlay={() => reportPlayback(true)} onPause={() => reportPlayback(true)}
             onSeeked={() => reportPlayback(true)} onLoadedMetadata={() => {setDuration(media.current?.duration ?? 0);reportPlayback(true);}}
-            onError={() => reportError('Video could not be decoded. Check the selected artifact and media service.')} />
+            onError={event => reportError(mediaError(event.currentTarget))} />
             : review.media.kind === 'audio' ? <audio key={review.reviewId} data-review-id={review.reviewId} ref={element => {media.current = element;}} src={review.media.url} controls preload="metadata"
                 onTimeUpdate={() => reportPlayback()} onPlay={() => reportPlayback(true)} onPause={() => reportPlayback(true)} onSeeked={() => reportPlayback(true)}
                 onLoadedMetadata={() => {setDuration(media.current?.duration ?? 0);reportPlayback(true);}} onError={() => reportError('Audio could not be decoded.')} />

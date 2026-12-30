@@ -177,7 +177,7 @@ export function FrameGenStudio({state,active,refresh}: {state:ReviewState;active
   return <div hidden={!active} className="fg" tabIndex={0} onKeyDown={onKey} aria-label="FrameGen timeline">
     <div className="fg-work">
       <div className="fg-stage" onClick={event=>event.currentTarget.parentElement?.parentElement?.focus()}>
-        <video aria-label="Project video preview" controls playsInline preload="auto" muted={silent} ref={player} src={source.url}
+        <video aria-label="Project video preview" controls playsInline preload="auto" muted={silent} ref={player} src={source.previewUrl ?? source.url}
           onLoadedMetadata={()=>{setReady(true);setFailure(false);}}
           onError={()=>{setFailure(true);setReady(false);}}
           onPlay={event=>{

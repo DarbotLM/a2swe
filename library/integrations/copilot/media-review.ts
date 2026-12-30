@@ -328,6 +328,7 @@ export class MediaReviewService {
       state.absolutePath = item.absolutePath;
       state.media = { kind, path: toRepoRelative(this.workspace, item.absolutePath), mediaType: mediaType(item.absolutePath),
         byteSize: info.size, digest, url: `${this.baseUrl}/view/${this.readGrant}/media/${assetId}` };
+      if (state.media.mediaType === 'video/mp4') state.media.previewUrl = `${state.media.url}?preview=webm`;
       if (kind === 'video' || kind === 'audio') {
         if (kind === 'video') Object.assign(state.media, await probeVideo(item.absolutePath).catch(() => ({})));
         const analysis = await this.analysisEvidence(item.absolutePath);
@@ -612,7 +613,11 @@ export class MediaReviewService {
       response.end(JSON.stringify({ error: 'unauthorized' }));
       return;
     }
-    if (pathName.startsWith('/media/')) return this.serveAsset(pathName.slice('/media/'.length), request, response);
+    if (pathName.startsWith('/media/')) {
+      const asset = this.assets.get(pathName.slice('/media/'.length));
+      if (!asset) throw new Error('asset_not_found');
+      return this.serveMedia(asset.absolutePath, asset.mediaType, request, response, url.searchParams.get('preview') === 'webm');
+    }
     if (pathName.startsWith('/library/')) {
       if (request.method !== 'GET' && request.method !== 'HEAD') {
         response.writeHead(405, {allow: 'GET, HEAD'}).end();
@@ -716,17 +721,10 @@ export class MediaReviewService {
     response.end(JSON.stringify({ error: 'not_found' }));
   }
 
-  private async serveAsset(assetId: string, request: http.IncomingMessage, response: http.ServerResponse) {
-    const asset = this.assets.get(assetId);
-    if (!asset) throw new Error('asset_not_found');
-    return this.serveMedia(asset.absolutePath, asset.mediaType, request, response);
-  }
-
-  // The Windows CEF runtime cannot decode the H.264/AAC production renders.
-  // Only negotiate an alternate representation for inline video elements.
-  private async serveMedia(file: string, type: string, request: http.IncomingMessage, response: http.ServerResponse) {
+  // CEF may omit Fetch Metadata for custom app origins. Studio requests WebM explicitly.
+  private async serveMedia(file: string, type: string, request: http.IncomingMessage, response: http.ServerResponse, webm = false) {
     if (type === 'video/mp4') response.setHeader('vary', 'Sec-Fetch-Dest');
-    if (type !== 'video/mp4' || request.headers['sec-fetch-dest'] !== 'video' ||
+    if (type !== 'video/mp4' || (!webm && request.headers['sec-fetch-dest'] !== 'video') ||
         response.getHeader('content-disposition')?.toString().startsWith('attachment')) {
       return serveFile(file, type, request, response);
     }
