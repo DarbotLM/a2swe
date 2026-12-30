@@ -371,7 +371,7 @@ import wave
 from pathlib import Path
 from urllib.parse import unquote, urldefrag, urlparse
 
-from speech_runtime import configure_native_libraries, fork_provenance
+from speech_runtime import configure_native_libraries, fork_provenance, resolve_voice_tensor
 
 MIN_PYTHON = (3, 14)
 KOKORO_REPO = 'hexgrad/Kokoro-82M'
@@ -548,52 +548,6 @@ def resolve_engine() -> str:
     return 'kokoro_onnx'
 
 
-def resolve_voice_tensor(profile: dict, voices_path):
-    np, _, _ = import_audio_deps()
-    voice = profile.get('id')
-    lang = profile.get('language')
-    recipe = profile.get('blend')
-    if recipe is not None and profile.get('voiceId') is not None:
-        fail('voice profile cannot specify both voiceId and blend')
-    if recipe is None:
-        recipe = [{'voiceId': profile.get('voiceId', voice), 'weight': 1.0}]
-    elif not isinstance(recipe, list) or not 2 <= len(recipe) <= 8:
-        fail('voice blend must have 2 to 8 parts')
-    parts = []
-    seen = set()
-    for part in recipe:
-        if not isinstance(part, dict) or set(part) != {'voiceId', 'weight'}:
-            fail('invalid voice recipe part')
-        pack, weight = part['voiceId'], part['weight']
-        if (not isinstance(pack, str) or not re.fullmatch(r'[ab][fm]_[a-z0-9_]+', pack)
-                or pack[0] != lang or pack in seen or isinstance(weight, bool)
-                or not isinstance(weight, (int, float)) or not math.isfinite(weight) or not 0 < weight <= 1):
-            fail('voice recipe requires unique same-language packs and positive finite weights')
-        seen.add(pack)
-        parts.append({'voiceId': pack, 'weight': float(weight)})
-    if not math.isclose(sum(part['weight'] for part in parts), 1.0, rel_tol=0, abs_tol=1e-6):
-        fail('voice recipe weights must sum to 1')
-    voice_data = None
-    # Gen-Audio blend_vectors contract: sum of equal-shaped float32 style tensors.
-    # Resolve once here, so ONNX and torch consume the identical voice tensor.
-    with np.load(voices_path, allow_pickle=False) as bank:
-        for part in parts:
-            pack = part['voiceId']
-            if pack not in bank:
-                fail(f'voice recipe pack {pack} is absent from the configured voice bank')
-            vector = np.array(bank[pack], dtype=np.float32, copy=True)
-            if vector.ndim != 3 or vector.shape[1:] != (1, 256) or not np.isfinite(vector).all():
-                fail(f'invalid voice bank tensor: {pack}')
-            if voice_data is None:
-                voice_data = np.zeros_like(vector, dtype=np.float32)
-            elif voice_data.shape != vector.shape:
-                fail('voice recipe tensors must have the same shape')
-            voice_data = voice_data + vector * np.float32(part['weight'])
-    if voice_data.ndim != 3 or voice_data.shape[1:] != (1, 256) or not np.isfinite(voice_data).all():
-        fail('invalid voice bank tensor')
-    return voice_data, parts
-
-
 def synth_segments(segments: list[str], profile: dict, engine: str):
     enforce_offline_runtime()
     np, _, _ = import_audio_deps()
@@ -612,7 +566,10 @@ def synth_segments(segments: list[str], profile: dict, engine: str):
             fail(f'{key} is superseded by ContentIR.voice profileId/speed; remove the override')
     torch.set_num_threads(min(4, os.cpu_count() or 1))
     voices_path = require_file_env('KOKORO_ONNX_VOICES')
-    voice_data, recipe_parts = resolve_voice_tensor(profile, voices_path)
+    try:
+        voice_data, recipe_parts = resolve_voice_tensor(profile, voices_path)
+    except ValueError as exc:
+        fail(str(exc))
     pipeline = KPipeline(lang_code=lang, repo_id=KOKORO_REPO, model=False)
     if engine == 'kokoro':
         config = require_file_env('A2SWE_KOKORO_CONFIG', ('.json',))

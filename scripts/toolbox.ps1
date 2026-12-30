@@ -887,6 +887,7 @@ function Install-LockedRenderer {
         Fail "Renderer requires Python $renderVersion.2 or later in the $renderVersion series, got $actual." 2
     }
     Invoke-Logged $renderPython @((Join-Path $RepoRoot 'scripts/install-renderer.py'), $uv) -FailCode 2 | Out-Null
+    Invoke-Logged $renderPython @('-c', 'import cv2, streamlit, moviepy, yaml, jsonschema, edge_tts; from playwright.sync_api import sync_playwright; print("FrameGen Studio", streamlit.__version__)') -FailCode 2 | Out-Null
     Invoke-Logged $renderPython @('-c', 'import sys; from pathlib import Path; root = Path(sys.argv[1]); sys.path.insert(0, str(root / "scripts")); import speech_runtime as runtime; runtime.configure_native_libraries(); import onnxruntime, soundfile, kokoro, kokoro_onnx, misaki; assert "CPUExecutionProvider" in onnxruntime.get_available_providers(); runtime.fork_provenance(root, "kokoro_onnx"); print(sys.version.split()[0], onnxruntime.__version__, onnxruntime.get_available_providers())', $template) -FailCode 2 | Out-Null
 
     $models = (Read-Json (Join-Path $RepoRoot 'library\assets\speech\models.json')).models
@@ -1212,6 +1213,8 @@ function Get-VersionSources {
         @{ File = 'package-lock.json'; Pattern = '("packages/core": \{\s*\r?\n\s*"name": "@a2swe/core",\s*\r?\n\s*"version": ")' + $v + '"'; Count = 1 },
         @{ File = 'packages\core\package.json'; Pattern = '("name": "@a2swe/core",\s*\r?\n\s*"version": ")' + $v + '"'; Count = 1 },
         @{ File = 'apps\desktop\package.json'; Pattern = '("name": "a2swe-desktop",\s*\r?\n\s*"version": ")' + $v + '"'; Count = 1 },
+        @{ File = 'library\integrations\framegen\pyproject.toml'; Pattern = '^(version = ")' + $v + '"'; Count = 1 },
+        @{ File = 'library\integrations\framegen\ktv\__init__.py'; Pattern = '^(__version__ = ")' + $v + '"'; Count = 1 },
         @{ File = 'apps\desktop\package-lock.json'; Pattern = '("name": "a2swe-desktop",\s*\r?\n\s*"version": ")' + $v + '"'; Count = 2 },
         @{ File = 'library\integrations\copilot\package.json'; Pattern = '^(\{\s*\r?\n\s*"name": "[^"]+",\s*\r?\n\s*"version": ")' + $v + '"'; Count = 1 },
         @{ File = 'library\integrations\copilot\package-lock.json'; Pattern = '^(\{\s*\r?\n\s*"name": "[^"]+",\s*\r?\n\s*"version": ")' + $v + '"'; Count = 1 },

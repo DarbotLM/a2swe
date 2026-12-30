@@ -1,0 +1,67 @@
+title: "DarbotLabs - From a recording to a release"
+resolution: "1920x1080"
+fps: 30
+voice: FrameGen
+voice_rate: "+0%"
+sources:
+  - https://github.com/DarbotLM/yumlog
+  - https://github.com/darbotlabs/darbot-memory-mcp
+  - https://github.com/darbotlabs/genaid
+  - https://github.com/darbotlabs/darbot-browser-mcp
+  - https://github.com/DarbotLM/gen-audio
+  - https://github.com/DarbotLM/a2swe/tree/release/0.9.8
+human_listening_review: pending
+
+scenes:
+  - title: "DarbotLabs"
+    subtitle: "From a recording to a release"
+    background: "#091b22"
+    accent_color: "#81e8d5"
+    narration: >
+      A teammate asks how you fixed a problem. The answer is somewhere in a forty minute recording.
+      Here is how to turn that moment into a short demonstration with Darbot Labs.
+  - title: "Find the moment"
+    subtitle: "01   /   Yumlog and Darbot Memory"
+    bullets:
+      - "Locate the recording and the original conversation."
+      - "Check the timestamps against the source."
+    background: "#0c1827"
+    accent_color: "#81e8d5"
+    narration: >
+      Start with the screen recording in Yumlog. If the conversation was saved in Darbot Memory,
+      recall the question that led to the fix. Check the timing against the recording itself.
+  - title: "Show the fix"
+    subtitle: "02   /   GenAID Script and Darbot Browser"
+    bullets:
+      - "Draft the steps from approved notes."
+      - "Repeat the action in a visible browser."
+      - "Describe the change the viewer can see."
+    background: "#0c1827"
+    accent_color: "#94c6ff"
+    narration: >
+      Use Gen A I D Script to turn approved notes into a sequence of steps.
+      Repeat the action in Darbot Browser. What changed on screen?
+      That is the detail your teammate needs to see.
+  - title: "Keep only what matters"
+    subtitle: "03   /   a2swe FrameGen Studio"
+    bullets:
+      - "Meeting Sanitizer: review cuts and masks."
+      - "Clip Extractor: select the action and its result."
+      - "Demo Video Creator: add a local voice track."
+    background: "#0c1827"
+    accent_color: "#81e8d5"
+    narration: >
+      In Frame Gen Studio, review the cuts and privacy masks before rendering.
+      Extract the action and its result together. Add a short explanation using the local
+      Darbot Labs voice, blended from two Gen Audio voice packs.
+  - title: "Could a teammate repeat it?"
+    subtitle: "04   /   Media review"
+    bullets:
+      - "Watch the cut. Listen to the narration."
+      - "Compare the result with the source."
+      - "Revise before sharing."
+    background: "#091b22"
+    accent_color: "#81e8d5"
+    narration: >
+      Play the cut from the beginning. Can someone repeat the fix without the original meeting?
+      If a step is missing, revise that scene before sharing the video.

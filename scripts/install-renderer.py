@@ -1,5 +1,6 @@
 """Install the Windows renderer lock into the interpreter running this script."""
 import hashlib
+from importlib.metadata import distributions
 import json
 import os
 from pathlib import Path
@@ -82,6 +83,17 @@ def main():
     subprocess.run([uv, "pip", "install", "--python", sys.executable, "--find-links", str(retained),
                     "--require-hashes", "-r", "-"],
                    input="\n".join(effective) + "\n", text=True, check=True)
+    framegen = template.parent / "library" / "integrations" / "framegen"
+    locked = {re.split(r"[ =]", line, maxsplit=1)[0].lower().replace("_", "-")
+              for line in effective if line and not line.startswith("#")}
+    constraints = []
+    for package in distributions():
+        name = package.metadata["Name"]
+        operator = "==" if name.lower().replace("_", "-") in locked else ">="
+        constraints.append(f"{name}{operator}{package.version}")
+    subprocess.run([uv, "pip", "install", "--python", sys.executable, "-r", "requirements.txt",
+                    "--constraints", "-"], cwd=framegen,
+                   input="\n".join(constraints) + "\n", text=True, check=True)
     subprocess.run([uv, "pip", "check", "--python", sys.executable], check=True)
     target = prefix / "a2swe-speech-wheels.json"
     partial = target.with_suffix(".json.part")

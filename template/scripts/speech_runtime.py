@@ -27,6 +27,50 @@ def sha256(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+def resolve_voice_tensor(profile: dict, voices_path):
+    """Resolve the same verified Gen-Audio style recipe for FrameGen and Remotion."""
+    import numpy as np
+
+    recipe = profile.get('blend')
+    if recipe is not None and profile.get('voiceId') is not None:
+        raise ValueError('voice profile cannot specify both voiceId and blend')
+    if recipe is None:
+        recipe = [{'voiceId': profile.get('voiceId', profile.get('id')), 'weight': 1.0}]
+    elif not isinstance(recipe, list) or not 2 <= len(recipe) <= 8:
+        raise ValueError('voice blend must have 2 to 8 parts')
+    parts = []
+    seen = set()
+    for part in recipe:
+        if not isinstance(part, dict) or set(part) != {'voiceId', 'weight'}:
+            raise ValueError('invalid voice recipe part')
+        pack, weight = part['voiceId'], part['weight']
+        if (not isinstance(pack, str) or not re.fullmatch(r'[ab][fm]_[a-z0-9_]+', pack)
+                or pack[0] != profile.get('language') or pack in seen or isinstance(weight, bool)
+                or not isinstance(weight, (int, float)) or not math.isfinite(weight) or not 0 < weight <= 1):
+            raise ValueError('voice recipe requires unique same-language packs and positive finite weights')
+        seen.add(pack)
+        parts.append({'voiceId': pack, 'weight': float(weight)})
+    if not math.isclose(sum(part['weight'] for part in parts), 1.0, rel_tol=0, abs_tol=1e-6):
+        raise ValueError('voice recipe weights must sum to 1')
+    voice_data = None
+    with np.load(voices_path, allow_pickle=False) as bank:
+        for part in parts:
+            pack = part['voiceId']
+            if pack not in bank:
+                raise ValueError(f'voice recipe pack {pack} is absent from the configured voice bank')
+            vector = np.array(bank[pack], dtype=np.float32, copy=True)
+            if vector.ndim != 3 or vector.shape[1:] != (1, 256) or not np.isfinite(vector).all():
+                raise ValueError(f'invalid voice bank tensor: {pack}')
+            if voice_data is None:
+                voice_data = np.zeros_like(vector, dtype=np.float32)
+            elif voice_data.shape != vector.shape:
+                raise ValueError('voice recipe tensors must have the same shape')
+            voice_data = voice_data + vector * np.float32(part['weight'])
+    if not np.isfinite(voice_data).all():
+        raise ValueError('invalid voice bank tensor')
+    return voice_data, parts
+
+
 def write_json_atomic(path, value):
     path = Path(path)
     with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent,

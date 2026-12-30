@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ktv"
+version = "0.9.7"
+description = "KTV object model, SDK, and review-first orchestration for a2swe FrameGen Studio"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+  "pyyaml==6.0.4",
+  "jsonschema==4.26.0",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.0"]
+render = [
+  "Pillow==13.0.0",
+  "numpy==2.5.5",
+  "edge-tts==7.4.2",
+  "moviepy @ git+https://github.com/DarbotLM/moviepy.git@7ad3fbd63c8f691bd411f47c336374b306d6b77f",
+  "opencv-python==5.1.0.95",
+  "playwright==1.65.3",
+  "requests==2.34.2",
+  "streamlit==1.68.0",
+]
+
+[project.scripts]
+ktv = "ktv.cli:main"
+framegen-mcp = "ktv.mcp_server:serve"
+
+[tool.setuptools]
+packages = ["ktv", "ktv.adapters", "creator", "sanitizer"]
+
+[tool.setuptools.package-data]
+creator = ["templates/*.yaml"]
+sanitizer = ["templates/*.yaml"]
+
+[tool.setuptools.data-files]
+"share/a2swe/framegen" = ["docs/schema/ktv.v1.schema.json"]
