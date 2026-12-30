@@ -257,71 +257,50 @@ def generate_slide(scene: Scene, resolution: tuple, output_path: str,
         draw.ellipse([(glow_x-radius, glow_y-radius), (glow_x+radius, glow_y+radius)],
                     outline=glow_color)
 
-    y_cursor = h * 0.18  # Start at 18% from top
-
-    # Icon (with subtle glow behind it)
-    if scene.icon:
-        icon_font = _get_font(font_name, 80)
-        bbox = draw.textbbox((0, 0), scene.icon, font=icon_font)
-        icon_w = bbox[2] - bbox[0]
-        ix = (w - icon_w) / 2
-        # Glow circle behind icon
-        for r in range(50, 0, -1):
-            alpha = int(3 * (1 - r/50))
-            gc = (min(accent[0]//4+alpha, 255), min(accent[1]//4+alpha, 255), min(accent[2]//4+alpha, 255))
-            draw.ellipse([(ix+icon_w//2-r, y_cursor+40-r), (ix+icon_w//2+r, y_cursor+40+r)], outline=gc)
-        draw.text((ix, y_cursor), scene.icon, fill=accent, font=icon_font)
-        y_cursor += 120
-
-    # Title (larger, with accent underline)
-    if scene.title:
-        title_font = _get_font(font_bold, 62, bold=True)
-        lines = _wrap_text(scene.title, title_font, w - 240, draw)
-        title_start_y = y_cursor
-        for line in lines:
-            bbox = draw.textbbox((0, 0), line, font=title_font)
-            line_w = bbox[2] - bbox[0]
-            draw.text(((w - line_w) / 2, y_cursor), line, fill=text_color, font=title_font)
-            y_cursor += 78
-        # Accent underline below title
-        line_y = int(y_cursor + 8)
-        line_w = min(200, w // 4)
-        draw.rectangle([(w//2 - line_w//2, line_y), (w//2 + line_w//2, line_y + 3)], fill=accent)
-        y_cursor += 35
-
-    # Subtitle
-    if scene.subtitle:
-        sub_font = _get_font(font_name, 32)
-        lines = _wrap_text(scene.subtitle, sub_font, w - 240, draw)
-        for line in lines:
-            bbox = draw.textbbox((0, 0), line, font=sub_font)
-            line_w = bbox[2] - bbox[0]
-            # Slightly transparent accent color for subtitle
-            sub_color = (
-                int(accent[0]*0.8 + text_color[0]*0.2),
-                int(accent[1]*0.8 + text_color[1]*0.2),
-                int(accent[2]*0.8 + text_color[2]*0.2),
-            )
-            draw.text(((w - line_w) / 2, y_cursor), line, fill=sub_color, font=sub_font)
-            y_cursor += 45
-        y_cursor += 25
-
-    # Bullets (with accent dots and proper spacing)
-    if scene.bullets:
-        bullet_font = _get_font(font_name, 30)
-        x_start = int(w * 0.15)
-        max_bullet_w = int(w * 0.7)
+    # Measure the complete block before drawing so wrapped titles and body text
+    # share the same safe area at every export resolution.
+    scale = min(w / 1920, h / 1080)
+    for _ in range(9):
+        title_font = _get_font(font_bold, max(1, round((86 if scene.bullets else 112) * scale)), bold=True)
+        sub_font = _get_font(font_name, max(1, round(46 * scale)))
+        body_font = _get_font(font_name, max(1, round(42 * scale)))
+        rows = []
+        if scene.icon:
+            rows.append((scene.icon, _get_font(font_name, max(1, round(90 * scale))), accent, 120, None))
+        for line in _wrap_text(scene.title or "", title_font, w * 0.84, draw):
+            rows.append((line, title_font, text_color, 110 if scene.bullets else 147, None))
+        for line in _wrap_text(scene.subtitle or "", sub_font, w * 0.84, draw):
+            rows.append((line, sub_font, accent, 70, None))
+        heading_rows = len(rows)
         for bullet in scene.bullets:
-            # Accent bullet marker (rounded square)
-            bx = x_start
-            by = int(y_cursor + 10)
-            draw.rounded_rectangle([(bx, by), (bx+10, by+10)], radius=3, fill=accent)
-            # Bullet text (with wrapping)
-            bullet_lines = _wrap_text(bullet, bullet_font, max_bullet_w, draw)
-            for bl in bullet_lines:
-                draw.text((x_start + 25, y_cursor), bl, fill=text_color, font=bullet_font)
-                y_cursor += 42
-            y_cursor += 10
+            lines = _wrap_text(bullet, body_font, w * 0.77, draw)
+            for i, line in enumerate(lines):
+                rows.append((line, body_font, text_color, 78 if i == len(lines) - 1 else 56, i == 0))
+        gap = 48 * scale if 0 < heading_rows < len(rows) else 0
+        height = sum(row[3] for row in rows) * scale + gap
+        if height <= h * 0.84 and all(draw.textlength(line, font=font) <= w * 0.84
+                                      for line, font, *_ in rows):
+            break
+        scale *= 0.9
+    else:
+        raise ValueError("Slide text does not fit. Split the content into shorter scenes.")
+
+    body_width = max((draw.textlength(row[0], font=body_font) for row in rows[heading_rows:]), default=0)
+    body_x = (w - body_width + 36 * scale) / 2
+    y = (h - height) / 2
+    for index, (line, font, color, spacing, marker) in enumerate(rows):
+        if index == heading_rows:
+            y += gap
+        mid = y + spacing * scale / 2
+        if marker is None:
+            draw.text((w / 2, mid), line, fill=color, font=font, anchor="mm")
+        else:
+            if marker:
+                x = body_x - 30 * scale
+                radius = 6 * scale
+                draw.ellipse((x - radius, mid - radius, x + radius, mid + radius), fill=accent)
+            draw.text((body_x, mid), line, fill=color, font=font, anchor="lm")
+        y += spacing * scale
 
     # Bottom accent line
     draw.rectangle([(0, h-3), (w, h)], fill=(accent[0]//3, accent[1]//3, accent[2]//3))
@@ -377,7 +356,7 @@ class VideoCreator:
         out_dir.mkdir(parents=True, exist_ok=True)
 
         import uuid
-        self.temp_dir = out_dir / f"_vid_temp_{uuid.uuid4().hex[:8]}"
+        self.temp_dir = out_dir / f".framegen-{uuid.uuid4().hex}"
         self.temp_dir.mkdir(parents=True, exist_ok=True)
 
         try:
@@ -416,9 +395,10 @@ class VideoCreator:
                 if track:
                     self.script.background_music = track
 
-            self._assemble(output_path, verbose)
-
-            summary = validate_media(output_path)
+            assembled = self.temp_dir / ("assembled" + Path(output_path).suffix)
+            self._assemble(str(assembled), verbose)
+            summary = validate_media(assembled)
+            os.replace(assembled, output_path)
             if verbose:
                 size = os.path.getsize(output_path) / 1024 / 1024
                 duration = summary["duration"]
@@ -602,7 +582,8 @@ class VideoCreator:
             return
 
         scene_paths = [scene_path for scene_path, _ in self.scene_files]
-        concat_videos(scene_paths, output_path, crf=20, preset="fast")
+        concat_videos(scene_paths, output_path, crf=20, preset="fast",
+                      normalize_narration=any(scene.narration for scene in self.script.scenes))
 
         # Mix background music if specified
         if self.script.background_music and os.path.exists(self.script.background_music):

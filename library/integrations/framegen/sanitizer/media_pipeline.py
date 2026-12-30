@@ -135,6 +135,7 @@ def concat_videos(
     crf: int = 22,
     preset: str = "medium",
     audio_bitrate: str = "192k",
+    normalize_narration: bool = False,
 ) -> dict:
     """Concatenate videos by re-encoding to avoid stream mismatch/copy corruption."""
     if not input_paths:
@@ -163,7 +164,13 @@ def concat_videos(
         filters.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS[a{idx}]")
         concat_inputs.append(f"[v{idx}][a{idx}]")
 
-    filter_complex = ";".join(filters + [f"{''.join(concat_inputs)}concat=n={len(input_paths)}:v=1:a=1[vout][aout]"])
+    # Master the assembled narration once, not each sentence or the source recordings.
+    concat = f"{''.join(concat_inputs)}concat=n={len(input_paths)}:v=1:a=1[vout]"
+    if normalize_narration:
+        filters.extend([concat + "[voice]", "[voice]loudnorm=I=-16:TP=-2:LRA=11,aresample=48000[aout]"])
+    else:
+        filters.append(concat + "[aout]")
+    filter_complex = ";".join(filters)
     cmd.extend([
         "-filter_complex",
         filter_complex,
