@@ -41,6 +41,7 @@ export const BRIDGE_METHODS = [
   'library', 'library.project', 'library.open', 'wiki.list', 'knowledge.search',
   'agent.start', 'agent.send', 'agent.abort', 'agent.permission', 'agent.input', 'agent.snapshot',
   'tools.list', 'tools.call', 'tools.cancel', 'intake', 'brand.project',
+  'framegen.catalog', 'framegen.render', 'framegen.voice',
   'review.list', 'review.open', 'review.state', 'review.studio', 'review.seek', 'review.play', 'review.pause',
   'review.ack', 'review.update', 'review.frame', 'review.subtitles', 'review.spectrogram'
 ] as const;

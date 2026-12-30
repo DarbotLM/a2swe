@@ -11537,6 +11537,18 @@
         }
       ],
       "state": "Generated"
+    },
+    {
+      "id": "progressive-agent-analysis",
+      "title": "Progressive Agent Analysis",
+      "blockers": [],
+      "description": "Two synthetic agent reviews covering Contoso IT Helpdesk runtime evidence and Claims Assistant conversations.",
+      "note": "Internal analysis. The two editions have separate render outputs and no redistribution approval.",
+      "evidence": [
+        "projects/progressive-agent-analysis/README.md"
+      ],
+      "revisions": [],
+      "state": "Not rendered"
     }
   ],
   "templates": [
@@ -11566,7 +11578,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "beb74fea0e843df56c6d496d35804cad0e7dcb9064f4a9621bb6dda7681dfb3e"
+      "digest": "83bf7ac6d8ef05781f8946e06b3509aff266ad7c06be1ca453ed8d13bd10214d"
     },
     {
       "id": "library/agents/a2swe-audio-qa.agent.md",
@@ -11579,7 +11591,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "c33d4fbdc090b111f6072fa1b7093d3000ae6592ddd60ed74e31d8aacd9b2eba"
+      "digest": "4bfc148cce1fe794eb70915a0fbda864909d3b39103e2dbe724dff3414155c01"
     },
     {
       "id": "library/agents/a2swe-conductor.agent.md",
@@ -11592,7 +11604,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "dc8549d2c0e4198f6f570807f7fa7b469d60c947e252212d5c3f4cfd5876d509"
+      "digest": "7c4579401039c9fa17a30d5076774e24138506562cae392b92c31fc6eafd4d56"
     },
     {
       "id": "library/agents/a2swe-executive-engagement.agent.md",
@@ -11873,7 +11885,22 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "49afebc60eae43395155f1c0f5bf6d045aa5267274d054601ae6bed90857faa4"
+      "digest": "6d3c3ca5cef212b35a9577972bbeca7b3e6a379207eb94e22ef7097f17d59be6"
+    },
+    {
+      "id": "projects/progressive-agent-analysis/agent/SWE_AGENT.md",
+      "title": "Progressive Agent Analysis companion",
+      "category": "Agents",
+      "description": "Project companion instructions and production state. Check the recorded evidence before reuse.",
+      "preview": "agent",
+      "source": "projects/progressive-agent-analysis/agent/SWE_AGENT.md",
+      "symbol": null,
+      "tags": [
+        "progressive-agent-analysis"
+      ],
+      "recipe": null,
+      "image": null,
+      "digest": "878b3f622586a61201369c72d3604b03d55fc7f1687909237c7076d16931afbc"
     },
     {
       "id": "template/agent/SWE_AGENT.md",
@@ -11886,7 +11913,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "7f66bc306a06209e1450a4fce2aacd8766b568c7d0fc65da2b7b254ef94dd67d"
+      "digest": "bd4966551b7418cf213de76e9ca549946ea012eeecf70abdf79269f8c547debb"
     },
     {
       "id": "template/src/ui.tsx#ArrowH",
@@ -11902,7 +11929,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/common/StarField.tsx#BgTrack",
@@ -11918,7 +11945,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "a6962582a69819cd476d9e39cc7e1ed593aaaa8dea65c3390c2262ffa729aca4"
+      "digest": "b2f3b2d826c8f383782f4a208376e388e4ae9b5dbe6b293b00811009190fc50e"
     },
     {
       "id": "template/src/fx.tsx#BigNumber",
@@ -11934,7 +11961,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "7a1aca2cc7c479abbbfd0b6887567354c4a90213ccc591d401a5b497eaf7749a"
+      "digest": "e97b18709a421b585718c1a6d0bda5c2fae54dc8a1e72c48c5bde10535145f1a"
     },
     {
       "id": "template/src/ui.tsx#Box",
@@ -11950,7 +11977,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/fx.tsx#CameraRig",
@@ -11966,7 +11993,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "7a1aca2cc7c479abbbfd0b6887567354c4a90213ccc591d401a5b497eaf7749a"
+      "digest": "e97b18709a421b585718c1a6d0bda5c2fae54dc8a1e72c48c5bde10535145f1a"
     },
     {
       "id": "template/src/ui.tsx#Check",
@@ -11982,7 +12009,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/ui.tsx#ChunkCard",
@@ -11998,7 +12025,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/ui.tsx#ClusterGrid",
@@ -12014,7 +12041,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/ui.tsx#CodeCard",
@@ -12030,7 +12057,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/ui.tsx#Counter",
@@ -12046,7 +12073,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/ui.tsx#Cross",
@@ -12062,7 +12089,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/ui.tsx#CText",
@@ -12078,7 +12105,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/common/Footage.tsx#DarkGrade",
@@ -12094,7 +12121,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "b53e71ccd506cd20ed70499e7b8d32cd1daa29d489d7df2341e62d7d61409da4"
+      "digest": "670e816ad192e47c09f33b3151ae8f28a77d6113fe59923a789f29149fd5cfcc"
     },
     {
       "id": "template/src/ui.tsx#DBIcon",
@@ -12110,7 +12137,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/ui.tsx#DocIcon",
@@ -12126,7 +12153,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/common/DotFieldBg.tsx#DotFieldBg",
@@ -12142,7 +12169,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "4e910264d8402ed640c9f817486f2be6292ea8fc2b382193e8d52c37e67120cc"
+      "digest": "f0911801fb3ca4d93f243753940fd35394141a8f3ddb9cb27785cdf28a9962c7"
     },
     {
       "id": "template/src/common/Fog.tsx#Fog",
@@ -12158,7 +12185,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "2cb16e82c509c48a5ba8324c7331335e669b8c79ed0ab2043c43b4eb8c6b1490"
+      "digest": "90bf7e7f7fb388eb533cc86f7b2320c3c1f942b79ec0f82610fb89b86e3563e6"
     },
     {
       "id": "template/src/common/Footage.tsx#FootageClip",
@@ -12174,7 +12201,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "b53e71ccd506cd20ed70499e7b8d32cd1daa29d489d7df2341e62d7d61409da4"
+      "digest": "670e816ad192e47c09f33b3151ae8f28a77d6113fe59923a789f29149fd5cfcc"
     },
     {
       "id": "template/src/common/Footage.tsx#FootageTrack",
@@ -12190,7 +12217,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "b53e71ccd506cd20ed70499e7b8d32cd1daa29d489d7df2341e62d7d61409da4"
+      "digest": "670e816ad192e47c09f33b3151ae8f28a77d6113fe59923a789f29149fd5cfcc"
     },
     {
       "id": "template/src/ui.tsx#Gauge",
@@ -12206,7 +12233,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/fx.tsx#GhostText",
@@ -12222,7 +12249,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "7a1aca2cc7c479abbbfd0b6887567354c4a90213ccc591d401a5b497eaf7749a"
+      "digest": "e97b18709a421b585718c1a6d0bda5c2fae54dc8a1e72c48c5bde10535145f1a"
     },
     {
       "id": "template/src/common/Glitch.tsx#GlitchIn",
@@ -12238,7 +12265,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "ba10e19b3ab68554e4cec21e8d94a3875ce205a4c315cfbd13121da36393cbb2"
+      "digest": "3c1d9281e5cb0150b24f1803d77d53497fc70e76b239ea2335e22fc42a63bdd4"
     },
     {
       "id": "template/src/fx.tsx#GlowBlob",
@@ -12254,7 +12281,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "7a1aca2cc7c479abbbfd0b6887567354c4a90213ccc591d401a5b497eaf7749a"
+      "digest": "e97b18709a421b585718c1a6d0bda5c2fae54dc8a1e72c48c5bde10535145f1a"
     },
     {
       "id": "template/src/ui.tsx#GPUChip",
@@ -12270,7 +12297,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/fx.tsx#GradBall",
@@ -12286,7 +12313,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "7a1aca2cc7c479abbbfd0b6887567354c4a90213ccc591d401a5b497eaf7749a"
+      "digest": "e97b18709a421b585718c1a6d0bda5c2fae54dc8a1e72c48c5bde10535145f1a"
     },
     {
       "id": "template/src/fx.tsx#HaloRing",
@@ -12302,7 +12329,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "7a1aca2cc7c479abbbfd0b6887567354c4a90213ccc591d401a5b497eaf7749a"
+      "digest": "e97b18709a421b585718c1a6d0bda5c2fae54dc8a1e72c48c5bde10535145f1a"
     },
     {
       "id": "template/src/fx.tsx#HeroGlow",
@@ -12318,7 +12345,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "7a1aca2cc7c479abbbfd0b6887567354c4a90213ccc591d401a5b497eaf7749a"
+      "digest": "e97b18709a421b585718c1a6d0bda5c2fae54dc8a1e72c48c5bde10535145f1a"
     },
     {
       "id": "template/src/fx.tsx#LightBar",
@@ -12334,7 +12361,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "7a1aca2cc7c479abbbfd0b6887567354c4a90213ccc591d401a5b497eaf7749a"
+      "digest": "e97b18709a421b585718c1a6d0bda5c2fae54dc8a1e72c48c5bde10535145f1a"
     },
     {
       "id": "template/src/fx.tsx#LightSweep",
@@ -12350,7 +12377,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "7a1aca2cc7c479abbbfd0b6887567354c4a90213ccc591d401a5b497eaf7749a"
+      "digest": "e97b18709a421b585718c1a6d0bda5c2fae54dc8a1e72c48c5bde10535145f1a"
     },
     {
       "id": "template/src/ui.tsx#LineArrow",
@@ -12366,7 +12393,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/ui.tsx#LLMIcon",
@@ -12382,7 +12409,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/ui.tsx#MonoText",
@@ -12398,7 +12425,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/ui.tsx#PersonIcon",
@@ -12414,7 +12441,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/ui.tsx#Pill",
@@ -12430,7 +12457,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/common/ProgressBar.tsx#ProgressBar",
@@ -12446,7 +12473,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "f3b1a347a870f933fe6e16925e385cc91314c42d019396ecdf7de7e7a741fbd0"
+      "digest": "a6b0c80809b936fa3ab6307243da2e73d961bc314f51a77c1440dd6b8125c81a"
     },
     {
       "id": "template/src/ui.tsx#RackIcon",
@@ -12462,7 +12489,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/ui.tsx#RepoCard",
@@ -12478,7 +12505,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/ui.tsx#SoftIn",
@@ -12494,7 +12521,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/fx.tsx#Sparkle",
@@ -12510,7 +12537,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "7a1aca2cc7c479abbbfd0b6887567354c4a90213ccc591d401a5b497eaf7749a"
+      "digest": "e97b18709a421b585718c1a6d0bda5c2fae54dc8a1e72c48c5bde10535145f1a"
     },
     {
       "id": "template/src/fx.tsx#StageLine",
@@ -12526,7 +12553,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "7a1aca2cc7c479abbbfd0b6887567354c4a90213ccc591d401a5b497eaf7749a"
+      "digest": "e97b18709a421b585718c1a6d0bda5c2fae54dc8a1e72c48c5bde10535145f1a"
     },
     {
       "id": "template/src/common/StarField.tsx#StarField",
@@ -12542,7 +12569,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "a6962582a69819cd476d9e39cc7e1ed593aaaa8dea65c3390c2262ffa729aca4"
+      "digest": "b2f3b2d826c8f383782f4a208376e388e4ae9b5dbe6b293b00811009190fc50e"
     },
     {
       "id": "template/src/common/Subtitle.tsx#SubtitleLine",
@@ -12558,7 +12585,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "2a66ec7a5ae12c9956f68654276c141cc8d8efce3c84fac4f4d5564ac0b9950e"
+      "digest": "72a75def2e11700e746182d30d91be66c7a7568952765a77fe455c13c8073e3e"
     },
     {
       "id": "template/src/common/Subtitle.tsx#Subtitles",
@@ -12574,7 +12601,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "2a66ec7a5ae12c9956f68654276c141cc8d8efce3c84fac4f4d5564ac0b9950e"
+      "digest": "72a75def2e11700e746182d30d91be66c7a7568952765a77fe455c13c8073e3e"
     },
     {
       "id": "template/src/ui.tsx#Svg",
@@ -12590,7 +12617,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/ui.tsx#TagBlock",
@@ -12606,7 +12633,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/ui.tsx#TechText",
@@ -12622,7 +12649,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/fx.tsx#TiltPlane",
@@ -12638,7 +12665,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "7a1aca2cc7c479abbbfd0b6887567354c4a90213ccc591d401a5b497eaf7749a"
+      "digest": "e97b18709a421b585718c1a6d0bda5c2fae54dc8a1e72c48c5bde10535145f1a"
     },
     {
       "id": "template/src/ui.tsx#TimelineBar",
@@ -12654,7 +12681,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/ui.tsx#TopCapsule",
@@ -12670,7 +12697,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/ui.tsx#Trap",
@@ -12686,7 +12713,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "44fbb982047b6fad37b899bd25850e3ae580fc7a3dbd07313beaa9339e7364c2"
+      "digest": "bdd1729cdaa8ac17f33c71df39152079673637ac1874ee309a92c4df1aa2e0c4"
     },
     {
       "id": "template/src/fx.tsx#Vignette",
@@ -12702,7 +12729,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "7a1aca2cc7c479abbbfd0b6887567354c4a90213ccc591d401a5b497eaf7749a"
+      "digest": "e97b18709a421b585718c1a6d0bda5c2fae54dc8a1e72c48c5bde10535145f1a"
     },
     {
       "id": "template/src/overlay/Overlay.tsx#ChapterCard",
@@ -12718,7 +12745,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "f8bce772e97756803e7e98a9d19e777b08f3c263e71ec8e81f49261c0dbde9bf"
+      "digest": "12b4904ca8db628792f0bb750c83fb0b225477fd613f931cbbf67d6a29b4a523"
     },
     {
       "id": "template/src/overlay/Overlay.tsx#EndCredit",
@@ -12734,7 +12761,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "f8bce772e97756803e7e98a9d19e777b08f3c263e71ec8e81f49261c0dbde9bf"
+      "digest": "12b4904ca8db628792f0bb750c83fb0b225477fd613f931cbbf67d6a29b4a523"
     },
     {
       "id": "template/src/overlay/Overlay.tsx#Ending",
@@ -12750,7 +12777,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "f8bce772e97756803e7e98a9d19e777b08f3c263e71ec8e81f49261c0dbde9bf"
+      "digest": "12b4904ca8db628792f0bb750c83fb0b225477fd613f931cbbf67d6a29b4a523"
     },
     {
       "id": "template/src/overlay/Overlay.tsx#EndingTop",
@@ -12766,7 +12793,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "f8bce772e97756803e7e98a9d19e777b08f3c263e71ec8e81f49261c0dbde9bf"
+      "digest": "12b4904ca8db628792f0bb750c83fb0b225477fd613f931cbbf67d6a29b4a523"
     },
     {
       "id": "template/src/overlay/Overlay.tsx#Hud",
@@ -12782,7 +12809,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "f8bce772e97756803e7e98a9d19e777b08f3c263e71ec8e81f49261c0dbde9bf"
+      "digest": "12b4904ca8db628792f0bb750c83fb0b225477fd613f931cbbf67d6a29b4a523"
     },
     {
       "id": "template/src/overlay/Overlay.tsx#Rail",
@@ -12798,7 +12825,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "f8bce772e97756803e7e98a9d19e777b08f3c263e71ec8e81f49261c0dbde9bf"
+      "digest": "12b4904ca8db628792f0bb750c83fb0b225477fd613f931cbbf67d6a29b4a523"
     },
     {
       "id": "template/src/overlay/Overlay.tsx#Title",
@@ -12814,7 +12841,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "f8bce772e97756803e7e98a9d19e777b08f3c263e71ec8e81f49261c0dbde9bf"
+      "digest": "12b4904ca8db628792f0bb750c83fb0b225477fd613f931cbbf67d6a29b4a523"
     },
     {
       "id": "library/plugins/a2swe/README.md",
@@ -12827,7 +12854,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "eb4149878cb12cfb2d9ffc736b1af2d1fdfdf6578b0123d385d59afe46012317"
+      "digest": "faeee7505b4e26b43f89910510ec3a76aaea3eddb592c88745bfc6707974005e"
     },
     {
       "id": "library/plugins/a2swe/skills/a2swe-project/SKILL.md",
@@ -12840,7 +12867,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "73df8067a112bf87dd5e742d133ec32ccced81ad2d89f519d3e3dfa6283940eb"
+      "digest": "a9bc8ab04191a20f1abc12573ab4a12c35e0ad065628c67fb8ba4a367e80295a"
     },
     {
       "id": "library/plugins/darbot-agentflow/appPackage/skills/a2swe-workflow/SKILL.md",
@@ -12866,7 +12893,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "c33d4fbdc090b111f6072fa1b7093d3000ae6592ddd60ed74e31d8aacd9b2eba"
+      "digest": "4bfc148cce1fe794eb70915a0fbda864909d3b39103e2dbe724dff3414155c01"
     },
     {
       "id": "library/plugins/a2swe/agents/a2swe-conductor.agent.md",
@@ -12879,7 +12906,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "dc8549d2c0e4198f6f570807f7fa7b469d60c947e252212d5c3f4cfd5876d509"
+      "digest": "7c4579401039c9fa17a30d5076774e24138506562cae392b92c31fc6eafd4d56"
     },
     {
       "id": "library/plugins/a2swe/agents/a2swe-executive-engagement.agent.md",
@@ -12970,7 +12997,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "f39288f5c7e4371f07b62e7f91e3f7ea7341ca56e39afea04504a29a21f89b52"
+      "digest": "e3e43f0f31372b7c7bc1b508980a0aabecee82465631ded5ec0e520500b03620"
     },
     {
       "id": "library/plugins/templates/microsoft-learn-mcp/README.md",
@@ -12996,7 +13023,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "653ea9fd7f505209c343f270de5492ccb78f860ccde79144e4c577642062adcd"
+      "digest": "f450c17d9150484ae2452610e80bf200096610cc69b3f67fc8f415432cc3855d"
     },
     {
       "id": "library/plugins/a2swe/assets/runbook/README.md",
@@ -13009,7 +13036,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "d5749a09769de64144cf4d5d75acc52cae3138858718411b87afb2b5e8f39ebd"
+      "digest": "c8446ee03a98bc99616f4c75857c75e467aca3ffea3942305533b4587c67fe0f"
     },
     {
       "id": "library/plugins/templates/recipe.md",
@@ -13022,7 +13049,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "5c9b4dde5484b1ed8ed4a3f632c4b22ed37cae3ad33adb2af1b4ca5e55080854"
+      "digest": "3b74237dd00273171b329378f4baf5d46927997ef50e931f858110a99ab44752"
     },
     {
       "id": "library/plugins/darbot-agentflow/appPackage/skills/yumlog-workflow/SKILL.md",
@@ -13099,7 +13126,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "11850d009e42293e1b7247bf1ad932c5479b6ca14df2f55b7cfc616cc524ed1a"
+      "digest": "045e5c7fb8c69bae90042279d2bcb55cbaa3a7bc6db4a807805b2638509f4e43"
     },
     {
       "id": "library/skills/agent-harness-explorer/SKILL.md",
@@ -13119,7 +13146,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "dab01640603adc6b40c5f9531e727093797279b2db71f32ff55ba2b5e71ca905"
+      "digest": "9d84369899c4e6d4b1e2b9a19b39a5de046e9f00beb4bb0999d944e83732e7f0"
     },
     {
       "id": "library/skills/agent-performance-triage/SKILL.md",
@@ -13141,7 +13168,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "51be68fdaefca6dfdb47a5c4aeea2a7202203f8cf6a6d0e7e9a0b25cb33015c9"
+      "digest": "254239bf6f6b20900929c203d9af516b8358ae98618da7fcaa73a201904d979a"
     },
     {
       "id": "library/skills/agent-red-team/SKILL.md",
@@ -13163,7 +13190,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "8cb0e64b70f13f184fead327d0e86bc1e559d35069007bd404fcad69390d52c7"
+      "digest": "b288f302500223e622524d54d75a29fa438c632713e9538bd21395b0053f9e7d"
     },
     {
       "id": "library/skills/ai-demo-assistant/SKILL.md",
@@ -13183,7 +13210,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "f3312ca994da034065d138245328a0d7ddf67da7090423d9d5602fcb6e812c93"
+      "digest": "c28f0d56884974dcc6ee5ebff01c261e3790aadb1c38146e60428041941c8bb0"
     },
     {
       "id": "library/skills/ai-usecase-assessment/SKILL.md",
@@ -13205,7 +13232,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "480323177eb8f53edf82a5b715869dbbabd303af1790cff3bedd4f517ab0ae99"
+      "digest": "9405867f164be0cc9efa98c04366aaa157204642d53883f9cebf3c349f2f1164"
     },
     {
       "id": "library/skills/ai-first-process-redesign/SKILL.md",
@@ -13222,7 +13249,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "77088e18d503490c9ceee2d74a556f2ad3ff4e38c94f9872b9948315a4844847"
+      "digest": "e89743c5afa7ecb7f12979c1c0cae8157d29fceed7c10851e51663d471137688"
     },
     {
       "id": "library/skills/anonymised-case-study-writer/SKILL.md",
@@ -13242,7 +13269,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "7fa3f840072c4327eea6d077e6edb5e1589132033a89f5f3bf31a623a581d97c"
+      "digest": "31272d2020465f54489686e5eabb76c8eacfe2244bceb6124b18e57933ed334f"
     },
     {
       "id": "library/skills/clt-hr-assistant/SKILL.md",
@@ -13266,7 +13293,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "e9cb8bc23ca9a32f940baa8ee2b71dd1553c0eca116cffe3adeb10fb16ec6e4c"
+      "digest": "b62e9e0713495a935ac1de5d15c79bfc20c6e6bc3805c4de11401a3efb26594c"
     },
     {
       "id": "library/skills/b2b-outreach-suite/SKILL.md",
@@ -13286,7 +13313,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "9523dbca8b70e3ee4fd25f3099e9179f54dea3020fdaaeebdca991f5624ae38c"
+      "digest": "ad951b67da1278ed94e346de7a82ec05f116dc10a587a479da9f059fb167ebf2"
     },
     {
       "id": "library/skills/blog-content-auditor/SKILL.md",
@@ -13306,7 +13333,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "228d96375f994b9916a18367f91b2ce0e721cab56839c8fe8ba855864796e76d"
+      "digest": "79f6d33272dc82a0e2d976b72c632b7ba46ef167a4b9b243691ffea9ffa0d3c5"
     },
     {
       "id": "library/skills/blog-post-structure-pass/SKILL.md",
@@ -13326,7 +13353,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "4e7c647f7e3b0ada2f8c6ab8a8a4eed321c7f9dbc3b6e2d2898af6a5b19c8745"
+      "digest": "3aa70ac05cc396d194825db12c5ceb5bf3fba324a346835684236ce93bf36b12"
     },
     {
       "id": "library/skills/booth-loop-video/SKILL.md",
@@ -13347,7 +13374,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "1e57368f6d112e98d75b039e7c0fd2841230bf45b9300f5905802a9ee9729953"
+      "digest": "290e2dd2a885ab7fbdd7e477c2b271ed1fb5e92dbde32ba0a57ec2ce49941758"
     },
     {
       "id": "library/skills/brand-template-enforcer/SKILL.md",
@@ -13367,7 +13394,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "4c3073722b77f2e3d4e80ef6133fd006e16c417d867da1d64fcc5f878d5187f3"
+      "digest": "0408c45eeb258c00f54b51c8ac69023f2e94e795d1752ef489e29212beda8937"
     },
     {
       "id": "library/skills/brand-voice-pass/SKILL.md",
@@ -13386,7 +13413,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "b5e4c34c53f23909cd096fc3a4ce6149d9acbd955b45403ccf182318b6d54beb"
+      "digest": "75a924270b0fff204f24d4c7c8e83b83e8b9d44d2d35e5b6ead9d08e61cca576"
     },
     {
       "id": "library/skills/breathing-room/SKILL.md",
@@ -13407,7 +13434,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "3c3410ca34b7075b3dd9ea46b487eaa28aaca92025090d13f8f972dfa97b6631"
+      "digest": "692edf889e646e7f443ff931a7c8d3665c469019be0116e88f1bbe970ef0d870"
     },
     {
       "id": "library/skills/browser-uat-analyst/SKILL.md",
@@ -13428,7 +13455,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "1c7c8d183e20bec27ab38fe1631d5af38aa72b0b5d51911347f956743d06da4c"
+      "digest": "5941684a743833b43ae759511901fbdc6ab089dad043060d7036f642f2f7c7e3"
     },
     {
       "id": "library/skills/business-os/SKILL.md",
@@ -13449,7 +13476,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "e241aab3c2284ac6378a6b9f636110b146cc51d7042d67d91c779c605ace377b"
+      "digest": "9aac26e17f58a98edc127a236fa975446602ef534cb247a73190682139987f4c"
     },
     {
       "id": "library/skills/call-for-speakers-digest/SKILL.md",
@@ -13467,7 +13494,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "1f5a5517aa67eaaf1b76d89233cd68061c57dfbe6919142feb7b5a8dcb2a6af0"
+      "digest": "e1a30bb58b68dda3c5b2a14e2737a16ca07b52ac9b52eebe16a7f3b3c5489ca7"
     },
     {
       "id": "library/skills/campaign-deck-builder/SKILL.md",
@@ -13486,7 +13513,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "2974cf5c6b847193dbe707f9d7420370d3996ba28d2a2cb7a05462265cb812cb"
+      "digest": "4a4641a6ade1d3369780583ca7f51eb9d66285d505c6638485936eab0b1ec742"
     },
     {
       "id": "library/skills/chart-builder/SKILL.md",
@@ -13504,7 +13531,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "249ed2b4675a630ff257b833825b4280417a1f6fbd6af52fe0685e7b889830a0"
+      "digest": "802381b192ce80b73272cd291caf7c5df0ae80af31a94c404dce63eda837d460"
     },
     {
       "id": "library/skills/classic-text-adventure/SKILL.md",
@@ -13521,7 +13548,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "451f5a65e7465d48528325aedf8e8b21acf9d56f6bd13474546a170fd2913ddc"
+      "digest": "40bd5a5ba6032ea9a8278334fc1e1f8685b8e853e06f0ba7ae832d8141c5082f"
     },
     {
       "id": "library/skills/clipchamp-video/SKILL.md",
@@ -13543,7 +13570,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "5fec7e5eba367b30305353eef64a04f0d2fede587d30a8339ce16497c802c473"
+      "digest": "68d54f71317cff5a07d9304dec00489eaf9523e7460b4fd47718f255e28febc1"
     },
     {
       "id": "library/skills/commenting-content/SKILL.md",
@@ -13559,7 +13586,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "a2509b5dbc0aae92243c3d20776d8c175ebd2eca40daaca00c28f20c826ef9be"
+      "digest": "6d83629af75426b2e0bf6b07136416a96b16c574b73f2c60bd0a60a42a539c20"
     },
     {
       "id": "library/skills/style-analyzer/SKILL.md",
@@ -13579,7 +13606,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "55e6eb83baaadea8e99ddfed74191e38cef2ee2fb77b24ed4da8c29909c207db"
+      "digest": "9a6f6f6b54dfae2bfdb74aefee17f08c5f93344696d36736304ce33efca1ccea"
     },
     {
       "id": "library/skills/competitive-battlecard-builder/SKILL.md",
@@ -13596,7 +13623,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "6ec5f8d17e2fe66283d31d2fbe4611f4e399cd088b7be9f93e4b6d1f305517b3"
+      "digest": "fa6b80e25fe48db681e2c690254b1b1b69fd3e53a9b2edcfcfa771b888509b4c"
     },
     {
       "id": "library/skills/conditional-chat-reminder/SKILL.md",
@@ -13615,7 +13642,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "bad0a7f452ca0ef73145477af75a4c40c0dc44900078c49d6c4d9c62d8d53bc2"
+      "digest": "c39c6933af4a7872d3ae058e4fd7aef419f45f0a5b9170f1d78b198b7325bf1e"
     },
     {
       "id": "library/skills/conference-session-abstract-pack/SKILL.md",
@@ -13635,7 +13662,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "175c43bfcadec032ec0fcfe5369e56bcd08b1c7cb67fa0c4d591a5bf6df99dba"
+      "digest": "9d37918bf39e496394633339cfd7ab477c99650fc6db6682f0b82b2962ece2d9"
     },
     {
       "id": "library/skills/content-quality-auditor/SKILL.md",
@@ -13655,7 +13682,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "3c94299431c4007555b6124bb3434924ffc9cbd2d711e6de9cb5d5898e69f9e7"
+      "digest": "8a0fc4a0dccd430aa61d082fd0ab20d8866343c6c69884f0c0fdd6e43976be7e"
     },
     {
       "id": "library/skills/create-copilot-adoption-dashboard/SKILL.md",
@@ -13675,7 +13702,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "d52ec00ae64f40697ca6d918a2165f437341a78b1a2f7aec726943fc022682b3"
+      "digest": "524a2d8df8cac6bff1c0d64c1737cb1528b45dfa1cd2dbc806fe1895e3ab4092"
     },
     {
       "id": "library/skills/copilot-agent-advisor/SKILL.md",
@@ -13694,7 +13721,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "264ddd2c3708831efbde0d6a0a6c67a83c1785f36e99383ef5a63249f82dd2d7"
+      "digest": "2b98229b84d0095788a31dec9c3fa4417274e8e5b39035279628dcdd2b837ce6"
     },
     {
       "id": "library/skills/copilot-studio-agent-test/SKILL.md",
@@ -13714,7 +13741,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "54c8d3ec3e2973905bcefb07e83d09636b758034b6e533eae4baa497ca465bad"
+      "digest": "f692bc908a02190f6b7681b5284e4564a77e3cd956bd98bb49e8cc25d94daf9b"
     },
     {
       "id": "library/skills/copilot-studio-harness-picker/SKILL.md",
@@ -13734,7 +13761,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "73e9ceba16a21ce95be4467e0453db6532fe41177e58a0585331382ff66d16cb"
+      "digest": "e977cd6724e00f72afcfb554ce89897e515b4d13ed4c10ad2f62fbfdd2ef4b85"
     },
     {
       "id": "library/skills/copilot-studio-knowledge-readiness/skill.md",
@@ -13756,7 +13783,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "e5d1f0ec79adaa870f4dbe2b86a5dedc4febe1922e04b7736fe78cb0619185a6"
+      "digest": "0b2dcabe7172b12cd9589eb20e3fdf221152c24239fe2cb465d6100bb7dddd6e"
     },
     {
       "id": "library/skills/copilot-studio-topic-blueprint/SKILL.md",
@@ -13777,7 +13804,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "780a3871beca533857e5d1a9b671add48026fc35902cb4ffa9992a93132eda42"
+      "digest": "dff01ef0faf7727ebd7cead6765aa1b051d7fd90f65042ccdeab7e47835958a5"
     },
     {
       "id": "library/skills/cowork-use-case-one-pager/SKILL.md",
@@ -13797,7 +13824,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "09293cbe4bfeaf2d8dd96da37f1ab762c6ce15b60a8909df6b01bcbb6bf6813a"
+      "digest": "e65e4a72616e78ba8d40473ae56a5a22f6c686b1334ef164137fdf2a10e1284a"
     },
     {
       "id": "library/skills/lookup-dataverse-table/SKILL.md",
@@ -13816,7 +13843,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "17124b002b9494201c68aea0c7192d0b2e6aae66944e1569ec30d43cb51cdcc5"
+      "digest": "71a994c019bbab1a35e79db52e41cda30d106cb64ed6e31e109a45d5133757b1"
     },
     {
       "id": "library/skills/office/docx/SKILL.md",
@@ -13829,7 +13856,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "62849c42eca6ffbfe1e2a7918198311d2e535570a004c74afe68c837372ef978"
+      "digest": "a5b0e6648df23cdfaeddf9e1d57cb4a4b4dbe82f5052e824a00f6c1d8c08e085"
     },
     {
       "id": "library/skills/enterprise-agent-design-authority/SKILL.md",
@@ -13869,7 +13896,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "e8ccceaa7ae118453483a0deb2342ea9b2f042412053c09f44f0e82c65ffb9ed"
+      "digest": "d33b9fc639e9b50f800d32c8f4bc08064874b53b83299ce72167d7d9991fe372"
     },
     {
       "id": "library/skills/exam-prep-learning-plan-builder/SKILL.md",
@@ -13886,7 +13913,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "9d61422a85adada5bad6920c562d49c5cd268e04bb5639daadbed369a192fce4"
+      "digest": "7a00f2931feeedfb01be857cdb4e2d19c17db48c07a7d5b8a07c1a7cbbf1d51a"
     },
     {
       "id": "library/skills/explainer-video/SKILL.md",
@@ -13904,7 +13931,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "500dbc98f2a42fabb33c947c2de9d07fe95401c17ff9a5294d8106dfb18992f9"
+      "digest": "c464697d2a1ab8b4557704c7147c0ffe7793a94bc890aa25783893a05c23be09"
     },
     {
       "id": "library/skills/gantt-chart-generator/SKILL.md",
@@ -13924,7 +13951,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "e60fc2af9d76b9625901e7344159d26dcf568335fe5c29a109c6ff9de5c01f3a"
+      "digest": "0ea7721b8c6ded289a1ed803f8324d477ae503248952dd9677457bbd53ecfca9"
     },
     {
       "id": "library/skills/global-greenwashing-claim-auditor/SKILL.md",
@@ -13948,7 +13975,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "45ffa4b65c240860f82208fdb61dcbf8418edecab9ea57a4b16cf8e9ec937064"
+      "digest": "62af549291ed56803b750547f573862ca40adef58b75d64b061d4849dd151a49"
     },
     {
       "id": "library/skills/grab-my-files/SKILL.md",
@@ -13967,7 +13994,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "daa2b6865751e93d4c2e75fd23e2a691e118260fd921873efd337b2cd802b2ab"
+      "digest": "ffbf2fb063a5455e2c50da8e6fea39a94f430d34b7108d7ecc3453c75458a6d6"
     },
     {
       "id": "library/skills/holiday-recap/SKILL.md",
@@ -13989,7 +14016,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "8b3a42598bebf24da96f99dc10e4aeb2fcc3cd4d924b36d40781f28f963c8579"
+      "digest": "be11a515934f26dbf33ea2554d72c456fa6ce5afed47258eb17e79b6c64d4191"
     },
     {
       "id": "library/skills/idea-refiner/SKILL.md",
@@ -14008,7 +14035,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "37651fca007b7d3e6c1da70b006468c8b863a44043d0153de1a27eb5de3c4e2a"
+      "digest": "d7ef51fe5a43ea11ba1e2620c4ca17f685bd96c19d9e7285cb93c1a70fc8dbe7"
     },
     {
       "id": "library/skills/institutional-knowledge/SKILL.md",
@@ -14029,7 +14056,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "50c4577c036b170cccf15aa98a19e30c3dd3f8dd91b15a542270e6d75eb5aa5d"
+      "digest": "943b4e851a9cd0db5c3db77cda8ab4eb5a9082861cfb3ce78c389290d4a2d949"
     },
     {
       "id": "library/skills/iterative-file-editing/SKILL.md",
@@ -14048,7 +14075,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "71555061fcb9af0e5d70dccd126931ebeec3e8a527b4a370a7e675e8a38a92b8"
+      "digest": "d6affe709fb972d85aa85f60858686b9173218fd76138721158fd49518419c09"
     },
     {
       "id": "library/skills/knowledge-corpus-curator/SKILL.md",
@@ -14069,7 +14096,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "2c127e58c923bdd53eab8d2c42be5096bf38f15760ed613e48baeff86e6b8b7a"
+      "digest": "399d87be66b1541490d0028bf571fb58f27bee4c1ca325b5ef5d39ef9ad2cf63"
     },
     {
       "id": "library/skills/knowledge-source-router/SKILL.md",
@@ -14088,7 +14115,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "37ad71a0d23accdc7b3d445364392cdcc4eaefab84076aa79ae54999bebb26b7"
+      "digest": "ac8defd50c46306e56e7b2cd5fdad2653f8e18d2bbf10c00ed69e9978f0b9669"
     },
     {
       "id": "library/skills/lab-column-mapper/SKILL.md",
@@ -14114,7 +14141,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "9c1efbd57845f6facfc97696b332515edd506475ec81ed27216a9f502ebedf2f"
+      "digest": "6335573951b902dc8e7014f5fa178f9317a314dbef7f8243bb98187c3149490a"
     },
     {
       "id": "library/skills/linkedin-content-system/SKILL.md",
@@ -14133,7 +14160,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "f7d86f8aa59aa1155ad38fbd925d3736e4f4dfcd4c75383f9994c8a98a61e1b3"
+      "digest": "14996df32a6dc1de91fce556ecb781d3ff6cb1c6fca7cdf91e68156d34d48153"
     },
     {
       "id": "library/skills/linkedin-content-writer/SKILL.md",
@@ -14151,7 +14178,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "2bd56e4bc8eb7454c7d1ce98b3e64b6eed53d820051b7842a13f36b69314cbfa"
+      "digest": "f500f29d7ed793ab03e035b36fd476ce1619412994108d295aceee1c61f7a788"
     },
     {
       "id": "library/skills/mct-excellence-iq/SKILL.md",
@@ -14185,7 +14212,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "a82f87c956312b8f73c86a66a21ac00f468efdb5f45405a57d6545479f671814"
+      "digest": "33e5cf0f9ab58183a7ac8311ad289f15cd0a6c86c87acb39924d1f091e313ebf"
     },
     {
       "id": "library/skills/meeting-analyzer/SKILL.md",
@@ -14206,7 +14233,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "9b74cbc9f5935492dd4c9f144f7d4061446e719122b9abd3efeeed9dead40827"
+      "digest": "5ec155bbd3fe3f8a6573968a04eff1362f69d72fa27a97ce96b47a34f78915d2"
     },
     {
       "id": "library/skills/microsoft-ai-platform-advisor/SKILL.md",
@@ -14231,7 +14258,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "0d67dd39060dc71c71101be440098b7695bea747eb0f6477971a427a9bd476ae"
+      "digest": "5b5901101911aaebc07f93f16adb7033b9d2066cce185f5dc5cf44f426d02150"
     },
     {
       "id": "library/skills/monte-carlo-analysis/SKILL.md",
@@ -14253,7 +14280,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "e3d1ca627ea4ce8fbf41da52cea2f92350b54c9c90adcab1eb004080474ad786"
+      "digest": "39b08b27ed8bbc75231108a7a5992bafdf122e176064994189b90b7a4f850c29"
     },
     {
       "id": "library/skills/own-voice-builder/SKILL.md",
@@ -14273,7 +14300,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "6c5e01df25e39dbd64759da249ea726aa4ef25ee6a0b2e232343cd54f6089345"
+      "digest": "2931ba3b66ec694ca247a5f9bfddd4207142b48adbece93c736cb97d878e8f2e"
     },
     {
       "id": "library/skills/pattern-radar/SKILL.md",
@@ -14293,7 +14320,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "b2f6305c992e2ea3fd76eabb31e9139f68f5aed645d7edfdd9e7de6ac44f22f2"
+      "digest": "7cf94614efff39c65097fa7857e16f24a75363f41d870eff826be31a9f7ea8b8"
     },
     {
       "id": "library/skills/office/pdf/SKILL.md",
@@ -14306,7 +14333,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "0e9a959f427c97b97e7e96b2f2aabecc3576a5a9c24a65db9e19beddb872fa80"
+      "digest": "7eee2f19689e2f4424320cf3c87821cdba50f029b1f5695eee9a2ea042bb5ee7"
     },
     {
       "id": "library/skills/pdf-table-data-conversion/SKILL.md",
@@ -14327,7 +14354,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "cad3e0218c1844e67c74ec680ae8c0810e399ac84d4d8c2007a19eb3bda5821e"
+      "digest": "735a67c9967dfccf1d07e580f1465523e1f7f60e578186014c3a9b157ed73aa2"
     },
     {
       "id": "library/skills/persona-reaction-panel/SKILL.md",
@@ -14346,7 +14373,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "f01708dc2792f6073994ee3d65fa8db563fe101f0ffffa34008be2f048eae5d3"
+      "digest": "da931ae230bb068a34049d5f52cc5e81a28b11e62296c2dfe347135227c887b0"
     },
     {
       "id": "library/skills/generating-podcast-script/SKILL.md",
@@ -14366,7 +14393,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "e3749697ebba90c7c22ae90705e298f3c05b18e6f8aa4353e2b2cb982004aecd"
+      "digest": "cb59026214ee835eeeea61288c49fe7bc24f4883f6a30c2b04e31c6ffad69551"
     },
     {
       "id": "library/skills/pov-line-generator/SKILL.md",
@@ -14385,7 +14412,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "1617874d875d9634ca9459a457a3ada13a7a187a6ac32daf941f11ba89cdc912"
+      "digest": "52189000bbd1aefe63a7a60d0e6725b840d1faff7fa61c4ca6f65ae930b77cf6"
     },
     {
       "id": "library/skills/power-automate-desktop-assessment/SKILL.md",
@@ -14404,7 +14431,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "8fd0defe61f6f742400b73fdf701aa333ab3cbea9f0d5f3729a3ccd74a0fd06d"
+      "digest": "815bf62c7b114b3f5f6645bcd0059b3cd5f06ad3e3cfc302218209fc9e9cd73f"
     },
     {
       "id": "library/skills/power-automate-documentation/SKILL.md",
@@ -14422,7 +14449,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "5a5819ef26f6fdf870ecf44869fc5ce8640f4ee87caec258ecf9d864be981b07"
+      "digest": "61734a905c947a002a165fa371f3914cb0c26427261a3cc413f083cc78aaf0b7"
     },
     {
       "id": "library/skills/power-bi-model-review/SKILL.md",
@@ -14442,7 +14469,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "87ce94bb483153c876478e67cab7e941a4a7f18b1a33c846c4a36d15745b828c"
+      "digest": "03c5f9ca3b212567408d62eb55e0427520f33bf46d6209a4deb5cd25f06dc8ed"
     },
     {
       "id": "library/skills/office/pptx/SKILL.md",
@@ -14455,7 +14482,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "df6b5773b71c4583a330c1075ce91d4d0320203b31f0e5c30790567c8f6b9999"
+      "digest": "eefdc51ac67ec8fd0fad16f7ffd80e9bb1e5964933e01207963af2d57844cd65"
     },
     {
       "id": "library/skills/presentation-talk-track-builder/SKILL.md",
@@ -14474,7 +14501,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "36f17f27a07e423f2c539af0528f14e4f24699bcdbf68d2e2ea7988b076bf01c"
+      "digest": "9b389cb865e5348313c6d4ab719e47702fb4a34e751530757e3128bcf89a1161"
     },
     {
       "id": "library/skills/process-sop-architect/SKILL.md",
@@ -14493,7 +14520,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "fc2865fe14b118c20ce4f489e64948bec99ab6e3b9a92525a57734ea3ab4cc0a"
+      "digest": "eba2f73a0c5107c29b8f079ede3734f91b91f77cfc3267ea18eef9df17598575"
     },
     {
       "id": "library/skills/redlining-content/SKILL.md",
@@ -14509,7 +14536,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "862120bd3695131d61a3f912d8fabe1c3046e01ad8531b97cda1c63c940e450a"
+      "digest": "4bb1e259943051cdddc4fa617cae541655983c6d4b50bcd1c401ece12ed1f9dd"
     },
     {
       "id": "library/skills/regulation-monitor/SKILL.md",
@@ -14528,7 +14555,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "d8b9b285bea46d2fce98d9e84cce9fcd5d80afbde7cec8e91f3c96881d5c596c"
+      "digest": "8f065799eb519f245d5236c981c85799e1b4bf033d762f549327e55fc478cd87"
     },
     {
       "id": "library/skills/office/xlsx/SKILL.md",
@@ -14541,7 +14568,7 @@
       "tags": [],
       "recipe": null,
       "image": null,
-      "digest": "9e259246aceab907d997f29e87095dce87eceeb1ee2c895bf77f127565ff5326"
+      "digest": "9bce78af3e5a664fd5018bcc541f0d3897b74bc47e1e07c932537d432b268fa9"
     },
     {
       "id": "library/skills/rich-html-presentation/SKILL.md",
@@ -14560,7 +14587,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "ad3ad40e20362cb2e5c8f0d8441fb84f937e138d79b53465da3dc96e49506b32"
+      "digest": "938c44077af990516322bc0b0b1606e03143443910b9e818fd294a58587d20ee"
     },
     {
       "id": "library/skills/route-map-visualizer/SKILL.md",
@@ -14587,7 +14614,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "f6410ad5175f909e9857ff166c0e3a93d86d277a7061d15d32f07e11de90085c"
+      "digest": "93ecf2d3c1eae1cfcc5db5d35d878040166e11f09e4cfef4705fc57adf2e50bd"
     },
     {
       "id": "library/skills/scrollytelling-data/SKILL.md",
@@ -14605,7 +14632,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "a0c89aceef6fc2ad5886a55b6d5532116d21b8ecd631c0fbab07e4731c31b7b6"
+      "digest": "1d6d9842b4f0c8d650f04ac85e2b12a01532bd727d4bdf5c0b3bb9aa64ef116f"
     },
     {
       "id": "library/skills/sharepoint-file-creation/SKILL.md",
@@ -14623,7 +14650,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "5a4a128b5deeeb883a39f2cc5e508f83fe3f9c87be9c4b0b8ff286802e145608"
+      "digest": "11bcae413a817483ac2d0cb049dbb8861bcdce75a3f5691b13c54bba3556e620"
     },
     {
       "id": "library/skills/sharepoint-list-formatter/SKILL.md",
@@ -14642,7 +14669,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "219f2807542e2b520e8727cfef91f78ea07f77e243156b1f2977bdb1d954037d"
+      "digest": "10e9033ed2c63a887d9c954628f49d0292135f5c267eff7d555e95d161e7a320"
     },
     {
       "id": "library/skills/sharepoint-list-insight-report-generator/SKILL.md",
@@ -14661,7 +14688,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "d01a93e6ee0c62006d4c046ee5b1cbcf9940c014bf6e46a56beabcb0a0b805e8"
+      "digest": "2a81980f3281035bac7ea867c0347519afe73c644289a4b149895d1db7632ff2"
     },
     {
       "id": "library/skills/skill-authoring-coach/SKILL.md",
@@ -14680,7 +14707,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "b61c551af05654908ce3cb87501ef2ca52264eb117a87003c4a65efd77eb9bab"
+      "digest": "04504f6bdd66f01d908312332d1ce96307e895bedb1640c820ab96ba420bed17"
     },
     {
       "id": "library/skills/stoic-negotiator/SKILL.md",
@@ -14704,7 +14731,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "ad30dc5d30f44d63de633ff1ae7e6eaa1614dc7fc9f61ed8e8e4760b8e70ae36"
+      "digest": "a55b7e318bfaf833d8835e85c60a6c41a57d16ec17a379c5a4c77e2a16194e4a"
     },
     {
       "id": "library/skills/tool-tracer/SKILL.md",
@@ -14725,7 +14752,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "b7a717d5a51d39c64b5cc61231a5795f83c3b17e0c6c3f59d77b94102025cadb"
+      "digest": "0f8211b8457f658fc8d0ed829d3677e2212ff5ab4ba8fce4753acb2d545d9b6c"
     },
     {
       "id": "library/skills/doc-format-converter/SKILL.md",
@@ -14745,7 +14772,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "6201c8bb36c80adc00920ebf53d4fdaa438553973d66356528f8e06bb4b82db1"
+      "digest": "fcb552a84ac5a52e23afa6d8dd54b9c479310ad6580940fb1ff551591bc0607f"
     },
     {
       "id": "library/skills/vendor-contract-risk-review/SKILL.md",
@@ -14765,7 +14792,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "d3d69d65dae4759e7a39ce157d2623cd2645f0d8dc2cb7e56ac846eeca1e6e21"
+      "digest": "8f037b372a6ad8c8f223cf837dfdf59bcee215e2902c3a7d60564a6ae9bab695"
     },
     {
       "id": "library/skills/wcag-power-platform/SKILL.md",
@@ -14787,7 +14814,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "75d674c75b377ef7fca48a3df3381a5293966841a1c20f05215e66fb53ecdfe3"
+      "digest": "9a5121e9a26aba1d1a0485dccd884afa80274d2d4ef5f53a112fa225d754dee4"
     },
     {
       "id": "library/skills/what-to-use-when/SKILL.md",
@@ -14805,7 +14832,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "331c2d65dee4cf83e7ee8b3f419b52944228456648265d5703c159e3c8915e8b"
+      "digest": "2d853d0c2dd281e486bc4b7ec382b02efaf73a253b40ec767556edf56d7cc10f"
     },
     {
       "id": "library/skills/whiteboard-to-infographic/SKILL.md",
@@ -14826,7 +14853,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "37ad0264053d4876b6b264d5efccfc65239bf7edcf9abb325e6d3707fd7a98d1"
+      "digest": "5441327f75e6bb85cbe8878f964f842aef6e9a96f260f665151f232ce8f5782b"
     },
     {
       "id": "library/skills/wikipedia-human-style-writing/SKILL.md",
@@ -14847,7 +14874,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "09a79ef3e003a9b609b3dd84117f8849703d733c24a252634948b714929134d0"
+      "digest": "464ed55bf79bce4f775869445861a8f952e210c77dc42c62a216d1d6945268fe"
     },
     {
       "id": "library/skills/work-brief/SKILL.md",
@@ -14868,7 +14895,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "cab23a541ba796e827ffb6b7a8a14441c562fda427e19e3cbdd34ac6893d3209"
+      "digest": "0886aab893cecd0e3e7d6d4556f4721831c8ebd691a65ed147a61a41f34a094a"
     },
     {
       "id": "library/skills/work-iq-signalboard/SKILL.md",
@@ -14888,7 +14915,7 @@
       ],
       "recipe": null,
       "image": null,
-      "digest": "ff715519c9240525275ade559e39d9397d80240f31a774996421eb66db8f099c"
+      "digest": "5beb077a564ac026311a45a21769c435e776b15c50b86c1223faaaeceb33d276"
     },
     {
       "id": "template/brand-recipes.json#context-and-image",
@@ -14953,7 +14980,7 @@
         ]
       },
       "image": null,
-      "digest": "7b2750b40b52f18cccaf960275ca05ede14d00095c69fc68899df05e91185267"
+      "digest": "4da79f130ce644f6df8d352ae0838cb1e7bb43842906e27465b933fa4aaa677c"
     },
     {
       "id": "template/brand-recipes.json#decision-and-next-step",
@@ -15005,7 +15032,7 @@
         ]
       },
       "image": null,
-      "digest": "7b2750b40b52f18cccaf960275ca05ede14d00095c69fc68899df05e91185267"
+      "digest": "4da79f130ce644f6df8d352ae0838cb1e7bb43842906e27465b933fa4aaa677c"
     },
     {
       "id": "template/brand-recipes.json#illustrative-dashboard",
@@ -15083,7 +15110,7 @@
         ]
       },
       "image": null,
-      "digest": "7b2750b40b52f18cccaf960275ca05ede14d00095c69fc68899df05e91185267"
+      "digest": "4da79f130ce644f6df8d352ae0838cb1e7bb43842906e27465b933fa4aaa677c"
     },
     {
       "id": "template/brand-recipes.json#opening-question",
@@ -15135,7 +15162,7 @@
         ]
       },
       "image": null,
-      "digest": "7b2750b40b52f18cccaf960275ca05ede14d00095c69fc68899df05e91185267"
+      "digest": "4da79f130ce644f6df8d352ae0838cb1e7bb43842906e27465b933fa4aaa677c"
     },
     {
       "id": "template/brand-recipes.json#routing-process",
@@ -15200,7 +15227,7 @@
         ]
       },
       "image": null,
-      "digest": "7b2750b40b52f18cccaf960275ca05ede14d00095c69fc68899df05e91185267"
+      "digest": "4da79f130ce644f6df8d352ae0838cb1e7bb43842906e27465b933fa4aaa677c"
     },
     {
       "id": "template/brand-recipes.json#three-part-agenda",
@@ -15278,7 +15305,7 @@
         ]
       },
       "image": null,
-      "digest": "7b2750b40b52f18cccaf960275ca05ede14d00095c69fc68899df05e91185267"
+      "digest": "4da79f130ce644f6df8d352ae0838cb1e7bb43842906e27465b933fa4aaa677c"
     },
     {
       "id": "projects/a2swe/canonical/content-ir.json",
@@ -15549,6 +15576,21 @@
       "recipe": null,
       "image": null,
       "digest": "ac515139c523eb72ffb363a41f59e594473c04622b9179bfa74343ccdbcbb7fc"
+    },
+    {
+      "id": "projects/progressive-agent-analysis/canonical/content-ir.json",
+      "title": "Progressive Agent Analysis storyline",
+      "category": "Storylines",
+      "description": "Adapt the scene sequence and narrative structure. Re-research claims before reuse.",
+      "preview": "storyline",
+      "source": "projects/progressive-agent-analysis/canonical/content-ir.json",
+      "symbol": null,
+      "tags": [
+        "progressive-agent-analysis"
+      ],
+      "recipe": null,
+      "image": null,
+      "digest": "27792d0f08a7af3dcfd66a9570df787d01305fb33680e64da7e88259a0788992"
     }
   ]
 }

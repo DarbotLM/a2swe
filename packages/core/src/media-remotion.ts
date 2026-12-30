@@ -371,7 +371,7 @@ import wave
 from pathlib import Path
 from urllib.parse import unquote, urldefrag, urlparse
 
-from speech_runtime import configure_native_libraries, fork_provenance, resolve_voice_tensor
+from speech_runtime import configure_native_libraries, fork_provenance, resolve_voice_tensor as resolve_tensor
 
 MIN_PYTHON = (3, 14)
 KOKORO_REPO = 'hexgrad/Kokoro-82M'
@@ -385,6 +385,13 @@ OFFLINE_ENV = {
 
 def fail(message: str) -> None:
     raise SystemExit(f'A2SWE_MP4_AUDIO_FAILED: {message}')
+
+
+def resolve_voice_tensor(profile, voices_path):
+    try:
+        return resolve_tensor(profile, voices_path)
+    except ValueError as exc:
+        fail(str(exc))
 
 
 def sha256_path(path: Path) -> str:
@@ -566,10 +573,7 @@ def synth_segments(segments: list[str], profile: dict, engine: str):
             fail(f'{key} is superseded by ContentIR.voice profileId/speed; remove the override')
     torch.set_num_threads(min(4, os.cpu_count() or 1))
     voices_path = require_file_env('KOKORO_ONNX_VOICES')
-    try:
-        voice_data, recipe_parts = resolve_voice_tensor(profile, voices_path)
-    except ValueError as exc:
-        fail(str(exc))
+    voice_data, recipe_parts = resolve_voice_tensor(profile, voices_path)
     pipeline = KPipeline(lang_code=lang, repo_id=KOKORO_REPO, model=False)
     if engine == 'kokoro':
         config = require_file_env('A2SWE_KOKORO_CONFIG', ('.json',))
