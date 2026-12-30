@@ -1,4 +1,5 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
+import {invoke} from '@tauri-apps/api/core';
 import {Camera, Film, Pause, Play, RefreshCw, Waves} from 'lucide-react';
 import {FrameGenStudio} from './FrameGenStudio';
 import {bridgeRequest, isNative, subscribeToBridgeEvents} from './bridge';
@@ -38,8 +39,58 @@ function useProjectMedia(active: boolean, projectId: string, reportError: (error
   return {items, refresh};
 }
 
-export function StudioWorkspace({active, projectId, onActivate, reportError}: {
-  active: boolean; projectId: string; onActivate: () => void; reportError: (error: unknown) => void;
+export function VideoTools({active, projectId, reportError}: {
+  active: boolean; projectId: string; reportError: (error: unknown) => void;
+}) {
+  const [url, setUrl] = useState('');
+  const [error, setError] = useState('');
+  const [attempt, setAttempt] = useState(0);
+  const [selected, setSelected] = useState('');
+  const [opening, setOpening] = useState(false);
+  const {items, refresh} = useProjectMedia(active, projectId, reportError);
+  const exports = items?.filter(item => item.kind === 'video' && item.path.startsWith(`projects/${projectId}/renders/framegen/`)) ?? [];
+  const path = exports.find(item => item.path === selected)?.path ?? exports[0]?.path;
+  useEffect(() => {
+    if (!active || !isNative || !projectId) return;
+    let current = true;
+    setError('');
+    void invoke<string>('start_video_tools', {projectId}).then(value => {
+      if (current) setUrl(value);
+    }).catch(reason => {
+      if (current) {setUrl('');setError(String(reason));}
+    });
+    return () => {current = false;};
+  }, [active, projectId, attempt]);
+
+  async function review() {
+    if (!path || opening) return;
+    setOpening(true);
+    try {
+      await bridgeRequest('review.open', {projectId, path, kind: 'video'});
+    } catch (error) {reportError(error);} finally {setOpening(false);}
+  }
+
+  return <section className="studio-workspace tab-content" hidden={!active}>
+    <div className="review-toolbar studio-toolbar"><strong>FrameGen</strong>
+      {path ? <><select aria-label="Saved FrameGen video" className="studio-source" value={path}
+        onChange={event => setSelected(event.target.value)}>
+        {exports.map(item => <option key={item.id} value={item.path}>{item.title}</option>)}
+      </select>
+      <button className="primary-button" disabled={opening} onClick={() => void review()}>{opening ? 'Opening…' : 'Open in Media review'}</button></>
+        : <span>Saved project videos appear here.</span>}
+      <button className="secondary-button" disabled={!isNative || !projectId} onClick={() => void refresh().catch(reportError)}><RefreshCw size={15}/> Refresh</button>
+    </div>
+    {url ? <iframe title="FrameGen Video Tools" className="studio-frame" src={url}
+      sandbox="allow-scripts allow-same-origin allow-forms allow-downloads" allow="fullscreen" allowFullScreen/>
+      : <div className="review-toolbar" role="status">
+        {!isNative ? 'Open the native desktop to run Video Tools.' : !projectId ? 'Choose a project to start Video Tools.' : error || 'Starting FrameGen Studio…'}
+        {error && <button className="secondary-button" onClick={() => setAttempt(value => value + 1)}>Retry</button>}
+      </div>}
+  </section>;
+}
+
+export function StudioWorkspace({active, projectId, onActivate, onVideoTools, reportError}: {
+  active: boolean; projectId: string; onActivate: () => void; onVideoTools: () => void; reportError: (error: unknown) => void;
 }) {
   const [studio, setStudio] = useState<ReviewState>();
   const [scope, setScope] = useState('project');
@@ -89,6 +140,7 @@ export function StudioWorkspace({active, projectId, onActivate, reportError}: {
   }
   return <section className="studio-workspace tab-content" hidden={!active}>
     <div className="review-toolbar studio-toolbar"><Film size={18}/><strong>FrameGen Studio</strong>
+      <button className="secondary-button" disabled={!projectId} onClick={onVideoTools}>Video Tools</button>
       {!studio && scope === 'project' && chosenVideo && <select className="studio-source" aria-label="Project video" title={videos.find(item => item.path === chosenVideo)?.title} value={chosenVideo} onChange={event => setVideoPath(event.target.value)}>
         {videos.map(item => <option key={item.id} value={item.path}>{item.title}</option>)}
       </select>}

@@ -16,7 +16,7 @@ import type { EpisodeReview } from '../../../packages/core/src/agentyankers-revi
 import { readJsonFile, safePath, toRepoRelative } from './helpers.ts';
 import { ProjectLibraryService } from './project-library.ts';
 import { discoverWikis } from './wiki.ts';
-import {projectReviewInventory} from './project-review-inventory.ts';
+import {isFrameGenRender, projectReviewInventory} from './project-review-inventory.ts';
 import type {ProjectReviewFile} from './project-review-inventory.ts';
 import {projectRoot} from './project-audience.ts';
 import type { JsonObject } from './helpers.ts';
@@ -141,7 +141,7 @@ export class MediaReviewService {
       if (kind === 'video') {
         const sameSize = videosBySize.get(info.size) ?? [];
         const origin=labelFor(file)?.origin;
-        if (sameSize.length && origin!=='narrative' && origin!=='native' && origin!=='revision') {
+        if (sameSize.length && origin!=='narrative' && origin!=='native' && origin!=='revision' && origin!=='framegen') {
           const digest = await sha256File(file);
           if ((await Promise.all(sameSize.map(sha256File))).includes(digest)) continue;
         }
@@ -150,8 +150,9 @@ export class MediaReviewService {
       const subtitles = await this.findSubtitleTrack(projectId, file).catch(()=>({cues:[]}));
       const spectrograms = await this.findSpectrograms(projectId, file).catch(()=>[]);
       const label = labelFor(file);
+      const hasQc = isFrameGenRender(file) ? Boolean(await this.analysisDirectory(file)) : qcCount > 0;
       items.push({ id: toRepoRelative(this.workspace, file), kind, title: label?.title ?? path.basename(file), tags: label?.tags, path: toRepoRelative(this.workspace, file),
-        mediaType: mediaType(file), byteSize: info.size, hasSubtitles: subtitles.cues.length > 0, hasSpectrogram: spectrograms.length > 0, hasQc: qcCount > 0 });
+        mediaType: mediaType(file), byteSize: info.size, hasSubtitles: subtitles.cues.length > 0, hasSpectrogram: spectrograms.length > 0, hasQc });
     }
     const studio = await this.findStudioRoot(projectId);
     if (studio) items.unshift({ id: `studio:${toRepoRelative(this.workspace, studio)}`, kind: 'studio', title: 'Remotion Studio',
@@ -1013,6 +1014,11 @@ export class MediaReviewService {
   }
 
   private async findQcReceipts(projectId: string | undefined, nearFile: string): Promise<Array<{ kind: string; path: string; summary?: string }>> {
+    // Project runbooks and release receipts do not certify a new editor export.
+    if (isFrameGenRender(nearFile)) {
+      const analysis = await this.analysisDirectory(nearFile);
+      return analysis ? [{kind:'analysis', path:toRepoRelative(this.workspace, path.join(analysis,'analysis.json'))}] : [];
+    }
     const native=await this.nativeRunForFile(projectId,nearFile);
     if(native!==undefined)return native?native.files.filter(file=>file.relative.endsWith('.json')).map(file=>({kind:path.basename(file.relative,'.json'),path:toRepoRelative(this.workspace,file.absolute),summary:'Native production receipt · editorial review required'})):[];
     const roots = await this.reviewRoots(projectId ?? projectIdFromPath(this.workspace, nearFile));

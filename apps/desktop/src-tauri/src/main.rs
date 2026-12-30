@@ -80,6 +80,7 @@ mod native_media;
 mod native_session;
 mod native_workspace;
 mod protocol;
+mod video_tools;
 mod voice_registry;
 mod workspace;
 
@@ -172,6 +173,7 @@ impl DesktopEvents {
 struct BridgeManager {
     inner: Arc<Mutex<BridgeInner>>,
     media: Arc<Mutex<Option<Arc<native_media::NativeMedia>>>>,
+    video_tools: Arc<video_tools::VideoTools>,
     app: DesktopEvents,
     native: native_session::NativeSession,
 }
@@ -186,6 +188,7 @@ impl BridgeManager {
         };
         Self {
             media: Arc::default(),
+            video_tools: Arc::default(),
             inner: Arc::new(Mutex::new(BridgeInner {
                 child: None,
                 stdin: None,
@@ -416,6 +419,7 @@ impl BridgeManager {
             if ![
                 "chat",
                 "studio",
+                "video",
                 "review",
                 "narrative",
                 "library",
@@ -567,6 +571,7 @@ impl BridgeManager {
     }
 
     fn shutdown(&self) {
+        self.video_tools.retain_project(None);
         self.native.shutdown();
         if let Ok(mut inner) = self.inner.lock() {
             inner.generation += 1;
@@ -832,6 +837,7 @@ fn report_view(
     project_id: String,
     tab: String,
 ) -> Result<(), String> {
+    manager.video_tools.retain_project(Some(&project_id));
     let view = json!({"projectId":project_id,"tab":tab});
     *manager
         .app
@@ -842,6 +848,18 @@ fn report_view(
         "a2swe-bridge-event",
         json!({"event":"ui.changed","data":view}),
     )
+}
+#[tauri::command]
+async fn start_video_tools(
+    manager: State<'_, BridgeManager>,
+    project_id: String,
+) -> Result<String, String> {
+    let manager = manager.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        manager.video_tools.start(&manager.workspace()?, &project_id)
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
 #[tauri::command]
 async fn bridge_request(
@@ -998,6 +1016,7 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             bridge_request,
+            start_video_tools,
             report_view,
             report_form,
             get_settings,

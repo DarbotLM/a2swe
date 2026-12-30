@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useState} from 'react';
 import {VideoContextCards} from './VideoContextCards';
-import {ArrowUpRight, BookOpen, Bot, CircleAlert, Film, FolderOpen, FolderPlus, Library, MessageSquare, Search, Send, Settings2, ShieldCheck, Square, Waves, Wrench, X} from 'lucide-react';
+import {ArrowUpRight, BookOpen, Bot, CircleAlert, Film, FolderOpen, FolderPlus, Library, MessageSquare, Search, Send, Settings2, ShieldCheck, Square, Video, Waves, Wrench, X} from 'lucide-react';
 import {invoke} from '@tauri-apps/api/core';
 import {listen} from '@tauri-apps/api/event';
 import {getCurrentWindow} from '@tauri-apps/api/window';
@@ -13,7 +13,7 @@ import {NarrativeReview} from './NarrativeReview';
 import {NewProject} from './NewProject';
 import type {ProjectFormDraft} from './NewProject';
 import {Wiki} from './Wiki';
-import {MediaWorkspace, StudioWorkspace} from './MediaWorkspace';
+import {MediaWorkspace, StudioWorkspace, VideoTools} from './MediaWorkspace';
 import type {AppSettings, LibraryItem, PermissionMode, Project, RuntimeStatus} from './types';
 
 type Agent = ReturnType<typeof useAgent>;
@@ -164,7 +164,8 @@ function Console() {
   const earlierFailure = generation && ['failed', 'needs-attention', 'timed_out'].includes(generation.state);
   const recovering = earlierFailure && agent.state === 'running' && selectedProject === agent.activeProjectId;
   const items = searchResults ?? library.filter(item => !search || `${item.title ?? item.name} ${item.description ?? ''} ${item.tags?.join(' ') ?? ''}`.toLowerCase().includes(search.toLowerCase()));
-  return <div className={`app-shell ${activeTab === 'studio' ? 'studio-mode' : ''}`}>
+  const expanded = ['studio', 'video', 'review', 'library', 'narrative', 'wiki'].includes(activeTab);
+  return <div className={`app-shell ${['studio', 'video'].includes(activeTab) ? 'studio-mode' : ''}`}>
     <header className="topbar"><div className="brand-lockup"><img className="brand-mark" src="/brand/a2swe-compact.svg" alt=""/><div><strong>a2swe</strong><span>native production workspace</span></div></div>
       <div className="topbar-center"><span className={`status-dot ${status?.connected ? '' : 'danger'}`}/>{status?.connected ? `${status.authenticated ? 'Copilot connected' : 'Sign in to Copilot'} · ${agent.state}` : 'Disconnected'}</div>
       <div className="topbar-actions"><button className="secondary-button" disabled={!isNative} onClick={() => void showWidget().catch(agent.reportError)}><Bot size={15}/> Floating agent</button>
@@ -209,10 +210,11 @@ function Console() {
         </details>}
         {earlierFailure && !recovering && <button className="secondary-button" onClick={() => setActiveTab('chat')}>Continue with agent</button>}
       </section>}
-        <nav className="panel-tabs">{[['chat', 'Agent chat', MessageSquare], ['studio', 'Studio', Film], ['review', 'Media review', Waves], ['narrative','Narrative review',Film], ['library', 'Library', Library], ['wiki', 'Wiki', BookOpen], ['intake', 'Brand intake', FolderOpen], ['tools', 'Tools', Wrench]].map(([id, label, Icon]) =>
+        <nav className="panel-tabs">{[['chat', 'Agent chat', MessageSquare], ['studio', 'Studio', Film], ['video', 'Video Tools', Video], ['review', 'Media review', Waves], ['narrative','Narrative review',Film], ['library', 'Library', Library], ['wiki', 'Wiki', BookOpen], ['intake', 'Brand intake', FolderOpen], ['tools', 'Tools', Wrench]].map(([id, label, Icon]) =>
           <button key={String(id)} aria-current={activeTab === id ? 'page' : undefined} className={activeTab === id ? 'active' : ''} onClick={() => setActiveTab(String(id))}>{typeof Icon !== 'string' && <Icon size={15}/>} {String(label)}</button>)}</nav>
-      <div key={connection} className={`console-grid ${['studio', 'review', 'library','narrative','wiki'].includes(activeTab) ? 'review-expanded' : ''}`}><section className="chat-panel panel">
-        <StudioWorkspace key={`studio-${selectedProject}`} active={activeTab === 'studio'} projectId={selectedProject} onActivate={activateStudio} reportError={agent.reportError}/>
+      <div key={connection} className={`console-grid ${expanded ? 'review-expanded' : ''}`}><section className="chat-panel panel">
+        <StudioWorkspace key={`studio-${selectedProject}`} active={activeTab === 'studio'} projectId={selectedProject} onActivate={activateStudio} onVideoTools={() => setActiveTab('video')} reportError={agent.reportError}/>
+        <VideoTools key={`video-${selectedProject}`} active={activeTab === 'video'} projectId={selectedProject} reportError={agent.reportError}/>
         <MediaWorkspace key={`media-${selectedProject}`} active={activeTab === 'review'} projectId={selectedProject} onActivate={activateReview} reportError={agent.reportError}/>
         {activeTab === 'chat' && <Conversation key={selectedProject} agent={scopedAgent} disabled={selectedProject !== agent.activeProjectId}/>}
         {activeTab==='narrative'&&<NarrativeReview key={selectedProject} projectId={selectedProject}/>}
@@ -262,7 +264,7 @@ function Console() {
           <p>Run tool executes the selected local operation as your OS user. Review write and render arguments before running.</p>
           <button className="primary-button" disabled={!toolName || busy || !isNative}>{busy ? 'Running…' : 'Run tool'}</button>{toolOutput !== undefined && <pre tabIndex={-1} id="tool-result" aria-label="Tool result">{JSON.stringify(toolOutput, null, 2)}</pre>}
         </form>}
-      </section><aside className="activity-panel panel" hidden={['studio', 'review', 'library','narrative','wiki'].includes(activeTab)}><div className="activity-header"><Wrench size={15}/><h2>Tool activity</h2></div><Requests agent={scopedAgent}/>{scopedAgent.activities.map(activity =>
+      </section><aside className="activity-panel panel" hidden={expanded}><div className="activity-header"><Wrench size={15}/><h2>Tool activity</h2></div><Requests agent={scopedAgent}/>{scopedAgent.activities.map(activity =>
         <div key={activity.id} className="activity-item"><strong>{activity.name}</strong><span>{activity.status}</span>{activity.details && <details><summary>Details</summary><pre>{activity.details}</pre></details>}</div>)}</aside></div>
     </main></div>
     {newProjectOpen && <NewProject key={remoteDraft?.draftId ?? 'manual'} draft={remoteDraft} capabilities={status?.capabilities} library={library} profiles={profiles} selected={projectContext} busyAgent={!status?.capabilities?.parallelJobs && (agent.state === 'running' || agent.generation?.state === 'running')}

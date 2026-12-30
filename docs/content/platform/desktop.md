@@ -239,6 +239,18 @@ Agent edits still need normal contract validation and output verification.
 
 ## Studio and media review
 
+In the installed desktop, select the destination project and choose **Video
+Tools** from the tab bar or **Studio**. This opens FrameGen's Meeting
+Sanitizer, Clip Extractor, Demo Video Creator, Technical Explainer Studio
+and Review Gallery. Run `pwsh -File .\scripts\toolbox.ps1 -Step RenderDeps`
+from the checkout first. No separate GVTool checkout is needed.
+
+Enable **Save renders to** for the project before rendering. Choose the saved
+MP4 and **Open in Media review** to check playback, or open it in **Studio**
+to edit the timeline. Completed videos live under the project's
+`renders/framegen` directory, not `release`. Wait for a render to finish
+before switching projects: switching closes that project's working session.
+
 Open **Studio** and select a rendered project video to edit it in FrameGen
 Studio. Use **Open Remotion** to work with a compiled project or the template
 in `template/build_production/`. Remotion runs in a sandboxed local frame

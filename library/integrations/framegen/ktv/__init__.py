@@ -12,7 +12,7 @@ review-first orchestration loop. Audit mode is ffmpeg-free; render is opt-in.
 
 from __future__ import annotations
 
-__version__ = "0.9.7"
+__version__ = "0.9.8"
 
 from .io import load, dump, dumps, to_document  # noqa: E402
 from .validate import validate, iter_errors, is_valid  # noqa: E402

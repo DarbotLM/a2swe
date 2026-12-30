@@ -222,7 +222,7 @@ fn scoped_existing(root: &Path, relative: &str) -> Result<PathBuf, String> {
 fn is_project(path: &Path) -> bool {
     MARKERS.iter().any(|p| path.join(p).is_file())
 }
-fn resolve_project(root: &Path, id: &str) -> Result<PathBuf, String> {
+pub(crate) fn resolve_project(root: &Path, id: &str) -> Result<PathBuf, String> {
     if !safe_relative(id) {
         return Err("native_invalid_project_id".into());
     }

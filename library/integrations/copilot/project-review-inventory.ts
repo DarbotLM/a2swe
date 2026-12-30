@@ -4,10 +4,14 @@ import {safeRelativePath} from '../../../packages/core/src/canonical.ts';
 import {safePath} from './helpers.ts';
 import {projectRevisionLabels} from './project-library.ts';
 
-export interface ProjectReviewFile {absolutePath:string;relative:string;title?:string;tags?:string[];origin:'narrative'|'native'|'revision'|'legacy-render'|'release'|'authored';captions?:string}
+export interface ProjectReviewFile {absolutePath:string;relative:string;title?:string;tags?:string[];origin:'narrative'|'native'|'revision'|'framegen'|'legacy-render'|'release'|'authored';captions?:string}
 const media=/\.(?:mp4|webm|mov|wav|mp3|m4a|aac|flac|ogg|png|jpe?g|webp)$/i;
 const video=/\.(?:mp4|webm|mov)$/i;
 const ignored=new Set(['node_modules','target','cache','caches','shot-cache','frames','chunks','diagnostics','intermediates','build_production','analysis','qc','characters']);
+
+export function isFrameGenRender(file:string) {
+  return /(?:^|[\\/])renders[\\/]framegen[\\/][^\\/]+\.mp4$/i.test(file);
+}
 
 /** Exact manifest paths lead the collection. Bounded source folders never compete with render caches for a walk limit. */
 export async function projectReviewInventory(workspace:string,projectId:string,root:string){
@@ -59,7 +63,10 @@ export async function projectReviewInventory(workspace:string,projectId:string,r
   async function shallow(relative:string,origin:ProjectReviewFile['origin']){
     let count=0;try{const directory=await opendir(path.join(root,relative));for await(const entry of directory){
       if(++count>1500)break;
-      if(entry.isFile()&&!entry.name.startsWith('.'))add(path.posix.join(relative,entry.name),{origin});
+      if(entry.isFile()&&!entry.name.startsWith('.')){
+        const file=path.posix.join(relative,entry.name);
+        add(file,isFrameGenRender(file)?{origin:'framegen',tags:['FrameGen','Review']}: {origin});
+      }
     }}catch{/* Missing optional folders are normal. */}
   }
   for(const directory of ['','release','release/outputs','outputs','renders'])await shallow(directory,directory==='renders'?'legacy-render':directory.startsWith('release')?'release':'authored');

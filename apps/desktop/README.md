@@ -3,7 +3,7 @@ title: a2swe native desktop
 description: Native Rust workspace and floating Copilot agent connected to a2swe through MCP.
 ---
 
-This is the Tauri v2 desktop shell for a2swe. The React UI is intentionally
+This is the Tauri 3 CEF desktop shell for a2swe. The React UI is intentionally
 not a standalone mock: it only displays projects, library entries, statuses,
 messages, permissions, inputs, and tool events returned by the native Rust
 bridge.
@@ -51,6 +51,17 @@ exposed to the webview. Image previews use the scoped Rust `read_image`
 command, limited to the selected workspace and 10 MB.
 
 ## FrameGen Studio
+
+Choose a project, then **Studio → Video Tools**. The Rust host launches the
+checkout's `library/integrations/framegen/app.py` on a private loopback route
+using `.a2swe/speech315/python.exe`. Run `pwsh -File .\scripts\toolbox.ps1 -Step RenderDeps`
+in the checkout to provision it. The same project keeps its session across tabs.
+Switching projects, reconnecting or quitting closes the owned renderer tree.
+
+Enable **Save renders to** before generating. The output picker lists saved
+cuts in `renders/framegen`; select one and choose **Open in Media review**.
+The Studio editor uses the same MP4. Saving is optional and does not publish
+an approved release. Source uploads stay in the working session.
 
 Open **Voice** to preview speech or analyze the audio between In and Out.
 The Gen-Audio checkout defaults to the sibling `gen-audio` directory. Set

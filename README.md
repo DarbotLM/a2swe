@@ -266,6 +266,12 @@ PPTX theme colors and fonts carry the brand, so edits stay on brand. See
 
 ## Speech and video
 
+In **0.9.8**, select a project and open **Studio → Video Tools** to clean a
+Yumlog recording, extract clips, create a narrated demo or build a technical
+explainer. [FrameGen Studio](library/integrations/framegen/README.md) uses the
+checkout's renderer. Enable **Save renders to** for the selected project to
+edit or review completed cuts without promoting them to a release.
+
 For interactive voice work, FrameGen Studio uses the sibling
 [`DarbotLM/gen-audio`](https://github.com/DarbotLM/gen-audio) checkout.
 Set `GEN_AUDIO_HOME` if it lives elsewhere. Its

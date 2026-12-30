@@ -55,6 +55,44 @@ def _work_dir(kind: str) -> Path:
     return path
 
 
+def _video(source: str | Path, *, gallery: str = "") -> None:
+    path = Path(source)
+    if path.suffix.lower() == ".webm":
+        st.video(str(path), format="video/webm")
+        return
+    if os.environ.get("A2SWE_FRAMEGEN_DESKTOP") != "1":
+        st.video(str(path))
+        return
+
+    # The desktop CEF build plays VP8/Opus, but not H.264/AAC. Leave exports intact.
+    try:
+        info = path.stat()
+        key = uuid.uuid5(uuid.NAMESPACE_URL, f"{path.resolve()}:{info.st_size}:{info.st_mtime_ns}").hex
+        if gallery and not st.checkbox("Load preview", key=f"preview-{gallery}-{key}"):
+            return
+        preview = _session_dir() / f"preview-{key}.webm"
+        if not preview.exists():
+            limit = 64 * 1024 * 1024
+            with st.spinner("Preparing desktop preview…"):
+                try:
+                    subprocess.run([
+                        os.environ.get("FFMPEG_PATH") or "ffmpeg", "-nostdin", "-v", "error",
+                        "-protocol_whitelist", "file", "-i", str(path), "-map", "0:v:0", "-map", "0:a:0?",
+                        "-vf", "scale=w='min(iw,1280)':h='min(ih,720)':force_original_aspect_ratio=decrease:force_divisible_by=2",
+                        "-c:v", "libvpx", "-deadline", "realtime", "-cpu-used", "8", "-threads", "4",
+                        "-b:v", "2M", "-pix_fmt", "yuv420p", "-g", "60", "-c:a", "libopus", "-b:a", "96k",
+                        "-fs", str(limit + 1024 * 1024), str(preview),
+                    ], check=True, timeout=120, capture_output=True)
+                    if not 0 < preview.stat().st_size < limit:
+                        raise ValueError("The desktop preview exceeds 64 MiB.")
+                except (OSError, ValueError, subprocess.SubprocessError):
+                    preview.unlink(missing_ok=True)
+                    raise
+        st.video(str(preview), format="video/webm")
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        st.warning(f"Preview unavailable for {path.name}: {exc}. The source file is unchanged.")
+
+
 def _project_renders(*, create: bool = False) -> Path:
     folder = PROJECT
     for name in ("renders", "framegen"):
@@ -1182,7 +1220,7 @@ if tool == "Home":
         demo = _first_demo_for(current_demos, WORKFLOWS[selected][0])
         media = _demo_media_path(demo) if demo else None
         if media and media.is_file():
-            st.video(str(media))
+            _video(media)
         else:
             st.caption("No local preview available for this workflow.")
         if demo and demo.get("description"):
@@ -1201,7 +1239,7 @@ if tool == "Home":
                 if demo.get("description"):
                     st.write(demo["description"])
                 if media_path and media_path.exists():
-                    st.video(str(media_path))
+                    _video(media_path, gallery="series")
                 elif media_path:
                     st.warning(f"Series media missing: `{media_path}`")
 
@@ -1569,8 +1607,8 @@ Goal: [what the clip set should help viewers understand]
                             clip = result["clip"]
                             summary = result["summary"]
                             st.markdown(f"**{clip.title}** — {summary['duration']:.1f}s · {summary['video_streams']} video / {summary['audio_streams']} audio stream")
-                            st.video(result["output_path"])
                             _save_render(result["output_path"], "clip")
+                            _video(result["output_path"])
 
                         with open(zip_path, "rb") as f:
                             st.download_button(
@@ -1757,8 +1795,8 @@ elif tool == "Demo Video Creator":
                             max_screen_seconds=max_screen_seconds,
                         )
                         st.success("Narrated web walkthrough generated.")
-                        st.video(result["video"])
                         _save_render(result["video"], "walkthrough")
+                        _video(result["video"])
                         st.caption(f"Duration: {result['summary']['duration']:.1f}s · Screens: {len(result['screenshots'])}")
                         walkthrough_asset = {
                             "name": Path(result["video"]).name,
@@ -1915,8 +1953,8 @@ Then replace placeholder media paths, save the YAML, and upload it here.
 
                         if os.path.exists(output_path):
                             st.success("Video generated!")
-                            st.video(output_path)
                             _save_render(output_path, "demo")
+                            _video(output_path)
                             with open(output_path, "rb") as f:
                                 st.download_button(
                                     "Download Video",
@@ -2008,7 +2046,7 @@ Then replace placeholder media paths, save the YAML, and upload it here.
                 st.session_state.scenes[i]["video_path"] = "" if selected_video == "No video" else selected_video
                 if selected_video != "No video":
                     st.session_state.scenes[i]["visual"] = "video"
-                    st.video(selected_video)
+                    _video(selected_video)
                     st.caption("Video scenes keep the clip audio by default. Leave narration blank unless you want a voiceover mixed over the clip.")
                 elif selected_image != "No image":
                     st.session_state.scenes[i]["visual"] = "image"
@@ -2081,8 +2119,8 @@ Then replace placeholder media paths, save the YAML, and upload it here.
 
                         if os.path.exists(output_path):
                             st.success("Reviewed video generated.")
-                            st.video(output_path)
                             _save_render(output_path, "demo")
+                            _video(output_path)
                             with open(output_path, "rb") as f:
                                 st.download_button(
                                     "Download Video",
@@ -2256,8 +2294,8 @@ Sources or examples: [docs, folders, screenshots, demos]
                     creator = VideoCreator(script=script)
                     creator.generate(output_path)
                     st.success("Technical explainer generated.")
-                    st.video(output_path)
                     _save_render(output_path, "explainer")
+                    _video(output_path)
                     with open(output_path, "rb") as f:
                         st.download_button(
                             "Download Technical Explainer",
@@ -2334,7 +2372,7 @@ elif tool == "Review Gallery":
                     if media_path and media_path.exists():
                         st.caption(f"Media: {media_path.name}")
                 elif media_path and media_path.exists():
-                    st.video(str(media_path))
+                    _video(media_path, gallery="featured" if thumbnail_only else "library")
                 elif media_path:
                     st.warning(f"Media not found: `{media_path}`")
                 else:

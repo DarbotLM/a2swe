@@ -16,6 +16,8 @@ var projects = await client.CallUiAsync("projects", new {});
 var catalog = await client.ListToolsAsync();
 var evidence = await client.CallToolAsync("native.project.verify", new { projectId });
 await client.CallUiAsync("ui.navigate", new { projectId, tab = "library" });
+// In a visible desktop, open the selected project's FrameGen Video Tools.
+await client.CallUiAsync("ui.navigate", new { projectId, tab = "video" });
 var view = await client.CallUiAsync("ui.state", new {});
 ```
 
