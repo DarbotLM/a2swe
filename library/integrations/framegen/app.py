@@ -899,11 +899,26 @@ def _format_content_plan(plan: dict) -> str:
 
 def _fetch_learn_page(url: str) -> dict:
     import re
+    from urllib.parse import urljoin, urlsplit
+
     import requests
 
     if not url.strip():
         return {}
-    response = requests.get(url.strip(), timeout=20)
+    current = url.strip()
+    for _ in range(6):
+        parts = urlsplit(current)
+        if parts.scheme != "https" or parts.netloc.lower() != "learn.microsoft.com":
+            raise ValueError("Use an HTTPS page on learn.microsoft.com.")
+        current = "https://learn.microsoft.com" + (parts.path or "/")
+        if parts.query:
+            current += "?" + parts.query
+        response = requests.get(current, timeout=20, allow_redirects=False)
+        if not response.is_redirect:
+            break
+        current = urljoin(current, response.headers["Location"])
+    else:
+        raise ValueError("Too many Microsoft Learn redirects.")
     response.raise_for_status()
     html = response.text
     title_match = re.search(r"<title>(.*?)</title>", html, flags=re.I | re.S)
